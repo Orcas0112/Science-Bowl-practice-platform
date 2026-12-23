@@ -1,0 +1,1157 @@
+# Build a Professional Science Bowl Practice and Multiplayer Platform
+
+Create a fully functional, polished Science Bowl website that accurately simulates National Science Bowl competitions while providing customizable practice, online multiplayer, realistic computer opponents, voice moderation, performance analytics, and an extensive achievement system inspired by the discovery and replayability of MapTap.gg.
+
+Create an original website with its own visual identity. Do not copy MapTap.gg's interface, artwork, or specific achievements.
+
+## 1. Official Competition Rules
+
+Follow the official 2027 National Science Bowl in-person competition rules:
+
+https://science.osti.gov/-/media/wdts/nsb/pdf/NSB-Resources/Rules2027.pdf
+
+Use the rulebook as the authoritative reference for scoring, timing, player recognition, interruptions, eligibility, communication, challenges, and tiebreakers.
+
+Clearly distinguish official competition simulations from custom training modes.
+
+This is an unofficial practice platform.
+
+## 2. My Existing Question Bank
+
+Use my uploaded Science Bowl question collection as the primary question database.
+
+My existing collection contains approximately 3,752 question positions from historical Sets 11–16, covering all six Science Bowl subjects.
+
+Inspect the actual uploaded database before developing the importer.
+
+Preserve:
+
+- Original question wording
+- Official answers
+- Accepted alternative answers
+- Multiple-choice options
+- Answer explanations
+- Subjects and subtopics
+- Set numbers
+- Round numbers
+- Question numbers
+- Question identifiers
+- Toss-up and bonus pairings
+- Original question order
+- Source information
+- Existing difficulty classifications
+- Existing question-quality flags
+
+Support JSON and CSV imports.
+
+Do not replace my question collection with AI-generated questions or generic trivia.
+
+Do not silently modify my original question database.
+
+Validate the imported records, prevent duplicate imports, and provide a report identifying missing information and malformed records.
+
+If my question database has not yet been uploaded, use clearly labeled temporary test questions until the actual database is available.
+
+## 3. Practice and Competition Modes
+
+Provide:
+
+- Quick Practice
+- Solo Practice
+- Computer Competition
+- Online Multiplayer
+- Team Practice
+- Human Host Mode
+- Regional Competition Simulation
+- National Competition Simulation
+- Toss-Ups Only
+- Bonuses Only
+- Toss-Ups and Bonuses
+- Custom Competition
+- Incorrect Question Review
+- Daily Science Challenge
+
+The Daily Science Challenge should provide every participating player with the same reproducibly selected questions each day.
+
+## 4. Advanced Session Builder
+
+Allow any combination of:
+
+- Mathematics
+- Physics
+- Chemistry
+- Biology
+- Earth and Space Science
+- Energy
+- Individual subtopics
+- Middle school or high school level
+- Difficulty levels, when documented
+- Multiple-choice questions
+- Short-answer questions
+- Toss-ups
+- Bonuses
+- Specific historical question sets
+- Specific rounds
+- Specific years
+- Previously missed questions
+- Previously unanswered questions
+- Previously unseen questions
+- Random questions
+- Custom question counts
+- Custom subject percentages
+- Original historical competition rounds
+
+For example, users should be able to select 50% mathematics, 30% physics, and 20% energy, or practice only chemistry short-answer bonuses.
+
+Preserve toss-up and bonus pairings in official competition simulations.
+
+Allow users to save custom practice configurations as presets.
+
+Avoid unnecessary question repetition while supporting intentional review.
+
+## 5. Team Structure and Custom Players
+
+Create two teams, Team A and Team B.
+
+Each team can contain four active players and one optional substitute.
+
+Use official competition designations:
+
+- A-Captain
+- A-1
+- A-2
+- A-3
+- B-Captain
+- B-1
+- B-2
+- B-3
+
+Allow customization of:
+
+- Player name
+- Player initials
+- Team name
+- Team color
+- Captain assignment
+- Seating position
+- Human or computer-controlled status
+- Buzzer sound
+- Computer-player personality
+- Subject strengths and weaknesses
+
+Use text-based player cards, initials, geometric shapes, team colors, and original interface icons.
+
+Do not use AI-generated images, cartoon illustrations, or AI-generated backgrounds.
+
+Support official substitution and captain-change procedures.
+
+## 6. Real-Time Online Multiplayer
+
+Create fully functional multiplayer across separate devices.
+
+Support:
+
+- Private rooms
+- Join codes
+- Invitation links
+- Player nicknames
+- Team assignment
+- Captain selection
+- Ready indicators
+- Spectators
+- Human moderators
+- Automatic moderators
+- Reconnection
+- Synchronized question audio
+- Synchronized timers
+- Synchronized scores
+- Typed and verbal answers
+- Computer players filling empty positions
+
+Allow:
+
+- 1 vs. 1
+- 2 vs. 2
+- 3 vs. 3
+- 4 vs. 4
+- Human teams against computer teams
+- Mixed human and computer-controlled teams
+
+Default to four active players per team in official competition simulation.
+
+Use WebSockets or equivalent real-time technology.
+
+The server must authoritatively determine the first eligible player to buzz, player eligibility, scoring, timing, recognition, and match progression.
+
+Prevent duplicate buzzer events and resolve network synchronization problems.
+
+Immediately stop question playback on all participating devices when a valid buzz occurs.
+
+Support shared audio for recognized verbal answers and private team discussion during bonus questions.
+
+Do not allow prohibited audible team communication during official-style toss-ups.
+
+Allow participants to join private rooms without requiring separate registered accounts.
+
+## 7. Realistic Voice Moderator
+
+Create a professional moderator using natural, realistic human-like text-to-speech.
+
+The moderator must:
+
+- Announce question numbers.
+- Identify toss-ups and bonuses.
+- Announce subjects.
+- Identify short-answer or multiple-choice questions.
+- Read questions and answer choices.
+- Stop immediately when an eligible player buzzes.
+- Verbally recognize the player.
+- Announce correct and incorrect responses when appropriate.
+- Reveal correct answers only when permitted.
+- Make official timing announcements.
+- Announce halftime and final results.
+
+Example:
+
+Moderator: “Toss-up number one. Physics. Multiple choice.”
+
+The moderator begins reading.
+
+A player buzzes.
+
+The moderator immediately stops.
+
+Moderator: “A-2.”
+
+The player responds.
+
+Moderator: “Correct. Bonus number one. Physics. Short answer.”
+
+Support:
+
+- Multiple realistic voices
+- Adjustable speaking speed
+- Volume controls
+- Natural pronunciation
+- Accurate reading of scientific terminology
+- Mathematical expressions
+- Chemical formulas
+- Units
+- Fractions
+- Exponents
+- Radicals
+- Scientific notation
+- Audio caching and preloading
+
+Provide a free text-to-speech fallback.
+
+Do not activate paid voice services without authorization.
+
+## 8. Configurable Question Presentation
+
+Allow users to choose:
+
+- Voice only
+- Text only
+- Voice and text
+
+Voice-only must be the default in realistic competition simulation.
+
+Do not reveal question text, written answer choices, hints, or explanations to competitors during standard official-style competition.
+
+Support official visual bonus materials where appropriate.
+
+Allow hosts to privately view the question and answer.
+
+## 9. Configurable Answer Input
+
+Provide three independent answer methods.
+
+### Spoken Answers
+
+Players buzz, wait for verbal recognition, and respond aloud.
+
+Use speech recognition to transcribe and evaluate the answer.
+
+### Typed Answers
+
+Players buzz, wait for recognition, and enter their answer in a text field.
+
+Support mathematical expressions, fractions, scientific terminology, units, and multiple-choice letters.
+
+Provide adjustable typing time.
+
+Clearly label extended typing time as a custom training accommodation rather than an official competition rule.
+
+### Human Judging
+
+Players answer verbally, and a human judge marks the answer correct or incorrect.
+
+Question presentation and answer methods must be independently configurable.
+
+## 10. Buzzer System
+
+Support:
+
+- Keyboard shortcuts
+- Mouse clicks
+- Touchscreen buttons
+- Compatible USB buzzers
+- Keyboard-emulating physical buzzers
+- Manual host input
+
+The buzzer system must:
+
+1. Enable eligible players to buzz after the subject announcement has finished.
+2. Accept the first eligible buzzer activation.
+3. Immediately stop question audio.
+4. Lock other buzzers.
+5. Determine whether the question was interrupted.
+6. Identify the winning player.
+7. Verbally recognize the player.
+8. Accept the appropriate response.
+9. Evaluate the answer.
+10. Advance the competition according to official rules.
+
+Handle early buzzing, invalid buzzing, simultaneous buzzing, and buzzer malfunctions according to the applicable rules.
+
+## 11. Mandatory Recognition
+
+Use official verbal recognition, such as “B-3” or “A-Captain.”
+
+Players must wait until recognition is complete before answering toss-ups.
+
+If a player speaks prematurely, process the response as a blurt.
+
+For blurts:
+
+- Do not confirm the scientific correctness of the answer.
+- Remove the offending team's current toss-up opportunity.
+- Apply applicable interruption penalties.
+- Allow the opposing team to respond if still eligible.
+
+Do not classify microphone noise, sneezes, or uncertain speaker detection automatically as infractions.
+
+Allow host review when needed.
+
+Computer-controlled players must follow the same recognition rules.
+
+## 12. Official Toss-Up Rules
+
+A correct toss-up awards four points and unlocks the associated bonus.
+
+Each team receives a maximum of one answering opportunity.
+
+Allow five seconds to buzz after the question has been completely read.
+
+After recognition, allow the official natural response pause of up to two seconds.
+
+If a player interrupts and answers correctly:
+
+- Award four points.
+- Offer the associated bonus.
+
+If a player interrupts and answers incorrectly or incurs an applicable interruption penalty:
+
+- Award four points to the opposing team.
+- Restart the question from the beginning if the opposing team remains eligible.
+- Allow that team to buzz normally.
+
+If a player answers incorrectly after complete question reading:
+
+- Award zero points.
+- Give the eligible opposing team its five-second opportunity.
+- Do not reread the completed question.
+
+Implement double interruptions according to official rules.
+
+Never reveal the correct answer while either team remains eligible.
+
+## 13. Official Bonus Rules
+
+Only the team that correctly answers a toss-up may receive its associated bonus.
+
+For bonus questions:
+
+- Read the entire question.
+- Allow team discussion.
+- Do not require buzzing.
+- Accept only the captain's answer.
+- Do not allow opposing teams to steal the bonus.
+- Start the 20-second timer after the question has been read.
+- Announce the five-second warning at 15 seconds.
+- Announce time expiration at 20 seconds.
+- Accept a timely response that continues without stalling.
+- Award ten points for correct answers.
+- Award zero points for incorrect answers.
+
+Support the appropriate 30-second visual bonus format.
+
+Permit independent bonus questions only in designated practice modes.
+
+## 14. Official Scoring, Communication, and Challenges
+
+Implement the full official rules, including:
+
+- Toss-up and bonus scoring
+- Interruption penalties
+- Blurts
+- Answering without buzzing
+- Double interruptions
+- Permitted nonverbal communication
+- Prohibited verbal communication during toss-ups
+- Permitted discussion during bonuses
+- Distractions
+- Buzzer malfunctions
+- Scientific-content challenges
+- Rules-application challenges
+- Challenge timing
+- Limits on unsuccessful scientific challenges
+- Official score and time corrections
+
+Use a deterministic rules engine.
+
+Do not rely on an AI model to determine competition progression or scoring.
+
+Include human host controls for judgment-dependent rules.
+
+Record competition events and corrections in a match event log.
+
+## 15. Match Timing
+
+Regional competition:
+
+- Two eight-minute halves
+- Two-minute halftime
+
+Standard national competition:
+
+- Two ten-minute halves
+- Two-minute halftime
+
+Support official special timing for designated visual rounds and extended breaks.
+
+Maintain separate timers for:
+
+- Overall match
+- Toss-up buzzer window
+- Recognized-player response
+- Bonus response
+- Halftime
+
+Finish questions that officially began before the half expired, including earned bonuses.
+
+Implement five-question tiebreaker sets for tied elimination matches, without bonuses or a running match clock.
+
+Repeat tiebreaker sets when necessary.
+
+Allow custom timing in non-official practice modes.
+
+## 16. Answer Evaluation
+
+Use my question database's official answers and accepted alternatives as the primary authority.
+
+For multiple-choice questions, use W, X, Y, and Z.
+
+Apply the official conventions governing:
+
+- Letter answers
+- Exact verbal answers
+- First responses
+- Simplified fractions
+- Exact numerical expressions
+- Mathematical notation
+- Units
+- Rounding
+- Significant figures
+- Chemical formulas
+- Scientific terminology
+- Multiple-part answers
+
+Use deterministic evaluation where possible.
+
+Optional AI-assisted evaluation may suggest whether uncertain scientific responses are correct, but it must not override explicit answer-key requirements or authorized human rulings.
+
+Return one of three results:
+
+- Correct
+- Incorrect
+- Needs Human Review
+
+Do not automatically penalize speech-recognition errors.
+
+Allow uncertain transcriptions and scientific answers to be reviewed by the host.
+
+## 17. Computer-Controlled Players
+
+Create realistic computer opponents and teammates.
+
+Allow customizable:
+
+- Difficulty
+- Subject abilities
+- Buzzer reaction speed
+- Accuracy
+- Confidence
+- Interruption frequency
+- Risk tolerance
+- Hesitation
+
+Provide personalities such as:
+
+- The Speed Specialist
+- The Strategist
+- The Mathematician
+- The All-Rounder
+- The Science Specialist
+- The Risk-Taker
+
+Computer players must occasionally hesitate, answer incorrectly, or choose not to buzz.
+
+They must not unfairly access unread question content or answer keys when making buzzer decisions.
+
+They must follow the same recognition, timing, eligibility, and scoring rules as human players.
+
+## 18. Human Host Dashboard
+
+Provide a separate moderator interface.
+
+The host can:
+
+- Start and pause matches
+- Play and stop question audio
+- Identify physical buzzer winners
+- Trigger verbal recognition
+- Privately view questions and answers
+- Mark answers correct or incorrect
+- Record interruptions
+- Record blurts
+- Record communication violations
+- Manage challenges
+- Correct scores and timers
+- Manage substitutions
+- Resolve buzzer malfunctions
+- Replace defective questions
+- Advance competition
+
+Support a single host computer connected to speakers while students use standalone physical buzzers.
+
+Individual player logins must not be necessary for this mode.
+
+## 19. Extensive Achievement System
+
+Create approximately 150 original achievements inspired by the surprise, discovery, rarity, and replayability found in MapTap.gg.
+
+Do not simply create repetitive achievements such as answering 10, 20, 50, and 100 questions.
+
+Achievements should include strange coincidences, unusual score patterns, unexpected answers, memorable competition moments, teamwork, scientific knowledge, website discoveries, and genuinely difficult accomplishments.
+
+Organize approximately 150 achievements into:
+
+- 60 hidden and unusual achievements
+- 25 skill achievements
+- 20 subject-mastery achievements
+- 20 multiplayer and teamwork achievements
+- 15 exploration and easter-egg achievements
+- 10 legendary achievements
+
+The following examples must form the foundation of the achievement collection.
+
+### Hidden Coincidence Achievements
+
+- **Take the W:** Correctly answer W on three consecutive multiple-choice questions.
+- **WXYZ:** Correctly answer four consecutive multiple-choice questions in W, X, Y, Z order.
+- **Backwards Compatibility:** Correctly answer Z, Y, X, W in that order.
+- **Copy and Paste:** Correctly give the same answer to two distinct questions in one match.
+- **Glitch in the Matrix:** Correctly give the same answer to questions in different subjects.
+- **Triple Trouble:** Correctly answer three distinct questions whose answers are 3.
+- **Perfectly Balanced:** Finish a qualifying match with equal numbers of correct individual toss-ups and bonuses.
+- **Small World:** Correctly answer two questions about the same scientist during one match.
+- **What Are the Odds?:** Win three consecutive matches by exactly the same margin.
+- **Everything Is Connected:** Correctly answer six consecutive questions, each from a different subject.
+- **Scientific Alphabet Soup:** Correctly answer five consecutive questions whose answers start with different letters.
+- **Deja Vu:** Correctly answer a previously missed question on another day.
+
+### Hidden Score Achievements
+
+- **The Answer to Everything:** Finish with exactly 42 points.
+- **Double Trouble:** Finish a qualifying match with exactly twice the opponent's positive score.
+- **One Hundred Percent-ish:** Finish with exactly 100 points.
+- **Mirror Match:** Finish with positive scores that reverse each other's digits.
+- **Ctrl+C, Ctrl+V:** Finish two consecutive matches with identical scorelines.
+- **Parallel Universe:** Reverse the scoreline of a previous loss against the same opponent.
+- **Elevensies:** Finish with both teams having repeated-digit scores.
+- **The Fibonacci Incident:** Finish with two distinct positive Fibonacci scores.
+- **Mathematical Coincidence:** Finish with two distinct positive perfect-square scores.
+- **Three's Company:** Finish with both scores positive and divisible by three.
+- **Centurion:** Finish a match with a combined total of exactly 100 points.
+- **The 18-Point Turn:** Receive an opposing interruption penalty, correctly answer the toss-up, and correctly answer the bonus.
+
+### Hidden Timing Achievements
+
+- **Faster Than Light:** Record an exceptionally fast valid buzz and answer correctly.
+- **Right on the Dot:** Buzz approximately one second after complete question reading and answer correctly.
+- **Not Even Close, Actually:** Buzz during the final fraction of the allowed toss-up window and answer correctly.
+- **Apparently I Knew That:** Correctly interrupt within the first 15% of question content.
+- **I Was Still Thinking:** Correctly begin a bonus response during its final second.
+- **Time Traveler:** Correctly answer a toss-up before halftime and finish its earned bonus after the half's clock expires.
+- **Clockwork:** Record three valid correct buzzes within the same tenth-of-a-second reaction-time interval.
+- **Hello?:** Correctly answer three toss-ups for which the opposing team never buzzes.
+- **Last Orders:** Secure a victory through an earned bonus after the match clock expires.
+- **Early Bird:** Correctly answer the first toss-up in five consecutive qualifying matches.
+- **Night Watch:** Naturally complete a practice session spanning midnight.
+
+Use trustworthy timing information. Do not award extremely precise reaction-time achievements in multiplayer situations where network latency makes the measurement unreliable.
+
+Do not encourage users to stay awake or interrupt healthy routines to earn achievements.
+
+### Hidden Answer-Specific Achievements
+
+- **Thanks, Einstein:** Correctly answer Einstein.
+- **Much Ado About Nothing:** Correctly answer zero.
+- **Easy as Pi:** Correctly answer a question whose exact answer is pi.
+- **Euler? I Hardly Know Her:** Correctly answer Euler or Euler's number.
+- **The Final Frontier:** Correctly answer universe.
+- **Gold Rush:** Correctly identify gold or Au.
+- **Absolutely Relative:** Correctly identify special or general relativity.
+- **For Science!:** Correctly identify the scientific method.
+- **A Bit Weird:** Correctly answer zero or one on a binary question.
+- **Negative Attitude:** Give three correct negative numerical answers in one session.
+- **Here Comes the Sun:** Correctly answer the Sun on an astronomy question.
+- **Technically Infinite:** Correctly answer infinity.
+
+Inspect the actual question database and enable only achievements that can genuinely be unlocked.
+
+Do not fabricate or modify questions to make an achievement possible.
+
+### Hidden Competition Moments
+
+- **Call an Ambulance, But Not for Me:** Correctly answer three consecutive toss-ups after trailing by at least 30 points.
+- **It's Not Over Yet:** Enter the final minute behind and win.
+- **Uno Reverse:** Defeat someone immediately after they defeated you by at least 30 points.
+- **I Was Just Warming Up:** Score no individual points in the first half, then correctly answer five second-half toss-ups.
+- **The Main Character:** Correctly answer the first and final toss-ups in a victory.
+- **Nobody Expected That:** Win while most of your correct responses come from your historically weakest subject.
+- **Almost Had Me:** Win after trailing at every meaningful scoring update except the last.
+- **The Long Game:** Win despite earning fewer toss-up points, through superior bonus performance.
+- **You Again?:** Face the same opponent on three separate days.
+- **An Unexpected Alliance:** Win a team match with someone who defeated you in individual competition.
+- **Friendly Fire?:** Correctly answer a question in your opponent's strongest subject.
+- **The Rematch Nobody Asked For:** Play a fifth match against the same opponent with a tied 2–2 record.
+- **Perfectly Average:** Finish a qualifying match with exactly 50% personal accuracy.
+- **Mutually Assured Confusion:** Naturally encounter an official double-interrupt penalty situation.
+- **The Sequel Was Better:** Beat your previous personal best on a historical set using enough distinct questions.
+
+### Hidden Team Achievements
+
+- **Four Different Brains:** Each teammate correctly answers a question in a different subject.
+- **Round Robin:** Four teammates answer consecutive toss-ups correctly in seating order.
+- **Reverse Round Robin:** Four teammates answer consecutive toss-ups correctly in reverse seating order.
+- **The Captain Is Carrying:** The captain earns more than half the team's total points in a victory.
+- **The Captain Can Relax:** Win with all three non-captain players answering at least three toss-ups correctly.
+- **Divide and Conquer:** Each teammate becomes the highest scorer in a different subject.
+- **We're All Specialists:** Every teammate correctly answers questions in their strongest subject.
+- **Unexpected Chemistry:** Win the first match with a newly formed team.
+- **The Fellowship:** Complete a full team match without communication violations.
+- **Welcome Aboard:** A halftime substitute scores a correct toss-up and the team wins.
+- **Captain Promotion:** Become captain at halftime and correctly answer the first earned second-half bonus.
+- **All for One:** Win with all four teammates recording equal positive numbers of correct toss-ups.
+
+### Skill Achievements
+
+- **Laser Precision:** Correctly answer ten consecutive interrupted toss-ups.
+- **Worth the Risk:** Make five correct interruptions in one match.
+- **Ice in Your Veins:** Complete a qualifying match without blurts, premature buzzing, or incorrect interruptions.
+- **Calculated Risk:** Maintain at least 90% accuracy across twenty distinct attempted interruptions.
+- **Patience Is a Virtue:** Complete a match with at least five correct toss-ups and no interruptions.
+- **Unbreakable Streak:** Correctly answer ten consecutive distinct toss-ups.
+- **Flawless Victory:** Win a qualifying match without giving an incorrect personal answer.
+- **Tiebreak Triumph:** Win an official elimination tiebreaker.
+- **Redemption Arc:** Correctly answer ten distinct previously missed questions.
+- **From Weakness to Strength:** Demonstrate a meaningful improvement in a previously weak subtopic using sufficiently comparable practice samples.
+
+### Subject-Mastery Achievements
+
+Include original achievements such as:
+
+- Newton's Apprentice
+- Ohm My Goodness
+- Houston, No Problems
+- Breaking Bonds
+- Natural Selection
+- Infinity and Beyond
+- Unlimited Power
+- Molecular Architect
+- Life Detective
+- Circuit Breaker
+- Cosmic Explorer
+- Six-Subject Scholar
+- Universal Constant
+
+Each achievement should have a measurable requirement involving distinct questions and appropriate subjects or subtopics.
+
+Inspect the actual database taxonomy to determine valid mastery conditions.
+
+### Exploration and Easter-Egg Achievements
+
+- **Who Turned Out the Lights?:** Activate dark mode.
+- **Identity Crisis:** Change your player nickname five times.
+- **A Different Dimension:** Try all available moderator voices.
+- **The Silent Scientist:** Complete a typed-answer practice session with sound disabled.
+- **Testing, Testing:** Complete microphone and buzzer calibration.
+- **Control Freak:** Create a personalized session with all six subject percentages configured.
+- **Time Capsule:** Complete a round from the oldest available historical question set.
+- **Back to the Future:** Complete rounds from both the oldest and newest imported sets.
+- **The Archaeologist:** Correctly answer a previously unseen question from the oldest available set.
+- **The Archivist:** Explore every subject category in the question bank.
+- **The Secret Ingredient:** Discover the hidden application version page.
+- **Curiosity Paid Off:** Discover a harmless secret interaction in the interface.
+
+Add additional original, harmless easter eggs.
+
+### Legendary Achievements
+
+- **The Grand Unified Theory:** Earn every subject-mastery achievement.
+- **Maximum Entropy:** Correctly answer 100 consecutive distinct randomized questions across all six subjects.
+- **The Impossible Comeback:** Recover from a 50-point deficit and win.
+- **The Omniscient:** Correctly answer every eligible question in the imported collection at least once.
+- **Deja Vu Supreme:** Reverse the exact scoreline of a previous loss against the same opponent.
+- **The True Champion:** Complete a combination of major competition, mastery, accuracy, and tiebreaker accomplishments.
+- **The Complete Archive:** Master all eligible historical question sets.
+
+Create additional original achievements to reach approximately 150 total.
+
+Do not enable achievements that cannot actually be earned under the available rules, question database, or application features.
+
+Maintain administrative visibility into disabled or unavailable achievement definitions.
+
+## 20. Hidden Achievement Behavior
+
+Hidden achievements are especially important.
+
+Before unlocking, display:
+
+- A question mark
+- A locked icon
+- An unknown title
+- An optional vague hint
+
+Do not publicly reveal exact unlock requirements.
+
+After unlocking, display:
+
+- Actual achievement name
+- Original icon
+- Description
+- Required accomplishment
+- Unlock date
+- Rarity
+- Number of times earned, if repeatable
+
+The server must evaluate hidden achievement requirements.
+
+Do not include the complete secret achievement logic or descriptions in publicly accessible frontend data before unlocking.
+
+Allow searching and filtering discovered achievements.
+
+Support:
+
+- Hidden achievements
+- Visible achievements
+- Repeatable achievements
+- Progressive achievements
+- One-time achievements
+- Match-specific achievements
+- Team achievements
+- Profile achievements
+
+## 21. Achievement Rarity
+
+Calculate achievement rarity using actual player data.
+
+Support classifications such as:
+
+- Common
+- Uncommon
+- Rare
+- Epic
+- Legendary
+
+Display the actual percentage of eligible players who have unlocked an achievement when enough relevant data is available.
+
+Do not fabricate percentages.
+
+Clearly distinguish achievement difficulty tiers from observed unlock rarity.
+
+Avoid misleading rarity calculations when there are very few players.
+
+Allow users to showcase their favorite achievements on their profiles.
+
+Use simple original SVG or standard vector icons rather than generated images.
+
+## 22. Epic Moments and Hall of Fame
+
+Automatically identify unusually impressive events.
+
+Examples:
+
+- Huge comebacks
+- Rare score combinations
+- Successful early interruptions
+- Perfect rounds
+- Double-interrupt situations
+- Decisive final questions
+- Exceptional streaks
+- Tiebreaker victories
+- Unusual answer coincidences
+
+Save these as shareable textual moment cards with:
+
+- Player name
+- Match date
+- Opponent, when appropriate
+- Relevant score
+- Achievement or accomplishment
+- Brief factual explanation of what happened
+
+Create a private Hall of Fame for friend groups and teams.
+
+Include records such as:
+
+- Highest score
+- Largest comeback
+- Longest correct-answer streak
+- Fastest reliably measured correct buzz
+- Most successful interruptions
+- Most mastered questions
+- Most rare achievements
+
+Do not fabricate accomplishments or automatically make children's achievement profiles public.
+
+## 23. Achievement Integrity
+
+Achievements must be evaluated from actual recorded competition events.
+
+Prevent:
+
+- Duplicate unlocks
+- Manipulated statistics
+- Repeated-question farming
+- Artificially easy opponent farming
+- Unauthorized score changes
+- Impossible achievement combinations
+- False timing achievements
+
+Competitive achievements should require appropriately configured qualifying matches.
+
+Do not require deliberate losses, intentional blurts, prohibited behavior, or unhealthy amounts of play.
+
+Unexpected mistakes may produce harmless observational easter eggs, but should not provide competitive advantages.
+
+Maintain a central achievement registry containing each achievement's identifier, category, trigger conditions, eligibility requirements, hidden status, rarity, repeatability, icon, and version.
+
+Create automated tests for every achievement.
+
+## 24. Player Profiles and Progression
+
+Create profiles containing:
+
+- Nickname
+- Initials
+- Selected colors
+- Player level
+- Experience points
+- Achievements
+- Favorite achievements
+- Epic moments
+- Personal records
+- Practice history
+- Competition history
+- Win-loss record
+- Strongest subjects
+- Weakest subjects
+- Accuracy
+- Buzzer statistics
+- Questions mastered
+
+Reward meaningful learning, improved accuracy, and distinct knowledge mastery.
+
+Unlock cosmetic rewards such as:
+
+- Additional team colors
+- Profile borders
+- Titles
+- Buzzer sounds
+- Profile themes
+
+Do not unlock gameplay advantages that make competition unfair.
+
+Avoid aggressive streak pressure, excessive notifications, and streak-loss penalties.
+
+## 25. Performance Analytics
+
+Track:
+
+- Accuracy by subject
+- Accuracy by subtopic
+- Accuracy by question type
+- Toss-up accuracy
+- Bonus accuracy
+- Successful interruptions
+- Incorrect interruptions
+- Buzzer reaction time
+- Answer initiation time
+- Missed opportunities
+- Blurts
+- Unanswered questions
+- Questions mastered
+- Individual player contributions
+- Team performance
+- Improvement over time
+
+Create meaningful charts and tables.
+
+Allow targeted practice recommendations based on actual, sufficiently supported data.
+
+Examples:
+
+- Practice previously missed electricity questions.
+- Improve mathematics interruption accuracy.
+- Focus on weak chemistry subtopics.
+- Improve buzzer reaction speed without sacrificing correctness.
+
+Allow users to launch recommended practice sessions directly from the analytics dashboard.
+
+## 26. Daily Challenges and Leaderboards
+
+Create an optional Daily Science Challenge with reproducibly selected questions from my actual question database.
+
+Allow private friend-group leaderboards.
+
+Include:
+
+- Daily results
+- Weekly results
+- Overall results
+- Accuracy
+- Distinct questions mastered
+- Achievement completion
+- Competition performance
+
+Make comparisons fair by using comparable question sets and configurations.
+
+Do not expose public children's profiles by default.
+
+## 27. Professional Visual Design
+
+The application should look like professionally designed academic competition software, not a generic AI-generated or vibe-coded website.
+
+Use an original, refined tournament-dashboard design.
+
+Design priorities:
+
+- Excellent typography
+- Restrained colors
+- Clear hierarchy
+- Consistent spacing
+- Compact layouts
+- Strong readability
+- Accessible contrast
+- Professional scoreboards
+- Well-designed player cards
+- Purposeful animations
+- Responsive layouts
+- Dark and light modes
+
+Avoid:
+
+- AI-generated images
+- Cartoon illustrations
+- Excessive gradients
+- Neon purple backgrounds
+- Excessive rounded cards
+- Unnecessary emoji
+- Glassmorphism everywhere
+- Generic marketing headlines
+- Unnecessary explanatory text
+- Decorative badges unrelated to functionality
+- Repetitive headings
+- Fake statistics
+- Excessive shadows
+
+Use a distinct achievement-collection design featuring creative original icons, rarity indicators, search, filters, and hidden achievement placeholders.
+
+Keep the actual competition arena distraction-free.
+
+Do not interrupt an active match with achievement popups.
+
+Show achievement notifications after questions, during appropriate breaks, or on the results page.
+
+## 28. Main Website Pages
+
+Build the following pages:
+
+### Play
+
+Quickly launch practice or competition.
+
+### Multiplayer
+
+Create rooms, join rooms, assign teams, and configure matches.
+
+### Session Builder
+
+Configure customized question combinations.
+
+### Competition Arena
+
+Display moderator status, team scores, player positions, buzzers, recognition, and timers.
+
+### Question Bank
+
+Browse, search, filter, and review imported questions.
+
+### Daily Challenge
+
+Complete the shared daily question selection.
+
+### Achievements
+
+Discover, collect, filter, and showcase achievements.
+
+### Hall of Fame
+
+Review rare moments and personal or private group records.
+
+### Performance
+
+Analyze individual and team performance.
+
+### Profile
+
+Customize identity, review progress, and showcase achievements.
+
+### Settings
+
+Configure voices, controls, answer methods, presentation, accessibility, and practice preferences.
+
+### Host Dashboard
+
+Provide private moderator controls.
+
+## 29. Technical Architecture
+
+Use a maintainable, modular application architecture.
+
+Separate:
+
+- Frontend
+- Backend
+- Real-time multiplayer
+- Competition state machine
+- Rules engine
+- Question database and importer
+- Question-selection engine
+- Audio generation and playback
+- Speech recognition
+- Answer evaluation
+- Computer-player behavior
+- Profiles
+- Achievement engine
+- Analytics
+- Daily challenge generation
+
+Use persistent database storage.
+
+Keep official answers, hidden achievement conditions, and active competition state server-side.
+
+Prevent stale audio, duplicate buzzer events, timer desynchronization, and invalid match-state transitions.
+
+Store API credentials using Replit Secrets.
+
+Do not expose private API keys in frontend code.
+
+Do not retain microphone recordings by default.
+
+Support optional password protection for private use.
+
+Include attribution and licensing information for question sources.
+
+Make the application exportable from Replit and maintainable by other developers.
+
+Avoid unnecessary dependencies, hardcoded configuration, and tightly coupled components.
+
+## 30. Testing Requirements
+
+Test:
+
+- Official scoring
+- Toss-ups
+- Bonuses
+- Player recognition
+- Early buzzing
+- Interruptions
+- Double interruptions
+- Blurts
+- Eligibility
+- Bonus timing
+- Halftime
+- Tiebreakers
+- Challenges
+- Score corrections
+- Real-time multiplayer
+- Simultaneous buzzes
+- Network synchronization
+- Reconnection
+- Audio interruption
+- Voice answers
+- Typed answers
+- Human judging
+- Question importing
+- Question filtering
+- Toss-up and bonus pairings
+- Question-selection presets
+- Computer-controlled players
+- Individual achievement unlocks
+- Hidden achievement confidentiality
+- Achievement rarity calculations
+- Repeatable achievements
+- Duplicate unlock prevention
+- Achievement farming prevention
+- Performance statistics
+- Daily challenge consistency
+- Private leaderboards
+
+Create a rule-to-test mapping referencing the official Science Bowl rulebook.
+
+Validate that every enabled achievement is achievable with the actual competition rules and available question database.
+
+Document any features requiring human review instead of reliable automation.
+
+## 31. Development Order
+
+Implement the application in this order:
+
+1. Inspect and import my question database.
+2. Design the database and competition architecture.
+3. Implement the official rules engine.
+4. Implement realistic voice moderation.
+5. Implement buzzers and player recognition.
+6. Implement toss-ups, bonuses, scoring, and timing.
+7. Implement configurable answer methods.
+8. Implement online multiplayer.
+9. Implement human host mode.
+10. Implement computer-controlled players.
+11. Implement customizable practice sessions.
+12. Implement the achievement registry and achievement engine.
+13. Implement player profiles and progression.
+14. Implement daily challenges and epic moments.
+15. Implement performance analytics.
+16. Polish the professional interface.
+17. Perform comprehensive testing and validation.
+
+Do not prioritize decorative features over accurate competition behavior.
+
+Do not claim a feature is complete unless it has been implemented and tested.
+
+Deliver a polished, genuinely usable Science Bowl platform that combines realistic competition training with an interesting, rewarding achievement discovery system.
