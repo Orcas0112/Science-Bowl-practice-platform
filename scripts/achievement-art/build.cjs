@@ -30,7 +30,7 @@ const star = (x, y, s) => place(icon("round-star"), x, y, s, accent);
 const CUSTOM = {
   CUSTOM42: () => text("42", 256, 342, 250) + star(36, 40, 96) + star(380, 56, 80) + star(70, 384, 70) + star(372, 368, 108),
   CUSTOM18: () => `<rect x="24" y="104" width="464" height="304" rx="16" fill="none" stroke="currentColor" stroke-width="22"/>` + line("M24 188H488", 16) + text("SCORE", 256, 168, 52) + text("4+4+10", 256, 330, 116, accent),
-  CUSTOMFAST: () => place(icon("lightning-arc"), 130, 40, 380) + line("M24 170H170M56 260H190M24 350H150", 26, accent),
+  CUSTOMFAST: () => `<path d="M350 24L196 278H288L232 488L462 196H352L448 24Z" fill="currentColor"/>` + line("M40 148H236M16 256H150M64 364H196", 30, accent),
   CUSTOMCOMEBACK: () => line("M32 92L128 188L176 150L244 284", 24, ' stroke-dasharray="52 34"') + line("M244 408L330 268L378 318L466 92", 38, accent) + line("M376 96L468 84L478 178", 38, accent),
   CUSTOMAPPLE: () => place(icon("shiny-apple"), 140, 16, 232, accent) + line("M256 268V420M216 376L256 424L296 376", 20) + line("M48 470H464M64 470L190 356", 18) + text("F = ma", 390, 392, 54),
   CUSTOMCIRCUIT: () => line("M64 176H150L174 128L218 224L262 128L306 224L338 176H448V392H294M218 392H64V176", 24) + line("M218 344V440M294 368V416", 26, accent) + text("Ω", 256, 100, 96, accent),

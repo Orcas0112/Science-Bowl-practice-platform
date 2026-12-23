@@ -71,10 +71,15 @@ export function playClip(url: string, opts: { onProgress?: (f: number) => void; 
   return { done, cancel };
 }
 
+// 50 ms of silence with real samples; some browsers reject an empty file and stay locked.
+const SILENCE = `data:audio/wav;base64,${btoa(
+  "RIFF\xb4\x01\x00\x00WAVEfmt \x10\x00\x00\x00\x01\x00\x01\x00\x40\x1f\x00\x00\x80\x3e\x00\x00\x02\x00\x10\x00data\x90\x01\x00\x00" + "\x00".repeat(400),
+)}`;
+
 /** Call from a click or key press so later clips may start without one. */
 export function unlockAudio() {
   if (!player || !player.paused) return;
-  player.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+  player.src = SILENCE;
   void player.play().catch(() => {});
 }
 

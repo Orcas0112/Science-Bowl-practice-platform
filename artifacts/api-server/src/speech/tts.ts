@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+import { fork, spawn, type ChildProcess } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { mkdir, rename, writeFile } from "node:fs/promises";
@@ -17,15 +17,40 @@ export interface Clip { file: string; ms: number }
 const jobs = new Map<string, Job>();
 const queue: Job[] = [];
 let running = false;
-let model: Promise<any> | null = null;
+let worker: ChildProcess | null = null;
+let nextId = 0;
+const waiting = new Map<number, { resolve: (pcm: Float32Array) => void; reject: (e: Error) => void }>();
 
-function load() {
-  model ??= import("kokoro-js").then((k) => k.KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", { dtype: "q8", device: "cpu" }));
-  model.catch(() => (model = null));
-  return model;
+function voiceProcess() {
+  if (worker) return worker;
+  const child = fork(path.resolve(__dirname, "../tts-worker.cjs"), [], { serialization: "advanced", execArgv: [] });
+  child.on("message", (m: { id: number; pcm?: Float32Array; error?: string }) => {
+    const w = waiting.get(m.id);
+    waiting.delete(m.id);
+    if (m.pcm) w?.resolve(m.pcm);
+    else w?.reject(new Error(m.error));
+  });
+  const lost = (err: unknown) => {
+    if (worker !== child) return;
+    worker = null;
+    logger.error({ err }, "Voice process stopped");
+    waiting.forEach((w) => w.reject(new Error("Voice process stopped")));
+    waiting.clear();
+  };
+  child.on("error", lost);
+  child.on("exit", (code) => lost(`exit ${code}`));
+  return (worker = child);
 }
 
-const keyOf = (voice: string, text: string) => createHash("sha1").update(`2|${voice}|${text}`).digest("hex");
+function infer(voice: string, segments: string[]) {
+  return new Promise<Float32Array>((resolve, reject) => {
+    const id = ++nextId;
+    waiting.set(id, { resolve, reject });
+    voiceProcess().send({ id, voice, segments });
+  });
+}
+
+const keyOf = (voice: string, text: string) => createHash("sha1").update(`3|${voice}|${text}`).digest("hex");
 
 /** The clip if it is already rendered; never waits. */
 export function peek(voice: string, text: string): Clip | null {
@@ -73,16 +98,8 @@ async function pump() {
 }
 
 async function render({ key, voice, text }: Job): Promise<Clip> {
-  const tts = await load();
-  const parts: Float32Array[] = [];
-  const pause = new Float32Array(Math.round(RATE * 0.22));
-  for (const segment of speechify(text)) {
-    const audio = await tts.generate(segment, { voice });
-    parts.push(audio.audio as Float32Array, pause);
-  }
-  const length = parts.reduce((n, p) => n + p.length, 0);
-  const pcm = new Float32Array(length);
-  parts.reduce((offset, p) => (pcm.set(p, offset), offset + p.length), 0);
+  const pcm = await infer(voice, speechify(text));
+  const length = pcm.length;
   // Consistent volume across clips and voices.
   let peak = 0;
   for (const v of pcm) peak = Math.max(peak, Math.abs(v));
@@ -93,8 +110,9 @@ async function render({ key, voice, text }: Job): Promise<Clip> {
   await new Promise<void>((resolve, reject) => {
     const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "f32le", "-ar", String(RATE), "-ac", "1", "-i", "pipe:0", "-b:a", "64k", "-f", "mp3", `${base}.tmp`]);
     ff.on("error", reject);
-    ff.on("close", (code) => (code === 0 ? resolve() : reject(new Error(`ffmpeg exited with ${code}`))));
-    ff.stdin.end(Buffer.from(pcm.buffer));
+    ff.on("close", (code, signal) => (code === 0 ? resolve() : reject(new Error(`ffmpeg exited with ${signal ?? code}`))));
+    ff.stdin.on("error", reject); // an encoder crash must fail this clip, not the server
+    ff.stdin.end(Buffer.from(pcm.buffer, pcm.byteOffset, pcm.byteLength));
   });
   await rename(`${base}.tmp`, `${base}.mp3`);
   const ms = Math.round((length / RATE) * 1000);

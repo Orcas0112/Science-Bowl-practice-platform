@@ -633,7 +633,10 @@ function LiveMatch({ room, act, offsetRef, streamDown }: { room: Room; act: Act;
   const audio = useRoomAudio(room, offsetRef);
   const mySeat = you.seat;
   const myTeam = mySeat?.[0] ?? null;
-  const canBuzz = !!mySeat && m.phase === "tossup" && !!myTeam && m.eligibleTeams.includes(myTeam);
+  // Same rule as the server: open while the question is being read and during the five-second window, not while its title is announced.
+  const buzzersOpen =
+    room.deadline?.label === "Buzz window" || (!!room.clip && room.clip.url.includes("/audio/question") && now >= room.clip.startAt);
+  const canBuzz = !!mySeat && m.phase === "tossup" && buzzersOpen && !!myTeam && m.eligibleTeams.includes(myTeam);
   const mayAnswer = !!mySeat && (m.phase === "recognized" || m.phase === "bonus") && m.recognizedSeat === mySeat;
   const finished = room.status === "finished" || m.phase === "finished";
 
@@ -732,7 +735,7 @@ function LiveMatch({ room, act, offsetRef, streamDown }: { room: Room; act: Act;
                   >
                     BUZZ
                     <span className="block text-xs font-mono font-normal mt-2 opacity-80">
-                      {canBuzz ? "Tap or press Space" : myTeam && m.phase === "tossup" ? "Your team is locked out" : "Wait for the toss-up"}
+                      {canBuzz ? "Tap or press Space" : myTeam && m.phase === "tossup" && !m.eligibleTeams.includes(myTeam) ? "Your team is locked out" : "Wait for the question"}
                     </span>
                   </button>
                 )
@@ -1031,7 +1034,7 @@ function HostTools({ room, act }: { room: Room; act: Act }) {
           <Btn variant="line" className="h-8" data-testid="button-violation" onClick={() => act({ type: "violation", seat })}>Violation</Btn>
         </Row>
         <Row>
-          <Seg<"A" | "B"> value={team} onChange={setTeam} testid="seg-correct-team" options={[{ value: "A", label: "A" }, { value: "B", label: "B" }]} />
+          <Seg value={team} onChange={(v) => setTeam(v as "A" | "B")} testid="seg-correct-team" options={[{ value: "A", label: "A" }, { value: "B", label: "B" }]} />
           <input
             type="number"
             data-testid="input-correct-points"

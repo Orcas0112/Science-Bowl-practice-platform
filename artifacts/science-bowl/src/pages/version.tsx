@@ -21,7 +21,12 @@ export default function VersionPage() {
         <dt className="text-muted-foreground">Questions</dt>
         <dd>DOE National Science Bowl, Middle School Sets 11–16</dd>
         <dt className="text-muted-foreground">Speech</dt>
-        <dd>Browser speech synthesis</dd>
+        <dd>Kokoro neural voice (Apache 2.0), AI-generated, running on this app</dd>
+        <dt className="text-muted-foreground">Medal art</dt>
+        <dd>
+          Includes icons by Lorc, Delapouite and contributors at <a className="underline" href="https://game-icons.net">game-icons.net</a>,{" "}
+          <a className="underline" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, combined and recoloured
+        </dd>
         <dt className="text-muted-foreground">Storage</dt>
         <dd>Player ID on this device</dd>
       </dl>
