@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Science Bowl Arena"
+description = "Unofficial Science Bowl practice platform built on DOE Middle School Regional Sets 11-16: voice moderator, buzzing, official toss-up and bonus scoring, computer opponents, achievements and performance tracking."
+version = "1.0.0"
+id = "artifacts/science-bowl"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25008
+
+[services.development]
+run = "pnpm --filter @workspace/science-bowl run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/science-bowl", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/science-bowl/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25008"
+BASE_PATH = "/"

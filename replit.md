@@ -1,6 +1,6 @@
-# [Project name]
+# Science Bowl Arena
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Unofficial Science Bowl practice on DOE Middle School Regional Sets 11-16: voice moderator, buzzing, official-style scoring, computer players, 150 achievements.
 
 ## Run & Operate
 
@@ -22,19 +22,24 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- Frontend `artifacts/science-bowl`; rules engine, achievements and tests `artifacts/api-server/src/game`
+- Question bank `artifacts/api-server/data` (generated; rebuild with `python3 scripts/question-import/import.py` from `attached_assets/bank`, needs tesseract)
+- Tests: `pnpm --filter @workspace/api-server test`
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Answer keys and hidden achievement rules stay server-side; the client only gets what it may show
+- The printed question crop is the authoritative wording; OCR text is used only for speech and search
+- No accounts: a random player id kept in the browser identifies the profile
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+Practice and competition modes, question bank, daily challenge, achievements, performance. Not yet built: online multiplayer, substitutions, formal challenges, host dashboard as a separate screen.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Use the user's question collection and their 150-achievement list; never substitute generated questions or silently change requirements
+- No AI-generated images; no paid voice services without permission
 
 ## Gotchas
 

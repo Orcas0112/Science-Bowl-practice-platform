@@ -1,36 +1,2060 @@
-openapi: 3.1.0
-info:
-  # Do not change the title, if the title changes, the import paths will be broken
-  title: Api
-  version: 0.1.0
-  description: API specification
-servers:
-  - url: /api
-    description: Base API path
-tags:
-  - name: health
-    description: Health operations
-paths:
-  /healthz:
-    get:
-      operationId: healthCheck
-      tags: [health]
-      summary: Health check
-      description: Returns server health status
-      responses:
-        "200":
-          description: Healthy
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/HealthStatus"
-components:
-  schemas:
-    HealthStatus:
-      type: object
-      properties:
-        status:
-          type: string
-      required:
-        - status
-
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Api",
+  "version": "0.1.0",
+  "description": "API specification"
+ },
+ "servers": [
+  {
+   "url": "/api",
+   "description": "Base API path"
+  }
+ ],
+ "paths": {
+  "/healthz": {
+   "get": {
+    "operationId": "healthCheck",
+    "tags": [
+     "health"
+    ],
+    "summary": "healthCheck",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HealthStatus"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/bank/summary": {
+   "get": {
+    "operationId": "getBankSummary",
+    "tags": [
+     "bank"
+    ],
+    "summary": "getBankSummary",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BankSummary"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/questions": {
+   "get": {
+    "operationId": "listQuestions",
+    "tags": [
+     "bank"
+    ],
+    "summary": "listQuestions",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/QuestionPage"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "subject",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "subtopic",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "set",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "round",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "kind",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "tossup",
+        "bonus"
+       ]
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "mc",
+        "short"
+       ]
+      }
+     },
+     {
+      "name": "search",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ]
+   }
+  },
+  "/questions/{questionId}": {
+   "get": {
+    "operationId": "getQuestion",
+    "tags": [
+     "bank"
+    ],
+    "summary": "getQuestion",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/QuestionDetail"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "questionId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/players": {
+   "post": {
+    "operationId": "createPlayer",
+    "tags": [
+     "players"
+    ],
+    "summary": "createPlayer",
+    "responses": {
+     "201": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Player"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PlayerInput"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/players/{playerId}": {
+   "get": {
+    "operationId": "getPlayer",
+    "tags": [
+     "players"
+    ],
+    "summary": "getPlayer",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Player"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "playerId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   },
+   "patch": {
+    "operationId": "updatePlayer",
+    "tags": [
+     "players"
+    ],
+    "summary": "updatePlayer",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Player"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "playerId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PlayerUpdate"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/players/{playerId}/stats": {
+   "get": {
+    "operationId": "getPlayerStats",
+    "tags": [
+     "players"
+    ],
+    "summary": "getPlayerStats",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Stats"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "playerId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/players/{playerId}/achievements": {
+   "get": {
+    "operationId": "listAchievements",
+    "tags": [
+     "achievements"
+    ],
+    "summary": "listAchievements",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Achievement"
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "playerId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/players/{playerId}/events": {
+   "post": {
+    "operationId": "recordProfileEvent",
+    "tags": [
+     "achievements"
+    ],
+    "summary": "recordProfileEvent",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProfileEventResult"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "playerId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProfileEventInput"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/players/{playerId}/daily": {
+   "get": {
+    "operationId": "getDaily",
+    "tags": [
+     "daily"
+    ],
+    "summary": "getDaily",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DailyInfo"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "playerId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/matches": {
+   "post": {
+    "operationId": "createMatch",
+    "tags": [
+     "matches"
+    ],
+    "summary": "createMatch",
+    "responses": {
+     "201": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MatchState"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MatchInput"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/matches/{matchId}": {
+   "get": {
+    "operationId": "getMatch",
+    "tags": [
+     "matches"
+    ],
+    "summary": "getMatch",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MatchState"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "matchId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/matches/{matchId}/actions": {
+   "post": {
+    "operationId": "matchAction",
+    "tags": [
+     "matches"
+    ],
+    "summary": "matchAction",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MatchState"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "matchId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MatchAction"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "HealthStatus": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "status"
+    ]
+   },
+   "Error": {
+    "type": "object",
+    "properties": {
+     "error": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "error"
+    ]
+   },
+   "CountItem": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "count": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "name",
+     "count"
+    ]
+   },
+   "TopicInfo": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "count": {
+      "type": "integer"
+     },
+     "subtopics": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CountItem"
+      }
+     }
+    },
+    "required": [
+     "name",
+     "count",
+     "subtopics"
+    ]
+   },
+   "SubjectInfo": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "count": {
+      "type": "integer"
+     },
+     "tossups": {
+      "type": "integer"
+     },
+     "bonuses": {
+      "type": "integer"
+     },
+     "topics": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/TopicInfo"
+      }
+     }
+    },
+    "required": [
+     "name",
+     "count",
+     "tossups",
+     "bonuses",
+     "topics"
+    ]
+   },
+   "BankSummary": {
+    "type": "object",
+    "properties": {
+     "total": {
+      "type": "integer"
+     },
+     "subjects": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/SubjectInfo"
+      }
+     },
+     "sets": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      }
+     },
+     "rounds": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      }
+     },
+     "cautionCount": {
+      "type": "integer"
+     },
+     "importIssues": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CountItem"
+      }
+     }
+    },
+    "required": [
+     "total",
+     "subjects",
+     "sets",
+     "rounds",
+     "cautionCount",
+     "importIssues"
+    ]
+   },
+   "QuestionSummary": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "subject": {
+      "type": "string"
+     },
+     "topic": {
+      "type": "string"
+     },
+     "subtopic": {
+      "type": "string"
+     },
+     "set": {
+      "type": "integer"
+     },
+     "round": {
+      "type": "integer"
+     },
+     "number": {
+      "type": "integer"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "tossup",
+       "bonus"
+      ]
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "mc",
+       "short"
+      ]
+     },
+     "caution": {
+      "type": "boolean"
+     },
+     "preview": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "subject",
+     "topic",
+     "subtopic",
+     "set",
+     "round",
+     "number",
+     "kind",
+     "format",
+     "caution",
+     "preview"
+    ]
+   },
+   "QuestionPage": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/QuestionSummary"
+      }
+     },
+     "total": {
+      "type": "integer"
+     },
+     "page": {
+      "type": "integer"
+     },
+     "pageSize": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "items",
+     "total",
+     "page",
+     "pageSize"
+    ]
+   },
+   "QuestionDetail": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "subject": {
+      "type": "string"
+     },
+     "topic": {
+      "type": "string"
+     },
+     "subtopic": {
+      "type": "string"
+     },
+     "set": {
+      "type": "integer"
+     },
+     "round": {
+      "type": "integer"
+     },
+     "number": {
+      "type": "integer"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "tossup",
+       "bonus"
+      ]
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "mc",
+       "short"
+      ]
+     },
+     "caution": {
+      "type": "boolean"
+     },
+     "text": {
+      "type": "string"
+     },
+     "imageUrl": {
+      "type": "string"
+     },
+     "answer": {
+      "type": "string"
+     },
+     "validatedAnswer": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "explanation": {
+      "type": "string"
+     },
+     "note": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "status": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "pairId": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "subject",
+     "topic",
+     "subtopic",
+     "set",
+     "round",
+     "number",
+     "kind",
+     "format",
+     "caution",
+     "text",
+     "imageUrl",
+     "answer",
+     "validatedAnswer",
+     "explanation",
+     "note",
+     "status",
+     "source",
+     "pairId"
+    ]
+   },
+   "PlayerInput": {
+    "type": "object",
+    "properties": {
+     "nickname": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24
+     },
+     "initials": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3
+     }
+    },
+    "required": [
+     "nickname",
+     "initials"
+    ]
+   },
+   "PlayerUpdate": {
+    "type": "object",
+    "properties": {
+     "nickname": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24
+     },
+     "initials": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3
+     },
+     "color": {
+      "type": "string"
+     },
+     "pinnedAchievements": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": []
+   },
+   "Player": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "nickname": {
+      "type": "string"
+     },
+     "initials": {
+      "type": "string"
+     },
+     "color": {
+      "type": "string"
+     },
+     "pinnedAchievements": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "level": {
+      "type": "integer"
+     },
+     "xp": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "id",
+     "nickname",
+     "initials",
+     "color",
+     "pinnedAchievements",
+     "level",
+     "xp"
+    ]
+   },
+   "SubjectWeight": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "percent": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "name",
+     "percent"
+    ]
+   },
+   "SeatInput": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "enum": [
+       "A-C",
+       "A-1",
+       "A-2",
+       "A-3",
+       "B-C",
+       "B-1",
+       "B-2",
+       "B-3"
+      ]
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "human",
+       "computer"
+      ]
+     },
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "type",
+     "name"
+    ]
+   },
+   "MatchConfig": {
+    "type": "object",
+    "properties": {
+     "mode": {
+      "type": "string",
+      "enum": [
+       "quick",
+       "solo",
+       "computer",
+       "regional",
+       "national",
+       "tossups",
+       "bonuses",
+       "custom",
+       "review",
+       "daily"
+      ]
+     },
+     "subjects": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/SubjectWeight"
+      }
+     },
+     "subtopics": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "sets": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      }
+     },
+     "rounds": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      }
+     },
+     "formats": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "mc",
+        "short"
+       ]
+      }
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "any",
+       "unseen",
+       "missed",
+       "unanswered"
+      ]
+     },
+     "questionCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+     },
+     "presentation": {
+      "type": "string",
+      "enum": [
+       "voice",
+       "text",
+       "both"
+      ]
+     },
+     "answerMethod": {
+      "type": "string",
+      "enum": [
+       "typed",
+       "spoken",
+       "judge"
+      ]
+     },
+     "difficulty": {
+      "type": "string",
+      "enum": [
+       "rookie",
+       "varsity",
+       "champion"
+      ]
+     },
+     "seats": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/SeatInput"
+      }
+     },
+     "teamAName": {
+      "type": "string"
+     },
+     "teamBName": {
+      "type": "string"
+     },
+     "answerSeconds": {
+      "type": "integer"
+     },
+     "audioEnabled": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "mode",
+     "presentation",
+     "answerMethod"
+    ]
+   },
+   "MatchInput": {
+    "type": "object",
+    "properties": {
+     "playerId": {
+      "type": "string"
+     },
+     "config": {
+      "$ref": "#/components/schemas/MatchConfig"
+     }
+    },
+    "required": [
+     "playerId",
+     "config"
+    ]
+   },
+   "Seat": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "team": {
+      "type": "string",
+      "enum": [
+       "A",
+       "B"
+      ]
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "human",
+       "computer"
+      ]
+     },
+     "name": {
+      "type": "string"
+     },
+     "tossupsCorrect": {
+      "type": "integer"
+     },
+     "points": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "code",
+     "team",
+     "type",
+     "name",
+     "tossupsCorrect",
+     "points"
+    ]
+   },
+   "CurrentQuestion": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "tossup",
+       "bonus"
+      ]
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "mc",
+       "short"
+      ]
+     },
+     "subject": {
+      "type": "string"
+     },
+     "speechText": {
+      "type": "string"
+     },
+     "imageUrl": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "kind",
+     "format",
+     "subject",
+     "speechText",
+     "imageUrl"
+    ]
+   },
+   "BotBuzz": {
+    "type": "object",
+    "properties": {
+     "seat": {
+      "type": "string"
+     },
+     "atFraction": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "afterReadMs": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "seat",
+     "atFraction",
+     "afterReadMs"
+    ]
+   },
+   "Result": {
+    "type": "object",
+    "properties": {
+     "questionId": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "tossup",
+       "bonus"
+      ]
+     },
+     "correct": {
+      "type": "boolean"
+     },
+     "seat": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "points": {
+      "type": "integer"
+     },
+     "pointsTeam": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "message": {
+      "type": "string"
+     },
+     "answerGiven": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "correctAnswer": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "explanation": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "note": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "questionId",
+     "kind",
+     "correct",
+     "seat",
+     "points",
+     "pointsTeam",
+     "message",
+     "answerGiven",
+     "correctAnswer",
+     "explanation",
+     "note"
+    ]
+   },
+   "UnlockNotice": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "tier": {
+      "type": "string"
+     },
+     "icon": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "title",
+     "description",
+     "tier",
+     "icon"
+    ]
+   },
+   "LogEntry": {
+    "type": "object",
+    "properties": {
+     "at": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "at",
+     "text"
+    ]
+   },
+   "Moment": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "detail": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "title",
+     "detail",
+     "date"
+    ]
+   },
+   "MatchState": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "version": {
+      "type": "integer"
+     },
+     "config": {
+      "$ref": "#/components/schemas/MatchConfig"
+     },
+     "phase": {
+      "type": "string",
+      "enum": [
+       "ready",
+       "tossup",
+       "recognized",
+       "judging",
+       "bonus",
+       "result",
+       "halftime",
+       "finished"
+      ]
+     },
+     "teamNames": {
+      "type": "object",
+      "properties": {
+       "A": {
+        "type": "string"
+       },
+       "B": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "A",
+       "B"
+      ]
+     },
+     "scores": {
+      "type": "object",
+      "properties": {
+       "A": {
+        "type": "integer"
+       },
+       "B": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "A",
+       "B"
+      ]
+     },
+     "seats": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Seat"
+      }
+     },
+     "questionNumber": {
+      "type": "integer"
+     },
+     "totalQuestions": {
+      "type": "integer"
+     },
+     "half": {
+      "type": "integer"
+     },
+     "clockMs": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "tiebreaker": {
+      "type": "boolean"
+     },
+     "question": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/CurrentQuestion"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "eligibleTeams": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "recognizedSeat": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "bonusTeam": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "restartReading": {
+      "type": "boolean"
+     },
+     "botBuzzes": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/BotBuzz"
+      }
+     },
+     "botWillAnswer": {
+      "type": "boolean"
+     },
+     "announcement": {
+      "type": "string"
+     },
+     "pendingAnswer": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "officialAnswer": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "lastResult": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Result"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "winner": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "newAchievements": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/UnlockNotice"
+      }
+     },
+     "moments": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Moment"
+      }
+     },
+     "log": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/LogEntry"
+      }
+     }
+    },
+    "required": [
+     "id",
+     "version",
+     "config",
+     "phase",
+     "teamNames",
+     "scores",
+     "seats",
+     "questionNumber",
+     "totalQuestions",
+     "half",
+     "clockMs",
+     "tiebreaker",
+     "question",
+     "eligibleTeams",
+     "recognizedSeat",
+     "bonusTeam",
+     "restartReading",
+     "botBuzzes",
+     "botWillAnswer",
+     "announcement",
+     "pendingAnswer",
+     "officialAnswer",
+     "lastResult",
+     "winner",
+     "newAchievements",
+     "moments",
+     "log"
+    ]
+   },
+   "MatchAction": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "enum": [
+       "start_reading",
+       "reading_finished",
+       "buzz",
+       "blurt",
+       "violation",
+       "answer",
+       "bot_answer",
+       "timeout",
+       "judge",
+       "next",
+       "correct_score",
+       "skip_question",
+       "end"
+      ]
+     },
+     "seat": {
+      "type": "string"
+     },
+     "answer": {
+      "type": "string"
+     },
+     "readFraction": {
+      "type": "number"
+     },
+     "msAfterRead": {
+      "type": "integer"
+     },
+     "remainingMs": {
+      "type": "integer"
+     },
+     "correct": {
+      "type": "boolean"
+     },
+     "team": {
+      "type": "string",
+      "enum": [
+       "A",
+       "B"
+      ]
+     },
+     "points": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "type"
+    ]
+   },
+   "Achievement": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "hidden",
+       "skill",
+       "mastery",
+       "team",
+       "exploration",
+       "legendary"
+      ]
+     },
+     "hidden": {
+      "type": "boolean"
+     },
+     "unlocked": {
+      "type": "boolean"
+     },
+     "title": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "hint": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "tier": {
+      "type": "string"
+     },
+     "icon": {
+      "type": "string"
+     },
+     "progress": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "target": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "unlockedAt": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "timesEarned": {
+      "type": "integer"
+     },
+     "rarityPercent": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "unavailableReason": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "category",
+     "hidden",
+     "unlocked",
+     "title",
+     "description",
+     "hint",
+     "tier",
+     "icon",
+     "progress",
+     "target",
+     "unlockedAt",
+     "timesEarned",
+     "rarityPercent",
+     "unavailableReason"
+    ]
+   },
+   "Accuracy": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "attempts": {
+      "type": "integer"
+     },
+     "correct": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "name",
+     "attempts",
+     "correct"
+    ]
+   },
+   "MatchSummary": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string"
+     },
+     "mode": {
+      "type": "string"
+     },
+     "scoreA": {
+      "type": "integer"
+     },
+     "scoreB": {
+      "type": "integer"
+     },
+     "result": {
+      "type": "string"
+     },
+     "finished": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "id",
+     "date",
+     "mode",
+     "scoreA",
+     "scoreB",
+     "result",
+     "finished"
+    ]
+   },
+   "Stats": {
+    "type": "object",
+    "properties": {
+     "attempts": {
+      "type": "integer"
+     },
+     "correct": {
+      "type": "integer"
+     },
+     "mastered": {
+      "type": "integer"
+     },
+     "missedCount": {
+      "type": "integer"
+     },
+     "tossup": {
+      "$ref": "#/components/schemas/Accuracy"
+     },
+     "bonus": {
+      "$ref": "#/components/schemas/Accuracy"
+     },
+     "interrupts": {
+      "$ref": "#/components/schemas/Accuracy"
+     },
+     "avgBuzzMs": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "bySubject": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Accuracy"
+      }
+     },
+     "bySubtopic": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Accuracy"
+      }
+     },
+     "byDay": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Accuracy"
+      }
+     },
+     "weakSubtopics": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Accuracy"
+      }
+     },
+     "wins": {
+      "type": "integer"
+     },
+     "losses": {
+      "type": "integer"
+     },
+     "recentMatches": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/MatchSummary"
+      }
+     },
+     "moments": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Moment"
+      }
+     }
+    },
+    "required": [
+     "attempts",
+     "correct",
+     "mastered",
+     "missedCount",
+     "tossup",
+     "bonus",
+     "interrupts",
+     "avgBuzzMs",
+     "bySubject",
+     "bySubtopic",
+     "byDay",
+     "weakSubtopics",
+     "wins",
+     "losses",
+     "recentMatches",
+     "moments"
+    ]
+   },
+   "DailyInfo": {
+    "type": "object",
+    "properties": {
+     "date": {
+      "type": "string"
+     },
+     "questionCount": {
+      "type": "integer"
+     },
+     "completed": {
+      "type": "boolean"
+     },
+     "score": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "correct": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "history": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/MatchSummary"
+      }
+     }
+    },
+    "required": [
+     "date",
+     "questionCount",
+     "completed",
+     "score",
+     "correct",
+     "history"
+    ]
+   },
+   "ProfileEventInput": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "enum": [
+       "dark_mode",
+       "voice_used",
+       "calibrated",
+       "version_page",
+       "secret_found",
+       "bank_explored"
+      ]
+     },
+     "value": {
+      "type": "string"
+     },
+     "total": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "type"
+    ]
+   },
+   "ProfileEventResult": {
+    "type": "object",
+    "properties": {
+     "newAchievements": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/UnlockNotice"
+      }
+     }
+    },
+    "required": [
+     "newAchievements"
+    ]
+   }
+  }
+ }
+}

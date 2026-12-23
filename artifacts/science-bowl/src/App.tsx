@@ -1,0 +1,73 @@
+import { type ReactNode } from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ErrorBoundary } from '@/components/error-boundary';
+import { Toaster } from '@/components/ui/toaster';
+import { TooltipProvider } from '@/components/ui/tooltip';
+import NotFound from '@/pages/not-found';
+import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
+import { PlayerProvider } from '@/lib/player';
+import { Shell } from '@/components/shell';
+import { applyTheme, getPrefs } from '@/lib/prefs';
+import PlayPage from '@/pages/play';
+import ArenaPage from '@/pages/arena';
+import BankPage from '@/pages/bank';
+import DailyPage from '@/pages/daily';
+import AchievementsPage from '@/pages/achievements';
+import PerformancePage from '@/pages/performance';
+import SettingsPage from '@/pages/settings';
+import VersionPage from '@/pages/version';
+
+applyTheme(getPrefs().theme);
+
+const queryClient = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false } } });
+
+function Router() {
+  const [loc] = useLocation();
+  if (loc.startsWith('/arena/')) {
+    return (
+      <RoutedErrorBoundary>
+        <Switch>
+          <Route path="/arena/:matchId" component={ArenaPage} />
+        </Switch>
+      </RoutedErrorBoundary>
+    );
+  }
+  return (
+    <Shell>
+      <RoutedErrorBoundary>
+        <Switch>
+          <Route path="/" component={PlayPage} />
+          <Route path="/bank" component={BankPage} />
+          <Route path="/daily" component={DailyPage} />
+          <Route path="/achievements" component={AchievementsPage} />
+          <Route path="/performance" component={PerformancePage} />
+          <Route path="/settings" component={SettingsPage} />
+          <Route path="/version" component={VersionPage} />
+          <Route component={NotFound} />
+        </Switch>
+      </RoutedErrorBoundary>
+    </Shell>
+  );
+}
+
+function RoutedErrorBoundary({ children }: { children: ReactNode }) {
+  const [location] = useLocation();
+  return <ErrorBoundary resetKey={location}>{children}</ErrorBoundary>;
+}
+
+function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+          <PlayerProvider>
+            <Router />
+          </PlayerProvider>
+        </WouterRouter>
+        <Toaster />
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+}
+
+export default App;

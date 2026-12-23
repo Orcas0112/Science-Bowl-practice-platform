@@ -1,0 +1,268 @@
+import { randomUUID } from "node:crypto";
+import path from "node:path";
+import { Router, type IRouter } from "express";
+import { and, asc, eq, sql } from "drizzle-orm";
+import { db, matchesTable, playersTable, unlocksTable } from "@workspace/db";
+import { CreateMatchBody, CreatePlayerBody, MatchActionBody, RecordProfileEventBody, UpdatePlayerBody } from "@workspace/api-zod";
+import { byId, questions, SUBJECTS } from "../game/bank";
+import { buildQueue, rng, type History } from "../game/select";
+import { apply, loadQuestion, RuleError } from "../game/engine";
+import { view } from "../game/view";
+import { ACHIEVEMENTS, localDay, newlyUnlocked, type Facts, type MatchRecord } from "../game/achievements";
+import { achievementList, stats, summary, momentsFor } from "../game/stats";
+import type { MatchConfig, MatchState, Seat } from "../game/types";
+
+const router: IRouter = Router();
+type Player = typeof playersTable.$inferSelect;
+type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
+
+class HttpError extends Error {
+  constructor(public status: number, message: string) { super(message); }
+}
+
+async function findPlayer(id: string, conn: typeof db | Tx = db): Promise<Player> {
+  const [p] = await conn.select().from(playersTable).where(eq(playersTable.id, id));
+  if (!p) throw new HttpError(404, "Player not found");
+  return p;
+}
+const states = async (playerId: string, conn: typeof db | Tx = db): Promise<MatchState[]> =>
+  (await conn.select().from(matchesTable).where(eq(matchesTable.playerId, playerId)).orderBy(asc(matchesTable.createdAt))).map((r) => r.state as MatchState);
+
+export const toRecord = (s: MatchState): MatchRecord => ({
+  id: s.id, config: s.config, date: localDay(s.createdAt), finished: s.phase === "finished", scores: s.scores,
+  winner: s.winner, events: s.events, seats: s.seats, violations: s.violations, corrections: s.corrections,
+});
+
+function history(all: MatchState[]): History {
+  const h: History = { seen: new Set(), missed: new Set(), answered: new Set() };
+  for (const s of all)
+    for (const e of s.events) {
+      h.seen.add(e.qid);
+      if (e.seat !== "A-C") continue;
+      h.answered.add(e.qid);
+      if (e.correct) h.missed.delete(e.qid);
+      else h.missed.add(e.qid);
+    }
+  return h;
+}
+
+/** Evaluates the catalog against recorded events and stores anything new. */
+async function award(tx: Tx, player: Player, all: MatchState[]) {
+  const rows = await tx.select().from(unlocksTable).where(eq(unlocksTable.playerId, player.id));
+  const found = newlyUnlocked({ matches: all.map(toRecord), facts: player.facts as Facts, unlocked: new Set(rows.map((r) => r.achievementId)) });
+  if (found.length) await tx.insert(unlocksTable).values(found.map((a) => ({ playerId: player.id, achievementId: a.id }))).onConflictDoNothing();
+  return found.map((a) => ({ id: a.id, title: a.title, description: a.description, tier: a.tier, icon: a.icon }));
+}
+
+async function playerView(p: Player) {
+  const correct = new Set((await states(p.id)).flatMap((s) => s.events.filter((e) => e.seat === "A-C" && e.correct).map((e) => e.qid)));
+  const xp = correct.size * 10;
+  return { id: p.id, nickname: p.nickname, initials: p.initials, color: p.color, pinnedAchievements: p.pinned, xp, level: 1 + Math.floor(Math.sqrt(xp / 100)) };
+}
+
+// ---------------------------------------------------------------- question bank
+const count = <T>(items: T[], key: (t: T) => string) => {
+  const m = new Map<string, number>();
+  for (const i of items) m.set(key(i), (m.get(key(i)) ?? 0) + 1);
+  return [...m].map(([name, count]) => ({ name, count }));
+};
+
+router.get("/bank/summary", (_req, res) => {
+  res.json({
+    total: questions.length,
+    subjects: SUBJECTS.map((name) => {
+      const own = questions.filter((q) => q.subject === name);
+      return {
+        name, count: own.length, tossups: own.filter((q) => q.kind === "tossup").length, bonuses: own.filter((q) => q.kind === "bonus").length,
+        topics: count(own, (q) => q.topic).map((t) => ({ ...t, subtopics: count(own.filter((q) => q.topic === t.name), (q) => q.subtopic) })),
+      };
+    }),
+    sets: [...new Set(questions.map((q) => q.set))].sort((a, b) => a - b),
+    rounds: [...new Set(questions.map((q) => q.round))].sort((a, b) => a - b),
+    cautionCount: questions.filter((q) => q.caution).length,
+    importIssues: [
+      { name: "Voice reading may be inaccurate (low text-recognition confidence)", count: questions.filter((q) => q.ocrConfidence < 85).length },
+      { name: "On the caution list", count: questions.filter((q) => q.caution).length },
+    ],
+  });
+});
+
+router.get("/questions", (req, res) => {
+  const f = req.query as Record<string, string | undefined>;
+  const search = f.search?.toLowerCase();
+  const found = questions.filter((q) =>
+    (!f.subject || q.subject === f.subject) && (!f.subtopic || q.subtopic === f.subtopic) && (!f.set || q.set === Number(f.set)) &&
+    (!f.round || q.round === Number(f.round)) && (!f.kind || q.kind === f.kind) && (!f.format || q.format === f.format) &&
+    (!search || q.id.toLowerCase().includes(search) || q.speech.toLowerCase().includes(search)));
+  const page = Math.max(1, Math.floor(Number(f.page)) || 1), pageSize = 40;
+  res.json({
+    total: found.length, page, pageSize,
+    items: found.slice((page - 1) * pageSize, page * pageSize).map((q) => ({
+      id: q.id, subject: q.subject, topic: q.topic, subtopic: q.subtopic, set: q.set, round: q.round, number: q.number,
+      kind: q.kind, format: q.format, caution: q.caution, preview: q.speech.replace(/\s+/g, " ").slice(0, 150),
+    })),
+  });
+});
+
+router.get("/questions/:questionId", (req, res) => {
+  const q = byId.get(req.params.questionId);
+  if (!q) throw new HttpError(404, "Question not found");
+  res.json({ ...q, text: q.speech, imageUrl: `/api/question-images/${q.id}.png` });
+});
+
+router.get("/question-images/:file", (req, res) => {
+  const id = req.params.file.replace(/\.png$/, "");
+  if (!byId.has(id)) throw new HttpError(404, "Image not found");
+  res.sendFile(path.resolve(__dirname, "../data/images", `${id}.png`), { maxAge: "1d" });
+});
+
+// ---------------------------------------------------------------- players
+router.post("/players", async (req, res) => {
+  const body = CreatePlayerBody.parse(req.body);
+  const [p] = await db.insert(playersTable).values({ id: randomUUID(), nickname: body.nickname, initials: body.initials.toUpperCase() }).returning();
+  res.status(201).json(await playerView(p!));
+});
+router.get("/players/:playerId", async (req, res) => {
+  res.json(await playerView(await findPlayer(req.params.playerId)));
+});
+router.patch("/players/:playerId", async (req, res) => {
+  const body = UpdatePlayerBody.parse(req.body);
+  const p = await findPlayer(req.params.playerId);
+  const facts = { ...(p.facts as Facts) };
+  if (body.nickname && body.nickname !== p.nickname) facts.nicknameChanges = (facts.nicknameChanges ?? 0) + 1;
+  const [next] = await db.update(playersTable).set({
+    nickname: body.nickname ?? p.nickname, initials: body.initials?.toUpperCase() ?? p.initials,
+    color: body.color ?? p.color, pinned: body.pinnedAchievements?.slice(0, 6) ?? p.pinned, facts: { ...facts },
+  }).where(eq(playersTable.id, p.id)).returning();
+  await db.transaction(async (tx) => award(tx, next!, await states(p.id, tx)));
+  res.json(await playerView(next!));
+});
+router.get("/players/:playerId/stats", async (req, res) => {
+  const p = await findPlayer(req.params.playerId);
+  res.json(stats(await states(p.id)));
+});
+router.get("/players/:playerId/achievements", async (req, res) => {
+  const p = await findPlayer(req.params.playerId);
+  const unlocks = await db.select().from(unlocksTable).where(eq(unlocksTable.playerId, p.id));
+  const holders = await db.select({ id: unlocksTable.achievementId, n: sql<number>`count(*)::int` }).from(unlocksTable).groupBy(unlocksTable.achievementId);
+  const [{ n: players }] = (await db.select({ n: sql<number>`count(distinct ${matchesTable.playerId})::int` }).from(matchesTable).where(eq(matchesTable.finished, true))) as [{ n: number }];
+  res.json(achievementList({ matches: (await states(p.id)).map(toRecord), facts: p.facts as Facts, unlocked: new Set(unlocks.map((u) => u.achievementId)) }, unlocks, holders, players));
+});
+router.post("/players/:playerId/events", async (req, res) => {
+  const body = RecordProfileEventBody.parse(req.body);
+  const newAchievements = await db.transaction(async (tx) => {
+    const [p] = await tx.select().from(playersTable).where(eq(playersTable.id, req.params.playerId)).for("update");
+    if (!p) throw new HttpError(404, "Player not found");
+    const facts: Facts = { ...(p.facts as Facts) };
+    const addTo = (list: string[] | undefined, v: string | undefined) => (v ? [...new Set([...(list ?? []), v])].slice(0, 100) : (list ?? []));
+    if (body.type === "dark_mode") facts.darkMode = true;
+    if (body.type === "calibrated") facts.calibrated = true;
+    if (body.type === "version_page") facts.versionPage = true;
+    if (body.type === "secret_found") facts.secretFound = true;
+    if (body.type === "voice_used") { facts.voices = addTo(facts.voices, body.value); facts.voiceTotal = body.total ?? facts.voiceTotal; }
+    if (body.type === "bank_explored" && SUBJECTS.includes(body.value ?? "")) facts.categories = addTo(facts.categories, body.value);
+    await tx.update(playersTable).set({ facts: { ...facts } }).where(eq(playersTable.id, p.id));
+    return award(tx, { ...p, facts: { ...facts } }, await states(p.id, tx));
+  });
+  res.json({ newAchievements });
+});
+router.get("/players/:playerId/daily", async (req, res) => {
+  const p = await findPlayer(req.params.playerId);
+  const date = localDay(Date.now());
+  const daily = (await states(p.id)).filter((s) => s.config.mode === "daily");
+  const first = daily.find((s) => localDay(s.createdAt) === date && s.phase === "finished");
+  res.json({
+    date, questionCount: 10, completed: !!first, score: first?.scores.A ?? null,
+    correct: first ? first.events.filter((e) => e.correct && e.seat === "A-C").length : null,
+    history: daily.reverse().slice(0, 30).map(summary),
+  });
+});
+
+// ---------------------------------------------------------------- matches
+function seatsFor(config: MatchConfig, player: Player): Seat[] {
+  const solo = ["solo", "quick", "review", "daily", "tossups", "bonuses"].includes(config.mode);
+  let input = config.seats ?? [];
+  if (config.mode === "daily") input = [];
+  if (!input.length && !solo)
+    input = [{ code: "A-C", type: "human", name: player.nickname }, ...["A-1", "A-2", "A-3", "B-C", "B-1", "B-2", "B-3"].map((code) => ({ code, type: "computer" as const, name: `Computer ${code}` }))];
+  const byCode = new Map(input.map((s) => [s.code, s]));
+  byCode.set("A-C", { code: "A-C", type: "human", name: byCode.get("A-C")?.name || player.nickname });
+  return [...byCode.values()].map((s) => ({ code: s.code, team: s.code[0] as "A" | "B", type: s.type, name: s.name.slice(0, 24) || s.code }))
+    .sort((a, b) => a.team.localeCompare(b.team) || "C123".indexOf(a.code.slice(2)) - "C123".indexOf(b.code.slice(2)));
+}
+
+router.post("/matches", async (req, res) => {
+  const body = CreateMatchBody.parse(req.body);
+  const player = await findPlayer(body.playerId);
+  const config = body.config as MatchConfig;
+  if (config.mode === "daily") Object.assign(config, { difficulty: "varsity" });
+  const id = randomUUID(), now = Date.now();
+  const halfMs = config.mode === "regional" ? 8 * 60_000 : config.mode === "national" ? 10 * 60_000 : null;
+  const wanted = halfMs ? 60 : config.mode === "daily" ? 10 : (config.questionCount ?? (config.mode === "quick" ? 10 : 20));
+  const past = history(await states(player.id));
+  const queue = buildQueue(config, past, config.mode === "daily" ? `daily-${localDay(now)}` : id, wanted);
+  if (!queue.length) throw new HttpError(400, "No questions match these filters.");
+  const s: MatchState = {
+    id, version: 1, playerId: player.id, createdAt: new Date(now).toISOString(), config, phase: "ready",
+    seats: seatsFor(config, player), scores: { A: 0, B: 0 }, teamNames: { A: config.teamAName?.slice(0, 30) || "Team A", B: config.teamBName?.slice(0, 30) || "Team B" },
+    queue, index: 0, current: "tossup", locked: [], recognized: null, bonusTeam: null, readingStarted: false, readingDone: false,
+    restartReading: false, buzz: null, buzzedTeams: [], half: 1, halfMs, clockStartedAt: null, tiebreakStart: null, bots: {},
+    pending: null, lastResult: null, announcement: "", events: [], log: [], newAchievements: [], unlockedThisMatch: [],
+    corrections: 0, violations: 0, winner: null, finishedAt: null, moments: [],
+  };
+  const bonusOnly = queue[0]![0] === null;
+  loadQuestion(s, bonusOnly ? "bonus" : "tossup", now, rng(`${id}-0`));
+  if (bonusOnly) { s.bonusTeam = "A"; s.recognized = "A-C"; }
+  await db.insert(matchesTable).values({ id, playerId: player.id, state: s });
+  res.status(201).json(view(s));
+});
+
+router.get("/matches/:matchId", async (req, res) => {
+  const [row] = await db.select().from(matchesTable).where(eq(matchesTable.id, req.params.matchId));
+  if (!row) throw new HttpError(404, "Match not found");
+  res.json(view(row.state as MatchState));
+});
+
+router.post("/matches/:matchId/actions", async (req, res) => {
+  const action = MatchActionBody.parse(req.body);
+  const state = await db.transaction(async (tx) => {
+    // The row lock makes the first buzz to arrive win; later ones see the new state and are refused.
+    const [row] = await tx.select().from(matchesTable).where(eq(matchesTable.id, req.params.matchId)).for("update");
+    if (!row) throw new HttpError(404, "Match not found");
+    const s = row.state as MatchState;
+    const now = Date.now(), random = rng(`${s.id}-${s.version}`);
+    const events = s.events.length;
+    apply(s, action, now, random, () => {
+      const used = new Set(s.queue.flat());
+      return buildQueue({ ...s.config, questionCount: 100 }, history([s]), `${s.id}-tie-${s.index}`, 100)
+        .filter(([t]) => t && !used.has(t)).slice(0, 5).map(([t]) => [t!, null] as [string, null]);
+    });
+    s.version++;
+    const finished = s.phase === "finished";
+    if (finished) s.moments = momentsFor(s);
+    await tx.update(matchesTable).set({ state: s, finished }).where(eq(matchesTable.id, s.id));
+    if (s.events.length > events || finished) {
+      const player = await findPlayer(s.playerId, tx);
+      const found = await award(tx, player, await states(player.id, tx));
+      const earlier = s.unlockedThisMatch;
+      s.unlockedThisMatch = [...earlier, ...found.map((f) => f.id)];
+      // The results screen repeats everything earned during the match.
+      s.newAchievements = finished
+        ? ACHIEVEMENTS.filter((a) => s.unlockedThisMatch.includes(a.id)).map((a) => ({ id: a.id, title: a.title, description: a.description, tier: a.tier, icon: a.icon }))
+        : found;
+      await tx.update(matchesTable).set({ state: s }).where(and(eq(matchesTable.id, s.id)));
+    }
+    return s;
+  });
+  res.json(view(state));
+});
+
+router.use((err: unknown, req: any, res: any, next: any) => {
+  if (err instanceof HttpError) return res.status(err.status).json({ error: err.message });
+  if (err instanceof RuleError) return res.status(409).json({ error: err.message });
+  if (err instanceof Error && err.name === "ZodError") return res.status(400).json({ error: "Invalid request" });
+  req.log.error({ err }, "Request failed");
+  return res.status(500).json({ error: "Something went wrong" });
+});
+
+export default router;

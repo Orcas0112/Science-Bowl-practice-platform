@@ -1,0 +1,1068 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Link, useLocation, useParams } from "wouter";
+import { useQueryClient } from "@tanstack/react-query";
+import { ArrowLeft, Check, Eye, Mic, Square, Volume2, Wrench, X } from "lucide-react";
+import {
+  useGetMatch,
+  useMatchAction,
+  getGetMatchQueryKey,
+  type MatchAction,
+  type MatchState,
+  type Seat,
+} from "@workspace/api-client-react";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Skeleton } from "@/components/ui/skeleton";
+import { AchievementIcon } from "@/components/achievement-icon";
+import { Btn } from "@/components/kit";
+import { usePlayer } from "@/lib/player";
+import { useLaunch } from "@/lib/use-launch";
+import { SEAT_LABEL, keyFromEvent, keyLabel, usePrefs, getPrefs } from "@/lib/prefs";
+import { englishVoices, estimateMs, pickVoice, speak, speechAvailable, stopSpeech, WORD_MS } from "@/lib/speech";
+import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
+
+interface Timer {
+  label: string;
+  endsAt: number;
+  total: number;
+  urgent?: boolean;
+}
+
+const fmtClock = (ms: number) => {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+};
+
+function useNow(active: boolean, every = 100) {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    if (!active) return;
+    const i = window.setInterval(() => setNow(Date.now()), every);
+    return () => clearInterval(i);
+  }, [active, every]);
+  return now;
+}
+
+type SR = {
+  lang: string;
+  interimResults: boolean;
+  continuous: boolean;
+  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onend: (() => void) | null;
+  onerror: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+};
+function getSR(): (new () => SR) | null {
+  const w = window as unknown as { SpeechRecognition?: new () => SR; webkitSpeechRecognition?: new () => SR };
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
+}
+
+export default function ArenaPage() {
+  const { matchId } = useParams<{ matchId: string }>();
+  const qc = useQueryClient();
+  const key = getGetMatchQueryKey(matchId);
+  const match = useGetMatch(matchId, { query: { queryKey: key, refetchOnWindowFocus: false, staleTime: Infinity } });
+  const state = match.data;
+  const action = useMatchAction();
+  const { recordEvent } = usePlayer();
+  const { toast } = useToast();
+  const prefs = usePrefs();
+
+  const mutateRef = useRef(action.mutateAsync);
+  mutateRef.current = action.mutateAsync;
+  const stateRef = useRef<MatchState | undefined>(state);
+  stateRef.current = state;
+  const ownVersion = useRef(-1);
+  const gen = useRef(0);
+  const timers = useRef<number[]>([]);
+  const speech = useRef<{ cancel: () => void } | null>(null);
+  const readFrac = useRef(0);
+  const reading = useRef(false);
+  const readEndedAt = useRef<number | null>(null);
+  const firedBots = useRef<Set<string>>(new Set());
+  const buzzLock = useRef(false);
+  const answerRef = useRef("");
+  const bonusEnds = useRef<number | null>(null);
+  const voiceReported = useRef(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const [timer, setTimer] = useState<Timer | null>(null);
+  const [buzzOpen, setBuzzOpen] = useState(false);
+  const [isReading, setIsReading] = useState(false);
+  const [answerOpen, setAnswerOpen] = useState(false);
+  const [answer, setAnswer] = useState("");
+  const [typed, setTyped] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [showPrinted, setShowPrinted] = useState(false);
+  const [peek, setPeek] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const [clockBase, setClockBase] = useState<{ ms: number; at: number } | null>(null);
+
+  const apply = useCallback(
+    (s: MatchState) => {
+      const cur = qc.getQueryData<MatchState>(key);
+      if (cur && s.version < cur.version) return;
+      qc.setQueryData(key, s);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [qc, matchId],
+  );
+
+  const send = useCallback(
+    async (a: MatchAction, own = false): Promise<MatchState | null> => {
+      try {
+        const s = await mutateRef.current({ matchId, data: a });
+        if (own) ownVersion.current = s.version;
+        apply(s);
+        return s;
+      } catch (e) {
+        toast({ title: "Action rejected", description: (e as Error).message, variant: "destructive" });
+        return null;
+      }
+    },
+    [matchId, apply, toast],
+  );
+
+  const speakOn = () => {
+    const s = stateRef.current;
+    return !!s && s.config.audioEnabled !== false && s.config.presentation !== "text" && speechAvailable() && englishVoices().length > 0;
+  };
+
+  const cancelScript = () => {
+    gen.current++;
+    timers.current.forEach((t) => clearTimeout(t));
+    timers.current = [];
+    speech.current?.cancel();
+    speech.current = null;
+    stopSpeech();
+    reading.current = false;
+    setIsReading(false);
+    setTimer(null);
+  };
+
+  const alive = (g: number) => g === gen.current;
+  const later = (ms: number, g: number, fn: () => void) => {
+    const t = window.setTimeout(() => {
+      if (alive(g)) fn();
+    }, ms);
+    timers.current.push(t);
+  };
+  const sleep = (ms: number, g: number) => new Promise<boolean>((res) => later(ms, g, () => res(true)));
+
+  /** speak or simulate; resolves true if completed while still current */
+  const voice = async (text: string, g: number, onProgress?: (f: number) => void, forceTimed = false): Promise<boolean> => {
+    if (!text) return alive(g);
+    if (!forceTimed && speakOn()) {
+      const h = speak(text, onProgress);
+      speech.current = h;
+      const r = await h.done;
+      if (!alive(g)) return false;
+      if (r === "ok") {
+        if (!voiceReported.current) {
+          voiceReported.current = true;
+          const v = pickVoice();
+          if (v) recordEvent({ type: "voice_used", value: v.name, total: englishVoices().length });
+        }
+        return true;
+      }
+    }
+    const total = estimateMs(text);
+    const start = Date.now();
+    if (onProgress) {
+      const tick = () => {
+        if (!alive(g)) return;
+        const f = Math.min(1, (Date.now() - start) / total);
+        onProgress(f);
+        if (f < 1) later(WORD_MS / 2, g, tick);
+      };
+      tick();
+    }
+    return sleep(total, g);
+  };
+
+  const announce = (text: string, g: number) => (speakOn() ? voice(text, g) : sleep(Math.min(1400, 500 + text.length * 15), g));
+
+  const seatOf = (code: string | null | undefined) => stateRef.current?.seats.find((s) => s.code === code);
+
+  const doBuzz = (seat: string, g: number) => {
+    if (!alive(g) || buzzLock.current) return;
+    const s = stateRef.current;
+    const st = seatOf(seat);
+    if (!s || !st || !s.eligibleTeams.includes(st.team)) return;
+    buzzLock.current = true;
+    const frac = reading.current ? readFrac.current : 1;
+    const msAfter = readEndedAt.current && !reading.current ? Date.now() - readEndedAt.current : 0;
+    cancelScript();
+    setBuzzOpen(false);
+    void send({ type: "buzz", seat, readFraction: Math.max(0, Math.min(1, frac)), msAfterRead: Math.round(msAfter) });
+  };
+
+  const checkFractionBots = (f: number, g: number) => {
+    const s = stateRef.current;
+    if (!s) return;
+    for (const b of s.botBuzzes) {
+      if (b.atFraction != null && f >= b.atFraction && !firedBots.current.has(b.seat)) {
+        firedBots.current.add(b.seat);
+        doBuzz(b.seat, g);
+        return;
+      }
+    }
+  };
+
+  const scheduleAfterReadBots = (g: number) => {
+    const s = stateRef.current;
+    if (!s) return;
+    const ended = readEndedAt.current ?? Date.now();
+    for (const b of s.botBuzzes) {
+      if (b.afterReadMs != null && !firedBots.current.has(b.seat)) {
+        const delay = Math.max(0, b.afterReadMs - (Date.now() - ended));
+        later(delay, g, () => {
+          firedBots.current.add(b.seat);
+          doBuzz(b.seat, g);
+        });
+      }
+    }
+  };
+
+  const readQuestion = async (g: number, withBots: boolean) => {
+    const q = stateRef.current?.question;
+    if (!q) return false;
+    readFrac.current = 0;
+    readEndedAt.current = null;
+    reading.current = true;
+    setIsReading(true);
+    const ok = await voice(q.speechText, g, (f) => {
+      readFrac.current = f;
+      if (withBots) checkFractionBots(f, g);
+    });
+    if (!ok) return false;
+    reading.current = false;
+    setIsReading(false);
+    readFrac.current = 1;
+    readEndedAt.current = Date.now();
+    return true;
+  };
+
+  const tossupWindow = (g: number) => {
+    if (readEndedAt.current == null) readEndedAt.current = Date.now();
+    setBuzzOpen(true);
+    scheduleAfterReadBots(g);
+    setTimer({ label: "Buzz window", endsAt: Date.now() + 5000, total: 5000 });
+    later(5000, g, () => {
+      setBuzzOpen(false);
+      void send({ type: "timeout" });
+    });
+  };
+
+  const tossupRead = async (g: number) => {
+    setBuzzOpen(true);
+    const ok = await readQuestion(g, true);
+    if (!ok) return;
+    const r = await send({ type: "reading_finished" }, true);
+    if (!r || !alive(g)) return;
+    tossupWindow(g);
+  };
+
+  const bonusRead = async (g: number) => {
+    const ok = await readQuestion(g, false);
+    if (!ok) return;
+    const r = await send({ type: "reading_finished" }, true);
+    if (!r || !alive(g)) return;
+    const ends = Date.now() + 20000;
+    bonusEnds.current = ends;
+    setTimer({ label: "Bonus", endsAt: ends, total: 20000 });
+    later(15000, g, () => {
+      setTimer({ label: "Bonus", endsAt: ends, total: 20000, urgent: true });
+      if (speakOn()) speech.current = speak("5 seconds");
+    });
+    later(20000, g, () => {
+      if (speakOn()) speech.current = speak("Time");
+      void send({ type: "timeout" });
+    });
+    const s = stateRef.current;
+    const captain = seatOf(`${s?.bonusTeam}-C`);
+    if (s?.botWillAnswer && (!captain || captain.type === "computer")) {
+      later(2000 + Math.random() * 6000, g, () => void send({ type: "bot_answer", seat: captain?.code ?? `${s.bonusTeam}-C` }));
+    }
+  };
+
+  const submitAnswer = (text?: string) => {
+    const s = stateRef.current;
+    if (!s) return;
+    const value = (text ?? answerRef.current).trim();
+    if (!value) return;
+    cancelScript();
+    setAnswerOpen(false);
+    if (s.phase === "bonus") {
+      const remaining = bonusEnds.current ? Math.max(0, bonusEnds.current - Date.now()) : 20000;
+      void send({ type: "answer", seat: `${s.bonusTeam}-C`, answer: value, remainingMs: Math.round(remaining) });
+    } else {
+      void send({ type: "answer", seat: s.recognizedSeat ?? undefined, answer: value });
+    }
+  };
+
+  const runPhase = async (s: MatchState, g: number) => {
+    firedBots.current = new Set();
+    buzzLock.current = false;
+    setAnswerOpen(false);
+    setAnswer("");
+    answerRef.current = "";
+    setTyped(false);
+    setPeek(false);
+    switch (s.phase) {
+      case "ready": {
+        setBuzzOpen(false);
+        bonusEnds.current = null;
+        if (!(await announce(s.announcement, g))) return;
+        const r = await send({ type: "start_reading" }, true);
+        if (!r || !alive(g)) return;
+        if (r.question?.kind === "bonus" || r.phase === "bonus") {
+          setAnswerOpen(true);
+          await bonusRead(g);
+        } else await tossupRead(g);
+        return;
+      }
+      case "tossup":
+        if (s.restartReading) await tossupRead(g);
+        else tossupWindow(g);
+        return;
+      case "bonus":
+        setAnswerOpen(true);
+        await bonusRead(g);
+        return;
+      case "recognized": {
+        setBuzzOpen(false);
+        if (!(await announce(s.announcement, g))) return;
+        const seat = seatOf(s.recognizedSeat);
+        if (s.botWillAnswer || seat?.type === "computer") {
+          later(1200, g, () => void send({ type: "bot_answer", seat: s.recognizedSeat ?? `${seat?.team ?? "A"}-C` }));
+          return;
+        }
+        setAnswerOpen(true);
+        if (s.config.answerMethod === "judge") return;
+        window.setTimeout(() => inputRef.current?.focus(), 30);
+        const secs = (s.config.answerSeconds ?? 8) * 1000;
+        setTimer({ label: "Begin answer", endsAt: Date.now() + 2000, total: 2000 });
+        if (!(await sleep(2000, g))) return;
+        setTimer({ label: "Answer", endsAt: Date.now() + secs, total: secs, urgent: true });
+        later(secs, g, () => {
+          if (answerRef.current.trim()) submitAnswer();
+          else void send({ type: "timeout" });
+        });
+        return;
+      }
+      case "result": {
+        const msg = s.lastResult?.message ?? "";
+        if (msg && speakOn()) await voice(msg.split(/(?<=\.)\s/)[0], g);
+        return;
+      }
+      case "halftime": {
+        setTimer({ label: "Halftime", endsAt: Date.now() + 120000, total: 120000 });
+        later(120000, g, () => void send({ type: "next" }));
+        return;
+      }
+      default:
+        return;
+    }
+  };
+
+  // drive the protocol on every external version change
+  useEffect(() => {
+    if (!state) return;
+    setClockBase(state.clockMs != null ? { ms: state.clockMs, at: Date.now() } : null);
+    if (state.version === ownVersion.current) return;
+    cancelScript();
+    void runPhase(state, gen.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state?.version]);
+
+  useEffect(() => () => cancelScript(), []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const humanBuzz = (code: string) => {
+    const s = stateRef.current;
+    if (!s || !buzzOpen || s.phase !== "tossup" && s.phase !== "ready") return;
+    const st = seatOf(code);
+    if (!st || st.type !== "human") return;
+    doBuzz(code, gen.current);
+  };
+
+  const next = () => {
+    cancelScript();
+    void send({ type: "next" });
+  };
+
+  // keyboard
+  const handlersRef = useRef({ humanBuzz, next });
+  handlersRef.current = { humanBuzz, next };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target as HTMLElement;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
+      const s = stateRef.current;
+      if (!s) return;
+      if (e.key === "Enter" && (s.phase === "result" || s.phase === "halftime")) {
+        e.preventDefault();
+        handlersRef.current.next();
+        return;
+      }
+      const k = keyFromEvent(e);
+      const keys = getPrefs().keys;
+      const code = (Object.keys(keys) as (keyof typeof keys)[]).find((c) => keys[c] === k);
+      if (code && s.seats.some((x) => x.code === code && x.type === "human")) {
+        e.preventDefault();
+        handlersRef.current.humanBuzz(code);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const recRef = useRef<SR | null>(null);
+  const listen = () => {
+    const C = getSR();
+    if (!C) return;
+    const r = new C();
+    r.lang = "en-US";
+    r.interimResults = true;
+    r.continuous = false;
+    r.onresult = (e) => {
+      const txt = Array.from(e.results)
+        .map((x) => x[0].transcript)
+        .join(" ");
+      setAnswer(txt);
+      answerRef.current = txt;
+      setTyped(true);
+    };
+    r.onend = () => setListening(false);
+    r.onerror = () => setListening(false);
+    recRef.current = r;
+    setListening(true);
+    r.start();
+  };
+
+  const tickNow = useNow(!!timer || (!!clockBase && state?.phase !== "finished" && state?.phase !== "halftime"));
+
+  if (match.isLoading) {
+    return (
+      <div className="min-h-[100dvh] p-4 space-y-3">
+        <Skeleton className="h-20" />
+        <Skeleton className="h-72" />
+        <Skeleton className="h-24" />
+      </div>
+    );
+  }
+  if (!state) {
+    return (
+      <div className="min-h-[100dvh] grid place-items-center p-6 text-sm">
+        <div>
+          <div className="label-caps mb-2">Match</div>
+          <p className="mb-4">This match could not be loaded.</p>
+          <div className="flex gap-2">
+            <Btn onClick={() => match.refetch()} data-testid="button-retry-match">
+              Retry
+            </Btn>
+            <Link href="/" className="h-9 px-3.5 inline-flex items-center border rounded-sm text-sm">
+              Home
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const s = state;
+  const q = s.question;
+  const cfg = s.config;
+  const competition = cfg.mode === "regional" || cfg.mode === "national";
+  const voiceOnly = cfg.presentation === "voice";
+  const textPhase = ["ready", "tossup", "recognized", "bonus", "judging"].includes(s.phase);
+  const imageVisible = !!q && textPhase && (!voiceOnly || (showPrinted && !competition) || peek);
+  const mathNote = voiceOnly && q?.subject === "Mathematics";
+  const recognized = seatOf(s.recognizedSeat);
+  const bonusCaptain = s.phase === "bonus" ? seatOf(`${s.bonusTeam}-C`) : undefined;
+  const answeringSeat = s.phase === "bonus" ? bonusCaptain : recognized;
+  const humanAnswering = answerOpen && answeringSeat?.type !== "computer" && !s.botWillAnswer;
+  const judgeMode = cfg.answerMethod === "judge";
+  const clock = clockBase ? clockBase.ms - (s.phase === "finished" || s.phase === "halftime" ? 0 : tickNow - clockBase.at) : null;
+
+  if (s.phase === "finished") return <Finished s={s} />;
+
+  return (
+    <div className="min-h-[100dvh] flex flex-col bg-background">
+      {/* top bar */}
+      <div className="border-b bg-sidebar">
+        <div className="px-3 sm:px-5 h-11 flex items-center gap-3 text-sm">
+          <Link href="/" data-testid="link-leave-arena" className="text-muted-foreground hover:text-foreground flex items-center gap-1">
+            <ArrowLeft className="w-4 h-4" />
+            <span className="hidden sm:inline">Leave</span>
+          </Link>
+          <span className="font-mono text-xs text-muted-foreground truncate">
+            {cfg.mode.toUpperCase()} · {s.tiebreaker ? "TIEBREAKER" : `HALF ${s.half}`}
+          </span>
+          <span className="ml-auto font-mono text-xs" data-testid="text-question-number">
+            TU {s.questionNumber}/{s.totalQuestions}
+          </span>
+          {clock != null && (
+            <span className="font-mono text-xs tabular-nums" data-testid="text-clock">
+              {fmtClock(clock)}
+            </span>
+          )}
+          <button
+            data-testid="button-host-tools"
+            onClick={() => setToolsOpen(true)}
+            className="h-8 px-2 inline-flex items-center gap-1.5 border rounded-sm text-xs hover:bg-muted"
+          >
+            <Wrench className="w-3.5 h-3.5" /> Host
+          </button>
+        </div>
+      </div>
+
+      {/* scoreboard */}
+      <div className="grid grid-cols-[1fr_auto_1fr] border-b">
+        <TeamScore team="A" name={s.teamNames.A} score={s.scores.A} highlight={s.bonusTeam === "A" || recognized?.team === "A"} />
+        <div className="px-3 sm:px-6 flex flex-col items-center justify-center border-x min-w-[90px]">
+          <div className="label-caps">{q ? (q.kind === "bonus" ? "Bonus" : "Toss-up") : s.phase}</div>
+          <div className="font-mono text-[11px] text-muted-foreground mt-0.5 text-center">{q?.subject ?? ""}</div>
+        </div>
+        <TeamScore team="B" name={s.teamNames.B} score={s.scores.B} highlight={s.bonusTeam === "B" || recognized?.team === "B"} right />
+      </div>
+
+      <div className="flex-1 grid lg:grid-cols-[1fr_300px]">
+        <div className="flex flex-col min-w-0">
+          {/* stage */}
+          <div className="flex-1 px-4 sm:px-8 py-6 max-w-4xl w-full mx-auto">
+            <div className="flex items-start gap-4 mb-4 min-h-[44px]">
+              <div className="flex-1">
+                <div className="text-[13px] font-mono text-muted-foreground" data-testid="text-announcement">
+                  {s.announcement}
+                </div>
+                {isReading && <div className="label-caps mt-1 sb-pulse">Reading</div>}
+                {s.phase === "recognized" && recognized && (
+                  <div
+                    className={cn(
+                      "mt-2 inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium border-l-4",
+                      recognized.team === "A" ? "border-team-a bg-team-a/10" : "border-team-b bg-team-b/10",
+                    )}
+                    data-testid="banner-recognized"
+                  >
+                    <span className="font-mono text-xs">{recognized.code}</span> {recognized.name}
+                  </div>
+                )}
+              </div>
+              {timer && <TimerDial t={timer} now={tickNow} typed={typed} />}
+            </div>
+
+            {mathNote && (
+              <div className="text-xs text-muted-foreground mb-3 flex flex-wrap items-center gap-3">
+                <span>Spoken mathematics is converted from the printed set and may be imperfect.</span>
+                {!competition && (
+                  <label className="inline-flex items-center gap-1.5">
+                    <input type="checkbox" checked={showPrinted} onChange={(e) => setShowPrinted(e.target.checked)} data-testid="checkbox-show-printed" />
+                    Show printed question
+                  </label>
+                )}
+              </div>
+            )}
+
+            {q && textPhase && (
+              <div className="mb-5">
+                {imageVisible ? (
+                  <div className="bg-plate border p-3 sm:p-4">
+                    <img src={q.imageUrl} alt="Printed question" className="w-full h-auto" data-testid="img-question" />
+                  </div>
+                ) : (
+                  <div className="border border-dashed h-28 grid place-items-center text-xs text-muted-foreground font-mono">
+                    {isReading ? "Listen" : "Question read aloud"}
+                  </div>
+                )}
+                {voiceOnly && judgeMode && (
+                  <button
+                    data-testid="button-peek"
+                    onPointerDown={() => setPeek(true)}
+                    onPointerUp={() => setPeek(false)}
+                    onPointerLeave={() => setPeek(false)}
+                    className="mt-2 text-[11px] font-mono text-muted-foreground inline-flex items-center gap-1 hover:text-foreground"
+                  >
+                    <Eye className="w-3 h-3" /> Hold to peek (host)
+                  </button>
+                )}
+              </div>
+            )}
+
+            {/* answering */}
+            {humanAnswering && answeringSeat && !judgeMode && (s.phase === "recognized" || s.phase === "bonus") && (
+              <form
+                className="sb-in border p-3 bg-card"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  submitAnswer();
+                }}
+              >
+                <div className="label-caps mb-2">
+                  Answer · {answeringSeat.code} {answeringSeat.name}
+                </div>
+                <div className="flex gap-2">
+                  <input
+                    ref={inputRef}
+                    data-testid="input-answer"
+                    value={answer}
+                    autoComplete="off"
+                    onChange={(e) => {
+                      setAnswer(e.target.value);
+                      answerRef.current = e.target.value;
+                      setTyped(true);
+                    }}
+                    className="flex-1 min-w-0 h-11 px-3 bg-background border border-input rounded-sm text-base focus:outline-none focus:ring-2 focus:ring-ring"
+                    placeholder={cfg.answerMethod === "spoken" ? "Speak or type" : "Type answer"}
+                  />
+                  {cfg.answerMethod === "spoken" && getSR() && (
+                    <button
+                      type="button"
+                      data-testid="button-mic"
+                      onClick={() => (listening ? recRef.current?.stop() : listen())}
+                      className={cn("w-11 h-11 grid place-items-center border rounded-sm", listening && "bg-signal text-background border-signal")}
+                      aria-label="Speak answer"
+                    >
+                      <Mic className="w-4 h-4" />
+                    </button>
+                  )}
+                  <Btn type="submit" className="h-11" data-testid="button-submit-answer" disabled={!answer.trim()}>
+                    Submit
+                  </Btn>
+                </div>
+                {q?.format === "mc" && (
+                  <div className="grid grid-cols-4 gap-2 mt-2">
+                    {["W", "X", "Y", "Z"].map((l) => (
+                      <button
+                        key={l}
+                        type="button"
+                        data-testid={`button-mc-${l}`}
+                        onClick={() => submitAnswer(l)}
+                        className="h-11 border rounded-sm font-display text-lg font-semibold hover:bg-muted"
+                      >
+                        {l}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </form>
+            )}
+
+            {judgeMode && answerOpen && (s.phase === "recognized" || s.phase === "bonus") && answeringSeat?.type !== "computer" && (
+              <div className="sb-in border p-3 bg-card">
+                <div className="label-caps mb-2">Host ruling · {answeringSeat?.name}</div>
+                <div className="flex gap-2">
+                  <Btn
+                    data-testid="button-judge-correct"
+                    className="h-11 flex-1 bg-ok text-background"
+                    onClick={() => submitAnswer("__correct__")}
+                  >
+                    <Check className="w-4 h-4" /> Correct
+                  </Btn>
+                  <Btn data-testid="button-judge-incorrect" variant="danger" className="h-11 flex-1" onClick={() => submitAnswer("__incorrect__")}>
+                    <X className="w-4 h-4" /> Incorrect
+                  </Btn>
+                </div>
+              </div>
+            )}
+
+            {(s.botWillAnswer || answeringSeat?.type === "computer") && (s.phase === "recognized" || s.phase === "bonus") && (
+              <div className="text-sm text-muted-foreground font-mono">{answeringSeat?.name ?? "Computer"} is answering…</div>
+            )}
+
+            {s.phase === "judging" && (
+              <div className="sb-in border p-4 bg-card">
+                <div className="label-caps mb-3">Ruling required</div>
+                <div className="grid sm:grid-cols-2 gap-4 mb-4 text-sm">
+                  <div>
+                    <div className="label-caps">Given</div>
+                    <div className="text-lg font-medium" data-testid="text-pending-answer">
+                      {s.pendingAnswer}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="label-caps">Official</div>
+                    <div className="text-lg font-medium" data-testid="text-official-answer">
+                      {s.officialAnswer}
+                    </div>
+                  </div>
+                </div>
+                <div className="flex gap-2">
+                  <Btn data-testid="button-rule-correct" className="h-11 flex-1 bg-ok text-background" onClick={() => void send({ type: "judge", correct: true })}>
+                    <Check className="w-4 h-4" /> Accept
+                  </Btn>
+                  <Btn data-testid="button-rule-incorrect" variant="danger" className="h-11 flex-1" onClick={() => void send({ type: "judge", correct: false })}>
+                    <X className="w-4 h-4" /> Reject
+                  </Btn>
+                </div>
+              </div>
+            )}
+
+            {s.phase === "result" && s.lastResult && (
+              <div className="sb-in border bg-card" data-testid="panel-result">
+                <div className={cn("px-4 py-3 border-b border-l-4", s.lastResult.correct ? "border-l-ok" : "border-l-signal")}>
+                  <div className="flex items-baseline gap-3">
+                    <div className="text-lg font-display font-semibold flex-1">{s.lastResult.message}</div>
+                    {s.lastResult.points !== 0 && (
+                      <div className="font-mono text-sm">
+                        {s.lastResult.points > 0 ? "+" : ""}
+                        {s.lastResult.points} {s.lastResult.pointsTeam ? s.teamNames[s.lastResult.pointsTeam as "A" | "B"] : ""}
+                      </div>
+                    )}
+                  </div>
+                </div>
+                <div className="p-4 grid gap-3 text-sm">
+                  {s.lastResult.answerGiven && (
+                    <div>
+                      <span className="label-caps mr-2">Given</span>
+                      {s.lastResult.answerGiven}
+                    </div>
+                  )}
+                  {s.lastResult.correctAnswer && (
+                    <div>
+                      <span className="label-caps mr-2">Answer</span>
+                      <span className="font-medium">{s.lastResult.correctAnswer}</span>
+                    </div>
+                  )}
+                  {s.lastResult.explanation && <p className="text-muted-foreground leading-relaxed">{s.lastResult.explanation}</p>}
+                  {s.lastResult.note && <p className="text-xs border-l-2 pl-2 text-muted-foreground">{s.lastResult.note}</p>}
+                  <Unlocks list={s.newAchievements} />
+                  <div className="flex justify-end">
+                    <Btn data-testid="button-next" onClick={next} className="h-10 px-5">
+                      Next <kbd className="font-mono text-[10px] opacity-70 border border-current/40 px-1">Enter</kbd>
+                    </Btn>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {s.phase === "halftime" && (
+              <div className="sb-in border bg-card p-6 text-center">
+                <div className="label-caps">Halftime</div>
+                <div className="font-display text-5xl font-semibold my-3 tabular-nums">{timer ? fmtClock(timer.endsAt - tickNow) : "2:00"}</div>
+                <Unlocks list={s.newAchievements} />
+                <Btn data-testid="button-skip-halftime" onClick={next} className="mt-3">
+                  Start second half
+                </Btn>
+              </div>
+            )}
+          </div>
+
+          {/* seats */}
+          <div className="border-t grid md:grid-cols-2">
+            {(["A", "B"] as const).map((team) => (
+              <div key={team} className={cn("p-2 sm:p-3 grid grid-cols-2 sm:grid-cols-4 gap-2", team === "A" ? "md:border-r" : "border-t md:border-t-0")}>
+                {s.seats
+                  .filter((x) => x.team === team)
+                  .map((seat) => (
+                    <SeatCard
+                      key={seat.code}
+                      seat={seat}
+                      keyName={prefs.keys[seat.code as keyof typeof prefs.keys]}
+                      active={s.recognizedSeat === seat.code || (s.phase === "bonus" && bonusCaptain?.code === seat.code)}
+                      canBuzz={buzzOpen && seat.type === "human" && s.eligibleTeams.includes(seat.team) && (s.phase === "tossup" || s.phase === "ready")}
+                      onBuzz={() => humanBuzz(seat.code)}
+                    />
+                  ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <aside className="hidden lg:flex flex-col border-l min-h-0">
+          <div className="label-caps px-4 h-9 flex items-center border-b">Match log</div>
+          <Log s={s} />
+        </aside>
+      </div>
+
+      <Sheet open={toolsOpen} onOpenChange={setToolsOpen}>
+        <SheetContent side="right" className="w-[340px] sm:max-w-[340px] p-0 flex flex-col">
+          <SheetHeader className="px-4 py-3 border-b">
+            <SheetTitle className="font-display">Host tools</SheetTitle>
+          </SheetHeader>
+          <div className="p-4 space-y-5 overflow-y-auto text-sm">
+            <div className="flex gap-2">
+              <Btn variant="line" data-testid="button-stop-audio" onClick={() => stopSpeech()}>
+                <Square className="w-3.5 h-3.5" /> Stop audio
+              </Btn>
+              <Btn
+                variant="line"
+                data-testid="button-replay-audio"
+                disabled={!q || isReading || !speechAvailable()}
+                onClick={() => q && speak(q.speechText)}
+              >
+                <Volume2 className="w-3.5 h-3.5" /> Replay
+              </Btn>
+            </div>
+            {(["A", "B"] as const).map((team) => (
+              <div key={team}>
+                <div className="label-caps mb-1.5">{s.teamNames[team]}</div>
+                <div className="flex gap-1.5 mb-2">
+                  <Btn variant="line" className="h-8 px-2.5" data-testid={`button-score-plus-${team}`} onClick={() => void send({ type: "correct_score", team, points: 4 })}>
+                    +4
+                  </Btn>
+                  <Btn variant="line" className="h-8 px-2.5" data-testid={`button-score-minus-${team}`} onClick={() => void send({ type: "correct_score", team, points: -4 })}>
+                    −4
+                  </Btn>
+                  <Btn variant="line" className="h-8 px-2.5" data-testid={`button-score-plus10-${team}`} onClick={() => void send({ type: "correct_score", team, points: 10 })}>
+                    +10
+                  </Btn>
+                  <Btn variant="line" className="h-8 px-2.5" data-testid={`button-score-minus10-${team}`} onClick={() => void send({ type: "correct_score", team, points: -10 })}>
+                    −10
+                  </Btn>
+                </div>
+                <div className="border">
+                  {s.seats
+                    .filter((x) => x.team === team)
+                    .map((seat) => (
+                      <div key={seat.code} className="flex items-center gap-2 px-2 h-9 border-b last:border-b-0">
+                        <span className="font-mono text-xs w-9">{seat.code}</span>
+                        <span className="flex-1 truncate">{seat.name}</span>
+                        <button
+                          className="text-xs px-2 h-7 border rounded-sm hover:bg-muted"
+                          data-testid={`button-blurt-${seat.code}`}
+                          onClick={() => {
+                            cancelScript();
+                            void send({ type: "blurt", seat: seat.code });
+                          }}
+                        >
+                          Blurt
+                        </button>
+                        <button
+                          className="text-xs px-2 h-7 border rounded-sm hover:bg-muted"
+                          data-testid={`button-violation-${seat.code}`}
+                          onClick={() => {
+                            cancelScript();
+                            void send({ type: "violation", seat: seat.code });
+                          }}
+                        >
+                          Violation
+                        </button>
+                      </div>
+                    ))}
+                </div>
+              </div>
+            ))}
+            <div className="flex gap-2 pt-2 border-t">
+              <Btn
+                variant="line"
+                data-testid="button-skip-question"
+                onClick={() => {
+                  cancelScript();
+                  void send({ type: "skip_question" });
+                }}
+              >
+                Replace question
+              </Btn>
+              <Btn
+                variant="danger"
+                data-testid="button-end-match"
+                onClick={() => {
+                  cancelScript();
+                  setToolsOpen(false);
+                  void send({ type: "end" });
+                }}
+              >
+                End match
+              </Btn>
+            </div>
+            <div className="lg:hidden">
+              <div className="label-caps mb-1.5">Match log</div>
+              <div className="border max-h-72 flex flex-col">
+                <Log s={s} />
+              </div>
+            </div>
+          </div>
+        </SheetContent>
+      </Sheet>
+    </div>
+  );
+}
+
+function TeamScore({ team, name, score, highlight, right }: { team: "A" | "B"; name: string; score: number; highlight: boolean; right?: boolean }) {
+  return (
+    <div
+      className={cn(
+        "px-3 sm:px-6 py-3 flex items-center gap-3 sm:gap-5 border-t-4",
+        team === "A" ? "border-t-team-a" : "border-t-team-b",
+        right && "flex-row-reverse text-right",
+        highlight && (team === "A" ? "bg-team-a/5" : "bg-team-b/5"),
+      )}
+    >
+      <div className="min-w-0 flex-1">
+        <div className="label-caps">Team {team}</div>
+        <div className="font-display font-semibold text-base sm:text-lg truncate" data-testid={`text-team-${team}-name`}>
+          {name}
+        </div>
+      </div>
+      <div className="font-display font-bold text-4xl sm:text-6xl tabular-nums leading-none" data-testid={`text-score-${team}`}>
+        {score}
+      </div>
+    </div>
+  );
+}
+
+function SeatCard({ seat, keyName, active, canBuzz, onBuzz }: { seat: Seat; keyName?: string; active: boolean; canBuzz: boolean; onBuzz: () => void }) {
+  const human = seat.type === "human";
+  return (
+    <button
+      type="button"
+      data-testid={`button-seat-${seat.code}`}
+      // Keyboard and assistive-technology activation; pointer presses are handled below.
+      onClick={(e) => {
+        if (canBuzz && e.detail === 0) onBuzz();
+      }}
+      onPointerDown={(e) => {
+        if (canBuzz) {
+          e.preventDefault();
+          onBuzz();
+        }
+      }}
+      disabled={!human}
+      className={cn(
+        "text-left border px-2.5 py-2 min-h-[68px] flex flex-col bg-card select-none touch-manipulation",
+        canBuzz && "hover:border-foreground cursor-pointer",
+        active && (seat.team === "A" ? "border-team-a ring-2 ring-team-a" : "border-team-b ring-2 ring-team-b"),
+        !human && "cursor-default",
+      )}
+    >
+      <div className="flex items-center gap-1.5">
+        <span className="font-mono text-[11px] text-muted-foreground">{seat.code}</span>
+        {!human && <span className="font-mono text-[9.5px] text-muted-foreground border px-1">CPU</span>}
+        {human && keyName && (
+          <kbd className={cn("ml-auto font-mono text-[10px] border px-1", canBuzz && "border-foreground")}>{keyLabel(keyName)}</kbd>
+        )}
+      </div>
+      <div className="text-sm font-medium truncate mt-0.5">{seat.name}</div>
+      <div className="mt-auto font-mono text-[11px] text-muted-foreground flex gap-2">
+        <span>TU {seat.tossupsCorrect}</span>
+        <span>{seat.points} pts</span>
+      </div>
+    </button>
+  );
+}
+
+function TimerDial({ t, now, typed }: { t: Timer; now: number; typed: boolean }) {
+  const left = Math.max(0, t.endsAt - now);
+  const frac = t.total ? left / t.total : 0;
+  const warn = t.urgent && !typed && t.label === "Answer";
+  return (
+    <div className="w-[120px] shrink-0" data-testid="timer">
+      <div className="flex items-baseline justify-between">
+        <span className={cn("label-caps", warn && "!text-signal")}>{warn ? "Answer now" : t.label}</span>
+        <span className={cn("font-mono text-lg tabular-nums", t.urgent && left < 5000 && "text-signal")}>{(left / 1000).toFixed(1)}</span>
+      </div>
+      <div className="h-1 bg-muted mt-1">
+        <div className={cn("h-full origin-left", t.urgent && left < 5000 ? "bg-signal" : "bg-foreground")} style={{ transform: `scaleX(${frac})` }} />
+      </div>
+    </div>
+  );
+}
+
+function Log({ s }: { s: MatchState }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    ref.current?.scrollTo({ top: ref.current.scrollHeight });
+  }, [s.log.length]);
+  return (
+    <div ref={ref} className="flex-1 overflow-y-auto max-h-[calc(100dvh-180px)] text-[12.5px]" data-testid="list-log">
+      {s.log.length === 0 && <div className="px-4 py-3 text-muted-foreground">No events yet.</div>}
+      {s.log.map((l, i) => (
+        <div key={i} className="px-4 py-1.5 border-b border-border/60 flex gap-2">
+          <span className="font-mono text-[10.5px] text-muted-foreground shrink-0 w-12">{l.at.length > 8 ? new Date(l.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : l.at}</span>
+          <span>{l.text}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Unlocks({ list }: { list: MatchState["newAchievements"] }) {
+  if (!list?.length) return null;
+  return (
+    <div className="border-t pt-3 grid gap-2 text-left">
+      {list.map((a) => (
+        <div key={a.id} className="flex items-center gap-3" data-testid={`notice-achievement-${a.id}`}>
+          <AchievementIcon icon={a.icon} tier={a.tier} className="w-8 h-8" />
+          <div>
+            <div className="text-sm font-medium">
+              {a.title} <span className="font-mono text-[10.5px] text-muted-foreground uppercase ml-1">{a.tier}</span>
+            </div>
+            <div className="text-xs text-muted-foreground">{a.description}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Finished({ s }: { s: MatchState }) {
+  const { launch, pending } = useLaunch();
+  const [, navigate] = useLocation();
+  const winnerName = s.winner === "A" || s.winner === "B" ? s.teamNames[s.winner] : null;
+  return (
+    <div className="min-h-[100dvh] max-w-4xl mx-auto px-4 py-10">
+      <div className="label-caps">Final</div>
+      <h1 className="text-3xl font-semibold mb-6" data-testid="text-winner">
+        {winnerName ? `${winnerName} wins` : s.winner === "tie" || !s.winner ? "Match complete" : s.winner}
+      </h1>
+      <div className="grid grid-cols-2 border mb-8">
+        {(["A", "B"] as const).map((t) => (
+          <div key={t} className={cn("p-5 border-t-4", t === "A" ? "border-t-team-a border-r" : "border-t-team-b", s.winner === t && "bg-muted")}>
+            <div className="label-caps">Team {t}</div>
+            <div className="font-display font-semibold text-lg">{s.teamNames[t]}</div>
+            <div className="font-display font-bold text-6xl tabular-nums mt-2">{s.scores[t]}</div>
+          </div>
+        ))}
+      </div>
+      <div className="grid md:grid-cols-2 gap-6 mb-8">
+        <div className="border">
+          <div className="label-caps px-4 h-9 flex items-center border-b">Players</div>
+          <table className="w-full text-sm">
+            <tbody>
+              {[...s.seats]
+                .sort((a, b) => b.points - a.points)
+                .map((x) => (
+                  <tr key={x.code} className="border-b last:border-b-0">
+                    <td className="px-4 py-2 font-mono text-xs">{x.code}</td>
+                    <td className="py-2">{x.name}</td>
+                    <td className="py-2 font-mono text-xs text-right">TU {x.tossupsCorrect}</td>
+                    <td className="px-4 py-2 font-mono text-right">{x.points}</td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="border">
+          <div className="label-caps px-4 h-9 flex items-center border-b">Moments</div>
+          {s.moments.length === 0 ? (
+            <div className="px-4 py-4 text-sm text-muted-foreground">No standout moments this match.</div>
+          ) : (
+            s.moments.map((m, i) => (
+              <div key={i} className="px-4 py-2 border-b last:border-b-0 text-sm">
+                <div className="font-medium">{m.title}</div>
+                <div className="text-muted-foreground text-xs">{m.detail}</div>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+      {s.newAchievements.length > 0 && (
+        <div className="border p-4 mb-8">
+          <div className="label-caps mb-3">Unlocked</div>
+          <Unlocks list={s.newAchievements} />
+        </div>
+      )}
+      <div className="flex gap-2">
+        <Btn data-testid="button-rematch" disabled={pending} onClick={() => launch(s.config)} className="h-10 px-5">
+          Rematch
+        </Btn>
+        <Btn variant="line" data-testid="button-home" onClick={() => navigate("/")} className="h-10 px-5">
+          Home
+        </Btn>
+      </div>
+    </div>
+  );
+}

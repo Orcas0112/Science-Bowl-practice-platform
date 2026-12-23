@@ -1,0 +1,80 @@
+import { ACHIEVEMENTS, derive, localDay, type Context } from "./achievements";
+import type { GameEvent, MatchState } from "./types";
+
+export const summary = (s: MatchState) => ({
+  id: s.id, date: localDay(s.createdAt), mode: s.config.mode, scoreA: s.scores.A, scoreB: s.scores.B,
+  finished: s.phase === "finished",
+  result: s.phase !== "finished" ? "In progress" : !s.seats.some((x) => x.team === "B") ? "Practice" : s.winner === "A" ? "Win" : s.winner === "B" ? "Loss" : "Tie",
+});
+
+const accuracy = (name: string, e: GameEvent[]) => ({ name, attempts: e.length, correct: e.filter((x) => x.correct).length });
+function grouped(events: GameEvent[], key: (e: GameEvent) => string) {
+  const m = new Map<string, GameEvent[]>();
+  for (const e of events) m.set(key(e), [...(m.get(key(e)) ?? []), e]);
+  return [...m].map(([name, list]) => accuracy(name, list));
+}
+
+export function momentsFor(s: MatchState) {
+  const date = localDay(s.createdAt), out: { title: string; detail: string; date: string }[] = [];
+  const add = (title: string, detail: string) => out.push({ title, detail, date });
+  const deficit = Math.max(0, ...s.events.map((e) => e.before.B - e.before.A));
+  const name = s.seats.find((x) => x.code === "A-C")?.name ?? "Captain";
+  const score = `${s.scores.A}-${s.scores.B}`;
+  if (s.winner === "A" && deficit >= 20) add("Comeback", `${s.teamNames.A} trailed by ${deficit} and won ${score}.`);
+  if (s.winner === "A" && s.events.some((e) => e.tiebreaker)) add("Tiebreaker victory", `${s.teamNames.A} won the tiebreaker, ${score}.`);
+  for (const e of s.events)
+    if (e.seat === "A-C" && e.correct && e.interrupted && e.fraction !== null && e.fraction <= 0.3)
+      add("Early interrupt", `${name} answered ${e.qid} correctly after about ${Math.round(e.fraction * 100)}% of the reading.`);
+  let run = 0, best = 0;
+  for (const e of s.events.filter((x) => x.seat === "A-C")) best = Math.max(best, (run = e.correct ? run + 1 : 0));
+  if (best >= 8) add("Long streak", `${name} gave ${best} correct answers in a row.`);
+  return out;
+}
+
+export function stats(all: MatchState[]) {
+  const events = all.flatMap((s) => s.events.filter((e) => e.seat === "A-C"));
+  const timed = events.filter((e) => e.msAfterRead !== null);
+  const state = new Map<string, boolean>();
+  for (const e of events) state.set(e.qid, e.correct);
+  const subtopics = grouped(events, (e) => e.subtopic);
+  const contested = all.filter((s) => s.phase === "finished" && s.seats.some((x) => x.team === "B"));
+  return {
+    attempts: events.length, correct: events.filter((e) => e.correct).length,
+    mastered: new Set(events.filter((e) => e.correct).map((e) => e.qid)).size,
+    missedCount: [...state.values()].filter((v) => !v).length,
+    tossup: accuracy("Toss-ups", events.filter((e) => e.kind === "tossup")),
+    bonus: accuracy("Bonuses", events.filter((e) => e.kind === "bonus")),
+    interrupts: accuracy("Interrupts", events.filter((e) => e.interrupted)),
+    avgBuzzMs: timed.length ? Math.round(timed.reduce((n, e) => n + e.msAfterRead!, 0) / timed.length) : null,
+    bySubject: grouped(events, (e) => e.subject), bySubtopic: subtopics,
+    byDay: grouped(events, (e) => localDay(e.at)),
+    // Needs at least five attempts before a subtopic is called weak.
+    weakSubtopics: subtopics.filter((x) => x.attempts >= 5 && x.correct / x.attempts < 0.6).sort((a, b) => a.correct / a.attempts - b.correct / b.attempts).slice(0, 5),
+    wins: contested.filter((s) => s.winner === "A").length, losses: contested.filter((s) => s.winner === "B").length,
+    recentMatches: [...all].reverse().filter((s) => s.events.length).slice(0, 15).map(summary),
+    moments: [...all].reverse().flatMap((s) => s.moments).slice(0, 20),
+  };
+}
+
+/** Locked hidden achievements carry no title, requirement or progress. */
+export function achievementList(
+  context: Context, unlocks: { achievementId: string; unlockedAt: Date; times: number }[],
+  holders: { id: string; n: number }[], players: number,
+) {
+  const d = derive(context);
+  return ACHIEVEMENTS.map((a) => {
+    const u = unlocks.find((x) => x.achievementId === a.id);
+    const secret = a.hidden && !u;
+    const progressive = !secret && !a.unavailable && a.target > 1;
+    return {
+      id: a.id, category: a.category, hidden: a.hidden, unlocked: !!u,
+      title: secret ? null : a.title, description: secret ? null : a.description, hint: secret ? a.hint : null,
+      tier: a.tier, icon: secret ? "locked" : a.icon,
+      progress: progressive ? Math.min(a.target, u ? a.target : a.progress(d)) : null, target: progressive ? a.target : null,
+      unlockedAt: u ? u.unlockedAt.toISOString() : null, timesEarned: u?.times ?? 0,
+      // Rarity is only meaningful with enough players.
+      rarityPercent: players >= 20 ? Math.round((1000 * (holders.find((h) => h.id === a.id)?.n ?? 0)) / players) / 10 : null,
+      unavailableReason: secret ? (a.unavailable ? "Not yet available." : null) : a.unavailable,
+    };
+  });
+}

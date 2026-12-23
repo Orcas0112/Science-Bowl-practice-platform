@@ -1,0 +1,157 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { byId, questions } from "./bank";
+import { evaluate } from "./answers";
+import { apply, loadQuestion, RuleError, type Action } from "./engine";
+import { buildQueue, rng } from "./select";
+import { view } from "./view";
+import { ACHIEVEMENTS, newlyUnlocked, type MatchRecord } from "./achievements";
+import type { GameEvent, MatchConfig, MatchState, Question } from "./types";
+
+const config: MatchConfig = { mode: "computer", presentation: "voice", answerMethod: "typed" };
+const tossup = questions.find((q) => q.kind === "tossup" && q.format === "mc" && q.pairId && /^[WXYZ]\)/.test(q.answer) && !q.caution)!;
+const letter = tossup.answer[0]!;
+const wrong = letter === "W" ? "X" : "W";
+
+function match(mode: MatchConfig["mode"] = "computer"): MatchState {
+  const s: MatchState = {
+    id: "t", version: 1, playerId: "p", createdAt: new Date(0).toISOString(), config: { ...config, mode }, phase: "ready",
+    seats: [{ code: "A-C", team: "A", type: "human", name: "Ann" }, { code: "B-C", team: "B", type: "human", name: "Bo" }],
+    scores: { A: 0, B: 0 }, teamNames: { A: "A", B: "B" }, queue: [[tossup.id, tossup.pairId], [tossup.id, null]], index: 0,
+    current: "tossup", locked: [], recognized: null, bonusTeam: null, readingStarted: false, readingDone: false, restartReading: false,
+    buzz: null, buzzedTeams: [], half: 1, halfMs: null, clockStartedAt: null, tiebreakStart: null, bots: {}, pending: null,
+    lastResult: null, announcement: "", events: [], log: [], newAchievements: [], unlockedThisMatch: [], corrections: 0,
+    violations: 0, winner: null, finishedAt: null, moments: [],
+  };
+  loadQuestion(s, "tossup", 0, rng("x"));
+  return s;
+}
+const act = (s: MatchState, ...actions: Action[]) => actions.forEach((a) => apply(s, a, 1000, rng("y")));
+const buzz = (seat: string): Action => ({ type: "buzz", seat, readFraction: 0.5, msAfterRead: 500 });
+const answer = (text: string): Action => ({ type: "answer", answer: text });
+const read: Action[] = [{ type: "start_reading" }, { type: "reading_finished" }];
+
+test("correct toss-up scores 4, then only the captain's bonus scores 10", () => {
+  const s = match();
+  act(s, ...read, buzz("A-C"), answer(letter));
+  assert.deepEqual(s.scores, { A: 4, B: 0 });
+  act(s, { type: "next" });
+  assert.equal(s.current, "bonus");
+  assert.throws(() => act(s, { type: "start_reading" }, { type: "answer", seat: "B-C", answer: "1" }), RuleError);
+  const bonus = byId.get(tossup.pairId!)!;
+  act(s, { type: "reading_finished" }, answer(bonus.answer));
+  if (s.phase === "judging") act(s, { type: "judge", correct: true });
+  assert.equal(s.scores.A, 14);
+});
+
+test("wrong interrupt gives 4 to the other team, rereads, and hides the answer", () => {
+  const s = match();
+  act(s, { type: "start_reading" }, buzz("A-C"), answer(wrong));
+  assert.deepEqual(s.scores, { A: 0, B: 4 });
+  assert.equal(s.restartReading, true);
+  assert.equal(view(s).lastResult, null);
+  assert.equal(view(s).officialAnswer, null);
+  assert.throws(() => act(s, buzz("A-C")), RuleError);
+});
+
+test("double interrupt awards each opponent 4 and ends the toss-up", () => {
+  const s = match();
+  act(s, { type: "start_reading" }, buzz("A-C"), answer(wrong), buzz("B-C"), answer(wrong));
+  assert.deepEqual(s.scores, { A: 4, B: 4 });
+  assert.equal(s.phase, "result");
+});
+
+test("wrong answer after full reading has no penalty and no reread", () => {
+  const s = match();
+  act(s, ...read, buzz("A-C"), answer(wrong));
+  assert.deepEqual(s.scores, { A: 0, B: 0 });
+  assert.equal(s.restartReading, false);
+  act(s, { type: "timeout" });
+  assert.equal(s.phase, "result");
+});
+
+test("blurt removes the team's chance without judging the answer", () => {
+  const s = match();
+  act(s, { type: "start_reading" }, { type: "blurt", seat: "A-C" });
+  assert.equal(s.scores.B, 4);
+  assert.deepEqual(s.locked, ["A"]);
+});
+
+test("a second buzz is refused", () => {
+  const s = match();
+  act(s, ...read, buzz("A-C"));
+  assert.throws(() => act(s, buzz("B-C")), RuleError);
+});
+
+test("tied official match goes to toss-up tiebreakers", () => {
+  const s = match("regional");
+  s.halfMs = 480_000; s.queue = [[tossup.id, null]];
+  act(s, ...read, { type: "timeout" });
+  apply(s, { type: "next" }, 2000, rng("z"), () => Array.from({ length: 5 }, () => [tossup.id, null] as [string, null]));
+  assert.equal(s.tiebreakStart, 1);
+  assert.equal(s.phase, "ready");
+});
+
+test("half expiry leads to halftime and a fresh second-half clock", () => {
+  const s = match("national");
+  s.halfMs = 600_000;
+  act(s, ...read, { type: "timeout" });
+  apply(s, { type: "next" }, 700_000, rng("z"));
+  assert.equal(s.phase, "halftime");
+  apply(s, { type: "next" }, 800_000, rng("z"));
+  assert.equal(s.half, 2);
+  assert.equal(view(s, 800_000).clockMs, 600_000);
+});
+
+test("answer evaluation", () => {
+  const q = (answer: string, format: Question["format"] = "short") => ({ ...tossup, answer, format, validatedAnswer: null, caution: false });
+  assert.equal(evaluate(q("3/4"), "3/4"), "correct");
+  assert.equal(evaluate(q("3/4"), "6/8"), "review");
+  assert.equal(evaluate(q("12"), "13"), "incorrect");
+  assert.equal(evaluate(q("2, 3, 4"), "4, 2, 3"), "correct");
+  assert.equal(evaluate(q("3 (accept: muscovite)"), "Muscovite"), "correct");
+  assert.equal(evaluate(q("MITOCHONDRIA"), "mitochondrion"), "review");
+});
+
+test("selection respects subject percentages, pairing and the daily seed", () => {
+  const past = { seen: new Set<string>(), missed: new Set<string>(), answered: new Set<string>() };
+  const queue = buildQueue({ ...config, mode: "custom", subjects: [{ name: "Mathematics", percent: 50 }, { name: "Physics", percent: 30 }, { name: "Energy", percent: 20 }] }, past, "s", 10);
+  const subjects = queue.map(([t]) => byId.get(t!)!.subject);
+  assert.deepEqual(["Mathematics", "Physics", "Energy"].map((n) => subjects.filter((x) => x === n).length), [5, 3, 2]);
+  for (const [t, b] of queue) if (b) assert.equal(byId.get(b)!.id, byId.get(t!)!.pairId);
+  const daily = () => buildQueue({ ...config, mode: "daily" }, past, "daily-2026-12-23", 10);
+  assert.deepEqual(daily(), daily());
+});
+
+test("bank is complete and ids are unique", () => {
+  assert.equal(questions.length, 3752);
+  assert.equal(new Set(questions.map((q) => q.id)).size, 3752);
+});
+
+const event = (e: Partial<GameEvent>): GameEvent => ({
+  n: 0, at: new Date(0).toISOString(), kind: "tossup", qid: tossup.id, subject: tossup.subject, topic: tossup.topic, subtopic: tossup.subtopic,
+  format: "mc", answer: "x", letter: "w", seat: "A-C", team: "A", correct: true, interrupted: false, blurt: false, msAfterRead: null,
+  fraction: null, remainingMs: null, half: 1, expired: false, clockMs: null, before: { A: 0, B: 0 }, after: { A: 4, B: 0 },
+  penaltyTo: null, points: 4, tossIndex: 0, otherTeamBuzzed: false, tiebreaker: false, ...e,
+});
+const record = (events: GameEvent[], scores = { A: 0, B: 0 }): MatchRecord => ({
+  id: "m", config, date: "2026-01-01", finished: false, scores, winner: null, events, seats: match().seats, violations: 0, corrections: 0,
+});
+const unlocks = (matches: MatchRecord[], unlocked = new Set<string>()) => newlyUnlocked({ matches, facts: {}, unlocked }).map((a) => a.title);
+
+test("catalog holds 150 unique achievements, 60 of them hidden", () => {
+  assert.equal(ACHIEVEMENTS.length, 150);
+  assert.equal(new Set(ACHIEVEMENTS.map((a) => a.id)).size, 150);
+  assert.equal(new Set(ACHIEVEMENTS.map((a) => a.title)).size, 150);
+  assert.equal(ACHIEVEMENTS.filter((a) => a.hidden).length, 60);
+});
+
+test("an empty history unlocks nothing", () => assert.deepEqual(unlocks([]), []));
+
+test("Take the W needs three distinct correct W answers and never unlocks twice", () => {
+  const events = questions.slice(0, 3).map((q) => event({ qid: q.id, answer: q.id }));
+  assert.ok(unlocks([record(events)]).includes("Take the W"));
+  assert.ok(!unlocks([record(events.slice(0, 2))]).includes("Take the W"));
+  assert.ok(!unlocks([record([events[0]!, events[0]!, events[0]!])]).includes("Take the W"));
+  assert.ok(!unlocks([record(events)], new Set(["a001"])).includes("Take the W"));
+});
