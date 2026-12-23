@@ -1,6 +1,6 @@
 import { useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun, Users } from "lucide-react";
 import { Mark } from "./mark";
 import { usePlayer } from "@/lib/player";
 import { applyTheme, setPrefs, usePrefs } from "@/lib/prefs";
@@ -10,6 +10,7 @@ export const APP_VERSION = "0.9.3";
 
 const NAV = [
   { href: "/", label: "Play" },
+  { href: "/multiplayer", label: "Multiplayer" },
   { href: "/daily", label: "Daily" },
   { href: "/bank", label: "Question Bank" },
   { href: "/performance", label: "Performance" },
@@ -73,8 +74,11 @@ export function Shell({ children }: { children: ReactNode }) {
                       className={cn(
                         "block px-2.5 h-12 leading-[48px] whitespace-nowrap border-b-2 border-transparent text-muted-foreground hover:text-foreground",
                         active && "border-foreground text-foreground",
+                        n.href === "/multiplayer" && "inline-flex items-center gap-1.5 font-semibold text-team-a hover:text-team-a",
+                        n.href === "/multiplayer" && active && "border-team-a",
                       )}
                     >
+                      {n.href === "/multiplayer" && <Users className="w-3.5 h-3.5" />}
                       {n.label}
                     </Link>
                   </li>

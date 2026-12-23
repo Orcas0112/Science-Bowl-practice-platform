@@ -31,4 +31,6 @@ export interface Achievement {
   rarityPercent: number | null;
   /** @nullable */
   unavailableReason: string | null;
+  /** @nullable */
+  art: string | null;
 }

@@ -36,7 +36,7 @@ export function defaultConfig(mode: MatchConfigMode, nickname: string): MatchCon
   const full = mode === "regional" || mode === "national";
   return {
     mode,
-    presentation: full ? "voice" : "both",
+    presentation: "voice",
     answerMethod: "typed",
     status: mode === "review" ? "missed" : "any",
     formats: ["mc", "short"],

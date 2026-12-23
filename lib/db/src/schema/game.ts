@@ -14,6 +14,8 @@ export const matchesTable = pgTable("matches", {
   id: text("id").primaryKey(),
   playerId: text("player_id").notNull().references(() => playersTable.id),
   finished: boolean("finished").notNull().default(false),
+  /** Online matches: player id to seat code. Null for single-device matches. */
+  participants: jsonb("participants").$type<Record<string, string>>(),
   state: jsonb("state").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [index("matches_player_idx").on(t.playerId)]);

@@ -9,10 +9,13 @@ import type { CurrentQuestionFormat } from './currentQuestionFormat';
 import type { CurrentQuestionKind } from './currentQuestionKind';
 
 export interface CurrentQuestion {
-  id: string;
+  /** @nullable */
+  id: string | null;
   kind: CurrentQuestionKind;
   format: CurrentQuestionFormat;
   subject: string;
-  speechText: string;
-  imageUrl: string;
+  /** @nullable */
+  speechText: string | null;
+  /** @nullable */
+  imageUrl: string | null;
 }

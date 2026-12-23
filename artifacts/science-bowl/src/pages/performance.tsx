@@ -140,7 +140,7 @@ export default function PerformancePage() {
                         mode: "custom",
                         subtopics: [w.name],
                         questionCount: 10,
-                        presentation: "both",
+                        presentation: "voice",
                         answerMethod: "typed",
                         answerSeconds: 8,
                         audioEnabled: true,

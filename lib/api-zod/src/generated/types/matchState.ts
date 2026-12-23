@@ -51,4 +51,5 @@ export interface MatchState {
   newAchievements: UnlockNotice[];
   moments: Moment[];
   log: LogEntry[];
+  audioKey: string;
 }

@@ -1,38 +1,22 @@
 import { randomUUID } from "node:crypto";
 import path from "node:path";
-import { Router, type IRouter } from "express";
-import { and, asc, eq, sql } from "drizzle-orm";
+import { Router, type IRouter, type Response } from "express";
+import { eq, sql } from "drizzle-orm";
 import { db, matchesTable, playersTable, unlocksTable } from "@workspace/db";
 import { CreateMatchBody, CreatePlayerBody, MatchActionBody, RecordProfileEventBody, UpdatePlayerBody } from "@workspace/api-zod";
 import { byId, questions, SUBJECTS } from "../game/bank";
 import { buildQueue, rng, type History } from "../game/select";
-import { apply, loadQuestion, RuleError } from "../game/engine";
+import { apply, currentQuestion, loadQuestion, RuleError } from "../game/engine";
 import { view } from "../game/view";
-import { ACHIEVEMENTS, localDay, newlyUnlocked, type Facts, type MatchRecord } from "../game/achievements";
+import { ACHIEVEMENTS, type Facts } from "../game/achievements";
+import { award, findPlayer, HttpError, localDay, records, states, type Player } from "../game/store";
+import { artFor } from "../game/art";
+import { prefetch, synth } from "../speech/tts";
+import { DEFAULT_VOICE, PHRASES, VOICES, voiceId } from "../speech/voices";
 import { achievementList, stats, summary, momentsFor } from "../game/stats";
 import type { MatchConfig, MatchState, Seat } from "../game/types";
 
 const router: IRouter = Router();
-type Player = typeof playersTable.$inferSelect;
-type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
-
-class HttpError extends Error {
-  constructor(public status: number, message: string) { super(message); }
-}
-
-async function findPlayer(id: string, conn: typeof db | Tx = db): Promise<Player> {
-  const [p] = await conn.select().from(playersTable).where(eq(playersTable.id, id));
-  if (!p) throw new HttpError(404, "Player not found");
-  return p;
-}
-const states = async (playerId: string, conn: typeof db | Tx = db): Promise<MatchState[]> =>
-  (await conn.select().from(matchesTable).where(eq(matchesTable.playerId, playerId)).orderBy(asc(matchesTable.createdAt))).map((r) => r.state as MatchState);
-
-export const toRecord = (s: MatchState): MatchRecord => ({
-  id: s.id, config: s.config, date: localDay(s.createdAt), finished: s.phase === "finished", scores: s.scores,
-  winner: s.winner, events: s.events, seats: s.seats, violations: s.violations, corrections: s.corrections,
-});
-
 function history(all: MatchState[]): History {
   const h: History = { seen: new Set(), missed: new Set(), answered: new Set() };
   for (const s of all)
@@ -46,12 +30,17 @@ function history(all: MatchState[]): History {
   return h;
 }
 
-/** Evaluates the catalog against recorded events and stores anything new. */
-async function award(tx: Tx, player: Player, all: MatchState[]) {
-  const rows = await tx.select().from(unlocksTable).where(eq(unlocksTable.playerId, player.id));
-  const found = newlyUnlocked({ matches: all.map(toRecord), facts: player.facts as Facts, unlocked: new Set(rows.map((r) => r.achievementId)) });
-  if (found.length) await tx.insert(unlocksTable).values(found.map((a) => ({ playerId: player.id, achievementId: a.id }))).onConflictDoNothing();
-  return found.map((a) => ({ id: a.id, title: a.title, description: a.description, tier: a.tier, icon: a.icon }));
+/** Renders the lines a match is about to need, so the moderator does not hesitate. */
+function rehearse(s: MatchState) {
+  if (s.phase === "finished" || s.config.presentation === "text") return;
+  const voice = voiceId(s.config.voice);
+  prefetch(voice, s.announcement, true);
+  const current = currentQuestion(s);
+  if (current) prefetch(voice, current.speech, true);
+  for (const id of [s.queue[s.index]?.[1], ...(s.queue[s.index + 1] ?? [])]) {
+    const q = id ? byId.get(id) : undefined;
+    if (q) prefetch(voice, q.speech);
+  }
 }
 
 async function playerView(p: Player) {
@@ -59,6 +48,32 @@ async function playerView(p: Player) {
   const xp = correct.size * 10;
   return { id: p.id, nickname: p.nickname, initials: p.initials, color: p.color, pinnedAchievements: p.pinned, xp, level: 1 + Math.floor(Math.sqrt(xp / 100)) };
 }
+
+// ---------------------------------------------------------------- moderator voice
+async function sendClip(res: Response, voice: string, text: string) {
+  let file: string;
+  try {
+    file = (await synth(voice, text)).file;
+  } catch (err) {
+    res.req.log.error({ err }, "Speech rendering failed");
+    throw new HttpError(503, "The moderator voice is unavailable right now.");
+  }
+  res.sendFile(file, { dotfiles: "allow", headers: { "Cache-Control": "no-store", "Content-Type": "audio/mpeg" } });
+}
+const SAMPLE = "Toss-up, Chemistry, short answer. What is the chemical formula for sulfuric acid? Bonus: to the nearest whole number, what is the square root of 150?";
+
+router.get("/voices", (_req, res) => {
+  res.json(VOICES.map((v) => ({ ...v, previewUrl: `/api/voices/${v.id}/preview`, isDefault: v.id === DEFAULT_VOICE })));
+});
+router.get("/voices/phrase/:phrase", async (req, res) => {
+  const text = PHRASES[req.params.phrase];
+  if (!text) throw new HttpError(404, "Unknown phrase");
+  await sendClip(res, voiceId(req.query.voice), text);
+});
+router.get("/voices/:voiceId/preview", async (req, res) => {
+  if (voiceId(req.params.voiceId) !== req.params.voiceId) throw new HttpError(404, "Unknown voice");
+  await sendClip(res, req.params.voiceId, SAMPLE);
+});
 
 // ---------------------------------------------------------------- question bank
 const count = <T>(items: T[], key: (t: T) => string) => {
@@ -134,7 +149,7 @@ router.patch("/players/:playerId", async (req, res) => {
     nickname: body.nickname ?? p.nickname, initials: body.initials?.toUpperCase() ?? p.initials,
     color: body.color ?? p.color, pinned: body.pinnedAchievements?.slice(0, 6) ?? p.pinned, facts: { ...facts },
   }).where(eq(playersTable.id, p.id)).returning();
-  await db.transaction(async (tx) => award(tx, next!, await states(p.id, tx)));
+  await db.transaction(async (tx) => award(tx, next!));
   res.json(await playerView(next!));
 });
 router.get("/players/:playerId/stats", async (req, res) => {
@@ -146,7 +161,7 @@ router.get("/players/:playerId/achievements", async (req, res) => {
   const unlocks = await db.select().from(unlocksTable).where(eq(unlocksTable.playerId, p.id));
   const holders = await db.select({ id: unlocksTable.achievementId, n: sql<number>`count(*)::int` }).from(unlocksTable).groupBy(unlocksTable.achievementId);
   const [{ n: players }] = (await db.select({ n: sql<number>`count(distinct ${matchesTable.playerId})::int` }).from(matchesTable).where(eq(matchesTable.finished, true))) as [{ n: number }];
-  res.json(achievementList({ matches: (await states(p.id)).map(toRecord), facts: p.facts as Facts, unlocked: new Set(unlocks.map((u) => u.achievementId)) }, unlocks, holders, players));
+  res.json(achievementList({ matches: (await records(p.id)).map((r) => r.record), facts: p.facts as Facts, unlocked: new Set(unlocks.map((u) => u.achievementId)) }, unlocks, holders, players));
 });
 router.post("/players/:playerId/events", async (req, res) => {
   const body = RecordProfileEventBody.parse(req.body);
@@ -162,7 +177,7 @@ router.post("/players/:playerId/events", async (req, res) => {
     if (body.type === "voice_used") { facts.voices = addTo(facts.voices, body.value); facts.voiceTotal = body.total ?? facts.voiceTotal; }
     if (body.type === "bank_explored" && SUBJECTS.includes(body.value ?? "")) facts.categories = addTo(facts.categories, body.value);
     await tx.update(playersTable).set({ facts: { ...facts } }).where(eq(playersTable.id, p.id));
-    return award(tx, { ...p, facts: { ...facts } }, await states(p.id, tx));
+    return award(tx, { ...p, facts: { ...facts } });
   });
   res.json({ newAchievements });
 });
@@ -196,6 +211,9 @@ router.post("/matches", async (req, res) => {
   const player = await findPlayer(body.playerId);
   const config = body.config as MatchConfig;
   if (config.mode === "daily") Object.assign(config, { difficulty: "varsity" });
+  // Written questions are an explicit option in custom practice only; everything else is listen-only.
+  if (config.mode !== "custom") config.presentation = "voice";
+  if (config.presentation === "voice") config.audioEnabled = true;
   const id = randomUUID(), now = Date.now();
   const halfMs = config.mode === "regional" ? 8 * 60_000 : config.mode === "national" ? 10 * 60_000 : null;
   const wanted = halfMs ? 60 : config.mode === "daily" ? 10 : (config.questionCount ?? (config.mode === "quick" ? 10 : 20));
@@ -214,13 +232,23 @@ router.post("/matches", async (req, res) => {
   loadQuestion(s, bonusOnly ? "bonus" : "tossup", now, rng(`${id}-0`));
   if (bonusOnly) { s.bonusTeam = "A"; s.recognized = "A-C"; }
   await db.insert(matchesTable).values({ id, playerId: player.id, state: s });
+  rehearse(s);
   res.status(201).json(view(s));
 });
 
 router.get("/matches/:matchId", async (req, res) => {
   const [row] = await db.select().from(matchesTable).where(eq(matchesTable.id, req.params.matchId));
-  if (!row) throw new HttpError(404, "Match not found");
+  if (!row || row.participants) throw new HttpError(404, "Match not found");
   res.json(view(row.state as MatchState));
+});
+
+router.get("/matches/:matchId/audio/:kind", async (req, res) => {
+  const [row] = await db.select().from(matchesTable).where(eq(matchesTable.id, req.params.matchId));
+  if (!row || row.participants) throw new HttpError(404, "Match not found");
+  const s = row.state as MatchState;
+  const text = req.params.kind === "question" ? currentQuestion(s)?.speech : s.announcement;
+  if (!text) throw new HttpError(404, "Nothing to read");
+  await sendClip(res, voiceId(req.query.voice), text);
 });
 
 router.post("/matches/:matchId/actions", async (req, res) => {
@@ -228,7 +256,7 @@ router.post("/matches/:matchId/actions", async (req, res) => {
   const state = await db.transaction(async (tx) => {
     // The row lock makes the first buzz to arrive win; later ones see the new state and are refused.
     const [row] = await tx.select().from(matchesTable).where(eq(matchesTable.id, req.params.matchId)).for("update");
-    if (!row) throw new HttpError(404, "Match not found");
+    if (!row || row.participants) throw new HttpError(404, "Match not found");
     const s = row.state as MatchState;
     const now = Date.now(), random = rng(`${s.id}-${s.version}`);
     const events = s.events.length;
@@ -243,26 +271,19 @@ router.post("/matches/:matchId/actions", async (req, res) => {
     await tx.update(matchesTable).set({ state: s, finished }).where(eq(matchesTable.id, s.id));
     if (s.events.length > events || finished) {
       const player = await findPlayer(s.playerId, tx);
-      const found = await award(tx, player, await states(player.id, tx));
+      const found = await award(tx, player);
       const earlier = s.unlockedThisMatch;
       s.unlockedThisMatch = [...earlier, ...found.map((f) => f.id)];
       // The results screen repeats everything earned during the match.
       s.newAchievements = finished
-        ? ACHIEVEMENTS.filter((a) => s.unlockedThisMatch.includes(a.id)).map((a) => ({ id: a.id, title: a.title, description: a.description, tier: a.tier, icon: a.icon }))
+        ? ACHIEVEMENTS.filter((a) => s.unlockedThisMatch.includes(a.id)).map((a) => ({ id: a.id, title: a.title, description: a.description, tier: a.tier, icon: a.icon, art: artFor(a.id) }))
         : found;
-      await tx.update(matchesTable).set({ state: s }).where(and(eq(matchesTable.id, s.id)));
+      await tx.update(matchesTable).set({ state: s }).where(eq(matchesTable.id, s.id));
     }
     return s;
   });
+  rehearse(state);
   res.json(view(state));
-});
-
-router.use((err: unknown, req: any, res: any, next: any) => {
-  if (err instanceof HttpError) return res.status(err.status).json({ error: err.message });
-  if (err instanceof RuleError) return res.status(409).json({ error: err.message });
-  if (err instanceof Error && err.name === "ZodError") return res.status(400).json({ error: "Invalid request" });
-  req.log.error({ err }, "Request failed");
-  return res.status(500).json({ error: "Something went wrong" });
 });
 
 export default router;

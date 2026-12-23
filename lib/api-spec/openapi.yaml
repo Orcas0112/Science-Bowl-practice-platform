@@ -660,6 +660,234 @@
      }
     }
    }
+  },
+  "/voices": {
+   "get": {
+    "operationId": "listVoices",
+    "tags": [
+     "voices"
+    ],
+    "summary": "listVoices",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Voice"
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/rooms": {
+   "post": {
+    "operationId": "createRoom",
+    "tags": [
+     "rooms"
+    ],
+    "summary": "createRoom",
+    "responses": {
+     "201": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Room"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RoomInput"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/rooms/{code}/join": {
+   "post": {
+    "operationId": "joinRoom",
+    "tags": [
+     "rooms"
+    ],
+    "summary": "joinRoom",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Room"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RoomJoin"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/rooms/{code}/actions": {
+   "post": {
+    "operationId": "roomAction",
+    "tags": [
+     "rooms"
+    ],
+    "summary": "roomAction",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Room"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RoomAction"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/rooms/{code}/sync": {
+   "post": {
+    "operationId": "syncRoom",
+    "tags": [
+     "rooms"
+    ],
+    "summary": "syncRoom",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Room"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RoomJoin"
+       }
+      }
+     }
+    }
+   }
   }
  },
  "components": {
@@ -1218,6 +1446,9 @@
      },
      "audioEnabled": {
       "type": "boolean"
+     },
+     "voice": {
+      "type": "string"
      }
     },
     "required": [
@@ -1284,7 +1515,10 @@
     "type": "object",
     "properties": {
      "id": {
-      "type": "string"
+      "type": [
+       "string",
+       "null"
+      ]
      },
      "kind": {
       "type": "string",
@@ -1304,10 +1538,16 @@
       "type": "string"
      },
      "speechText": {
-      "type": "string"
+      "type": [
+       "string",
+       "null"
+      ]
      },
      "imageUrl": {
-      "type": "string"
+      "type": [
+       "string",
+       "null"
+      ]
      }
     },
     "required": [
@@ -1434,6 +1674,12 @@
      },
      "icon": {
       "type": "string"
+     },
+     "art": {
+      "type": [
+       "string",
+       "null"
+      ]
      }
     },
     "required": [
@@ -1645,6 +1891,9 @@
       "items": {
        "$ref": "#/components/schemas/LogEntry"
       }
+     },
+     "audioKey": {
+      "type": "string"
      }
     },
     "required": [
@@ -1674,7 +1923,8 @@
      "winner",
      "newAchievements",
      "moments",
-     "log"
+     "log",
+     "audioKey"
     ]
    },
    "MatchAction": {
@@ -1810,6 +2060,12 @@
        "string",
        "null"
       ]
+     },
+     "art": {
+      "type": [
+       "string",
+       "null"
+      ]
      }
     },
     "required": [
@@ -1827,7 +2083,8 @@
      "unlockedAt",
      "timesEarned",
      "rarityPercent",
-     "unavailableReason"
+     "unavailableReason",
+     "art"
     ]
    },
    "Accuracy": {
@@ -2053,6 +2310,425 @@
     },
     "required": [
      "newAchievements"
+    ]
+   },
+   "Voice": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "previewUrl": {
+      "type": "string"
+     },
+     "isDefault": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "description",
+     "previewUrl",
+     "isDefault"
+    ]
+   },
+   "RoomSettings": {
+    "type": "object",
+    "properties": {
+     "format": {
+      "type": "string",
+      "enum": [
+       "friendly",
+       "regional",
+       "national"
+      ]
+     },
+     "questionCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 40
+     },
+     "subjects": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "answerMethod": {
+      "type": "string",
+      "enum": [
+       "typed",
+       "spoken"
+      ]
+     },
+     "answerSeconds": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 30
+     },
+     "difficulty": {
+      "type": "string",
+      "enum": [
+       "rookie",
+       "varsity",
+       "champion"
+      ]
+     },
+     "fillBots": {
+      "type": "boolean"
+     },
+     "moderator": {
+      "type": "string",
+      "enum": [
+       "auto",
+       "human"
+      ]
+     },
+     "teamAName": {
+      "type": "string"
+     },
+     "teamBName": {
+      "type": "string"
+     },
+     "voice": {
+      "type": "string"
+     },
+     "speed": {
+      "type": "number",
+      "minimum": 0.7,
+      "maximum": 1.4
+     }
+    },
+    "required": [
+     "format",
+     "questionCount",
+     "subjects",
+     "answerMethod",
+     "answerSeconds",
+     "difficulty",
+     "fillBots",
+     "moderator",
+     "teamAName",
+     "teamBName",
+     "voice",
+     "speed"
+    ]
+   },
+   "RoomInput": {
+    "type": "object",
+    "properties": {
+     "playerId": {
+      "type": "string"
+     },
+     "settings": {
+      "$ref": "#/components/schemas/RoomSettings"
+     }
+    },
+    "required": [
+     "playerId"
+    ]
+   },
+   "RoomJoin": {
+    "type": "object",
+    "properties": {
+     "playerId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "playerId"
+    ]
+   },
+   "RoomAction": {
+    "type": "object",
+    "properties": {
+     "playerId": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "seat",
+       "ready",
+       "settings",
+       "leave",
+       "start",
+       "buzz",
+       "answer",
+       "judge",
+       "next",
+       "blurt",
+       "violation",
+       "correct_score",
+       "skip_question",
+       "end",
+       "lobby"
+      ]
+     },
+     "seat": {
+      "type": "string"
+     },
+     "memberId": {
+      "type": "string"
+     },
+     "ready": {
+      "type": "boolean"
+     },
+     "answer": {
+      "type": "string"
+     },
+     "correct": {
+      "type": "boolean"
+     },
+     "settings": {
+      "$ref": "#/components/schemas/RoomSettings"
+     },
+     "team": {
+      "type": "string",
+      "enum": [
+       "A",
+       "B"
+      ]
+     },
+     "points": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "playerId",
+     "type"
+    ]
+   },
+   "RoomMember": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "nickname": {
+      "type": "string"
+     },
+     "initials": {
+      "type": "string"
+     },
+     "seat": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "ready": {
+      "type": "boolean"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "player",
+       "moderator",
+       "spectator"
+      ]
+     },
+     "isHost": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "id",
+     "nickname",
+     "initials",
+     "seat",
+     "ready",
+     "role",
+     "isHost"
+    ]
+   },
+   "RoomYou": {
+    "type": "object",
+    "properties": {
+     "memberId": {
+      "type": "string"
+     },
+     "seat": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "player",
+       "moderator",
+       "spectator"
+      ]
+     },
+     "isHost": {
+      "type": "boolean"
+     },
+     "canJudge": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "memberId",
+     "seat",
+     "role",
+     "isHost",
+     "canJudge"
+    ]
+   },
+   "RoomClip": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string"
+     },
+     "startAt": {
+      "type": "number"
+     },
+     "rate": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "url",
+     "startAt",
+     "rate"
+    ]
+   },
+   "RoomDeadline": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "at": {
+      "type": "number"
+     },
+     "totalMs": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "label",
+     "at",
+     "totalMs"
+    ]
+   },
+   "PrivateQuestion": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string"
+     },
+     "answer": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "answer"
+    ]
+   },
+   "Room": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "version": {
+      "type": "integer"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "lobby",
+       "playing",
+       "finished"
+      ]
+     },
+     "settings": {
+      "$ref": "#/components/schemas/RoomSettings"
+     },
+     "you": {
+      "$ref": "#/components/schemas/RoomYou"
+     },
+     "members": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/RoomMember"
+      }
+     },
+     "match": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/MatchState"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "clip": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/RoomClip"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "deadline": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/RoomDeadline"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "serverNow": {
+      "type": "number"
+     },
+     "privateQuestion": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/PrivateQuestion"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "startBlocker": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "code",
+     "version",
+     "status",
+     "settings",
+     "you",
+     "members",
+     "match",
+     "clip",
+     "deadline",
+     "serverNow",
+     "privateQuestion",
+     "startBlocker"
     ]
    }
   }

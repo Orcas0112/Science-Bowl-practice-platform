@@ -1,0 +1,37 @@
+import { asc, eq, or, sql, and, isNull } from "drizzle-orm";
+import { db, matchesTable, playersTable, unlocksTable } from "@workspace/db";
+import { localDay, newlyUnlocked, type Facts, type MatchRecord } from "./achievements";
+import { artFor } from "./art";
+import { perspective } from "./perspective";
+import type { MatchState, Unlock } from "./types";
+
+export type Player = typeof playersTable.$inferSelect;
+export type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
+export class HttpError extends Error {
+  constructor(public status: number, message: string) { super(message); }
+}
+
+export async function findPlayer(id: string, conn: typeof db | Tx = db): Promise<Player> {
+  const [p] = await conn.select().from(playersTable).where(eq(playersTable.id, id));
+  if (!p) throw new HttpError(404, "Player not found");
+  return p;
+}
+
+/** A player's matches, each seen from their own seat (which is then treated as "A-C"). */
+export async function records(playerId: string, conn: typeof db | Tx = db): Promise<{ state: MatchState; record: MatchRecord }[]> {
+  const rows = await conn.select().from(matchesTable)
+    .where(or(and(eq(matchesTable.playerId, playerId), isNull(matchesTable.participants)), sql`jsonb_exists(${matchesTable.participants}, ${playerId})`))
+    .orderBy(asc(matchesTable.createdAt));
+  return rows.map((r) => perspective(r.state as MatchState, r.participants, playerId));
+}
+export const states = async (playerId: string, conn: typeof db | Tx = db) => (await records(playerId, conn)).map((r) => r.state);
+
+/** Evaluates the catalog against recorded events and stores anything new. */
+export async function award(tx: Tx, player: Player): Promise<Unlock[]> {
+  const rows = await tx.select().from(unlocksTable).where(eq(unlocksTable.playerId, player.id));
+  const matches = (await records(player.id, tx)).map((r) => r.record);
+  const found = newlyUnlocked({ matches, facts: player.facts as Facts, unlocked: new Set(rows.map((r) => r.achievementId)) });
+  if (found.length) await tx.insert(unlocksTable).values(found.map((a) => ({ playerId: player.id, achievementId: a.id }))).onConflictDoNothing();
+  return found.map((a) => ({ id: a.id, title: a.title, description: a.description, tier: a.tier, icon: a.icon, art: artFor(a.id) }));
+}
+export { localDay };

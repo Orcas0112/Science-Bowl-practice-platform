@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Lock, Pin, Search } from "lucide-react";
+import { Lock, Pin, PinOff, Search } from "lucide-react";
 import { format, parseISO } from "date-fns";
 import { useQueryClient } from "@tanstack/react-query";
 import {
@@ -10,14 +10,15 @@ import {
   type Achievement,
 } from "@workspace/api-client-react";
 import { PageHeader } from "@/components/shell";
-import { AchievementIcon } from "@/components/achievement-icon";
-import { Empty, ErrorRow, Meter, Panel, Seg } from "@/components/kit";
+import { AchievementIcon, palette, tierRank, TIER_ORDER } from "@/components/achievement-icon";
+import { Btn, Empty, ErrorRow, Meter, Panel, Seg } from "@/components/kit";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { usePlayer } from "@/lib/player";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
-const CATS = ["all", "skill", "mastery", "team", "exploration", "legendary", "hidden"] as const;
+const CATS = ["skill", "mastery", "team", "exploration", "legendary", "hidden"] as const;
 type Filter = "all" | "unlocked" | "locked" | "hidden";
 
 const date = (s: string) => {
@@ -27,6 +28,14 @@ const date = (s: string) => {
     return s;
   }
 };
+const isUnknown = (a: Achievement) => a.hidden && !a.unlocked;
+const titleOf = (a: Achievement) => (isUnknown(a) ? "Unknown" : a.title ?? "Untitled");
+const rarityText = (a: Achievement) => (a.rarityPercent != null ? `${a.rarityPercent.toFixed(1)}% of players` : "rarity not yet available");
+const tierLabel = (t: string) => t.charAt(0).toUpperCase() + t.slice(1).toLowerCase();
+
+function Medal({ a, className }: { a: Achievement; className?: string }) {
+  return <AchievementIcon icon={a.icon} tier={a.tier} art={a.art} category={a.category} locked={!a.unlocked} unknown={isUnknown(a) || !a.art} className={className} />;
+}
 
 export default function AchievementsPage() {
   const { playerId, player } = usePlayer();
@@ -34,31 +43,18 @@ export default function AchievementsPage() {
   const { toast } = useToast();
   const list = useListAchievements(playerId, { query: { queryKey: getListAchievementsQueryKey(playerId) } });
   const update = useUpdatePlayer();
-  const [cat, setCat] = useState<(typeof CATS)[number]>("all");
+  const [cat, setCat] = useState<string>("all");
   const [filter, setFilter] = useState<Filter>("all");
+  const [tier, setTier] = useState<string>("all");
   const [q, setQ] = useState("");
+  const [openId, setOpenId] = useState<string | null>(null);
 
-  const all = list.data ?? [];
-  const unlocked = all.filter((a) => a.unlocked);
+  const all = useMemo(() => list.data ?? [], [list.data]);
+  const unlocked = useMemo(() => all.filter((a) => a.unlocked), [all]);
   const recent = useMemo(
-    () => [...unlocked].filter((a) => a.unlockedAt).sort((a, b) => (b.unlockedAt ?? "").localeCompare(a.unlockedAt ?? "")).slice(0, 5),
+    () => unlocked.filter((a) => a.unlockedAt).sort((a, b) => (b.unlockedAt ?? "").localeCompare(a.unlockedAt ?? "")).slice(0, 6),
     [unlocked],
   );
-  const rarest = useMemo(
-    () => [...unlocked].filter((a) => a.rarityPercent != null).sort((a, b) => (a.rarityPercent ?? 0) - (b.rarityPercent ?? 0)).slice(0, 5),
-    [unlocked],
-  );
-  const shown = all.filter((a) => {
-    if (cat !== "all" && a.category !== cat) return false;
-    if (filter === "unlocked" && !a.unlocked) return false;
-    if (filter === "locked" && a.unlocked) return false;
-    if (filter === "hidden" && !a.hidden) return false;
-    if (q) {
-      const t = `${a.title ?? ""} ${a.description ?? ""} ${a.hint ?? ""}`.toLowerCase();
-      if (!t.includes(q.toLowerCase())) return false;
-    }
-    return true;
-  });
   const pinned = player.pinnedAchievements;
 
   const togglePin = (id: string) => {
@@ -69,18 +65,21 @@ export default function AchievementsPage() {
     }
     update.mutate(
       { playerId, data: { pinnedAchievements: next } },
-      { onSuccess: (p) => qc.setQueryData(getGetPlayerQueryKey(playerId), p) },
+      {
+        onSuccess: (p) => qc.setQueryData(getGetPlayerQueryKey(playerId), p),
+        onError: () => toast({ title: "Could not update pins", variant: "destructive" }),
+      },
     );
   };
 
   if (list.isLoading)
     return (
-      <div className="max-w-7xl mx-auto px-4 py-8 space-y-3">
+      <div className="max-w-7xl mx-auto px-4 py-8 space-y-4">
         <Skeleton className="h-10 w-72" />
-        <Skeleton className="h-24" />
-        <div className="grid md:grid-cols-2 gap-2">
-          {Array.from({ length: 8 }).map((_, i) => (
-            <Skeleton key={i} className="h-16" />
+        <Skeleton className="h-40" />
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+          {Array.from({ length: 12 }).map((_, i) => (
+            <Skeleton key={i} className="aspect-[3/4]" />
           ))}
         </div>
       </div>
@@ -96,6 +95,25 @@ export default function AchievementsPage() {
 
   const completion = all.length ? unlocked.length / all.length : 0;
   const byId = new Map(all.map((a) => [a.id, a]));
+  const open = openId ? byId.get(openId) ?? null : null;
+  const tiers = TIER_ORDER.filter((t) => all.some((a) => a.tier.toLowerCase() === t));
+
+  const shown = all.filter((a) => {
+    if (cat !== "all" && a.category !== cat) return false;
+    if (tier !== "all" && a.tier.toLowerCase() !== tier) return false;
+    if (filter === "unlocked" && !a.unlocked) return false;
+    if (filter === "locked" && a.unlocked) return false;
+    if (filter === "hidden" && !a.hidden) return false;
+    if (q) {
+      const t = `${isUnknown(a) ? "" : `${a.title ?? ""} ${a.description ?? ""}`} ${a.hint ?? ""} ${a.tier}`.toLowerCase();
+      if (!t.includes(q.toLowerCase())) return false;
+    }
+    return true;
+  });
+  const groups = CATS.map((c) => ({
+    c,
+    items: shown.filter((a) => a.category === c).sort((x, y) => tierRank(y.tier) - tierRank(x.tier) || Number(y.unlocked) - Number(x.unlocked)),
+  })).filter((g) => g.items.length);
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
@@ -109,71 +127,83 @@ export default function AchievementsPage() {
         </div>
       </PageHeader>
 
-      <div className="grid lg:grid-cols-3 gap-4 mb-6">
-        <Panel title={`Pinned · ${pinned.length}/6`}>
-          {pinned.length === 0 ? (
-            <Empty title="Nothing pinned.">Pin up to six unlocked achievements to your profile.</Empty>
-          ) : (
-            <div className="p-3 grid grid-cols-6 gap-2">
-              {pinned.map((id) => {
-                const a = byId.get(id);
-                return a ? (
-                  <button key={id} title={a.title ?? ""} onClick={() => togglePin(id)} data-testid={`button-unpin-${id}`}>
-                    <AchievementIcon icon={a.icon} tier={a.tier} className="w-full h-auto" />
-                  </button>
-                ) : null;
-              })}
+      {/* Cabinet: pinned shelf + category ledger */}
+      <section className="border bg-card mb-6 grid lg:grid-cols-[1fr_300px]">
+        <div className="p-5 border-b lg:border-b-0 lg:border-r">
+          <div className="flex items-baseline justify-between mb-4">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Display case · {pinned.length}/6</h2>
+            <span className="text-[11.5px] text-muted-foreground">Shown on your profile</span>
+          </div>
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
+            {Array.from({ length: 6 }).map((_, i) => {
+              const a = pinned[i] ? byId.get(pinned[i]) : undefined;
+              return a ? (
+                <button key={a.id} onClick={() => setOpenId(a.id)} className="group text-center" data-testid={`button-pinned-${a.id}`}>
+                  <div className="aspect-square p-1.5 transition-transform group-hover:-translate-y-0.5">
+                    <Medal a={a} className="w-full h-full" />
+                  </div>
+                  <div className="h-1.5 bg-muted border-t mt-1" />
+                  <div className="text-[11px] mt-1.5 truncate">{titleOf(a)}</div>
+                </button>
+              ) : (
+                <div key={i} className="text-center">
+                  <div className="aspect-square rounded-full border border-dashed grid place-items-center text-muted-foreground/60 font-mono text-[10px]">{i + 1}</div>
+                  <div className="h-1.5 bg-muted border-t mt-1" />
+                  <div className="text-[11px] mt-1.5 text-muted-foreground">Empty</div>
+                </div>
+              );
+            })}
+          </div>
+          {recent.length > 0 && (
+            <div className="mt-5 pt-4 border-t">
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground mb-2">Recently unlocked</h3>
+              <ul className="flex flex-wrap gap-x-5 gap-y-2">
+                {recent.map((a) => (
+                  <li key={a.id}>
+                    <button onClick={() => setOpenId(a.id)} className="flex items-center gap-2 text-sm hover:underline" data-testid={`button-recent-${a.id}`}>
+                      <Medal a={a} className="w-7 h-7" />
+                      <span className="truncate max-w-[160px]">{titleOf(a)}</span>
+                      <span className="font-mono text-[10.5px] text-muted-foreground">{a.unlockedAt ? date(a.unlockedAt) : ""}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
-        </Panel>
-        <Panel title="Recently unlocked">
-          {recent.length === 0 ? (
-            <Empty title="None yet." />
-          ) : (
-            <ul>
-              {recent.map((a) => (
-                <li key={a.id} className="flex items-center gap-2 px-4 py-1.5 border-b last:border-b-0 text-sm">
-                  <AchievementIcon icon={a.icon} tier={a.tier} className="w-6 h-6" />
-                  <span className="flex-1 truncate">{a.title}</span>
-                  <span className="font-mono text-[11px] text-muted-foreground">{a.unlockedAt ? date(a.unlockedAt) : ""}</span>
+        </div>
+        <div className="p-5">
+          <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground mb-3">By category</h2>
+          <ul className="space-y-2.5">
+            {CATS.map((c) => {
+              const items = all.filter((a) => a.category === c);
+              if (!items.length) return null;
+              const got = items.filter((a) => a.unlocked).length;
+              const p = palette(c);
+              return (
+                <li key={c}>
+                  <button className="w-full text-left" onClick={() => setCat(cat === c ? "all" : c)} data-testid={`button-category-progress-${c}`}>
+                    <div className="flex justify-between text-[12.5px] mb-1">
+                      <span className={cn("flex items-center gap-2", cat === c && "font-medium")}>
+                        <span className="w-2.5 h-2.5 rounded-full" style={{ background: p.ink }} />
+                        {p.label}
+                      </span>
+                      <span className="font-mono text-[11px] text-muted-foreground">
+                        {got}/{items.length}
+                      </span>
+                    </div>
+                    <div className="h-1.5 bg-muted">
+                      <div className="h-full origin-left" style={{ background: p.ink, transform: `scaleX(${got / items.length})` }} />
+                    </div>
+                  </button>
                 </li>
-              ))}
-            </ul>
-          )}
-        </Panel>
-        <Panel title="Rarest unlocked">
-          {rarest.length === 0 ? (
-            <Empty title={unlocked.length ? "Rarity not yet available." : "None yet."} />
-          ) : (
-            <ul>
-              {rarest.map((a) => (
-                <li key={a.id} className="flex items-center gap-2 px-4 py-1.5 border-b last:border-b-0 text-sm">
-                  <AchievementIcon icon={a.icon} tier={a.tier} className="w-6 h-6" />
-                  <span className="flex-1 truncate">{a.title}</span>
-                  <span className="font-mono text-[11px] text-muted-foreground">{a.rarityPercent?.toFixed(1)}% of players</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Panel>
-      </div>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
 
-      <div className="flex flex-wrap items-center gap-2 mb-3 border-b">
-        {CATS.map((c) => {
-          const n = c === "all" ? all.length : all.filter((a) => a.category === c).length;
-          return (
-            <button
-              key={c}
-              data-testid={`tab-category-${c}`}
-              onClick={() => setCat(c)}
-              className={cn("px-2.5 h-9 text-sm capitalize border-b-2 -mb-px", cat === c ? "border-foreground" : "border-transparent text-muted-foreground hover:text-foreground")}
-            >
-              {c} <span className="font-mono text-[11px] text-muted-foreground">{n}</span>
-            </button>
-          );
-        })}
-      </div>
-      <div className="flex flex-wrap gap-2 mb-4">
+      {/* Filters */}
+      <div className="flex flex-wrap items-center gap-2 mb-5">
         <div className="relative">
           <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <input
@@ -195,59 +225,156 @@ export default function AchievementsPage() {
             { value: "hidden", label: "Hidden" },
           ]}
         />
+        <select data-testid="select-category" value={cat} onChange={(e) => setCat(e.target.value)} className="h-8 px-2 bg-card border border-input rounded-sm text-[13px]">
+          <option value="all">All categories</option>
+          {CATS.map((c) => (
+            <option key={c} value={c}>
+              {palette(c).label}
+            </option>
+          ))}
+        </select>
+        <select data-testid="select-tier" value={tier} onChange={(e) => setTier(e.target.value)} className="h-8 px-2 bg-card border border-input rounded-sm text-[13px]">
+          <option value="all">All tiers</option>
+          {tiers.map((t) => (
+            <option key={t} value={t}>
+              {tierLabel(t)}
+            </option>
+          ))}
+        </select>
+        <span className="ml-auto font-mono text-[11px] text-muted-foreground">{shown.length} shown</span>
       </div>
 
-      {shown.length === 0 ? (
+      {groups.length === 0 ? (
         <div className="border">
-          <Empty title="No achievements match." />
+          <Empty title="No achievements match.">Clear the search or pick another filter.</Empty>
         </div>
       ) : (
-        <div className="grid md:grid-cols-2 xl:grid-cols-3 border-l border-t">
-          {shown.map((a) => (
-            <Row key={a.id} a={a} pinned={pinned.includes(a.id)} onPin={() => togglePin(a.id)} pinDisabled={update.isPending} />
-          ))}
+        <div className="space-y-8">
+          {groups.map(({ c, items }) => {
+            const p = palette(c);
+            return (
+              <section key={c} data-testid={`section-category-${c}`}>
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="w-1 h-5" style={{ background: p.ink }} />
+                  <h2 className="font-display text-lg">{p.label}</h2>
+                  <span className="flex-1 border-t" />
+                  <span className="font-mono text-[11px] text-muted-foreground">{items.length}</span>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-px bg-border border">
+                  {items.map((a) => (
+                    <Plate key={a.id} a={a} pinned={pinned.includes(a.id)} onOpen={() => setOpenId(a.id)} />
+                  ))}
+                </div>
+              </section>
+            );
+          })}
         </div>
       )}
+
+      <Dialog open={!!open} onOpenChange={(o) => !o && setOpenId(null)}>
+        <DialogContent className="max-w-2xl p-0 gap-0 overflow-hidden">
+          {open && <Detail a={open} pinned={pinned.includes(open.id)} onPin={() => togglePin(open.id)} pinBusy={update.isPending} />}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
 
-function Row({ a, pinned, onPin, pinDisabled }: { a: Achievement; pinned: boolean; onPin: () => void; pinDisabled: boolean }) {
-  const unknown = a.hidden && !a.unlocked;
+function Plate({ a, pinned, onOpen }: { a: Achievement; pinned: boolean; onOpen: () => void }) {
+  const r = tierRank(a.tier);
+  const big = r >= 3;
+  const p = palette(a.category);
   const progress = a.progress != null && a.target ? a.progress / a.target : null;
   return (
-    <div className={cn("border-r border-b p-3 flex gap-3 bg-card", !a.unlocked && "bg-background")} data-testid={`card-achievement-${a.id}`}>
-      <AchievementIcon icon={a.icon} tier={a.tier} locked={!a.unlocked} unknown={unknown} className="w-11 h-11" />
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-1.5">
-          {!a.unlocked && <Lock className="w-3 h-3 text-muted-foreground shrink-0" />}
-          <span className={cn("text-sm font-medium truncate", !a.unlocked && "text-muted-foreground")}>{unknown ? "Unknown" : a.title}</span>
-          <span className="ml-auto font-mono text-[10px] uppercase text-muted-foreground border px-1">{a.tier}</span>
+    <button
+      onClick={onOpen}
+      data-testid={`card-achievement-${a.id}`}
+      className={cn(
+        "group relative text-left p-3 flex flex-col bg-card hover:bg-muted/40 transition-colors",
+        !a.unlocked && "bg-background",
+        big && "col-span-2 sm:flex-row sm:items-center sm:gap-4",
+      )}
+    >
+      {r >= 4 && a.unlocked && <span className="absolute inset-x-0 top-0 h-0.5" style={{ background: p.accent }} />}
+      <div className={cn("relative mx-auto", big ? "w-36 sm:w-40 shrink-0" : "w-24")}>
+        <Medal a={a} className="w-full h-auto transition-transform group-hover:-translate-y-0.5" />
+        {pinned && <Pin className="absolute top-0 right-0 w-3.5 h-3.5" style={{ color: p.ink }} />}
+        {a.timesEarned > 1 && (
+          <span className="absolute bottom-0 right-0 font-mono text-[10px] px-1 bg-card border" data-testid={`text-times-${a.id}`}>
+            ×{a.timesEarned}
+          </span>
+        )}
+      </div>
+      <div className={cn("min-w-0 mt-2", big ? "sm:mt-0 flex-1" : "text-center")}>
+        <div className={cn("font-mono text-[9.5px] uppercase tracking-[0.16em]", r >= 3 ? "" : "text-muted-foreground")} style={r >= 3 && a.unlocked ? { color: p.ink } : undefined}>
+          {a.tier}
         </div>
-        <div className="text-xs text-muted-foreground mt-0.5 line-clamp-2">
-          {unknown ? (a.hint ? `Hint: ${a.hint}` : "Hidden achievement") : a.description}
+        <div className={cn("text-[13px] font-medium leading-tight mt-0.5", !big && "line-clamp-2", !a.unlocked && "text-muted-foreground")}>
+          {!a.unlocked && <Lock className="inline w-3 h-3 mr-1 -mt-0.5" />}
+          {titleOf(a)}
         </div>
-        {a.unavailableReason && <div className="text-[11px] font-mono text-muted-foreground mt-1">Not yet available</div>}
-        {progress != null && !a.unlocked && (
-          <div className="flex items-center gap-2 mt-1.5">
+        {big && <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{isUnknown(a) ? (a.hint ? `Hint: ${a.hint}` : "Hidden achievement") : a.description}</p>}
+        {a.unavailableReason && <div className="font-mono text-[10px] text-muted-foreground mt-1">Not yet available</div>}
+        {progress != null && !a.unlocked && !a.unavailableReason && (
+          <div className="flex items-center gap-1.5 mt-1.5">
             <Meter value={progress} className="flex-1" />
-            <span className="font-mono text-[10.5px] text-muted-foreground">
+            <span className="font-mono text-[10px] text-muted-foreground">
               {a.progress}/{a.target}
             </span>
           </div>
         )}
-        <div className="flex items-center gap-2 mt-1.5 font-mono text-[10.5px] text-muted-foreground">
-          <span>{a.rarityPercent != null ? `${a.rarityPercent.toFixed(1)}% of players` : "rarity not yet available"}</span>
-          {a.timesEarned > 1 && <span>· ×{a.timesEarned}</span>}
-          {a.unlocked && (
-            <button
-              onClick={onPin}
-              disabled={pinDisabled}
-              data-testid={`button-pin-${a.id}`}
-              className={cn("ml-auto inline-flex items-center gap-1 hover:text-foreground", pinned && "text-foreground")}
-            >
-              <Pin className="w-3 h-3" /> {pinned ? "Pinned" : "Pin"}
-            </button>
+        <div className="font-mono text-[10px] text-muted-foreground mt-1">{rarityText(a)}</div>
+      </div>
+    </button>
+  );
+}
+
+function Detail({ a, pinned, onPin, pinBusy }: { a: Achievement; pinned: boolean; onPin: () => void; pinBusy: boolean }) {
+  const p = palette(a.category);
+  const unknown = isUnknown(a);
+  const progress = a.progress != null && a.target ? a.progress / a.target : null;
+  return (
+    <div className="grid sm:grid-cols-[260px_1fr]" data-testid={`detail-achievement-${a.id}`}>
+      <div className="p-8 grid place-items-center border-b sm:border-b-0 sm:border-r" style={{ background: a.unlocked ? p.ground : undefined }}>
+        <Medal a={a} className="w-full max-w-[220px] h-auto" />
+      </div>
+      <div className="p-6 flex flex-col">
+        <div className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted-foreground">
+          {p.label} · {a.tier}
+        </div>
+        <DialogTitle className="font-display text-2xl mt-1">{titleOf(a)}</DialogTitle>
+        <DialogDescription className="text-sm mt-2">{unknown ? (a.hint ? `Hint: ${a.hint}` : "A hidden achievement. Its requirement is revealed when you earn it.") : a.description}</DialogDescription>
+        {a.unavailableReason && (
+          <div className="mt-3 border px-3 py-2 text-xs">
+            <span className="font-medium">Not yet available.</span> <span className="text-muted-foreground">{a.unavailableReason}</span>
+          </div>
+        )}
+        <dl className="mt-4 grid grid-cols-2 gap-y-2 text-[12.5px] border-t pt-4">
+          <dt className="text-muted-foreground">Status</dt>
+          <dd data-testid="text-detail-status">{a.unlocked ? (a.unlockedAt ? `Unlocked ${date(a.unlockedAt)}` : "Unlocked") : "Locked"}</dd>
+          {progress != null && (
+            <>
+              <dt className="text-muted-foreground">Progress</dt>
+              <dd className="flex items-center gap-2">
+                <Meter value={Math.min(1, progress)} className="flex-1" />
+                <span className="font-mono text-[11px]">
+                  {a.progress}/{a.target}
+                </span>
+              </dd>
+            </>
+          )}
+          <dt className="text-muted-foreground">Rarity</dt>
+          <dd className="font-mono text-[12px]">{rarityText(a)}</dd>
+          <dt className="text-muted-foreground">Times earned</dt>
+          <dd className="font-mono text-[12px]">{a.timesEarned}</dd>
+        </dl>
+        <div className="mt-auto pt-5">
+          {a.unlocked ? (
+            <Btn variant={pinned ? "line" : "solid"} onClick={onPin} disabled={pinBusy} data-testid={`button-pin-${a.id}`}>
+              {pinned ? <PinOff className="w-4 h-4" /> : <Pin className="w-4 h-4" />} {pinned ? "Remove from display case" : "Pin to display case"}
+            </Btn>
+          ) : (
+            <span className="text-xs text-muted-foreground">Unlock it to pin it to your profile.</span>
           )}
         </div>
       </div>

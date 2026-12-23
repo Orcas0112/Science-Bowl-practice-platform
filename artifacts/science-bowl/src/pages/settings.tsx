@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, Mic, Volume2 } from "lucide-react";
+import { Check, Mic, Play, Square } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useUpdatePlayer, getGetPlayerQueryKey } from "@workspace/api-client-react";
+import { useUpdatePlayer, getGetPlayerQueryKey, useListVoices, getListVoicesQueryKey, type Voice } from "@workspace/api-client-react";
 import { PageHeader, useToggleTheme } from "@/components/shell";
-import { Btn, Field, NativeSelect, Panel, Seg } from "@/components/kit";
+import { Btn, Empty, ErrorRow, Field, Panel, Seg } from "@/components/kit";
+import { Skeleton } from "@/components/ui/skeleton";
 import { usePlayer } from "@/lib/player";
 import { SEAT_CODES, SEAT_LABEL, keyFromEvent, keyLabel, resetKeys, setPrefs, usePrefs, type SeatCode } from "@/lib/prefs";
-import { englishVoices, speak, speechAvailable } from "@/lib/speech";
+import { playClip, stopSpeech } from "@/lib/speech";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
@@ -18,7 +19,7 @@ export default function SettingsPage() {
       <PageHeader title="Settings" />
       <div className="grid gap-6">
         <Profile />
-        <Voice />
+        <VoicePicker />
         <Controls />
         <Calibration />
         <Preferences />
@@ -95,53 +96,96 @@ function Profile() {
   );
 }
 
-function useVoices() {
-  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>(() => englishVoices());
-  useEffect(() => {
-    if (!speechAvailable()) return;
-    const on = () => setVoices(englishVoices());
-    window.speechSynthesis.addEventListener("voiceschanged", on);
-    on();
-    return () => window.speechSynthesis.removeEventListener("voiceschanged", on);
-  }, []);
-  return voices;
-}
-
-function Voice() {
+function VoicePicker() {
   const prefs = usePrefs();
-  const voices = useVoices();
-  if (!speechAvailable())
-    return (
-      <Panel title="Voice">
-        <div className="p-4 text-sm text-muted-foreground">This browser has no speech synthesis. Questions will display as text with timed reading.</div>
-      </Panel>
-    );
+  const voices = useListVoices({ query: { queryKey: getListVoicesQueryKey() } });
+  const [preview, setPreview] = useState<{ id: string; state: "preparing" | "playing" | "error" } | null>(null);
+  const token = useRef(0);
+  useEffect(() => () => stopSpeech(), []);
+
+  const list = voices.data ?? [];
+  const selected = prefs.voiceURI ?? list.find((v) => v.isDefault)?.id ?? null;
+
+  const play = (v: Voice) => {
+    if (preview && preview.id === v.id && preview.state !== "error") {
+      stopSpeech();
+      setPreview(null);
+      return;
+    }
+    const t = ++token.current;
+    setPreview({ id: v.id, state: "preparing" });
+    const h = playClip(v.previewUrl, {
+      onProgress: (f) => {
+        if (f > 0 && token.current === t) setPreview((p) => (p && p.id === v.id && p.state === "preparing" ? { id: v.id, state: "playing" } : p));
+      },
+    });
+    void h.done.then((r) => {
+      if (token.current !== t) return;
+      setPreview(r === "error" ? { id: v.id, state: "error" } : null);
+    });
+  };
+
   return (
-    <Panel title="Voice" action={<span className="font-mono text-[11px] text-muted-foreground">{voices.length} English voices</span>}>
-      <div className="p-4 grid sm:grid-cols-[1fr_160px_160px_auto] gap-4 items-end">
-        <Field label="Reader">
-          <NativeSelect data-testid="select-voice" value={prefs.voiceURI ?? ""} onChange={(e) => setPrefs({ voiceURI: e.target.value || null })} className="h-9">
-            <option value="">System default</option>
-            {voices.map((v) => (
-              <option key={v.voiceURI} value={v.voiceURI}>
-                {v.name} ({v.lang})
-              </option>
-            ))}
-          </NativeSelect>
-        </Field>
+    <Panel title="Moderator voice" action={<span className="font-mono text-[11px] text-muted-foreground">{list.length ? `${list.length} voices` : ""}</span>}>
+      <div className="p-4 border-b text-[12.5px] text-muted-foreground">
+        Neural voices, synthesized by AI and generated on this app's own server. Nothing is sent to an outside speech service and nothing extra needs installing.
+      </div>
+      {voices.isLoading ? (
+        <div className="p-4 grid sm:grid-cols-2 gap-2">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Skeleton key={i} className="h-16" />
+          ))}
+        </div>
+      ) : voices.isError ? (
+        <ErrorRow onRetry={() => voices.refetch()} what="voices" />
+      ) : list.length === 0 ? (
+        <Empty title="No voices installed.">Questions will display as text with timed reading.</Empty>
+      ) : (
+        <div className="grid sm:grid-cols-2" role="radiogroup">
+          {list.map((v, i) => {
+            const on = selected === v.id;
+            const st = preview?.id === v.id ? preview.state : null;
+            return (
+              <div
+                key={v.id}
+                className={cn("flex items-start gap-3 p-4 border-b", i % 2 === 0 && "sm:border-r", on && "bg-muted/50")}
+                data-testid={`row-voice-${v.id}`}
+              >
+                <button
+                  role="radio"
+                  aria-checked={on}
+                  onClick={() => setPrefs({ voiceURI: v.id })}
+                  data-testid={`button-select-voice-${v.id}`}
+                  className="flex-1 min-w-0 text-left flex gap-3"
+                >
+                  <span className={cn("mt-0.5 w-4 h-4 rounded-full border-2 shrink-0 grid place-items-center", on ? "border-foreground" : "border-input")}>
+                    {on && <span className="w-2 h-2 rounded-full bg-foreground" />}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="text-sm font-medium">
+                      {v.name}
+                      {v.isDefault && <span className="ml-2 font-mono text-[10px] uppercase text-muted-foreground border px-1">Default</span>}
+                    </span>
+                    <span className="block text-xs text-muted-foreground mt-0.5">{v.description}</span>
+                    {st === "error" && <span className="block text-xs text-destructive mt-1">Preview is unavailable right now.</span>}
+                  </span>
+                </button>
+                <Btn variant="line" onClick={() => play(v)} data-testid={`button-preview-voice-${v.id}`} className="shrink-0">
+                  {st === "playing" ? <Square className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                  {st === "preparing" ? "Preparing…" : st === "playing" ? "Stop" : "Preview"}
+                </Btn>
+              </div>
+            );
+          })}
+        </div>
+      )}
+      <div className="p-4 grid sm:grid-cols-2 gap-6">
         <Field label={`Speed · ${prefs.rate.toFixed(2)}×`}>
-          <input data-testid="range-rate" type="range" min={0.6} max={1.6} step={0.05} value={prefs.rate} onChange={(e) => setPrefs({ rate: Number(e.target.value) })} className="accent-[hsl(var(--foreground))]" />
+          <input data-testid="range-rate" type="range" min={0.7} max={1.4} step={0.05} value={Math.min(1.4, Math.max(0.7, prefs.rate))} onChange={(e) => setPrefs({ rate: Number(e.target.value) })} className="accent-[hsl(var(--foreground))]" />
         </Field>
         <Field label={`Volume · ${Math.round(prefs.volume * 100)}`}>
           <input data-testid="range-volume" type="range" min={0} max={1} step={0.05} value={prefs.volume} onChange={(e) => setPrefs({ volume: Number(e.target.value) })} className="accent-[hsl(var(--foreground))]" />
         </Field>
-        <Btn
-          variant="line"
-          data-testid="button-test-voice"
-          onClick={() => speak("Toss-up 1. Chemistry. Short answer. What is the chemical formula for water, H2O, at 100 °C?")}
-        >
-          <Volume2 className="w-4 h-4" /> Test
-        </Btn>
       </div>
     </Panel>
   );

@@ -272,6 +272,7 @@ export interface MatchConfig {
   teamBName?: string;
   answerSeconds?: number;
   audioEnabled?: boolean;
+  voice?: string;
 }
 
 export interface MatchInput {
@@ -321,12 +322,15 @@ export const CurrentQuestionFormat = {
 } as const;
 
 export interface CurrentQuestion {
-  id: string;
+  /** @nullable */
+  id: string | null;
   kind: CurrentQuestionKind;
   format: CurrentQuestionFormat;
   subject: string;
-  speechText: string;
-  imageUrl: string;
+  /** @nullable */
+  speechText: string | null;
+  /** @nullable */
+  imageUrl: string | null;
 }
 
 export interface BotBuzz {
@@ -371,6 +375,8 @@ export interface UnlockNotice {
   description: string;
   tier: string;
   icon: string;
+  /** @nullable */
+  art?: string | null;
 }
 
 export interface LogEntry {
@@ -442,6 +448,7 @@ export interface MatchState {
   newAchievements: UnlockNotice[];
   moments: Moment[];
   log: LogEntry[];
+  audioKey: string;
 }
 
 export type MatchActionType = typeof MatchActionType[keyof typeof MatchActionType];
@@ -519,6 +526,8 @@ export interface Achievement {
   rarityPercent: number | null;
   /** @nullable */
   unavailableReason: string | null;
+  /** @nullable */
+  art: string | null;
 }
 
 export interface Accuracy {
@@ -588,6 +597,206 @@ export interface ProfileEventInput {
 
 export interface ProfileEventResult {
   newAchievements: UnlockNotice[];
+}
+
+export interface Voice {
+  id: string;
+  name: string;
+  description: string;
+  previewUrl: string;
+  isDefault: boolean;
+}
+
+export type RoomSettingsFormat = typeof RoomSettingsFormat[keyof typeof RoomSettingsFormat];
+
+
+export const RoomSettingsFormat = {
+  friendly: 'friendly',
+  regional: 'regional',
+  national: 'national',
+} as const;
+
+export type RoomSettingsAnswerMethod = typeof RoomSettingsAnswerMethod[keyof typeof RoomSettingsAnswerMethod];
+
+
+export const RoomSettingsAnswerMethod = {
+  typed: 'typed',
+  spoken: 'spoken',
+} as const;
+
+export type RoomSettingsDifficulty = typeof RoomSettingsDifficulty[keyof typeof RoomSettingsDifficulty];
+
+
+export const RoomSettingsDifficulty = {
+  rookie: 'rookie',
+  varsity: 'varsity',
+  champion: 'champion',
+} as const;
+
+export type RoomSettingsModerator = typeof RoomSettingsModerator[keyof typeof RoomSettingsModerator];
+
+
+export const RoomSettingsModerator = {
+  auto: 'auto',
+  human: 'human',
+} as const;
+
+export interface RoomSettings {
+  format: RoomSettingsFormat;
+  /**
+     * @minimum 1
+     * @maximum 40
+     */
+  questionCount: number;
+  subjects: string[];
+  answerMethod: RoomSettingsAnswerMethod;
+  /**
+     * @minimum 3
+     * @maximum 30
+     */
+  answerSeconds: number;
+  difficulty: RoomSettingsDifficulty;
+  fillBots: boolean;
+  moderator: RoomSettingsModerator;
+  teamAName: string;
+  teamBName: string;
+  voice: string;
+  /**
+     * @minimum 0.7
+     * @maximum 1.4
+     */
+  speed: number;
+}
+
+export interface RoomInput {
+  playerId: string;
+  settings?: RoomSettings;
+}
+
+export interface RoomJoin {
+  playerId: string;
+}
+
+export type RoomActionType = typeof RoomActionType[keyof typeof RoomActionType];
+
+
+export const RoomActionType = {
+  seat: 'seat',
+  ready: 'ready',
+  settings: 'settings',
+  leave: 'leave',
+  start: 'start',
+  buzz: 'buzz',
+  answer: 'answer',
+  judge: 'judge',
+  next: 'next',
+  blurt: 'blurt',
+  violation: 'violation',
+  correct_score: 'correct_score',
+  skip_question: 'skip_question',
+  end: 'end',
+  lobby: 'lobby',
+} as const;
+
+export type RoomActionTeam = typeof RoomActionTeam[keyof typeof RoomActionTeam];
+
+
+export const RoomActionTeam = {
+  A: 'A',
+  B: 'B',
+} as const;
+
+export interface RoomAction {
+  playerId: string;
+  type: RoomActionType;
+  seat?: string;
+  memberId?: string;
+  ready?: boolean;
+  answer?: string;
+  correct?: boolean;
+  settings?: RoomSettings;
+  team?: RoomActionTeam;
+  points?: number;
+}
+
+export type RoomMemberRole = typeof RoomMemberRole[keyof typeof RoomMemberRole];
+
+
+export const RoomMemberRole = {
+  player: 'player',
+  moderator: 'moderator',
+  spectator: 'spectator',
+} as const;
+
+export interface RoomMember {
+  id: string;
+  nickname: string;
+  initials: string;
+  /** @nullable */
+  seat: string | null;
+  ready: boolean;
+  role: RoomMemberRole;
+  isHost: boolean;
+}
+
+export type RoomYouRole = typeof RoomYouRole[keyof typeof RoomYouRole];
+
+
+export const RoomYouRole = {
+  player: 'player',
+  moderator: 'moderator',
+  spectator: 'spectator',
+} as const;
+
+export interface RoomYou {
+  memberId: string;
+  /** @nullable */
+  seat: string | null;
+  role: RoomYouRole;
+  isHost: boolean;
+  canJudge: boolean;
+}
+
+export interface RoomClip {
+  url: string;
+  startAt: number;
+  rate: number;
+}
+
+export interface RoomDeadline {
+  label: string;
+  at: number;
+  totalMs: number;
+}
+
+export interface PrivateQuestion {
+  text: string;
+  answer: string;
+}
+
+export type RoomStatus = typeof RoomStatus[keyof typeof RoomStatus];
+
+
+export const RoomStatus = {
+  lobby: 'lobby',
+  playing: 'playing',
+  finished: 'finished',
+} as const;
+
+export interface Room {
+  code: string;
+  version: number;
+  status: RoomStatus;
+  settings: RoomSettings;
+  you: RoomYou;
+  members: RoomMember[];
+  match: MatchState | null;
+  clip: RoomClip | null;
+  deadline: RoomDeadline | null;
+  serverNow: number;
+  privateQuestion: PrivateQuestion | null;
+  /** @nullable */
+  startBlocker: string | null;
 }
 
 export type ListQuestionsParams = {

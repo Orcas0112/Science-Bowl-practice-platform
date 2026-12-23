@@ -67,7 +67,7 @@ export default function DailyPage() {
                   onClick={() =>
                     launch({
                       mode: "daily",
-                      presentation: "both",
+                      presentation: "voice",
                       answerMethod: "typed",
                       answerSeconds: 8,
                       audioEnabled: true,

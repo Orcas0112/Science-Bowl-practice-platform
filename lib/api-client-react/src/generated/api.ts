@@ -41,7 +41,12 @@ import type {
   ProfileEventResult,
   QuestionDetail,
   QuestionPage,
-  Stats
+  Room,
+  RoomAction,
+  RoomInput,
+  RoomJoin,
+  Stats,
+  Voice
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -1368,5 +1373,397 @@ export const useMatchAction = <TError = ErrorType<Error>,
         TContext
       > => {
       return useMutation(getMatchActionMutationOptions(options), queryClient);
+    }
+
+export const getListVoicesUrl = () => {
+
+
+
+
+  return `/api/voices`
+}
+
+/**
+ * @summary listVoices
+ */
+export const listVoices = async ( options?: Parameters<typeof customFetch>[1]): Promise<Voice[]> => {
+
+  return customFetch<Voice[]>(getListVoicesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListVoicesQueryKey = () => {
+    return [
+    `/api/voices`
+    ] as const;
+    }
+
+
+export const getListVoicesQueryOptions = <TData = Awaited<ReturnType<typeof listVoices>>, TError = ErrorType<Error>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listVoices>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListVoicesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listVoices>>> = ({ signal }) => listVoices({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listVoices>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListVoicesQueryResult = NonNullable<Awaited<ReturnType<typeof listVoices>>>
+export type ListVoicesQueryError = ErrorType<Error>
+
+
+/** @summary listVoices */
+export function useListVoices<TData = Awaited<ReturnType<typeof listVoices>>, TError = ErrorType<Error>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listVoices>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listVoices>>,
+          TError,
+          Awaited<ReturnType<typeof listVoices>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary listVoices */
+export function useListVoices<TData = Awaited<ReturnType<typeof listVoices>>, TError = ErrorType<Error>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listVoices>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listVoices>>,
+          TError,
+          Awaited<ReturnType<typeof listVoices>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary listVoices */
+export function useListVoices<TData = Awaited<ReturnType<typeof listVoices>>, TError = ErrorType<Error>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listVoices>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary listVoices */
+export function useListVoices<TData = Awaited<ReturnType<typeof listVoices>>, TError = ErrorType<Error>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listVoices>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListVoicesQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreateRoomUrl = () => {
+
+
+
+
+  return `/api/rooms`
+}
+
+/**
+ * @summary createRoom
+ */
+export const createRoom = async (roomInput: RoomInput, options?: Parameters<typeof customFetch>[1]): Promise<Room> => {
+
+  return customFetch<Room>(getCreateRoomUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(roomInput)
+  }
+);}
+
+
+
+
+
+export const getCreateRoomMutationKey = () => ['createRoom'] as const;
+
+export const getCreateRoomMutationOptions = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createRoom>>, TError,CreateRoomMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createRoom>>, TError,CreateRoomMutationVariables, TContext> => {
+
+const mutationKey = getCreateRoomMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createRoom>>, CreateRoomMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createRoom(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateRoomMutationResult = NonNullable<Awaited<ReturnType<typeof createRoom>>>
+    export type CreateRoomMutationBody = BodyType<RoomInput>
+    export type CreateRoomMutationError = ErrorType<Error>
+    export type CreateRoomMutationVariables = {data: BodyType<RoomInput>}
+
+    /** @summary createRoom */
+export const useCreateRoom = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createRoom>>, TError,CreateRoomMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createRoom>>,
+        TError,
+        CreateRoomMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateRoomMutationOptions(options), queryClient);
+    }
+
+export const getJoinRoomUrl = (code: string,) => {
+
+
+
+
+  return `/api/rooms/${code}/join`
+}
+
+/**
+ * @summary joinRoom
+ */
+export const joinRoom = async (code: string,
+    roomJoin: RoomJoin, options?: Parameters<typeof customFetch>[1]): Promise<Room> => {
+
+  return customFetch<Room>(getJoinRoomUrl(code),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(roomJoin)
+  }
+);}
+
+
+
+
+
+export const getJoinRoomMutationKey = () => ['joinRoom'] as const;
+
+export const getJoinRoomMutationOptions = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof joinRoom>>, TError,JoinRoomMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof joinRoom>>, TError,JoinRoomMutationVariables, TContext> => {
+
+const mutationKey = getJoinRoomMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof joinRoom>>, JoinRoomMutationVariables> = (props) => {
+          const {code,data} = props ?? {};
+
+          return  joinRoom(code,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type JoinRoomMutationResult = NonNullable<Awaited<ReturnType<typeof joinRoom>>>
+    export type JoinRoomMutationBody = BodyType<RoomJoin>
+    export type JoinRoomMutationError = ErrorType<Error>
+    export type JoinRoomMutationVariables = {code: string;data: BodyType<RoomJoin>}
+
+    /** @summary joinRoom */
+export const useJoinRoom = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof joinRoom>>, TError,JoinRoomMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof joinRoom>>,
+        TError,
+        JoinRoomMutationVariables,
+        TContext
+      > => {
+      return useMutation(getJoinRoomMutationOptions(options), queryClient);
+    }
+
+export const getRoomActionUrl = (code: string,) => {
+
+
+
+
+  return `/api/rooms/${code}/actions`
+}
+
+/**
+ * @summary roomAction
+ */
+export const roomAction = async (code: string,
+    roomActionBody: RoomAction, options?: Parameters<typeof customFetch>[1]): Promise<Room> => {
+
+  return customFetch<Room>(getRoomActionUrl(code),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(roomActionBody)
+  }
+);}
+
+
+
+
+
+export const getRoomActionMutationKey = () => ['roomAction'] as const;
+
+export const getRoomActionMutationOptions = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof roomAction>>, TError,RoomActionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof roomAction>>, TError,RoomActionMutationVariables, TContext> => {
+
+const mutationKey = getRoomActionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof roomAction>>, RoomActionMutationVariables> = (props) => {
+          const {code,data} = props ?? {};
+
+          return  roomAction(code,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RoomActionMutationResult = NonNullable<Awaited<ReturnType<typeof roomAction>>>
+    export type RoomActionMutationBody = BodyType<RoomAction>
+    export type RoomActionMutationError = ErrorType<Error>
+    export type RoomActionMutationVariables = {code: string;data: BodyType<RoomAction>}
+
+    /** @summary roomAction */
+export const useRoomAction = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof roomAction>>, TError,RoomActionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof roomAction>>,
+        TError,
+        RoomActionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRoomActionMutationOptions(options), queryClient);
+    }
+
+export const getSyncRoomUrl = (code: string,) => {
+
+
+
+
+  return `/api/rooms/${code}/sync`
+}
+
+/**
+ * @summary syncRoom
+ */
+export const syncRoom = async (code: string,
+    roomJoin: RoomJoin, options?: Parameters<typeof customFetch>[1]): Promise<Room> => {
+
+  return customFetch<Room>(getSyncRoomUrl(code),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(roomJoin)
+  }
+);}
+
+
+
+
+
+export const getSyncRoomMutationKey = () => ['syncRoom'] as const;
+
+export const getSyncRoomMutationOptions = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof syncRoom>>, TError,SyncRoomMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof syncRoom>>, TError,SyncRoomMutationVariables, TContext> => {
+
+const mutationKey = getSyncRoomMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof syncRoom>>, SyncRoomMutationVariables> = (props) => {
+          const {code,data} = props ?? {};
+
+          return  syncRoom(code,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SyncRoomMutationResult = NonNullable<Awaited<ReturnType<typeof syncRoom>>>
+    export type SyncRoomMutationBody = BodyType<RoomJoin>
+    export type SyncRoomMutationError = ErrorType<Error>
+    export type SyncRoomMutationVariables = {code: string;data: BodyType<RoomJoin>}
+
+    /** @summary syncRoom */
+export const useSyncRoom = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof syncRoom>>, TError,SyncRoomMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof syncRoom>>,
+        TError,
+        SyncRoomMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSyncRoomMutationOptions(options), queryClient);
     }
 

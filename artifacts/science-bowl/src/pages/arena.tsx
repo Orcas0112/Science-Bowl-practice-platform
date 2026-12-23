@@ -17,7 +17,7 @@ import { Btn } from "@/components/kit";
 import { usePlayer } from "@/lib/player";
 import { useLaunch } from "@/lib/use-launch";
 import { SEAT_LABEL, keyFromEvent, keyLabel, usePrefs, getPrefs } from "@/lib/prefs";
-import { englishVoices, estimateMs, pickVoice, speak, speechAvailable, stopSpeech, WORD_MS } from "@/lib/speech";
+import { estimateMs, playClip, stopSpeech, withVoice, WORD_MS } from "@/lib/speech";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
@@ -94,7 +94,8 @@ export default function ArenaPage() {
   const [answer, setAnswer] = useState("");
   const [typed, setTyped] = useState(false);
   const [listening, setListening] = useState(false);
-  const [showPrinted, setShowPrinted] = useState(false);
+  const [audioProblem, setAudioProblem] = useState<"blocked" | "error" | null>(null);
+  const retryAudio = useRef<(() => void) | null>(null);
   const [peek, setPeek] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [clockBase, setClockBase] = useState<{ ms: number; at: number } | null>(null);
@@ -126,7 +127,7 @@ export default function ArenaPage() {
 
   const speakOn = () => {
     const s = stateRef.current;
-    return !!s && s.config.audioEnabled !== false && s.config.presentation !== "text" && speechAvailable() && englishVoices().length > 0;
+    return !!s && s.config.audioEnabled !== false && s.config.presentation !== "text";
   };
 
   const cancelScript = () => {
@@ -139,6 +140,8 @@ export default function ArenaPage() {
     reading.current = false;
     setIsReading(false);
     setTimer(null);
+    setAudioProblem(null);
+    retryAudio.current = null;
   };
 
   const alive = (g: number) => g === gen.current;
@@ -150,38 +153,50 @@ export default function ArenaPage() {
   };
   const sleep = (ms: number, g: number) => new Promise<boolean>((res) => later(ms, g, () => res(true)));
 
-  /** speak or simulate; resolves true if completed while still current */
-  const voice = async (text: string, g: number, onProgress?: (f: number) => void, forceTimed = false): Promise<boolean> => {
-    if (!text) return alive(g);
-    if (!forceTimed && speakOn()) {
-      const h = speak(text, onProgress);
+  const clipUrl = (kind: "announce" | "question") => {
+    const s = stateRef.current!;
+    return withVoice(`/api/matches/${s.id}/audio/${kind}?v=${s.audioKey}`);
+  };
+
+  /** Play a moderator clip. A failed clip holds the match until it is retried; nothing is skipped. */
+  const voice = async (url: string, g: number, onProgress?: (f: number) => void): Promise<boolean> => {
+    while (alive(g)) {
+      const h = playClip(url, { onProgress });
       speech.current = h;
       const r = await h.done;
       if (!alive(g)) return false;
       if (r === "ok") {
         if (!voiceReported.current) {
           voiceReported.current = true;
-          const v = pickVoice();
-          if (v) recordEvent({ type: "voice_used", value: v.name, total: englishVoices().length });
+          recordEvent({ type: "voice_used", value: getPrefs().voiceURI ?? "af_heart" });
         }
         return true;
       }
+      setAudioProblem(r);
+      await new Promise<void>((resolve) => (retryAudio.current = resolve));
+      setAudioProblem(null);
     }
+    return false;
+  };
+
+  /** Text-only practice: pace the reading without sound. */
+  const silentRead = async (text: string, g: number, onProgress: (f: number) => void) => {
     const total = estimateMs(text);
     const start = Date.now();
-    if (onProgress) {
-      const tick = () => {
-        if (!alive(g)) return;
-        const f = Math.min(1, (Date.now() - start) / total);
-        onProgress(f);
-        if (f < 1) later(WORD_MS / 2, g, tick);
-      };
-      tick();
-    }
+    const tick = () => {
+      if (!alive(g)) return;
+      const f = Math.min(1, (Date.now() - start) / total);
+      onProgress(f);
+      if (f < 1) later(WORD_MS / 2, g, tick);
+    };
+    tick();
     return sleep(total, g);
   };
 
-  const announce = (text: string, g: number) => (speakOn() ? voice(text, g) : sleep(Math.min(1400, 500 + text.length * 15), g));
+  const announce = (text: string, g: number) => (speakOn() ? voice(clipUrl("announce"), g) : sleep(Math.min(1400, 500 + text.length * 15), g));
+  const call = (phrase: "five-seconds" | "time") => {
+    if (speakOn()) speech.current = playClip(withVoice(`/api/voices/phrase/${phrase}`));
+  };
 
   const seatOf = (code: string | null | undefined) => stateRef.current?.seats.find((s) => s.code === code);
 
@@ -232,10 +247,11 @@ export default function ArenaPage() {
     readEndedAt.current = null;
     reading.current = true;
     setIsReading(true);
-    const ok = await voice(q.speechText, g, (f) => {
+    const progress = (f: number) => {
       readFrac.current = f;
       if (withBots) checkFractionBots(f, g);
-    });
+    };
+    const ok = speakOn() ? await voice(clipUrl("question"), g, progress) : await silentRead(q.speechText ?? "", g, progress);
     if (!ok) return false;
     reading.current = false;
     setIsReading(false);
@@ -274,10 +290,10 @@ export default function ArenaPage() {
     setTimer({ label: "Bonus", endsAt: ends, total: 20000 });
     later(15000, g, () => {
       setTimer({ label: "Bonus", endsAt: ends, total: 20000, urgent: true });
-      if (speakOn()) speech.current = speak("5 seconds");
+      call("five-seconds");
     });
     later(20000, g, () => {
-      if (speakOn()) speech.current = speak("Time");
+      call("time");
       void send({ type: "timeout" });
     });
     const s = stateRef.current;
@@ -354,7 +370,7 @@ export default function ArenaPage() {
       }
       case "result": {
         const msg = s.lastResult?.message ?? "";
-        if (msg && speakOn()) await voice(msg.split(/(?<=\.)\s/)[0], g);
+        if (msg && speakOn()) await voice(clipUrl("announce"), g);
         return;
       }
       case "halftime": {
@@ -475,12 +491,10 @@ export default function ArenaPage() {
   const s = state;
   const q = s.question;
   const cfg = s.config;
-  const competition = cfg.mode === "regional" || cfg.mode === "national";
-  const voiceOnly = cfg.presentation === "voice";
+    const voiceOnly = cfg.presentation === "voice";
   const textPhase = ["ready", "tossup", "recognized", "bonus", "judging"].includes(s.phase);
-  const imageVisible = !!q && textPhase && (!voiceOnly || (showPrinted && !competition) || peek);
-  const mathNote = voiceOnly && q?.subject === "Mathematics";
-  const recognized = seatOf(s.recognizedSeat);
+  const imageVisible = !!q?.imageUrl && textPhase && (!voiceOnly || peek);
+    const recognized = seatOf(s.recognizedSeat);
   const bonusCaptain = s.phase === "bonus" ? seatOf(`${s.bonusTeam}-C`) : undefined;
   const answeringSeat = s.phase === "bonus" ? bonusCaptain : recognized;
   const humanAnswering = answerOpen && answeringSeat?.type !== "computer" && !s.botWillAnswer;
@@ -554,15 +568,12 @@ export default function ArenaPage() {
               {timer && <TimerDial t={timer} now={tickNow} typed={typed} />}
             </div>
 
-            {mathNote && (
-              <div className="text-xs text-muted-foreground mb-3 flex flex-wrap items-center gap-3">
-                <span>Spoken mathematics is converted from the printed set and may be imperfect.</span>
-                {!competition && (
-                  <label className="inline-flex items-center gap-1.5">
-                    <input type="checkbox" checked={showPrinted} onChange={(e) => setShowPrinted(e.target.checked)} data-testid="checkbox-show-printed" />
-                    Show printed question
-                  </label>
-                )}
+            {audioProblem && (
+              <div className="border border-signal p-3 mb-3 flex flex-wrap items-center gap-3 text-sm" role="alert">
+                <span>{audioProblem === "blocked" ? "Your browser is holding the sound until you press play." : "The moderator audio could not be loaded."}</span>
+                <Btn data-testid="button-retry-audio" onClick={() => retryAudio.current?.()}>
+                  <Volume2 className="w-4 h-4" /> {audioProblem === "blocked" ? "Play" : "Try again"}
+                </Btn>
               </div>
             )}
 
@@ -570,11 +581,11 @@ export default function ArenaPage() {
               <div className="mb-5">
                 {imageVisible ? (
                   <div className="bg-plate border p-3 sm:p-4">
-                    <img src={q.imageUrl} alt="Printed question" className="w-full h-auto" data-testid="img-question" />
+                    <img src={q.imageUrl ?? undefined} alt="Printed question" className="w-full h-auto" data-testid="img-question" />
                   </div>
                 ) : (
                   <div className="border border-dashed h-28 grid place-items-center text-xs text-muted-foreground font-mono">
-                    {isReading ? "Listen" : "Question read aloud"}
+                    {isReading ? "Listen · moderator speaking" : "Question read aloud"}
                   </div>
                 )}
                 {voiceOnly && judgeMode && (
@@ -790,8 +801,8 @@ export default function ArenaPage() {
               <Btn
                 variant="line"
                 data-testid="button-replay-audio"
-                disabled={!q || isReading || !speechAvailable()}
-                onClick={() => q && speak(q.speechText)}
+                disabled={!q || isReading || !speakOn()}
+                onClick={() => (speech.current = playClip(clipUrl("question")))}
               >
                 <Volume2 className="w-3.5 h-3.5" /> Replay
               </Btn>

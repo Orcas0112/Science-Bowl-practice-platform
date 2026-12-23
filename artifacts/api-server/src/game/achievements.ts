@@ -1,5 +1,6 @@
 import { questions } from "./bank";
 import { acceptedAnswers } from "./answers";
+import { VOICES } from "../speech/voices";
 import type { GameEvent, MatchConfig, Question, Seat, Team } from "./types";
 
 export const OWNER = "A-C";
@@ -8,6 +9,10 @@ export const CATALOG_VERSION = 1;
 export interface MatchRecord {
   id: string; config: MatchConfig; date: string; finished: boolean; scores: Record<Team, number>;
   winner: Team | "tie" | null; events: GameEvent[]; seats: Seat[]; violations: number; corrections: number;
+  /** Online matches only: identified people by seat, seen from the owner's side. */
+  people?: Record<string, string>;
+  /** The owner's team seats in true captain, 1, 2, 3 order. */
+  order?: string[];
 }
 export interface Facts {
   darkMode?: boolean; nicknameChanges?: number; voices?: string[]; voiceTotal?: number; calibrated?: boolean;
@@ -119,7 +124,12 @@ function add(num: number, title: string, description: string, tier: Tier, icon: 
     hint: x.hint ?? null, target, version: CATALOG_VERSION, unavailable, progress,
   });
 }
-const FRIENDS = "Needs online play with identified opponents, which is not built yet.";
+const peopleOn = (m: MatchRecord, team: "A" | "B") => Object.entries(m.people ?? {}).filter(([seat]) => seat.startsWith(team) && seat !== OWNER).map(([, id]) => id);
+const rivals = (m: MatchRecord) => peopleOn(m, "B");
+const mates = (m: MatchRecord) => peopleOn(m, "A");
+/** True if any finished match passes against the earlier meetings with one of its opponents. */
+const vs = (c: Derived, ok: (m: MatchRecord, earlier: MatchRecord[]) => boolean) =>
+  any(c.finished.some((m, i) => rivals(m).some((r) => ok(m, c.finished.slice(0, i).filter((p) => rivals(p).includes(r))))));
 const SUBS = "Needs halftime substitutions, which are not built yet.";
 
 // 1-12 coincidences
@@ -154,7 +164,8 @@ add(15, "Double Trouble", "Finish with exactly twice the opposing team's positiv
 add(16, "Mirror Match", "Finish with scores that reverse each other's digits.", "Rare", "mirror", (c) => score(c, (a, b) => a >= 10 && b >= 10 && a !== b && String(a) === [...String(b)].reverse().join("")));
 add(17, "Ctrl+C, Ctrl+V", "Finish two consecutive matches with identical final scorelines.", "Rare", "copy",
   (c) => any(window(c.clean, 2, ([a, b]) => a!.scores.A === b!.scores.A && a!.scores.B === b!.scores.B)));
-add(18, "Parallel Universe", "Reverse the exact numerical scoreline of a previous loss against the same opponent.", "Epic", "mirror", () => 0, { unavailable: FRIENDS });
+add(18, "Parallel Universe", "Reverse the exact numerical scoreline of a previous loss against the same opponent.", "Epic", "mirror",
+  (c) => vs(c, (m, past) => past.some((p) => p.winner === "B" && m.scores.A === p.scores.B && m.scores.B === p.scores.A)));
 add(19, "Elevensies", "Finish with both teams having distinct repeated-digit scores.", "Rare", "score", (c) => score(c, (a, b) => a !== b && repeated(a) && repeated(b)));
 add(20, "The Fibonacci Incident", "Finish with two distinct positive Fibonacci scores.", "Rare", "spiral", (c) => score(c, (a, b) => a !== b && FIB.includes(a) && FIB.includes(b)));
 add(21, "Mathematical Coincidence", "Finish with two distinct positive perfect-square scores.", "Rare", "square", (c) => score(c, (a, b) => a !== b && isSquare(a) && isSquare(b)));
@@ -213,7 +224,8 @@ add(49, "Call an Ambulance, But Not for Me", "Correctly answer three consecutive
   (c) => any(c.clean.some((m) => window(m.events.filter((e) => e.kind === "tossup"), 3, (w) => w[0]!.before.B - w[0]!.before.A >= 30 && w.every((e) => e.seat === OWNER && e.correct)))));
 add(50, "It's Not Over Yet", "Enter the final minute behind and win the match.", "Rare", "flag",
   (c) => any(c.qualifying.some((m) => won(m) && m.events.some((e) => e.half === 2 && e.clockMs !== null && e.clockMs <= 60000 && e.before.A < e.before.B))));
-add(51, "Uno Reverse", "Defeat someone immediately after they defeated you by at least 30 points.", "Rare", "turn", () => 0, { unavailable: FRIENDS });
+add(51, "Uno Reverse", "Defeat someone immediately after they defeated you by at least 30 points.", "Rare", "turn",
+  (c) => vs(c, (m, past) => won(m) && !!past.length && past.at(-1)!.scores.B - past.at(-1)!.scores.A >= 30));
 add(52, "I Was Just Warming Up", "Score no individual points in the first half, then correctly answer five toss-ups in the second.", "Epic", "sun",
   (c) => any(c.clean.some((m) => m.events.some((e) => e.half === 2) && !m.events.some((e) => e.half === 1 && e.seat === OWNER && e.correct) && m.events.filter((e) => e.half === 2 && e.kind === "tossup" && e.seat === OWNER && e.correct).length >= 5)));
 add(53, "The Main Character", "Correctly answer the first and final toss-ups of a winning match.", "Uncommon", "star", (c) => any(c.qualifying.some((m) => won(m) && bookends(m))));
@@ -229,7 +241,8 @@ add(55, "Almost Had Me", "Win after trailing at every scoring update except the 
   (c) => any(c.qualifying.some((m) => { const u = m.events.filter((e) => e.points > 0 || e.penaltyTo); return won(m) && u.length >= 3 && u.slice(0, -1).every((e) => e.after.A < e.after.B) && u.at(-1)!.after.A > u.at(-1)!.after.B; })));
 const tossPoints = (m: MatchRecord, t: Team) => m.events.filter((e) => e.kind === "tossup").reduce((n, e) => n + (e.team === t && e.correct ? 4 : 0) + (e.penaltyTo === t ? 4 : 0), 0);
 add(56, "The Long Game", "Win despite earning fewer toss-up points than your opponent, through greater bonus scoring.", "Rare", "balance", (c) => any(c.qualifying.some((m) => won(m) && tossPoints(m, "A") < tossPoints(m, "B"))));
-add(57, "The Rematch Nobody Asked For", "Play a fifth match against an opponent when your head-to-head record is 2-2.", "Rare", "turn", () => 0, { unavailable: FRIENDS });
+add(57, "The Rematch Nobody Asked For", "Play a fifth match against an opponent when your head-to-head record is 2-2.", "Rare", "turn",
+  (c) => vs(c, (_m, past) => past.length === 4 && past.filter(won).length === 2 && past.filter((p) => p.winner === "B").length === 2));
 add(58, "Perfectly Average", "Finish a qualifying match with exactly 50% personal answer accuracy.", "Common", "balance",
   (c) => perMatch(c.qualifying, (_m, me) => any(me.length >= 4 && me.filter((e) => e.correct).length * 2 === me.length)));
 add(59, "Mutually Assured Confusion", "Naturally experience an official double-interrupt penalty situation.", "Rare", "bolt",
@@ -313,15 +326,17 @@ add(105, "Six-Subject Scholar", "Correctly answer at least one question from eve
 
 // 106-125 team (four human teammates on team A)
 const teamAny = (c: Derived, ok: (m: MatchRecord) => boolean) => any(c.team.some(ok));
+const order = (m: MatchRecord) => m.order ?? SEATS;
+const isCaptain = (m: MatchRecord) => order(m)[0] === OWNER;
 add(106, "The Fantastic Four", "All four active teammates correctly answer at least one toss-up.", "Uncommon", "team", (c) => teamAny(c, everyContributes));
 add(107, "Four Different Brains", "Four teammates correctly answer questions in four different subjects.", "Uncommon", "team",
   (c) => teamAny(c, (m) => distinctPick(SEATS.map((s) => [...new Set(owns(m.events, s).map((e) => e.subject))]))));
-const robin = (c: Derived, order: string[]) => teamAny(c, (m) => window(teamTossups(m), 4, (w) => w.every((e, i) => e.seat === order[i] && e.tossIndex === w[0]!.tossIndex + i)));
-add(108, "Round Robin", "Four teammates answer consecutive toss-ups correctly in seating order.", "Rare", "loop", (c) => robin(c, SEATS));
-add(109, "Reverse Round Robin", "Four teammates answer consecutive toss-ups correctly in reverse seating order.", "Rare", "loop", (c) => robin(c, [...SEATS].reverse()));
+const robin = (c: Derived, reverse: boolean) => teamAny(c, (m) => { const seats = reverse ? [...order(m)].reverse() : order(m); return window(teamTossups(m), 4, (w) => w.every((e, i) => e.seat === seats[i] && e.tossIndex === w[0]!.tossIndex + i)); });
+add(108, "Round Robin", "Four teammates answer consecutive toss-ups correctly in seating order.", "Rare", "loop", (c) => robin(c, false));
+add(109, "Reverse Round Robin", "Four teammates answer consecutive toss-ups correctly in reverse seating order.", "Rare", "loop", (c) => robin(c, true));
 add(110, "The Captain Is Carrying", "Earn more than half of your team's points as captain in a winning match.", "Uncommon", "star",
-  (c) => teamAny(c, (m) => won(m) && m.events.filter((e) => e.seat === OWNER).reduce((n, e) => n + e.points, 0) * 2 > m.scores.A));
-add(111, "The Captain Can Relax", "Win with all three non-captains answering at least three toss-ups correctly.", "Rare", "team", (c) => teamAny(c, (m) => won(m) && SEATS.slice(1).every((s) => owns(teamTossups(m), s).length >= 3)));
+  (c) => teamAny(c, (m) => won(m) && isCaptain(m) && m.events.filter((e) => e.seat === OWNER).reduce((n, e) => n + e.points, 0) * 2 > m.scores.A));
+add(111, "The Captain Can Relax", "Win with all three non-captains answering at least three toss-ups correctly.", "Rare", "team", (c) => teamAny(c, (m) => won(m) && order(m).slice(1).every((s) => owns(teamTossups(m), s).length >= 3)));
 add(112, "Divide and Conquer", "Each teammate has the highest individual score in a different subject.", "Rare", "team", (c) => teamAny(c, (m) => {
   const leaders = [...new Set(m.events.map((e) => e.subject))].map((sub) => {
     const n = SEATS.map((s) => owns(m.events, s).filter((e) => e.subject === sub).length);
@@ -351,17 +366,28 @@ add(118, "All for One", "Win with all four teammates recording equal positive nu
   (c) => teamAny(c, (m) => won(m) && everyContributes(m) && new Set(SEATS.map((s) => owns(teamTossups(m), s).length)).size === 1));
 const sameTeamWins = (c: Derived, ok: (m: MatchRecord) => boolean) => { const n: Record<string, number> = {}; for (const m of c.team) if (won(m) && ok(m)) n[teamKey(m)] = (n[teamKey(m)] ?? 0) + 1; return max(Object.values(n)); };
 add(119, "Perfect Chemistry", "Win five qualifying matches with the same teammates.", "Rare", "chain", (c) => sameTeamWins(c, () => true), { target: 5 });
-add(120, "Oh Captain, My Captain", "Correctly submit ten bonuses as captain in one match.", "Rare", "star", (c) => max(c.team.map((m) => owns(m.events, OWNER).filter((e) => e.kind === "bonus").length)), { target: 10 });
-add(121, "Friendly Rivalry", "Complete ten qualifying matches against the same friend.", "Rare", "team", () => 0, { unavailable: FRIENDS });
-add(122, "Role Reversal", "Defeat someone who won your previous head-to-head match.", "Uncommon", "turn", () => 0, { unavailable: FRIENDS });
-add(123, "You Again?", "Face the same opponent on three separate days.", "Uncommon", "turn", () => 0, { unavailable: FRIENDS });
-add(124, "An Unexpected Alliance", "Win a team match with someone who previously defeated you individually.", "Rare", "team", () => 0, { unavailable: FRIENDS });
-add(125, "Friendly Fire?", "Correctly answer a question in your opponent's strongest subject during a qualifying match.", "Uncommon", "target", () => 0, { unavailable: FRIENDS });
+add(120, "Oh Captain, My Captain", "Correctly submit ten bonuses as captain in one match.", "Rare", "star", (c) => max(c.team.filter(isCaptain).map((m) => owns(m.events, OWNER).filter((e) => e.kind === "bonus").length)), { target: 10 });
+add(121, "Friendly Rivalry", "Complete ten qualifying matches against the same friend.", "Rare", "team",
+  (c) => max(c.qualifying.flatMap(rivals).map((r) => c.qualifying.filter((m) => rivals(m).includes(r)).length)), { target: 10 });
+add(122, "Role Reversal", "Defeat someone who won your previous head-to-head match.", "Uncommon", "turn",
+  (c) => vs(c, (m, past) => won(m) && past.at(-1)?.winner === "B"));
+add(123, "You Again?", "Face the same opponent on three separate days.", "Uncommon", "turn",
+  (c) => vs(c, (m, past) => new Set([...past, m].map((x) => x.date)).size >= 3));
+add(124, "An Unexpected Alliance", "Win a team match with someone who previously defeated you individually.", "Rare", "team", (c) =>
+  any(c.finished.some((m, i) => won(m) && mates(m).some((friend) => c.finished.slice(0, i).some((p) => p.winner === "B" && p.seats.length === 2 && rivals(p).includes(friend))))));
+add(125, "Friendly Fire?", "Correctly answer a question in your opponent's strongest subject during a qualifying match.", "Uncommon", "target", (c) =>
+  any(c.qualifying.some((m) => rivals(m).some((friend) => {
+    const counts: Record<string, number> = {};
+    for (const p of c.finished.slice(0, c.finished.indexOf(m)))
+      for (const e of p.events) if (e.correct && e.seat && p.people?.[e.seat] === friend) counts[e.subject] = (counts[e.subject] ?? 0) + 1;
+    const best = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+    return !!best && best[1] >= 3 && m.events.some((e) => e.seat === OWNER && e.correct && e.subject === best[0]);
+  }))));
 
 // 126-140 exploration
 add(126, "Who Turned Out the Lights?", "Activate dark mode.", "Common", "moon", (c) => any(!!c.facts.darkMode));
 add(127, "Identity Crisis", "Change your player nickname five times.", "Common", "letter", (c) => c.facts.nicknameChanges ?? 0, { target: 5 });
-add(128, "A Different Dimension", "Try every available moderator voice.", "Uncommon", "wave", (c) => any((c.facts.voiceTotal ?? 0) >= 2 && (c.facts.voices?.length ?? 0) >= c.facts.voiceTotal!));
+add(128, "A Different Dimension", "Try every available moderator voice.", "Uncommon", "wave", (c) => any(VOICES.every((v) => c.facts.voices?.includes(v.id))));
 add(129, "The Silent Scientist", "Complete a typed-answer practice session with audio disabled.", "Common", "mute",
   (c) => any(c.clean.some((m) => m.config.answerMethod === "typed" && m.config.audioEnabled === false && !opponents(m))));
 add(130, "Testing, Testing", "Complete microphone and buzzer calibration.", "Common", "target", (c) => any(!!c.facts.calibrated));

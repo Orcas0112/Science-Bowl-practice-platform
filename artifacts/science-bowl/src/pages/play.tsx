@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { ArrowRight, Save, Trash2 } from "lucide-react";
+import { ArrowRight, Save, Trash2, Users } from "lucide-react";
+import { Link } from "wouter";
 import { useGetBankSummary, type MatchConfig, type MatchConfigMode } from "@workspace/api-client-react";
 import { PageHeader } from "@/components/shell";
 import { Btn, Chip, Field, NativeSelect, Panel, Seg, ErrorRow } from "@/components/kit";
@@ -74,6 +75,20 @@ export default function PlayPage() {
       <PageHeader title="Play" meta={`${player.nickname} · Level ${player.level} · ${player.xp} XP`} />
       <div className="grid lg:grid-cols-[300px_1fr] gap-6">
         <div className="space-y-6">
+          <Link
+            href="/multiplayer"
+            data-testid="link-play-multiplayer"
+            className="block border border-l-4 border-l-team-a bg-card px-4 py-3.5 hover:bg-muted group"
+          >
+            <div className="flex items-center gap-3">
+              <Users className="w-5 h-5 text-team-a" />
+              <div className="flex-1">
+                <div className="font-display font-semibold">Multiplayer room</div>
+                <div className="text-xs text-muted-foreground">Play live against friends on their own devices. Create a room or join with a code.</div>
+              </div>
+              <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-foreground" />
+            </div>
+          </Link>
           <Panel title="Quick launch">
             <ul>
               {MODES.filter((m) => m.value !== "custom").map((m) => (
@@ -108,7 +123,7 @@ export default function PlayPage() {
                     >
                       <div className="text-sm font-medium">{p.name}</div>
                       <div className="text-xs text-muted-foreground font-mono">
-                        {MODE_LABEL[p.b.mode]} · {p.b.questionCount} TU · {p.b.presentation}
+                        {MODE_LABEL[p.b.mode]} · {p.b.questionCount} TU · {p.b.mode === "custom" ? p.b.presentation : "voice"}
                       </div>
                     </button>
                     <button
@@ -291,6 +306,7 @@ export default function PlayPage() {
                   ]}
                 />
               </Field>
+              {b.mode === "custom" ? (
               <Field label="Presentation">
                 <Seg
                   testid="seg-presentation"
@@ -303,6 +319,11 @@ export default function PlayPage() {
                   ]}
                 />
               </Field>
+              ) : (
+                <Field label="Presentation">
+                  <p className="text-xs text-muted-foreground">Listen only. Written questions are a Custom practice option.</p>
+                </Field>
+              )}
               <Field label="Answer method">
                 <Seg
                   testid="seg-answer-method"

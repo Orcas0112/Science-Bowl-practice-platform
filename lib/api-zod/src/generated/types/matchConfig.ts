@@ -35,4 +35,5 @@ export interface MatchConfig {
   teamBName?: string;
   answerSeconds?: number;
   audioEnabled?: boolean;
+  voice?: string;
 }

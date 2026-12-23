@@ -12,4 +12,6 @@ export interface UnlockNotice {
   description: string;
   tier: string;
   icon: string;
+  /** @nullable */
+  art?: string | null;
 }

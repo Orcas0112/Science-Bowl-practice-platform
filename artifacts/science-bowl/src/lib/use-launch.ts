@@ -2,6 +2,8 @@ import { useCreateMatch, getGetMatchQueryKey, type MatchConfig } from "@workspac
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { usePlayer } from "./player";
+import { getPrefs } from "./prefs";
+import { unlockAudio } from "./speech";
 import { useToast } from "@/hooks/use-toast";
 
 export function useLaunch() {
@@ -10,9 +12,10 @@ export function useLaunch() {
   const [, navigate] = useLocation();
   const { playerId } = usePlayer();
   const { toast } = useToast();
-  const launch = (config: MatchConfig) =>
+  const launch = (config: MatchConfig) => {
+    unlockAudio(); // inside the click, so the moderator may speak once the arena opens
     create.mutate(
-      { data: { playerId, config } },
+      { data: { playerId, config: { ...config, voice: getPrefs().voiceURI ?? undefined } } },
       {
         onSuccess: (m) => {
           qc.setQueryData(getGetMatchQueryKey(m.id), m);
@@ -21,5 +24,6 @@ export function useLaunch() {
         onError: (e) => toast({ title: "Could not start session", description: (e as Error).message, variant: "destructive" }),
       },
     );
+  };
   return { launch, pending: create.isPending };
 }

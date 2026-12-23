@@ -14,13 +14,17 @@ export function view(s: MatchState, now = Date.now()) {
           afterReadMs: s.readingDone ? (p.afterReadMs ?? 900) : p.afterReadMs,
         }))
     : [];
+  // Audio-only competition sends no written question to the device. A judge may still peek at the printed one.
+  const written = s.config.presentation !== "voice";
+  const peek = written || s.config.answerMethod === "judge";
   const responder = s.phase === "bonus" ? (s.bonusTeam ? captain(s, s.bonusTeam) : undefined) : recognized;
   return {
     id: s.id, version: s.version, config: s.config, phase: s.phase, teamNames: s.teamNames, scores: s.scores,
     seats: s.seats.map((x) => ({ ...x, ...seatTotals(s, x.code) })),
     questionNumber: s.index + 1, totalQuestions: s.queue.length, half: s.half, clockMs: clockMs(s, now),
     tiebreaker: s.tiebreakStart !== null,
-    question: q ? { id: q.id, kind: q.kind, format: q.format, subject: q.subject, speechText: q.speech, imageUrl: `/api/question-images/${q.id}.png` } : null,
+    question: q ? { id: peek ? q.id : null, kind: q.kind, format: q.format, subject: q.subject, speechText: written ? q.speech : null, imageUrl: peek ? `/api/question-images/${q.id}.png` : null } : null,
+    audioKey: `${s.index}-${s.current}-${s.version}`,
     eligibleTeams: s.current === "tossup" ? eligibleTeams(s) : [],
     recognizedSeat: s.recognized, bonusTeam: s.bonusTeam, restartReading: s.restartReading, botBuzzes,
     botWillAnswer: responder?.type === "computer" && (s.phase === "recognized" || s.phase === "bonus"),

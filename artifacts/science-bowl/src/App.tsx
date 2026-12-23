@@ -16,6 +16,8 @@ import AchievementsPage from '@/pages/achievements';
 import PerformancePage from '@/pages/performance';
 import SettingsPage from '@/pages/settings';
 import VersionPage from '@/pages/version';
+import MultiplayerPage from '@/pages/multiplayer';
+import MultiplayerRoomPage from '@/pages/multiplayer-room';
 
 applyTheme(getPrefs().theme);
 
@@ -32,6 +34,15 @@ function Router() {
       </RoutedErrorBoundary>
     );
   }
+  if (loc.startsWith('/multiplayer/')) {
+    return (
+      <RoutedErrorBoundary>
+        <Switch>
+          <Route path="/multiplayer/:code" component={MultiplayerRoomPage} />
+        </Switch>
+      </RoutedErrorBoundary>
+    );
+  }
   return (
     <Shell>
       <RoutedErrorBoundary>
@@ -43,6 +54,7 @@ function Router() {
           <Route path="/performance" component={PerformancePage} />
           <Route path="/settings" component={SettingsPage} />
           <Route path="/version" component={VersionPage} />
+          <Route path="/multiplayer" component={MultiplayerPage} />
           <Route component={NotFound} />
         </Switch>
       </RoutedErrorBoundary>

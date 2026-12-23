@@ -19,7 +19,7 @@ export interface MatchConfig {
   answerMethod: "typed" | "spoken" | "judge";
   difficulty?: "rookie" | "varsity" | "champion";
   seats?: { code: string; type: "human" | "computer"; name: string }[];
-  teamAName?: string; teamBName?: string; answerSeconds?: number; audioEnabled?: boolean;
+  teamAName?: string; teamBName?: string; answerSeconds?: number; audioEnabled?: boolean; voice?: string;
 }
 
 export interface Seat { code: string; team: Team; type: "human" | "computer"; name: string }
@@ -35,7 +35,7 @@ export interface GameEvent {
   otherTeamBuzzed: boolean; tiebreaker: boolean;
 }
 
-export interface Unlock { id: string; title: string; description: string; tier: string; icon: string }
+export interface Unlock { id: string; title: string; description: string; tier: string; icon: string; art?: string | null }
 
 export interface MatchState {
   id: string; version: number; playerId: string; createdAt: string; config: MatchConfig;

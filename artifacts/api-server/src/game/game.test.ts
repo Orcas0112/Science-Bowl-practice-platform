@@ -5,6 +5,9 @@ import { evaluate } from "./answers";
 import { apply, loadQuestion, RuleError, type Action } from "./engine";
 import { buildQueue, rng } from "./select";
 import { view } from "./view";
+import { perspective } from "./perspective";
+import { applyAction, createRoom, joinRoom, roomView, advance, type RoomState } from "../rooms/room";
+import { speechify } from "../speech/normalize";
 import { ACHIEVEMENTS, newlyUnlocked, type MatchRecord } from "./achievements";
 import type { GameEvent, MatchConfig, MatchState, Question } from "./types";
 
@@ -154,4 +157,70 @@ test("Take the W needs three distinct correct W answers and never unlocks twice"
   assert.ok(!unlocks([record(events.slice(0, 2))]).includes("Take the W"));
   assert.ok(!unlocks([record([events[0]!, events[0]!, events[0]!])]).includes("Take the W"));
   assert.ok(!unlocks([record(events)], new Set(["a001"])).includes("Take the W"));
+});
+
+const person = (id: string) => ({ id, nickname: id, initials: "AA" });
+const io = { clipMs: () => 1000, random: rng("r"), past: async () => [], id: () => "m1" };
+async function liveRoom() {
+  const room: RoomState = createRoom("ABCDEF", person("host"), undefined, "m-host");
+  joinRoom(room, person("guest"), "m-guest");
+  await applyAction(room, null, { playerId: "guest", type: "ready", ready: true }, 0, io);
+  const m = (await applyAction(room, null, { playerId: "host", type: "start" }, 0, io))!;
+  let now = 0;
+  // the server alone announces and starts reading
+  while (room.flow!.step !== "reading") advance(room, m, (now += 100), io.clipMs, rng("t"));
+  return { room, m, now: room.flow!.clip!.startAt + 400 };
+}
+
+test("room: players take opposite teams and reconnect to the same seat", () => {
+  const room = createRoom("ABCDEF", person("host"), undefined, "m-host");
+  joinRoom(room, person("guest"), "m-guest");
+  joinRoom(room, person("guest"), "another");
+  assert.deepEqual(room.members.map((m) => m.seat), ["A-C", "B-C"]);
+});
+
+test("room: first buzz locks out the other, and no device receives text or answers", async () => {
+  const { room, m, now } = await liveRoom();
+  for (const id of ["host", "guest"]) {
+    const v = roomView(room, m, id, now);
+    assert.equal(v.match!.question!.speechText, null);
+    assert.equal(v.match!.question!.id, null);
+    assert.equal(v.match!.lastResult, null);
+    assert.equal(v.privateQuestion, null);
+    assert.ok(!JSON.stringify(v).includes('"playerId"'));
+  }
+  await applyAction(room, m, { playerId: "guest", type: "buzz" }, now, io);
+  await assert.rejects(applyAction(room, m, { playerId: "host", type: "buzz" }, now + 1, io), RuleError);
+  assert.equal(m.recognized, "B-C");
+  assert.equal(m.buzz!.interrupted, true);
+  assert.equal(roomView(room, m, "host", now).clip!.url.includes("/announce"), true);
+  await assert.rejects(applyAction(room, m, { playerId: "host", type: "answer", answer: "W" }, now + 2, io), RuleError);
+});
+
+test("room: an unanswered recognition times out on the server", async () => {
+  const { room, m, now } = await liveRoom();
+  await applyAction(room, m, { playerId: "host", type: "buzz" }, now, io);
+  advance(room, m, now + 60_000, io.clipMs, rng("t"));
+  assert.equal(m.scores.B, 4);
+});
+
+test("each online player sees the match from their own seat", async () => {
+  const { room, m, now } = await liveRoom();
+  await applyAction(room, m, { playerId: "guest", type: "buzz" }, now, io);
+  advance(room, m, now + 60_000, io.clipMs, rng("t"));
+  const guest = perspective(m, room.participants, "guest");
+  assert.equal(guest.state.events[0]!.seat, "A-C");
+  assert.equal(guest.state.scores.B, 4);
+  assert.deepEqual(guest.record.people, { "A-C": "guest", "B-C": "host" });
+  assert.equal(m.events[0]!.seat, "B-C");
+});
+
+test("audio-only single matches carry no written question", () => {
+  const s = match();
+  const q = view(s).question!;
+  assert.deepEqual([q.id, q.speechText, q.imageUrl], [null, null, null]);
+});
+
+test("spoken form of choices and formulas", () => {
+  assert.deepEqual(speechify("What is H2O?\nW) Water\nX) Salt"), ["What is H 2 O?", "W. Water", "X. Salt"]);
 });

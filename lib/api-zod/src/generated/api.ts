@@ -276,7 +276,8 @@ export const ListAchievementsResponseItem = zod.object({
   "unlockedAt": zod.string().nullable(),
   "timesEarned": zod.int(),
   "rarityPercent": zod.number().nullable(),
-  "unavailableReason": zod.string().nullable()
+  "unavailableReason": zod.string().nullable(),
+  "art": zod.string().nullable()
 })
 export const ListAchievementsResponse = zod.array(ListAchievementsResponseItem)
 
@@ -300,7 +301,8 @@ export const RecordProfileEventResponse = zod.object({
   "title": zod.string(),
   "description": zod.string(),
   "tier": zod.string(),
-  "icon": zod.string()
+  "icon": zod.string(),
+  "art": zod.string().nullish()
 }))
 })
 
@@ -363,7 +365,8 @@ export const CreateMatchBody = zod.object({
   "teamAName": zod.string().optional(),
   "teamBName": zod.string().optional(),
   "answerSeconds": zod.int().optional(),
-  "audioEnabled": zod.boolean().optional()
+  "audioEnabled": zod.boolean().optional(),
+  "voice": zod.string().optional()
 })
 })
 
@@ -398,7 +401,8 @@ export const CreateMatchResponse = zod.object({
   "teamAName": zod.string().optional(),
   "teamBName": zod.string().optional(),
   "answerSeconds": zod.int().optional(),
-  "audioEnabled": zod.boolean().optional()
+  "audioEnabled": zod.boolean().optional(),
+  "voice": zod.string().optional()
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -423,12 +427,12 @@ export const CreateMatchResponse = zod.object({
   "clockMs": zod.int().nullable(),
   "tiebreaker": zod.boolean(),
   "question": zod.union([zod.object({
-  "id": zod.string(),
+  "id": zod.string().nullable(),
   "kind": zod.enum(['tossup', 'bonus']),
   "format": zod.enum(['mc', 'short']),
   "subject": zod.string(),
-  "speechText": zod.string(),
-  "imageUrl": zod.string()
+  "speechText": zod.string().nullable(),
+  "imageUrl": zod.string().nullable()
 }),zod.null()]),
   "eligibleTeams": zod.array(zod.string()),
   "recognizedSeat": zod.string().nullable(),
@@ -462,7 +466,8 @@ export const CreateMatchResponse = zod.object({
   "title": zod.string(),
   "description": zod.string(),
   "tier": zod.string(),
-  "icon": zod.string()
+  "icon": zod.string(),
+  "art": zod.string().nullish()
 })),
   "moments": zod.array(zod.object({
   "title": zod.string(),
@@ -472,7 +477,8 @@ export const CreateMatchResponse = zod.object({
   "log": zod.array(zod.object({
   "at": zod.string(),
   "text": zod.string()
-}))
+})),
+  "audioKey": zod.string()
 })
 
 
@@ -514,7 +520,8 @@ export const GetMatchResponse = zod.object({
   "teamAName": zod.string().optional(),
   "teamBName": zod.string().optional(),
   "answerSeconds": zod.int().optional(),
-  "audioEnabled": zod.boolean().optional()
+  "audioEnabled": zod.boolean().optional(),
+  "voice": zod.string().optional()
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -539,12 +546,12 @@ export const GetMatchResponse = zod.object({
   "clockMs": zod.int().nullable(),
   "tiebreaker": zod.boolean(),
   "question": zod.union([zod.object({
-  "id": zod.string(),
+  "id": zod.string().nullable(),
   "kind": zod.enum(['tossup', 'bonus']),
   "format": zod.enum(['mc', 'short']),
   "subject": zod.string(),
-  "speechText": zod.string(),
-  "imageUrl": zod.string()
+  "speechText": zod.string().nullable(),
+  "imageUrl": zod.string().nullable()
 }),zod.null()]),
   "eligibleTeams": zod.array(zod.string()),
   "recognizedSeat": zod.string().nullable(),
@@ -578,7 +585,8 @@ export const GetMatchResponse = zod.object({
   "title": zod.string(),
   "description": zod.string(),
   "tier": zod.string(),
-  "icon": zod.string()
+  "icon": zod.string(),
+  "art": zod.string().nullish()
 })),
   "moments": zod.array(zod.object({
   "title": zod.string(),
@@ -588,7 +596,8 @@ export const GetMatchResponse = zod.object({
   "log": zod.array(zod.object({
   "at": zod.string(),
   "text": zod.string()
-}))
+})),
+  "audioKey": zod.string()
 })
 
 
@@ -642,7 +651,8 @@ export const MatchActionResponse = zod.object({
   "teamAName": zod.string().optional(),
   "teamBName": zod.string().optional(),
   "answerSeconds": zod.int().optional(),
-  "audioEnabled": zod.boolean().optional()
+  "audioEnabled": zod.boolean().optional(),
+  "voice": zod.string().optional()
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -667,12 +677,12 @@ export const MatchActionResponse = zod.object({
   "clockMs": zod.int().nullable(),
   "tiebreaker": zod.boolean(),
   "question": zod.union([zod.object({
-  "id": zod.string(),
+  "id": zod.string().nullable(),
   "kind": zod.enum(['tossup', 'bonus']),
   "format": zod.enum(['mc', 'short']),
   "subject": zod.string(),
-  "speechText": zod.string(),
-  "imageUrl": zod.string()
+  "speechText": zod.string().nullable(),
+  "imageUrl": zod.string().nullable()
 }),zod.null()]),
   "eligibleTeams": zod.array(zod.string()),
   "recognizedSeat": zod.string().nullable(),
@@ -706,7 +716,8 @@ export const MatchActionResponse = zod.object({
   "title": zod.string(),
   "description": zod.string(),
   "tier": zod.string(),
-  "icon": zod.string()
+  "icon": zod.string(),
+  "art": zod.string().nullish()
 })),
   "moments": zod.array(zod.object({
   "title": zod.string(),
@@ -716,7 +727,807 @@ export const MatchActionResponse = zod.object({
   "log": zod.array(zod.object({
   "at": zod.string(),
   "text": zod.string()
-}))
+})),
+  "audioKey": zod.string()
+})
+
+
+/**
+ * @summary listVoices
+ */
+export const ListVoicesResponseItem = zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "description": zod.string(),
+  "previewUrl": zod.string(),
+  "isDefault": zod.boolean()
+})
+export const ListVoicesResponse = zod.array(ListVoicesResponseItem)
+
+
+/**
+ * @summary createRoom
+ */
+export const createRoomBodySettingsQuestionCountMin = 1;
+export const createRoomBodySettingsQuestionCountMax = 40;
+
+export const createRoomBodySettingsAnswerSecondsMin = 3;
+export const createRoomBodySettingsAnswerSecondsMax = 30;
+
+export const createRoomBodySettingsSpeedMin = 0.7;
+export const createRoomBodySettingsSpeedMax = 1.4;
+
+
+
+export const CreateRoomBody = zod.object({
+  "playerId": zod.string(),
+  "settings": zod.object({
+  "format": zod.enum(['friendly', 'regional', 'national']),
+  "questionCount": zod.int().min(createRoomBodySettingsQuestionCountMin).max(createRoomBodySettingsQuestionCountMax),
+  "subjects": zod.array(zod.string()),
+  "answerMethod": zod.enum(['typed', 'spoken']),
+  "answerSeconds": zod.int().min(createRoomBodySettingsAnswerSecondsMin).max(createRoomBodySettingsAnswerSecondsMax),
+  "difficulty": zod.enum(['rookie', 'varsity', 'champion']),
+  "fillBots": zod.boolean(),
+  "moderator": zod.enum(['auto', 'human']),
+  "teamAName": zod.string(),
+  "teamBName": zod.string(),
+  "voice": zod.string(),
+  "speed": zod.number().min(createRoomBodySettingsSpeedMin).max(createRoomBodySettingsSpeedMax)
+}).optional()
+})
+
+export const createRoomResponseSettingsQuestionCountMin = 1;
+export const createRoomResponseSettingsQuestionCountMax = 40;
+
+export const createRoomResponseSettingsAnswerSecondsMin = 3;
+export const createRoomResponseSettingsAnswerSecondsMax = 30;
+
+export const createRoomResponseSettingsSpeedMin = 0.7;
+export const createRoomResponseSettingsSpeedMax = 1.4;
+
+export const createRoomResponseMatchOneConfigQuestionCountMin = 1;
+export const createRoomResponseMatchOneConfigQuestionCountMax = 100;
+
+
+
+export const CreateRoomResponse = zod.object({
+  "code": zod.string(),
+  "version": zod.int(),
+  "status": zod.enum(['lobby', 'playing', 'finished']),
+  "settings": zod.object({
+  "format": zod.enum(['friendly', 'regional', 'national']),
+  "questionCount": zod.int().min(createRoomResponseSettingsQuestionCountMin).max(createRoomResponseSettingsQuestionCountMax),
+  "subjects": zod.array(zod.string()),
+  "answerMethod": zod.enum(['typed', 'spoken']),
+  "answerSeconds": zod.int().min(createRoomResponseSettingsAnswerSecondsMin).max(createRoomResponseSettingsAnswerSecondsMax),
+  "difficulty": zod.enum(['rookie', 'varsity', 'champion']),
+  "fillBots": zod.boolean(),
+  "moderator": zod.enum(['auto', 'human']),
+  "teamAName": zod.string(),
+  "teamBName": zod.string(),
+  "voice": zod.string(),
+  "speed": zod.number().min(createRoomResponseSettingsSpeedMin).max(createRoomResponseSettingsSpeedMax)
+}),
+  "you": zod.object({
+  "memberId": zod.string(),
+  "seat": zod.string().nullable(),
+  "role": zod.enum(['player', 'moderator', 'spectator']),
+  "isHost": zod.boolean(),
+  "canJudge": zod.boolean()
+}),
+  "members": zod.array(zod.object({
+  "id": zod.string(),
+  "nickname": zod.string(),
+  "initials": zod.string(),
+  "seat": zod.string().nullable(),
+  "ready": zod.boolean(),
+  "role": zod.enum(['player', 'moderator', 'spectator']),
+  "isHost": zod.boolean()
+})),
+  "match": zod.union([zod.object({
+  "id": zod.string(),
+  "version": zod.int(),
+  "config": zod.object({
+  "mode": zod.enum(['quick', 'solo', 'computer', 'regional', 'national', 'tossups', 'bonuses', 'custom', 'review', 'daily']),
+  "subjects": zod.array(zod.object({
+  "name": zod.string(),
+  "percent": zod.number()
+})).optional(),
+  "subtopics": zod.array(zod.string()).optional(),
+  "sets": zod.array(zod.int()).optional(),
+  "rounds": zod.array(zod.int()).optional(),
+  "formats": zod.array(zod.enum(['mc', 'short'])).optional(),
+  "status": zod.enum(['any', 'unseen', 'missed', 'unanswered']).optional(),
+  "questionCount": zod.int().min(createRoomResponseMatchOneConfigQuestionCountMin).max(createRoomResponseMatchOneConfigQuestionCountMax).optional(),
+  "presentation": zod.enum(['voice', 'text', 'both']),
+  "answerMethod": zod.enum(['typed', 'spoken', 'judge']),
+  "difficulty": zod.enum(['rookie', 'varsity', 'champion']).optional(),
+  "seats": zod.array(zod.object({
+  "code": zod.enum(['A-C', 'A-1', 'A-2', 'A-3', 'B-C', 'B-1', 'B-2', 'B-3']),
+  "type": zod.enum(['human', 'computer']),
+  "name": zod.string()
+})).optional(),
+  "teamAName": zod.string().optional(),
+  "teamBName": zod.string().optional(),
+  "answerSeconds": zod.int().optional(),
+  "audioEnabled": zod.boolean().optional(),
+  "voice": zod.string().optional()
+}),
+  "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
+  "teamNames": zod.object({
+  "A": zod.string(),
+  "B": zod.string()
+}),
+  "scores": zod.object({
+  "A": zod.int(),
+  "B": zod.int()
+}),
+  "seats": zod.array(zod.object({
+  "code": zod.string(),
+  "team": zod.enum(['A', 'B']),
+  "type": zod.enum(['human', 'computer']),
+  "name": zod.string(),
+  "tossupsCorrect": zod.int(),
+  "points": zod.int()
+})),
+  "questionNumber": zod.int(),
+  "totalQuestions": zod.int(),
+  "half": zod.int(),
+  "clockMs": zod.int().nullable(),
+  "tiebreaker": zod.boolean(),
+  "question": zod.union([zod.object({
+  "id": zod.string().nullable(),
+  "kind": zod.enum(['tossup', 'bonus']),
+  "format": zod.enum(['mc', 'short']),
+  "subject": zod.string(),
+  "speechText": zod.string().nullable(),
+  "imageUrl": zod.string().nullable()
+}),zod.null()]),
+  "eligibleTeams": zod.array(zod.string()),
+  "recognizedSeat": zod.string().nullable(),
+  "bonusTeam": zod.string().nullable(),
+  "restartReading": zod.boolean(),
+  "botBuzzes": zod.array(zod.object({
+  "seat": zod.string(),
+  "atFraction": zod.number().nullable(),
+  "afterReadMs": zod.int().nullable()
+})),
+  "botWillAnswer": zod.boolean(),
+  "announcement": zod.string(),
+  "pendingAnswer": zod.string().nullable(),
+  "officialAnswer": zod.string().nullable(),
+  "lastResult": zod.union([zod.object({
+  "questionId": zod.string(),
+  "kind": zod.enum(['tossup', 'bonus']),
+  "correct": zod.boolean(),
+  "seat": zod.string().nullable(),
+  "points": zod.int(),
+  "pointsTeam": zod.string().nullable(),
+  "message": zod.string(),
+  "answerGiven": zod.string().nullable(),
+  "correctAnswer": zod.string().nullable(),
+  "explanation": zod.string().nullable(),
+  "note": zod.string().nullable()
+}),zod.null()]),
+  "winner": zod.string().nullable(),
+  "newAchievements": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "description": zod.string(),
+  "tier": zod.string(),
+  "icon": zod.string(),
+  "art": zod.string().nullish()
+})),
+  "moments": zod.array(zod.object({
+  "title": zod.string(),
+  "detail": zod.string(),
+  "date": zod.string()
+})),
+  "log": zod.array(zod.object({
+  "at": zod.string(),
+  "text": zod.string()
+})),
+  "audioKey": zod.string()
+}),zod.null()]),
+  "clip": zod.union([zod.object({
+  "url": zod.string(),
+  "startAt": zod.number(),
+  "rate": zod.number()
+}),zod.null()]),
+  "deadline": zod.union([zod.object({
+  "label": zod.string(),
+  "at": zod.number(),
+  "totalMs": zod.number()
+}),zod.null()]),
+  "serverNow": zod.number(),
+  "privateQuestion": zod.union([zod.object({
+  "text": zod.string(),
+  "answer": zod.string()
+}),zod.null()]),
+  "startBlocker": zod.string().nullable()
+})
+
+
+/**
+ * @summary joinRoom
+ */
+export const JoinRoomParams = zod.object({
+  "code": zod.coerce.string()
+})
+
+export const JoinRoomBody = zod.object({
+  "playerId": zod.string()
+})
+
+export const joinRoomResponseSettingsQuestionCountMin = 1;
+export const joinRoomResponseSettingsQuestionCountMax = 40;
+
+export const joinRoomResponseSettingsAnswerSecondsMin = 3;
+export const joinRoomResponseSettingsAnswerSecondsMax = 30;
+
+export const joinRoomResponseSettingsSpeedMin = 0.7;
+export const joinRoomResponseSettingsSpeedMax = 1.4;
+
+export const joinRoomResponseMatchOneConfigQuestionCountMin = 1;
+export const joinRoomResponseMatchOneConfigQuestionCountMax = 100;
+
+
+
+export const JoinRoomResponse = zod.object({
+  "code": zod.string(),
+  "version": zod.int(),
+  "status": zod.enum(['lobby', 'playing', 'finished']),
+  "settings": zod.object({
+  "format": zod.enum(['friendly', 'regional', 'national']),
+  "questionCount": zod.int().min(joinRoomResponseSettingsQuestionCountMin).max(joinRoomResponseSettingsQuestionCountMax),
+  "subjects": zod.array(zod.string()),
+  "answerMethod": zod.enum(['typed', 'spoken']),
+  "answerSeconds": zod.int().min(joinRoomResponseSettingsAnswerSecondsMin).max(joinRoomResponseSettingsAnswerSecondsMax),
+  "difficulty": zod.enum(['rookie', 'varsity', 'champion']),
+  "fillBots": zod.boolean(),
+  "moderator": zod.enum(['auto', 'human']),
+  "teamAName": zod.string(),
+  "teamBName": zod.string(),
+  "voice": zod.string(),
+  "speed": zod.number().min(joinRoomResponseSettingsSpeedMin).max(joinRoomResponseSettingsSpeedMax)
+}),
+  "you": zod.object({
+  "memberId": zod.string(),
+  "seat": zod.string().nullable(),
+  "role": zod.enum(['player', 'moderator', 'spectator']),
+  "isHost": zod.boolean(),
+  "canJudge": zod.boolean()
+}),
+  "members": zod.array(zod.object({
+  "id": zod.string(),
+  "nickname": zod.string(),
+  "initials": zod.string(),
+  "seat": zod.string().nullable(),
+  "ready": zod.boolean(),
+  "role": zod.enum(['player', 'moderator', 'spectator']),
+  "isHost": zod.boolean()
+})),
+  "match": zod.union([zod.object({
+  "id": zod.string(),
+  "version": zod.int(),
+  "config": zod.object({
+  "mode": zod.enum(['quick', 'solo', 'computer', 'regional', 'national', 'tossups', 'bonuses', 'custom', 'review', 'daily']),
+  "subjects": zod.array(zod.object({
+  "name": zod.string(),
+  "percent": zod.number()
+})).optional(),
+  "subtopics": zod.array(zod.string()).optional(),
+  "sets": zod.array(zod.int()).optional(),
+  "rounds": zod.array(zod.int()).optional(),
+  "formats": zod.array(zod.enum(['mc', 'short'])).optional(),
+  "status": zod.enum(['any', 'unseen', 'missed', 'unanswered']).optional(),
+  "questionCount": zod.int().min(joinRoomResponseMatchOneConfigQuestionCountMin).max(joinRoomResponseMatchOneConfigQuestionCountMax).optional(),
+  "presentation": zod.enum(['voice', 'text', 'both']),
+  "answerMethod": zod.enum(['typed', 'spoken', 'judge']),
+  "difficulty": zod.enum(['rookie', 'varsity', 'champion']).optional(),
+  "seats": zod.array(zod.object({
+  "code": zod.enum(['A-C', 'A-1', 'A-2', 'A-3', 'B-C', 'B-1', 'B-2', 'B-3']),
+  "type": zod.enum(['human', 'computer']),
+  "name": zod.string()
+})).optional(),
+  "teamAName": zod.string().optional(),
+  "teamBName": zod.string().optional(),
+  "answerSeconds": zod.int().optional(),
+  "audioEnabled": zod.boolean().optional(),
+  "voice": zod.string().optional()
+}),
+  "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
+  "teamNames": zod.object({
+  "A": zod.string(),
+  "B": zod.string()
+}),
+  "scores": zod.object({
+  "A": zod.int(),
+  "B": zod.int()
+}),
+  "seats": zod.array(zod.object({
+  "code": zod.string(),
+  "team": zod.enum(['A', 'B']),
+  "type": zod.enum(['human', 'computer']),
+  "name": zod.string(),
+  "tossupsCorrect": zod.int(),
+  "points": zod.int()
+})),
+  "questionNumber": zod.int(),
+  "totalQuestions": zod.int(),
+  "half": zod.int(),
+  "clockMs": zod.int().nullable(),
+  "tiebreaker": zod.boolean(),
+  "question": zod.union([zod.object({
+  "id": zod.string().nullable(),
+  "kind": zod.enum(['tossup', 'bonus']),
+  "format": zod.enum(['mc', 'short']),
+  "subject": zod.string(),
+  "speechText": zod.string().nullable(),
+  "imageUrl": zod.string().nullable()
+}),zod.null()]),
+  "eligibleTeams": zod.array(zod.string()),
+  "recognizedSeat": zod.string().nullable(),
+  "bonusTeam": zod.string().nullable(),
+  "restartReading": zod.boolean(),
+  "botBuzzes": zod.array(zod.object({
+  "seat": zod.string(),
+  "atFraction": zod.number().nullable(),
+  "afterReadMs": zod.int().nullable()
+})),
+  "botWillAnswer": zod.boolean(),
+  "announcement": zod.string(),
+  "pendingAnswer": zod.string().nullable(),
+  "officialAnswer": zod.string().nullable(),
+  "lastResult": zod.union([zod.object({
+  "questionId": zod.string(),
+  "kind": zod.enum(['tossup', 'bonus']),
+  "correct": zod.boolean(),
+  "seat": zod.string().nullable(),
+  "points": zod.int(),
+  "pointsTeam": zod.string().nullable(),
+  "message": zod.string(),
+  "answerGiven": zod.string().nullable(),
+  "correctAnswer": zod.string().nullable(),
+  "explanation": zod.string().nullable(),
+  "note": zod.string().nullable()
+}),zod.null()]),
+  "winner": zod.string().nullable(),
+  "newAchievements": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "description": zod.string(),
+  "tier": zod.string(),
+  "icon": zod.string(),
+  "art": zod.string().nullish()
+})),
+  "moments": zod.array(zod.object({
+  "title": zod.string(),
+  "detail": zod.string(),
+  "date": zod.string()
+})),
+  "log": zod.array(zod.object({
+  "at": zod.string(),
+  "text": zod.string()
+})),
+  "audioKey": zod.string()
+}),zod.null()]),
+  "clip": zod.union([zod.object({
+  "url": zod.string(),
+  "startAt": zod.number(),
+  "rate": zod.number()
+}),zod.null()]),
+  "deadline": zod.union([zod.object({
+  "label": zod.string(),
+  "at": zod.number(),
+  "totalMs": zod.number()
+}),zod.null()]),
+  "serverNow": zod.number(),
+  "privateQuestion": zod.union([zod.object({
+  "text": zod.string(),
+  "answer": zod.string()
+}),zod.null()]),
+  "startBlocker": zod.string().nullable()
+})
+
+
+/**
+ * @summary roomAction
+ */
+export const RoomActionParams = zod.object({
+  "code": zod.coerce.string()
+})
+
+export const roomActionBodySettingsQuestionCountMin = 1;
+export const roomActionBodySettingsQuestionCountMax = 40;
+
+export const roomActionBodySettingsAnswerSecondsMin = 3;
+export const roomActionBodySettingsAnswerSecondsMax = 30;
+
+export const roomActionBodySettingsSpeedMin = 0.7;
+export const roomActionBodySettingsSpeedMax = 1.4;
+
+
+
+export const RoomActionBody = zod.object({
+  "playerId": zod.string(),
+  "type": zod.enum(['seat', 'ready', 'settings', 'leave', 'start', 'buzz', 'answer', 'judge', 'next', 'blurt', 'violation', 'correct_score', 'skip_question', 'end', 'lobby']),
+  "seat": zod.string().optional(),
+  "memberId": zod.string().optional(),
+  "ready": zod.boolean().optional(),
+  "answer": zod.string().optional(),
+  "correct": zod.boolean().optional(),
+  "settings": zod.object({
+  "format": zod.enum(['friendly', 'regional', 'national']),
+  "questionCount": zod.int().min(roomActionBodySettingsQuestionCountMin).max(roomActionBodySettingsQuestionCountMax),
+  "subjects": zod.array(zod.string()),
+  "answerMethod": zod.enum(['typed', 'spoken']),
+  "answerSeconds": zod.int().min(roomActionBodySettingsAnswerSecondsMin).max(roomActionBodySettingsAnswerSecondsMax),
+  "difficulty": zod.enum(['rookie', 'varsity', 'champion']),
+  "fillBots": zod.boolean(),
+  "moderator": zod.enum(['auto', 'human']),
+  "teamAName": zod.string(),
+  "teamBName": zod.string(),
+  "voice": zod.string(),
+  "speed": zod.number().min(roomActionBodySettingsSpeedMin).max(roomActionBodySettingsSpeedMax)
+}).optional(),
+  "team": zod.enum(['A', 'B']).optional(),
+  "points": zod.int().optional()
+})
+
+export const roomActionResponseSettingsQuestionCountMin = 1;
+export const roomActionResponseSettingsQuestionCountMax = 40;
+
+export const roomActionResponseSettingsAnswerSecondsMin = 3;
+export const roomActionResponseSettingsAnswerSecondsMax = 30;
+
+export const roomActionResponseSettingsSpeedMin = 0.7;
+export const roomActionResponseSettingsSpeedMax = 1.4;
+
+export const roomActionResponseMatchOneConfigQuestionCountMin = 1;
+export const roomActionResponseMatchOneConfigQuestionCountMax = 100;
+
+
+
+export const RoomActionResponse = zod.object({
+  "code": zod.string(),
+  "version": zod.int(),
+  "status": zod.enum(['lobby', 'playing', 'finished']),
+  "settings": zod.object({
+  "format": zod.enum(['friendly', 'regional', 'national']),
+  "questionCount": zod.int().min(roomActionResponseSettingsQuestionCountMin).max(roomActionResponseSettingsQuestionCountMax),
+  "subjects": zod.array(zod.string()),
+  "answerMethod": zod.enum(['typed', 'spoken']),
+  "answerSeconds": zod.int().min(roomActionResponseSettingsAnswerSecondsMin).max(roomActionResponseSettingsAnswerSecondsMax),
+  "difficulty": zod.enum(['rookie', 'varsity', 'champion']),
+  "fillBots": zod.boolean(),
+  "moderator": zod.enum(['auto', 'human']),
+  "teamAName": zod.string(),
+  "teamBName": zod.string(),
+  "voice": zod.string(),
+  "speed": zod.number().min(roomActionResponseSettingsSpeedMin).max(roomActionResponseSettingsSpeedMax)
+}),
+  "you": zod.object({
+  "memberId": zod.string(),
+  "seat": zod.string().nullable(),
+  "role": zod.enum(['player', 'moderator', 'spectator']),
+  "isHost": zod.boolean(),
+  "canJudge": zod.boolean()
+}),
+  "members": zod.array(zod.object({
+  "id": zod.string(),
+  "nickname": zod.string(),
+  "initials": zod.string(),
+  "seat": zod.string().nullable(),
+  "ready": zod.boolean(),
+  "role": zod.enum(['player', 'moderator', 'spectator']),
+  "isHost": zod.boolean()
+})),
+  "match": zod.union([zod.object({
+  "id": zod.string(),
+  "version": zod.int(),
+  "config": zod.object({
+  "mode": zod.enum(['quick', 'solo', 'computer', 'regional', 'national', 'tossups', 'bonuses', 'custom', 'review', 'daily']),
+  "subjects": zod.array(zod.object({
+  "name": zod.string(),
+  "percent": zod.number()
+})).optional(),
+  "subtopics": zod.array(zod.string()).optional(),
+  "sets": zod.array(zod.int()).optional(),
+  "rounds": zod.array(zod.int()).optional(),
+  "formats": zod.array(zod.enum(['mc', 'short'])).optional(),
+  "status": zod.enum(['any', 'unseen', 'missed', 'unanswered']).optional(),
+  "questionCount": zod.int().min(roomActionResponseMatchOneConfigQuestionCountMin).max(roomActionResponseMatchOneConfigQuestionCountMax).optional(),
+  "presentation": zod.enum(['voice', 'text', 'both']),
+  "answerMethod": zod.enum(['typed', 'spoken', 'judge']),
+  "difficulty": zod.enum(['rookie', 'varsity', 'champion']).optional(),
+  "seats": zod.array(zod.object({
+  "code": zod.enum(['A-C', 'A-1', 'A-2', 'A-3', 'B-C', 'B-1', 'B-2', 'B-3']),
+  "type": zod.enum(['human', 'computer']),
+  "name": zod.string()
+})).optional(),
+  "teamAName": zod.string().optional(),
+  "teamBName": zod.string().optional(),
+  "answerSeconds": zod.int().optional(),
+  "audioEnabled": zod.boolean().optional(),
+  "voice": zod.string().optional()
+}),
+  "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
+  "teamNames": zod.object({
+  "A": zod.string(),
+  "B": zod.string()
+}),
+  "scores": zod.object({
+  "A": zod.int(),
+  "B": zod.int()
+}),
+  "seats": zod.array(zod.object({
+  "code": zod.string(),
+  "team": zod.enum(['A', 'B']),
+  "type": zod.enum(['human', 'computer']),
+  "name": zod.string(),
+  "tossupsCorrect": zod.int(),
+  "points": zod.int()
+})),
+  "questionNumber": zod.int(),
+  "totalQuestions": zod.int(),
+  "half": zod.int(),
+  "clockMs": zod.int().nullable(),
+  "tiebreaker": zod.boolean(),
+  "question": zod.union([zod.object({
+  "id": zod.string().nullable(),
+  "kind": zod.enum(['tossup', 'bonus']),
+  "format": zod.enum(['mc', 'short']),
+  "subject": zod.string(),
+  "speechText": zod.string().nullable(),
+  "imageUrl": zod.string().nullable()
+}),zod.null()]),
+  "eligibleTeams": zod.array(zod.string()),
+  "recognizedSeat": zod.string().nullable(),
+  "bonusTeam": zod.string().nullable(),
+  "restartReading": zod.boolean(),
+  "botBuzzes": zod.array(zod.object({
+  "seat": zod.string(),
+  "atFraction": zod.number().nullable(),
+  "afterReadMs": zod.int().nullable()
+})),
+  "botWillAnswer": zod.boolean(),
+  "announcement": zod.string(),
+  "pendingAnswer": zod.string().nullable(),
+  "officialAnswer": zod.string().nullable(),
+  "lastResult": zod.union([zod.object({
+  "questionId": zod.string(),
+  "kind": zod.enum(['tossup', 'bonus']),
+  "correct": zod.boolean(),
+  "seat": zod.string().nullable(),
+  "points": zod.int(),
+  "pointsTeam": zod.string().nullable(),
+  "message": zod.string(),
+  "answerGiven": zod.string().nullable(),
+  "correctAnswer": zod.string().nullable(),
+  "explanation": zod.string().nullable(),
+  "note": zod.string().nullable()
+}),zod.null()]),
+  "winner": zod.string().nullable(),
+  "newAchievements": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "description": zod.string(),
+  "tier": zod.string(),
+  "icon": zod.string(),
+  "art": zod.string().nullish()
+})),
+  "moments": zod.array(zod.object({
+  "title": zod.string(),
+  "detail": zod.string(),
+  "date": zod.string()
+})),
+  "log": zod.array(zod.object({
+  "at": zod.string(),
+  "text": zod.string()
+})),
+  "audioKey": zod.string()
+}),zod.null()]),
+  "clip": zod.union([zod.object({
+  "url": zod.string(),
+  "startAt": zod.number(),
+  "rate": zod.number()
+}),zod.null()]),
+  "deadline": zod.union([zod.object({
+  "label": zod.string(),
+  "at": zod.number(),
+  "totalMs": zod.number()
+}),zod.null()]),
+  "serverNow": zod.number(),
+  "privateQuestion": zod.union([zod.object({
+  "text": zod.string(),
+  "answer": zod.string()
+}),zod.null()]),
+  "startBlocker": zod.string().nullable()
+})
+
+
+/**
+ * @summary syncRoom
+ */
+export const SyncRoomParams = zod.object({
+  "code": zod.coerce.string()
+})
+
+export const SyncRoomBody = zod.object({
+  "playerId": zod.string()
+})
+
+export const syncRoomResponseSettingsQuestionCountMin = 1;
+export const syncRoomResponseSettingsQuestionCountMax = 40;
+
+export const syncRoomResponseSettingsAnswerSecondsMin = 3;
+export const syncRoomResponseSettingsAnswerSecondsMax = 30;
+
+export const syncRoomResponseSettingsSpeedMin = 0.7;
+export const syncRoomResponseSettingsSpeedMax = 1.4;
+
+export const syncRoomResponseMatchOneConfigQuestionCountMin = 1;
+export const syncRoomResponseMatchOneConfigQuestionCountMax = 100;
+
+
+
+export const SyncRoomResponse = zod.object({
+  "code": zod.string(),
+  "version": zod.int(),
+  "status": zod.enum(['lobby', 'playing', 'finished']),
+  "settings": zod.object({
+  "format": zod.enum(['friendly', 'regional', 'national']),
+  "questionCount": zod.int().min(syncRoomResponseSettingsQuestionCountMin).max(syncRoomResponseSettingsQuestionCountMax),
+  "subjects": zod.array(zod.string()),
+  "answerMethod": zod.enum(['typed', 'spoken']),
+  "answerSeconds": zod.int().min(syncRoomResponseSettingsAnswerSecondsMin).max(syncRoomResponseSettingsAnswerSecondsMax),
+  "difficulty": zod.enum(['rookie', 'varsity', 'champion']),
+  "fillBots": zod.boolean(),
+  "moderator": zod.enum(['auto', 'human']),
+  "teamAName": zod.string(),
+  "teamBName": zod.string(),
+  "voice": zod.string(),
+  "speed": zod.number().min(syncRoomResponseSettingsSpeedMin).max(syncRoomResponseSettingsSpeedMax)
+}),
+  "you": zod.object({
+  "memberId": zod.string(),
+  "seat": zod.string().nullable(),
+  "role": zod.enum(['player', 'moderator', 'spectator']),
+  "isHost": zod.boolean(),
+  "canJudge": zod.boolean()
+}),
+  "members": zod.array(zod.object({
+  "id": zod.string(),
+  "nickname": zod.string(),
+  "initials": zod.string(),
+  "seat": zod.string().nullable(),
+  "ready": zod.boolean(),
+  "role": zod.enum(['player', 'moderator', 'spectator']),
+  "isHost": zod.boolean()
+})),
+  "match": zod.union([zod.object({
+  "id": zod.string(),
+  "version": zod.int(),
+  "config": zod.object({
+  "mode": zod.enum(['quick', 'solo', 'computer', 'regional', 'national', 'tossups', 'bonuses', 'custom', 'review', 'daily']),
+  "subjects": zod.array(zod.object({
+  "name": zod.string(),
+  "percent": zod.number()
+})).optional(),
+  "subtopics": zod.array(zod.string()).optional(),
+  "sets": zod.array(zod.int()).optional(),
+  "rounds": zod.array(zod.int()).optional(),
+  "formats": zod.array(zod.enum(['mc', 'short'])).optional(),
+  "status": zod.enum(['any', 'unseen', 'missed', 'unanswered']).optional(),
+  "questionCount": zod.int().min(syncRoomResponseMatchOneConfigQuestionCountMin).max(syncRoomResponseMatchOneConfigQuestionCountMax).optional(),
+  "presentation": zod.enum(['voice', 'text', 'both']),
+  "answerMethod": zod.enum(['typed', 'spoken', 'judge']),
+  "difficulty": zod.enum(['rookie', 'varsity', 'champion']).optional(),
+  "seats": zod.array(zod.object({
+  "code": zod.enum(['A-C', 'A-1', 'A-2', 'A-3', 'B-C', 'B-1', 'B-2', 'B-3']),
+  "type": zod.enum(['human', 'computer']),
+  "name": zod.string()
+})).optional(),
+  "teamAName": zod.string().optional(),
+  "teamBName": zod.string().optional(),
+  "answerSeconds": zod.int().optional(),
+  "audioEnabled": zod.boolean().optional(),
+  "voice": zod.string().optional()
+}),
+  "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
+  "teamNames": zod.object({
+  "A": zod.string(),
+  "B": zod.string()
+}),
+  "scores": zod.object({
+  "A": zod.int(),
+  "B": zod.int()
+}),
+  "seats": zod.array(zod.object({
+  "code": zod.string(),
+  "team": zod.enum(['A', 'B']),
+  "type": zod.enum(['human', 'computer']),
+  "name": zod.string(),
+  "tossupsCorrect": zod.int(),
+  "points": zod.int()
+})),
+  "questionNumber": zod.int(),
+  "totalQuestions": zod.int(),
+  "half": zod.int(),
+  "clockMs": zod.int().nullable(),
+  "tiebreaker": zod.boolean(),
+  "question": zod.union([zod.object({
+  "id": zod.string().nullable(),
+  "kind": zod.enum(['tossup', 'bonus']),
+  "format": zod.enum(['mc', 'short']),
+  "subject": zod.string(),
+  "speechText": zod.string().nullable(),
+  "imageUrl": zod.string().nullable()
+}),zod.null()]),
+  "eligibleTeams": zod.array(zod.string()),
+  "recognizedSeat": zod.string().nullable(),
+  "bonusTeam": zod.string().nullable(),
+  "restartReading": zod.boolean(),
+  "botBuzzes": zod.array(zod.object({
+  "seat": zod.string(),
+  "atFraction": zod.number().nullable(),
+  "afterReadMs": zod.int().nullable()
+})),
+  "botWillAnswer": zod.boolean(),
+  "announcement": zod.string(),
+  "pendingAnswer": zod.string().nullable(),
+  "officialAnswer": zod.string().nullable(),
+  "lastResult": zod.union([zod.object({
+  "questionId": zod.string(),
+  "kind": zod.enum(['tossup', 'bonus']),
+  "correct": zod.boolean(),
+  "seat": zod.string().nullable(),
+  "points": zod.int(),
+  "pointsTeam": zod.string().nullable(),
+  "message": zod.string(),
+  "answerGiven": zod.string().nullable(),
+  "correctAnswer": zod.string().nullable(),
+  "explanation": zod.string().nullable(),
+  "note": zod.string().nullable()
+}),zod.null()]),
+  "winner": zod.string().nullable(),
+  "newAchievements": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "description": zod.string(),
+  "tier": zod.string(),
+  "icon": zod.string(),
+  "art": zod.string().nullish()
+})),
+  "moments": zod.array(zod.object({
+  "title": zod.string(),
+  "detail": zod.string(),
+  "date": zod.string()
+})),
+  "log": zod.array(zod.object({
+  "at": zod.string(),
+  "text": zod.string()
+})),
+  "audioKey": zod.string()
+}),zod.null()]),
+  "clip": zod.union([zod.object({
+  "url": zod.string(),
+  "startAt": zod.number(),
+  "rate": zod.number()
+}),zod.null()]),
+  "deadline": zod.union([zod.object({
+  "label": zod.string(),
+  "at": zod.number(),
+  "totalMs": zod.number()
+}),zod.null()]),
+  "serverNow": zod.number(),
+  "privateQuestion": zod.union([zod.object({
+  "text": zod.string(),
+  "answer": zod.string()
+}),zod.null()]),
+  "startBlocker": zod.string().nullable()
 })
 
 
