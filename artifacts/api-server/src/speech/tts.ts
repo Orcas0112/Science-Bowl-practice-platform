@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { mkdir, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { logger } from "../lib/logger";
+import { SUBJECTS } from "../game/bank";
 import { speechify } from "./normalize";
 
 import { DEFAULT_VOICE, PHRASES } from "./voices";
@@ -11,7 +12,9 @@ import { DEFAULT_VOICE, PHRASES } from "./voices";
 const DIR = path.resolve(__dirname, "../.cache/tts");
 const RATE = 24_000;
 
-interface Job { key: string; voice: string; text: string; urgent: boolean; promise: Promise<Clip>; resolve: (c: Clip) => void; reject: (e: unknown) => void }
+/** What to render first: a clip someone is waiting to hear, the rest of a line being read, current questions, upcoming ones. */
+export enum Rank { Later, Soon, Next, Now }
+interface Job { key: string; voice: string; segments: string[]; rank: Rank; promise: Promise<Clip>; resolve: (c: Clip) => void; reject: (e: unknown) => void }
 export interface Clip { file: string; ms: number }
 
 const jobs = new Map<string, Job>();
@@ -50,26 +53,33 @@ function infer(voice: string, segments: string[]) {
   });
 }
 
-const keyOf = (voice: string, text: string) => createHash("sha1").update(`3|${voice}|${text}`).digest("hex");
+const keyOf = (voice: string, segments: string[]) => createHash("sha1").update(`4|${voice}|${segments.join("\n")}`).digest("hex");
 
 /** The clip if it is already rendered; never waits. */
-export function peek(voice: string, text: string): Clip | null {
-  const base = path.join(DIR, keyOf(voice, text));
+export const peek = (voice: string, text: string) => ready(keyOf(voice, speechify(text)));
+
+function ready(key: string): Clip | null {
+  const base = path.join(DIR, key);
   if (!existsSync(`${base}.json`)) return null;
   return { file: `${base}.mp3`, ms: (JSON.parse(readFileSync(`${base}.json`, "utf8")) as { ms: number }).ms };
 }
 
-/** Renders (or reuses) a clip. Urgent requests are rendered before prefetches. */
-export function synth(voice: string, text: string, urgent = true): Promise<Clip> {
-  const ready = peek(voice, text);
-  if (ready) return Promise.resolve(ready);
-  const key = keyOf(voice, text);
+/** Renders (or reuses) a whole text as one clip, for a listener who is waiting. */
+export const synth = (voice: string, text: string) => render(voice, speechify(text), Rank.Now);
+
+/** Renders (or reuses) one sentence, so playback can start before the rest of the text is ready. */
+export const synthPart = (voice: string, sentence: string) => render(voice, [sentence], Rank.Now);
+
+function render(voice: string, segments: string[], rank: Rank): Promise<Clip> {
+  const key = keyOf(voice, segments);
+  const clip = ready(key);
+  if (clip) return Promise.resolve(clip);
   let job = jobs.get(key);
   if (job) {
-    job.urgent ||= urgent;
+    job.rank = Math.max(job.rank, rank);
     return job.promise;
   }
-  job = { key, voice, text, urgent } as Job;
+  job = { key, voice, segments, rank } as Job;
   job.promise = new Promise<Clip>((resolve, reject) => Object.assign(job!, { resolve, reject }));
   jobs.set(key, job);
   queue.push(job);
@@ -77,18 +87,26 @@ export function synth(voice: string, text: string, urgent = true): Promise<Clip>
   return job.promise;
 }
 
-export function prefetch(voice: string, text: string, urgent = false) {
-  synth(voice, text, urgent).catch((err) => logger.warn({ err }, "Speech prefetch failed"));
+function ahead(voice: string, segments: string[], rank: Rank) {
+  render(voice, segments, rank).catch((err) => logger.warn({ err }, "Speech prefetch failed"));
+}
+
+/** Queues a whole text as one clip. Urgent means a live room is waiting for it, so local matches must not overtake it. */
+export const prefetch = (voice: string, text: string, urgent = false) => ahead(voice, speechify(text), urgent ? Rank.Now : Rank.Later);
+
+/** Queues every sentence of a text, in order. */
+export function prefetchParts(voice: string, text: string, rank = Rank.Later) {
+  for (const s of speechify(text)) ahead(voice, [s], rank);
 }
 
 async function pump() {
   if (running) return;
   running = true;
   while (queue.length) {
-    const i = queue.findIndex((j) => j.urgent);
-    const [job] = queue.splice(i < 0 ? 0 : i, 1);
+    const top = Math.max(...queue.map((j) => j.rank));
+    const [job] = queue.splice(queue.findIndex((j) => j.rank === top), 1);
     try {
-      job!.resolve(await render(job!));
+      job!.resolve(await encode(job!));
     } catch (err) {
       job!.reject(err);
     }
@@ -97,8 +115,8 @@ async function pump() {
   running = false;
 }
 
-async function render({ key, voice, text }: Job): Promise<Clip> {
-  const pcm = await infer(voice, speechify(text));
+async function encode({ key, voice, segments }: Job): Promise<Clip> {
+  const pcm = await infer(voice, segments);
   const length = pcm.length;
   // Consistent volume across clips and voices.
   let peak = 0;
@@ -124,4 +142,7 @@ async function render({ key, voice, text }: Job): Promise<Clip> {
 export function warmUp() {
   for (const seat of ["A Captain", "A 1", "A 2", "A 3", "B Captain", "B 1", "B 2", "B 3"]) prefetch(DEFAULT_VOICE, `${seat}.`);
   for (const text of [...Object.values(PHRASES), "Correct.", "Incorrect."]) prefetch(DEFAULT_VOICE, text);
+  // The sentences that introduce questions, so a match can begin speaking at once.
+  for (const text of ["Multiple choice.", "Short answer.", ...SUBJECTS.map((s) => `${s}.`)]) prefetch(DEFAULT_VOICE, text);
+  for (let n = 1; n <= 10; n++) for (const kind of ["Toss-up", "Bonus"]) prefetch(DEFAULT_VOICE, `${kind} ${n}.`);
 }

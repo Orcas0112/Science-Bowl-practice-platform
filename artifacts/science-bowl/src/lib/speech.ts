@@ -71,6 +71,62 @@ export function playClip(url: string, opts: { onProgress?: (f: number) => void; 
   return { done, cancel };
 }
 
+/**
+ * Play a moderator line sentence by sentence, starting as soon as the first one is rendered.
+ * onProgress covers the whole line, weighted by sentence length.
+ */
+export function playLine(url: string, opts: { onProgress?: (f: number) => void } = {}): PlayHandle {
+  stopSpeech();
+  const abort = new AbortController();
+  let part: PlayHandle | null = null;
+  const cancel = () => {
+    abort.abort();
+    part?.cancel();
+  };
+  const get = async (u: string) => {
+    const r = await fetch(u, { signal: abort.signal });
+    if (!r.ok) throw new Error(`Audio request failed: ${r.status}`);
+    return r;
+  };
+  const run = async (): Promise<PlayResult> => {
+    const { parts } = (await (await get(url)).json()) as { parts: number[] };
+    const total = parts.reduce((a, b) => a + b, 0);
+    const [path, query] = url.split("?");
+    const clips: Promise<Blob>[] = [];
+    const load = (i: number) => {
+      if (i >= parts.length || i in clips) return;
+      clips[i] = get(`${path}/${i}?${query ?? ""}`).then((r) => r.blob());
+      clips[i].catch(() => {}); // reported when its turn comes
+    };
+    let before = 0;
+    for (let i = 0; i < parts.length; i++) {
+      for (let k = i; k < i + 3; k++) load(k);
+      const src = URL.createObjectURL(await clips[i]);
+      try {
+        if (abort.signal.aborted) return "ok";
+        cancelCurrent = null; // playClip stops whatever is current, which here is this line
+        part = playClip(src, { onProgress: (f) => opts.onProgress?.(Math.min(0.99, (before + f * parts[i]) / total)) });
+        cancelCurrent = cancel; // stopping the sentence stops the line
+        const r = await part.done;
+        if (r !== "ok" || abort.signal.aborted) return r;
+      } finally {
+        URL.revokeObjectURL(src);
+      }
+      before += parts[i];
+    }
+    opts.onProgress?.(1);
+    return "ok";
+  };
+  cancelCurrent = cancel;
+  const done = run()
+    .catch((): PlayResult => (abort.signal.aborted ? "ok" : "error"))
+    .then((r) => {
+      if (r !== "ok") abort.abort();
+      return r;
+    });
+  return { done, cancel };
+}
+
 // 50 ms of silence with real samples; some browsers reject an empty file and stay locked.
 const SILENCE = `data:audio/wav;base64,${btoa(
   "RIFF\xb4\x01\x00\x00WAVEfmt \x10\x00\x00\x00\x01\x00\x01\x00\x40\x1f\x00\x00\x80\x3e\x00\x00\x02\x00\x10\x00data\x90\x01\x00\x00" + "\x00".repeat(400),
