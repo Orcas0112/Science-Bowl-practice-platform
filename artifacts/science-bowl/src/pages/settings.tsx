@@ -128,7 +128,7 @@ function VoicePicker() {
   return (
     <Panel title="Moderator voice" action={<span className="font-mono text-[11px] text-muted-foreground">{list.length ? `${list.length} voices` : ""}</span>}>
       <div className="p-4 border-b text-[12.5px] text-muted-foreground">
-        Neural voices, synthesized by AI and generated on this app's own server. Nothing is sent to an outside speech service and nothing extra needs installing.
+        Heart is recorded ahead, so it starts right away. The other voices are made during play and can pause before a question. All are AI voices; nothing is sent to an outside speech service.
       </div>
       {voices.isLoading ? (
         <div className="p-4 grid sm:grid-cols-2 gap-2">
