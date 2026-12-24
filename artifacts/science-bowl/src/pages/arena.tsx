@@ -9,10 +9,12 @@ import {
   type MatchAction,
   type MatchState,
   type Seat,
+  type Flair,
 } from "@workspace/api-client-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AchievementIcon } from "@/components/achievement-icon";
+import { FlairBadge, FlairTitle } from "@/components/flair";
 import { Btn } from "@/components/kit";
 import { usePlayer } from "@/lib/player";
 import { useLaunch } from "@/lib/use-launch";
@@ -69,7 +71,7 @@ export default function ArenaPage() {
   const match = useGetMatch(matchId, { query: { queryKey: key, refetchOnWindowFocus: false, staleTime: Infinity } });
   const state = match.data;
   const action = useMatchAction();
-  const { recordEvent } = usePlayer();
+  const { player, recordEvent } = usePlayer();
   const { toast } = useToast();
   const prefs = usePrefs();
 
@@ -784,6 +786,7 @@ export default function ArenaPage() {
                     <SeatCard
                       key={seat.code}
                       seat={seat}
+                      flair={seat.code === "A-C" ? player.flair : null}
                       keyName={prefs.keys[seat.code as keyof typeof prefs.keys]}
                       active={s.recognizedSeat === seat.code || (s.phase === "bonus" && bonusCaptain?.code === seat.code)}
                       canBuzz={buzzOpen && seat.type === "human" && s.eligibleTeams.includes(seat.team) && (s.phase === "tossup" || s.phase === "ready")}
@@ -928,7 +931,7 @@ function TeamScore({ team, name, score, highlight, right }: { team: "A" | "B"; n
   );
 }
 
-function SeatCard({ seat, keyName, active, canBuzz, onBuzz }: { seat: Seat; keyName?: string; active: boolean; canBuzz: boolean; onBuzz: () => void }) {
+function SeatCard({ seat, flair, keyName, active, canBuzz, onBuzz }: { seat: Seat; flair?: Flair | null; keyName?: string; active: boolean; canBuzz: boolean; onBuzz: () => void }) {
   const human = seat.type === "human";
   return (
     <button
@@ -959,7 +962,11 @@ function SeatCard({ seat, keyName, active, canBuzz, onBuzz }: { seat: Seat; keyN
           <kbd className={cn("ml-auto font-mono text-[10px] border px-1", canBuzz && "border-foreground")}>{keyLabel(keyName)}</kbd>
         )}
       </div>
-      <div className="text-sm font-medium truncate mt-0.5">{seat.name}</div>
+      <div className="flex items-center gap-1.5 mt-0.5">
+        <FlairBadge flair={flair} />
+        <span className="text-sm font-medium truncate">{seat.name}</span>
+      </div>
+      <FlairTitle flair={flair} />
       <div className="mt-auto font-mono text-[11px] text-muted-foreground flex gap-2">
         <span>TU {seat.tossupsCorrect}</span>
         <span>{seat.points} pts</span>

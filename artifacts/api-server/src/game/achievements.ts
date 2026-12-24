@@ -17,6 +17,8 @@ export interface MatchRecord {
 export interface Facts {
   darkMode?: boolean; nicknameChanges?: number; voices?: string[]; voiceTotal?: number; calibrated?: boolean;
   versionPage?: boolean; secretFound?: boolean; categories?: string[];
+  /** The unlocked achievement shown beside the player's name. */
+  flair?: string;
 }
 export interface Context { matches: MatchRecord[]; facts: Facts; unlocked: Set<string> }
 

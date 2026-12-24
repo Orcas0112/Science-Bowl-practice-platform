@@ -51,7 +51,8 @@ export function buildQueue(config: MatchConfig, history: History, seed: string, 
     if (!daily && status !== "missed") ordered.sort((a, b) => Number(history.seen.has(a.id)) - Number(history.seen.has(b.id)));
   }
 
-  const weights = (c.subjects ?? []).filter((s) => s.percent > 0);
+  // One share per subject, however often a request repeats it.
+  const weights = [...new Map((c.subjects ?? []).filter((s) => s.percent > 0).map((s) => [s.name, s])).values()];
   let picked: Question[];
   if (weights.length > 1 && !original) {
     const total = weights.reduce((n, s) => n + s.percent, 0);
@@ -59,7 +60,7 @@ export function buildQueue(config: MatchConfig, history: History, seed: string, 
     const quota = new Map(exact.map((e) => [e.name, Math.floor(e.x)]));
     let left = count - [...quota.values()].reduce((a, b) => a + b, 0);
     for (const e of [...exact].sort((a, b) => (b.x % 1) - (a.x % 1))) if (left-- > 0) quota.set(e.name, quota.get(e.name)! + 1);
-    picked = shuffle(exact.flatMap((e) => ordered.filter((q) => q.subject === e.name).slice(0, quota.get(e.name))), random);
+    picked = shuffle(exact.flatMap((e) => ordered.filter((q) => q.subject === e.name).slice(0, quota.get(e.name))), random).slice(0, count);
   } else picked = ordered.slice(0, count);
 
   return picked.map((q) => {

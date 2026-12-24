@@ -110,6 +110,18 @@ export const GetQuestionResponse = zod.object({
 
 
 /**
+ * @summary getFlairArt
+ */
+export const GetFlairArtParams = zod.object({
+  "achievementId": zod.coerce.string()
+})
+
+export const GetFlairArtResponse = zod.object({
+  "art": zod.string().nullable()
+})
+
+
+/**
  * @summary createPlayer
  */
 export const createPlayerBodyNicknameMin = 1;
@@ -131,6 +143,13 @@ export const CreatePlayerResponse = zod.object({
   "initials": zod.string(),
   "color": zod.string(),
   "pinnedAchievements": zod.array(zod.string()),
+  "flair": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "tier": zod.string(),
+  "category": zod.string(),
+  "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
   "level": zod.int(),
   "xp": zod.int()
 })
@@ -149,6 +168,13 @@ export const GetPlayerResponse = zod.object({
   "initials": zod.string(),
   "color": zod.string(),
   "pinnedAchievements": zod.array(zod.string()),
+  "flair": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "tier": zod.string(),
+  "category": zod.string(),
+  "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
   "level": zod.int(),
   "xp": zod.int()
 })
@@ -173,7 +199,8 @@ export const UpdatePlayerBody = zod.object({
   "nickname": zod.string().min(updatePlayerBodyNicknameMin).max(updatePlayerBodyNicknameMax).optional(),
   "initials": zod.string().min(updatePlayerBodyInitialsMin).max(updatePlayerBodyInitialsMax).optional(),
   "color": zod.string().optional(),
-  "pinnedAchievements": zod.array(zod.string()).optional()
+  "pinnedAchievements": zod.array(zod.string()).optional(),
+  "flair": zod.string().nullish().describe('Id of an unlocked achievement to show beside the name; null removes it')
 })
 
 export const UpdatePlayerResponse = zod.object({
@@ -182,6 +209,13 @@ export const UpdatePlayerResponse = zod.object({
   "initials": zod.string(),
   "color": zod.string(),
   "pinnedAchievements": zod.array(zod.string()),
+  "flair": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "tier": zod.string(),
+  "category": zod.string(),
+  "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
   "level": zod.int(),
   "xp": zod.int()
 })
@@ -823,7 +857,14 @@ export const CreateRoomResponse = zod.object({
   "seat": zod.string().nullable(),
   "ready": zod.boolean(),
   "role": zod.enum(['player', 'moderator', 'spectator']),
-  "isHost": zod.boolean()
+  "isHost": zod.boolean(),
+  "flair": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "tier": zod.string(),
+  "category": zod.string(),
+  "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()])
 })),
   "match": zod.union([zod.object({
   "id": zod.string(),
@@ -1006,7 +1047,14 @@ export const JoinRoomResponse = zod.object({
   "seat": zod.string().nullable(),
   "ready": zod.boolean(),
   "role": zod.enum(['player', 'moderator', 'spectator']),
-  "isHost": zod.boolean()
+  "isHost": zod.boolean(),
+  "flair": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "tier": zod.string(),
+  "category": zod.string(),
+  "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()])
 })),
   "match": zod.union([zod.object({
   "id": zod.string(),
@@ -1222,7 +1270,14 @@ export const RoomActionResponse = zod.object({
   "seat": zod.string().nullable(),
   "ready": zod.boolean(),
   "role": zod.enum(['player', 'moderator', 'spectator']),
-  "isHost": zod.boolean()
+  "isHost": zod.boolean(),
+  "flair": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "tier": zod.string(),
+  "category": zod.string(),
+  "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()])
 })),
   "match": zod.union([zod.object({
   "id": zod.string(),
@@ -1405,7 +1460,14 @@ export const SyncRoomResponse = zod.object({
   "seat": zod.string().nullable(),
   "ready": zod.boolean(),
   "role": zod.enum(['player', 'moderator', 'spectator']),
-  "isHost": zod.boolean()
+  "isHost": zod.boolean(),
+  "flair": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "tier": zod.string(),
+  "category": zod.string(),
+  "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()])
 })),
   "match": zod.union([zod.object({
   "id": zod.string(),

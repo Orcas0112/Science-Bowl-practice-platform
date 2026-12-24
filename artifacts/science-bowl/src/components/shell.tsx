@@ -2,6 +2,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { Moon, Sun, Users } from "lucide-react";
 import { Mark } from "./mark";
+import { FlairBadge } from "./flair";
 import { usePlayer } from "@/lib/player";
 import { applyTheme, setPrefs, usePrefs } from "@/lib/prefs";
 import { cn } from "@/lib/utils";
@@ -101,6 +102,7 @@ export function Shell({ children }: { children: ReactNode }) {
             >
               {player.initials}
             </span>
+            <FlairBadge flair={player.flair} className="w-8 h-8" />
           </Link>
         </div>
       </header>

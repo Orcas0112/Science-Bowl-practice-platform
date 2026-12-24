@@ -17,6 +17,8 @@ export * from './currentQuestionFormat';
 export * from './currentQuestionKind';
 export * from './dailyInfo';
 export * from './error';
+export * from './flair';
+export * from './flairArt';
 export * from './healthStatus';
 export * from './listQuestionsFormat';
 export * from './listQuestionsKind';

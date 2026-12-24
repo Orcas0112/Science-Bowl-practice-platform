@@ -63,6 +63,9 @@ export const synth = (voice: string, text: string) => render(voice, speechify(te
 /** Renders (or reuses) one sentence, so playback can start before the rest of the text is ready. */
 export const synthPart = (voice: string, sentence: string) => render(voice, [sentence], Rank.Now);
 
+/** Speech is prepared ahead only while the line is short; beyond the second number even a waiting listener is refused. */
+const MAX_AHEAD = 200, MAX_QUEUE = 500;
+
 function render(voice: string, segments: string[], rank: Rank): Promise<Clip> {
   const key = keyOf(voice, segments);
   const clip = ready(key);
@@ -72,6 +75,7 @@ function render(voice: string, segments: string[], rank: Rank): Promise<Clip> {
     job.rank = Math.max(job.rank, rank);
     return job.promise;
   }
+  if (queue.length >= MAX_QUEUE) return Promise.reject(new Error("Too much speech is waiting"));
   job = { key, voice, segments, rank } as Job;
   job.promise = new Promise<Clip>((resolve, reject) => Object.assign(job!, { resolve, reject }));
   jobs.set(key, job);
@@ -81,6 +85,7 @@ function render(voice: string, segments: string[], rank: Rank): Promise<Clip> {
 }
 
 function ahead(voice: string, segments: string[], rank: Rank) {
+  if (rank < Rank.Now && queue.length >= MAX_AHEAD) return;
   render(voice, segments, rank).catch((err) => logger.warn({ err }, "Speech prefetch failed"));
 }
 
@@ -96,7 +101,7 @@ async function pump() {
   if (running) return;
   running = true;
   while (queue.length) {
-    const top = Math.max(...queue.map((j) => j.rank));
+    const top = queue.reduce((max, j) => Math.max(max, j.rank), 0);
     const [job] = queue.splice(queue.findIndex((j) => j.rank === top), 1);
     try {
       job!.resolve(await encode(job!));

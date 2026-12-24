@@ -5,6 +5,7 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { Flair } from './flair';
 
 export interface Player {
   id: string;
@@ -12,6 +13,7 @@ export interface Player {
   initials: string;
   color: string;
   pinnedAchievements: string[];
+  flair: Flair | null;
   level: number;
   xp: number;
 }

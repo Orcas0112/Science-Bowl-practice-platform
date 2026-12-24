@@ -19,4 +19,9 @@ export interface PlayerUpdate {
   initials?: string;
   color?: string;
   pinnedAchievements?: string[];
+  /**
+     * Id of an unlocked achievement to show beside the name; null removes it
+     * @nullable
+     */
+  flair?: string | null;
 }
