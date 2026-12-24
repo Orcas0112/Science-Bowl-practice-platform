@@ -297,9 +297,10 @@ export default function ArenaPage() {
       void send({ type: "timeout" });
     });
     const s = stateRef.current;
-    const captain = seatOf(`${s?.bonusTeam}-C`);
-    if (s?.botWillAnswer && (!captain || captain.type === "computer")) {
-      later(2000 + Math.random() * 6000, g, () => void send({ type: "bot_answer", seat: captain?.code ?? `${s.bonusTeam}-C` }));
+    // The server names who answers; a team without a captain is represented by its first player.
+    const captain = seatOf(s?.recognizedSeat);
+    if (s?.botWillAnswer && captain?.type === "computer") {
+      later(2000 + Math.random() * 6000, g, () => void send({ type: "bot_answer", seat: captain.code }));
     }
   };
 
@@ -312,7 +313,7 @@ export default function ArenaPage() {
     setAnswerOpen(false);
     if (s.phase === "bonus") {
       const remaining = bonusEnds.current ? Math.max(0, bonusEnds.current - Date.now()) : 20000;
-      void send({ type: "answer", seat: `${s.bonusTeam}-C`, answer: value, remainingMs: Math.round(remaining) });
+      void send({ type: "answer", seat: s.recognizedSeat ?? undefined, answer: value, remainingMs: Math.round(remaining) });
     } else {
       void send({ type: "answer", seat: s.recognizedSeat ?? undefined, answer: value });
     }
@@ -495,7 +496,7 @@ export default function ArenaPage() {
   const textPhase = ["ready", "tossup", "recognized", "bonus", "judging"].includes(s.phase);
   const imageVisible = !!q?.imageUrl && textPhase && (!voiceOnly || peek);
     const recognized = seatOf(s.recognizedSeat);
-  const bonusCaptain = s.phase === "bonus" ? seatOf(`${s.bonusTeam}-C`) : undefined;
+  const bonusCaptain = s.phase === "bonus" ? recognized : undefined;
   const answeringSeat = s.phase === "bonus" ? bonusCaptain : recognized;
   const humanAnswering = answerOpen && answeringSeat?.type !== "computer" && !s.botWillAnswer;
   const judgeMode = cfg.answerMethod === "judge";

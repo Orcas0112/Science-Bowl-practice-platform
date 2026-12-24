@@ -38,7 +38,9 @@ const opponents = (m: MatchRecord) => m.seats.some((s) => s.team === "B");
 const tossups = (m: MatchRecord) => new Set(m.events.filter((e) => e.kind === "tossup").map((e) => e.tossIndex)).size;
 const fourHumans = (m: MatchRecord) => m.seats.filter((s) => s.team === "A" && s.type === "human").length === 4;
 
-export const localDay = (at: string | number | Date) => new Date(at).toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
+// One shared formatter: building one per call dominated the cost of evaluating a long history.
+const DAY = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago" });
+export const localDay = (at: string | number | Date) => DAY.format(new Date(at));
 
 export function derive(c: Context): Derived {
   const seen = new Set<string>(), missed = new Map<string, string>();
@@ -229,14 +231,24 @@ add(51, "Uno Reverse", "Defeat someone immediately after they defeated you by at
 add(52, "I Was Just Warming Up", "Score no individual points in the first half, then correctly answer five toss-ups in the second.", "Epic", "sun",
   (c) => any(c.clean.some((m) => m.events.some((e) => e.half === 2) && !m.events.some((e) => e.half === 1 && e.seat === OWNER && e.correct) && m.events.filter((e) => e.half === 2 && e.kind === "tossup" && e.seat === OWNER && e.correct).length >= 5)));
 add(53, "The Main Character", "Correctly answer the first and final toss-ups of a winning match.", "Uncommon", "star", (c) => any(c.qualifying.some((m) => won(m) && bookends(m))));
-add(54, "Nobody Expected That", "Win while earning most of your correct responses in your historically weakest subject.", "Epic", "star", (c) =>
-  any(c.qualifying.some((m) => {
-    if (!won(m)) return false;
-    const before = c.mine.filter((e) => c.matches.indexOf(e.m) < c.matches.indexOf(m));
-    const rates = [...new Set(before.map((e) => e.subject))].map((s) => { const x = before.filter((e) => e.subject === s); return { s, n: x.length, r: x.filter((e) => e.correct).length / x.length }; }).filter((x) => x.n >= 10).sort((a, b) => a.r - b.r);
-    const now = m.events.filter((e) => e.seat === OWNER && e.correct);
-    return rates.length >= 2 && now.filter((e) => e.subject === rates[0]!.s).length > now.length / 2;
-  })));
+add(54, "Nobody Expected That", "Win while earning most of your correct responses in your historically weakest subject.", "Epic", "star", (c) => {
+  const qualifying = new Set(c.qualifying);
+  // Running totals from earlier matches, so the history is walked once.
+  const past = new Map<string, { n: number; right: number }>();
+  for (const m of c.matches) {
+    const own = m.events.filter((e) => e.seat === OWNER);
+    if (qualifying.has(m) && won(m)) {
+      const rates = [...past].filter(([, x]) => x.n >= 10).map(([s, x]) => ({ s, r: x.right / x.n })).sort((a, b) => a.r - b.r);
+      const now = own.filter((e) => e.correct);
+      if (rates.length >= 2 && now.filter((e) => e.subject === rates[0]!.s).length > now.length / 2) return 1;
+    }
+    for (const e of own) {
+      const x = past.get(e.subject) ?? { n: 0, right: 0 };
+      past.set(e.subject, { n: x.n + 1, right: x.right + (e.correct ? 1 : 0) });
+    }
+  }
+  return 0;
+});
 add(55, "Almost Had Me", "Win after trailing at every scoring update except the last.", "Epic", "turn",
   (c) => any(c.qualifying.some((m) => { const u = m.events.filter((e) => e.points > 0 || e.penaltyTo); return won(m) && u.length >= 3 && u.slice(0, -1).every((e) => e.after.A < e.after.B) && u.at(-1)!.after.A > u.at(-1)!.after.B; })));
 const tossPoints = (m: MatchRecord, t: Team) => m.events.filter((e) => e.kind === "tossup").reduce((n, e) => n + (e.team === t && e.correct ? 4 : 0) + (e.penaltyTo === t ? 4 : 0), 0);
