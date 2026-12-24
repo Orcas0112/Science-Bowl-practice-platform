@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useId, type CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
 /** Per-category metal + ground. Flat colors only, readable in light and dark. */
@@ -53,8 +53,9 @@ export function AchievementIcon({
   const accent = locked ? "#a3a5a9" : p.accent;
   const style = { color: ink, "--art-accent": accent } as CSSProperties;
   const showArt = !unknown && art;
+  const shine = `shine-${useId().replace(/:/g, "")}`;
   return (
-    <svg viewBox="0 0 512 512" className={cn("shrink-0", locked && "opacity-70", className)} style={style} aria-hidden>
+    <svg viewBox="0 0 512 512" className={cn("shrink-0", locked ? "opacity-70" : r >= 3 && !unknown && (r >= 4 ? "tier-legendary" : "tier-epic"), className)} style={style} aria-hidden>
       {r >= 4 ? (
         <>
           <polygon
@@ -105,6 +106,12 @@ export function AchievementIcon({
       <g transform={r >= 3 ? "translate(256 256) scale(0.62) translate(-256 -256)" : "translate(256 256) scale(0.7) translate(-256 -256)"}>
         {showArt ? <g style={locked ? { filter: "grayscale(1)" } : undefined} dangerouslySetInnerHTML={{ __html: art }} /> : unknown || !art ? UNKNOWN : null}
       </g>
+      {r >= 4 && !locked && !unknown && (
+        <>
+          <clipPath id={shine}><circle cx="256" cy="256" r="222" /></clipPath>
+          <g clipPath={`url(#${shine})`}><rect className="tier-shine" x="-150" y="-60" width="90" height="632" fill="#ffe9a8" opacity="0.55" /></g>
+        </>
+      )}
     </svg>
   );
 }

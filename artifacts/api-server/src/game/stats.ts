@@ -57,6 +57,12 @@ export function stats(all: MatchState[]) {
   };
 }
 
+/** What everyone sees beside a player's name. Rooms leave the artwork out, because they send this on every update. */
+export function flairView(id: string | null | undefined, withArt = true) {
+  const a = id ? ACHIEVEMENTS.find((x) => x.id === id) : undefined;
+  return a ? { id: a.id, title: a.title, tier: a.tier, category: a.category, art: withArt ? artFor(a.id) : null } : null;
+}
+
 /** Locked hidden achievements carry no title, requirement or progress. */
 export function achievementList(
   context: Context, unlocks: { achievementId: string; unlockedAt: Date; times: number }[],

@@ -29,6 +29,7 @@ import type {
   BankSummary,
   DailyInfo,
   Error,
+  FlairArt,
   HealthStatus,
   ListQuestionsParams,
   MatchAction,
@@ -495,6 +496,107 @@ export function useGetQuestion<TData = Awaited<ReturnType<typeof getQuestion>>, 
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getGetQuestionQueryOptions(questionId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetFlairArtUrl = (achievementId: string,) => {
+
+
+
+
+  return `/api/flair/${achievementId}`
+}
+
+/**
+ * @summary getFlairArt
+ */
+export const getFlairArt = async (achievementId: string, options?: Parameters<typeof customFetch>[1]): Promise<FlairArt> => {
+
+  return customFetch<FlairArt>(getGetFlairArtUrl(achievementId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetFlairArtQueryKey = (achievementId: string,) => {
+    return [
+    `/api/flair/${achievementId}`
+    ] as const;
+    }
+
+
+export const getGetFlairArtQueryOptions = <TData = Awaited<ReturnType<typeof getFlairArt>>, TError = ErrorType<Error>>(achievementId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFlairArt>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetFlairArtQueryKey(achievementId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getFlairArt>>> = ({ signal }) => getFlairArt(achievementId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: achievementId !== null && achievementId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getFlairArt>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetFlairArtQueryResult = NonNullable<Awaited<ReturnType<typeof getFlairArt>>>
+export type GetFlairArtQueryError = ErrorType<Error>
+
+
+/** @summary getFlairArt */
+export function useGetFlairArt<TData = Awaited<ReturnType<typeof getFlairArt>>, TError = ErrorType<Error>>(
+ achievementId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFlairArt>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getFlairArt>>,
+          TError,
+          Awaited<ReturnType<typeof getFlairArt>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary getFlairArt */
+export function useGetFlairArt<TData = Awaited<ReturnType<typeof getFlairArt>>, TError = ErrorType<Error>>(
+ achievementId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFlairArt>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getFlairArt>>,
+          TError,
+          Awaited<ReturnType<typeof getFlairArt>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary getFlairArt */
+export function useGetFlairArt<TData = Awaited<ReturnType<typeof getFlairArt>>, TError = ErrorType<Error>>(
+ achievementId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFlairArt>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary getFlairArt */
+export function useGetFlairArt<TData = Awaited<ReturnType<typeof getFlairArt>>, TError = ErrorType<Error>>(
+ achievementId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFlairArt>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetFlairArtQueryOptions(achievementId,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

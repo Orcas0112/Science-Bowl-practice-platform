@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Lock, Pin, PinOff, Search } from "lucide-react";
+import { BadgeCheck, Lock, Pin, PinOff, Search } from "lucide-react";
 import { format, parseISO } from "date-fns";
 import { useQueryClient } from "@tanstack/react-query";
 import {
@@ -56,6 +56,15 @@ export default function AchievementsPage() {
     [unlocked],
   );
   const pinned = player.pinnedAchievements;
+
+  const setFlair = (id: string | null) =>
+    update.mutate(
+      { playerId, data: { flair: id } },
+      {
+        onSuccess: (p) => qc.setQueryData(getGetPlayerQueryKey(playerId), p),
+        onError: () => toast({ title: "Could not update your flair", variant: "destructive" }),
+      },
+    );
 
   const togglePin = (id: string) => {
     const next = pinned.includes(id) ? pinned.filter((x) => x !== id) : [...pinned, id];
@@ -273,7 +282,7 @@ export default function AchievementsPage() {
 
       <Dialog open={!!open} onOpenChange={(o) => !o && setOpenId(null)}>
         <DialogContent className="max-w-2xl p-0 gap-0 overflow-hidden">
-          {open && <Detail a={open} pinned={pinned.includes(open.id)} onPin={() => togglePin(open.id)} pinBusy={update.isPending} />}
+          {open && <Detail a={open} pinned={pinned.includes(open.id)} onPin={() => togglePin(open.id)} worn={player.flair?.id === open.id} onWear={() => setFlair(player.flair?.id === open.id ? null : open.id)} pinBusy={update.isPending} />}
         </DialogContent>
       </Dialog>
     </div>
@@ -329,7 +338,7 @@ function Plate({ a, pinned, onOpen }: { a: Achievement; pinned: boolean; onOpen:
   );
 }
 
-function Detail({ a, pinned, onPin, pinBusy }: { a: Achievement; pinned: boolean; onPin: () => void; pinBusy: boolean }) {
+function Detail({ a, pinned, onPin, pinBusy, worn, onWear }: { a: Achievement; pinned: boolean; onPin: () => void; pinBusy: boolean; worn: boolean; onWear: () => void }) {
   const p = palette(a.category);
   const unknown = isUnknown(a);
   const progress = a.progress != null && a.target ? a.progress / a.target : null;
@@ -368,13 +377,18 @@ function Detail({ a, pinned, onPin, pinBusy }: { a: Achievement; pinned: boolean
           <dt className="text-muted-foreground">Times earned</dt>
           <dd className="font-mono text-[12px]">{a.timesEarned}</dd>
         </dl>
-        <div className="mt-auto pt-5">
+        <div className="mt-auto pt-5 flex flex-wrap gap-2">
+          {a.unlocked && (
+            <Btn variant={worn ? "line" : "solid"} onClick={onWear} disabled={pinBusy} data-testid={`button-flair-${a.id}`}>
+              <BadgeCheck className="w-4 h-4" /> {worn ? "Stop showing by my name" : "Show by my name"}
+            </Btn>
+          )}
           {a.unlocked ? (
-            <Btn variant={pinned ? "line" : "solid"} onClick={onPin} disabled={pinBusy} data-testid={`button-pin-${a.id}`}>
+            <Btn variant="line" onClick={onPin} disabled={pinBusy} data-testid={`button-pin-${a.id}`}>
               {pinned ? <PinOff className="w-4 h-4" /> : <Pin className="w-4 h-4" />} {pinned ? "Remove from display case" : "Pin to display case"}
             </Btn>
           ) : (
-            <span className="text-xs text-muted-foreground">Unlock it to pin it to your profile.</span>
+            <span className="text-xs text-muted-foreground">Unlock it to show it by your name.</span>
           )}
         </div>
       </div>
