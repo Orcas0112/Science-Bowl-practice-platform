@@ -135,7 +135,7 @@ function finish(s: MatchState, now: number) {
   s.phase = "finished";
   s.finishedAt = new Date(now).toISOString();
   s.winner = s.scores.A === s.scores.B ? "tie" : s.scores.A > s.scores.B ? "A" : "B";
-  say(s, s.winner === "tie" ? `Final score: tied at ${s.scores.A}.` : `Final score: ${s.teamNames.A} ${s.scores.A}, ${s.teamNames.B} ${s.scores.B}.`, now);
+  say(s, s.winner === "tie" ? `Final score: tied at ${s.scores.A}.` : `Final score: ${s.teamNames.A} ${s.scores.A}. ${s.teamNames.B} ${s.scores.B}.`, now);
 }
 
 /** Moves to the next question, halftime, tiebreaker or the end. */

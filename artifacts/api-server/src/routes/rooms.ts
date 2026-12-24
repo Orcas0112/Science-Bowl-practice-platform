@@ -7,7 +7,7 @@ import { logger } from "../lib/logger";
 import { rng } from "../game/select";
 import { award, findPlayer, HttpError, states, type Tx } from "../game/store";
 import { advance, applyAction, clipsNeeded, createRoom, joinRoom, roomView, type RoomState } from "../rooms/room";
-import { nextAt } from "../rooms/flow";
+import { closing, nextAt } from "../rooms/flow";
 import { peek, prefetch, synth } from "../speech/tts";
 import { voiceId } from "../speech/voices";
 import type { MatchState } from "../game/types";
@@ -80,7 +80,7 @@ const timers = new Map<string, NodeJS.Timeout>();
 
 function schedule(code: string, room: RoomState) {
   clearTimeout(timers.get(code));
-  const at = room.status === "playing" && room.flow ? nextAt(room.flow) : null;
+  const at = room.flow && (room.status === "playing" || closing(room.status, room.flow)) ? nextAt(room.flow) : null;
   if (at === null || !listeners.get(code)?.size) return;
   // The timetable is stored in the database; this timer only wakes the server while somebody is watching.
   timers.set(code, setTimeout(() => void change(code).catch((err) => logger.error({ err }, "Room tick failed")), Math.max(20, at - Date.now())));
@@ -117,7 +117,7 @@ function watch() {
       for (const row of rows) {
         const room = row.state as RoomState;
         if ([...(listeners.get(row.code) ?? [])].some((l) => l.sent < row.version)) await broadcast(row.code);
-        else if (room.status === "playing" && room.flow && (nextAt(room.flow) ?? Infinity) < Date.now() - 250) await change(row.code);
+        else if (room.flow && (room.status === "playing" || closing(room.status, room.flow)) && (nextAt(room.flow) ?? Infinity) < Date.now() - 250) await change(row.code);
       }
     } catch (err) {
       logger.error({ err }, "Room watch failed");

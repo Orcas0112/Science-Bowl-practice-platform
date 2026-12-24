@@ -43,6 +43,8 @@ function rehearse(s: MatchState) {
     const q = id ? byId.get(id) : undefined;
     if (q) prefetchParts(voice, q.speech);
   }
+  // Only team names the players chose are not recorded.
+  for (const team of Object.values(s.teamNames)) prefetchParts(voice, `Four points to ${team}.`);
 }
 
 async function playerView(p: Player) {
