@@ -296,5 +296,6 @@ test("every badge gives a card, every element can be earned, and frames must be 
   assert.equal(ownsFrame(h, [h]), true);
   for (const bad of ["row-0", "row-8", "row-1x", "", "nope"]) assert.equal(ownsFrame(bad, [h, he, bad]), false, bad);
   assert.equal(frameView("removed"), null);
+  assert.equal(frameView(h, false)!.id, "");
   assert.deepEqual(frameView("row-2"), { id: "row-2", tier: "Row", element: null, row: 2 });
 });

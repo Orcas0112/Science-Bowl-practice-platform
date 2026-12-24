@@ -480,8 +480,8 @@
 .periodic { display: grid; grid-template-columns: repeat(18, minmax(42px, 1fr)); grid-template-rows: repeat(7, 48px) 12px repeat(2, 48px); gap: 3px; min-width: 810px; }
 .element-cell { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 5px; border: 1px dashed hsl(var(--border)); border-radius: 3px; color: hsl(var(--muted-foreground)); }
 .element-cell:hover { border-color: hsl(var(--foreground)); }
-.element-cell.owned, .element-card { background: color-mix(in srgb, var(--f) 72%, #000); border: 1px solid color-mix(in srgb, var(--f) 45%, #000); color: #fff; }
+.element-cell.owned, .element-card { background: color-mix(in srgb, var(--f) 62%, #000); border: 1px solid color-mix(in srgb, var(--f) 45%, #000); color: #fff; }
 .element-card { width: 200px; min-height: 270px; padding: 14px; border-width: 5px; border-radius: 7px; }
-.foil, .foil.owned { background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / .28) 44%, transparent 56%), color-mix(in srgb, var(--f) 68%, #000); }
+.foil, .foil.owned { background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / .16) 44%, transparent 56%), color-mix(in srgb, var(--f) 55%, #000); }
 .element-card.foil-legendary { border-color: #d4a017; box-shadow: 0 0 14px rgb(234 179 8 / .6); }
 @media (prefers-reduced-motion: reduce) { .frame-legendary, .frame-row { animation: none; } }

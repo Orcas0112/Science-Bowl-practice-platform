@@ -11,7 +11,7 @@ import { view } from "../game/view";
 import { ACHIEVEMENTS, type Facts } from "../game/achievements";
 import { award, findPlayer, HttpError, localDay, records, states, type Player } from "../game/store";
 import { artFor } from "../game/art";
-import { frameView, ownsFrame } from "../game/elements";
+import { cardOf, frameView, ownsFrame } from "../game/elements";
 import { speechify } from "../speech/normalize";
 import { prefetchParts, Rank, synth, synthPart, type Clip } from "../speech/tts";
 import { DEFAULT_VOICE, PHRASES, VOICES, voiceId } from "../speech/voices";
@@ -311,7 +311,7 @@ router.post("/matches/:matchId/actions", async (req, res) => {
       s.unlockedThisMatch = [...earlier, ...found.map((f) => f.id)];
       // The results screen repeats everything earned during the match.
       s.newAchievements = finished
-        ? ACHIEVEMENTS.filter((a) => s.unlockedThisMatch.includes(a.id)).map((a) => ({ id: a.id, title: a.title, description: a.description, tier: a.tier, icon: a.icon, art: artFor(a.id) }))
+        ? ACHIEVEMENTS.filter((a) => s.unlockedThisMatch.includes(a.id)).map((a) => ({ id: a.id, title: a.title, description: a.description, tier: a.tier, icon: a.icon, art: artFor(a.id), card: cardOf(a.id) }))
         : found;
       await tx.update(matchesTable).set({ state: s }).where(eq(matchesTable.id, s.id));
     }

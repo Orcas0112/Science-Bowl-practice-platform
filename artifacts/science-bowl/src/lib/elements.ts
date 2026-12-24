@@ -79,11 +79,11 @@ Pr|Praseodymium|lanthanide|Its name means "green twin".
 Nd|Neodymium|lanthanide|Makes the strongest common permanent magnets.
 Pm|Promethium|lanthanide|The only lanthanide with no stable or nearly stable form.
 Sm|Samarium|lanthanide|Its magnets keep working at high temperatures.
-Eu|Europium|lanthanide|Glows red in the security marks of euro banknotes.
+Eu|Europium|lanthanide|Made the red color in many older TV screens.
 Gd|Gadolinium|lanthanide|Makes MRI scans easier to read.
 Tb|Terbium|lanthanide|Makes the green light in some lamps and screens.
 Dy|Dysprosium|lanthanide|Its name means "hard to get".
-Ho|Holmium|lanthanide|Named after Stockholm. Its atoms have a very strong magnetic pull.
+Ho|Holmium|lanthanide|Named after Stockholm. Its atoms are among the most strongly magnetic of any element.
 Er|Erbium|lanthanide|Boosts the light signals in long internet cables.
 Tm|Thulium|lanthanide|Named after Thule, an old name for the far north.
 Yb|Ytterbium|lanthanide|Used in some of the most exact clocks ever built.
@@ -164,7 +164,7 @@ export const ROW_FRAMES = [
   { name: "Krypton beam", color: "#59d8c9" },
   { name: "Xenon flash", color: "#3f9bff" },
   { name: "Radon haze", color: "#4fd06b" },
-  { name: "Island of stability", color: "#ffc93c" },
+  { name: "Oganesson glow", color: "#ffc93c" },
 ];
 
 /** Well-known elements get their own color; the rest use their family's. */

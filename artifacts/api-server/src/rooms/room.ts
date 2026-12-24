@@ -268,7 +268,7 @@ export function roomView(room: RoomState, match: MatchState | null, playerId: st
   return {
     code: room.code, version: room.version, status: room.status, settings: room.settings,
     you: { memberId: me?.id ?? "", seat: me?.seat ?? null, role, isHost: host, canJudge },
-    members: room.members.map((m) => ({ id: m.id, nickname: m.nickname, initials: m.initials, seat: m.seat, ready: m.ready, role: roleOf(room, m), isHost: m.playerId === room.hostPlayerId, flair: flairView(m.flair, false), frame: frameView(m.frame) })),
+    members: room.members.map((m) => ({ id: m.id, nickname: m.nickname, initials: m.initials, seat: m.seat, ready: m.ready, role: roleOf(room, m), isHost: m.playerId === room.hostPlayerId, flair: flairView(m.flair, false), frame: frameView(m.frame, false) })),
     match: shown,
     clip: flow?.clip && room.status !== "lobby" ? { url: `/api/rooms/${room.code}/audio/${flow.clip.kind}?f=${flow.seq}-${flow.clip.startAt}`, startAt: flow.clip.startAt, rate: room.settings.speed } : null,
     deadline: label && flow!.at && room.status === "playing" ? { label: label[0], at: flow!.at, totalMs: total! } : null,

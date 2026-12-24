@@ -1,28 +1,30 @@
 import { ACHIEVEMENTS } from "./achievements";
 
-/** Every badge gives one element card. Rarer badges give rarer elements, by atomic number. */
-const BY_TIER: Record<string, number[]> = {
-  Common: [1, 2, 6, 7, 8, 11, 12, 13, 14, 15, 16, 17, 19, 20, 26, 29, 47],
-  Uncommon: [3, 4, 5, 9, 10, 18, 21, 22, 23, 24, 25, 27, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 48, 50, 51, 53, 55, 56, 74, 80, 82, 83],
-  Rare: [43, 44, 45, 46, 49, 52, 54, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 75, 76, 81, 86, 89, 90, 91, 93, 95],
-  Epic: [84, 96, 97, 98, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116],
-  Legendary: [77, 78, 79, 85, 87, 88, 92, 94, 99, 117, 118],
-};
+/**
+ * The element card each badge gives, from a001 on; a minus sign marks a special edition.
+ * Players keep these cards, so never change an entry. Rarer badges give rarer elements, and badges
+ * nobody can earn yet give only special editions. A new badge goes at the end.
+ */
+const GIVES = [
+  34, -13, -14, 26, 35, 36, -15, 107, 37, 108, // a001
+  29, 38, 39, -16, 40, -17, -19, 109, -20, -26, // a011
+  -29, 41, 42, -47, 48, -3, 110, -4, -5, 111, // a021
+  50, 112, -9, 51, -10, -18, -1, 53, 55, -2, // a031
+  -6, 56, 74, -7, -8, 80, 82, -11, 113, -21, // a041
+  -22, 114, 83, 115, 116, -23, -24, 47, -25, -27, // a051
+  84, 96, 77, 97, 98, 1, 3, 43, 100, 44, // a061
+  101, 2, 4, 45, 46, 49, -31, 52, 5, 9, // a071
+  54, 57, 10, 18, 58, 59, 60, 61, 62, 102, // a081
+  63, 64, 65, 66, 67, 68, 69, 103, 70, 104, // a091
+  71, 72, 105, 73, 21, 22, 23, 75, 76, 24, // a101
+  81, 86, 89, 6, 7, -28, -30, 90, 91, 93, // a111
+  95, 25, 27, -12, 28, 8, 11, 30, 12, 13, // a121
+  14, 15, 31, 16, 17, 19, 20, 32, 106, 33, // a131
+  78, 79, 85, 87, 88, 92, 94, 99, 117, 118, // a141
+];
 export interface Card { element: number; special: boolean }
 
-export const CARDS: ReadonlyMap<string, Card> = (() => {
-  const cards = new Map<string, Card>();
-  const extra: string[] = [];
-  for (const [tier, elements] of Object.entries(BY_TIER)) {
-    // Badges nobody can earn yet never hold an element's only card. Visible badges get the first elements.
-    const badges = ACHIEVEMENTS.filter((a) => a.tier === tier).sort((a, b) => Number(!!a.unavailable) - Number(!!b.unavailable) || Number(a.hidden) - Number(b.hidden) || a.num - b.num);
-    badges.forEach((a, i) => (elements[i] ? cards.set(a.id, { element: elements[i], special: false }) : extra.push(a.id)));
-  }
-  // The badges left over give special editions of the best-known elements.
-  const known = [...BY_TIER.Common!, ...BY_TIER.Uncommon!];
-  extra.forEach((id, i) => cards.set(id, { element: known[i % known.length]!, special: true }));
-  return cards;
-})();
+export const CARDS: ReadonlyMap<string, Card> = new Map(GIVES.map((n, i) => [`a${String(i + 1).padStart(3, "0")}`, { element: Math.abs(n), special: n < 0 }]));
 export const cardOf = (id: string) => CARDS.get(id) ?? null;
 
 /** The last element of each row of the periodic table. */
@@ -39,7 +41,12 @@ export function rowComplete(row: number, unlocked: Iterable<string>) {
 const rowOf = (id: string) => Number(/^row-([1-7])$/.exec(id)?.[1] ?? 0);
 export const ownsFrame = (id: string, unlocked: string[]) => (rowOf(id) ? rowComplete(rowOf(id), unlocked) : CARDS.has(id) && unlocked.includes(id));
 
-export function frameView(id: string | null | undefined) {
+/** Rooms leave the id out: it could tell others which hidden badge gives the card. */
+export function frameView(id: string | null | undefined, withId = true) {
+  const frame = frameOf(id);
+  return frame && !withId ? { ...frame, id: "" } : frame;
+}
+function frameOf(id: string | null | undefined) {
   if (!id) return null;
   if (rowOf(id)) return { id, tier: "Row", element: null, row: rowOf(id) };
   const badge = ACHIEVEMENTS.find((a) => a.id === id), card = cardOf(id);
