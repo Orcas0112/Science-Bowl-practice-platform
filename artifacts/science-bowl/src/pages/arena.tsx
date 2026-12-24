@@ -336,9 +336,9 @@ export default function ArenaPage() {
     }
   };
 
-  const played = useRef(false);
+  const played = useRef("");
   const runPhase = async (s: MatchState, g: number) => {
-    if (s.phase !== "finished") played.current = true;
+    if (s.phase !== "finished") played.current = s.id;
     firedBots.current = new Set();
     buzzLock.current = false;
     setAnswerOpen(false);
@@ -400,7 +400,7 @@ export default function ArenaPage() {
       }
       case "finished":
         // Only when the match ended here, not when an old result is opened.
-        if (played.current && speakOn()) await voice(clipUrl("announce"), g);
+        if (played.current === s.id && speakOn()) await voice(clipUrl("announce"), g);
         return;
       default:
         return;
