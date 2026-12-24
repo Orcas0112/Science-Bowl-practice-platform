@@ -56,3 +56,6 @@ Thumbs.db
 
 # rendered speech
 .cache/
+
+# recorded voice (see artifacts/api-server/src/speech/record.ts)
+artifacts/api-server/recordings/

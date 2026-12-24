@@ -1,21 +1,19 @@
-import { fork, spawn, type ChildProcess } from "node:child_process";
-import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
-import { mkdir, rename, writeFile } from "node:fs/promises";
+import { fork, type ChildProcess } from "node:child_process";
+import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { logger } from "../lib/logger";
 import { SUBJECTS } from "../game/bank";
+import { keyOf, readClip, saveClip, type Clip } from "./clip";
 import { speechify } from "./normalize";
-
 import { DEFAULT_VOICE, PHRASES } from "./voices";
 
 const DIR = path.resolve(__dirname, "../.cache/tts");
-const RATE = 24_000;
+const RECORDED = path.resolve(__dirname, "../recordings");
 
 /** What to render first: a clip someone is waiting to hear, the rest of a line being read, current questions, upcoming ones. */
 export enum Rank { Later, Soon, Next, Now }
 interface Job { key: string; voice: string; segments: string[]; rank: Rank; promise: Promise<Clip>; resolve: (c: Clip) => void; reject: (e: unknown) => void }
-export interface Clip { file: string; ms: number }
+export type { Clip };
 
 const jobs = new Map<string, Job>();
 const queue: Job[] = [];
@@ -53,16 +51,11 @@ function infer(voice: string, segments: string[]) {
   });
 }
 
-const keyOf = (voice: string, segments: string[]) => createHash("sha1").update(`4|${voice}|${segments.join("\n")}`).digest("hex");
-
 /** The clip if it is already rendered; never waits. */
 export const peek = (voice: string, text: string) => ready(keyOf(voice, speechify(text)));
 
-function ready(key: string): Clip | null {
-  const base = path.join(DIR, key);
-  if (!existsSync(`${base}.json`)) return null;
-  return { file: `${base}.mp3`, ms: (JSON.parse(readFileSync(`${base}.json`, "utf8")) as { ms: number }).ms };
-}
+/** Recorded ahead of time (see record.ts), or rendered since the server started. */
+const ready = (key: string) => readClip(RECORDED, key) ?? readClip(DIR, key);
 
 /** Renders (or reuses) a whole text as one clip, for a listener who is waiting. */
 export const synth = (voice: string, text: string) => render(voice, speechify(text), Rank.Now);
@@ -117,25 +110,8 @@ async function pump() {
 
 async function encode({ key, voice, segments }: Job): Promise<Clip> {
   const pcm = await infer(voice, segments);
-  const length = pcm.length;
-  // Consistent volume across clips and voices.
-  let peak = 0;
-  for (const v of pcm) peak = Math.max(peak, Math.abs(v));
-  if (peak > 0) for (let i = 0; i < pcm.length; i++) pcm[i]! *= 0.9 / peak;
-
   await mkdir(DIR, { recursive: true });
-  const base = path.join(DIR, key);
-  await new Promise<void>((resolve, reject) => {
-    const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "f32le", "-ar", String(RATE), "-ac", "1", "-i", "pipe:0", "-b:a", "64k", "-f", "mp3", `${base}.tmp`]);
-    ff.on("error", reject);
-    ff.on("close", (code, signal) => (code === 0 ? resolve() : reject(new Error(`ffmpeg exited with ${signal ?? code}`))));
-    ff.stdin.on("error", reject); // an encoder crash must fail this clip, not the server
-    ff.stdin.end(Buffer.from(pcm.buffer, pcm.byteOffset, pcm.byteLength));
-  });
-  await rename(`${base}.tmp`, `${base}.mp3`);
-  const ms = Math.round((length / RATE) * 1000);
-  await writeFile(`${base}.json`, JSON.stringify({ ms }));
-  return { file: `${base}.mp3`, ms };
+  return saveClip(DIR, key, pcm);
 }
 
 /** Loads the model and renders the short calls every match uses, so recognition is immediate. */
