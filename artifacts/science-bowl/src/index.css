@@ -482,6 +482,6 @@
 .element-cell:hover { border-color: hsl(var(--foreground)); }
 .element-cell.owned, .element-card { background: color-mix(in srgb, var(--f) 62%, #000); border: 1px solid color-mix(in srgb, var(--f) 45%, #000); color: #fff; }
 .element-card { width: 200px; min-height: 270px; padding: 14px; border-width: 5px; border-radius: 7px; }
-.foil, .foil.owned { background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / .16) 44%, transparent 56%), color-mix(in srgb, var(--f) 55%, #000); }
+.foil, .foil.owned { background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / .16) 44%, transparent 56%), color-mix(in srgb, var(--f) 52%, #000); }
 .element-card.foil-legendary { border-color: #d4a017; box-shadow: 0 0 14px rgb(234 179 8 / .6); }
 @media (prefers-reduced-motion: reduce) { .frame-legendary, .frame-row { animation: none; } }
