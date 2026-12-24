@@ -3,7 +3,7 @@ import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { logger } from "../lib/logger";
 import { SUBJECTS } from "../game/bank";
-import { keyOf, readClip, saveClip, type Clip } from "./clip";
+import { joinClips, keyOf, readClip, saveClip, type Clip } from "./clip";
 import { speechify } from "./normalize";
 import { DEFAULT_VOICE, PHRASES } from "./voices";
 
@@ -70,6 +70,28 @@ function render(voice: string, segments: string[], rank: Rank): Promise<Clip> {
   const key = keyOf(voice, segments);
   const clip = ready(key);
   if (clip) return Promise.resolve(clip);
+  const parts = segments.length > 1 ? segments.map((s) => ready(keyOf(voice, [s]))) : [null];
+  if (parts.every((p) => p !== null)) {
+    return joined(key, parts).catch((err) => {
+      logger.warn({ err }, "Could not join recordings");
+      return queued(key, voice, segments, rank);
+    });
+  }
+  return queued(key, voice, segments, rank);
+}
+
+const joins = new Map<string, Promise<Clip>>();
+/** A whole text whose sentences all exist needs no voice, so it skips the queue. */
+function joined(key: string, parts: Clip[]) {
+  let join = joins.get(key);
+  if (!join) {
+    join = mkdir(DIR, { recursive: true }).then(() => joinClips(DIR, key, parts)).finally(() => joins.delete(key));
+    joins.set(key, join);
+  }
+  return join;
+}
+
+function queued(key: string, voice: string, segments: string[], rank: Rank): Promise<Clip> {
   let job = jobs.get(key);
   if (job) {
     job.rank = Math.max(job.rank, rank);
@@ -121,6 +143,8 @@ async function encode({ key, voice, segments }: Job): Promise<Clip> {
 
 /** Loads the model and renders the short calls every match uses, so recognition is immediate. */
 export function warmUp() {
+  // The recordings cover almost everything, so ask for one word to load the model for the lines they cannot, such as scores.
+  infer(DEFAULT_VOICE, ["Ready."]).catch((err) => logger.warn({ err }, "The voice model did not load"));
   for (const seat of ["A Captain", "A 1", "A 2", "A 3", "B Captain", "B 1", "B 2", "B 3"]) prefetch(DEFAULT_VOICE, `${seat}.`);
   for (const text of [...Object.values(PHRASES), "Correct.", "Incorrect."]) prefetch(DEFAULT_VOICE, text);
   // The sentences that introduce questions, so a match can begin speaking at once.

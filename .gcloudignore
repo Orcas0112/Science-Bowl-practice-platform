@@ -8,3 +8,4 @@
 **/*.tsbuildinfo
 **/.env
 **/.env.*
+artifacts/api-server/recordings
