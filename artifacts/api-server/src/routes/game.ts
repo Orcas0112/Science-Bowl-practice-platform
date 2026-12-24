@@ -11,7 +11,8 @@ import { view } from "../game/view";
 import { ACHIEVEMENTS, type Facts } from "../game/achievements";
 import { award, findPlayer, HttpError, localDay, records, states, type Player } from "../game/store";
 import { artFor } from "../game/art";
-import { prefetch, synth } from "../speech/tts";
+import { speechify } from "../speech/normalize";
+import { prefetchParts, Rank, synth, synthPart, type Clip } from "../speech/tts";
 import { DEFAULT_VOICE, PHRASES, VOICES, voiceId } from "../speech/voices";
 import { achievementList, stats, summary, momentsFor } from "../game/stats";
 import type { MatchConfig, MatchState, Seat } from "../game/types";
@@ -34,12 +35,12 @@ function history(all: MatchState[]): History {
 function rehearse(s: MatchState) {
   if (s.phase === "finished" || s.config.presentation === "text") return;
   const voice = voiceId(s.config.voice);
-  prefetch(voice, s.announcement, true);
+  prefetchParts(voice, s.announcement, Rank.Soon);
   const current = currentQuestion(s);
-  if (current) prefetch(voice, current.speech, true);
+  if (current) prefetchParts(voice, current.speech, Rank.Soon);
   for (const id of [s.queue[s.index]?.[1], ...(s.queue[s.index + 1] ?? [])]) {
     const q = id ? byId.get(id) : undefined;
-    if (q) prefetch(voice, q.speech);
+    if (q) prefetchParts(voice, q.speech);
   }
 }
 
@@ -50,10 +51,10 @@ async function playerView(p: Player) {
 }
 
 // ---------------------------------------------------------------- moderator voice
-async function sendClip(res: Response, voice: string, text: string) {
+async function sendClip(res: Response, clip: Promise<Clip>) {
   let file: string;
   try {
-    file = (await synth(voice, text)).file;
+    file = (await clip).file;
   } catch (err) {
     res.req.log.error({ err }, "Speech rendering failed");
     throw new HttpError(503, "The moderator voice is unavailable right now.");
@@ -68,11 +69,11 @@ router.get("/voices", (_req, res) => {
 router.get("/voices/phrase/:phrase", async (req, res) => {
   const text = PHRASES[req.params.phrase];
   if (!text) throw new HttpError(404, "Unknown phrase");
-  await sendClip(res, voiceId(req.query.voice), text);
+  await sendClip(res, synth(voiceId(req.query.voice), text));
 });
 router.get("/voices/:voiceId/preview", async (req, res) => {
   if (voiceId(req.params.voiceId) !== req.params.voiceId) throw new HttpError(404, "Unknown voice");
-  await sendClip(res, req.params.voiceId, SAMPLE);
+  await sendClip(res, synth(req.params.voiceId, SAMPLE));
 });
 
 // ---------------------------------------------------------------- question bank
@@ -242,13 +243,24 @@ router.get("/matches/:matchId", async (req, res) => {
   res.json(view(row.state as MatchState));
 });
 
-router.get("/matches/:matchId/audio/:kind", async (req, res) => {
-  const [row] = await db.select().from(matchesTable).where(eq(matchesTable.id, req.params.matchId));
+async function lineOf(matchId: string, kind: string) {
+  const [row] = await db.select().from(matchesTable).where(eq(matchesTable.id, matchId));
   if (!row || row.participants) throw new HttpError(404, "Match not found");
   const s = row.state as MatchState;
-  const text = req.params.kind === "question" ? currentQuestion(s)?.speech : s.announcement;
+  const text = kind === "question" ? currentQuestion(s)?.speech : s.announcement;
   if (!text) throw new HttpError(404, "Nothing to read");
-  await sendClip(res, voiceId(req.query.voice), text);
+  return text;
+}
+/** How a line is split for playback: the length of each sentence, never its words. */
+router.get("/matches/:matchId/audio/:kind", async (req, res) => {
+  const text = await lineOf(req.params.matchId, req.params.kind);
+  prefetchParts(voiceId(req.query.voice), text, Rank.Next);
+  res.set("Cache-Control", "no-store").json({ parts: speechify(text).map((s) => s.length) });
+});
+router.get("/matches/:matchId/audio/:kind/:part", async (req, res) => {
+  const sentence = speechify(await lineOf(req.params.matchId, req.params.kind))[Number(req.params.part)];
+  if (!sentence) throw new HttpError(404, "Nothing to read");
+  await sendClip(res, synthPart(voiceId(req.query.voice), sentence));
 });
 
 router.post("/matches/:matchId/actions", async (req, res) => {

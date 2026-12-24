@@ -17,7 +17,7 @@ import { Btn } from "@/components/kit";
 import { usePlayer } from "@/lib/player";
 import { useLaunch } from "@/lib/use-launch";
 import { SEAT_LABEL, keyFromEvent, keyLabel, usePrefs, getPrefs } from "@/lib/prefs";
-import { estimateMs, playClip, stopSpeech, withVoice, WORD_MS } from "@/lib/speech";
+import { estimateMs, playClip, playLine, stopSpeech, unlockAudio, withVoice, WORD_MS } from "@/lib/speech";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
@@ -161,7 +161,7 @@ export default function ArenaPage() {
   /** Play a moderator clip. A failed clip holds the match until it is retried; nothing is skipped. */
   const voice = async (url: string, g: number, onProgress?: (f: number) => void): Promise<boolean> => {
     while (alive(g)) {
-      const h = playClip(url, { onProgress });
+      const h = playLine(url, { onProgress });
       speech.current = h;
       const r = await h.done;
       if (!alive(g)) return false;
@@ -572,7 +572,7 @@ export default function ArenaPage() {
             {audioProblem && (
               <div className="border border-signal p-3 mb-3 flex flex-wrap items-center gap-3 text-sm" role="alert">
                 <span>{audioProblem === "blocked" ? "Your browser is holding the sound until you press play." : "The moderator audio could not be loaded."}</span>
-                <Btn data-testid="button-retry-audio" onClick={() => retryAudio.current?.()}>
+                <Btn data-testid="button-retry-audio" onClick={() => { unlockAudio(); retryAudio.current?.(); }}>
                   <Volume2 className="w-4 h-4" /> {audioProblem === "blocked" ? "Play" : "Try again"}
                 </Btn>
               </div>
@@ -803,7 +803,7 @@ export default function ArenaPage() {
                 variant="line"
                 data-testid="button-replay-audio"
                 disabled={!q || isReading || !speakOn()}
-                onClick={() => (speech.current = playClip(clipUrl("question")))}
+                onClick={() => { unlockAudio(); speech.current = playLine(clipUrl("question")); }}
               >
                 <Volume2 className="w-3.5 h-3.5" /> Replay
               </Btn>
