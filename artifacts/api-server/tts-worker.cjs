@@ -6,7 +6,7 @@ const { KokoroTTS } = require("kokoro-js");
 
 // Leave one processor free. Cloud Run stops sending requests to a server whose processors are all busy,
 // and answers them with "Rate exceeded" instead. The library offers no setting, so set it on the runtime it uses.
-const threads = Math.max(1, os.availableParallelism() - 1);
+const threads = Number(process.env.TTS_THREADS) || Math.max(1, os.availableParallelism() - 1);
 const viaKokoro = createRequire(require.resolve("kokoro-js"));
 const { InferenceSession } = createRequire(viaKokoro.resolve("@huggingface/transformers"))("onnxruntime-node");
 const create = InferenceSession.create.bind(InferenceSession);

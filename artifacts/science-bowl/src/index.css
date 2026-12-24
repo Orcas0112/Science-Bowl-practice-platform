@@ -465,3 +465,23 @@
 .tier-shine { transform: skewX(-18deg); animation: tier-shine 4s ease-in-out 2; }
 :hover > .tier-legendary .tier-shine, .tier-legendary:hover .tier-shine { animation-iteration-count: infinite; }
 @media (prefers-reduced-motion: reduce) { .sb-pulse, .sb-in, .tier-shine { animation: none; } }
+/* Name frames: --f is the element's color. Rarer frames are fancier. */
+.name-frame { --in: color-mix(in srgb, var(--f) 10%, hsl(var(--card))); display: inline-flex; min-width: 0; max-width: 100%; padding: 1px 7px; border: 1.5px solid var(--f); border-radius: 3px; background: hsl(var(--card)); color: hsl(var(--card-foreground)); }
+.frame-uncommon { border-width: 3px; border-style: double; background: var(--in); }
+.frame-rare, .frame-epic, .frame-legendary { border: 2px solid transparent; }
+.frame-rare { background: linear-gradient(var(--in), var(--in)) padding-box, linear-gradient(120deg, var(--f), #fff 45%, var(--f) 60%, color-mix(in srgb, var(--f) 55%, #000)) border-box; }
+.frame-epic { background: linear-gradient(var(--in), var(--in)) padding-box, linear-gradient(120deg, var(--f), #c4b5fd, #fff, #8b5cf6, var(--f)) border-box; box-shadow: 0 0 7px color-mix(in srgb, var(--f) 65%, transparent); }
+@property --turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes frame-turn { to { --turn: 360deg } }
+.frame-legendary { background: linear-gradient(var(--in), var(--in)) padding-box, conic-gradient(from var(--turn), var(--f), #fff3c4, #eab308, var(--f), #fff3c4, #eab308, var(--f)) border-box; box-shadow: 0 0 5px #eab308, 0 0 12px color-mix(in srgb, var(--f) 70%, transparent); animation: frame-turn 5s linear infinite; }
+@keyframes frame-light { 0%, 18%, 26% { opacity: .35 } 10%, 22%, 40%, 100% { opacity: 1 } }
+.frame-row { border: 2px solid var(--f); border-radius: 999px; background: #14131a; color: #fff; text-shadow: 0 0 6px var(--f); box-shadow: 0 0 9px var(--f), inset 0 0 6px color-mix(in srgb, var(--f) 70%, transparent); animation: frame-light .9s linear 1; }
+/* Element cards and the periodic table */
+.periodic { display: grid; grid-template-columns: repeat(18, minmax(42px, 1fr)); grid-template-rows: repeat(7, 48px) 12px repeat(2, 48px); gap: 3px; min-width: 810px; }
+.element-cell { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 5px; border: 1px dashed hsl(var(--border)); border-radius: 3px; color: hsl(var(--muted-foreground)); }
+.element-cell:hover { border-color: hsl(var(--foreground)); }
+.element-cell.owned, .element-card { background: color-mix(in srgb, var(--f) 62%, #000); border: 1px solid color-mix(in srgb, var(--f) 45%, #000); color: #fff; }
+.element-card { width: 200px; min-height: 270px; padding: 14px; border-width: 5px; border-radius: 7px; }
+.foil, .foil.owned { background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / .16) 44%, transparent 56%), color-mix(in srgb, var(--f) 52%, #000); }
+.element-card.foil-legendary { border-color: #d4a017; box-shadow: 0 0 14px rgb(234 179 8 / .6); }
+@media (prefers-reduced-motion: reduce) { .frame-legendary, .frame-row { animation: none; } }

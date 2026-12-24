@@ -6,6 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { Flair } from './flair';
+import type { NameFrame } from './nameFrame';
 import type { RoomMemberRole } from './roomMemberRole';
 
 export interface RoomMember {
@@ -17,5 +18,6 @@ export interface RoomMember {
   ready: boolean;
   role: RoomMemberRole;
   isHost: boolean;
+  frame: NameFrame | null;
   flair: Flair | null;
 }

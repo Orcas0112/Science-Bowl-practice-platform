@@ -5,6 +5,7 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { ElementCard } from './elementCard';
 
 export interface UnlockNotice {
   id: string;
@@ -12,6 +13,7 @@ export interface UnlockNotice {
   description: string;
   tier: string;
   icon: string;
+  card?: ElementCard | null;
   /** @nullable */
   art?: string | null;
 }

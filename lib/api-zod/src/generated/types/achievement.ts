@@ -6,6 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { AchievementCategory } from './achievementCategory';
+import type { ElementCard } from './elementCard';
 
 export interface Achievement {
   id: string;
@@ -19,6 +20,7 @@ export interface Achievement {
   /** @nullable */
   hint: string | null;
   tier: string;
+  card: ElementCard | null;
   icon: string;
   /** @nullable */
   progress: number | null;

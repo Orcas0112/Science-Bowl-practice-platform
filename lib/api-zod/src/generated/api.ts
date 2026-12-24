@@ -143,6 +143,12 @@ export const CreatePlayerResponse = zod.object({
   "initials": zod.string(),
   "color": zod.string(),
   "pinnedAchievements": zod.array(zod.string()),
+  "frame": zod.union([zod.object({
+  "id": zod.string(),
+  "tier": zod.string(),
+  "element": zod.int().nullable(),
+  "row": zod.int().nullable()
+}).describe('The frame around a player\'s name. Either element or row is set'),zod.null()]),
   "flair": zod.union([zod.object({
   "id": zod.string(),
   "title": zod.string(),
@@ -168,6 +174,12 @@ export const GetPlayerResponse = zod.object({
   "initials": zod.string(),
   "color": zod.string(),
   "pinnedAchievements": zod.array(zod.string()),
+  "frame": zod.union([zod.object({
+  "id": zod.string(),
+  "tier": zod.string(),
+  "element": zod.int().nullable(),
+  "row": zod.int().nullable()
+}).describe('The frame around a player\'s name. Either element or row is set'),zod.null()]),
   "flair": zod.union([zod.object({
   "id": zod.string(),
   "title": zod.string(),
@@ -200,6 +212,7 @@ export const UpdatePlayerBody = zod.object({
   "initials": zod.string().min(updatePlayerBodyInitialsMin).max(updatePlayerBodyInitialsMax).optional(),
   "color": zod.string().optional(),
   "pinnedAchievements": zod.array(zod.string()).optional(),
+  "frame": zod.string().nullish().describe('An owned name frame: an unlocked achievement\'s id, or row-1 to row-7; null removes it'),
   "flair": zod.string().nullish().describe('Id of an unlocked achievement to show beside the name; null removes it')
 })
 
@@ -209,6 +222,12 @@ export const UpdatePlayerResponse = zod.object({
   "initials": zod.string(),
   "color": zod.string(),
   "pinnedAchievements": zod.array(zod.string()),
+  "frame": zod.union([zod.object({
+  "id": zod.string(),
+  "tier": zod.string(),
+  "element": zod.int().nullable(),
+  "row": zod.int().nullable()
+}).describe('The frame around a player\'s name. Either element or row is set'),zod.null()]),
   "flair": zod.union([zod.object({
   "id": zod.string(),
   "title": zod.string(),
@@ -304,6 +323,10 @@ export const ListAchievementsResponseItem = zod.object({
   "description": zod.string().nullable(),
   "hint": zod.string().nullable(),
   "tier": zod.string(),
+  "card": zod.union([zod.object({
+  "element": zod.int().describe('Atomic number'),
+  "special": zod.boolean()
+}).describe('The element card an achievement gives'),zod.null()]),
   "icon": zod.string(),
   "progress": zod.int().nullable(),
   "target": zod.int().nullable(),
@@ -336,6 +359,10 @@ export const RecordProfileEventResponse = zod.object({
   "description": zod.string(),
   "tier": zod.string(),
   "icon": zod.string(),
+  "card": zod.union([zod.object({
+  "element": zod.int().describe('Atomic number'),
+  "special": zod.boolean()
+}).describe('The element card an achievement gives'),zod.null()]).optional(),
   "art": zod.string().nullish()
 }))
 })
@@ -501,6 +528,10 @@ export const CreateMatchResponse = zod.object({
   "description": zod.string(),
   "tier": zod.string(),
   "icon": zod.string(),
+  "card": zod.union([zod.object({
+  "element": zod.int().describe('Atomic number'),
+  "special": zod.boolean()
+}).describe('The element card an achievement gives'),zod.null()]).optional(),
   "art": zod.string().nullish()
 })),
   "moments": zod.array(zod.object({
@@ -620,6 +651,10 @@ export const GetMatchResponse = zod.object({
   "description": zod.string(),
   "tier": zod.string(),
   "icon": zod.string(),
+  "card": zod.union([zod.object({
+  "element": zod.int().describe('Atomic number'),
+  "special": zod.boolean()
+}).describe('The element card an achievement gives'),zod.null()]).optional(),
   "art": zod.string().nullish()
 })),
   "moments": zod.array(zod.object({
@@ -751,6 +786,10 @@ export const MatchActionResponse = zod.object({
   "description": zod.string(),
   "tier": zod.string(),
   "icon": zod.string(),
+  "card": zod.union([zod.object({
+  "element": zod.int().describe('Atomic number'),
+  "special": zod.boolean()
+}).describe('The element card an achievement gives'),zod.null()]).optional(),
   "art": zod.string().nullish()
 })),
   "moments": zod.array(zod.object({
@@ -858,6 +897,12 @@ export const CreateRoomResponse = zod.object({
   "ready": zod.boolean(),
   "role": zod.enum(['player', 'moderator', 'spectator']),
   "isHost": zod.boolean(),
+  "frame": zod.union([zod.object({
+  "id": zod.string(),
+  "tier": zod.string(),
+  "element": zod.int().nullable(),
+  "row": zod.int().nullable()
+}).describe('The frame around a player\'s name. Either element or row is set'),zod.null()]),
   "flair": zod.union([zod.object({
   "id": zod.string(),
   "title": zod.string(),
@@ -958,6 +1003,10 @@ export const CreateRoomResponse = zod.object({
   "description": zod.string(),
   "tier": zod.string(),
   "icon": zod.string(),
+  "card": zod.union([zod.object({
+  "element": zod.int().describe('Atomic number'),
+  "special": zod.boolean()
+}).describe('The element card an achievement gives'),zod.null()]).optional(),
   "art": zod.string().nullish()
 })),
   "moments": zod.array(zod.object({
@@ -1048,6 +1097,12 @@ export const JoinRoomResponse = zod.object({
   "ready": zod.boolean(),
   "role": zod.enum(['player', 'moderator', 'spectator']),
   "isHost": zod.boolean(),
+  "frame": zod.union([zod.object({
+  "id": zod.string(),
+  "tier": zod.string(),
+  "element": zod.int().nullable(),
+  "row": zod.int().nullable()
+}).describe('The frame around a player\'s name. Either element or row is set'),zod.null()]),
   "flair": zod.union([zod.object({
   "id": zod.string(),
   "title": zod.string(),
@@ -1148,6 +1203,10 @@ export const JoinRoomResponse = zod.object({
   "description": zod.string(),
   "tier": zod.string(),
   "icon": zod.string(),
+  "card": zod.union([zod.object({
+  "element": zod.int().describe('Atomic number'),
+  "special": zod.boolean()
+}).describe('The element card an achievement gives'),zod.null()]).optional(),
   "art": zod.string().nullish()
 })),
   "moments": zod.array(zod.object({
@@ -1271,6 +1330,12 @@ export const RoomActionResponse = zod.object({
   "ready": zod.boolean(),
   "role": zod.enum(['player', 'moderator', 'spectator']),
   "isHost": zod.boolean(),
+  "frame": zod.union([zod.object({
+  "id": zod.string(),
+  "tier": zod.string(),
+  "element": zod.int().nullable(),
+  "row": zod.int().nullable()
+}).describe('The frame around a player\'s name. Either element or row is set'),zod.null()]),
   "flair": zod.union([zod.object({
   "id": zod.string(),
   "title": zod.string(),
@@ -1371,6 +1436,10 @@ export const RoomActionResponse = zod.object({
   "description": zod.string(),
   "tier": zod.string(),
   "icon": zod.string(),
+  "card": zod.union([zod.object({
+  "element": zod.int().describe('Atomic number'),
+  "special": zod.boolean()
+}).describe('The element card an achievement gives'),zod.null()]).optional(),
   "art": zod.string().nullish()
 })),
   "moments": zod.array(zod.object({
@@ -1461,6 +1530,12 @@ export const SyncRoomResponse = zod.object({
   "ready": zod.boolean(),
   "role": zod.enum(['player', 'moderator', 'spectator']),
   "isHost": zod.boolean(),
+  "frame": zod.union([zod.object({
+  "id": zod.string(),
+  "tier": zod.string(),
+  "element": zod.int().nullable(),
+  "row": zod.int().nullable()
+}).describe('The frame around a player\'s name. Either element or row is set'),zod.null()]),
   "flair": zod.union([zod.object({
   "id": zod.string(),
   "title": zod.string(),
@@ -1561,6 +1636,10 @@ export const SyncRoomResponse = zod.object({
   "description": zod.string(),
   "tier": zod.string(),
   "icon": zod.string(),
+  "card": zod.union([zod.object({
+  "element": zod.int().describe('Atomic number'),
+  "special": zod.boolean()
+}).describe('The element card an achievement gives'),zod.null()]).optional(),
   "art": zod.string().nullish()
 })),
   "moments": zod.array(zod.object({

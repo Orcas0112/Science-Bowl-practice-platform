@@ -13,6 +13,7 @@ import {
 } from "@workspace/api-client-react";
 import { Shell } from "@/components/shell";
 import { FlairBadge, FlairTitle } from "@/components/flair";
+import { NameFrame } from "@/components/name-frame";
 import { Btn, Chip, Field, NativeSelect, Panel, Seg } from "@/components/kit";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePlayer } from "@/lib/player";
@@ -304,7 +305,7 @@ function TeamSeats({ team, room, act }: { team: "A" | "B"; room: Room; act: Act 
             {c.endsWith("C") && <Crown className="w-3.5 h-3.5 text-muted-foreground" />}
             {m ? (
               <>
-                <span className="flex-1 truncate font-medium">{m.nickname}{mine && " (you)"}</span>
+                <span className="flex-1 min-w-0 flex"><NameFrame frame={m.frame} className="font-medium">{m.nickname}{mine && " (you)"}</NameFrame></span>
                 <FlairBadge flair={m.flair} />
                 <span className={cn("font-mono text-[11px]", m.ready ? "text-team-a" : "text-muted-foreground")}>{m.ready ? "READY" : "not ready"}</span>
               </>
@@ -329,8 +330,8 @@ function Members({ room, act }: { room: Room; act: Act }) {
             <span className="w-8 h-8 grid place-items-center font-display font-semibold text-xs bg-muted">{m.initials}</span>
             <FlairBadge flair={m.flair} className="w-8 h-8" />
             <div className="flex-1 min-w-0">
-              <div className="text-sm font-medium truncate">
-                {m.nickname}
+              <div className="text-sm font-medium flex items-center gap-1 min-w-0">
+                <NameFrame frame={m.frame}>{m.nickname}</NameFrame>
                 {m.id === room.you.memberId && <span className="text-muted-foreground font-normal"> · you</span>}
               </div>
               <FlairTitle flair={m.flair} />
@@ -977,8 +978,8 @@ function FinishedCard({ room, act }: { room: Room; act: Act }) {
             <li key={s.code} className="flex items-center gap-3 px-3 h-9 border-b last:border-b-0 text-sm">
               <span className="font-mono text-xs w-5 text-muted-foreground">{i + 1}</span>
               <span className={cn("w-1 h-4", s.team === "A" ? "bg-team-a" : "bg-team-b")} />
-              <span className="flex-1 truncate">{s.name}</span>
-              <FlairBadge flair={flairAt(room, s.code)} />
+              <span className="flex-1 min-w-0 flex"><NameFrame frame={memberAt(room, s.code)?.frame}>{s.name}</NameFrame></span>
+              <FlairBadge flair={memberAt(room, s.code)?.flair} />
               <span className="font-mono text-xs text-muted-foreground">{s.tossupsCorrect} TU</span>
               <span className="font-mono w-10 text-right">{s.points}</span>
             </li>
@@ -996,7 +997,7 @@ function FinishedCard({ room, act }: { room: Room; act: Act }) {
   );
 }
 
-const flairAt = (room: Room, seat: string) => room.members.find((m) => m.seat === seat)?.flair;
+const memberAt = (room: Room, seat: string) => room.members.find((m) => m.seat === seat);
 
 function SeatBoard({ room }: { room: Room }) {
   const m = room.match!;
@@ -1016,8 +1017,8 @@ function SeatBoard({ room }: { room: Room }) {
               )}
             >
               <span className="font-mono text-[11px] w-8 text-muted-foreground">{s.code}</span>
-              <span className="flex-1 truncate">{s.name}</span>
-              <FlairBadge flair={flairAt(room, s.code)} />
+              <span className="flex-1 min-w-0 flex"><NameFrame frame={memberAt(room, s.code)?.frame}>{s.name}</NameFrame></span>
+              <FlairBadge flair={memberAt(room, s.code)?.flair} />
               {s.type === "computer" && <span className="font-mono text-[10px] text-muted-foreground">CPU</span>}
               <span className="font-mono tabular-nums w-8 text-right">{s.points}</span>
             </div>

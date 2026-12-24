@@ -1291,6 +1291,13 @@
        "type": "string"
       }
      },
+     "frame": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "An owned name frame: an unlocked achievement's id, or row-1 to row-7; null removes it"
+     },
      "flair": {
       "type": [
        "string",
@@ -1300,6 +1307,53 @@
      }
     },
     "required": []
+   },
+   "ElementCard": {
+    "type": "object",
+    "description": "The element card an achievement gives",
+    "properties": {
+     "element": {
+      "type": "integer",
+      "description": "Atomic number"
+     },
+     "special": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "element",
+     "special"
+    ]
+   },
+   "NameFrame": {
+    "type": "object",
+    "description": "The frame around a player's name. Either element or row is set",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "tier": {
+      "type": "string"
+     },
+     "element": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "row": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "tier",
+     "element",
+     "row"
+    ]
    },
    "FlairArt": {
     "type": "object",
@@ -1368,6 +1422,16 @@
        "type": "string"
       }
      },
+     "frame": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/NameFrame"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
      "flair": {
       "oneOf": [
        {
@@ -1391,6 +1455,7 @@
      "initials",
      "color",
      "pinnedAchievements",
+     "frame",
      "flair",
      "level",
      "xp"
@@ -1780,6 +1845,16 @@
      "icon": {
       "type": "string"
      },
+     "card": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/ElementCard"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
      "art": {
       "type": [
        "string",
@@ -2130,6 +2205,16 @@
      "tier": {
       "type": "string"
      },
+     "card": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/ElementCard"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
      "icon": {
       "type": "string"
      },
@@ -2174,6 +2259,7 @@
      }
     },
     "required": [
+     "card",
      "id",
      "category",
      "hidden",
@@ -2643,6 +2729,16 @@
      "isHost": {
       "type": "boolean"
      },
+     "frame": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/NameFrame"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
      "flair": {
       "oneOf": [
        {
@@ -2662,6 +2758,7 @@
      "ready",
      "role",
      "isHost",
+     "frame",
      "flair"
     ]
    },

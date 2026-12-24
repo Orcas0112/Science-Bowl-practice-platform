@@ -21,6 +21,8 @@ COPY lib/api-zod/package.json lib/api-zod/
 COPY artifacts/api-server/package.json artifacts/api-server/prefetch-voice.mjs artifacts/api-server/tts-worker.cjs artifacts/api-server/
 RUN pnpm install --frozen-lockfile --prod --filter "@workspace/api-server..."
 RUN cd artifacts/api-server && node ./prefetch-voice.mjs
+COPY artifacts/api-server/recordings.json artifacts/api-server/fetch-recordings.mjs artifacts/api-server/
+RUN cd artifacts/api-server && node ./fetch-recordings.mjs
 COPY lib/db/migrations lib/db/migrations
 COPY artifacts/api-server/data artifacts/api-server/data
 COPY --from=build /app/artifacts/api-server/dist artifacts/api-server/dist

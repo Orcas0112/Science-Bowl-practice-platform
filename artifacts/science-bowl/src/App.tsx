@@ -13,6 +13,7 @@ import ArenaPage from '@/pages/arena';
 import BankPage from '@/pages/bank';
 import DailyPage from '@/pages/daily';
 import AchievementsPage from '@/pages/achievements';
+import CollectionPage from '@/pages/collection';
 import PerformancePage from '@/pages/performance';
 import SettingsPage from '@/pages/settings';
 import VersionPage from '@/pages/version';
@@ -51,6 +52,7 @@ function Router() {
           <Route path="/bank" component={BankPage} />
           <Route path="/daily" component={DailyPage} />
           <Route path="/achievements" component={AchievementsPage} />
+          <Route path="/collection" component={CollectionPage} />
           <Route path="/performance" component={PerformancePage} />
           <Route path="/settings" component={SettingsPage} />
           <Route path="/version" component={VersionPage} />

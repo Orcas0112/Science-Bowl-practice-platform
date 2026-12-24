@@ -146,10 +146,36 @@ export interface PlayerUpdate {
   color?: string;
   pinnedAchievements?: string[];
   /**
+     * An owned name frame: an unlocked achievement's id, or row-1 to row-7; null removes it
+     * @nullable
+     */
+  frame?: string | null;
+  /**
      * Id of an unlocked achievement to show beside the name; null removes it
      * @nullable
      */
   flair?: string | null;
+}
+
+/**
+ * The element card an achievement gives
+ */
+export interface ElementCard {
+  /** Atomic number */
+  element: number;
+  special: boolean;
+}
+
+/**
+ * The frame around a player's name. Either element or row is set
+ */
+export interface NameFrame {
+  id: string;
+  tier: string;
+  /** @nullable */
+  element: number | null;
+  /** @nullable */
+  row: number | null;
 }
 
 export interface FlairArt {
@@ -178,6 +204,7 @@ export interface Player {
   initials: string;
   color: string;
   pinnedAchievements: string[];
+  frame: NameFrame | null;
   flair: Flair | null;
   level: number;
   xp: number;
@@ -401,6 +428,7 @@ export interface UnlockNotice {
   description: string;
   tier: string;
   icon: string;
+  card?: ElementCard | null;
   /** @nullable */
   art?: string | null;
 }
@@ -540,6 +568,7 @@ export interface Achievement {
   /** @nullable */
   hint: string | null;
   tier: string;
+  card: ElementCard | null;
   icon: string;
   /** @nullable */
   progress: number | null;
@@ -763,6 +792,7 @@ export interface RoomMember {
   ready: boolean;
   role: RoomMemberRole;
   isHost: boolean;
+  frame: NameFrame | null;
   flair: Flair | null;
 }
 

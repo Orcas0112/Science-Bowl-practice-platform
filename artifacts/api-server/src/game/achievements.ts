@@ -19,6 +19,8 @@ export interface Facts {
   versionPage?: boolean; secretFound?: boolean; categories?: string[];
   /** The unlocked achievement shown beside the player's name. */
   flair?: string;
+  /** The name frame in use; see elements.ts. */
+  frame?: string;
 }
 export interface Context { matches: MatchRecord[]; facts: Facts; unlocked: Set<string> }
 

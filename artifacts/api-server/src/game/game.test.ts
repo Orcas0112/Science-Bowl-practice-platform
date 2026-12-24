@@ -1,4 +1,8 @@
 import test from "node:test";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import assert from "node:assert/strict";
 import { byId, questions } from "./bank";
 import { evaluate } from "./answers";
@@ -7,7 +11,9 @@ import { buildQueue, rng } from "./select";
 import { view } from "./view";
 import { perspective } from "./perspective";
 import { applyAction, createRoom, joinRoom, roomView, advance, type RoomState } from "../rooms/room";
+import { joinClips, keyOf, readClip, saveClip } from "../speech/clip";
 import { speechify } from "../speech/normalize";
+import { CARDS, frameView, ownsFrame, rowComplete } from "./elements";
 import { counter, LIMITS, network } from "../lib/limits";
 import { ACHIEVEMENTS, newlyUnlocked, type MatchRecord } from "./achievements";
 import type { GameEvent, MatchConfig, MatchState, Question } from "./types";
@@ -278,4 +284,39 @@ test("addresses: IPv4 stays whole, IPv6 counts by its /64 block", () => {
   assert.equal(network("2001:db8:1:2:aaaa::1"), network("2001:db8:1:2:bbbb:1:2:3"));
   assert.notEqual(network("2001:db8:1:2::1"), network("2001:db8:1:3::1"));
   assert.equal(network("2001:db8::1"), "2001:db8:0:0");
+});
+
+test("every badge gives a card, every element can be earned, and frames must be owned", () => {
+  assert.equal(CARDS.size, ACHIEVEMENTS.length);
+  const first = [...CARDS].filter(([, c]) => !c.special);
+  assert.deepEqual(first.map(([, c]) => c.element).sort((a, b) => a - b), Array.from({ length: 118 }, (_, i) => i + 1));
+  for (const [id] of first) assert.ok(!ACHIEVEMENTS.find((a) => a.id === id)!.unavailable, `${id} cannot be earned`);
+  const idOf = (n: number) => first.find(([, c]) => c.element === n)![0];
+  const [h, he] = [idOf(1), idOf(2)];
+  assert.equal(rowComplete(1, [h]), false);
+  assert.equal(rowComplete(1, [h, he]), true);
+  assert.equal(ownsFrame("row-1", [h]), false);
+  assert.equal(ownsFrame("row-1", [h, he]), true);
+  assert.equal(ownsFrame(h, [he]), false);
+  assert.equal(ownsFrame(h, [h]), true);
+  for (const bad of ["row-0", "row-8", "row-1x", "", "nope"]) assert.equal(ownsFrame(bad, [h, he, bad]), false, bad);
+  assert.equal(frameView("removed"), null);
+  assert.equal(frameView(h, false)!.id, "");
+  assert.deepEqual(frameView("row-2"), { id: "row-2", tier: "Row", element: null, row: 2 });
+});
+
+test("joined sentences keep their full length, and a damaged part is an error", { skip: spawnSync("ffmpeg", ["-version"]).status !== 0 && "needs ffmpeg" }, async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), "it's a clip-"));
+  const tone = (seconds: number) => Float32Array.from({ length: 24_000 * seconds }, (_, i) => Math.sin(i / 10));
+  const [a, b] = [await saveClip(dir, "a", tone(1)), await saveClip(dir, "b", tone(2))];
+  const both = await joinClips(dir, "both", [a, b]);
+  assert.ok(both.ms >= 3000 && both.ms < 3200, `${both.ms} ms`);
+  assert.deepEqual(readClip(dir, "both"), both);
+  writeFileSync(b.file, "");
+  await assert.rejects(joinClips(dir, "broken", [a, b]));
+  assert.equal(readClip(dir, "broken"), null);
+  writeFileSync(path.join(dir, "a.json"), "");
+  assert.equal(readClip(dir, "a"), null);
+  assert.notEqual(keyOf("x", ["a", "b"]), keyOf("x", ["ab"]));
+  rmSync(dir, { recursive: true });
 });
