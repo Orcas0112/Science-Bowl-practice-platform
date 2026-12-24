@@ -34,7 +34,7 @@ const DEFAULTS: RoomSettings = {
 function clean(s: RoomSettings): RoomSettings {
   return {
     ...s,
-    subjects: s.subjects.filter((x) => SUBJECTS.includes(x)),
+    subjects: SUBJECTS.filter((x) => s.subjects.includes(x)),
     teamAName: s.teamAName.trim().slice(0, 30) || "Team A",
     teamBName: s.teamBName.trim().slice(0, 30) || "Team B",
   };

@@ -192,7 +192,7 @@ router.post("/players/:playerId/events", async (req, res) => {
     if (body.type === "calibrated") facts.calibrated = true;
     if (body.type === "version_page") facts.versionPage = true;
     if (body.type === "secret_found") facts.secretFound = true;
-    if (body.type === "voice_used") { facts.voices = addTo(facts.voices, body.value); facts.voiceTotal = body.total ?? facts.voiceTotal; }
+    if (body.type === "voice_used") { facts.voices = addTo(facts.voices, VOICES.find((v) => v.id === body.value)?.id); facts.voiceTotal = body.total ?? facts.voiceTotal; }
     if (body.type === "bank_explored" && SUBJECTS.includes(body.value ?? "")) facts.categories = addTo(facts.categories, body.value);
     await tx.update(playersTable).set({ facts: { ...facts } }).where(eq(playersTable.id, p.id));
     return award(tx, { ...p, facts: { ...facts } });

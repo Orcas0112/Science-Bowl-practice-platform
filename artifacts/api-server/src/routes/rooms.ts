@@ -128,6 +128,7 @@ function watch() {
 router.get("/rooms/:code/events", async (req, res) => {
   const code = req.params.code.toUpperCase(), playerId = String(req.query.playerId ?? "");
   await load(db, code, false);
+  if (res.closed) return; // the visitor left meanwhile, so no "close" event would ever remove them
   res.set({ "Content-Type": "text/event-stream", "Cache-Control": "no-cache, no-transform", Connection: "keep-alive", "X-Accel-Buffering": "no" });
   res.flushHeaders();
   const listener: Listener = { res, playerId, sent: 0 };

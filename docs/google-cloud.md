@@ -25,6 +25,7 @@ In **Cloud Run**, create a service that deploys continuously from a repository. 
 | Authentication | Allow public access | Friends have no Google role in your project |
 | Billing | Instance-based | The voice is prepared between requests |
 | Minimum / maximum instances | 0 / 1 | Stops when idle; the voice files and the cost stay on one server |
+| Maximum concurrent requests per instance | 1000 | Every open room holds one request; the default of 80 would lock everyone else out |
 | Memory / CPU | 4 GiB / 2 | Starting estimate for the voice model; adjust from the Metrics tab |
 | Container port | 8080 | |
 | Request timeout | 3600 seconds | Live rooms keep a connection open |
