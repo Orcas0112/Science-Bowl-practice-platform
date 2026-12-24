@@ -10,6 +10,7 @@ Unofficial Science Bowl practice on DOE Middle School Regional Sets 11-16: voice
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
 - Required env: `DATABASE_URL` — Postgres connection string
+- Google Cloud Run: `Dockerfile` runs the site and API as one server; steps in `docs/google-cloud.md`. After a schema change also run `pnpm --filter @workspace/db run generate` and commit `lib/db/migrations`
 
 ## Stack
 

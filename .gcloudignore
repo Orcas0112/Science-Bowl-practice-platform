@@ -1,0 +1,10 @@
+.git
+.conversation
+.local
+.replit
+**/node_modules
+**/dist
+**/.cache
+**/*.tsbuildinfo
+**/.env
+**/.env.*

@@ -80,6 +80,15 @@ test("blurt removes the team's chance without judging the answer", () => {
   assert.deepEqual(s.locked, ["A"]);
 });
 
+test("a team without a captain answers its bonus through the seat the server names", () => {
+  const s = match();
+  s.seats[1] = { code: "B-1", team: "B", type: "human", name: "Bo" };
+  act(s, ...read, buzz("B-1"), answer(letter), { type: "next" }, ...read);
+  assert.equal(view(s).recognizedSeat, "B-1");
+  act(s, { type: "answer", seat: view(s).recognizedSeat!, answer: "__no such answer__" });
+  assert.notEqual(s.phase, "bonus");
+});
+
 test("a second buzz is refused", () => {
   const s = match();
   act(s, ...read, buzz("A-C"));
@@ -147,6 +156,15 @@ test("catalog holds 150 unique achievements, 60 of them hidden", () => {
   assert.equal(new Set(ACHIEVEMENTS.map((a) => a.id)).size, 150);
   assert.equal(new Set(ACHIEVEMENTS.map((a) => a.title)).size, 150);
   assert.equal(ACHIEVEMENTS.filter((a) => a.hidden).length, 60);
+});
+
+test("Nobody Expected That compares a win with the weakest subject of earlier matches only", () => {
+  const of = (subject: string, correct: boolean, n: number) => Array.from({ length: n }, (_, i) => event({ subject, correct, tossIndex: i, at: new Date(i).toISOString() }));
+  const past = record([...of("Physics", false, 10), ...of("Energy", true, 10)]);
+  const win = (subject: string): MatchRecord => ({ ...record(of(subject, true, 10), { A: 40, B: 0 }), finished: true, winner: "A" });
+  assert.ok(unlocks([past, win("Physics")]).includes("Nobody Expected That"));
+  assert.ok(!unlocks([past, win("Energy")]).includes("Nobody Expected That"));
+  assert.ok(!unlocks([win("Physics"), past]).includes("Nobody Expected That"));
 });
 
 test("an empty history unlocks nothing", () => assert.deepEqual(unlocks([]), []));
