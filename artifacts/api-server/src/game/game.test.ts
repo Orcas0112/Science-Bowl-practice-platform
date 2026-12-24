@@ -10,7 +10,7 @@ import { apply, loadQuestion, RuleError, type Action } from "./engine";
 import { buildQueue, rng } from "./select";
 import { view } from "./view";
 import { perspective } from "./perspective";
-import { applyAction, createRoom, joinRoom, roomView, advance, type RoomState } from "../rooms/room";
+import { applyAction, clipsNeeded, createRoom, joinRoom, roomView, advance, type RoomState } from "../rooms/room";
 import { joinClips, keyOf, readClip, saveClip } from "../speech/clip";
 import { STANDARD_LINES } from "../speech/lines";
 import { speechify } from "../speech/normalize";
@@ -336,10 +336,28 @@ test("every line the engine says with the standard team names is recorded ahead"
   };
   assert.equal(finish(40, 8), "Final score: Team A 40. Team B 8.");
   finish(0, 0); finish(124, 124); finish(4, 214);
+  for (const n of [1, 51, 100]) for (const kind of ["Toss-up", "Bonus"]) assert.ok(recorded.has(`${kind} ${n}.`));
   const s = match();
   s.teamNames = { A: "Team A", B: "Team B" };
   for (const a of [{ type: "correct_score", team: "A", points: 4 }, { type: "correct_score", team: "B", points: -10 }, { type: "violation", seat: "A-C" }] as Action[]) {
     apply(s, a, 1000, () => 0.5, () => []);
     said(s);
   }
+});
+
+test("a room reads out the final score even when its voice is not ready at once, but not forever", async () => {
+  const end = async () => {
+    const { room, m, now } = await liveRoom();
+    await applyAction(room, m, { playerId: "host", type: "end" }, now, { ...io, clipMs: () => null });
+    assert.deepEqual([room.status, room.flow!.step], ["finished", "prepare"]);
+    assert.deepEqual(clipsNeeded(room, m), [{ text: m.announcement, urgent: true }]);
+    return { room, m, now };
+  };
+  const a = await end();
+  advance(a.room, a.m, a.now + 1000, () => 3000, rng("t"));
+  assert.equal(a.room.flow!.clip!.text, a.m.announcement);
+  assert.deepEqual([a.room.flow!.step, a.room.flow!.at, clipsNeeded(a.room, a.m).length], ["idle", null, 0]);
+  const b = await end();
+  advance(b.room, b.m, b.now + 40_000, () => null, rng("t"));
+  assert.deepEqual([b.room.flow!.step, b.room.flow!.clip], ["idle", null]);
 });

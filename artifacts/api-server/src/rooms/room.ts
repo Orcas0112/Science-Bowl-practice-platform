@@ -6,7 +6,7 @@ import type { Facts } from "../game/achievements";
 import { frameView } from "../game/elements";
 import { flairView, momentsFor } from "../game/stats";
 import type { MatchConfig, MatchState, Seat, Team, Unlock } from "../game/types";
-import { advanceFlow, buzz, idle, plan, type Flow, type Timing } from "./flow";
+import { advanceFlow, buzz, closing, idle, plan, type Flow, type Timing } from "./flow";
 
 export const CODES = ["A-C", "A-1", "A-2", "A-3", "B-C", "B-1", "B-2", "B-3"];
 
@@ -127,7 +127,7 @@ function settle(room: RoomState, match: MatchState) {
 
 /** Runs the timetable forward to the present. */
 export function advance(room: RoomState, match: MatchState, now: number, clipMs: Timing["clipMs"], random: () => number) {
-  if (room.status !== "playing" || !room.flow) return;
+  if (!room.flow || (room.status !== "playing" && !closing(room.status, room.flow))) return;
   const t = timing(room, match, clipMs, random);
   if (room.flow.step === "idle" && match.phase === "ready") room.flow = plan(match, room.flow, now, t);
   const next = advanceFlow(match, room.flow, now, t);
@@ -229,6 +229,7 @@ export async function applyAction(
 }
 
 export function clipsNeeded(room: RoomState, match: MatchState | null) {
+  if (match && closing(room.status, room.flow)) return [{ text: match.announcement, urgent: true }];
   if (!match || room.status !== "playing") return [];
   const out: { text: string; urgent: boolean }[] = [{ text: match.announcement, urgent: true }];
   const current = currentQuestion(match);

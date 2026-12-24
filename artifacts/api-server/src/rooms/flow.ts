@@ -44,6 +44,8 @@ function reading(m: MatchState, seq: number, now: number, ms: number): Flow {
 export function plan(m: MatchState, previous: Flow, now: number, t: Timing): Flow {
   const seq = previous.seq + 1;
   if (m.phase === "judging") return idle(seq);
+  // The final score is still read out, unless its voice takes too long.
+  if (m.phase === "finished" && now - Date.parse(m.finishedAt ?? "") > 30_000) return idle(seq);
   const line = m.announcement;
   const ms = t.clipMs(line);
   const questionMs = m.phase === "ready" || m.restartReading ? t.clipMs(speechOf(m)) : 0;
@@ -68,13 +70,16 @@ export function plan(m: MatchState, previous: Flow, now: number, t: Timing): Flo
   }
 }
 
+/** The match is over and its final score is still being prepared. */
+export const closing = (status: string, f: Flow | null | undefined) => status === "finished" && f?.step === "prepare";
+
 /** When the next automatic thing happens, or null if only a person can move the match on. */
 export const nextAt = (f: Flow) => (f.bot && (f.at === null || f.bot.at < f.at) ? f.bot.at : f.at);
 
 /** Carries out whatever has fallen due. Returns the new timetable, or null if nothing was due. */
 export function advanceFlow(m: MatchState, f: Flow, now: number, t: Timing): Flow | null {
   const due = nextAt(f);
-  if (due === null || now < due || m.phase === "finished") return null;
+  if (due === null || now < due || (m.phase === "finished" && f.step !== "prepare")) return null;
 
   if (f.bot && now >= f.bot.at && (f.at === null || f.bot.at <= f.at)) {
     const seat = f.bot.seat;
