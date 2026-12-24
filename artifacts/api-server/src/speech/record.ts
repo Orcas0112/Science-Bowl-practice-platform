@@ -5,24 +5,18 @@
 import { fork, type ChildProcess } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
-import { questions, SUBJECTS } from "../game/bank";
+import { questions } from "../game/bank";
 import { keyOf, RATE, readClip, saveClip } from "./clip";
+import { STANDARD_LINES } from "./lines";
 import { speechify } from "./normalize";
-import { DEFAULT_VOICE, PHRASES } from "./voices";
+import { DEFAULT_VOICE } from "./voices";
 
 const [workers = 1, threads = 0, limit = Infinity] = process.argv.slice(2).map(Number);
 const DIR = path.resolve("recordings");
 const RATE_MIN = RATE * 0.35; // shorter than any spoken word plus its pause
 mkdirSync(DIR, { recursive: true });
 
-const standard = [
-  ...Object.values(PHRASES), "Correct.", "Incorrect.", "Blurt.", "Interrupt.", "Four points to Team A.", "Four points to Team B.",
-  "The question will be read again.", "Halftime.", "Tiebreaker.", "Five toss-ups.", "Question replaced.", "Judge's ruling needed.",
-  "Multiple choice.", "Short answer.", ...SUBJECTS.map((s) => `${s}.`),
-  ...["A Captain", "A 1", "A 2", "A 3", "B Captain", "B 1", "B 2", "B 3"].map((s) => `${s}.`),
-  ...Array.from({ length: 50 }, (_, i) => [`Toss-up ${i + 1}.`, `Bonus ${i + 1}.`, `Tiebreaker ${i + 1}.`]).flat(),
-];
-const sentences = [...new Set([...standard, ...questions.map((q) => q.speech)].flatMap(speechify))];
+const sentences = [...new Set([...STANDARD_LINES, ...questions.map((q) => q.speech)].flatMap(speechify))];
 const todo = sentences.filter((s) => !readClip(DIR, keyOf(DEFAULT_VOICE, [s]))).slice(0, limit);
 const total = todo.reduce((n, s) => n + s.length, 0);
 console.log(`${sentences.length} sentences, ${sentences.length - todo.length} already recorded or left out, ${todo.length} to record`);

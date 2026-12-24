@@ -237,6 +237,7 @@ export function clipsNeeded(room: RoomState, match: MatchState | null) {
     const q = id ? byId.get(id) : undefined;
     if (q) out.push({ text: q.speech, urgent: false });
   }
+  for (const team of Object.values(match.teamNames)) out.push({ text: `Four points to ${team}.`, urgent: false });
   return out;
 }
 

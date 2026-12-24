@@ -12,6 +12,7 @@ import { view } from "./view";
 import { perspective } from "./perspective";
 import { applyAction, createRoom, joinRoom, roomView, advance, type RoomState } from "../rooms/room";
 import { joinClips, keyOf, readClip, saveClip } from "../speech/clip";
+import { STANDARD_LINES } from "../speech/lines";
 import { speechify } from "../speech/normalize";
 import { CARDS, frameView, ownsFrame, rowComplete } from "./elements";
 import { counter, LIMITS, network } from "../lib/limits";
@@ -319,4 +320,26 @@ test("joined sentences keep their full length, and a damaged part is an error", 
   assert.equal(readClip(dir, "a"), null);
   assert.notEqual(keyOf("x", ["a", "b"]), keyOf("x", ["ab"]));
   rmSync(dir, { recursive: true });
+});
+
+test("every line the engine says with the standard team names is recorded ahead", () => {
+  const recorded = new Set(STANDARD_LINES.flatMap(speechify));
+  const said = (s: MatchState) => { for (const p of speechify(s.announcement)) assert.ok(recorded.has(p), p); };
+  const finish = (a: number, b: number) => {
+    const s = match();
+    s.teamNames = { A: "Team A", B: "Team B" };
+    s.scores = { A: a, B: b };
+    apply(s, { type: "end" }, 1000, () => 0.5, () => []);
+    assert.equal(s.phase, "finished");
+    said(s);
+    return s.announcement;
+  };
+  assert.equal(finish(40, 8), "Final score: Team A 40. Team B 8.");
+  finish(0, 0); finish(124, 124); finish(4, 214);
+  const s = match();
+  s.teamNames = { A: "Team A", B: "Team B" };
+  for (const a of [{ type: "correct_score", team: "A", points: 4 }, { type: "correct_score", team: "B", points: -10 }, { type: "violation", seat: "A-C" }] as Action[]) {
+    apply(s, a, 1000, () => 0.5, () => []);
+    said(s);
+  }
 });
