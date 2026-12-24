@@ -1020,7 +1020,7 @@ function Unlocks({ list }: { list: MatchState["newAchievements"] }) {
     <div className="border-t pt-3 grid gap-2 text-left">
       {list.map((a) => (
         <div key={a.id} className="flex items-center gap-3" data-testid={`notice-achievement-${a.id}`}>
-          <AchievementIcon icon={a.icon} tier={a.tier} className="w-8 h-8" />
+          <AchievementIcon icon={a.icon} tier={a.tier} art={a.art} className="w-8 h-8" />
           <div>
             <div className="text-sm font-medium">
               {a.title} <span className="font-mono text-[10.5px] text-muted-foreground uppercase ml-1">{a.tier}</span>
