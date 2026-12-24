@@ -1,6 +1,17 @@
 // Runs the voice model in its own process: inference blocks the thread it runs on,
 // and the server must stay free to time buzzes. Plain CommonJS so the library finds its voice files.
+const os = require("node:os");
+const { createRequire } = require("node:module");
 const { KokoroTTS } = require("kokoro-js");
+
+// Leave one processor free. Cloud Run stops sending requests to a server whose processors are all busy,
+// and answers them with "Rate exceeded" instead. The library offers no setting, so set it on the runtime it uses.
+const threads = Math.max(1, os.availableParallelism() - 1);
+const viaKokoro = createRequire(require.resolve("kokoro-js"));
+const { InferenceSession } = createRequire(viaKokoro.resolve("@huggingface/transformers"))("onnxruntime-node");
+const create = InferenceSession.create.bind(InferenceSession);
+InferenceSession.create = (model, options) =>
+  create(model, { ...options, intraOpNumThreads: threads, interOpNumThreads: 1, extra: { session: { intra_op: { allow_spinning: "0" } } } });
 
 const RATE = 24_000;
 let model = null;

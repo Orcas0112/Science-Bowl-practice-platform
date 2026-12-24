@@ -71,6 +71,21 @@ export function playClip(url: string, opts: { onProgress?: (f: number) => void; 
   return { done, cancel };
 }
 
+const RETRY_FOR_MS = 60_000;
+
+/** Fetches audio, trying again while the server is busy or unreachable. Other failures are final. */
+async function fetchAudio(url: string, signal: AbortSignal): Promise<Response> {
+  const giveUpAt = Date.now() + RETRY_FOR_MS;
+  for (let wait = 500; ; wait = Math.min(wait * 2, 4000)) {
+    const r = await fetch(url, { signal }).catch(() => null);
+    signal.throwIfAborted();
+    if (r?.ok) return r;
+    if ((r && r.status !== 429 && r.status < 500) || Date.now() + wait > giveUpAt) throw new Error(`Audio request failed: ${r?.status ?? "no connection"}`);
+    await new Promise((resolve) => setTimeout(resolve, wait));
+    signal.throwIfAborted();
+  }
+}
+
 /**
  * Play a moderator line sentence by sentence, starting as soon as the first one is rendered.
  * onProgress covers the whole line, weighted by sentence length.
@@ -83,11 +98,7 @@ export function playLine(url: string, opts: { onProgress?: (f: number) => void }
     abort.abort();
     part?.cancel();
   };
-  const get = async (u: string) => {
-    const r = await fetch(u, { signal: abort.signal });
-    if (!r.ok) throw new Error(`Audio request failed: ${r.status}`);
-    return r;
-  };
+  const get = (u: string) => fetchAudio(u, abort.signal);
   const run = async (): Promise<PlayResult> => {
     const { parts } = (await (await get(url)).json()) as { parts: number[] };
     const total = parts.reduce((a, b) => a + b, 0);

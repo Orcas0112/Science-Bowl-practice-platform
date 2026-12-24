@@ -322,6 +322,23 @@ async function parseSuccessBody(
   }
 }
 
+/** Waits between tries when the host is too busy to accept a request. */
+const BUSY_WAITS_MS = [500, 1000, 2000, 4000, 8000];
+
+/**
+ * A 429 comes from the host, before the server sees the request, so repeating it is safe.
+ * Match actions are left to the caller, since a late one could land on the next question. Room syncs already repeat.
+ */
+async function fetchWhenFree(input: RequestInfo | URL, init: RequestInit): Promise<Response> {
+  const once = /\/(actions|sync)(\?|$)/.test(resolveUrl(input));
+  for (let i = 0; ; i++) {
+    const response = await fetch(isRequest(input) ? input.clone() : input, init);
+    if (response.status !== 429 || once || i >= BUSY_WAITS_MS.length) return response;
+    await new Promise((resolve) => setTimeout(resolve, BUSY_WAITS_MS[i]));
+    init.signal?.throwIfAborted();
+  }
+}
+
 export async function customFetch<T = unknown>(
   input: RequestInfo | URL,
   options: CustomFetchOptions = {},
@@ -360,7 +377,7 @@ export async function customFetch<T = unknown>(
 
   const requestInfo = { method, url: resolveUrl(input) };
 
-  const response = await fetch(input, { ...init, method, headers });
+  const response = await fetchWhenFree(input, { ...init, method, headers });
 
   if (!response.ok) {
     const errorData = await parseErrorBody(response, method);

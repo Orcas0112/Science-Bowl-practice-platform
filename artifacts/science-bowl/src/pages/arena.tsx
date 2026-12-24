@@ -58,6 +58,10 @@ function getSR(): (new () => SR) | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
+/** Steps that move a match along. Answers, rulings and score changes are never sent twice. */
+const REPEATABLE = new Set<MatchAction["type"]>(["start_reading", "reading_finished", "buzz", "bot_answer", "timeout", "next"]);
+const BUSY_WAITS_MS = [500, 1000, 2000, 4000, 8000, 8000, 8000];
+
 export default function ArenaPage() {
   const { matchId } = useParams<{ matchId: string }>();
   const qc = useQueryClient();
@@ -110,14 +114,22 @@ export default function ArenaPage() {
     [qc, matchId],
   );
 
+  const sends = useRef(0);
   const send = useCallback(
     async (a: MatchAction, own = false): Promise<MatchState | null> => {
-      try {
+      const n = ++sends.current, g = gen.current;
+      for (let i = 0; ; i++) try {
         const s = await mutateRef.current({ matchId, data: a });
         if (own) ownVersion.current = s.version;
         apply(s);
         return s;
       } catch (e) {
+        // 429: the host was too busy to pass this on. Repeat it only while nothing else has happened in the match.
+        if ((e as { status?: number }).status === 429 && REPEATABLE.has(a.type) && i < BUSY_WAITS_MS.length) {
+          await new Promise((resolve) => setTimeout(resolve, BUSY_WAITS_MS[i]));
+          if (n === sends.current && g === gen.current) continue;
+          return null;
+        }
         toast({ title: "Action rejected", description: (e as Error).message, variant: "destructive" });
         return null;
       }

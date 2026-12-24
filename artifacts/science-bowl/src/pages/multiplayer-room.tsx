@@ -581,7 +581,8 @@ function useRoomAudio(room: Room, offsetRef: React.MutableRefObject<number>) {
   clipRef.current = clip;
   const timer = useRef(0);
 
-  const start = useCallback(() => {
+  /** Joins the clip where the room is now. A failed clip is tried again a few times before asking the listener. */
+  const start = useCallback((tries = 0) => {
     const c = clipRef.current;
     if (!c) return;
     const nowEst = Date.now() + offsetRef.current;
@@ -591,7 +592,8 @@ function useRoomAudio(room: Room, offsetRef: React.MutableRefObject<number>) {
     playClip(c.url, { rate: c.rate, offsetSec }).done.then((r) => {
       const cur = clipRef.current;
       if (!cur || `${cur.url}|${cur.startAt}` !== key) return;
-      setState(r === "ok" ? "idle" : r);
+      if (r === "error" && tries < 4) timer.current = window.setTimeout(() => start(tries + 1), 1000 * (tries + 1));
+      else setState(r === "ok" ? "idle" : r);
     });
   }, [offsetRef]);
 
@@ -604,7 +606,7 @@ function useRoomAudio(room: Room, offsetRef: React.MutableRefObject<number>) {
     }
     const c = clipRef.current!;
     const delay = c.startAt - (Date.now() + offsetRef.current);
-    timer.current = window.setTimeout(start, Math.max(0, delay));
+    timer.current = window.setTimeout(() => start(), Math.max(0, delay));
     return () => {
       clearTimeout(timer.current);
       stopSpeech();
@@ -623,7 +625,7 @@ function useRoomAudio(room: Room, offsetRef: React.MutableRefObject<number>) {
     return () => clearTimeout(t);
   }, [bonusKey, offsetRef]);
 
-  return { state, retry: start, speaking: !!clip && state === "playing" };
+  return { state, retry: () => start(), speaking: !!clip && state === "playing" };
 }
 
 function LiveMatch({ room, act, offsetRef, streamDown }: { room: Room; act: Act; offsetRef: React.MutableRefObject<number>; streamDown: boolean }) {
