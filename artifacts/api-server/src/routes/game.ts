@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { Router, type IRouter, type Response } from "express";
-import { eq, sql } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { db, matchesTable, playersTable, unlocksTable } from "@workspace/db";
 import { CreateMatchBody, CreatePlayerBody, MatchActionBody, RecordProfileEventBody, UpdatePlayerBody } from "@workspace/api-zod";
 import { byId, questions, SUBJECTS } from "../game/bank";
@@ -14,7 +14,7 @@ import { artFor } from "../game/art";
 import { speechify } from "../speech/normalize";
 import { prefetchParts, Rank, synth, synthPart, type Clip } from "../speech/tts";
 import { DEFAULT_VOICE, PHRASES, VOICES, voiceId } from "../speech/voices";
-import { achievementList, stats, summary, momentsFor } from "../game/stats";
+import { achievementList, flairView, stats, summary, momentsFor } from "../game/stats";
 import type { MatchConfig, MatchState, Seat } from "../game/types";
 
 const router: IRouter = Router();
@@ -47,7 +47,7 @@ function rehearse(s: MatchState) {
 async function playerView(p: Player) {
   const correct = new Set((await states(p.id)).flatMap((s) => s.events.filter((e) => e.seat === "A-C" && e.correct).map((e) => e.qid)));
   const xp = correct.size * 10;
-  return { id: p.id, nickname: p.nickname, initials: p.initials, color: p.color, pinnedAchievements: p.pinned, xp, level: 1 + Math.floor(Math.sqrt(xp / 100)) };
+  return { id: p.id, nickname: p.nickname, initials: p.initials, color: p.color, pinnedAchievements: p.pinned, flair: flairView((p.facts as Facts).flair), xp, level: 1 + Math.floor(Math.sqrt(xp / 100)) };
 }
 
 // ---------------------------------------------------------------- moderator voice
@@ -143,15 +143,32 @@ router.get("/players/:playerId", async (req, res) => {
 });
 router.patch("/players/:playerId", async (req, res) => {
   const body = UpdatePlayerBody.parse(req.body);
-  const p = await findPlayer(req.params.playerId);
-  const facts = { ...(p.facts as Facts) };
-  if (body.nickname && body.nickname !== p.nickname) facts.nicknameChanges = (facts.nicknameChanges ?? 0) + 1;
-  const [next] = await db.update(playersTable).set({
-    nickname: body.nickname ?? p.nickname, initials: body.initials?.toUpperCase() ?? p.initials,
-    color: body.color ?? p.color, pinned: body.pinnedAchievements?.slice(0, 6) ?? p.pinned, facts: { ...facts },
-  }).where(eq(playersTable.id, p.id)).returning();
-  await db.transaction(async (tx) => award(tx, next!));
-  res.json(await playerView(next!));
+  const next = await db.transaction(async (tx) => {
+    // Locked, so simultaneous updates and profile events never undo each other.
+    const [p] = await tx.select().from(playersTable).where(eq(playersTable.id, req.params.playerId)).for("update");
+    if (!p) throw new HttpError(404, "Player not found");
+    const facts = { ...(p.facts as Facts) };
+    if (body.nickname && body.nickname !== p.nickname) facts.nicknameChanges = (facts.nicknameChanges ?? 0) + 1;
+    if (body.flair) {
+      const [owned] = await tx.select().from(unlocksTable).where(and(eq(unlocksTable.playerId, p.id), eq(unlocksTable.achievementId, body.flair)));
+      if (!owned) throw new HttpError(409, "Unlock this achievement before showing it.");
+    }
+    if (body.flair !== undefined) facts.flair = body.flair ?? undefined;
+    const [updated] = await tx.update(playersTable).set({
+      nickname: body.nickname ?? p.nickname, initials: body.initials?.toUpperCase() ?? p.initials,
+      color: body.color ?? p.color, pinned: body.pinnedAchievements?.slice(0, 6) ?? p.pinned, facts: { ...facts },
+    }).where(eq(playersTable.id, p.id)).returning();
+    await award(tx, updated!);
+    return updated!;
+  });
+  res.json(await playerView(next));
+});
+/** Badge artwork for rooms, which send only the id. Hidden artwork is served only while someone wears it. */
+router.get("/flair/:achievementId", async (req, res) => {
+  const a = ACHIEVEMENTS.find((x) => x.id === req.params.achievementId);
+  const shown = a && (!a.hidden || (await db.select({ id: playersTable.id }).from(playersTable).where(sql`${playersTable.facts}->>'flair' = ${a.id}`).limit(1)).length);
+  if (!shown) throw new HttpError(404, "Badge not found");
+  res.set("Cache-Control", "private, max-age=86400").json({ art: artFor(a.id) });
 });
 router.get("/players/:playerId/stats", async (req, res) => {
   const p = await findPlayer(req.params.playerId);

@@ -145,6 +145,31 @@ export interface PlayerUpdate {
   initials?: string;
   color?: string;
   pinnedAchievements?: string[];
+  /**
+     * Id of an unlocked achievement to show beside the name; null removes it
+     * @nullable
+     */
+  flair?: string | null;
+}
+
+export interface FlairArt {
+  /** @nullable */
+  art: string | null;
+}
+
+/**
+ * The unlocked achievement a player shows beside their name
+ */
+export interface Flair {
+  id: string;
+  title: string;
+  tier: string;
+  category: string;
+  /**
+     * Null in rooms; fetch it from /flair/{achievementId}
+     * @nullable
+     */
+  art: string | null;
 }
 
 export interface Player {
@@ -153,6 +178,7 @@ export interface Player {
   initials: string;
   color: string;
   pinnedAchievements: string[];
+  flair: Flair | null;
   level: number;
   xp: number;
 }
@@ -737,6 +763,7 @@ export interface RoomMember {
   ready: boolean;
   role: RoomMemberRole;
   isHost: boolean;
+  flair: Flair | null;
 }
 
 export type RoomYouRole = typeof RoomYouRole[keyof typeof RoomYouRole];

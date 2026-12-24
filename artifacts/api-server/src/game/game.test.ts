@@ -197,6 +197,17 @@ test("room: players take opposite teams and reconnect to the same seat", () => {
   assert.deepEqual(room.members.map((m) => m.seat), ["A-C", "B-C"]);
 });
 
+test("room: members show the badge they wear, without its artwork, and rejoining updates it", () => {
+  const room = createRoom("ABCDEF", { ...person("host"), facts: { flair: "a063" } }, undefined, "m-host");
+  joinRoom(room, person("guest"), "m-guest");
+  const shown = () => roomView(room, null, "guest", 0).members.map((m) => m.flair);
+  assert.deepEqual(shown(), [{ id: "a063", title: "Laser Precision", tier: "Legendary", category: "skill", art: null }, null]);
+  joinRoom(room, person("host"), "again");
+  assert.deepEqual(shown(), [null, null]);
+  room.members[0]!.flair = "removed-achievement";
+  assert.equal(shown()[0], null);
+});
+
 test("room: first buzz locks out the other, and no device receives text or answers", async () => {
   const { room, m, now } = await liveRoom();
   for (const id of ["host", "guest"]) {

@@ -220,6 +220,47 @@
     ]
    }
   },
+  "/flair/{achievementId}": {
+   "get": {
+    "operationId": "getFlairArt",
+    "tags": [
+     "players"
+    ],
+    "summary": "getFlairArt",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/FlairArt"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "achievementId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
   "/players": {
    "post": {
     "operationId": "createPlayer",
@@ -1249,9 +1290,62 @@
       "items": {
        "type": "string"
       }
+     },
+     "flair": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Id of an unlocked achievement to show beside the name; null removes it"
      }
     },
     "required": []
+   },
+   "FlairArt": {
+    "type": "object",
+    "properties": {
+     "art": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "art"
+    ]
+   },
+   "Flair": {
+    "type": "object",
+    "description": "The unlocked achievement a player shows beside their name",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "tier": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string"
+     },
+     "art": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Null in rooms; fetch it from /flair/{achievementId}"
+     }
+    },
+    "required": [
+     "id",
+     "title",
+     "tier",
+     "category",
+     "art"
+    ]
    },
    "Player": {
     "type": "object",
@@ -1274,6 +1368,16 @@
        "type": "string"
       }
      },
+     "flair": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Flair"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
      "level": {
       "type": "integer"
      },
@@ -1287,6 +1391,7 @@
      "initials",
      "color",
      "pinnedAchievements",
+     "flair",
      "level",
      "xp"
     ]
@@ -2537,6 +2642,16 @@
      },
      "isHost": {
       "type": "boolean"
+     },
+     "flair": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Flair"
+       },
+       {
+        "type": "null"
+       }
+      ]
      }
     },
     "required": [
@@ -2546,7 +2661,8 @@
      "seat",
      "ready",
      "role",
-     "isHost"
+     "isHost",
+     "flair"
     ]
    },
    "RoomYou": {
