@@ -70,19 +70,19 @@ function render(voice: string, segments: string[], rank: Rank): Promise<Clip> {
   const key = keyOf(voice, segments);
   const clip = ready(key);
   if (clip) return Promise.resolve(clip);
-  const parts = segments.length > 1 ? segments.map((s) => ready(keyOf(voice, [s]))) : [null];
-  if (parts.every((p) => p !== null)) {
-    return joined(key, parts).catch((err) => {
-      logger.warn({ err }, "Could not join recordings");
+  if (segments.length === 1) return queued(key, voice, segments, rank);
+  // Only the sentences that do not exist yet need the voice.
+  return Promise.all(segments.map((s) => render(voice, [s], rank))).then((parts) =>
+    joined(key, parts).catch((err) => {
+      logger.warn({ err }, "Could not join sentences");
       return queued(key, voice, segments, rank);
-    });
-  }
-  return queued(key, voice, segments, rank);
+    }));
 }
 
 const joins = new Map<string, Promise<Clip>>();
-/** A whole text whose sentences all exist needs no voice, so it skips the queue. */
 function joined(key: string, parts: Clip[]) {
+  const clip = ready(key);
+  if (clip) return Promise.resolve(clip);
   let join = joins.get(key);
   if (!join) {
     join = mkdir(DIR, { recursive: true }).then(() => joinClips(DIR, key, parts)).finally(() => joins.delete(key));

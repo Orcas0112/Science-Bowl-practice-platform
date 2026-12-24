@@ -1,7 +1,7 @@
 // Downloads the recorded moderator lines named in recordings.json into recordings/. Used when the container is built.
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 const { url, sha256 } = JSON.parse(readFileSync("recordings.json", "utf8"));
 mkdirSync("recordings", { recursive: true });
@@ -18,4 +18,6 @@ writeFileSync("recordings.tar", body);
 const tar = spawnSync("tar", ["-xf", "recordings.tar", "-C", "recordings"], { stdio: "inherit" });
 rmSync("recordings.tar");
 if (tar.status !== 0) throw new Error("Recordings: could not unpack");
-console.log(`Recordings ready (${Math.round(body.length / 1e6)} MB)`);
+const clips = readdirSync("recordings").filter((f) => f.endsWith(".json")).length;
+if (!clips) throw new Error("Recordings: the archive holds no clips");
+console.log(`Recordings ready: ${clips} clips, ${Math.round(body.length / 1e6)} MB`);
