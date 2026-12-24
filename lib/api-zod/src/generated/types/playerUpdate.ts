@@ -20,6 +20,11 @@ export interface PlayerUpdate {
   color?: string;
   pinnedAchievements?: string[];
   /**
+     * An owned name frame: an unlocked achievement's id, or row-1 to row-7; null removes it
+     * @nullable
+     */
+  frame?: string | null;
+  /**
      * Id of an unlocked achievement to show beside the name; null removes it
      * @nullable
      */

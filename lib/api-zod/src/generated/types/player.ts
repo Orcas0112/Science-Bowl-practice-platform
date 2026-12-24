@@ -6,6 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { Flair } from './flair';
+import type { NameFrame } from './nameFrame';
 
 export interface Player {
   id: string;
@@ -13,6 +14,7 @@ export interface Player {
   initials: string;
   color: string;
   pinnedAchievements: string[];
+  frame: NameFrame | null;
   flair: Flair | null;
   level: number;
   xp: number;

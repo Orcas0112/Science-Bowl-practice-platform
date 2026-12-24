@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { BadgeCheck, Lock, Pin, PinOff, Search } from "lucide-react";
 import { format, parseISO } from "date-fns";
+import { Link } from "wouter";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   useListAchievements,
@@ -14,6 +15,7 @@ import { AchievementIcon, palette, tierRank, TIER_ORDER } from "@/components/ach
 import { Btn, Empty, ErrorRow, Meter, Panel, Seg } from "@/components/kit";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { element } from "@/lib/elements";
 import { usePlayer } from "@/lib/player";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
@@ -133,6 +135,7 @@ export default function AchievementsPage() {
             <span data-testid="text-completion">{(completion * 100).toFixed(1)}%</span>
           </div>
           <Meter value={completion} />
+          <Link href="/collection" className="inline-block mt-2 text-sm underline underline-offset-4" data-testid="link-collection">See your cards and frames</Link>
         </div>
       </PageHeader>
 
@@ -370,6 +373,12 @@ function Detail({ a, pinned, onPin, pinBusy, worn, onWear }: { a: Achievement; p
                   {a.progress}/{a.target}
                 </span>
               </dd>
+            </>
+          )}
+          {a.card && (
+            <>
+              <dt className="text-muted-foreground">Gives</dt>
+              <dd><Link href={`/collection?element=${a.card.element}`} className="underline underline-offset-4" data-testid="link-card">{element(a.card.element).name} card and frame</Link></dd>
             </>
           )}
           <dt className="text-muted-foreground">Rarity</dt>

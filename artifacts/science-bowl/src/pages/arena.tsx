@@ -10,11 +10,14 @@ import {
   type MatchState,
   type Seat,
   type Flair,
+  type NameFrame as FrameData,
 } from "@workspace/api-client-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AchievementIcon } from "@/components/achievement-icon";
 import { FlairBadge, FlairTitle } from "@/components/flair";
+import { NameFrame } from "@/components/name-frame";
+import { element } from "@/lib/elements";
 import { Btn } from "@/components/kit";
 import { usePlayer } from "@/lib/player";
 import { useLaunch } from "@/lib/use-launch";
@@ -787,6 +790,7 @@ export default function ArenaPage() {
                       key={seat.code}
                       seat={seat}
                       flair={seat.code === "A-C" ? player.flair : null}
+                      frame={seat.code === "A-C" ? player.frame : null}
                       keyName={prefs.keys[seat.code as keyof typeof prefs.keys]}
                       active={s.recognizedSeat === seat.code || (s.phase === "bonus" && bonusCaptain?.code === seat.code)}
                       canBuzz={buzzOpen && seat.type === "human" && s.eligibleTeams.includes(seat.team) && (s.phase === "tossup" || s.phase === "ready")}
@@ -931,7 +935,7 @@ function TeamScore({ team, name, score, highlight, right }: { team: "A" | "B"; n
   );
 }
 
-function SeatCard({ seat, flair, keyName, active, canBuzz, onBuzz }: { seat: Seat; flair?: Flair | null; keyName?: string; active: boolean; canBuzz: boolean; onBuzz: () => void }) {
+function SeatCard({ seat, flair, frame, keyName, active, canBuzz, onBuzz }: { seat: Seat; flair?: Flair | null; frame?: FrameData | null; keyName?: string; active: boolean; canBuzz: boolean; onBuzz: () => void }) {
   const human = seat.type === "human";
   return (
     <button
@@ -964,7 +968,7 @@ function SeatCard({ seat, flair, keyName, active, canBuzz, onBuzz }: { seat: Sea
       </div>
       <div className="flex items-center gap-1.5 mt-0.5">
         <FlairBadge flair={flair} />
-        <span className="text-sm font-medium truncate">{seat.name}</span>
+        <NameFrame frame={frame} className="text-sm font-medium">{seat.name}</NameFrame>
       </div>
       <FlairTitle flair={flair} />
       <div className="mt-auto font-mono text-[11px] text-muted-foreground flex gap-2">
@@ -1022,6 +1026,7 @@ function Unlocks({ list }: { list: MatchState["newAchievements"] }) {
               {a.title} <span className="font-mono text-[10.5px] text-muted-foreground uppercase ml-1">{a.tier}</span>
             </div>
             <div className="text-xs text-muted-foreground">{a.description}</div>
+            {a.card && <Link href={`/collection?element=${a.card.element}`} className="text-xs underline underline-offset-4" data-testid={`link-card-${a.id}`}>New card and frame: {element(a.card.element).name}</Link>}
           </div>
         </div>
       ))}

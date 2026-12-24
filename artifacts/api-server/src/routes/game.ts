@@ -11,6 +11,7 @@ import { view } from "../game/view";
 import { ACHIEVEMENTS, type Facts } from "../game/achievements";
 import { award, findPlayer, HttpError, localDay, records, states, type Player } from "../game/store";
 import { artFor } from "../game/art";
+import { frameView, ownsFrame } from "../game/elements";
 import { speechify } from "../speech/normalize";
 import { prefetchParts, Rank, synth, synthPart, type Clip } from "../speech/tts";
 import { DEFAULT_VOICE, PHRASES, VOICES, voiceId } from "../speech/voices";
@@ -47,7 +48,7 @@ function rehearse(s: MatchState) {
 async function playerView(p: Player) {
   const correct = new Set((await states(p.id)).flatMap((s) => s.events.filter((e) => e.seat === "A-C" && e.correct).map((e) => e.qid)));
   const xp = correct.size * 10;
-  return { id: p.id, nickname: p.nickname, initials: p.initials, color: p.color, pinnedAchievements: p.pinned, flair: flairView((p.facts as Facts).flair), xp, level: 1 + Math.floor(Math.sqrt(xp / 100)) };
+  return { id: p.id, nickname: p.nickname, initials: p.initials, color: p.color, pinnedAchievements: p.pinned, flair: flairView((p.facts as Facts).flair), frame: frameView((p.facts as Facts).frame), xp, level: 1 + Math.floor(Math.sqrt(xp / 100)) };
 }
 
 // ---------------------------------------------------------------- moderator voice
@@ -154,6 +155,11 @@ router.patch("/players/:playerId", async (req, res) => {
       if (!owned) throw new HttpError(409, "Unlock this achievement before showing it.");
     }
     if (body.flair !== undefined) facts.flair = body.flair ?? undefined;
+    if (body.frame) {
+      const mine = await tx.select({ id: unlocksTable.achievementId }).from(unlocksTable).where(eq(unlocksTable.playerId, p.id));
+      if (!ownsFrame(body.frame, mine.map((u) => u.id))) throw new HttpError(409, "Collect this card before using its frame.");
+    }
+    if (body.frame !== undefined) facts.frame = body.frame ?? undefined;
     const [updated] = await tx.update(playersTable).set({
       nickname: body.nickname ?? p.nickname, initials: body.initials?.toUpperCase() ?? p.initials,
       color: body.color ?? p.color, pinned: body.pinnedAchievements?.slice(0, 6) ?? p.pinned, facts: { ...facts },

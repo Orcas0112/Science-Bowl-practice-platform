@@ -2,6 +2,7 @@ import { asc, eq, or, sql, and, isNull } from "drizzle-orm";
 import { db, matchesTable, playersTable, unlocksTable } from "@workspace/db";
 import { localDay, newlyUnlocked, type Facts, type MatchRecord } from "./achievements";
 import { artFor } from "./art";
+import { cardOf } from "./elements";
 import { perspective } from "./perspective";
 import type { MatchState, Unlock } from "./types";
 
@@ -32,6 +33,6 @@ export async function award(tx: Tx, player: Player): Promise<Unlock[]> {
   const matches = (await records(player.id, tx)).map((r) => r.record);
   const found = newlyUnlocked({ matches, facts: player.facts as Facts, unlocked: new Set(rows.map((r) => r.achievementId)) });
   if (found.length) await tx.insert(unlocksTable).values(found.map((a) => ({ playerId: player.id, achievementId: a.id }))).onConflictDoNothing();
-  return found.map((a) => ({ id: a.id, title: a.title, description: a.description, tier: a.tier, icon: a.icon, art: artFor(a.id) }));
+  return found.map((a) => ({ id: a.id, title: a.title, description: a.description, tier: a.tier, icon: a.icon, art: artFor(a.id), card: cardOf(a.id) }));
 }
 export { localDay };

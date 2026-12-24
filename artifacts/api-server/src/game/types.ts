@@ -35,7 +35,7 @@ export interface GameEvent {
   otherTeamBuzzed: boolean; tiebreaker: boolean;
 }
 
-export interface Unlock { id: string; title: string; description: string; tier: string; icon: string; art?: string | null }
+export interface Unlock { id: string; title: string; description: string; tier: string; icon: string; art?: string | null; card?: { element: number; special: boolean } | null }
 
 export interface MatchState {
   id: string; version: number; playerId: string; createdAt: string; config: MatchConfig;
