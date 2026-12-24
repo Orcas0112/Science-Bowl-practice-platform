@@ -8,6 +8,7 @@ import { view } from "./view";
 import { perspective } from "./perspective";
 import { applyAction, createRoom, joinRoom, roomView, advance, type RoomState } from "../rooms/room";
 import { speechify } from "../speech/normalize";
+import { counter, LIMITS, network } from "../lib/limits";
 import { ACHIEVEMENTS, newlyUnlocked, type MatchRecord } from "./achievements";
 import type { GameEvent, MatchConfig, MatchState, Question } from "./types";
 
@@ -135,6 +136,15 @@ test("selection respects subject percentages, pairing and the daily seed", () =>
   assert.deepEqual(daily(), daily());
 });
 
+test("a subject repeated in a request gets one share, never more questions than asked for", () => {
+  const none = { seen: new Set<string>(), missed: new Set<string>(), answered: new Set<string>() };
+  const [x, y] = [...new Set(questions.map((q) => q.subject))];
+  const subjects = [...Array(500).fill({ name: x, percent: 50 }), { name: y, percent: 50 }] as MatchConfig["subjects"];
+  const queue = buildQueue({ ...config, mode: "custom", subjects }, none, "s", 20);
+  assert.equal(queue.length, 20);
+  assert.equal(queue.filter(([id]) => byId.get(id!)!.subject === x).length, 10);
+});
+
 test("bank is complete and ids are unique", () => {
   assert.equal(questions.length, 3752);
   assert.equal(new Set(questions.map((q) => q.id)).size, 3752);
@@ -252,4 +262,20 @@ test("audio-only single matches carry no written question", () => {
 
 test("spoken form of choices and formulas", () => {
   assert.deepEqual(speechify("What is H2O?\nW) Water\nX) Salt"), ["What is H 2 O?", "W. Water", "X. Salt"]);
+});
+
+test("request limits: each address has its own allowance, which comes back when the window ends", () => {
+  const count = counter();
+  for (let i = 0; i < LIMITS.newPlayers.max; i++) assert.equal(count("newPlayers", "a", 0), 0);
+  assert.equal(count("newPlayers", "a", 1000), 599);
+  assert.equal(count("newPlayers", "b", 1000), 0);
+  assert.equal(count("newRooms", "a", 1000), 0);
+  assert.equal(count("newPlayers", "a", 600_000), 0);
+});
+
+test("addresses: IPv4 stays whole, IPv6 counts by its /64 block", () => {
+  assert.equal(network("::ffff:203.0.113.7"), "203.0.113.7");
+  assert.equal(network("2001:db8:1:2:aaaa::1"), network("2001:db8:1:2:bbbb:1:2:3"));
+  assert.notEqual(network("2001:db8:1:2::1"), network("2001:db8:1:3::1"));
+  assert.equal(network("2001:db8::1"), "2001:db8:0:0");
 });
