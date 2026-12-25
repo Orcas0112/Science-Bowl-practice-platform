@@ -62,6 +62,9 @@ const LETTERS: [RegExp, string | ((...m: string[]) => string)][] = [
   // "square ABCD", and further names in a list such as "sides AB, BC and CD"
   [new RegExp(`\\b(${SHAPE}(?: of)? )([A-Z]{2,6}(?:(?:,? and |, )[A-Z]{2,6})*)\\b`, "g"), (_, shape, names) => shape + names!.replace(/[A-Z]{2,}/g, spell)],
   [SPELL, spell],
+  // short forms the voice takes for words
+  [/\bType IA\b/g, "Type one A"], [/\bHI(?= clouds)/g, "H one"], [/\bCRISPR\/Cas9\b/g, "CRISPR Cass 9"], [/\bSN 1987A\b/g, "S-N nineteen eighty-seven A"], [/\bNaCl\b/g, "N-A C-L"],
+  [/\b(AD|AM|CO|EM|ER|REE|SIR|NAI|CME)(s?)\b/g, (_, w, s) => spell(w!) + (s ? "’s" : "")], [/\bamu\b/g, "A-M-U"], [/\bvs\b\.?/g, "versus"], [/\bab\b/g, "A-B"], [/\b3-4-5\b/g, "3, 4, 5"], [/\bReACT\b/g, "React"], [/\bRuBisCO\b/g, "Rubisco"], [/\bSNO\b/g, "Snow"], [/\bMAP(?= kinase)/g, "map"], [/\b1s\b/g, "1 S"], [/\b(\d+)00th\b/g, "$1 hundredth"],
   [/\bVSEPR\b/g, "vesper"], [/\bDIII-D\b/g, "D 3 D"], [/\bWWI[IL]\b/g, "World War Two"],
   [/\s*\(I\)/g, " one"], [/\s*\((?:II|Il|ll)\)/g, " two"], [/\s*\((?:III|Ill|lll)\)/g, " three"], [/\s*\(IV\)/g, " four"], [/\s*\(VI\)/g, " six"], [/\s*\(V\)/g, " five"],
   [/(?<=[a-z] )III\b/g, "three"], [/(?<=[a-z] )II\b/g, "two"], [/(?<=[a-z] )IV\b/g, "four"],
@@ -81,13 +84,38 @@ const SCAN: [RegExp, string][] = [
   [/((?:^|\n)\s*Y\)[^\n]*\n\s*)7\)/g, "$1Z)"],
   [/(\b(?:\d+[a-z]?|[a-z]|parenthesis|value|squared|cubed)[*>?”"’%°]*)\s*—\s*(?=\d|[a-z]\b)/g, "$1 minus "], [/(^|[\s(=])—\s?(?=\d|[a-z]\b)/g, "$1negative "],
 ];
+const PARTS = ["", "", "half", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth", "twentieth"];
+/** "5 over 6" is read "five sixths". A text with larger denominators keeps "over" throughout, so its numbers sound alike. */
+function fractions(t: string): string {
+  const FRACTION = /\b(\d+) over (\d+)\b(?![.,]?\d)/g;
+  t = t.replace(/\b50 over 50\b/g, "50 50");
+  if ([...t.matchAll(FRACTION)].some((m) => !PARTS[Number(m[2])])) return t;
+  return t.replace(FRACTION, (_, a, b) => `${a === "1" ? "one" : a} ${a === "1" ? PARTS[Number(b)] : b === "2" ? "halves" : `${PARTS[Number(b)]}s`}`)
+    .replace(/(\d and (?:one|\d+) [a-z]+) and (?=\d+ and (?:one|\d+) [a-z])/g, "$1, and "); // two mixed numbers
+}
+/** Words written alike but said two ways. The endings (useverb) are never heard: pronunciations.json gives their sounds. */
+const TWO_WAYS: [RegExp, string][] = [
+  [/\bclose(?= (?:parenthesis|absolute))/g, "closeverb"], [/(?<=temperature )increases(?= affect)/g, "increasesnoun"], [/^((?:[W-Z]|\d)\. )Lead\b(?=;?$)/, "$1Leadmetal"], [/\b([Ll])ead(?= two\b|['’]s atomic)/g, "$1eadmetal"],
+  [/(?<!\b(?:energy|for|its|residential) )\buse\b(?! of\b)/g, "useverb"], [/(?<!\bnew )\buses\b/g, "usesverb"], [/\blive(?= simultaneously)/g, "liveverb"],
+  [/\bseparate(?= them| during| independently)|(?<=chromatids )separate\b/g, "separateverb"],
+  [/(?<!\b(?:[Aa]n|sudden|percent|percentage|kelvin) )\bincrease\b/g, "increaseverb"], [/(?<!\b(?:[Aa]|[Tt]his) )\bdecrease\b/g, "decreaseverb"],
+  [/\btransport(?= electrons)/g, "transportverb"], [/(?<=system |circulation )transports\b/g, "transportsverb"], [/(?<=efficiently )conduct\b/g, "conductverb"], [/(?<=longer )conducts\b/g, "conductsverb"],
+  [/(?<=brain )coordinates\b/g, "coordinatesverb"], [/^Aa(?= and pahoehoe)/, "Aalava"], [/(?<=lunar )maria\b/g, "mariaseas"], // the letter A, not the word "a"
+  [/(?<=\b[A-Z]-)A\b/g, "eh"], [/\bA(?= B O 3)|(?<=“)A(?= is a subset)/g, "eh"],
+  [/\bSIX\b/g, "six"], [/\btype I\b/g, "type one"], [/\bCu\b/g, "C-U"], [/\bAr\b/g, "A-R"], [/\bRAM\b/g, "ram"], [/\bBepiColombo\b/g, "Bepicolombo"],
+  [/\b(?!20\d\d)([2-9])(\d{3})(?=%|\b(?!-))/g, "$1,$2"], // not a year: "4096" would be said "forty ninety-six"
+  [/\bFermat’s/g, "Fermats"], [/\bMt\b\.?(?= [A-Z])/g, "Mount"],
+];
+/** Coordinates: "(2, negative 5)" is read "2 comma negative 5". */
+const points = (t: string) => t.replace(/(\d\)) and (?=\((?:negative )?\d)/g, "$1, and ").replace(/\(((?:negative )?(?:\d+(?:\.\d+)?|[a-z])(?:, (?:negative )?(?:\d+(?:\.\d+)?|[a-z]))+)\)/g, (_, p) => p.replaceAll(",", " comma"));
 const apply = (t: string, rules: [RegExp, string | ((...m: string[]) => string)][]) => rules.reduce((s, [re, rep]) => s.replace(re, rep as string), t);
 
 export function speechify(text: string): string[] {
   // Each choice starts a new line; other line breaks are only where the printed page wrapped.
-  const flat = apply(raised(text), SCAN).replace(/\n(?=\s*(?:[WXYZ]|\d)\))/g, " ¶ ").replace(/\n/g, " ");
+  const flat = apply(raised(text), SCAN).replace(/(?<!\([^()\n]*,)\n(?=\s*(?:[WXYZ]|\d)\))/g, " ¶ ").replace(/\n/g, " ");
   let t = apply(flat.split("¶").map((line) => apply(line.trim(), NOTES)).join(" ¶ "), LETTERS).replace(/ {2,}/g, " ").replace(/ +(?=[,.;:?])/g, "");
   for (const [re, rep] of SUB) t = t.replace(re, rep);
+  t = points(fractions(t)).replace(/\b([fg])\(([a-z])\)/g, "$1 of $2");
   t = t.replace(/(^|\s|¶)([WXYZ])\)\s*/g, "$1$2. ").replace(/(^|¶\s*|[;:.?]\s+)(\d)\)\s+/g, "$1$2. ");
   // chemical formulas such as H2O or C6H12O6 are spelled out, two-letter elements too: "Fe" would be said "fee"
   t = t.replace(/\b(?:[A-Z][a-z]?\d*){1,6}\b/g, (tok) => (/\d/.test(tok) ? (tok.match(/[A-Z][a-z]?|\d+/g) ?? [tok]).map((p) => (/[a-z]/.test(p) ? p.toUpperCase().split("").join("-") : p)).join(" ") : tok));
@@ -105,5 +133,5 @@ export function speechify(text: string): string[] {
     return parts;
   }, [])
     // found by listening back: a choice that is one letter needs its full stop, and 80 and 88 a short pause before it
-    .map((p) => p.replace(/^([WXYZ]\. (?:[A-Z]|.* eh))$/, "$1.").replace(/^(Team \w+) (80|88)\.$/, "$1, $2."));
+    .map((p) => p.replace(/^([WXYZ]\. (?:[A-Z]|.* eh))$/, "$1.").replace(/^(Team \w+) (80|88)\.$/, "$1, $2.")).map((p) => apply(p, TWO_WAYS));
 }

@@ -18,6 +18,7 @@ import { artFor } from "./art";
 import { DAILY_POINTS, dailyScore, streaks } from "./daily";
 import { ownsReward, REWARDS } from "./rewards";
 import { speechify } from "../speech/normalize";
+import { corrections } from "../speech/pronounce";
 import { CARDS, frameView, ownsFrame, rowComplete } from "./elements";
 import { counter, LIMITS, network } from "../lib/limits";
 import { ACHIEVEMENTS, newlyUnlocked, type MatchRecord } from "./achievements";
@@ -285,7 +286,7 @@ test("shape names and letters are spelled out, and pronunciation notes are not r
   assert.equal(say("Final score: Team A 40. Team B 8."), "Final score: Team eh 40. Team B 8.");
   assert.equal(say("W) Chitin [KYE-tin]\nX) Keratin /KAIR-\nah-tin]\nY) A cell organelle forgan-ELL]"), "W. Chitin X. Keratin Y. A cell organelle");
   assert.equal(say("How is ATP used by the DOE?"), "How is A-T-P used by the D-O-E?");
-  assert.equal(say("What is x — 7 at the point (-3, —8) and/or 5 m/s?"), "What is x minus 7 at the point (negative 3, negative 8) and/or 5 meters per second?");
+  assert.equal(say("What is x — 7 at the point (-3, —8) and/or 5 m/s?"), "What is x minus 7 at the point negative 3 comma negative 8 and/or 5 meters per second?");
   assert.equal(say("Which is copper(II) [copper-two] oxide in Prophase II?"), "Which is copper two oxide in Prophase two?");
   // No question may still contain a bracketed note.
   for (const q of questions) {
@@ -294,9 +295,9 @@ test("shape names and letters are spelled out, and pronunciation notes are not r
     const words = (t: string) => t.split(/\s+/).length, notes = (q.speech.match(/\[/g) ?? []).length;
     assert.ok(words(say(q.speech)) >= words(q.speech) - 2 - 6 * notes, `${q.id}: ${say(q.speech)}`);
   }
-  assert.deepEqual([say("Z) B"), say("Z) Boron"), say("Team B 88."), say("Team B 8."), say("the 100™ term of the £ of x")], ["Z. B.", "Z. Boron", "Team B, 88.", "Team B 8.", "the 100th term of the f of x"]);
+  assert.deepEqual([say("Z) B"), say("Z) Boron"), say("Team B 88."), say("Team B 8."), say("the 100™ term of the £ of x")], ["Z. B.", "Z. Boron", "Team B, 88.", "Team B 8.", "the 1 hundredth term of the f of x"]);
   assert.match(say(questions.find((q) => q.speech.includes("[AM-on-tuns]"))!.speech), /Amonton.s laws/);
-  assert.match(say(questions.find((q) => q.speech.includes("[MAH-ree-ah]"))!.speech), /The lunar maria are primarily composed of what rock type\?/);
+  assert.match(say(questions.find((q) => q.speech.includes("[MAH-ree-ah]"))!.speech), /The lunar mariaseas are primarily composed of what rock type\?/);
 });
 
 test("powers, formulas and charges are said as a moderator would, and no scanning damage is left", () => {
@@ -306,9 +307,27 @@ test("powers, formulas and charges are said as a moderator would, and no scannin
   assert.equal(say("Fe₃O₄ and SiO₂"), "F-E 3 O 4 and S-I O 2");
   assert.equal(say("X) –½\nY) 8√3\nZ) eˣ"), "X. negative one half Y. 8 root 3 Z. e to the x");
   assert.equal(say("Simplify a⁷ times a⁵ in the years 10–20."), "Simplify eh to the seventh times eh to the fifth in the years 10–20.");
-  assert.equal(say("Z) CaO yields Ca(OH)₂; 1) Na+; 2) Cl-"), "Z. C-A O yields C-A, O H, taken twice; 1. N-A plus; 2. C-L minus");
+  assert.equal(say("Z) CaO yields Ca(OH)₂; 1) Na+; 2) Cl-"), "Z. C-eh O yields C-eh, O H, taken twice; 1. N-eh plus; 2. C-L minus");
   assert.equal(say("eˣ – 2, x² y³, Prophase I, 3²², 2HCl"), "e to the x, minus 2, x squared, y cubed, Prophase one, 3 to the 22nd, 2 H C-L");
-  assert.equal(say("Is x/3 or 1/x at (0,5) and/or 5 m/s?"), "Is x over 3 or 1 over x at (0, 5) and/or 5 meters per second?");
+  assert.equal(say("Is x/3 or 1/x at (0,5) and/or 5 m/s?"), "Is x over 3 or 1 over x at 0 comma 5 and/or 5 meters per second?");
+  assert.equal(say("Is (–2, 3) or (30,3) on f(x)?"), "Is negative 2 comma 3 or 30 comma 3 on f of x?");
+  assert.equal(say("through (2, 3) and (6,–4)"), "through 2 comma 3, and 6 comma negative 4");
+  assert.equal(say("What is 1/3 + 5/6 – 3/2?"), "What is one third plus 5 sixths minus 3 halves?");
+  assert.equal(say("Mix 2 1/4 cups."), "Mix 2 and one fourth cups.");
+  assert.equal(say("the fractions 3 1/3 and 1 1/2"), "the fractions 3 and one third, and 1 and one half");
+  assert.equal(say("What is 16/35 – 12/25?"), "What is 16 over 35 minus 12 over 25?");
+  assert.equal(say("In 79 AD, H2 and CO: the ab term, the 100th NAIs"), "In 79 A-D, H 2 and C-O: the A-B term, the 1 hundredth N-eh-I’s");
+  // words written alike but said two ways
+  assert.equal(say("What do cells use to divide?"), "What do cells useverb to divide?");
+  assert.equal(say("What is open parenthesis x + 3 close parenthesis squared?"), "What is open parenthesis x + 3 closeverb parenthesis squared?");
+  assert.deepEqual(speechify("Is it at the point (1,\n1), on a 3-4-5 triangle?"), ["Is it at the point 1 comma 1, on a 3, 4, 5 triangle?"]);
+  assert.equal(say("Is NADPH made in 4096 cells since 2019?"), "Is N-eh-D-P-H made in 4,096 cells since 2019?");
+  assert.deepEqual(speechify("Which metal?\nW) Lead\nX) Tin"), ["Which metal?", "W. Leadmetal", "X. Tin"]);
+  assert.equal(say("An increase in heat will increase it"), "An increase in heat will increaseverb it");
+  // a corrected pronunciation needs a new recording; other lines keep theirs
+  assert.equal(corrections("Meiosis, not mitosis, in chitin."), "maɪˈoʊsɪs kˈaɪtɪn");
+  assert.equal(keyOf("x", ["Correct."]), createHash("sha1").update("4|x|Correct.").digest("hex"));
+  assert.notEqual(keyOf("x", ["Meiosis."]), createHash("sha1").update("4|x|Meiosis.").digest("hex"));
   assert.equal(speechify("If Mr. Malone buys two.").length, 1);
   assert.ok(speechify("word ".repeat(37).trim() + ".").length === 1, "no stray last words");
   // The wording was checked against the DOE originals on 2026-12-25. After an intended correction, check the question again and update this.
