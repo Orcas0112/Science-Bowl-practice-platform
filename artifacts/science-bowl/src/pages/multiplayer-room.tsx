@@ -12,8 +12,8 @@ import {
   type RoomSettings,
 } from "@workspace/api-client-react";
 import { Shell } from "@/components/shell";
-import { FlairBadge, FlairTitle } from "@/components/flair";
-import { NameFrame } from "@/components/name-frame";
+import { FlairBadge } from "@/components/flair";
+import { NameFrame, NameWithTitle } from "@/components/name-frame";
 import { Btn, Chip, Field, NativeSelect, Panel, Seg } from "@/components/kit";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePlayer } from "@/lib/player";
@@ -340,12 +340,11 @@ function Members({ room, act }: { room: Room; act: Act }) {
             <span className="w-8 h-8 grid place-items-center font-display font-semibold text-xs bg-muted">{m.initials}</span>
             <FlairBadge flair={m.flair} className="w-8 h-8" />
             <div className="flex-1 min-w-0">
-              <div className="text-sm font-medium flex items-center gap-1 min-w-0">
-                <NameFrame frame={m.frame} nameStyle={m.nameStyle}>{m.nickname}</NameFrame>
-                {m.id === room.you.memberId && <span className="text-muted-foreground font-normal"> · you</span>}
+              <div className="text-sm font-medium min-w-0 max-w-64">
+                <NameWithTitle frame={m.frame} nameStyle={m.nameStyle} flair={m.flair}>{m.nickname}</NameWithTitle>
               </div>
-              <FlairTitle flair={m.flair} />
               <div className="text-[11px] font-mono text-muted-foreground">
+                {m.id === room.you.memberId ? "YOU · " : ""}
                 {m.isHost ? "HOST · " : ""}
                 {m.seat ? seatName(m.seat) : m.role}
                 {m.ready ? " · ready" : ""}

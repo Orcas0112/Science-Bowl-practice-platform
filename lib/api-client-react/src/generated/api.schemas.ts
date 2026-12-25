@@ -146,7 +146,7 @@ export interface PlayerUpdate {
   color?: string;
   pinnedAchievements?: string[];
   /**
-     * An owned name frame: an unlocked achievement's id, or row-1 to row-7; null removes it
+     * An owned name frame: an unlocked achievement's id, row-1 to row-7, or plate- and a picture frame's name; null removes it
      * @nullable
      */
   frame?: string | null;
@@ -177,7 +177,7 @@ export interface ElementCard {
 }
 
 /**
- * The frame around a player's name. Either element or row is set
+ * The frame around a player's name. One of element, row or plate is set
  */
 export interface NameFrame {
   id: string;
@@ -186,6 +186,11 @@ export interface NameFrame {
   element: number | null;
   /** @nullable */
   row: number | null;
+  /**
+     * A picture frame
+     * @nullable
+     */
+  plate: string | null;
 }
 
 export interface FlairArt {
@@ -463,6 +468,11 @@ export interface UnlockNotice {
   /** @nullable */
   art?: string | null;
   reward?: Reward | null;
+  /**
+     * The picture frame it gives
+     * @nullable
+     */
+  plate?: string | null;
 }
 
 export interface LogEntry {
@@ -617,6 +627,11 @@ export interface Achievement {
   /** @nullable */
   art: string | null;
   reward: Reward | null;
+  /**
+     * The picture frame it gives
+     * @nullable
+     */
+  plate: string | null;
 }
 
 export interface Accuracy {

@@ -11,6 +11,7 @@ import {
 } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
+import { plateName } from "@/lib/plates";
 import { element } from "@/lib/elements";
 import { Onboarding } from "@/components/onboarding";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -52,7 +53,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const notify = useCallback(
     (list: UnlockNotice[] | undefined) => {
       for (const a of list ?? []) {
-        toast({ title: "Award earned", description: `${a.title}${a.reward ? ` · You got: ${a.reward.name}` : a.card ? ` · New card: ${element(a.card.element).name}` : ""}` });
+        const gets = [a.plate && plateName(a.plate), a.reward?.name].filter(Boolean);
+        toast({ title: "Award earned", description: `${a.title}${gets.length ? ` · You got: ${gets.join(" and ")}` : a.card ? ` · New card: ${element(a.card.element).name}` : ""}` });
       }
       if (list?.length && playerId) void qc.invalidateQueries({ queryKey: getListAchievementsQueryKey(playerId) });
     },

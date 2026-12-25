@@ -2,7 +2,7 @@ import { asc, eq, or, sql, and, isNull } from "drizzle-orm";
 import { db, matchesTable, playersTable, unlocksTable } from "@workspace/db";
 import { localDay, newlyUnlocked, type Achievement, type Facts, type MatchRecord } from "./achievements";
 import { artFor } from "./art";
-import { cardOf } from "./elements";
+import { cardOf, plateOf } from "./elements";
 import { rewardOf } from "./rewards";
 import { perspective } from "./perspective";
 import type { MatchState, Unlock } from "./types";
@@ -30,7 +30,7 @@ export const states = async (playerId: string, conn: typeof db | Tx = db) => (aw
 
 /** What a player is told about an award they just earned. */
 export const notice = (a: Achievement): Unlock =>
-  ({ id: a.id, title: a.title, description: a.description, tier: a.tier, icon: a.icon, art: artFor(a.id), card: cardOf(a.id), reward: rewardOf(a.id) });
+  ({ id: a.id, title: a.title, description: a.description, tier: a.tier, icon: a.icon, art: artFor(a.id), card: cardOf(a.id), reward: rewardOf(a.id), plate: plateOf(a.id) });
 
 /** Evaluates the catalog against recorded events and stores anything new. */
 export async function award(tx: Tx, player: Player): Promise<Unlock[]> {

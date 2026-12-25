@@ -16,7 +16,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sh
 import { Skeleton } from "@/components/ui/skeleton";
 import { AchievementIcon } from "@/components/achievement-icon";
 import { FlairBadge, FlairTitle } from "@/components/flair";
-import { NameFrame } from "@/components/name-frame";
+import { NameFrame, Plate } from "@/components/name-frame";
 import { element } from "@/lib/elements";
 import { Btn } from "@/components/kit";
 import { usePlayer } from "@/lib/player";
@@ -974,15 +974,22 @@ function SeatCard({ seat, flair, frame, nameStyle, keyName, active, canBuzz, onB
       <div className="flex items-center gap-1.5">
         <span className="font-mono text-[11px] text-muted-foreground">{seat.code}</span>
         {!human && <span className="font-mono text-[9.5px] text-muted-foreground border px-1">CPU</span>}
+        {frame?.plate && <FlairBadge flair={flair} className="w-5 h-5 md:hidden xl:inline-block" />}
         {human && keyName && (
           <kbd className={cn("ml-auto font-mono text-[10px] border px-1", canBuzz && "border-foreground")}>{keyLabel(keyName)}</kbd>
         )}
       </div>
-      <div className="flex items-center gap-1.5 mt-0.5">
-        <FlairBadge flair={flair} />
-        <NameFrame frame={frame} nameStyle={nameStyle} className="text-sm font-medium">{seat.name}</NameFrame>
-      </div>
-      <FlairTitle flair={flair} />
+      {frame?.plate ? (
+        <Plate plate={frame.plate} full className="my-0.5" title={<FlairTitle flair={flair} />}>{seat.name}</Plate>
+      ) : (
+        <>
+          <div className="flex items-center gap-1.5 mt-0.5">
+            <FlairBadge flair={flair} />
+            <NameFrame frame={frame} nameStyle={nameStyle} className="text-sm font-medium">{seat.name}</NameFrame>
+          </div>
+          <FlairTitle flair={flair} className="self-start" />
+        </>
+      )}
       <div className="mt-auto font-mono text-[11px] text-muted-foreground flex gap-2">
         <span>TU {seat.tossupsCorrect}</span>
         <span>{seat.points} pts</span>

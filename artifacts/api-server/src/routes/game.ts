@@ -161,7 +161,7 @@ router.patch("/players/:playerId", async (req, res) => {
     if (body.flair !== undefined) facts.flair = body.flair ?? undefined;
     if (body.frame) {
       const mine = await tx.select({ id: unlocksTable.achievementId }).from(unlocksTable).where(eq(unlocksTable.playerId, p.id));
-      if (!ownsFrame(body.frame, mine.map((u) => u.id))) throw new HttpError(409, "Collect this card before using its frame.");
+      if (!ownsFrame(body.frame, mine.map((u) => u.id))) throw new HttpError(409, "Earn this frame before using it.");
     }
     if (body.frame !== undefined) facts.frame = body.frame ?? undefined;
     for (const [kind, key] of [["buzzer", "buzzer"], ["name", "nameStyle"]] as const) {

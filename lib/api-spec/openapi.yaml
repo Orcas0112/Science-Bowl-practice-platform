@@ -1296,7 +1296,7 @@
        "string",
        "null"
       ],
-      "description": "An owned name frame: an unlocked achievement's id, or row-1 to row-7; null removes it"
+      "description": "An owned name frame: an unlocked achievement's id, row-1 to row-7, or plate- and a picture frame's name; null removes it"
      },
      "flair": {
       "type": [
@@ -1341,7 +1341,7 @@
    },
    "NameFrame": {
     "type": "object",
-    "description": "The frame around a player's name. Either element or row is set",
+    "description": "The frame around a player's name. One of element, row or plate is set",
     "properties": {
      "id": {
       "type": "string"
@@ -1360,13 +1360,21 @@
        "integer",
        "null"
       ]
+     },
+     "plate": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "A picture frame"
      }
     },
     "required": [
      "id",
      "tier",
      "element",
-     "row"
+     "row",
+     "plate"
     ]
    },
    "FlairArt": {
@@ -1898,6 +1906,13 @@
         "type": "null"
        }
       ]
+     },
+     "plate": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The picture frame it gives"
      }
     },
     "required": [
@@ -2305,6 +2320,13 @@
         "type": "null"
        }
       ]
+     },
+     "plate": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The picture frame it gives"
      }
     },
     "required": [
@@ -2325,7 +2347,8 @@
      "rarityPercent",
      "unavailableReason",
      "art",
-     "reward"
+     "reward",
+     "plate"
     ]
    },
    "Accuracy": {
