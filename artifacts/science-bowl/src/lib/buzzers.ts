@@ -44,9 +44,9 @@ const SOUNDS: Record<string, (c: AudioContext, out: AudioNode, t: number) => voi
   bell: (c, o, t) => [880, 1760, 2640].forEach((from, i) => tone(c, o, t, { from, for: 0.7 - i * 0.15, gain: 0.4 / (i + 1) })),
   boing: (c, o, t) => [0, 0.13, 0.24].forEach((at, i) => tone(c, o, t, { from: 180, to: 520 - i * 90, at, for: 0.14, type: "triangle", gain: 0.6 - i * 0.12 })),
   drum: (c, o, t) => [0, 0.12, 0.24].forEach((at) => { tone(c, o, t, { from: 190, to: 55, at, for: 0.2, gain: 0.9 }); noise(c, o, t + at, 0.05, 2500, 400, 0.3); }),
-  fanfare: (c, o, t) => [523, 659, 784, 1047].forEach((from, i) => tone(c, o, t, { from, at: i * 0.1, for: i === 3 ? 0.4 : 0.13, type: "square", gain: 0.2 })),
-  laser: (c, o, t) => [0, 0.13].forEach((at) => tone(c, o, t, { from: 1900, to: 160, at, for: 0.2, type: "sawtooth", gain: 0.25 })),
-  rocket: (c, o, t) => { noise(c, o, t, 0.7, 300, 5000, 0.6); tone(c, o, t, { from: 90, to: 900, for: 0.7, type: "sawtooth", gain: 0.15 }); },
+  fanfare: (c, o, t) => [523, 659, 784, 1047].forEach((from, i) => tone(c, o, t, { from, at: i * 0.1, for: i === 3 ? 0.4 : 0.13, type: "square", gain: 0.35 })),
+  laser: (c, o, t) => [0, 0.13].forEach((at) => tone(c, o, t, { from: 1900, to: 160, at, for: 0.2, type: "sawtooth", gain: 0.4 })),
+  rocket: (c, o, t) => { noise(c, o, t, 0.7, 300, 5000, 1); tone(c, o, t, { from: 90, to: 900, for: 0.7, type: "sawtooth", gain: 0.35 }); },
   thunder: (c, o, t) => { noise(c, o, t, 0.12, 7000, 1500, 0.7); noise(c, o, t + 0.06, 0.8, 700, 70, 1); },
   duck: (c, o, t) => [0, 0.17].forEach((at) => tone(c, o, t, { from: 420, to: 260, at, for: 0.14, type: "sawtooth", gain: 0.35 })),
 };

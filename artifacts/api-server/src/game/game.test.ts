@@ -343,6 +343,9 @@ test("daily challenge: points, streaks and awards", () => {
   const all = DAILY_POINTS.map((_, i) => event({ kind: "tossup", seat: "A-C", correct: true, tossIndex: i }));
   assert.equal(dailyScore(all), 1000);
   assert.equal(dailyScore([...all.slice(0, 1), event({ kind: "tossup", seat: "A-C", correct: false, tossIndex: 9 })]), 50);
+  const queue = buildQueue({ ...config, mode: "daily" }, { seen: new Set(), missed: new Set(), answered: new Set() }, "daily-2027-01-02", DAILY_POINTS.length);
+  assert.equal(queue.length, DAILY_POINTS.length);
+  assert.ok(queue.every(([toss, bonus]) => toss && !bonus), "ten toss-ups, no bonuses");
   assert.deepEqual(streaks([], "2027-01-02"), { best: 0, current: 0 });
   assert.deepEqual(streaks(["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-01"], "2027-01-02"), { best: 3, current: 3 });
   assert.deepEqual(streaks(["2026-12-28", "2026-12-29", "2026-12-31"], "2027-01-02"), { best: 2, current: 0 });

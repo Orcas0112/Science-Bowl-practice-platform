@@ -1032,7 +1032,7 @@ function Finished({ s }: { s: MatchState }) {
   const daily = s.config.mode === "daily";
   return (
     <div className="min-h-[100dvh] max-w-4xl mx-auto px-4 py-10">
-      <div className="label-caps">Final</div>
+      {!daily && <div className="label-caps">Final</div>}
       <h1 className={cn("text-3xl font-semibold", daily ? "sr-only" : "mb-6")} data-testid="text-winner">
         {winnerName ? `${winnerName} wins` : s.winner === "tie" || !s.winner ? "Match complete" : s.winner}
       </h1>
@@ -1052,7 +1052,7 @@ function Finished({ s }: { s: MatchState }) {
           </div>
         ))}
       </div>
-      <div className="grid md:grid-cols-2 gap-6 mb-8">
+      <div className={cn("grid md:grid-cols-2 gap-6 mb-8", daily && "hidden")}>
         <div className="border">
           <div className="label-caps px-4 h-9 flex items-center border-b">Players</div>
           <table className="w-full text-sm">

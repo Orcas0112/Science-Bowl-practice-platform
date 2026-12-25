@@ -65,7 +65,7 @@ export function buildQueue(config: MatchConfig, history: History, seed: string, 
 
   return picked.map((q) => {
     if (primary === "bonus") return [null, q.id];
-    if (c.mode === "tossups") return [q.id, null];
+    if (c.mode === "tossups" || daily) return [q.id, null];
     const pair = q.pairId ? byId.get(q.pairId) : undefined;
     const usable = pair && pair.subject === q.subject && !pair.skipScoring && (!c.formats?.length || c.mode !== "custom" || c.formats.includes(pair.format));
     return [q.id, usable ? pair.id : null];

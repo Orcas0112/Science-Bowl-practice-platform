@@ -47,11 +47,11 @@ export function Unlocks({ list }: { list: UnlockNotice[] }) {
   if (!list.length) return null;
   return (
     <div className="border-t pt-3 grid gap-4 text-left">
-      {list.map((a) => {
+      {[...list].sort((x, y) => Number(!!y.reward) - Number(!!x.reward)).map((a) => {
         const worn = player.flair?.id === a.id;
         return (
           <div key={a.id} className="flex gap-3" data-testid={`notice-achievement-${a.id}`}>
-            <AchievementIcon icon={a.icon} tier={a.tier} art={a.art} category={a.reward ? "milestone" : undefined} className="w-12 h-12" />
+            <AchievementIcon icon={a.icon} tier={a.tier} art={a.art} category={a.card ? undefined : "milestone"} className="w-12 h-12" />
             <div className="min-w-0 grid gap-1.5 justify-items-start">
               <div>
                 <div className="text-sm font-medium">

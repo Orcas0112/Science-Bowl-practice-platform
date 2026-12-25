@@ -61,9 +61,9 @@ export function DailyResult({ page = false }: { page?: boolean }) {
           <span className="font-display text-6xl font-bold tabular-nums" data-testid="text-daily-score">{score.toLocaleString("en-US")}</span>
           <span className="font-display text-2xl text-muted-foreground"> / 1,000</span>
         </div>
-        <ol className="flex flex-wrap gap-1.5" aria-label={`${d.correct} of ${d.questionCount} correct`}>
+        <ol className="flex flex-wrap gap-1 sm:gap-1.5" aria-label={`${d.correct} of ${d.questionCount} correct`}>
           {(d.results ?? []).map((ok, i) => (
-            <li key={i} title={`Question ${i + 1}: ${ok ? "right" : "missed"}`} className={cn("w-7 h-7 grid place-items-center text-sm font-bold rounded-sm text-white", ok ? "bg-[#2e7d32]" : "bg-[#b3423a]")}>
+            <li key={i} title={`Question ${i + 1}: ${ok ? "right" : "missed"}`} className={cn("w-6 h-6 sm:w-7 sm:h-7 grid place-items-center text-sm font-bold rounded-sm text-white", ok ? "bg-[#2e7d32]" : "bg-[#b3423a]")}>
               <span aria-hidden>{ok ? "✓" : "✕"}</span>
               <span className="sr-only">{ok ? "right" : "missed"}</span>
             </li>
