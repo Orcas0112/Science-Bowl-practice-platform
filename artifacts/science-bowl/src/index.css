@@ -459,12 +459,15 @@
 @keyframes sb-in { from { opacity: 0; transform: translateY(4px) } to { opacity: 1; transform: none } }
 .sb-in { animation: sb-in .18s ease-out both; }
 /* Unlocked Epic and Legendary medals */
-.tier-epic { filter: drop-shadow(0 0 3px rgb(139 92 246 / .75)); }
-.tier-legendary { filter: drop-shadow(0 0 4px rgb(234 179 8 / .85)); }
+.tier-epic { filter: drop-shadow(0 0 5px rgb(139 92 246 / .8)); }
+.tier-legendary { filter: drop-shadow(0 0 7px rgb(245 158 11 / .95)); }
+@keyframes tier-rays { to { transform: rotate(90deg) } }
+.tier-rays { transform-origin: 256px 256px; animation: tier-rays 8s ease-in-out; }
 @keyframes tier-shine { 0%, 55% { transform: skewX(-18deg) translateX(0) } 90%, 100% { transform: skewX(-18deg) translateX(1000px) } }
 .tier-shine { transform: skewX(-18deg); animation: tier-shine 4s ease-in-out 2; }
-:hover > .tier-legendary .tier-shine, .tier-legendary:hover .tier-shine { animation-iteration-count: infinite; }
-@media (prefers-reduced-motion: reduce) { .sb-pulse, .sb-in, .tier-shine { animation: none; } }
+:hover > :is(.tier-epic, .tier-legendary) .tier-shine, :is(.tier-epic, .tier-legendary):hover .tier-shine { animation-iteration-count: infinite; }
+:hover > .tier-legendary .tier-rays, .tier-legendary:hover .tier-rays { animation: tier-rays 8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .sb-pulse, .sb-in, .tier-shine, .tier-rays { animation: none; } }
 /* Name frames: --f is the element's color. Rarer frames are fancier. */
 .name-frame { --in: color-mix(in srgb, var(--f) 10%, hsl(var(--card))); display: inline-flex; min-width: 0; max-width: 100%; padding: 1px 7px; border: 1.5px solid var(--f); border-radius: 3px; background: hsl(var(--card)); color: hsl(var(--card-foreground)); }
 .frame-uncommon { border-width: 3px; border-style: double; background: var(--in); }
