@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { BadgeCheck, Lock, Pin, PinOff, Search } from "lucide-react";
+import { BadgeCheck, Lock, Pin, PinOff, Search, Volume2 } from "lucide-react";
 import { format, parseISO } from "date-fns";
 import { Link } from "wouter";
 import { useQueryClient } from "@tanstack/react-query";
@@ -12,6 +12,9 @@ import {
 } from "@workspace/api-client-react";
 import { PageHeader } from "@/components/shell";
 import { AchievementIcon, palette, tierRank, TIER_ORDER } from "@/components/achievement-icon";
+import { FlairBadge } from "@/components/flair";
+import { NameFrame } from "@/components/name-frame";
+import { RewardButton, RewardLabel } from "@/components/rewards";
 import { Btn, Empty, ErrorRow, Meter, Panel, Seg } from "@/components/kit";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -20,8 +23,8 @@ import { usePlayer } from "@/lib/player";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
-const CATS = ["skill", "mastery", "team", "exploration", "legendary", "hidden"] as const;
-type Filter = "all" | "unlocked" | "locked" | "hidden";
+const CATS = ["milestone", "skill", "mastery", "team", "exploration", "legendary", "hidden"] as const;
+type Filter = "all" | "unlocked" | "locked";
 
 const date = (s: string) => {
   try {
@@ -31,8 +34,12 @@ const date = (s: string) => {
   }
 };
 const isUnknown = (a: Achievement) => a.hidden && !a.unlocked;
-const titleOf = (a: Achievement) => (isUnknown(a) ? "Unknown" : a.title ?? "Untitled");
-const rarityText = (a: Achievement) => (a.rarityPercent != null ? `${a.rarityPercent.toFixed(1)}% of players` : "rarity not yet available");
+const titleOf = (a: Achievement) => (isUnknown(a) ? "Secret award" : a.title ?? "Untitled");
+const rarityText = (a: Achievement) => (a.rarityPercent != null ? `${a.rarityPercent.toFixed(1)}% of players have it` : null);
+/** Earned first, then the easiest and closest; awards nobody can earn yet go last. */
+const share = (a: Achievement) => (a.progress != null && a.target ? a.progress / a.target : 0);
+const easyFirst = (x: Achievement, y: Achievement) =>
+  Number(!!x.unavailableReason) - Number(!!y.unavailableReason) || Number(y.unlocked) - Number(x.unlocked) || tierRank(x.tier) - tierRank(y.tier) || share(y) - share(x);
 const tierLabel = (t: string) => t.charAt(0).toUpperCase() + t.slice(1).toLowerCase();
 
 function Medal({ a, className }: { a: Achievement; className?: string }) {
@@ -99,13 +106,20 @@ export default function AchievementsPage() {
     return (
       <div className="max-w-7xl mx-auto px-4 py-8">
         <Panel>
-          <ErrorRow onRetry={() => list.refetch()} what="achievements" />
+          <ErrorRow onRetry={() => list.refetch()} what="awards" />
         </Panel>
       </div>
     );
 
-  const completion = all.length ? unlocked.length / all.length : 0;
   const byId = new Map(all.map((a) => [a.id, a]));
+  // The closest awards the player has started; a newcomer sees the first ones instead.
+  const next = all
+    .filter((a) => !a.unlocked && !a.hidden && !a.unavailableReason)
+    .sort((x, y) => share(y) - share(x) || Number(y.category === "milestone") - Number(x.category === "milestone") || tierRank(x.tier) - tierRank(y.tier))
+    .slice(0, 3);
+  const rewards = all.filter((a) => a.reward);
+  const secrets = all.filter((a) => a.hidden);
+  const secretsFound = secrets.filter((a) => a.unlocked).length;
   const open = openId ? byId.get(openId) ?? null : null;
   const tiers = TIER_ORDER.filter((t) => all.some((a) => a.tier.toLowerCase() === t));
 
@@ -114,7 +128,6 @@ export default function AchievementsPage() {
     if (tier !== "all" && a.tier.toLowerCase() !== tier) return false;
     if (filter === "unlocked" && !a.unlocked) return false;
     if (filter === "locked" && a.unlocked) return false;
-    if (filter === "hidden" && !a.hidden) return false;
     if (q) {
       const t = `${isUnknown(a) ? "" : `${a.title ?? ""} ${a.description ?? ""}`} ${a.hint ?? ""} ${a.tier}`.toLowerCase();
       if (!t.includes(q.toLowerCase())) return false;
@@ -123,21 +136,67 @@ export default function AchievementsPage() {
   });
   const groups = CATS.map((c) => ({
     c,
-    items: shown.filter((a) => a.category === c).sort((x, y) => tierRank(y.tier) - tierRank(x.tier) || Number(y.unlocked) - Number(x.unlocked)),
+    items: shown.filter((a) => a.category === c).sort(easyFirst),
   })).filter((g) => g.items.length);
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
-      <PageHeader title="Achievements" meta={`${unlocked.length} of ${all.length} unlocked`}>
-        <div className="w-56">
-          <div className="flex justify-between font-mono text-xs mb-1">
-            <span>Completion</span>
-            <span data-testid="text-completion">{(completion * 100).toFixed(1)}%</span>
-          </div>
-          <Meter value={completion} />
-          <Link href="/collection" className="inline-block mt-2 text-sm underline underline-offset-4" data-testid="link-collection">See your cards and frames</Link>
+      <PageHeader title="Awards" meta={`${unlocked.length} of ${all.length} earned`}>
+        <div>
+          <Link href="/collection" className="inline-block text-sm underline underline-offset-4" data-testid="link-collection">See your cards and frames</Link>
         </div>
       </PageHeader>
+
+      <section className="mb-6" data-testid="section-next">
+        <h2 className="font-display text-xl font-semibold mb-3">Almost there</h2>
+        <div className="grid md:grid-cols-3 gap-3">
+          {next.map((a) => (
+            <button key={a.id} onClick={() => setOpenId(a.id)} className="border bg-card p-4 flex items-center gap-4 text-left hover:bg-muted/40" data-testid={`button-next-${a.id}`}>
+              <AchievementIcon tier={a.tier} art={a.art} category={a.category} className="w-16 h-16" />
+              <span className="min-w-0 flex-1 grid gap-1">
+                <span className="text-sm font-semibold">{a.title}</span>
+                <span className="text-xs text-muted-foreground">{a.description}</span>
+                {a.progress != null && a.target && (
+                  <span className="flex items-center gap-2">
+                    <Meter value={share(a)} className="flex-1 h-2" />
+                    <span className="font-mono text-[11px]">{a.progress}/{a.target}</span>
+                  </span>
+                )}
+                {a.reward && <span className="text-xs inline-flex items-center gap-1.5">You get: <RewardLabel reward={a.reward} /></span>}
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="border bg-card mb-6 p-5" data-testid="section-rewards">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+          <h2 className="font-display text-xl font-semibold">Your rewards</h2>
+          <span className="font-mono text-xs text-muted-foreground">{rewards.filter((a) => a.unlocked).length} of {rewards.length}</span>
+        </div>
+        <p className="text-sm text-muted-foreground mb-4">
+          Friends in a room hear your buzzer and see your name color. Right now you look like this:{" "}
+          <NameFrame frame={player.frame} nameStyle={player.nameStyle} className="font-semibold align-middle">{player.nickname}</NameFrame>
+          <FlairBadge flair={player.flair} className="align-middle ml-1" />
+        </p>
+        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
+          {[...rewards].sort((x, y) => Number(y.unlocked) - Number(x.unlocked)).map((a) => (
+            <li key={a.id} className={cn("border px-3 py-2 min-h-14 flex items-center gap-3 text-sm", !a.unlocked && "bg-background")} data-testid={`reward-${a.reward!.id}`}>
+              {a.unlocked ? (
+                <>
+                  <span className="flex-1 min-w-0 truncate">{a.reward!.kind === "name" ? <NameFrame nameStyle={a.reward!.id} className="font-semibold">{player.nickname}</NameFrame> : <Volume2 className="w-4 h-4" />}</span>
+                  <RewardButton reward={a.reward!} />
+                </>
+              ) : (
+                <button onClick={() => setOpenId(a.id)} className="flex-1 min-w-0 text-left hover:underline underline-offset-4">
+                  <span className="flex items-center gap-1.5"><Lock className="w-3 h-3 shrink-0 text-muted-foreground" />{a.reward!.name}</span>
+                  <span className="block text-xs text-muted-foreground">{a.description}</span>
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {/* Cabinet: pinned shelf + category ledger */}
       <section className="border bg-card mb-6 grid lg:grid-cols-[1fr_300px]">
@@ -168,7 +227,7 @@ export default function AchievementsPage() {
           </div>
           {recent.length > 0 && (
             <div className="mt-5 pt-4 border-t">
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground mb-2">Recently unlocked</h3>
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground mb-2">Recently earned</h3>
               <ul className="flex flex-wrap gap-x-5 gap-y-2">
                 {recent.map((a) => (
                   <li key={a.id}>
@@ -222,7 +281,7 @@ export default function AchievementsPage() {
             data-testid="input-achievement-search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search"
+            placeholder="Search" aria-label="Search awards"
             className="h-8 pl-8 pr-2 w-52 bg-card border border-input rounded-sm text-[13px]"
           />
         </div>
@@ -232,9 +291,8 @@ export default function AchievementsPage() {
           onChange={(v) => setFilter(v as Filter)}
           options={[
             { value: "all", label: "All" },
-            { value: "unlocked", label: "Unlocked" },
-            { value: "locked", label: "Locked" },
-            { value: "hidden", label: "Hidden" },
+            { value: "unlocked", label: "Earned" },
+            { value: "locked", label: "To earn" },
           ]}
         />
         <select data-testid="select-category" value={cat} onChange={(e) => setCat(e.target.value)} className="h-8 px-2 bg-card border border-input rounded-sm text-[13px]">
@@ -258,7 +316,7 @@ export default function AchievementsPage() {
 
       {groups.length === 0 ? (
         <div className="border">
-          <Empty title="No achievements match.">Clear the search or pick another filter.</Empty>
+          <Empty title="No awards match.">Clear the search or pick another filter.</Empty>
         </div>
       ) : (
         <div className="space-y-8">
@@ -272,6 +330,7 @@ export default function AchievementsPage() {
                   <span className="flex-1 border-t" />
                   <span className="font-mono text-[11px] text-muted-foreground">{items.length}</span>
                 </div>
+                {c === "hidden" && <p className="text-sm text-muted-foreground mb-3">You have found {secretsFound} of {secrets.length}. What each one needs is a surprise until you earn it.</p>}
                 <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-px bg-border border">
                   {items.map((a) => (
                     <Plate key={a.id} a={a} pinned={pinned.includes(a.id)} onOpen={() => setOpenId(a.id)} />
@@ -325,7 +384,7 @@ function Plate({ a, pinned, onOpen }: { a: Achievement; pinned: boolean; onOpen:
           {!a.unlocked && <Lock className="inline w-3 h-3 mr-1 -mt-0.5" />}
           {titleOf(a)}
         </div>
-        {big && <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{isUnknown(a) ? (a.hint ? `Hint: ${a.hint}` : "Hidden achievement") : a.description}</p>}
+        {big && <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{isUnknown(a) ? (a.hint ? `Hint: ${a.hint}` : "A surprise") : a.description}</p>}
         {a.unavailableReason && <div className="font-mono text-[10px] text-muted-foreground mt-1">Not yet available</div>}
         {progress != null && !a.unlocked && !a.unavailableReason && (
           <div className="flex items-center gap-1.5 mt-1.5">
@@ -335,7 +394,8 @@ function Plate({ a, pinned, onOpen }: { a: Achievement; pinned: boolean; onOpen:
             </span>
           </div>
         )}
-        <div className="font-mono text-[10px] text-muted-foreground mt-1">{rarityText(a)}</div>
+        {a.reward && <div className="text-[11px] mt-1 truncate">Gives: {a.reward.name}</div>}
+        {rarityText(a) && <div className="font-mono text-[10px] text-muted-foreground mt-1">{rarityText(a)}</div>}
       </div>
     </button>
   );
@@ -355,7 +415,7 @@ function Detail({ a, pinned, onPin, pinBusy, worn, onWear }: { a: Achievement; p
           {p.label} · {a.tier}
         </div>
         <DialogTitle className="font-display text-2xl mt-1">{titleOf(a)}</DialogTitle>
-        <DialogDescription className="text-sm mt-2">{unknown ? (a.hint ? `Hint: ${a.hint}` : "A hidden achievement. Its requirement is revealed when you earn it.") : a.description}</DialogDescription>
+        <DialogDescription className="text-sm mt-2">{unknown ? (a.hint ? `Hint: ${a.hint}` : "A secret award. What it needs is shown when you earn it.") : a.description}</DialogDescription>
         {a.unavailableReason && (
           <div className="mt-3 border px-3 py-2 text-xs">
             <span className="font-medium">Not yet available.</span> <span className="text-muted-foreground">{a.unavailableReason}</span>
@@ -363,7 +423,7 @@ function Detail({ a, pinned, onPin, pinBusy, worn, onWear }: { a: Achievement; p
         )}
         <dl className="mt-4 grid grid-cols-2 gap-y-2 text-[12.5px] border-t pt-4">
           <dt className="text-muted-foreground">Status</dt>
-          <dd data-testid="text-detail-status">{a.unlocked ? (a.unlockedAt ? `Unlocked ${date(a.unlockedAt)}` : "Unlocked") : "Locked"}</dd>
+          <dd data-testid="text-detail-status">{a.unlocked ? (a.unlockedAt ? `Earned ${date(a.unlockedAt)}` : "Earned") : "Not yet"}</dd>
           {progress != null && (
             <>
               <dt className="text-muted-foreground">Progress</dt>
@@ -381,12 +441,21 @@ function Detail({ a, pinned, onPin, pinBusy, worn, onWear }: { a: Achievement; p
               <dd><Link href={`/collection?element=${a.card.element}`} className="underline underline-offset-4" data-testid="link-card">{element(a.card.element).name} card and frame</Link></dd>
             </>
           )}
-          <dt className="text-muted-foreground">Rarity</dt>
-          <dd className="font-mono text-[12px]">{rarityText(a)}</dd>
-          <dt className="text-muted-foreground">Times earned</dt>
-          <dd className="font-mono text-[12px]">{a.timesEarned}</dd>
+          {a.reward && (
+            <>
+              <dt className="text-muted-foreground">Gives</dt>
+              <dd className="min-w-0"><RewardLabel reward={a.reward} /></dd>
+            </>
+          )}
+          {rarityText(a) && (
+            <>
+              <dt className="text-muted-foreground">Rarity</dt>
+              <dd className="font-mono text-[12px]">{rarityText(a)}</dd>
+            </>
+          )}
         </dl>
         <div className="mt-auto pt-5 flex flex-wrap gap-2">
+          {a.unlocked && a.reward && <RewardButton reward={a.reward} />}
           {a.unlocked && (
             <Btn variant={worn ? "line" : "solid"} onClick={onWear} disabled={pinBusy} data-testid={`button-flair-${a.id}`}>
               <BadgeCheck className="w-4 h-4" /> {worn ? "Stop showing by my name" : "Show by my name"}
@@ -397,7 +466,7 @@ function Detail({ a, pinned, onPin, pinBusy, worn, onWear }: { a: Achievement; p
               {pinned ? <PinOff className="w-4 h-4" /> : <Pin className="w-4 h-4" />} {pinned ? "Remove from display case" : "Pin to display case"}
             </Btn>
           ) : (
-            <span className="text-xs text-muted-foreground">Unlock it to show it by your name.</span>
+            <span className="text-xs text-muted-foreground">Earn it to show it by your name.</span>
           )}
         </div>
       </div>

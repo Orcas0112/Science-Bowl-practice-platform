@@ -157,7 +157,9 @@ export const CreatePlayerResponse = zod.object({
   "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
 }).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
   "level": zod.int(),
-  "xp": zod.int()
+  "xp": zod.int(),
+  "buzzer": zod.string().nullable(),
+  "nameStyle": zod.string().nullable()
 })
 
 
@@ -188,7 +190,9 @@ export const GetPlayerResponse = zod.object({
   "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
 }).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
   "level": zod.int(),
-  "xp": zod.int()
+  "xp": zod.int(),
+  "buzzer": zod.string().nullable(),
+  "nameStyle": zod.string().nullable()
 })
 
 
@@ -213,7 +217,9 @@ export const UpdatePlayerBody = zod.object({
   "color": zod.string().optional(),
   "pinnedAchievements": zod.array(zod.string()).optional(),
   "frame": zod.string().nullish().describe('An owned name frame: an unlocked achievement\'s id, or row-1 to row-7; null removes it'),
-  "flair": zod.string().nullish().describe('Id of an unlocked achievement to show beside the name; null removes it')
+  "flair": zod.string().nullish().describe('Id of an unlocked achievement to show beside the name; null removes it'),
+  "buzzer": zod.string().nullish().describe('Buzzer sound from an earned reward; null removes it'),
+  "nameStyle": zod.string().nullish().describe('Name color from an earned reward; null removes it')
 })
 
 export const UpdatePlayerResponse = zod.object({
@@ -236,7 +242,9 @@ export const UpdatePlayerResponse = zod.object({
   "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
 }).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
   "level": zod.int(),
-  "xp": zod.int()
+  "xp": zod.int(),
+  "buzzer": zod.string().nullable(),
+  "nameStyle": zod.string().nullable()
 })
 
 
@@ -316,7 +324,7 @@ export const ListAchievementsParams = zod.object({
 
 export const ListAchievementsResponseItem = zod.object({
   "id": zod.string(),
-  "category": zod.enum(['hidden', 'skill', 'mastery', 'team', 'exploration', 'legendary']),
+  "category": zod.enum(['hidden', 'skill', 'mastery', 'team', 'exploration', 'legendary', 'milestone']),
   "hidden": zod.boolean(),
   "unlocked": zod.boolean(),
   "title": zod.string().nullable(),
@@ -334,7 +342,12 @@ export const ListAchievementsResponseItem = zod.object({
   "timesEarned": zod.int(),
   "rarityPercent": zod.number().nullable(),
   "unavailableReason": zod.string().nullable(),
-  "art": zod.string().nullable()
+  "art": zod.string().nullable(),
+  "reward": zod.union([zod.object({
+  "kind": zod.enum(['buzzer', 'name']),
+  "id": zod.string(),
+  "name": zod.string()
+}).describe('Something a milestone lets a player use'),zod.null()])
 })
 export const ListAchievementsResponse = zod.array(ListAchievementsResponseItem)
 
@@ -363,7 +376,12 @@ export const RecordProfileEventResponse = zod.object({
   "element": zod.int().describe('Atomic number'),
   "special": zod.boolean()
 }).describe('The element card an achievement gives'),zod.null()]).optional(),
-  "art": zod.string().nullish()
+  "art": zod.string().nullish(),
+  "reward": zod.union([zod.object({
+  "kind": zod.enum(['buzzer', 'name']),
+  "id": zod.string(),
+  "name": zod.string()
+}).describe('Something a milestone lets a player use'),zod.null()]).optional()
 }))
 })
 
@@ -379,7 +397,7 @@ export const GetDailyResponse = zod.object({
   "date": zod.string(),
   "questionCount": zod.int(),
   "completed": zod.boolean(),
-  "score": zod.int().nullable(),
+  "score": zod.int().nullable().describe('Out of 1,000'),
   "correct": zod.int().nullable(),
   "history": zod.array(zod.object({
   "id": zod.string(),
@@ -389,7 +407,14 @@ export const GetDailyResponse = zod.object({
   "scoreB": zod.int(),
   "result": zod.string(),
   "finished": zod.boolean()
-}))
+})),
+  "results": zod.array(zod.boolean()).nullable().describe('Right or wrong for each question, once finished'),
+  "streak": zod.int(),
+  "bestStreak": zod.int(),
+  "friends": zod.array(zod.object({
+  "nickname": zod.string(),
+  "score": zod.int()
+})).describe('Today\'s scores of people this player has shared a room with')
 })
 
 
@@ -532,7 +557,12 @@ export const CreateMatchResponse = zod.object({
   "element": zod.int().describe('Atomic number'),
   "special": zod.boolean()
 }).describe('The element card an achievement gives'),zod.null()]).optional(),
-  "art": zod.string().nullish()
+  "art": zod.string().nullish(),
+  "reward": zod.union([zod.object({
+  "kind": zod.enum(['buzzer', 'name']),
+  "id": zod.string(),
+  "name": zod.string()
+}).describe('Something a milestone lets a player use'),zod.null()]).optional()
 })),
   "moments": zod.array(zod.object({
   "title": zod.string(),
@@ -655,7 +685,12 @@ export const GetMatchResponse = zod.object({
   "element": zod.int().describe('Atomic number'),
   "special": zod.boolean()
 }).describe('The element card an achievement gives'),zod.null()]).optional(),
-  "art": zod.string().nullish()
+  "art": zod.string().nullish(),
+  "reward": zod.union([zod.object({
+  "kind": zod.enum(['buzzer', 'name']),
+  "id": zod.string(),
+  "name": zod.string()
+}).describe('Something a milestone lets a player use'),zod.null()]).optional()
 })),
   "moments": zod.array(zod.object({
   "title": zod.string(),
@@ -790,7 +825,12 @@ export const MatchActionResponse = zod.object({
   "element": zod.int().describe('Atomic number'),
   "special": zod.boolean()
 }).describe('The element card an achievement gives'),zod.null()]).optional(),
-  "art": zod.string().nullish()
+  "art": zod.string().nullish(),
+  "reward": zod.union([zod.object({
+  "kind": zod.enum(['buzzer', 'name']),
+  "id": zod.string(),
+  "name": zod.string()
+}).describe('Something a milestone lets a player use'),zod.null()]).optional()
 })),
   "moments": zod.array(zod.object({
   "title": zod.string(),
@@ -909,7 +949,9 @@ export const CreateRoomResponse = zod.object({
   "tier": zod.string(),
   "category": zod.string(),
   "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
-}).describe('The unlocked achievement a player shows beside their name'),zod.null()])
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
+  "buzzer": zod.string().nullable(),
+  "nameStyle": zod.string().nullable()
 })),
   "match": zod.union([zod.object({
   "id": zod.string(),
@@ -1007,7 +1049,12 @@ export const CreateRoomResponse = zod.object({
   "element": zod.int().describe('Atomic number'),
   "special": zod.boolean()
 }).describe('The element card an achievement gives'),zod.null()]).optional(),
-  "art": zod.string().nullish()
+  "art": zod.string().nullish(),
+  "reward": zod.union([zod.object({
+  "kind": zod.enum(['buzzer', 'name']),
+  "id": zod.string(),
+  "name": zod.string()
+}).describe('Something a milestone lets a player use'),zod.null()]).optional()
 })),
   "moments": zod.array(zod.object({
   "title": zod.string(),
@@ -1109,7 +1156,9 @@ export const JoinRoomResponse = zod.object({
   "tier": zod.string(),
   "category": zod.string(),
   "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
-}).describe('The unlocked achievement a player shows beside their name'),zod.null()])
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
+  "buzzer": zod.string().nullable(),
+  "nameStyle": zod.string().nullable()
 })),
   "match": zod.union([zod.object({
   "id": zod.string(),
@@ -1207,7 +1256,12 @@ export const JoinRoomResponse = zod.object({
   "element": zod.int().describe('Atomic number'),
   "special": zod.boolean()
 }).describe('The element card an achievement gives'),zod.null()]).optional(),
-  "art": zod.string().nullish()
+  "art": zod.string().nullish(),
+  "reward": zod.union([zod.object({
+  "kind": zod.enum(['buzzer', 'name']),
+  "id": zod.string(),
+  "name": zod.string()
+}).describe('Something a milestone lets a player use'),zod.null()]).optional()
 })),
   "moments": zod.array(zod.object({
   "title": zod.string(),
@@ -1342,7 +1396,9 @@ export const RoomActionResponse = zod.object({
   "tier": zod.string(),
   "category": zod.string(),
   "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
-}).describe('The unlocked achievement a player shows beside their name'),zod.null()])
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
+  "buzzer": zod.string().nullable(),
+  "nameStyle": zod.string().nullable()
 })),
   "match": zod.union([zod.object({
   "id": zod.string(),
@@ -1440,7 +1496,12 @@ export const RoomActionResponse = zod.object({
   "element": zod.int().describe('Atomic number'),
   "special": zod.boolean()
 }).describe('The element card an achievement gives'),zod.null()]).optional(),
-  "art": zod.string().nullish()
+  "art": zod.string().nullish(),
+  "reward": zod.union([zod.object({
+  "kind": zod.enum(['buzzer', 'name']),
+  "id": zod.string(),
+  "name": zod.string()
+}).describe('Something a milestone lets a player use'),zod.null()]).optional()
 })),
   "moments": zod.array(zod.object({
   "title": zod.string(),
@@ -1542,7 +1603,9 @@ export const SyncRoomResponse = zod.object({
   "tier": zod.string(),
   "category": zod.string(),
   "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
-}).describe('The unlocked achievement a player shows beside their name'),zod.null()])
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
+  "buzzer": zod.string().nullable(),
+  "nameStyle": zod.string().nullable()
 })),
   "match": zod.union([zod.object({
   "id": zod.string(),
@@ -1640,7 +1703,12 @@ export const SyncRoomResponse = zod.object({
   "element": zod.int().describe('Atomic number'),
   "special": zod.boolean()
 }).describe('The element card an achievement gives'),zod.null()]).optional(),
-  "art": zod.string().nullish()
+  "art": zod.string().nullish(),
+  "reward": zod.union([zod.object({
+  "kind": zod.enum(['buzzer', 'name']),
+  "id": zod.string(),
+  "name": zod.string()
+}).describe('Something a milestone lets a player use'),zod.null()]).optional()
 })),
   "moments": zod.array(zod.object({
   "title": zod.string(),

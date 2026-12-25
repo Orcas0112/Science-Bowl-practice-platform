@@ -19,6 +19,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { usePlayer } from "@/lib/player";
 import { SEAT_CODES } from "@/lib/prefs";
 import { playClip, stopSpeech, unlockAudio, withVoice } from "@/lib/speech";
+import { playBuzzer } from "@/lib/buzzers";
+import { Unlocks } from "@/components/rewards";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { apiErrorMessage } from "@/pages/multiplayer";
@@ -47,7 +49,7 @@ function seatName(code: string) {
 export default function MultiplayerRoomPage() {
   const params = useParams<{ code: string }>();
   const code = (params.code ?? "").toUpperCase();
-  const { playerId } = usePlayer();
+  const { playerId, player } = usePlayer();
   const { toast } = useToast();
   const [room, setRoom] = useState<Room | null>(null);
   const [joinError, setJoinError] = useState<string | null>(null);
@@ -86,6 +88,14 @@ export default function MultiplayerRoomPage() {
   }, [doJoin]);
 
   const joined = !!room;
+  // Joining again refreshes how you look and sound to the others, so a reward used here shows at once.
+  const look = JSON.stringify([player.flair?.id, player.frame?.id, player.buzzer, player.nameStyle]);
+  const sentLook = useRef(look);
+  useEffect(() => {
+    if (sentLook.current === look) return;
+    sentLook.current = look;
+    doJoin();
+  }, [look, doJoin]);
   useEffect(() => {
     if (!joined) return;
     const es = new EventSource(`/api/rooms/${code}/events?playerId=${encodeURIComponent(playerId)}`);
@@ -305,7 +315,7 @@ function TeamSeats({ team, room, act }: { team: "A" | "B"; room: Room; act: Act 
             {c.endsWith("C") && <Crown className="w-3.5 h-3.5 text-muted-foreground" />}
             {m ? (
               <>
-                <span className="flex-1 min-w-0 flex"><NameFrame frame={m.frame} className="font-medium">{m.nickname}{mine && " (you)"}</NameFrame></span>
+                <span className="flex-1 min-w-0 flex"><NameFrame frame={m.frame} nameStyle={m.nameStyle} className="font-medium">{m.nickname}{mine && " (you)"}</NameFrame></span>
                 <FlairBadge flair={m.flair} />
                 <span className={cn("font-mono text-[11px]", m.ready ? "text-team-a" : "text-muted-foreground")}>{m.ready ? "READY" : "not ready"}</span>
               </>
@@ -331,7 +341,7 @@ function Members({ room, act }: { room: Room; act: Act }) {
             <FlairBadge flair={m.flair} className="w-8 h-8" />
             <div className="flex-1 min-w-0">
               <div className="text-sm font-medium flex items-center gap-1 min-w-0">
-                <NameFrame frame={m.frame}>{m.nickname}</NameFrame>
+                <NameFrame frame={m.frame} nameStyle={m.nameStyle}>{m.nickname}</NameFrame>
                 {m.id === room.you.memberId && <span className="text-muted-foreground font-normal"> · you</span>}
               </div>
               <FlairTitle flair={m.flair} />
@@ -636,6 +646,7 @@ function useRoomAudio(room: Room, offsetRef: React.MutableRefObject<number>) {
 function LiveMatch({ room, act, offsetRef, streamDown }: { room: Room; act: Act; offsetRef: React.MutableRefObject<number>; streamDown: boolean }) {
   const m = room.match!;
   const you = room.you;
+  const { player } = usePlayer();
   const now = useServerNow(offsetRef);
   const audio = useRoomAudio(room, offsetRef);
   const mySeat = you.seat;
@@ -650,8 +661,17 @@ function LiveMatch({ room, act, offsetRef, streamDown }: { room: Room; act: Act;
   const buzz = useCallback(() => {
     if (!canBuzz) return;
     unlockAudio();
+    playBuzzer(player.buzzer);
     act({ type: "buzz" });
-  }, [canBuzz, act]);
+  }, [canBuzz, act, player.buzzer]);
+
+  // Everyone hears the buzzer of whoever was recognized. Your own already sounded when you pressed.
+  const buzzed = m.phase === "recognized" ? m.recognizedSeat : null;
+  const buzzer = buzzed && buzzed !== mySeat ? memberAt(room, buzzed)?.buzzer : null;
+  const joinedDuring = useRef(buzzed && m.questionNumber);
+  useEffect(() => {
+    if (joinedDuring.current !== m.questionNumber) playBuzzer(buzzer);
+  }, [buzzed, m.questionNumber]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const actRef = useRef(act);
   actRef.current = act;
@@ -978,13 +998,14 @@ function FinishedCard({ room, act }: { room: Room; act: Act }) {
             <li key={s.code} className="flex items-center gap-3 px-3 h-9 border-b last:border-b-0 text-sm">
               <span className="font-mono text-xs w-5 text-muted-foreground">{i + 1}</span>
               <span className={cn("w-1 h-4", s.team === "A" ? "bg-team-a" : "bg-team-b")} />
-              <span className="flex-1 min-w-0 flex"><NameFrame frame={memberAt(room, s.code)?.frame}>{s.name}</NameFrame></span>
+              <span className="flex-1 min-w-0 flex"><NameFrame frame={memberAt(room, s.code)?.frame} nameStyle={memberAt(room, s.code)?.nameStyle}>{s.name}</NameFrame></span>
               <FlairBadge flair={memberAt(room, s.code)?.flair} />
               <span className="font-mono text-xs text-muted-foreground">{s.tossupsCorrect} TU</span>
               <span className="font-mono w-10 text-right">{s.points}</span>
             </li>
           ))}
         </ol>
+        <Unlocks list={m.newAchievements} />
         <div className="flex gap-2">
           {room.you.isHost ? (
             <Btn data-testid="button-back-lobby" onClick={() => act({ type: "lobby" })}><ArrowLeft className="w-4 h-4" /> Back to lobby</Btn>
@@ -1017,7 +1038,7 @@ function SeatBoard({ room }: { room: Room }) {
               )}
             >
               <span className="font-mono text-[11px] w-8 text-muted-foreground">{s.code}</span>
-              <span className="flex-1 min-w-0 flex"><NameFrame frame={memberAt(room, s.code)?.frame}>{s.name}</NameFrame></span>
+              <span className="flex-1 min-w-0 flex"><NameFrame frame={memberAt(room, s.code)?.frame} nameStyle={memberAt(room, s.code)?.nameStyle}>{s.name}</NameFrame></span>
               <FlairBadge flair={memberAt(room, s.code)?.flair} />
               {s.type === "computer" && <span className="font-mono text-[10px] text-muted-foreground">CPU</span>}
               <span className="font-mono tabular-nums w-8 text-right">{s.points}</span>

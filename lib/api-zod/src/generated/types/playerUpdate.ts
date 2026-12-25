@@ -29,4 +29,14 @@ export interface PlayerUpdate {
      * @nullable
      */
   flair?: string | null;
+  /**
+     * Buzzer sound from an earned reward; null removes it
+     * @nullable
+     */
+  buzzer?: string | null;
+  /**
+     * Name color from an earned reward; null removes it
+     * @nullable
+     */
+  nameStyle?: string | null;
 }

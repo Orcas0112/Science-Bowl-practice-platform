@@ -2,6 +2,7 @@ import { byId, SUBJECTS } from "../game/bank";
 import { apply, currentQuestion, loadQuestion, RuleError } from "../game/engine";
 import { buildQueue, type History } from "../game/select";
 import { view } from "../game/view";
+import { artFor } from "../game/art";
 import type { Facts } from "../game/achievements";
 import { frameView } from "../game/elements";
 import { flairView, momentsFor } from "../game/stats";
@@ -15,7 +16,7 @@ export interface RoomSettings {
   answerMethod: "typed" | "spoken"; answerSeconds: number; difficulty: "rookie" | "varsity" | "champion";
   fillBots: boolean; moderator: "auto" | "human"; teamAName: string; teamBName: string; voice: string; speed: number;
 }
-export interface Member { id: string; playerId: string; nickname: string; initials: string; seat: string | null; ready: boolean; flair?: string; frame?: string }
+export interface Member { id: string; playerId: string; nickname: string; initials: string; seat: string | null; ready: boolean; flair?: string; frame?: string; buzzer?: string; nameStyle?: string }
 export interface RoomState {
   code: string; version: number; hostPlayerId: string; settings: RoomSettings; members: Member[];
   status: "lobby" | "playing" | "finished"; matchId: string | null; flow: Flow | null;
@@ -50,14 +51,17 @@ export function createRoom(code: string, host: Person, settings: RoomSettings | 
   return room;
 }
 
+/** How a player chose to appear and sound to others. */
+const look = (f?: Facts) => ({ flair: f?.flair, frame: f?.frame, buzzer: f?.buzzer, nameStyle: f?.nameStyle });
+
 /** Joining again with the same profile restores the same place, which is how reconnection works. */
 export function joinRoom(room: RoomState, player: Person, memberId: string) {
   const existing = room.members.find((m) => m.playerId === player.id);
-  if (existing) return void Object.assign(existing, { nickname: player.nickname, initials: player.initials, flair: player.facts?.flair, frame: player.facts?.frame });
+  if (existing) return void Object.assign(existing, { nickname: player.nickname, initials: player.initials, ...look(player.facts) });
   if (room.members.length >= 30) throw new RuleError("This room is full.");
   const human = room.settings.moderator === "human" && player.id === room.hostPlayerId;
   const open = room.status === "lobby" && !human ? ["A-C", "B-C", "A-1", "B-1", "A-2", "B-2", "A-3", "B-3"].find((c) => !room.members.some((m) => m.seat === c)) : undefined;
-  room.members.push({ id: memberId, playerId: player.id, nickname: player.nickname, initials: player.initials, seat: open ?? null, ready: false, flair: player.facts?.flair, frame: player.facts?.frame });
+  room.members.push({ id: memberId, playerId: player.id, nickname: player.nickname, initials: player.initials, seat: open ?? null, ready: false, ...look(player.facts) });
 }
 
 const roleOf = (room: RoomState, m: Member) =>
@@ -260,7 +264,7 @@ export function roomView(room: RoomState, match: MatchState | null, playerId: st
       question: v.question ? { ...v.question, id: null, speechText: null, imageUrl: null } : null,
       botBuzzes: [], botWillAnswer: v.botWillAnswer,
       pendingAnswer: canJudge ? v.pendingAnswer : null, officialAnswer: canJudge ? v.officialAnswer : null,
-      newAchievements: match.phase === "finished" ? (room.unlocks[playerId] ?? []) : [],
+      newAchievements: match.phase === "finished" ? (room.unlocks[playerId] ?? []).map((u) => ({ ...u, art: artFor(u.id) })) : [],
     };
     if (!q) shown.question = null;
   }
@@ -270,7 +274,7 @@ export function roomView(room: RoomState, match: MatchState | null, playerId: st
   return {
     code: room.code, version: room.version, status: room.status, settings: room.settings,
     you: { memberId: me?.id ?? "", seat: me?.seat ?? null, role, isHost: host, canJudge },
-    members: room.members.map((m) => ({ id: m.id, nickname: m.nickname, initials: m.initials, seat: m.seat, ready: m.ready, role: roleOf(room, m), isHost: m.playerId === room.hostPlayerId, flair: flairView(m.flair, false), frame: frameView(m.frame, false) })),
+    members: room.members.map((m) => ({ id: m.id, nickname: m.nickname, initials: m.initials, seat: m.seat, ready: m.ready, role: roleOf(room, m), isHost: m.playerId === room.hostPlayerId, flair: flairView(m.flair, false), frame: frameView(m.frame, false), buzzer: m.buzzer ?? null, nameStyle: m.nameStyle ?? null })),
     match: shown,
     clip: flow?.clip && room.status !== "lobby" ? { url: `/api/rooms/${room.code}/audio/${flow.clip.kind}?f=${flow.seq}-${flow.clip.startAt}`, startAt: flow.clip.startAt, rate: room.settings.speed } : null,
     deadline: label && flow!.at && room.status === "playing" ? { label: label[0], at: flow!.at, totalMs: total! } : null,

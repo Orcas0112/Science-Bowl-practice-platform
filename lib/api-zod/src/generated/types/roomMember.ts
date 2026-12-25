@@ -20,4 +20,8 @@ export interface RoomMember {
   isHost: boolean;
   frame: NameFrame | null;
   flair: Flair | null;
+  /** @nullable */
+  buzzer: string | null;
+  /** @nullable */
+  nameStyle: string | null;
 }

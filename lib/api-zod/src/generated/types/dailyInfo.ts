@@ -5,15 +5,28 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { DailyFriend } from './dailyFriend';
 import type { MatchSummary } from './matchSummary';
 
 export interface DailyInfo {
   date: string;
   questionCount: number;
   completed: boolean;
-  /** @nullable */
+  /**
+     * Out of 1,000
+     * @nullable
+     */
   score: number | null;
   /** @nullable */
   correct: number | null;
   history: MatchSummary[];
+  /**
+     * Right or wrong for each question, once finished
+     * @nullable
+     */
+  results: boolean[] | null;
+  streak: number;
+  bestStreak: number;
+  /** Today's scores of people this player has shared a room with */
+  friends: DailyFriend[];
 }

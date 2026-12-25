@@ -52,7 +52,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const notify = useCallback(
     (list: UnlockNotice[] | undefined) => {
       for (const a of list ?? []) {
-        toast({ title: "Achievement unlocked", description: `${a.title} · ${a.tier}${a.card ? ` · New card: ${element(a.card.element).name}` : ""}` });
+        toast({ title: "Award earned", description: `${a.title}${a.reward ? ` · You got: ${a.reward.name}` : a.card ? ` · New card: ${element(a.card.element).name}` : ""}` });
       }
       if (list?.length && playerId) void qc.invalidateQueries({ queryKey: getListAchievementsQueryKey(playerId) });
     },

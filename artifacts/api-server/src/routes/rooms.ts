@@ -60,7 +60,7 @@ async function change(code: string, mutate?: (room: RoomState, match: MatchState
       if (match.events.length > events || (finished && wasPlaying)) {
         for (const playerId of Object.keys(participants)) {
           const found = await award(tx, await findPlayer(playerId, tx));
-          if (found.length) room.unlocks[playerId] = [...(room.unlocks[playerId] ?? []), ...found];
+          if (found.length) room.unlocks[playerId] = [...(room.unlocks[playerId] ?? []), ...found.map((f) => ({ ...f, art: null }))]; // roomView adds the artwork
         }
         if (finished) await tx.update(matchesTable).set({ state: match }).where(eq(matchesTable.id, match.id));
       }

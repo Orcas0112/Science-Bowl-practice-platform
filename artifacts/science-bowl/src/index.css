@@ -476,6 +476,25 @@
 .frame-legendary { background: linear-gradient(var(--in), var(--in)) padding-box, conic-gradient(from var(--turn), var(--f), #fff3c4, #eab308, var(--f), #fff3c4, #eab308, var(--f)) border-box; box-shadow: 0 0 5px #eab308, 0 0 12px color-mix(in srgb, var(--f) 70%, transparent); animation: frame-turn 5s linear infinite; }
 @keyframes frame-light { 0%, 18%, 26% { opacity: .35 } 10%, 22%, 40%, 100% { opacity: 1 } }
 .frame-row { border: 2px solid var(--f); border-radius: 999px; background: #14131a; color: #fff; text-shadow: 0 0 6px var(--f); box-shadow: 0 0 9px var(--f), inset 0 0 6px color-mix(in srgb, var(--f) 70%, transparent); animation: frame-light .9s linear 1; }
+/* Name colors: --n1 to --n2, darker on light backgrounds. The glowing row frames are always dark. */
+.name-color { background: linear-gradient(90deg, var(--n1), var(--n2)); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+.name-teal { --n1: #0b7268; --n2: #0b7268; }
+.name-crimson { --n1: #b3123c; --n2: #b3123c; }
+.name-forest { --n1: #24702f; --n2: #24702f; }
+.name-violet { --n1: #6d3fc4; --n2: #6d3fc4; }
+.name-gold { --n1: #8a5a00; --n2: #a06100; }
+.name-ocean { --n1: #0a4fa8; --n2: #08737f; }
+.name-sunset { --n1: #b01e63; --n2: #b34700; }
+.name-aurora { --n1: #0b7268; --n2: #7a35c9; }
+.dark .name-teal, .frame-row .name-teal { --n1: #4fd8c6; --n2: #4fd8c6; }
+.dark .name-crimson, .frame-row .name-crimson { --n1: #ff8099; --n2: #ff8099; }
+.dark .name-forest, .frame-row .name-forest { --n1: #7dd889; --n2: #7dd889; }
+.dark .name-violet, .frame-row .name-violet { --n1: #bfa2ff; --n2: #bfa2ff; }
+.dark .name-gold, .frame-row .name-gold { --n1: #ffd45c; --n2: #f3b32b; }
+.dark .name-ocean, .frame-row .name-ocean { --n1: #78b4ff; --n2: #56d6e0; }
+.dark .name-sunset, .frame-row .name-sunset { --n1: #ff8ac0; --n2: #ffb066; }
+.dark .name-aurora, .frame-row .name-aurora { --n1: #5fe3c5; --n2: #c79bff; }
+@media (forced-colors: active) { .name-color { background: none; color: CanvasText; } }
 /* Element cards and the periodic table */
 .periodic { display: grid; grid-template-columns: repeat(18, minmax(42px, 1fr)); grid-template-rows: repeat(7, 48px) 12px repeat(2, 48px); gap: 3px; min-width: 810px; }
 .element-cell { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 5px; border: 1px dashed hsl(var(--border)); border-radius: 3px; color: hsl(var(--muted-foreground)); }

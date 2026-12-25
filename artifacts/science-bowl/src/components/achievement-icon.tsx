@@ -3,12 +3,13 @@ import { cn } from "@/lib/utils";
 
 /** Per-category metal + ground. Flat colors only, readable in light and dark. */
 export const CAT_PALETTE: Record<string, { ink: string; ground: string; accent: string; label: string }> = {
+  milestone: { ink: "#0b6e6e", ground: "#dcefeb", accent: "#d9822b", label: "Milestones" },
   skill: { ink: "#2f5d6e", ground: "#dfe9ec", accent: "#c98a2b", label: "Skill" },
   mastery: { ink: "#7a3b3b", ground: "#f0e2df", accent: "#2f5d6e", label: "Mastery" },
   team: { ink: "#3f5a3c", ground: "#e3eadf", accent: "#9a5b1f", label: "Team" },
   exploration: { ink: "#9a5b1f", ground: "#f3e8d8", accent: "#3c4470", label: "Exploration" },
   legendary: { ink: "#3c4470", ground: "#e2e3ef", accent: "#c98a2b", label: "Legendary" },
-  hidden: { ink: "#5b4a63", ground: "#e9e2ec", accent: "#3f7a6e", label: "Hidden" },
+  hidden: { ink: "#5b4a63", ground: "#e9e2ec", accent: "#3f7a6e", label: "Secret" },
 };
 const FALLBACK = { ink: "#2b2f36", ground: "#e6e5e1", accent: "#9a5b1f", label: "Other" };
 export const palette = (cat?: string) => (cat && CAT_PALETTE[cat]) || FALLBACK;

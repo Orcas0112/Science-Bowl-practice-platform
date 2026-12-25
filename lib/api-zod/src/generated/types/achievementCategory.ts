@@ -16,4 +16,5 @@ export const AchievementCategory = {
   team: 'team',
   exploration: 'exploration',
   legendary: 'legendary',
+  milestone: 'milestone',
 } as const;
