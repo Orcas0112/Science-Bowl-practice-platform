@@ -19,7 +19,7 @@ const SUB: [RegExp, string][] = [
  */
 const NOTE = "[A-Za-z0-9é' –—-]";
 const NOTES: [RegExp, string][] = [
-  [/ \/ak-TIN-ee-umj(?=-225)/g, ""], [/ \[MAH-ree-ahf(?= are)/g, ""], [/ f(?=\[)/g, " "], [/\s*\/D 3 D\]/g, ""],
+  [/ \/ak-TIN-ee-umj(?=-225)/g, ""], [/ \[MAH-ree-ahf(?= are)/g, ""], [/ f(?=\[)/g, " "], [/(\d|\bn)™/g, "$1th"], [/£(?= of )/g, "f"], [/\s*\/D 3 D\]/g, ""],
   [/\b(copper|lead|tin|iron)\s*\([^)]*\)?\s*\/?\[?\1-(one|two|three|four)\]/gi, "$1 $2"],
   [/\s*\[(?:[A-Z]\.)+\]/g, ""],
   [new RegExp(`\\s*\\/?\\[+(?!f ?inverse|IUPAC|daho)\\/?\\s*[A-Za-z0-9]${NOTE}{1,60}?(?:\\/?\\]+\\|?|\\||\\/(?=[;,\\s])|\\[(?=[;:.?]|$)|(?=[;?]|$)|\\s?J(?=[a-z]))`, "g"), " "],
@@ -73,5 +73,7 @@ export function speechify(text: string): string[] {
     if (last && /^([WXYZ]|\d)\.$/.test(last)) parts[parts.length - 1] = `${last} ${p}`;
     else parts.push(p);
     return parts;
-  }, []);
+  }, [])
+    // found by listening back: a choice that is one letter needs its full stop, and 88 a short pause before it
+    .map((p) => p.replace(/^([WXYZ]\. (?:[A-Z]|.* eh))$/, "$1.").replace(/^(Team \w+) 88\.$/, "$1, 88."));
 }

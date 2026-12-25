@@ -293,6 +293,7 @@ test("shape names and letters are spelled out, and pronunciation notes are not r
     const words = (t: string) => t.split(/\s+/).length, notes = (q.speech.match(/\[/g) ?? []).length;
     assert.ok(words(say(q.speech)) >= words(q.speech) - 2 - 6 * notes, `${q.id}: ${say(q.speech)}`);
   }
+  assert.deepEqual([say("Z) B"), say("Z) Boron"), say("Team B 88."), say("Team B 8."), say("the 100™ term of the £ of x")], ["Z. B.", "Z. Boron", "Team B, 88.", "Team B 8.", "the 100th term of the f of x"]);
   assert.match(say(questions.find((q) => q.speech.includes("f[AM-on-tuns]"))!.speech), /Amonton.s laws/);
   assert.match(say(questions.find((q) => q.speech.includes("MAH-ree-ahf"))!.speech), /The lunar maria are primarily composed of what rock type\?/);
 });
