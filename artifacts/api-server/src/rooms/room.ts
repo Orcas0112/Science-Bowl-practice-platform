@@ -2,6 +2,7 @@ import { byId, SUBJECTS } from "../game/bank";
 import { apply, currentQuestion, loadQuestion, RuleError } from "../game/engine";
 import { buildQueue, type History } from "../game/select";
 import { view } from "../game/view";
+import { artFor } from "../game/art";
 import type { Facts } from "../game/achievements";
 import { frameView } from "../game/elements";
 import { flairView, momentsFor } from "../game/stats";
@@ -263,7 +264,7 @@ export function roomView(room: RoomState, match: MatchState | null, playerId: st
       question: v.question ? { ...v.question, id: null, speechText: null, imageUrl: null } : null,
       botBuzzes: [], botWillAnswer: v.botWillAnswer,
       pendingAnswer: canJudge ? v.pendingAnswer : null, officialAnswer: canJudge ? v.officialAnswer : null,
-      newAchievements: match.phase === "finished" ? (room.unlocks[playerId] ?? []) : [],
+      newAchievements: match.phase === "finished" ? (room.unlocks[playerId] ?? []).map((u) => ({ ...u, art: artFor(u.id) })) : [],
     };
     if (!q) shown.question = null;
   }

@@ -28,11 +28,11 @@ export async function records(playerId: string, conn: typeof db | Tx = db): Prom
 }
 export const states = async (playerId: string, conn: typeof db | Tx = db) => (await records(playerId, conn)).map((r) => r.state);
 
-/** Evaluates the catalog against recorded events and stores anything new. */
 /** What a player is told about an award they just earned. */
 export const notice = (a: Achievement): Unlock =>
   ({ id: a.id, title: a.title, description: a.description, tier: a.tier, icon: a.icon, art: artFor(a.id), card: cardOf(a.id), reward: rewardOf(a.id) });
 
+/** Evaluates the catalog against recorded events and stores anything new. */
 export async function award(tx: Tx, player: Player): Promise<Unlock[]> {
   const rows = await tx.select().from(unlocksTable).where(eq(unlocksTable.playerId, player.id));
   const matches = (await records(player.id, tx)).map((r) => r.record);

@@ -23,7 +23,7 @@ import { usePlayer } from "@/lib/player";
 import { useLaunch } from "@/lib/use-launch";
 import { SEAT_LABEL, keyFromEvent, keyLabel, usePrefs, getPrefs } from "@/lib/prefs";
 import { estimateMs, playClip, playLine, stopSpeech, unlockAudio, withVoice, WORD_MS } from "@/lib/speech";
-import { playBuzzer } from "@/lib/buzzers";
+import { playBuzzer, unlockBuzzers } from "@/lib/buzzers";
 import { DailyResult } from "@/components/daily-result";
 import { Unlocks } from "@/components/rewards";
 import { useToast } from "@/hooks/use-toast";
@@ -428,6 +428,7 @@ export default function ArenaPage() {
     if (!s || !buzzOpen || s.phase !== "tossup" && s.phase !== "ready") return;
     const st = seatOf(code);
     if (!st || st.type !== "human") return;
+    unlockBuzzers();
     doBuzz(code, gen.current);
   };
 
@@ -1036,7 +1037,7 @@ function Finished({ s }: { s: MatchState }) {
       <h1 className={cn("text-3xl font-semibold", daily ? "sr-only" : "mb-6")} data-testid="text-winner">
         {winnerName ? `${winnerName} wins` : s.winner === "tie" || !s.winner ? "Match complete" : s.winner}
       </h1>
-      {daily && <div className="mb-8"><DailyResult /></div>}
+      {daily && <div className="mb-8"><DailyResult matchId={s.id} /></div>}
       {s.newAchievements.length > 0 && (
         <section className="border-2 border-team-a bg-card p-4 mb-8" data-testid="panel-new-awards">
           <h2 className="font-display text-xl font-semibold mb-3">{s.newAchievements.length === 1 ? "You earned an award!" : `You earned ${s.newAchievements.length} awards!`}</h2>

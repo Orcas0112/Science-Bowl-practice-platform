@@ -275,7 +275,13 @@ router.post("/matches", async (req, res) => {
   const id = randomUUID(), now = Date.now();
   const halfMs = config.mode === "regional" ? 8 * 60_000 : config.mode === "national" ? 10 * 60_000 : null;
   const wanted = halfMs ? 60 : config.mode === "daily" ? DAILY_POINTS.length : (config.questionCount ?? (config.mode === "quick" ? 10 : 20));
-  const past = history(await states(player.id));
+  const played = await states(player.id);
+  if (config.mode === "daily") {
+    // One try a day: starting again continues, or shows, the match already begun.
+    const begun = played.find((m) => m.config.mode === "daily" && localDay(m.createdAt) === localDay(now));
+    if (begun) return void res.status(201).json(view(begun));
+  }
+  const past = history(played);
   const queue = buildQueue(config, past, config.mode === "daily" ? `daily-${localDay(now)}` : id, wanted);
   if (!queue.length) throw new HttpError(400, "No questions match these filters.");
   const s: MatchState = {

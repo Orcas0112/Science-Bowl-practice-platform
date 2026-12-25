@@ -19,7 +19,7 @@ const SUB: [RegExp, string][] = [
  */
 const NOTE = "[A-Za-z0-9é' –—-]";
 const NOTES: [RegExp, string][] = [
-  [/ \/ak-TIN-ee-umj(?=-225)/g, ""], [/\s*\/D 3 D\]/g, ""],
+  [/ \/ak-TIN-ee-umj(?=-225)/g, ""], [/ \[MAH-ree-ahf(?= are)/g, ""], [/\s*\/D 3 D\]/g, ""],
   [/\b(copper|lead|tin|iron)\s*\([^)]*\)?\s*\/?\[?\1-(one|two|three|four)\]/gi, "$1 $2"],
   [/\s*\[(?:[A-Z]\.)+\]/g, ""],
   [new RegExp(`\\s*\\/?\\[+(?!f ?inverse|IUPAC|daho)\\/?\\s*[A-Za-z0-9]${NOTE}{1,60}?(?:\\/?\\]+\\|?|\\||\\/(?=[;,\\s])|\\[(?=[;:.?]|$)|(?=[;?]|$)|\\s?J(?=[a-z]))`, "g"), " "],

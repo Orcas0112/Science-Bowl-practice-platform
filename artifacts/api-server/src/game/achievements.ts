@@ -509,7 +509,7 @@ add(188, "Bonus Time", "Answer a bonus correctly.", "Common", "star", (c) => any
 add(189, "Bonus Hunter", "Answer 25 different bonuses correctly.", "Uncommon", "star", (c) => distinct(bonuses(c)), { target: 25 });
 add(190, "Quick on the Buzzer", "Buzz in before the question ends and get it right.", "Uncommon", "bolt", (c) => any(right(c).some((e) => e.kind === "tossup" && e.interrupted)));
 add(191, "Learned It", "Get a question right that you missed before.", "Common", "loop", (c) => any(right(c).some((e) => e.missedOn !== null)));
-add(192, "Good Sport", "Finish a match to the end, even though the other team wins.", "Common", "balance", (c) => any(played(c).some((m) => m.winner === "B")));
+add(192, "Good Sport", "Finish a match to the end, even though the other team wins.", "Common", "balance", (c) => any(played(c).some((m) => opponents(m) && m.winner === "B")));
 
 export const ACHIEVEMENTS = registry;
 

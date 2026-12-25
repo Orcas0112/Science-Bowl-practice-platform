@@ -22,14 +22,24 @@ const praise = (score: number) =>
   score === 1000 ? "Perfect!" : score >= 800 ? "Amazing!" : score >= 500 ? "Great job!" : score >= 200 ? "Nice work!" : "Good try! There is a new one tomorrow.";
 
 /** Today's finished daily challenge: score, squares, streak, friends and sharing. */
-export function DailyResult({ page = false }: { page?: boolean }) {
+export function DailyResult({ matchId }: { matchId?: string }) {
   const { playerId, player } = usePlayer();
   const { toast } = useToast();
   const daily = useGetDaily(playerId, { query: { queryKey: getGetDailyQueryKey(playerId), refetchOnMount: "always" } });
   const d = daily.data;
   // Right after a match the last answer kept in memory is from before it.
   if (daily.isError) return <ErrorRow onRetry={() => daily.refetch()} what="your daily score" />;
-  if (!d || (!d.completed && daily.isFetching)) return <Skeleton className="h-48" />;
+  if (!d || (matchId && daily.isFetching && !daily.isFetchedAfterMount)) return <Skeleton className="h-48" />;
+  // A challenge begun before midnight belongs to the day it was begun.
+  const other = matchId ? d.history.find((h) => h.id === matchId && h.date.slice(0, 10) !== d.date) : undefined;
+  if (other)
+    return (
+      <section className="border bg-card p-6" data-testid="panel-daily-result">
+        <div className="label-caps">Daily Challenge · {format(parseISO(other.date), "MMMM d")}</div>
+        <div className="mt-2"><span className="font-display text-6xl font-bold tabular-nums" data-testid="text-daily-score">{other.scoreA.toLocaleString("en-US")}</span><span className="font-display text-2xl text-muted-foreground"> / 1,000</span></div>
+        <Link href="/daily" className="inline-block mt-3 text-sm underline underline-offset-4">Today has a new challenge</Link>
+      </section>
+    );
   if (!d.completed) return null;
   const score = d.score ?? 0;
   const share = async () => {
@@ -75,7 +85,7 @@ export function DailyResult({ page = false }: { page?: boolean }) {
         </div>
         <div className="flex flex-wrap gap-2">
           <Btn onClick={() => void share()} className="h-10 px-5" data-testid="button-share-daily"><Share2 className="w-4 h-4" /> Share my score</Btn>
-          {!page && <Link href="/daily" className="inline-flex items-center h-10 px-4 border border-input rounded-sm text-[13.5px] hover:bg-muted">Daily page</Link>}
+          {matchId && <Link href="/daily" className="inline-flex items-center h-10 px-4 border border-input rounded-sm text-[13.5px] hover:bg-muted">Daily page</Link>}
         </div>
       </div>
       <div className="p-6 border-t md:border-t-0 md:border-l">

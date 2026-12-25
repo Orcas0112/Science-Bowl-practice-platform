@@ -33,7 +33,7 @@ export default function DailyPage() {
         </Panel>
       ) : (
         <>
-          {d.completed ? <div className="mb-6"><DailyResult page /></div> : (
+          {d.completed ? <div className="mb-6"><DailyResult /></div> : (
           <section className="border bg-card grid md:grid-cols-[1fr_auto] mb-6">
             <div className="p-6">
               <div className="label-caps">{safeDate(d.date, "EEEE")}</div>
@@ -60,7 +60,7 @@ export default function DailyPage() {
                     })
                   }
                 >
-                  {pending ? "Starting…" : "Start today's challenge"}
+                  {pending ? "Starting…" : d.history.some((h) => !h.finished && h.date.slice(0, 10) === d.date) ? "Continue today's challenge" : "Start today's challenge"}
                 </Btn>
             </div>
           </section>

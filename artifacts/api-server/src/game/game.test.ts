@@ -287,7 +287,13 @@ test("shape names and letters are spelled out, and pronunciation notes are not r
   assert.equal(say("What is x — 7 at the point (-3, —8) and/or 5 m/s?"), "What is x minus 7 at the point (negative 3, negative 8) and/or 5 meters per second?");
   assert.equal(say("Which is copper(II) [copper-two] oxide in Prophase II?"), "Which is copper two oxide in Prophase two?");
   // No question may still contain a bracketed note.
-  for (const q of questions) assert.doesNotMatch(say(q.speech), /[[\]|]/, q.id);
+  for (const q of questions) {
+    assert.doesNotMatch(say(q.speech), /[[\]|]/, q.id);
+    // Removing notes must not take the question with them.
+    const words = (t: string) => t.split(/\s+/).length, notes = (q.speech.match(/\[/g) ?? []).length;
+    assert.ok(words(say(q.speech)) >= words(q.speech) - 2 - 6 * notes, `${q.id}: ${say(q.speech)}`);
+  }
+  assert.match(say(questions.find((q) => q.speech.includes("MAH-ree-ahf"))!.speech), /The lunar maria are primarily composed of what rock type\?/);
 });
 
 test("request limits: each address has its own allowance, which comes back when the window ends", () => {
@@ -334,6 +340,7 @@ test("a beginner who loses still earns milestones, and the numbers count only th
   for (const t of ["First Win", "Better Together", "Learned It"]) assert.ok(!got.includes(t), t);
   assert.ok(!unlocks([{ ...record([]), finished: true }]).includes("First Steps"), "a match nobody answered in does not count");
   assert.ok(unlocks([lost, record([said(1, true)])]).includes("Learned It"));
+  assert.ok(!unlocks([{ ...lost, seats: [] }]).includes("Good Sport"), "nobody to lose to");
   const friend = { ...lost, people: { "A-C": "me", "B-C": "you" } };
   assert.ok(unlocks([friend]).includes("Better Together"));
 });

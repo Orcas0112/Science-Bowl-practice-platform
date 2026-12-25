@@ -56,8 +56,11 @@ export function playBuzzer(id: string | null | undefined) {
   const sound = id && Object.hasOwn(SOUNDS, id) ? SOUNDS[id]! : null;
   const { volume } = getPrefs();
   if (!sound || !ctx || ctx.state === "closed" || !volume) return;
-  // A sound asked for while still locked would otherwise play late, over the moderator.
-  if (ctx.state !== "running") return void ctx.resume().then(() => sound(ctx!, output(ctx!, volume), ctx!.currentTime)).catch(() => {});
+  if (ctx.state !== "running") {
+    // After a phone call, say, sound may come back much later; an old buzz is then dropped.
+    const asked = Date.now();
+    return void ctx.resume().then(() => { if (Date.now() - asked < 300) sound(ctx!, output(ctx!, volume), ctx!.currentTime); }).catch(() => {});
+  }
   sound(ctx, output(ctx, volume), ctx.currentTime);
 }
 const output = (c: AudioContext, volume: number) => {
