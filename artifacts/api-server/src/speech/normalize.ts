@@ -8,7 +8,7 @@ function raised(text: string): string {
     .replace(/\b(\d)([SPDF])([¹²³⁴-⁹])/g, (_, n, shell, k) => `${n} ${shell} ${plain(k)} `)
     .replace(/\bsp([²³])/g, (_, k) => `s-p ${plain(k)}`)
     .replace(/[₀-₉]+/g, plain)
-    .replace(/(?<=[A-Za-z0-9)])([⁰¹²³⁴-⁹]*)([⁺⁻])(?![⁰¹²³⁴-⁹])/g, (_, n, sign) => ` ${plain(n)} ${sign === "⁺" ? "plus" : "minus"}`)
+    .replace(/(?<=[A-Za-z0-9)])([⁰¹²³⁴-⁹]*)([⁺⁻])(?![⁰¹²³⁴-⁹])/g, (_, n, sign, at, all) => `${/\d/.test(all[at - 1]) ? " " : ""}${plain(n)} ${sign === "⁺" ? "plus" : "minus"}`)
     .replace(/⁻([⁰¹²³⁴-⁹]+)/g, (_, n) => ` to the negative ${plain(n)}`)
     .replace(/([⁰¹²³⁴-⁹]+)/g, (m) => {
       if (m === "²" || m === "³") return m === "²" ? " squared " : " cubed ";
@@ -41,7 +41,7 @@ const NOTES: [RegExp, string][] = [
   [/\s*\[[^\]]+\](?=-\d)/g, ""],
   [/ \/ak-TIN-ee-umj(?=-225)/g, ""], [/ \[MAH-ree-ahf(?= are)/g, ""], [/ f(?=\[)/g, " "], [/(\d|\bn)™/g, "$1th"], [/£(?= of )/g, "f"], [/\s*\/D 3 D\]/g, ""],
   [/\b(copper|lead|tin|iron)\s*\([^)]*\)?\s*\/?\[?\1-(one|two|three|four)\]/gi, "$1 $2"],
-  [/\s*\[(?:[A-Z]\.)+\]/g, ""],
+  [/\s*\[(?:[A-Z]\.\s?)+(?:[A-Z][’']s)?\]/g, ""],
   [new RegExp(`\\s*\\/?\\[+(?!f ?inverse|IUPAC|daho)\\/?\\s*[A-Za-z0-9]${NOTE}{1,60}?(?:\\/?\\]+\\|?|\\||\\/(?=[;,\\s])|\\[(?=[;:.?]|$)|(?=[;?]|$)|\\s?J(?=[a-z]))`, "g"), " "],
   // the same with a damaged opening or closing mark; these need a hyphen, so ordinary slashes are left alone
   [/\s*[/|]\s*[A-Za-z0-9][A-Za-z']*(?:[ -]+[A-Za-z']+)*(?:\]\|?|\||\[(?=[;:.?]|$)|\/(?=[;,\s]))/g, " "],
@@ -83,8 +83,8 @@ export function speechify(text: string): string[] {
   let t = apply(flat.split("¶").map((line) => apply(line.trim(), NOTES)).join(" ¶ "), LETTERS).replace(/ {2,}/g, " ").replace(/ +(?=[,.;:?])/g, "");
   for (const [re, rep] of SUB) t = t.replace(re, rep);
   t = t.replace(/(^|\s|¶)([WXYZ])\)\s*/g, "$1$2. ").replace(/(^|¶\s*|[;:.?]\s+)(\d)\)\s+/g, "$1$2. ");
-  // chemical formulas such as H2O or C6H12O6 are spelled out
-  t = t.replace(/\b(?:[A-Z][a-z]?\d*){1,6}\b/g, (tok) => (/\d/.test(tok) ? (tok.match(/[A-Z][a-z]?|\d+/g) ?? [tok]).join(" ") : tok));
+  // chemical formulas such as H2O or C6H12O6 are spelled out, two-letter elements too: "Fe" would be said "fee"
+  t = t.replace(/\b(?:[A-Z][a-z]?\d*){1,6}\b/g, (tok) => (/\d/.test(tok) ? (tok.match(/[A-Z][a-z]?|\d+/g) ?? [tok]).map((p) => (/[a-z]/.test(p) ? p.toUpperCase().split("").join("-") : p)).join(" ") : tok));
   // Short segments keep the voice model within its input limit and give natural pauses.
   return t.split(/¶|(?<=[.?!;:])\s+(?=[A-Z0-9])/).flatMap((s) => {
     const words = s.trim().split(/\s+/).filter(Boolean);

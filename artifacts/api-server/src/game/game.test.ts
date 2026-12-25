@@ -301,12 +301,15 @@ test("shape names and letters are spelled out, and pronunciation notes are not r
 test("powers, formulas and charges are said as a moderator would, and no scanning damage is left", () => {
   const say = (t: string) => speechify(t).join(" ");
   assert.equal(say("What is x² + y⁴ – 3x at 10⁻⁵?"), "What is x squared + y to the fourth minus 3x at 10 to the negative 5?");
-  assert.equal(say("C₆H₁₂O₆, SO₄²⁻, H⁺ and Mg²⁺"), "C 6 H 12 O 6, S O 4 2 minus, H plus and Mg 2 plus");
+  assert.equal(say("C₆H₁₂O₆, SO₄²⁻, H⁺ and Mg²⁺"), "C 6 H 12 O 6, S O 4 2 minus, H plus and M-G 2 plus");
+  assert.equal(say("Fe₃O₄ and SiO₂"), "F-E 3 O 4 and S-I O 2");
   assert.equal(say("X) –½\nY) 8√3\nZ) eˣ"), "X. negative one half Y. 8 times the square root of 3 Z. e to the x");
   assert.equal(say("Simplify a⁷ times a⁵ in the years 10–20."), "Simplify eh to the seventh times eh to the fifth in the years 10–20.");
   assert.match(say(questions.find((q) => q.id === "S14-R05-TU07")!.speech), /produces actinium-225 for/);
   for (const q of questions) {
     assert.doesNotMatch(q.speech, /[™®¢¥£§»«~|*@]|[a-z)]\?\d|\b1f\b|\bldent/, q.id);
+    assert.match(q.speech, /^(?:[A-Z0-9"“(]|x\/2)/, q.id);
+    assert.ok(speechify(q.speech).every((l) => /[a-z0-9]/i.test(l)), q.id);
     assert.doesNotMatch(say(q.speech), /[⁰¹²³⁴-⁹⁺⁻₀-₉½¾√]/, q.id);
   }
 });
