@@ -7,7 +7,7 @@
  */
 
 /**
- * The frame around a player's name. Either element or row is set
+ * The frame around a player's name. One of element, row or plate is set
  */
 export interface NameFrame {
   id: string;
@@ -16,4 +16,9 @@ export interface NameFrame {
   element: number | null;
   /** @nullable */
   row: number | null;
+  /**
+     * A picture frame
+     * @nullable
+     */
+  plate: string | null;
 }

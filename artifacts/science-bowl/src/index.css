@@ -479,6 +479,29 @@
 .frame-legendary { background: linear-gradient(var(--in), var(--in)) padding-box, conic-gradient(from var(--turn), var(--f), #fff3c4, #eab308, var(--f), #fff3c4, #eab308, var(--f)) border-box; box-shadow: 0 0 5px #eab308, 0 0 12px color-mix(in srgb, var(--f) 70%, transparent); animation: frame-turn 5s linear infinite; }
 @keyframes frame-light { 0%, 18%, 26% { opacity: .35 } 10%, 22%, 40%, 100% { opacity: 1 } }
 .frame-row { border: 2px solid var(--f); border-radius: 999px; background: #14131a; color: #fff; text-shadow: 0 0 6px var(--f); box-shadow: 0 0 9px var(--f), inset 0 0 6px color-mix(in srgb, var(--f) 70%, transparent); animation: frame-light .9s linear 1; }
+/* Picture frames: a colored plate with a drawing at its right end; see lib/plates.ts. */
+.plate { position: relative; display: inline-flex; flex-direction: column; justify-content: center; align-items: flex-start; min-width: 0; width: 190px; max-width: 100%; height: 26px; padding: 0 58px 0 8px; overflow: hidden; border-radius: 3px; background: var(--ground); color: var(--name); vertical-align: middle; text-align: left; font-family: var(--app-font-display); font-weight: 600; line-height: 1.15; }
+.plate-art { position: absolute; right: 0; top: 0; width: 50px; height: 100%; background-position: right center; background-size: cover; }
+.plate-name { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.plate-full { container-type: inline-size; width: 100%; height: 54px; padding: 0 0 0 10px; gap: 3px; font-size: 18px; font-weight: 700; }
+.plate-full > :is(.plate-name, .worn-title) { max-width: 65%; }
+.plate-full .plate-art { width: min(33%, 78px); }
+.plate-picker .plate-art { width: min(52%, 78px); }
+.plate-picker .plate-full > .plate-name { max-width: 46%; }
+/* Seat cards can be tiny: the name matters more than the picture. */
+@container (max-width: 125px) {
+  .plate-full > .plate-name { font-size: 13px; }
+  .plate-full > .worn-title { font-size: 10.5px; padding-inline: 3px; }
+  .plate-full > :is(.plate-name, .worn-title) { max-width: calc(100% - 4px); margin-left: -5px; }
+  .plate-full > .worn-title-plain { padding-inline: 0; }
+  .plate-full > .plate-art { display: none; }
+}
+@container (max-width: 75px) { .plate-full > .worn-title { display: none; } }
+.worn-title { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 12px/1.3 var(--app-font-display); color: hsl(var(--muted-foreground)); }
+.worn-title-line, .worn-title-solid { padding: 0 5px; border: 1px solid; border-radius: 2px; color: hsl(var(--foreground)); }
+.worn-title-solid { background: hsl(var(--foreground)); border-color: hsl(var(--foreground)); color: hsl(var(--card)); }
+.plate .worn-title { color: var(--ink); }
+.plate .worn-title-solid { background: var(--ink); border-color: var(--ink); color: var(--ground); }
 /* Name colors: --n1 to --n2, darker on light backgrounds. The glowing row frames are always dark. */
 .name-color { background: linear-gradient(90deg, var(--n1), var(--n2)); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
 .name-teal { --n1: #0b7268; --n2: #0b7268; }

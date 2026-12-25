@@ -1,5 +1,5 @@
 import { getGetFlairArtQueryKey, useGetFlairArt, type Flair as FlairData } from "@workspace/api-client-react";
-import { AchievementIcon } from "@/components/achievement-icon";
+import { AchievementIcon, tierRank } from "@/components/achievement-icon";
 import { cn } from "@/lib/utils";
 
 /** The badge a player shows beside their name. */
@@ -17,8 +17,9 @@ export function FlairBadge({ flair, className }: { flair?: FlairData | null; cla
   );
 }
 
-/** The same badge's name, worn as a title. */
+/** The same badge's name, worn as a title: plain, then outlined for rare and epic, then solid for legendary. */
 export function FlairTitle({ flair, className }: { flair?: FlairData | null; className?: string }) {
   if (!flair) return null;
-  return <span className={cn("block truncate text-[11px] italic text-muted-foreground", className)} aria-hidden>{flair.title}</span>;
+  const level = ["plain", "plain", "line", "line", "solid"][tierRank(flair.tier)];
+  return <span className={cn("worn-title", `worn-title-${level}`, className)} aria-hidden>{flair.title}</span>;
 }

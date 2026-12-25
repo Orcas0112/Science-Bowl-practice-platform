@@ -147,8 +147,9 @@ export const CreatePlayerResponse = zod.object({
   "id": zod.string(),
   "tier": zod.string(),
   "element": zod.int().nullable(),
-  "row": zod.int().nullable()
-}).describe('The frame around a player\'s name. Either element or row is set'),zod.null()]),
+  "row": zod.int().nullable(),
+  "plate": zod.string().nullable().describe('A picture frame')
+}).describe('The frame around a player\'s name. One of element, row or plate is set'),zod.null()]),
   "flair": zod.union([zod.object({
   "id": zod.string(),
   "title": zod.string(),
@@ -180,8 +181,9 @@ export const GetPlayerResponse = zod.object({
   "id": zod.string(),
   "tier": zod.string(),
   "element": zod.int().nullable(),
-  "row": zod.int().nullable()
-}).describe('The frame around a player\'s name. Either element or row is set'),zod.null()]),
+  "row": zod.int().nullable(),
+  "plate": zod.string().nullable().describe('A picture frame')
+}).describe('The frame around a player\'s name. One of element, row or plate is set'),zod.null()]),
   "flair": zod.union([zod.object({
   "id": zod.string(),
   "title": zod.string(),
@@ -216,7 +218,7 @@ export const UpdatePlayerBody = zod.object({
   "initials": zod.string().min(updatePlayerBodyInitialsMin).max(updatePlayerBodyInitialsMax).optional(),
   "color": zod.string().optional(),
   "pinnedAchievements": zod.array(zod.string()).optional(),
-  "frame": zod.string().nullish().describe('An owned name frame: an unlocked achievement\'s id, or row-1 to row-7; null removes it'),
+  "frame": zod.string().nullish().describe('An owned name frame: an unlocked achievement\'s id, row-1 to row-7, or plate- and a picture frame\'s name; null removes it'),
   "flair": zod.string().nullish().describe('Id of an unlocked achievement to show beside the name; null removes it'),
   "buzzer": zod.string().nullish().describe('Buzzer sound from an earned reward; null removes it'),
   "nameStyle": zod.string().nullish().describe('Name color from an earned reward; null removes it')
@@ -232,8 +234,9 @@ export const UpdatePlayerResponse = zod.object({
   "id": zod.string(),
   "tier": zod.string(),
   "element": zod.int().nullable(),
-  "row": zod.int().nullable()
-}).describe('The frame around a player\'s name. Either element or row is set'),zod.null()]),
+  "row": zod.int().nullable(),
+  "plate": zod.string().nullable().describe('A picture frame')
+}).describe('The frame around a player\'s name. One of element, row or plate is set'),zod.null()]),
   "flair": zod.union([zod.object({
   "id": zod.string(),
   "title": zod.string(),
@@ -347,7 +350,8 @@ export const ListAchievementsResponseItem = zod.object({
   "kind": zod.enum(['buzzer', 'name']),
   "id": zod.string(),
   "name": zod.string()
-}).describe('Something a milestone lets a player use'),zod.null()])
+}).describe('Something a milestone lets a player use'),zod.null()]),
+  "plate": zod.string().nullable().describe('The picture frame it gives')
 })
 export const ListAchievementsResponse = zod.array(ListAchievementsResponseItem)
 
@@ -381,7 +385,8 @@ export const RecordProfileEventResponse = zod.object({
   "kind": zod.enum(['buzzer', 'name']),
   "id": zod.string(),
   "name": zod.string()
-}).describe('Something a milestone lets a player use'),zod.null()]).optional()
+}).describe('Something a milestone lets a player use'),zod.null()]).optional(),
+  "plate": zod.string().nullish().describe('The picture frame it gives')
 }))
 })
 
@@ -562,7 +567,8 @@ export const CreateMatchResponse = zod.object({
   "kind": zod.enum(['buzzer', 'name']),
   "id": zod.string(),
   "name": zod.string()
-}).describe('Something a milestone lets a player use'),zod.null()]).optional()
+}).describe('Something a milestone lets a player use'),zod.null()]).optional(),
+  "plate": zod.string().nullish().describe('The picture frame it gives')
 })),
   "moments": zod.array(zod.object({
   "title": zod.string(),
@@ -690,7 +696,8 @@ export const GetMatchResponse = zod.object({
   "kind": zod.enum(['buzzer', 'name']),
   "id": zod.string(),
   "name": zod.string()
-}).describe('Something a milestone lets a player use'),zod.null()]).optional()
+}).describe('Something a milestone lets a player use'),zod.null()]).optional(),
+  "plate": zod.string().nullish().describe('The picture frame it gives')
 })),
   "moments": zod.array(zod.object({
   "title": zod.string(),
@@ -830,7 +837,8 @@ export const MatchActionResponse = zod.object({
   "kind": zod.enum(['buzzer', 'name']),
   "id": zod.string(),
   "name": zod.string()
-}).describe('Something a milestone lets a player use'),zod.null()]).optional()
+}).describe('Something a milestone lets a player use'),zod.null()]).optional(),
+  "plate": zod.string().nullish().describe('The picture frame it gives')
 })),
   "moments": zod.array(zod.object({
   "title": zod.string(),
@@ -941,8 +949,9 @@ export const CreateRoomResponse = zod.object({
   "id": zod.string(),
   "tier": zod.string(),
   "element": zod.int().nullable(),
-  "row": zod.int().nullable()
-}).describe('The frame around a player\'s name. Either element or row is set'),zod.null()]),
+  "row": zod.int().nullable(),
+  "plate": zod.string().nullable().describe('A picture frame')
+}).describe('The frame around a player\'s name. One of element, row or plate is set'),zod.null()]),
   "flair": zod.union([zod.object({
   "id": zod.string(),
   "title": zod.string(),
@@ -1054,7 +1063,8 @@ export const CreateRoomResponse = zod.object({
   "kind": zod.enum(['buzzer', 'name']),
   "id": zod.string(),
   "name": zod.string()
-}).describe('Something a milestone lets a player use'),zod.null()]).optional()
+}).describe('Something a milestone lets a player use'),zod.null()]).optional(),
+  "plate": zod.string().nullish().describe('The picture frame it gives')
 })),
   "moments": zod.array(zod.object({
   "title": zod.string(),
@@ -1148,8 +1158,9 @@ export const JoinRoomResponse = zod.object({
   "id": zod.string(),
   "tier": zod.string(),
   "element": zod.int().nullable(),
-  "row": zod.int().nullable()
-}).describe('The frame around a player\'s name. Either element or row is set'),zod.null()]),
+  "row": zod.int().nullable(),
+  "plate": zod.string().nullable().describe('A picture frame')
+}).describe('The frame around a player\'s name. One of element, row or plate is set'),zod.null()]),
   "flair": zod.union([zod.object({
   "id": zod.string(),
   "title": zod.string(),
@@ -1261,7 +1272,8 @@ export const JoinRoomResponse = zod.object({
   "kind": zod.enum(['buzzer', 'name']),
   "id": zod.string(),
   "name": zod.string()
-}).describe('Something a milestone lets a player use'),zod.null()]).optional()
+}).describe('Something a milestone lets a player use'),zod.null()]).optional(),
+  "plate": zod.string().nullish().describe('The picture frame it gives')
 })),
   "moments": zod.array(zod.object({
   "title": zod.string(),
@@ -1388,8 +1400,9 @@ export const RoomActionResponse = zod.object({
   "id": zod.string(),
   "tier": zod.string(),
   "element": zod.int().nullable(),
-  "row": zod.int().nullable()
-}).describe('The frame around a player\'s name. Either element or row is set'),zod.null()]),
+  "row": zod.int().nullable(),
+  "plate": zod.string().nullable().describe('A picture frame')
+}).describe('The frame around a player\'s name. One of element, row or plate is set'),zod.null()]),
   "flair": zod.union([zod.object({
   "id": zod.string(),
   "title": zod.string(),
@@ -1501,7 +1514,8 @@ export const RoomActionResponse = zod.object({
   "kind": zod.enum(['buzzer', 'name']),
   "id": zod.string(),
   "name": zod.string()
-}).describe('Something a milestone lets a player use'),zod.null()]).optional()
+}).describe('Something a milestone lets a player use'),zod.null()]).optional(),
+  "plate": zod.string().nullish().describe('The picture frame it gives')
 })),
   "moments": zod.array(zod.object({
   "title": zod.string(),
@@ -1595,8 +1609,9 @@ export const SyncRoomResponse = zod.object({
   "id": zod.string(),
   "tier": zod.string(),
   "element": zod.int().nullable(),
-  "row": zod.int().nullable()
-}).describe('The frame around a player\'s name. Either element or row is set'),zod.null()]),
+  "row": zod.int().nullable(),
+  "plate": zod.string().nullable().describe('A picture frame')
+}).describe('The frame around a player\'s name. One of element, row or plate is set'),zod.null()]),
   "flair": zod.union([zod.object({
   "id": zod.string(),
   "title": zod.string(),
@@ -1708,7 +1723,8 @@ export const SyncRoomResponse = zod.object({
   "kind": zod.enum(['buzzer', 'name']),
   "id": zod.string(),
   "name": zod.string()
-}).describe('Something a milestone lets a player use'),zod.null()]).optional()
+}).describe('Something a milestone lets a player use'),zod.null()]).optional(),
+  "plate": zod.string().nullish().describe('The picture frame it gives')
 })),
   "moments": zod.array(zod.object({
   "title": zod.string(),

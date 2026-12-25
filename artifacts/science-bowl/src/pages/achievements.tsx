@@ -13,12 +13,14 @@ import {
 import { PageHeader } from "@/components/shell";
 import { AchievementIcon, palette, tierRank, TIER_ORDER } from "@/components/achievement-icon";
 import { FlairBadge } from "@/components/flair";
-import { NameFrame } from "@/components/name-frame";
-import { RewardButton, RewardLabel } from "@/components/rewards";
+import { NameFrame, Plate as FramePlate } from "@/components/name-frame";
+import { PlatePicker } from "@/components/plate-picker";
+import { PlateButton, RewardButton, RewardLabel } from "@/components/rewards";
 import { Btn, Empty, ErrorRow, Meter, Panel, Seg } from "@/components/kit";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { element } from "@/lib/elements";
+import { plateName } from "@/lib/plates";
 import { usePlayer } from "@/lib/player";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
@@ -162,12 +164,15 @@ export default function AchievementsPage() {
                     <span className="font-mono text-[11px]">{a.progress}/{a.target}</span>
                   </span>
                 )}
+                {a.plate && <span className="text-xs">You get: {plateName(a.plate)}</span>}
                 {a.reward && <span className="text-xs inline-flex items-center gap-1.5">You get: <RewardLabel reward={a.reward} /></span>}
               </span>
             </button>
           ))}
         </div>
       </section>
+
+      <PlatePicker all={all} onOpen={setOpenId} />
 
       <section className="border bg-card mb-6 p-5" data-testid="section-rewards">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
@@ -343,7 +348,7 @@ export default function AchievementsPage() {
       )}
 
       <Dialog open={!!open} onOpenChange={(o) => !o && setOpenId(null)}>
-        <DialogContent className="max-w-2xl p-0 gap-0 overflow-hidden">
+        <DialogContent className="max-w-2xl p-0 gap-0 overflow-y-auto max-h-[90vh]">
           {open && <Detail a={open} pinned={pinned.includes(open.id)} onPin={() => togglePin(open.id)} worn={player.flair?.id === open.id} onWear={() => setFlair(player.flair?.id === open.id ? null : open.id)} pinBusy={update.isPending} />}
         </DialogContent>
       </Dialog>
@@ -394,6 +399,7 @@ function Plate({ a, pinned, onOpen }: { a: Achievement; pinned: boolean; onOpen:
             </span>
           </div>
         )}
+        {a.plate && <div className="text-[11px] mt-1 truncate">Gives: {plateName(a.plate)}</div>}
         {a.reward && <div className="text-[11px] mt-1 truncate">Gives: {a.reward.name}</div>}
         {rarityText(a) && <div className="font-mono text-[10px] text-muted-foreground mt-1">{rarityText(a)}</div>}
       </div>
@@ -441,6 +447,12 @@ function Detail({ a, pinned, onPin, pinBusy, worn, onWear }: { a: Achievement; p
               <dd><Link href={`/collection?element=${a.card.element}`} className="underline underline-offset-4" data-testid="link-card">{element(a.card.element).name} card and frame</Link></dd>
             </>
           )}
+          {a.plate && (
+            <>
+              <dt className="text-muted-foreground">Gives</dt>
+              <dd className="min-w-0"><FramePlate plate={a.plate}>{plateName(a.plate)}</FramePlate></dd>
+            </>
+          )}
           {a.reward && (
             <>
               <dt className="text-muted-foreground">Gives</dt>
@@ -455,6 +467,7 @@ function Detail({ a, pinned, onPin, pinBusy, worn, onWear }: { a: Achievement; p
           )}
         </dl>
         <div className="mt-auto pt-5 flex flex-wrap gap-2">
+          {a.unlocked && a.plate && <PlateButton plate={a.plate} />}
           {a.unlocked && a.reward && <RewardButton reward={a.reward} />}
           {a.unlocked && (
             <Btn variant={worn ? "line" : "solid"} onClick={onWear} disabled={pinBusy} data-testid={`button-flair-${a.id}`}>

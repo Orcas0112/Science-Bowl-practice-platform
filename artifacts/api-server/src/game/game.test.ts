@@ -19,7 +19,7 @@ import { DAILY_POINTS, dailyScore, streaks } from "./daily";
 import { ownsReward, REWARDS } from "./rewards";
 import { speechify } from "../speech/normalize";
 import { corrections } from "../speech/pronounce";
-import { CARDS, frameView, ownsFrame, rowComplete } from "./elements";
+import { CARDS, frameView, ownsFrame, PLATES, rowComplete } from "./elements";
 import { counter, LIMITS, network } from "../lib/limits";
 import { ACHIEVEMENTS, newlyUnlocked, type MatchRecord } from "./achievements";
 import type { GameEvent, MatchConfig, MatchState, Question } from "./types";
@@ -374,7 +374,27 @@ test("every original badge gives a card, every element can be earned, and frames
   for (const bad of ["row-0", "row-8", "row-1x", "", "nope"]) assert.equal(ownsFrame(bad, [h, he, bad]), false, bad);
   assert.equal(frameView("removed"), null);
   assert.equal(frameView(h, false)!.id, "");
-  assert.deepEqual(frameView("row-2"), { id: "row-2", tier: "Row", element: null, row: 2 });
+  assert.deepEqual(frameView("row-2"), { id: "row-2", tier: "Row", element: null, row: 2, plate: null });
+});
+
+test("picture frames come from the right badges and must be earned", () => {
+  const titles = Object.fromEntries([...PLATES].map(([id, plate]) => [plate, ACHIEVEMENTS.find((a) => a.id === id)!.title]));
+  assert.deepEqual(titles, {
+    wave: "Powered Up", seed: "Field Biologist", ring: "Lab Partner", moon: "Week Streak",
+    line: "Lightning Reflexes", tour: "Houston, No Problems", chaos: "The Impossible Comeback", echo: "Walking Encyclopedia",
+  });
+  for (const [id, plate] of PLATES) {
+    const badge = ACHIEVEMENTS.find((a) => a.id === id)!;
+    assert.ok(!badge.hidden && !badge.unavailable, `${badge.title} cannot be earned in the open`);
+    assert.equal(ownsFrame(`plate-${plate}`, [id]), true);
+    assert.equal(ownsFrame(`plate-${plate}`, [...PLATES.keys()].filter((x) => x !== id)), false);
+    assert.equal(frameView(`plate-${plate}`, false)!.plate, plate, "rooms still see which picture it is");
+    assert.equal(frameView(id)?.plate ?? null, null, "the badge's old card frame is unchanged");
+  }
+  for (const bad of ["plate-", "plate-nope", "moon"]) {
+    assert.equal(ownsFrame(bad, [...PLATES.keys()]), false, bad);
+    assert.equal(frameView(bad), null, bad);
+  }
 });
 
 test("a beginner who loses still earns milestones, and the numbers count only the player's own answers", () => {

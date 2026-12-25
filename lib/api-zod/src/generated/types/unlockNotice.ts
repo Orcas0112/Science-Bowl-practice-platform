@@ -18,4 +18,9 @@ export interface UnlockNotice {
   /** @nullable */
   art?: string | null;
   reward?: Reward | null;
+  /**
+     * The picture frame it gives
+     * @nullable
+     */
+  plate?: string | null;
 }

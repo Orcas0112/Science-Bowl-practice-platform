@@ -1,6 +1,6 @@
 import { ACHIEVEMENTS, derive, localDay, type Context } from "./achievements";
 import { artFor } from "./art";
-import { cardOf } from "./elements";
+import { cardOf, plateOf } from "./elements";
 import { rewardOf } from "./rewards";
 import type { GameEvent, MatchState } from "./types";
 
@@ -79,7 +79,7 @@ export function achievementList(
       id: a.id, category: a.category, hidden: a.hidden, unlocked: !!u,
       title: secret ? null : a.title, description: secret ? null : a.description, hint: secret ? a.hint : null,
       tier: a.tier, icon: secret ? "locked" : a.icon,
-      card: secret ? null : cardOf(a.id), reward: rewardOf(a.id),
+      card: secret ? null : cardOf(a.id), reward: rewardOf(a.id), plate: plateOf(a.id),
       art: secret ? null : artFor(a.id), // locked hidden artwork never leaves the server
       progress: progressive ? Math.min(a.target, u ? a.target : a.progress(d)) : null, target: progressive ? a.target : null,
       unlockedAt: u ? u.unlockedAt.toISOString() : null, timesEarned: u?.times ?? 0,
