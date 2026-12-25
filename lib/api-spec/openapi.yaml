@@ -1304,6 +1304,20 @@
        "null"
       ],
       "description": "Id of an unlocked achievement to show beside the name; null removes it"
+     },
+     "buzzer": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Buzzer sound from an earned reward; null removes it"
+     },
+     "nameStyle": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Name color from an earned reward; null removes it"
      }
     },
     "required": []
@@ -1447,6 +1461,18 @@
      },
      "xp": {
       "type": "integer"
+     },
+     "buzzer": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "nameStyle": {
+      "type": [
+       "string",
+       "null"
+      ]
      }
     },
     "required": [
@@ -1458,7 +1484,9 @@
      "frame",
      "flair",
      "level",
-     "xp"
+     "xp",
+     "buzzer",
+     "nameStyle"
     ]
    },
    "SubjectWeight": {
@@ -1860,6 +1888,16 @@
        "string",
        "null"
       ]
+     },
+     "reward": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Reward"
+       },
+       {
+        "type": "null"
+       }
+      ]
      }
     },
     "required": [
@@ -2175,7 +2213,8 @@
        "mastery",
        "team",
        "exploration",
-       "legendary"
+       "legendary",
+       "milestone"
       ]
      },
      "hidden": {
@@ -2256,6 +2295,16 @@
        "string",
        "null"
       ]
+     },
+     "reward": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Reward"
+       },
+       {
+        "type": "null"
+       }
+      ]
      }
     },
     "required": [
@@ -2275,7 +2324,8 @@
      "timesEarned",
      "rarityPercent",
      "unavailableReason",
-     "art"
+     "art",
+     "reward"
     ]
    },
    "Accuracy": {
@@ -2440,7 +2490,8 @@
       "type": [
        "integer",
        "null"
-      ]
+      ],
+      "description": "Out of 1,000"
      },
      "correct": {
       "type": [
@@ -2453,6 +2504,29 @@
       "items": {
        "$ref": "#/components/schemas/MatchSummary"
       }
+     },
+     "results": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "boolean"
+      },
+      "description": "Right or wrong for each question, once finished"
+     },
+     "streak": {
+      "type": "integer"
+     },
+     "bestStreak": {
+      "type": "integer"
+     },
+     "friends": {
+      "type": "array",
+      "description": "Today's scores of people this player has shared a room with",
+      "items": {
+       "$ref": "#/components/schemas/DailyFriend"
+      }
      }
     },
     "required": [
@@ -2461,7 +2535,11 @@
      "completed",
      "score",
      "correct",
-     "history"
+     "history",
+     "results",
+     "streak",
+     "bestStreak",
+     "friends"
     ]
    },
    "ProfileEventInput": {
@@ -2748,6 +2826,18 @@
         "type": "null"
        }
       ]
+     },
+     "buzzer": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "nameStyle": {
+      "type": [
+       "string",
+       "null"
+      ]
      }
     },
     "required": [
@@ -2759,7 +2849,9 @@
      "role",
      "isHost",
      "frame",
-     "flair"
+     "flair",
+     "buzzer",
+     "nameStyle"
     ]
    },
    "RoomYou": {
@@ -2942,6 +3034,45 @@
      "serverNow",
      "privateQuestion",
      "startBlocker"
+    ]
+   },
+   "Reward": {
+    "type": "object",
+    "description": "Something a milestone lets a player use",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "buzzer",
+       "name"
+      ]
+     },
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "id",
+     "name"
+    ]
+   },
+   "DailyFriend": {
+    "type": "object",
+    "properties": {
+     "nickname": {
+      "type": "string"
+     },
+     "score": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "nickname",
+     "score"
     ]
    }
   }

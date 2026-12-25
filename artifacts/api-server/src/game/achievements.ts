@@ -1,5 +1,6 @@
 import { questions } from "./bank";
 import { acceptedAnswers } from "./answers";
+import { dailyScore, streaks } from "./daily";
 import { VOICES } from "../speech/voices";
 import type { GameEvent, MatchConfig, Question, Seat, Team } from "./types";
 
@@ -21,10 +22,13 @@ export interface Facts {
   flair?: string;
   /** The name frame in use; see elements.ts. */
   frame?: string;
+  /** The buzzer sound and name color in use; see rewards.ts. */
+  buzzer?: string;
+  nameStyle?: string;
 }
 export interface Context { matches: MatchRecord[]; facts: Facts; unlocked: Set<string> }
 
-type Category = "hidden" | "skill" | "mastery" | "team" | "exploration" | "legendary";
+type Category = "hidden" | "skill" | "mastery" | "team" | "exploration" | "legendary" | "milestone";
 type Tier = "Common" | "Uncommon" | "Rare" | "Epic" | "Legendary";
 export interface Achievement {
   id: string; num: number; title: string; description: string; category: Category; hidden: boolean; tier: Tier;
@@ -120,7 +124,7 @@ function distinctPick(options: string[][], used = new Set<string>()): boolean {
 const registry: Achievement[] = [];
 interface Extra { target?: number; hint?: string; unavailable?: string; needs?: (q: Question) => boolean; min?: number }
 function add(num: number, title: string, description: string, tier: Tier, icon: string, progress: (c: Derived) => number, x: Extra = {}) {
-  const category: Category = num <= 60 ? "hidden" : num <= 85 ? "skill" : num <= 105 ? "mastery" : num <= 125 ? "team" : num <= 140 ? "exploration" : "legendary";
+  const category: Category = num <= 60 ? "hidden" : num <= 85 ? "skill" : num <= 105 ? "mastery" : num <= 125 ? "team" : num <= 140 ? "exploration" : num <= 150 ? "legendary" : "milestone";
   const target = x.target ?? 1;
   let unavailable = x.unavailable ?? null;
   if (!unavailable && x.needs && questions.filter((q) => !q.skipScoring && x.needs!(q)).length < (x.min ?? target))
@@ -446,7 +450,66 @@ add(147, "Universal Constant", "Reach at least 90% accuracy across at least 50 d
 add(148, "The Unthinkable", "Win a qualifying match while scoring every toss-up and associated bonus offered.", "Legendary", "trophy", (c) =>
   any(c.qualifying.some((m) => won(m) && m.events.filter((e) => e.kind === "tossup" && e.team === "A" && e.correct).length === tossups(m) && m.events.filter((e) => e.kind === "bonus").every((e) => e.correct))));
 add(149, "Dream Team", "Win ten qualifying matches with the same four-person team while every teammate contributes a correct toss-up in each.", "Legendary", "team", (c) => sameTeamWins(c, everyContributes), { target: 10 });
-add(150, "The Collector", "Unlock every other available achievement.", "Legendary", "trophy", (c) => unlockedShare(c, (a) => a.num !== 150), { target: countOf(() => true) });
+add(150, "The Collector", "Unlock every other available achievement.", "Legendary", "trophy", (c) => unlockedShare(c, (a) => a.num < 150), { target: countOf((a) => a.num < 150) });
+
+// 151-192 milestones: clear goals for everyone, easy ones first. Losing never stands in the way of the first ones.
+const played = (c: Derived) => c.finished.filter((m) => m.events.some((e) => e.seat === OWNER));
+const matchesPlayed = (num: number, title: string, n: number, tier: Tier, icon: string) =>
+  add(num, title, n === 1 ? "Finish your first match." : `Finish ${n} matches.`, tier, icon, (c) => played(c).length, { target: n });
+matchesPlayed(151, "First Steps", 1, "Common", "star");
+matchesPlayed(152, "Warming Up", 5, "Common", "rise");
+matchesPlayed(153, "Regular", 15, "Uncommon", "rise");
+matchesPlayed(154, "Dedicated", 40, "Rare", "rise");
+matchesPlayed(155, "Marathon", 100, "Epic", "rise");
+const wins = (num: number, title: string, n: number, tier: Tier) =>
+  add(num, title, n === 1 ? "Win your first match against another team." : `Win ${n} matches against another team.`, tier, "trophy", (c) => c.finished.filter((m) => opponents(m) && won(m)).length, { target: n });
+wins(156, "First Win", 1, "Common");
+wins(157, "Winning Habit", 5, "Uncommon");
+wins(158, "Champion in Training", 20, "Rare");
+wins(159, "Unstoppable", 50, "Epic");
+const rights = (num: number, title: string, n: number, tier: Tier, icon = "book") =>
+  add(num, title, n === 1 ? "Answer your first question correctly." : `Answer ${n.toLocaleString("en-US")} different questions correctly.`, tier, icon, (c) => distinct(right(c)), { target: n });
+rights(160, "Got One!", 1, "Common", "star");
+rights(161, "Ten Down", 10, "Common");
+rights(162, "Half a Hundred", 50, "Uncommon");
+rights(163, "Triple Digits", 100, "Uncommon");
+rights(164, "Brainiac", 250, "Rare");
+rights(165, "Walking Encyclopedia", 1000, "Legendary");
+const SUBJECT_STEPS: [string, string, string, string][] = [
+  ["Mathematics", "math", "Number Cruncher", "Math Whiz"], ["Physics", "physics", "Force of Nature", "Physics Pro"],
+  ["Chemistry", "chemistry", "Good Chemistry", "Lab Partner"], ["Biology and Life Science", "biology", "Signs of Life", "Field Biologist"],
+  ["Energy", "energy", "Powered Up", "Energy Expert"], ["Earth and Space Science", "Earth and space", "Down to Earth", "Space Cadet"],
+];
+SUBJECT_STEPS.forEach(([name, label, first, second], i) => {
+  const done = (c: Derived) => distinct(right(c).filter((e) => e.subject === name));
+  add(166 + i, first, `Answer 5 different ${label} questions correctly.`, "Common", "flask", done, { target: 5 });
+  add(172 + i, second, `Answer 15 different ${label} questions correctly.`, "Uncommon", "flask", done, { target: 15 });
+});
+add(178, "All-Rounder", "Answer a question correctly in all six subjects.", "Common", "circle", (c) => new Set(right(c).map((e) => e.subject)).size, { target: 6 });
+const dailies = (c: Derived) => {
+  const first = new Map<string, MatchRecord>();
+  for (const m of c.finished) if (m.config.mode === "daily" && !first.has(m.date)) first.set(m.date, m); // only the first try each day counts
+  return [...first.values()];
+};
+const bestDaily = (c: Derived) => max(dailies(c).map((m) => dailyScore(m.events)));
+add(179, "Daily Dose", "Finish a daily challenge.", "Common", "sun", (c) => any(dailies(c).length > 0));
+const dailyStreak = (num: number, title: string, n: number, tier: Tier) =>
+  add(num, title, `Finish the daily challenge ${n} days in a row.`, tier, "sun", (c) => { const d = dailies(c).map((m) => m.date); return streaks(d, d.at(-1) ?? "").best; }, { target: n });
+dailyStreak(180, "On Fire", 3, "Uncommon");
+dailyStreak(181, "Week Streak", 7, "Rare");
+dailyStreak(182, "Two-Week Streak", 14, "Epic");
+add(183, "Daily Ace", "Score 800 or more in a daily challenge.", "Uncommon", "target", (c) => any(bestDaily(c) >= 800));
+add(184, "Perfect Day", "Score all 1,000 points in a daily challenge.", "Epic", "target", (c) => any(bestDaily(c) >= 1000));
+const together = (c: Derived) => played(c).filter((m) => peopleOn(m, "A").length + peopleOn(m, "B").length > 0);
+add(185, "Better Together", "Finish a multiplayer match with a friend.", "Common", "team", (c) => any(together(c).length > 0));
+add(186, "Party Time", "Finish multiplayer matches with 3 different people.", "Uncommon", "team", (c) => new Set(together(c).flatMap((m) => [...rivals(m), ...mates(m)])).size, { target: 3 });
+add(187, "Room Regular", "Finish 10 multiplayer matches.", "Rare", "team", (c) => together(c).length, { target: 10 });
+const bonuses = (c: Derived) => right(c).filter((e) => e.kind === "bonus");
+add(188, "Bonus Time", "Answer a bonus correctly.", "Common", "star", (c) => any(bonuses(c).length > 0));
+add(189, "Bonus Hunter", "Answer 25 different bonuses correctly.", "Uncommon", "star", (c) => distinct(bonuses(c)), { target: 25 });
+add(190, "Quick on the Buzzer", "Buzz in before the question ends and get it right.", "Uncommon", "bolt", (c) => any(right(c).some((e) => e.kind === "tossup" && e.interrupted)));
+add(191, "Learned It", "Get a question right that you missed before.", "Common", "loop", (c) => any(right(c).some((e) => e.missedOn !== null)));
+add(192, "Good Sport", "Finish a match to the end, even though the other team wins.", "Common", "balance", (c) => any(played(c).some((m) => m.winner === "B")));
 
 export const ACHIEVEMENTS = registry;
 

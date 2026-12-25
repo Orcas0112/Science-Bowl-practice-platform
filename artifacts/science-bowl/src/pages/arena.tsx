@@ -23,6 +23,9 @@ import { usePlayer } from "@/lib/player";
 import { useLaunch } from "@/lib/use-launch";
 import { SEAT_LABEL, keyFromEvent, keyLabel, usePrefs, getPrefs } from "@/lib/prefs";
 import { estimateMs, playClip, playLine, stopSpeech, unlockAudio, withVoice, WORD_MS } from "@/lib/speech";
+import { playBuzzer } from "@/lib/buzzers";
+import { DailyResult } from "@/components/daily-result";
+import { Unlocks } from "@/components/rewards";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
@@ -223,6 +226,7 @@ export default function ArenaPage() {
     const st = seatOf(seat);
     if (!s || !st || !s.eligibleTeams.includes(st.team)) return;
     buzzLock.current = true;
+    if (seat === "A-C" && st.type === "human") playBuzzer(player.buzzer);
     const frac = reading.current ? readFrac.current : 1;
     const msAfter = readEndedAt.current && !reading.current ? Date.now() - readEndedAt.current : 0;
     cancelScript();
@@ -797,6 +801,7 @@ export default function ArenaPage() {
                       seat={seat}
                       flair={seat.code === "A-C" ? player.flair : null}
                       frame={seat.code === "A-C" ? player.frame : null}
+                      nameStyle={seat.code === "A-C" ? player.nameStyle : null}
                       keyName={prefs.keys[seat.code as keyof typeof prefs.keys]}
                       active={s.recognizedSeat === seat.code || (s.phase === "bonus" && bonusCaptain?.code === seat.code)}
                       canBuzz={buzzOpen && seat.type === "human" && s.eligibleTeams.includes(seat.team) && (s.phase === "tossup" || s.phase === "ready")}
@@ -941,7 +946,7 @@ function TeamScore({ team, name, score, highlight, right }: { team: "A" | "B"; n
   );
 }
 
-function SeatCard({ seat, flair, frame, keyName, active, canBuzz, onBuzz }: { seat: Seat; flair?: Flair | null; frame?: FrameData | null; keyName?: string; active: boolean; canBuzz: boolean; onBuzz: () => void }) {
+function SeatCard({ seat, flair, frame, nameStyle, keyName, active, canBuzz, onBuzz }: { seat: Seat; flair?: Flair | null; frame?: FrameData | null; nameStyle?: string | null; keyName?: string; active: boolean; canBuzz: boolean; onBuzz: () => void }) {
   const human = seat.type === "human";
   return (
     <button
@@ -974,7 +979,7 @@ function SeatCard({ seat, flair, frame, keyName, active, canBuzz, onBuzz }: { se
       </div>
       <div className="flex items-center gap-1.5 mt-0.5">
         <FlairBadge flair={flair} />
-        <NameFrame frame={frame} className="text-sm font-medium">{seat.name}</NameFrame>
+        <NameFrame frame={frame} nameStyle={nameStyle} className="text-sm font-medium">{seat.name}</NameFrame>
       </div>
       <FlairTitle flair={flair} />
       <div className="mt-auto font-mono text-[11px] text-muted-foreground flex gap-2">
@@ -1020,37 +1025,25 @@ function Log({ s }: { s: MatchState }) {
   );
 }
 
-function Unlocks({ list }: { list: MatchState["newAchievements"] }) {
-  if (!list?.length) return null;
-  return (
-    <div className="border-t pt-3 grid gap-2 text-left">
-      {list.map((a) => (
-        <div key={a.id} className="flex items-center gap-3" data-testid={`notice-achievement-${a.id}`}>
-          <AchievementIcon icon={a.icon} tier={a.tier} art={a.art} className="w-8 h-8" />
-          <div>
-            <div className="text-sm font-medium">
-              {a.title} <span className="font-mono text-[10.5px] text-muted-foreground uppercase ml-1">{a.tier}</span>
-            </div>
-            <div className="text-xs text-muted-foreground">{a.description}</div>
-            {a.card && <Link href={`/collection?element=${a.card.element}`} className="text-xs underline underline-offset-4" data-testid={`link-card-${a.id}`}>New card and frame: {element(a.card.element).name}</Link>}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function Finished({ s }: { s: MatchState }) {
   const { launch, pending } = useLaunch();
   const [, navigate] = useLocation();
   const winnerName = s.winner === "A" || s.winner === "B" ? s.teamNames[s.winner] : null;
+  const daily = s.config.mode === "daily";
   return (
     <div className="min-h-[100dvh] max-w-4xl mx-auto px-4 py-10">
       <div className="label-caps">Final</div>
-      <h1 className="text-3xl font-semibold mb-6" data-testid="text-winner">
+      <h1 className={cn("text-3xl font-semibold", daily ? "sr-only" : "mb-6")} data-testid="text-winner">
         {winnerName ? `${winnerName} wins` : s.winner === "tie" || !s.winner ? "Match complete" : s.winner}
       </h1>
-      <div className="grid grid-cols-2 border mb-8">
+      {daily && <div className="mb-8"><DailyResult /></div>}
+      {s.newAchievements.length > 0 && (
+        <section className="border-2 border-team-a bg-card p-4 mb-8" data-testid="panel-new-awards">
+          <h2 className="font-display text-xl font-semibold mb-3">{s.newAchievements.length === 1 ? "You earned an award!" : `You earned ${s.newAchievements.length} awards!`}</h2>
+          <Unlocks list={s.newAchievements} />
+        </section>
+      )}
+      <div className={cn("grid grid-cols-2 border mb-8", daily && "hidden")}>
         {(["A", "B"] as const).map((t) => (
           <div key={t} className={cn("p-5 border-t-4", t === "A" ? "border-t-team-a border-r" : "border-t-team-b", s.winner === t && "bg-muted")}>
             <div className="label-caps">Team {t}</div>
@@ -1091,16 +1084,12 @@ function Finished({ s }: { s: MatchState }) {
           )}
         </div>
       </div>
-      {s.newAchievements.length > 0 && (
-        <div className="border p-4 mb-8">
-          <div className="label-caps mb-3">Unlocked</div>
-          <Unlocks list={s.newAchievements} />
-        </div>
-      )}
       <div className="flex gap-2">
-        <Btn data-testid="button-rematch" disabled={pending} onClick={() => launch(s.config)} className="h-10 px-5">
-          Rematch
-        </Btn>
+        {!daily && (
+          <Btn data-testid="button-rematch" disabled={pending} onClick={() => launch(s.config)} className="h-10 px-5">
+            Rematch
+          </Btn>
+        )}
         <Btn variant="line" data-testid="button-home" onClick={() => navigate("/")} className="h-10 px-5">
           Home
         </Btn>

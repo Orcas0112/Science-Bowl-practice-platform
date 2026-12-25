@@ -15,7 +15,7 @@ const NAV = [
   { href: "/daily", label: "Daily" },
   { href: "/bank", label: "Question Bank" },
   { href: "/performance", label: "Performance" },
-  { href: "/achievements", label: "Achievements" },
+  { href: "/achievements", label: "Awards" },
   { href: "/collection", label: "Collection" },
   { href: "/settings", label: "Settings" },
 ];

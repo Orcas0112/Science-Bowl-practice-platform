@@ -18,4 +18,8 @@ export interface Player {
   flair: Flair | null;
   level: number;
   xp: number;
+  /** @nullable */
+  buzzer: string | null;
+  /** @nullable */
+  nameStyle: string | null;
 }

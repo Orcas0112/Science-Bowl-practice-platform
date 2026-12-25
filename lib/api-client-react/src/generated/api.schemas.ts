@@ -155,6 +155,16 @@ export interface PlayerUpdate {
      * @nullable
      */
   flair?: string | null;
+  /**
+     * Buzzer sound from an earned reward; null removes it
+     * @nullable
+     */
+  buzzer?: string | null;
+  /**
+     * Name color from an earned reward; null removes it
+     * @nullable
+     */
+  nameStyle?: string | null;
 }
 
 /**
@@ -208,6 +218,10 @@ export interface Player {
   flair: Flair | null;
   level: number;
   xp: number;
+  /** @nullable */
+  buzzer: string | null;
+  /** @nullable */
+  nameStyle: string | null;
 }
 
 export interface SubjectWeight {
@@ -422,6 +436,23 @@ export interface Result {
   note: string | null;
 }
 
+export type RewardKind = typeof RewardKind[keyof typeof RewardKind];
+
+
+export const RewardKind = {
+  buzzer: 'buzzer',
+  name: 'name',
+} as const;
+
+/**
+ * Something a milestone lets a player use
+ */
+export interface Reward {
+  kind: RewardKind;
+  id: string;
+  name: string;
+}
+
 export interface UnlockNotice {
   id: string;
   title: string;
@@ -431,6 +462,7 @@ export interface UnlockNotice {
   card?: ElementCard | null;
   /** @nullable */
   art?: string | null;
+  reward?: Reward | null;
 }
 
 export interface LogEntry {
@@ -554,6 +586,7 @@ export const AchievementCategory = {
   team: 'team',
   exploration: 'exploration',
   legendary: 'legendary',
+  milestone: 'milestone',
 } as const;
 
 export interface Achievement {
@@ -583,6 +616,7 @@ export interface Achievement {
   unavailableReason: string | null;
   /** @nullable */
   art: string | null;
+  reward: Reward | null;
 }
 
 export interface Accuracy {
@@ -621,15 +655,32 @@ export interface Stats {
   moments: Moment[];
 }
 
+export interface DailyFriend {
+  nickname: string;
+  score: number;
+}
+
 export interface DailyInfo {
   date: string;
   questionCount: number;
   completed: boolean;
-  /** @nullable */
+  /**
+     * Out of 1,000
+     * @nullable
+     */
   score: number | null;
   /** @nullable */
   correct: number | null;
   history: MatchSummary[];
+  /**
+     * Right or wrong for each question, once finished
+     * @nullable
+     */
+  results: boolean[] | null;
+  streak: number;
+  bestStreak: number;
+  /** Today's scores of people this player has shared a room with */
+  friends: DailyFriend[];
 }
 
 export type ProfileEventInputType = typeof ProfileEventInputType[keyof typeof ProfileEventInputType];
@@ -794,6 +845,10 @@ export interface RoomMember {
   isHost: boolean;
   frame: NameFrame | null;
   flair: Flair | null;
+  /** @nullable */
+  buzzer: string | null;
+  /** @nullable */
+  nameStyle: string | null;
 }
 
 export type RoomYouRole = typeof RoomYouRole[keyof typeof RoomYouRole];

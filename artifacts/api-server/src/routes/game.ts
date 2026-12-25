@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { Router, type IRouter, type Response } from "express";
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, gte, inArray, isNull, sql } from "drizzle-orm";
 import { db, matchesTable, playersTable, unlocksTable } from "@workspace/db";
 import { CreateMatchBody, CreatePlayerBody, MatchActionBody, RecordProfileEventBody, UpdatePlayerBody } from "@workspace/api-zod";
 import { byId, questions, SUBJECTS } from "../game/bank";
@@ -9,9 +9,11 @@ import { buildQueue, rng, type History } from "../game/select";
 import { apply, currentQuestion, loadQuestion, RuleError } from "../game/engine";
 import { view } from "../game/view";
 import { ACHIEVEMENTS, type Facts } from "../game/achievements";
-import { award, findPlayer, HttpError, localDay, records, states, type Player } from "../game/store";
+import { award, findPlayer, HttpError, localDay, notice, records, states, type Player } from "../game/store";
 import { artFor } from "../game/art";
 import { cardOf, frameView, ownsFrame } from "../game/elements";
+import { DAILY_POINTS, dailyResults, dailyScore, streaks } from "../game/daily";
+import { ownsReward } from "../game/rewards";
 import { speechify } from "../speech/normalize";
 import { prefetchParts, Rank, synth, synthPart, type Clip } from "../speech/tts";
 import { DEFAULT_VOICE, PHRASES, VOICES, voiceId } from "../speech/voices";
@@ -50,7 +52,7 @@ function rehearse(s: MatchState) {
 async function playerView(p: Player) {
   const correct = new Set((await states(p.id)).flatMap((s) => s.events.filter((e) => e.seat === "A-C" && e.correct).map((e) => e.qid)));
   const xp = correct.size * 10;
-  return { id: p.id, nickname: p.nickname, initials: p.initials, color: p.color, pinnedAchievements: p.pinned, flair: flairView((p.facts as Facts).flair), frame: frameView((p.facts as Facts).frame), xp, level: 1 + Math.floor(Math.sqrt(xp / 100)) };
+  return { id: p.id, nickname: p.nickname, initials: p.initials, color: p.color, pinnedAchievements: p.pinned, flair: flairView((p.facts as Facts).flair), frame: frameView((p.facts as Facts).frame), buzzer: (p.facts as Facts).buzzer ?? null, nameStyle: (p.facts as Facts).nameStyle ?? null, xp, level: 1 + Math.floor(Math.sqrt(xp / 100)) };
 }
 
 // ---------------------------------------------------------------- moderator voice
@@ -162,6 +164,14 @@ router.patch("/players/:playerId", async (req, res) => {
       if (!ownsFrame(body.frame, mine.map((u) => u.id))) throw new HttpError(409, "Collect this card before using its frame.");
     }
     if (body.frame !== undefined) facts.frame = body.frame ?? undefined;
+    for (const [kind, key] of [["buzzer", "buzzer"], ["name", "nameStyle"]] as const) {
+      const wanted = body[key];
+      if (wanted) {
+        const mine = await tx.select({ id: unlocksTable.achievementId }).from(unlocksTable).where(eq(unlocksTable.playerId, p.id));
+        if (!ownsReward(kind, wanted, mine.map((u) => u.id))) throw new HttpError(409, "Earn the award that gives this first.");
+      }
+      if (wanted !== undefined) facts[key] = wanted ?? undefined;
+    }
     const [updated] = await tx.update(playersTable).set({
       nickname: body.nickname ?? p.nickname, initials: body.initials?.toUpperCase() ?? p.initials,
       color: body.color ?? p.color, pinned: body.pinnedAchievements?.slice(0, 6) ?? p.pinned, facts: { ...facts },
@@ -184,6 +194,7 @@ router.get("/players/:playerId/stats", async (req, res) => {
 });
 router.get("/players/:playerId/achievements", async (req, res) => {
   const p = await findPlayer(req.params.playerId);
+  await db.transaction((tx) => award(tx, p)); // awards added since the last match count past matches too
   const unlocks = await db.select().from(unlocksTable).where(eq(unlocksTable.playerId, p.id));
   const holders = await db.select({ id: unlocksTable.achievementId, n: sql<number>`count(*)::int` }).from(unlocksTable).groupBy(unlocksTable.achievementId);
   const [{ n: players }] = (await db.select({ n: sql<number>`count(distinct ${matchesTable.playerId})::int` }).from(matchesTable).where(eq(matchesTable.finished, true))) as [{ n: number }];
@@ -207,15 +218,36 @@ router.post("/players/:playerId/events", async (req, res) => {
   });
   res.json({ newAchievements });
 });
+/** Today's daily scores of the people this player has shared a room with. Nobody else is listed. */
+async function friendScores(playerId: string, date: string) {
+  const shared = await db.select({ participants: matchesTable.participants }).from(matchesTable).where(sql`jsonb_exists(${matchesTable.participants}, ${playerId})`);
+  const ids = [...new Set(shared.flatMap((m) => Object.keys(m.participants ?? {})))].filter((id) => id !== playerId);
+  if (!ids.length) return [];
+  const rows = await db.select({ playerId: matchesTable.playerId, nickname: playersTable.nickname, state: matchesTable.state }).from(matchesTable)
+    .innerJoin(playersTable, eq(playersTable.id, matchesTable.playerId))
+    .where(and(inArray(matchesTable.playerId, ids), eq(matchesTable.finished, true), isNull(matchesTable.participants),
+      gte(matchesTable.createdAt, new Date(Date.now() - 36 * 3600_000)), sql`${matchesTable.state}->'config'->>'mode' = 'daily'`))
+    .orderBy(matchesTable.createdAt);
+  const first = new Map<string, { nickname: string; score: number }>();
+  for (const r of rows) {
+    const s = r.state as MatchState;
+    if (localDay(s.createdAt) === date && !first.has(r.playerId)) first.set(r.playerId, { nickname: r.nickname, score: dailyScore(s.events) });
+  }
+  return [...first.values()].sort((a, b) => b.score - a.score).slice(0, 20);
+}
 router.get("/players/:playerId/daily", async (req, res) => {
   const p = await findPlayer(req.params.playerId);
   const date = localDay(Date.now());
   const daily = (await states(p.id)).filter((s) => s.config.mode === "daily");
-  const first = daily.find((s) => localDay(s.createdAt) === date && s.phase === "finished");
+  const finished = daily.filter((s) => s.phase === "finished");
+  const first = finished.find((s) => localDay(s.createdAt) === date);
+  const results = first ? dailyResults(first.events) : null;
+  const streak = streaks(finished.map((s) => localDay(s.createdAt)), date);
   res.json({
-    date, questionCount: 10, completed: !!first, score: first?.scores.A ?? null,
-    correct: first ? first.events.filter((e) => e.correct && e.seat === "A-C").length : null,
-    history: daily.reverse().slice(0, 30).map(summary),
+    date, questionCount: DAILY_POINTS.length, completed: !!first, results, score: first ? dailyScore(first.events) : null,
+    correct: results ? results.filter(Boolean).length : null, streak: streak.current, bestStreak: streak.best,
+    friends: await friendScores(p.id, date),
+    history: daily.reverse().slice(0, 30).map((s) => ({ ...summary(s), scoreA: dailyScore(s.events) })),
   });
 });
 
@@ -242,7 +274,7 @@ router.post("/matches", async (req, res) => {
   if (config.presentation === "voice") config.audioEnabled = true;
   const id = randomUUID(), now = Date.now();
   const halfMs = config.mode === "regional" ? 8 * 60_000 : config.mode === "national" ? 10 * 60_000 : null;
-  const wanted = halfMs ? 60 : config.mode === "daily" ? 10 : (config.questionCount ?? (config.mode === "quick" ? 10 : 20));
+  const wanted = halfMs ? 60 : config.mode === "daily" ? DAILY_POINTS.length : (config.questionCount ?? (config.mode === "quick" ? 10 : 20));
   const past = history(await states(player.id));
   const queue = buildQueue(config, past, config.mode === "daily" ? `daily-${localDay(now)}` : id, wanted);
   if (!queue.length) throw new HttpError(400, "No questions match these filters.");
@@ -313,7 +345,7 @@ router.post("/matches/:matchId/actions", async (req, res) => {
       s.unlockedThisMatch = [...earlier, ...found.map((f) => f.id)];
       // The results screen repeats everything earned during the match.
       s.newAchievements = finished
-        ? ACHIEVEMENTS.filter((a) => s.unlockedThisMatch.includes(a.id)).map((a) => ({ id: a.id, title: a.title, description: a.description, tier: a.tier, icon: a.icon, art: artFor(a.id), card: cardOf(a.id) }))
+        ? ACHIEVEMENTS.filter((a) => s.unlockedThisMatch.includes(a.id)).map(notice)
         : found;
       await tx.update(matchesTable).set({ state: s }).where(eq(matchesTable.id, s.id));
     }

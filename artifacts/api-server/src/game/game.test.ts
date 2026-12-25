@@ -13,6 +13,9 @@ import { perspective } from "./perspective";
 import { applyAction, clipsNeeded, createRoom, joinRoom, roomView, advance, type RoomState } from "../rooms/room";
 import { joinClips, keyOf, readClip, saveClip } from "../speech/clip";
 import { STANDARD_LINES } from "../speech/lines";
+import { artFor } from "./art";
+import { DAILY_POINTS, dailyScore, streaks } from "./daily";
+import { ownsReward, REWARDS } from "./rewards";
 import { speechify } from "../speech/normalize";
 import { CARDS, frameView, ownsFrame, rowComplete } from "./elements";
 import { counter, LIMITS, network } from "../lib/limits";
@@ -168,10 +171,12 @@ const record = (events: GameEvent[], scores = { A: 0, B: 0 }): MatchRecord => ({
 });
 const unlocks = (matches: MatchRecord[], unlocked = new Set<string>()) => newlyUnlocked({ matches, facts: {}, unlocked }).map((a) => a.title);
 
-test("catalog holds 150 unique achievements, 60 of them hidden", () => {
-  assert.equal(ACHIEVEMENTS.length, 150);
-  assert.equal(new Set(ACHIEVEMENTS.map((a) => a.id)).size, 150);
-  assert.equal(new Set(ACHIEVEMENTS.map((a) => a.title)).size, 150);
+test("catalog holds the 150 original achievements, 60 of them hidden, and 42 milestones", () => {
+  assert.equal(ACHIEVEMENTS.length, 192);
+  assert.equal(ACHIEVEMENTS.filter((a) => a.category !== "milestone").length, 150);
+  assert.ok(ACHIEVEMENTS.every((a) => artFor(a.id)));
+  assert.equal(new Set(ACHIEVEMENTS.map((a) => a.id)).size, 192);
+  assert.equal(new Set(ACHIEVEMENTS.map((a) => a.title)).size, 192);
   assert.equal(ACHIEVEMENTS.filter((a) => a.hidden).length, 60);
 });
 
@@ -271,6 +276,20 @@ test("spoken form of choices and formulas", () => {
   assert.deepEqual(speechify("What is H2O?\nW) Water\nX) Salt"), ["What is H 2 O?", "W. Water", "X. Salt"]);
 });
 
+test("shape names and letters are spelled out, and pronunciation notes are not read", () => {
+  const say = (t: string) => speechify(t).join(" ");
+  assert.equal(say("Square ABCD and triangle BYC share side BC."), "Square A-B-C-D and triangle B-Y-C share side B-C.");
+  assert.equal(say("In triangle ABC, angle A measures 43 degrees."), "In triangle A-B-C, angle eh measures 43 degrees.");
+  assert.equal(say("A square has four sides."), "A square has four sides.");
+  assert.equal(say("Final score: Team A 40. Team B 8."), "Final score: Team eh 40. Team B 8.");
+  assert.equal(say("W) Chitin [KYE-tin]\nX) Keratin /KAIR-\nah-tin]\nY) A cell organelle forgan-ELL]"), "W. Chitin X. Keratin Y. A cell organelle");
+  assert.equal(say("How is ATP used by the DOE?"), "How is A-T-P used by the D-O-E?");
+  assert.equal(say("What is x — 7 at the point (-3, —8) and/or 5 m/s?"), "What is x minus 7 at the point (negative 3, negative 8) and/or 5 meters per second?");
+  assert.equal(say("Which is copper(II) [copper-two] oxide in Prophase II?"), "Which is copper two oxide in Prophase two?");
+  // No question may still contain a bracketed note.
+  for (const q of questions) assert.doesNotMatch(say(q.speech), /[[\]|]/, q.id);
+});
+
 test("request limits: each address has its own allowance, which comes back when the window ends", () => {
   const count = counter();
   for (let i = 0; i < LIMITS.newPlayers.max; i++) assert.equal(count("newPlayers", "a", 0), 0);
@@ -287,8 +306,8 @@ test("addresses: IPv4 stays whole, IPv6 counts by its /64 block", () => {
   assert.equal(network("2001:db8::1"), "2001:db8:0:0");
 });
 
-test("every badge gives a card, every element can be earned, and frames must be owned", () => {
-  assert.equal(CARDS.size, ACHIEVEMENTS.length);
+test("every original badge gives a card, every element can be earned, and frames must be owned", () => {
+  assert.equal(CARDS.size, 150);
   const first = [...CARDS].filter(([, c]) => !c.special);
   assert.deepEqual(first.map(([, c]) => c.element).sort((a, b) => a - b), Array.from({ length: 118 }, (_, i) => i + 1));
   for (const [id] of first) assert.ok(!ACHIEVEMENTS.find((a) => a.id === id)!.unavailable, `${id} cannot be earned`);
@@ -304,6 +323,45 @@ test("every badge gives a card, every element can be earned, and frames must be 
   assert.equal(frameView("removed"), null);
   assert.equal(frameView(h, false)!.id, "");
   assert.deepEqual(frameView("row-2"), { id: "row-2", tier: "Row", element: null, row: 2 });
+});
+
+test("a beginner who loses still earns milestones, and the numbers count only the player's own answers", () => {
+  const q = (i: number) => questions[i]!;
+  const said = (i: number, correct: boolean, seat = "A-C") => event({ qid: q(i).id, subject: q(i).subject, seat, team: "A", correct, tossIndex: i });
+  const lost = { ...record([said(0, true), said(1, false), said(2, true, "A-1")], { A: 4, B: 20 }), winner: "B" as const, finished: true, seats: [{ code: "B-C", team: "B" as const, type: "computer" as const, name: "B" }] };
+  const got = unlocks([lost]);
+  for (const t of ["First Steps", "Got One!", "Good Sport"]) assert.ok(got.includes(t), t);
+  for (const t of ["First Win", "Better Together", "Learned It"]) assert.ok(!got.includes(t), t);
+  assert.ok(!unlocks([{ ...record([]), finished: true }]).includes("First Steps"), "a match nobody answered in does not count");
+  assert.ok(unlocks([lost, record([said(1, true)])]).includes("Learned It"));
+  const friend = { ...lost, people: { "A-C": "me", "B-C": "you" } };
+  assert.ok(unlocks([friend]).includes("Better Together"));
+});
+
+test("daily challenge: points, streaks and awards", () => {
+  assert.equal(DAILY_POINTS.reduce((a, b) => a + b), 1000);
+  const all = DAILY_POINTS.map((_, i) => event({ kind: "tossup", seat: "A-C", correct: true, tossIndex: i }));
+  assert.equal(dailyScore(all), 1000);
+  assert.equal(dailyScore([...all.slice(0, 1), event({ kind: "tossup", seat: "A-C", correct: false, tossIndex: 9 })]), 50);
+  assert.deepEqual(streaks([], "2027-01-02"), { best: 0, current: 0 });
+  assert.deepEqual(streaks(["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-01"], "2027-01-02"), { best: 3, current: 3 });
+  assert.deepEqual(streaks(["2026-12-28", "2026-12-29", "2026-12-31"], "2027-01-02"), { best: 2, current: 0 });
+  const day = (date: string, events = all.slice(0, 8)) => ({ ...record(events), finished: true, date, config: { ...config, mode: "daily" as const } });
+  // 8 of 10 but only the easy ones is 700; the second try on a day never counts
+  assert.ok(!unlocks([day("2027-01-01"), day("2027-01-01", all)]).includes("Perfect Day"));
+  const got = unlocks([day("2027-01-01"), day("2027-01-02"), day("2027-01-03", all)]);
+  for (const t of ["Daily Dose", "On Fire", "Daily Ace", "Perfect Day"]) assert.ok(got.includes(t), t);
+  assert.ok(!got.includes("Week Streak"));
+});
+
+test("rewards belong to milestones and must be earned", () => {
+  for (const [id, r] of REWARDS) {
+    assert.equal(ACHIEVEMENTS.find((a) => a.id === id)?.category, "milestone", id);
+    assert.equal(ownsReward(r.kind, r.id, [id]), true);
+    assert.equal(ownsReward(r.kind, r.id, []), false);
+  }
+  assert.equal(new Set([...REWARDS.values()].map((r) => r.kind + r.id)).size, REWARDS.size);
+  assert.equal(ownsReward("name", "bell", ["a151"]), false);
 });
 
 test("joined sentences keep their full length, and a damaged part is an error", { skip: spawnSync("ffmpeg", ["-version"]).status !== 0 && "needs ffmpeg" }, async () => {

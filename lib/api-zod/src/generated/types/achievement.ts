@@ -7,6 +7,7 @@
  */
 import type { AchievementCategory } from './achievementCategory';
 import type { ElementCard } from './elementCard';
+import type { Reward } from './reward';
 
 export interface Achievement {
   id: string;
@@ -35,4 +36,5 @@ export interface Achievement {
   unavailableReason: string | null;
   /** @nullable */
   art: string | null;
+  reward: Reward | null;
 }

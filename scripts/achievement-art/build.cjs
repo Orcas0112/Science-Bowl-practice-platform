@@ -16,6 +16,7 @@ const PICK = {
 121:"shaking-hands",122:"cycle",123:"binoculars",124:"puzzle",125:"fireflake",
 126:"moon-bats",127:"drama-masks",128:"megaphone",129:"silenced",130:"microphone",131:"settings-knobs",132:"locked-chest",133:"time-trap",134:"dinosaur-bones",135:"bookshelf",136:"magic-potion",137:"cat",138:"swiss-army-knife",139:"cardboard-box-closed+sparkles" ,140:"notebook",
 141:"CUSTOMUNIFIED",142:"dice-twenty-faces-twenty",143:"CUSTOMGRAPH",144:"CUSTOMOMNI",145:"crown",146:"ancient-columns",147:"solar-system",148:"mighty-force",149:"dream-catcher+team-upgrade",150:"gems",
+151:"footsteps",152:"hiking",153:"path-distance",154:"mountaintop",155:"summits",156:"podium-winner",157:"laurels",158:"laurels-trophy",159:"crowned-explosion",160:"star-medal",161:"diploma",162:"book-pile",163:"graduate-cap",164:"idea",165:"archive-research",166:"triangle-target",167:"magnet",168:"round-bottom-flask",169:"plant-seed",170:"battery-100",171:"earth-america",172:"pencil-ruler",173:"lightning-frequency",174:"fizzing-flask",175:"microscope",176:"solar-power",177:"rocket-flight",178:"star-swirl",179:"calendar",180:"small-fire",181:"flame",182:"celebration-fire",183:"target-arrows",184:"sun-radiations",185:"conversation",186:"party-popper",187:"meeple-group",188:"present",189:"treasure-map",190:"lightning-bow",191:"upgrade",192:"thumb-up",
 };
 const icon = (name) => {
   const real = set.icons[name] ?? (set.aliases?.[name] && set.icons[set.aliases[name].parent]);
@@ -42,7 +43,7 @@ const CUSTOM = {
   PI: () => text("π", 376, 176, 210, accent),
 };
 const art = {}, mains = new Map(), problems = [];
-for (let n = 1; n <= 150; n++) {
+for (let n = 1; n <= 192; n++) {
   const spec = PICK[n];
   if (!spec) { problems.push(n + " has no art"); continue; }
   const [main, second] = spec.split("+");

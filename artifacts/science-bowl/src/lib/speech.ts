@@ -1,3 +1,4 @@
+import { unlockBuzzers } from "./buzzers";
 import { getPrefs } from "./prefs";
 
 /** The moderator voice is rendered by the server; the browser only plays audio. There is no robotic device-voice fallback. */
@@ -145,6 +146,7 @@ const SILENCE = `data:audio/wav;base64,${btoa(
 
 /** Call from a click or key press so later clips may start without one. */
 export function unlockAudio() {
+  unlockBuzzers();
   if (!player || !player.paused) return;
   player.src = SILENCE;
   void player.play().catch(() => {});
