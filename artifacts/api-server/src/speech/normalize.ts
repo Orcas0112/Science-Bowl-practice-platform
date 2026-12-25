@@ -67,6 +67,7 @@ const LETTERS: [RegExp, string | ((...m: string[]) => string)][] = [
   [/(?<=[a-z] )III\b/g, "three"], [/(?<=[a-z] )II\b/g, "two"], [/(?<=[a-z] )IV\b/g, "four"],
   // A letter A inside a sentence is a name ("angle A is"), not the word "a". "eh" is how the voice spells that sound.
   [/(?<=[a-z,]\s)A(?=\s)/g, "eh"], [/\ba(?= (?:equals|squared|cubed|plus|minus|times|to the (?:negative|[a-z]+th|\d+th)|be the number)\b)/g, "eh"], [/(?<=\b[fg] of )a(?= when\b)/g, "eh"], [/\ba(?= [=+] )/g, "eh"], [/(?<=square root of )a(?=\?)/g, "eh"],
+  [/\b(?:(\d+)\/(?=[a-z]\b)|([a-z])\/(?=\d))/g, (_, a, b) => `${a ?? b} over `], [/(?<=\([-–−]?\d+),(?=[-–−]?\d+\))/g, ", "], [/\bNaH\b/g, "N-A H"],
   [/\bAuNPs\b/g, "A-U nanoparticles"], [/\bMt\. (?=[A-Z])/g, "Mount "], [/\b(\d)((?:[A-Z][a-z]?){2,})(?=[\s.,;?]|$)/g, (_, n, f) => `${n} ${f!.match(/[A-Z][a-z]?/g)!.map((p) => (p.length > 1 ? spell(p.toUpperCase()) : p)).join(" ")}`],
   [/(?<=phase )I\b/g, "one"],
 ];
@@ -103,6 +104,6 @@ export function speechify(text: string): string[] {
     else parts.push(p);
     return parts;
   }, [])
-    // found by listening back: a choice that is one letter needs its full stop, and 88 a short pause before it
-    .map((p) => p.replace(/^([WXYZ]\. (?:[A-Z]|.* eh))$/, "$1.").replace(/^(Team \w+) 88\.$/, "$1, 88."));
+    // found by listening back: a choice that is one letter needs its full stop, and 80 and 88 a short pause before it
+    .map((p) => p.replace(/^([WXYZ]\. (?:[A-Z]|.* eh))$/, "$1.").replace(/^(Team \w+) (80|88)\.$/, "$1, $2."));
 }

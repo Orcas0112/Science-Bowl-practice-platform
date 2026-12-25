@@ -308,6 +308,7 @@ test("powers, formulas and charges are said as a moderator would, and no scannin
   assert.equal(say("Simplify a⁷ times a⁵ in the years 10–20."), "Simplify eh to the seventh times eh to the fifth in the years 10–20.");
   assert.equal(say("Z) CaO yields Ca(OH)₂; 1) Na+; 2) Cl-"), "Z. C-A O yields C-A, O H, taken twice; 1. N-A plus; 2. C-L minus");
   assert.equal(say("eˣ – 2, x² y³, Prophase I, 3²², 2HCl"), "e to the x, minus 2, x squared, y cubed, Prophase one, 3 to the 22nd, 2 H C-L");
+  assert.equal(say("Is x/3 or 1/x at (0,5) and/or 5 m/s?"), "Is x over 3 or 1 over x at (0, 5) and/or 5 meters per second?");
   assert.equal(speechify("If Mr. Malone buys two.").length, 1);
   assert.ok(speechify("word ".repeat(37).trim() + ".").length === 1, "no stray last words");
   // The wording was checked against the DOE originals on 2026-12-25. After an intended correction, check the question again and update this.
