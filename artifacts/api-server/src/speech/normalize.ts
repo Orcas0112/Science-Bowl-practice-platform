@@ -1,3 +1,22 @@
+const UP = "⁰¹²³⁴⁵⁶⁷⁸⁹", DOWN = "₀₁₂₃₄₅₆₇₈₉";
+const plain = (t: string) => t.replace(/[⁰¹²³⁴-⁹]/g, (c) => String(UP.indexOf(c))).replace(/[₀-₉]/g, (c) => String(DOWN.indexOf(c)));
+const NTH = ["zero", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"];
+/** Raised and lowered characters: chemical formulas, charges, electron shells and powers. */
+function raised(text: string): string {
+  return text.replace(/ₓ/g, " x").replace(/\(OH\)(?=[₂₃])/g, " O H ")
+    .replace(/½/g, " one half").replace(/¾/g, " three fourths").replace(/(\d)√/g, "$1 times √").replace(/π(?=[.,?])/g, " pi")
+    .replace(/\b(\d)([SPDF])([¹²³⁴-⁹])/g, (_, n, shell, k) => `${n} ${shell} ${plain(k)} `)
+    .replace(/\bsp([²³])/g, (_, k) => `s-p ${plain(k)}`)
+    .replace(/[₀-₉]+/g, plain)
+    .replace(/(?<=[A-Za-z0-9)])([⁰¹²³⁴-⁹]*)([⁺⁻])(?![⁰¹²³⁴-⁹])/g, (_, n, sign) => ` ${plain(n)} ${sign === "⁺" ? "plus" : "minus"}`)
+    .replace(/⁻([⁰¹²³⁴-⁹]+)/g, (_, n) => ` to the negative ${plain(n)}`)
+    .replace(/([⁰¹²³⁴-⁹]+)/g, (m) => {
+      if (m === "²" || m === "³") return m === "²" ? " squared " : " cubed ";
+      const n = Number(plain(m));
+      return ` to the ${NTH[n] ?? `${n}th`} `;
+    })
+    .replace(/ˣ/g, " to the x ");
+}
 /** Turns printed question text into what a moderator would say aloud. The stored question is never changed. */
 const SUB: [RegExp, string][] = [
   [/°\s*C\b/g, " degrees Celsius"], [/°\s*F\b/g, " degrees Fahrenheit"], [/°/g, " degrees"],
@@ -19,6 +38,7 @@ const SUB: [RegExp, string][] = [
  */
 const NOTE = "[A-Za-z0-9é' –—-]";
 const NOTES: [RegExp, string][] = [
+  [/\s*\[[^\]]+\](?=-\d)/g, ""],
   [/ \/ak-TIN-ee-umj(?=-225)/g, ""], [/ \[MAH-ree-ahf(?= are)/g, ""], [/ f(?=\[)/g, " "], [/(\d|\bn)™/g, "$1th"], [/£(?= of )/g, "f"], [/\s*\/D 3 D\]/g, ""],
   [/\b(copper|lead|tin|iron)\s*\([^)]*\)?\s*\/?\[?\1-(one|two|three|four)\]/gi, "$1 $2"],
   [/\s*\[(?:[A-Z]\.)+\]/g, ""],
@@ -42,11 +62,15 @@ const LETTERS: [RegExp, string | ((...m: string[]) => string)][] = [
   [/\s*\(I\)/g, " one"], [/\s*\((?:II|Il|ll)\)/g, " two"], [/\s*\((?:III|Ill|lll)\)/g, " three"], [/\s*\(IV\)/g, " four"], [/\s*\(VI\)/g, " six"], [/\s*\(V\)/g, " five"],
   [/(?<=[a-z] )III\b/g, "three"], [/(?<=[a-z] )II\b/g, "two"], [/(?<=[a-z] )IV\b/g, "four"],
   // A letter A inside a sentence is a name ("angle A is"), not the word "a". "eh" is how the voice spells that sound.
-  [/(?<=[a-z,]\s)A(?=\s)/g, "eh"], [/\ba(?= (?:equals|squared|cubed|plus|minus|times)\b)/g, "eh"],
+  [/(?<=[a-z,]\s)A(?=\s)/g, "eh"], [/\ba(?= (?:equals|squared|cubed|plus|minus|times|to the (?:negative|[a-z]+th|\d+th)|be the number)\b)/g, "eh"], [/(?<=\b[fg] of )a(?= when\b)/g, "eh"],
+  [/(?<=phase )I\b/g, "one"],
 ];
 /** Marks left behind by scanning. */
 const SCAN: [RegExp, string][] = [
   [/^\s*1f(?=log\b)/, "If "], [/^\s*1f\b/, "If"], [/^\s*1(?=dentify\b)/, "I"], [/\bWhatis\b/g, "What is"], [/\bwhena\b/g, "when a"], [/-\n(?=[a-z])/g, "-"],
+  // the minus signs of an equation; a dash without spaces, as in "10–20", is left alone
+  [/(\b(?:\d+[a-z]?|[a-z]|parenthesis|squared|cubed|first|(?:four|fif|six|seven|eigh|nin|ten)th|half))\s+[–−]\s+(?=\d|[a-z]\b|√|one half)/g, "$1 minus "],
+  [/(^|[\s(=])[–−]\s*(?=[a-z]\b|one half|√)/g, "$1negative "],
   [/^\s*~\s*/, ""], [/^\s*1(?=[A-Z][a-z])/, ""], [/\b([fg])(?=(?:of|inverse) )/g, "$1 "],
   [/((?:^|\n)\s*Y\)[^\n]*\n\s*)7\)/g, "$1Z)"],
   [/(\b(?:\d+[a-z]?|[a-z]|parenthesis|value|squared|cubed)[*>?”"’%°]*)\s*—\s*(?=\d|[a-z]\b)/g, "$1 minus "], [/(^|[\s(=])—\s?(?=\d|[a-z]\b)/g, "$1negative "],
@@ -55,7 +79,7 @@ const apply = (t: string, rules: [RegExp, string | ((...m: string[]) => string)]
 
 export function speechify(text: string): string[] {
   // Each choice starts a new line; other line breaks are only where the printed page wrapped.
-  const flat = apply(text, SCAN).replace(/\n(?=\s*(?:[WXYZ]|\d)\))/g, " ¶ ").replace(/\n/g, " ");
+  const flat = apply(raised(text), SCAN).replace(/\n(?=\s*(?:[WXYZ]|\d)\))/g, " ¶ ").replace(/\n/g, " ");
   let t = apply(flat.split("¶").map((line) => apply(line.trim(), NOTES)).join(" ¶ "), LETTERS).replace(/ {2,}/g, " ").replace(/ +(?=[,.;:?])/g, "");
   for (const [re, rep] of SUB) t = t.replace(re, rep);
   t = t.replace(/(^|\s|¶)([WXYZ])\)\s*/g, "$1$2. ").replace(/(^|¶\s*|[;:.?]\s+)(\d)\)\s+/g, "$1$2. ");

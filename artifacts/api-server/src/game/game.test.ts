@@ -294,8 +294,21 @@ test("shape names and letters are spelled out, and pronunciation notes are not r
     assert.ok(words(say(q.speech)) >= words(q.speech) - 2 - 6 * notes, `${q.id}: ${say(q.speech)}`);
   }
   assert.deepEqual([say("Z) B"), say("Z) Boron"), say("Team B 88."), say("Team B 8."), say("the 100™ term of the £ of x")], ["Z. B.", "Z. Boron", "Team B, 88.", "Team B 8.", "the 100th term of the f of x"]);
-  assert.match(say(questions.find((q) => q.speech.includes("f[AM-on-tuns]"))!.speech), /Amonton.s laws/);
-  assert.match(say(questions.find((q) => q.speech.includes("MAH-ree-ahf"))!.speech), /The lunar maria are primarily composed of what rock type\?/);
+  assert.match(say(questions.find((q) => q.speech.includes("[AM-on-tuns]"))!.speech), /Amonton.s laws/);
+  assert.match(say(questions.find((q) => q.speech.includes("[MAH-ree-ah]"))!.speech), /The lunar maria are primarily composed of what rock type\?/);
+});
+
+test("powers, formulas and charges are said as a moderator would, and no scanning damage is left", () => {
+  const say = (t: string) => speechify(t).join(" ");
+  assert.equal(say("What is x² + y⁴ – 3x at 10⁻⁵?"), "What is x squared + y to the fourth minus 3x at 10 to the negative 5?");
+  assert.equal(say("C₆H₁₂O₆, SO₄²⁻, H⁺ and Mg²⁺"), "C 6 H 12 O 6, S O 4 2 minus, H plus and Mg 2 plus");
+  assert.equal(say("X) –½\nY) 8√3\nZ) eˣ"), "X. negative one half Y. 8 times the square root of 3 Z. e to the x");
+  assert.equal(say("Simplify a⁷ times a⁵ in the years 10–20."), "Simplify eh to the seventh times eh to the fifth in the years 10–20.");
+  assert.match(say(questions.find((q) => q.id === "S14-R05-TU07")!.speech), /produces actinium-225 for/);
+  for (const q of questions) {
+    assert.doesNotMatch(q.speech, /[™®¢¥£§»«~|*@]|[a-z)]\?\d|\b1f\b|\bldent/, q.id);
+    assert.doesNotMatch(say(q.speech), /[⁰¹²³⁴-⁹⁺⁻₀-₉½¾√]/, q.id);
+  }
 });
 
 test("request limits: each address has its own allowance, which comes back when the window ends", () => {
