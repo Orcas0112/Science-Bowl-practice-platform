@@ -19,7 +19,7 @@ const SUB: [RegExp, string][] = [
  */
 const NOTE = "[A-Za-z0-9é' –—-]";
 const NOTES: [RegExp, string][] = [
-  [/ \/ak-TIN-ee-umj(?=-225)/g, ""], [/ \[MAH-ree-ahf(?= are)/g, ""], [/\s*\/D 3 D\]/g, ""],
+  [/ \/ak-TIN-ee-umj(?=-225)/g, ""], [/ \[MAH-ree-ahf(?= are)/g, ""], [/ f(?=\[)/g, " "], [/\s*\/D 3 D\]/g, ""],
   [/\b(copper|lead|tin|iron)\s*\([^)]*\)?\s*\/?\[?\1-(one|two|three|four)\]/gi, "$1 $2"],
   [/\s*\[(?:[A-Z]\.)+\]/g, ""],
   [new RegExp(`\\s*\\/?\\[+(?!f ?inverse|IUPAC|daho)\\/?\\s*[A-Za-z0-9]${NOTE}{1,60}?(?:\\/?\\]+\\|?|\\||\\/(?=[;,\\s])|\\[(?=[;:.?]|$)|(?=[;?]|$)|\\s?J(?=[a-z]))`, "g"), " "],
@@ -30,7 +30,7 @@ const NOTES: [RegExp, string][] = [
   [/[[\]|]/g, " "],
 ];
 /** Spelled out letter by letter; the voice would otherwise say them as words ("at-p", "doh"). */
-const SPELL = /\b(?:AA|AB|ABO|ADMX|ADP|AMU|ATP|AU|COOH|DOE|EPA|FAD|HU|IPS|ITCZ|LED|NADPH?|NH|OH|SI|TEM)\b/g;
+const SPELL = /\b(?:AA|AB|ABO|ADMX|ADP|AMU|ATP|AU|COOH|DOE|EPA|FAD|HU|IPS|ITCZ|LED|NADP?H?|NH|OH|SI|TEM)\b/g;
 const spell = (w: string) => w.split("").join("-");
 const SHAPE = `(?:${["triangle", "quadrangle", "rectangle", "angle", "square", "segment", "side", "arc", "chord", "ray", "line", "diagonal", "quadrilateral", "trapezoid", "parallelogram", "rhombus", "kite", "polygon", "pentagon", "hexagon", "octagon", "circle", "plane", "point", "vertice", "base", "altitude", "median", "radiu", "diameter", "length"]
   .map((w) => `[${w[0]!.toUpperCase()}${w[0]}]${w.slice(1)}`).join("|")})s?`;

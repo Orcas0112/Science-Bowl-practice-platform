@@ -264,6 +264,16 @@ function seatsFor(config: MatchConfig, player: Player): Seat[] {
     .sort((a, b) => a.team.localeCompare(b.team) || "C123".indexOf(a.code.slice(2)) - "C123".indexOf(b.code.slice(2)));
 }
 
+/** One daily a day: starting again continues, or shows, the match already begun. The lock makes simultaneous starts agree. */
+async function startDaily(s: MatchState) {
+  return db.transaction(async (tx) => {
+    await tx.select({ id: playersTable.id }).from(playersTable).where(eq(playersTable.id, s.playerId)).for("update");
+    const begun = (await states(s.playerId, tx)).find((m) => m.config.mode === "daily" && localDay(m.createdAt) === localDay(s.createdAt));
+    if (!begun) await tx.insert(matchesTable).values({ id: s.id, playerId: s.playerId, state: s });
+    return begun ?? s;
+  });
+}
+
 router.post("/matches", async (req, res) => {
   const body = CreateMatchBody.parse(req.body);
   const player = await findPlayer(body.playerId);
@@ -275,13 +285,7 @@ router.post("/matches", async (req, res) => {
   const id = randomUUID(), now = Date.now();
   const halfMs = config.mode === "regional" ? 8 * 60_000 : config.mode === "national" ? 10 * 60_000 : null;
   const wanted = halfMs ? 60 : config.mode === "daily" ? DAILY_POINTS.length : (config.questionCount ?? (config.mode === "quick" ? 10 : 20));
-  const played = await states(player.id);
-  if (config.mode === "daily") {
-    // One try a day: starting again continues, or shows, the match already begun.
-    const begun = played.find((m) => m.config.mode === "daily" && localDay(m.createdAt) === localDay(now));
-    if (begun) return void res.status(201).json(view(begun));
-  }
-  const past = history(played);
+  const past = history(await states(player.id));
   const queue = buildQueue(config, past, config.mode === "daily" ? `daily-${localDay(now)}` : id, wanted);
   if (!queue.length) throw new HttpError(400, "No questions match these filters.");
   const s: MatchState = {
@@ -295,9 +299,11 @@ router.post("/matches", async (req, res) => {
   const bonusOnly = queue[0]![0] === null;
   loadQuestion(s, bonusOnly ? "bonus" : "tossup", now, rng(`${id}-0`));
   if (bonusOnly) { s.bonusTeam = "A"; s.recognized = "A-C"; }
-  await db.insert(matchesTable).values({ id, playerId: player.id, state: s });
-  rehearse(s);
-  res.status(201).json(view(s));
+  let started = s;
+  if (config.mode === "daily") started = await startDaily(s);
+  else await db.insert(matchesTable).values({ id, playerId: player.id, state: s });
+  rehearse(started);
+  res.status(201).json(view(started));
 });
 
 router.get("/matches/:matchId", async (req, res) => {
