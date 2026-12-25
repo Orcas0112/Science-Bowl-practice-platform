@@ -3,8 +3,12 @@ const plain = (t: string) => t.replace(/[⁰¹²³⁴-⁹]/g, (c) => String(UP.i
 const NTH = ["zero", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"];
 /** Raised and lowered characters: chemical formulas, charges, electron shells and powers. */
 function raised(text: string): string {
-  return text.replace(/ₓ/g, " x").replace(/\(OH\)(?=[₂₃])/g, " O H ")
-    .replace(/½/g, " one half").replace(/¾/g, " three fourths").replace(/(\d)√/g, "$1 times √").replace(/π(?=[.,?])/g, " pi")
+  return text.replace(/ₓ/g, " x").replace(/\(OH\)₂/g, ", O H, taken twice").replace(/\bCa(?=,? O)|\bCa(?=O\b)/g, "C-A ")
+    .replace(/\b(Na|Cl|K|H|Li|Ag|F|Br)([+-])(?=[.,;?)\s]|$)/g, (_, el, sign) => el + (sign === "+" ? "⁺" : "⁻"))
+    .replace(/\b([A-Z])([a-z])(?=[⁰¹²³⁴-⁹]*[⁺⁻])/g, (_, a, b) => `${a}-${b.toUpperCase()}`)
+    // a short pause keeps "e to the x, minus 2" and "x squared, y cubed" from running together
+    .replace(/ˣ(?=\s*[–−+])/g, "ˣ,").replace(/([⁰¹²³⁴-⁹]) (?=[a-z][⁰¹²³⁴-⁹⁻])/g, "$1, ")
+    .replace(/½/g, " one half").replace(/¾/g, " three fourths").replace(/(\d)√(?=\d)/g, "$1 root ").replace(/π(?=[.,?])/g, " pi")
     .replace(/\b(\d)([SPDF])([¹²³⁴-⁹])/g, (_, n, shell, k) => `${n} ${shell} ${plain(k)} `)
     .replace(/\bsp([²³])/g, (_, k) => `s-p ${plain(k)}`)
     .replace(/[₀-₉]+/g, plain)
@@ -13,9 +17,9 @@ function raised(text: string): string {
     .replace(/([⁰¹²³⁴-⁹]+)/g, (m) => {
       if (m === "²" || m === "³") return m === "²" ? " squared " : " cubed ";
       const n = Number(plain(m));
-      return ` to the ${NTH[n] ?? `${n}th`} `;
+      return ` to the ${NTH[n] ?? `${n}${n % 100 > 13 ? (["th", "st", "nd", "rd"][n % 10] ?? "th") : "th"}`} `;
     })
-    .replace(/ˣ/g, " to the x ");
+    .replace(/ˣ/g, " to the x").replace(/ +,/g, ",");
 }
 /** Turns printed question text into what a moderator would say aloud. The stored question is never changed. */
 const SUB: [RegExp, string][] = [
@@ -62,14 +66,15 @@ const LETTERS: [RegExp, string | ((...m: string[]) => string)][] = [
   [/\s*\(I\)/g, " one"], [/\s*\((?:II|Il|ll)\)/g, " two"], [/\s*\((?:III|Ill|lll)\)/g, " three"], [/\s*\(IV\)/g, " four"], [/\s*\(VI\)/g, " six"], [/\s*\(V\)/g, " five"],
   [/(?<=[a-z] )III\b/g, "three"], [/(?<=[a-z] )II\b/g, "two"], [/(?<=[a-z] )IV\b/g, "four"],
   // A letter A inside a sentence is a name ("angle A is"), not the word "a". "eh" is how the voice spells that sound.
-  [/(?<=[a-z,]\s)A(?=\s)/g, "eh"], [/\ba(?= (?:equals|squared|cubed|plus|minus|times|to the (?:negative|[a-z]+th|\d+th)|be the number)\b)/g, "eh"], [/(?<=\b[fg] of )a(?= when\b)/g, "eh"],
+  [/(?<=[a-z,]\s)A(?=\s)/g, "eh"], [/\ba(?= (?:equals|squared|cubed|plus|minus|times|to the (?:negative|[a-z]+th|\d+th)|be the number)\b)/g, "eh"], [/(?<=\b[fg] of )a(?= when\b)/g, "eh"], [/\ba(?= [=+] )/g, "eh"], [/(?<=square root of )a(?=\?)/g, "eh"],
+  [/\bAuNPs\b/g, "A-U nanoparticles"], [/\bMt\. (?=[A-Z])/g, "Mount "], [/\b(\d)((?:[A-Z][a-z]?){2,})(?=[\s.,;?]|$)/g, (_, n, f) => `${n} ${f!.match(/[A-Z][a-z]?/g)!.map((p) => (p.length > 1 ? spell(p.toUpperCase()) : p)).join(" ")}`],
   [/(?<=phase )I\b/g, "one"],
 ];
 /** Marks left behind by scanning. */
 const SCAN: [RegExp, string][] = [
   [/^\s*1f(?=log\b)/, "If "], [/^\s*1f\b/, "If"], [/^\s*1(?=dentify\b)/, "I"], [/\bWhatis\b/g, "What is"], [/\bwhena\b/g, "when a"], [/-\n(?=[a-z])/g, "-"],
   // the minus signs of an equation; a dash without spaces, as in "10–20", is left alone
-  [/(\b(?:\d+[a-z]?|[a-z]|parenthesis|squared|cubed|first|(?:four|fif|six|seven|eigh|nin|ten)th|half))\s+[–−]\s+(?=\d|[a-z]\b|√|one half)/g, "$1 minus "],
+  [/(\b(?:\d+[a-z]?|[a-z]|parenthesis|squared|cubed|first|(?:four|fif|six|seven|eigh|nin|ten)th|half),?)\s+[–−]\s+(?=\d|[a-z]\b|√|one half)/g, "$1 minus "],
   [/(^|[\s(=])[–−]\s*(?=[a-z]\b|one half|√)/g, "$1negative "],
   [/^\s*~\s*/, ""], [/^\s*1(?=[A-Z][a-z])/, ""], [/\b([fg])(?=(?:of|inverse) )/g, "$1 "],
   [/((?:^|\n)\s*Y\)[^\n]*\n\s*)7\)/g, "$1Z)"],
@@ -86,10 +91,10 @@ export function speechify(text: string): string[] {
   // chemical formulas such as H2O or C6H12O6 are spelled out, two-letter elements too: "Fe" would be said "fee"
   t = t.replace(/\b(?:[A-Z][a-z]?\d*){1,6}\b/g, (tok) => (/\d/.test(tok) ? (tok.match(/[A-Z][a-z]?|\d+/g) ?? [tok]).map((p) => (/[a-z]/.test(p) ? p.toUpperCase().split("").join("-") : p)).join(" ") : tok));
   // Short segments keep the voice model within its input limit and give natural pauses.
-  return t.split(/¶|(?<=[.?!;:])\s+(?=[A-Z0-9])/).flatMap((s) => {
+  return t.split(/¶|(?<=[.?!;:])(?<!\b(?:Mrs?|Ms|Dr|St|vs|[A-Z]\.[A-Z])\.)\s+(?=[A-Z0-9])/).flatMap((s) => {
     const words = s.trim().split(/\s+/).filter(Boolean);
     const out: string[] = [];
-    for (let i = 0; i < words.length; i += 35) out.push(words.slice(i, i + 35).join(" "));
+    while (words.length) out.push(words.splice(0, words.length > 45 ? 35 : 45).join(" ")); // no stray last word or two
     return out;
   }).reduce<string[]>((parts, p) => {
     // keep a bare choice letter with its choice

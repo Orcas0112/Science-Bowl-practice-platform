@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import test from "node:test";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -303,8 +304,15 @@ test("powers, formulas and charges are said as a moderator would, and no scannin
   assert.equal(say("What is x² + y⁴ – 3x at 10⁻⁵?"), "What is x squared + y to the fourth minus 3x at 10 to the negative 5?");
   assert.equal(say("C₆H₁₂O₆, SO₄²⁻, H⁺ and Mg²⁺"), "C 6 H 12 O 6, S O 4 2 minus, H plus and M-G 2 plus");
   assert.equal(say("Fe₃O₄ and SiO₂"), "F-E 3 O 4 and S-I O 2");
-  assert.equal(say("X) –½\nY) 8√3\nZ) eˣ"), "X. negative one half Y. 8 times the square root of 3 Z. e to the x");
+  assert.equal(say("X) –½\nY) 8√3\nZ) eˣ"), "X. negative one half Y. 8 root 3 Z. e to the x");
   assert.equal(say("Simplify a⁷ times a⁵ in the years 10–20."), "Simplify eh to the seventh times eh to the fifth in the years 10–20.");
+  assert.equal(say("Z) CaO yields Ca(OH)₂; 1) Na+; 2) Cl-"), "Z. C-A O yields C-A, O H, taken twice; 1. N-A plus; 2. C-L minus");
+  assert.equal(say("eˣ – 2, x² y³, Prophase I, 3²², 2HCl"), "e to the x, minus 2, x squared, y cubed, Prophase one, 3 to the 22nd, 2 H C-L");
+  assert.equal(speechify("If Mr. Malone buys two.").length, 1);
+  assert.ok(speechify("word ".repeat(37).trim() + ".").length === 1, "no stray last words");
+  // The wording was checked against the DOE originals on 2026-12-25. After an intended correction, check the question again and update this.
+  assert.equal(createHash("sha256").update(questions.map((q) => `${q.id}\t${q.speech}`).join("\n")).digest("hex"), "3470be1f1f5da0db5c969261c84c6c17fec63a9a2a6bd90fb0119b4bd303f572");
+  for (const q of questions.filter((q) => q.format === "mc" && q.id !== "S12-R06-B12")) assert.deepEqual(q.speech.match(/^[WXYZ]\)(?= )/gm), ["W)", "X)", "Y)", "Z)"], q.id);
   assert.match(say(questions.find((q) => q.id === "S14-R05-TU07")!.speech), /produces actinium-225 for/);
   for (const q of questions) {
     assert.doesNotMatch(q.speech, /[™®¢¥£§»«~|*@]|[a-z)]\?\d|\b1f\b|\bldent/, q.id);
