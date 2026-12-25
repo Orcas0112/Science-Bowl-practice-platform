@@ -15,7 +15,40 @@ InferenceSession.create = (model, options) =>
 
 const RATE = 24_000;
 let model = null;
-const load = () => (model ??= KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", { dtype: "q8", device: "cpu" }));
+const load = () => (model ??= KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", { dtype: "q8", device: "cpu" }).then(correct));
+
+// The library turns text into sounds and then into tokens. Between the two steps, the sounds of words it gets
+// wrong ("meiosis", "chitin") are exchanged for the right ones.
+const WORDS = require("./data/pronunciations.json");
+const heard = new Map(); // voice accent and word -> the sounds the library gives that word
+let step = (sounds) => sounds;
+function correct(tts) {
+  const tokenize = tts.tokenizer;
+  tts.tokenizer = (sounds, options) => tokenize(step(sounds), options);
+  return tts;
+}
+async function soundsOf(tts, word, voice) {
+  const key = voice[0] + word;
+  if (!heard.has(key)) {
+    const stop = new Error("sounds only");
+    step = (sounds) => { heard.set(key, sounds.trim()); throw stop; };
+    await tts.generate(word, { voice }).catch((err) => { if (err !== stop) throw err; });
+  }
+  return heard.get(key);
+}
+async function say(tts, text, voice) {
+  const fixes = [];
+  for (const word of text.toLowerCase().match(/[a-z]+/g) ?? []) if (Object.hasOwn(WORDS, word)) fixes.push([word, await soundsOf(tts, word, voice)]);
+  step = (sounds) => fixes.reduce((all, [word, wrong]) => {
+    // the whole word if it is there, then the start of one ("faraday's"), then part of a joined one ("beta-galactosidase")
+    let at = ` ${all}`.indexOf(` ${wrong}`);
+    for (let i = at; i >= 0; i = ` ${all}`.indexOf(` ${wrong}`, i + 1)) if (!/\p{L}/u.test(all[i + wrong.length] ?? "")) { at = i; break; }
+    if (at < 0) at = all.indexOf(wrong);
+    if (at < 0) { if (!all.includes(WORDS[word])) console.warn(`Not corrected: ${word} in ${JSON.stringify(text)}`); return all; }
+    return all.slice(0, at) + WORDS[word] + all.slice(at + wrong.length);
+  }, sounds);
+  return tts.generate(text, { voice });
+}
 
 /** The model leaves long, uneven silences at both ends; trim them so pauses are deliberate. */
 function trim(a) {
@@ -25,12 +58,15 @@ function trim(a) {
   return a.subarray(Math.max(0, start - RATE * 0.03), Math.min(a.length, end + RATE * 0.08));
 }
 
-process.on("message", async ({ id, voice, segments }) => {
+// One request at a time: `step` belongs to the line being said.
+let last = Promise.resolve();
+process.on("message", (m) => { last = last.then(() => answer(m)); });
+async function answer({ id, voice, segments }) {
   try {
     const tts = await load();
     const pause = new Float32Array(Math.round(RATE * 0.22));
     const parts = [];
-    for (const segment of segments) parts.push(trim((await tts.generate(segment, { voice })).audio), pause);
+    for (const segment of segments) parts.push(trim((await say(tts, segment, voice)).audio), pause);
     const pcm = new Float32Array(parts.reduce((n, p) => n + p.length, 0));
     parts.reduce((offset, p) => (pcm.set(p, offset), offset + p.length), 0);
     process.send({ id, pcm });
@@ -38,5 +74,5 @@ process.on("message", async ({ id, voice, segments }) => {
     model = null;
     process.send({ id, error: String((err && err.message) || err) });
   }
-});
+}
 process.on("disconnect", () => process.exit(0));

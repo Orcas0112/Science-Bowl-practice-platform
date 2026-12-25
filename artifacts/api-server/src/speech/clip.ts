@@ -3,12 +3,16 @@ import { createHash, randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { rename, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { corrections } from "./pronounce";
 
 export const RATE = 24_000;
 const KBPS = 64;
 export interface Clip { file: string; ms: number }
 
-export const keyOf = (voice: string, segments: string[]) => createHash("sha1").update(`4|${voice}|${segments.join("\n")}`).digest("hex");
+export const keyOf = (voice: string, segments: string[]) => {
+  const text = segments.join("\n"), fixed = corrections(text);
+  return createHash("sha1").update(`4|${voice}|${text}${fixed && `|${fixed}`}`).digest("hex");
+};
 
 /** The finished clip in this folder, if there is one. The .json file is written last, so it marks a complete clip. */
 export function readClip(dir: string, key: string): Clip | null {
