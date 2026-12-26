@@ -345,6 +345,12 @@ export interface MatchConfig {
   answerSeconds?: number;
   audioEnabled?: boolean;
   voice?: string;
+  topics?: string[];
+  /**
+     * Review mode only: exactly these questions, each on its own
+     * @maxItems 200
+     */
+  questionIds?: string[];
 }
 
 export interface MatchInput {
@@ -650,6 +656,26 @@ export interface MatchSummary {
   finished: boolean;
 }
 
+export type TopicProgressStatus = typeof TopicProgressStatus[keyof typeof TopicProgressStatus];
+
+
+export const TopicProgressStatus = {
+  unknown: 'unknown',
+  weak: 'weak',
+  fine: 'fine',
+} as const;
+
+export interface TopicProgress {
+  subject: string;
+  topic: string;
+  tried: number;
+  right: number;
+  early: number;
+  noBuzz: number;
+  toReview: number;
+  status: TopicProgressStatus;
+}
+
 export interface Stats {
   attempts: number;
   correct: number;
@@ -668,6 +694,11 @@ export interface Stats {
   losses: number;
   recentMatches: MatchSummary[];
   moments: Moment[];
+  noBuzz: number;
+  firstTry: Accuracy;
+  recovered: number;
+  topics: TopicProgress[];
+  byTopic: Accuracy[];
 }
 
 export interface DailyFriend {
@@ -926,6 +957,113 @@ export interface Room {
   startBlocker: string | null;
 }
 
+export type AttemptKind = typeof AttemptKind[keyof typeof AttemptKind];
+
+
+export const AttemptKind = {
+  tossup: 'tossup',
+  bonus: 'bonus',
+} as const;
+
+export type AttemptFormat = typeof AttemptFormat[keyof typeof AttemptFormat];
+
+
+export const AttemptFormat = {
+  mc: 'mc',
+  short: 'short',
+} as const;
+
+export type AttemptResult = typeof AttemptResult[keyof typeof AttemptResult];
+
+
+export const AttemptResult = {
+  correct: 'correct',
+  missed: 'missed',
+  nobuzz: 'nobuzz',
+  other: 'other',
+} as const;
+
+/**
+ * @nullable
+ */
+export type AttemptTag = typeof AttemptTag[keyof typeof AttemptTag] | null;
+
+
+export const AttemptTag = {
+  unknown: 'unknown',
+  slip: 'slip',
+  early: 'early',
+  misheard: 'misheard',
+} as const;
+
+export interface Attempt {
+  matchId: string;
+  event: number;
+  at: string;
+  questionId: string;
+  kind: AttemptKind;
+  format: AttemptFormat;
+  subject: string;
+  topic: string;
+  subtopic: string;
+  set: number;
+  round: number;
+  number: number;
+  result: AttemptResult;
+  first: boolean;
+  interrupted: boolean;
+  /**
+     * Null when not recorded; empty when time ran out
+     * @nullable
+     */
+  given: string | null;
+  correctAnswer: string;
+  explanation: string;
+  /** @nullable */
+  note: string | null;
+  scorable: boolean;
+  /** @nullable */
+  tag: AttemptTag;
+}
+
+export interface AttemptPage {
+  total: number;
+  page: number;
+  pageSize: number;
+  items: Attempt[];
+}
+
+/**
+ * @nullable
+ */
+export type MissTagInputTag = typeof MissTagInputTag[keyof typeof MissTagInputTag] | null;
+
+
+export const MissTagInputTag = {
+  unknown: 'unknown',
+  slip: 'slip',
+  early: 'early',
+  misheard: 'misheard',
+} as const;
+
+export interface MissTagInput {
+  matchId: string;
+  event: number;
+  /** @nullable */
+  tag: MissTagInputTag;
+}
+
+export interface MissTag {
+  /** @nullable */
+  tag: string | null;
+}
+
+export interface MatchPreview {
+  available: number;
+  selected: number;
+  subjects: CountItem[];
+}
+
 export type ListQuestionsParams = {
   subject?: string;
   subtopic?: string;
@@ -951,5 +1089,42 @@ export type ListQuestionsFormat = typeof ListQuestionsFormat[keyof typeof ListQu
 export const ListQuestionsFormat = {
   mc: 'mc',
   short: 'short',
+} as const;
+
+export type ListAttemptsParams = {
+  playerId: string;
+  matchId?: string;
+  subject?: string;
+  topic?: string;
+  set?: number;
+  kind?: ListAttemptsKind;
+  day?: string;
+  result?: ListAttemptsResult;
+  page?: number;
+};
+
+export type ListAttemptsKind = typeof ListAttemptsKind[keyof typeof ListAttemptsKind];
+
+
+export const ListAttemptsKind = {
+  tossup: 'tossup',
+  bonus: 'bonus',
+} as const;
+
+export type ListAttemptsResult = typeof ListAttemptsResult[keyof typeof ListAttemptsResult];
+
+
+export const ListAttemptsResult = {
+  answered: 'answered',
+  correct: 'correct',
+  missed: 'missed',
+  nobuzz: 'nobuzz',
+  first: 'first',
+  firstright: 'firstright',
+  firstmissed: 'firstmissed',
+  interrupts: 'interrupts',
+  timed: 'timed',
+  toreview: 'toreview',
+  recovered: 'recovered',
 } as const;
 

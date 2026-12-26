@@ -1,5 +1,6 @@
 import { byId } from "./bank";
 import { acceptedAnswers, evaluate } from "./answers";
+import { keyText } from "./attempts";
 import { isOfficial } from "./select";
 import type { GameEvent, MatchState, Question, Seat, Team } from "./types";
 
@@ -83,7 +84,7 @@ function resolved(s: MatchState, q: Question, correct: boolean, seat: string | n
   s.phase = "result";
   s.lastResult = {
     questionId: q.id, kind: q.kind, correct, seat, points, pointsTeam, message, answerGiven: given,
-    correctAnswer: q.validatedAnswer ? `${q.validatedAnswer} (official key: ${q.answer})` : q.answer,
+    correctAnswer: keyText(q),
     explanation: q.explanation, note: q.note,
   };
   say(s, message, now);
@@ -103,13 +104,13 @@ function rule(s: MatchState, correct: boolean, given: string | null, now: number
   const team = seat.team;
   if (q.kind === "bonus") {
     if (correct) s.scores[team] += 10;
-    record(s, q, now, { before, seat: seat.code, team, correct, remainingMs, points: correct ? 10 : 0 });
+    record(s, q, now, { before, seat: seat.code, team, correct, remainingMs, points: correct ? 10 : 0, given });
     resolved(s, q, correct, seat.code, correct ? 10 : 0, correct ? team : null, correct ? "Correct." : "Incorrect.", given, now);
     return;
   }
   const interrupted = s.buzz?.interrupted ?? false;
   const otherTeamBuzzed = s.buzzedTeams.includes(other(team));
-  const base = { before, seat: seat.code, team, interrupted, blurt, msAfterRead: s.buzz?.msAfterRead ?? null, fraction: s.buzz?.fraction ?? null, otherTeamBuzzed };
+  const base = { before, seat: seat.code, team, interrupted, blurt, msAfterRead: s.buzz?.msAfterRead ?? null, fraction: s.buzz?.fraction ?? null, otherTeamBuzzed, given };
   if (correct) {
     s.scores[team] += 4;
     s.bonusTeam = team;
@@ -255,7 +256,7 @@ export function apply(s: MatchState, a: Action, now: number, random: () => numbe
       need(s.phase === "judging", "There is nothing to judge.");
       return rule(s, !!a.correct, s.pending!.answer, now, s.pending!.remainingMs);
     case "timeout":
-      if (s.phase === "recognized" || s.phase === "bonus") return rule(s, false, null, now, 0);
+      if (s.phase === "recognized" || s.phase === "bonus") return rule(s, false, "", now, 0);
       need(s.phase === "tossup" && s.readingDone, "Time has not started.");
       record(s, q, now, { before: { ...s.scores }, otherTeamBuzzed: false });
       return resolved(s, q, false, null, 0, null, "Time.", null, now);

@@ -314,6 +314,28 @@ export const GetPlayerStatsResponse = zod.object({
   "title": zod.string(),
   "detail": zod.string(),
   "date": zod.string()
+})),
+  "noBuzz": zod.int(),
+  "firstTry": zod.object({
+  "name": zod.string(),
+  "attempts": zod.int(),
+  "correct": zod.int()
+}),
+  "recovered": zod.int(),
+  "topics": zod.array(zod.object({
+  "subject": zod.string(),
+  "topic": zod.string(),
+  "tried": zod.int(),
+  "right": zod.int(),
+  "early": zod.int(),
+  "noBuzz": zod.int(),
+  "toReview": zod.int(),
+  "status": zod.enum(['unknown', 'weak', 'fine'])
+})),
+  "byTopic": zod.array(zod.object({
+  "name": zod.string(),
+  "attempts": zod.int(),
+  "correct": zod.int()
 }))
 })
 
@@ -429,6 +451,8 @@ export const GetDailyResponse = zod.object({
 export const createMatchBodyConfigQuestionCountMin = 1;
 export const createMatchBodyConfigQuestionCountMax = 100;
 
+export const createMatchBodyConfigQuestionIdsMax = 200;
+
 
 
 export const CreateMatchBody = zod.object({
@@ -457,12 +481,16 @@ export const CreateMatchBody = zod.object({
   "teamBName": zod.string().optional(),
   "answerSeconds": zod.int().optional(),
   "audioEnabled": zod.boolean().optional(),
-  "voice": zod.string().optional()
+  "voice": zod.string().optional(),
+  "topics": zod.array(zod.string()).optional(),
+  "questionIds": zod.array(zod.string()).max(createMatchBodyConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
 })
 })
 
 export const createMatchResponseConfigQuestionCountMin = 1;
 export const createMatchResponseConfigQuestionCountMax = 100;
+
+export const createMatchResponseConfigQuestionIdsMax = 200;
 
 
 
@@ -493,7 +521,9 @@ export const CreateMatchResponse = zod.object({
   "teamBName": zod.string().optional(),
   "answerSeconds": zod.int().optional(),
   "audioEnabled": zod.boolean().optional(),
-  "voice": zod.string().optional()
+  "voice": zod.string().optional(),
+  "topics": zod.array(zod.string()).optional(),
+  "questionIds": zod.array(zod.string()).max(createMatchResponseConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -593,6 +623,8 @@ export const GetMatchParams = zod.object({
 export const getMatchResponseConfigQuestionCountMin = 1;
 export const getMatchResponseConfigQuestionCountMax = 100;
 
+export const getMatchResponseConfigQuestionIdsMax = 200;
+
 
 
 export const GetMatchResponse = zod.object({
@@ -622,7 +654,9 @@ export const GetMatchResponse = zod.object({
   "teamBName": zod.string().optional(),
   "answerSeconds": zod.int().optional(),
   "audioEnabled": zod.boolean().optional(),
-  "voice": zod.string().optional()
+  "voice": zod.string().optional(),
+  "topics": zod.array(zod.string()).optional(),
+  "questionIds": zod.array(zod.string()).max(getMatchResponseConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -734,6 +768,8 @@ export const MatchActionBody = zod.object({
 export const matchActionResponseConfigQuestionCountMin = 1;
 export const matchActionResponseConfigQuestionCountMax = 100;
 
+export const matchActionResponseConfigQuestionIdsMax = 200;
+
 
 
 export const MatchActionResponse = zod.object({
@@ -763,7 +799,9 @@ export const MatchActionResponse = zod.object({
   "teamBName": zod.string().optional(),
   "answerSeconds": zod.int().optional(),
   "audioEnabled": zod.boolean().optional(),
-  "voice": zod.string().optional()
+  "voice": zod.string().optional(),
+  "topics": zod.array(zod.string()).optional(),
+  "questionIds": zod.array(zod.string()).max(matchActionResponseConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -910,6 +948,8 @@ export const createRoomResponseSettingsSpeedMax = 1.4;
 export const createRoomResponseMatchOneConfigQuestionCountMin = 1;
 export const createRoomResponseMatchOneConfigQuestionCountMax = 100;
 
+export const createRoomResponseMatchOneConfigQuestionIdsMax = 200;
+
 
 
 export const CreateRoomResponse = zod.object({
@@ -989,7 +1029,9 @@ export const CreateRoomResponse = zod.object({
   "teamBName": zod.string().optional(),
   "answerSeconds": zod.int().optional(),
   "audioEnabled": zod.boolean().optional(),
-  "voice": zod.string().optional()
+  "voice": zod.string().optional(),
+  "topics": zod.array(zod.string()).optional(),
+  "questionIds": zod.array(zod.string()).max(createRoomResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -1119,6 +1161,8 @@ export const joinRoomResponseSettingsSpeedMax = 1.4;
 export const joinRoomResponseMatchOneConfigQuestionCountMin = 1;
 export const joinRoomResponseMatchOneConfigQuestionCountMax = 100;
 
+export const joinRoomResponseMatchOneConfigQuestionIdsMax = 200;
+
 
 
 export const JoinRoomResponse = zod.object({
@@ -1198,7 +1242,9 @@ export const JoinRoomResponse = zod.object({
   "teamBName": zod.string().optional(),
   "answerSeconds": zod.int().optional(),
   "audioEnabled": zod.boolean().optional(),
-  "voice": zod.string().optional()
+  "voice": zod.string().optional(),
+  "topics": zod.array(zod.string()).optional(),
+  "questionIds": zod.array(zod.string()).max(joinRoomResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -1361,6 +1407,8 @@ export const roomActionResponseSettingsSpeedMax = 1.4;
 export const roomActionResponseMatchOneConfigQuestionCountMin = 1;
 export const roomActionResponseMatchOneConfigQuestionCountMax = 100;
 
+export const roomActionResponseMatchOneConfigQuestionIdsMax = 200;
+
 
 
 export const RoomActionResponse = zod.object({
@@ -1440,7 +1488,9 @@ export const RoomActionResponse = zod.object({
   "teamBName": zod.string().optional(),
   "answerSeconds": zod.int().optional(),
   "audioEnabled": zod.boolean().optional(),
-  "voice": zod.string().optional()
+  "voice": zod.string().optional(),
+  "topics": zod.array(zod.string()).optional(),
+  "questionIds": zod.array(zod.string()).max(roomActionResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -1570,6 +1620,8 @@ export const syncRoomResponseSettingsSpeedMax = 1.4;
 export const syncRoomResponseMatchOneConfigQuestionCountMin = 1;
 export const syncRoomResponseMatchOneConfigQuestionCountMax = 100;
 
+export const syncRoomResponseMatchOneConfigQuestionIdsMax = 200;
+
 
 
 export const SyncRoomResponse = zod.object({
@@ -1649,7 +1701,9 @@ export const SyncRoomResponse = zod.object({
   "teamBName": zod.string().optional(),
   "answerSeconds": zod.int().optional(),
   "audioEnabled": zod.boolean().optional(),
-  "voice": zod.string().optional()
+  "voice": zod.string().optional(),
+  "topics": zod.array(zod.string()).optional(),
+  "questionIds": zod.array(zod.string()).max(syncRoomResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -1753,6 +1807,121 @@ export const SyncRoomResponse = zod.object({
   "answer": zod.string()
 }),zod.null()]),
   "startBlocker": zod.string().nullable()
+})
+
+
+/**
+ * @summary tagMiss
+ */
+export const TagMissParams = zod.object({
+  "playerId": zod.coerce.string()
+})
+
+export const TagMissBody = zod.object({
+  "matchId": zod.string(),
+  "event": zod.int(),
+  "tag": zod.union([zod.literal('unknown'),zod.literal('slip'),zod.literal('early'),zod.literal('misheard'),zod.literal(null)]).nullable()
+})
+
+export const TagMissResponse = zod.object({
+  "tag": zod.string().nullable()
+})
+
+
+/**
+ * @summary previewMatch
+ */
+export const previewMatchBodyConfigQuestionCountMin = 1;
+export const previewMatchBodyConfigQuestionCountMax = 100;
+
+export const previewMatchBodyConfigQuestionIdsMax = 200;
+
+
+
+export const PreviewMatchBody = zod.object({
+  "playerId": zod.string(),
+  "config": zod.object({
+  "mode": zod.enum(['quick', 'solo', 'computer', 'regional', 'national', 'tossups', 'bonuses', 'custom', 'review', 'daily']),
+  "subjects": zod.array(zod.object({
+  "name": zod.string(),
+  "percent": zod.number()
+})).optional(),
+  "subtopics": zod.array(zod.string()).optional(),
+  "sets": zod.array(zod.int()).optional(),
+  "rounds": zod.array(zod.int()).optional(),
+  "formats": zod.array(zod.enum(['mc', 'short'])).optional(),
+  "status": zod.enum(['any', 'unseen', 'missed', 'unanswered']).optional(),
+  "questionCount": zod.int().min(previewMatchBodyConfigQuestionCountMin).max(previewMatchBodyConfigQuestionCountMax).optional(),
+  "presentation": zod.enum(['voice', 'text', 'both']),
+  "answerMethod": zod.enum(['typed', 'spoken', 'judge']),
+  "difficulty": zod.enum(['rookie', 'varsity', 'champion']).optional(),
+  "seats": zod.array(zod.object({
+  "code": zod.enum(['A-C', 'A-1', 'A-2', 'A-3', 'B-C', 'B-1', 'B-2', 'B-3']),
+  "type": zod.enum(['human', 'computer']),
+  "name": zod.string()
+})).optional(),
+  "teamAName": zod.string().optional(),
+  "teamBName": zod.string().optional(),
+  "answerSeconds": zod.int().optional(),
+  "audioEnabled": zod.boolean().optional(),
+  "voice": zod.string().optional(),
+  "topics": zod.array(zod.string()).optional(),
+  "questionIds": zod.array(zod.string()).max(previewMatchBodyConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
+})
+})
+
+export const PreviewMatchResponse = zod.object({
+  "available": zod.int(),
+  "selected": zod.int(),
+  "subjects": zod.array(zod.object({
+  "name": zod.string(),
+  "count": zod.int()
+}))
+})
+
+
+/**
+ * @summary listAttempts
+ */
+export const ListAttemptsQueryParams = zod.object({
+  "playerId": zod.coerce.string(),
+  "matchId": zod.coerce.string().optional(),
+  "subject": zod.coerce.string().optional(),
+  "topic": zod.coerce.string().optional(),
+  "set": zod.coerce.number().int().optional(),
+  "kind": zod.enum(['tossup', 'bonus']).optional(),
+  "day": zod.coerce.string().optional(),
+  "result": zod.enum(['answered', 'correct', 'missed', 'nobuzz', 'first', 'firstright', 'firstmissed', 'interrupts', 'timed', 'toreview', 'recovered']).optional(),
+  "page": zod.coerce.number().int().optional()
+})
+
+export const ListAttemptsResponse = zod.object({
+  "total": zod.int(),
+  "page": zod.int(),
+  "pageSize": zod.int(),
+  "items": zod.array(zod.object({
+  "matchId": zod.string(),
+  "event": zod.int(),
+  "at": zod.string(),
+  "questionId": zod.string(),
+  "kind": zod.enum(['tossup', 'bonus']),
+  "format": zod.enum(['mc', 'short']),
+  "subject": zod.string(),
+  "topic": zod.string(),
+  "subtopic": zod.string(),
+  "set": zod.int(),
+  "round": zod.int(),
+  "number": zod.int(),
+  "result": zod.enum(['correct', 'missed', 'nobuzz', 'other']),
+  "first": zod.boolean(),
+  "interrupted": zod.boolean(),
+  "given": zod.string().nullable().describe('Null when not recorded; empty when time ran out'),
+  "correctAnswer": zod.string(),
+  "explanation": zod.string(),
+  "note": zod.string().nullable(),
+  "scorable": zod.boolean(),
+  "tag": zod.union([zod.literal('unknown'),zod.literal('slip'),zod.literal('early'),zod.literal('misheard'),zod.literal(null)]).nullable()
+}))
 })
 
 

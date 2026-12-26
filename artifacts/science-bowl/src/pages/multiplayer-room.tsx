@@ -21,6 +21,7 @@ import { SEAT_CODES } from "@/lib/prefs";
 import { playClip, stopSpeech, unlockAudio, withVoice } from "@/lib/speech";
 import { playBuzzer } from "@/lib/buzzers";
 import { Unlocks } from "@/components/rewards";
+import { MatchReview, QuestionReplay } from "@/components/question-review";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { apiErrorMessage } from "@/pages/multiplayer";
@@ -678,6 +679,8 @@ function LiveMatch({ room, act, offsetRef, streamDown }: { room: Room; act: Act;
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      // Between questions, a focused button keeps its own Space. It keeps Enter only where the buttons are about the result.
+      if (tag === "BUTTON" && (m.phase === "finished" || (m.phase === "result" && (e.key !== "Enter" || (e.target as HTMLElement).closest('[role="dialog"], [data-testid="panel-result"]'))))) return;
       if (e.code === "Space") {
         e.preventDefault();
         buzz();
@@ -967,10 +970,11 @@ function ResultCard({ room, act }: { room: Room; act: Act }) {
     <section className={cn("border bg-card border-l-4", r?.correct ? "border-l-team-a" : "border-l-destructive")} data-testid="panel-result">
       <div className="p-4 grid gap-2">
         <div className="font-display text-xl font-semibold">{r?.message ?? "Question complete"}</div>
-        {r?.answerGiven && <div className="text-sm"><span className="label-caps mr-2">Given</span>{r.answerGiven}</div>}
+        {r?.answerGiven && <div className="text-sm"><span className="label-caps mr-2">{r.seat && r.seat === room.you.seat ? "My answer" : "Given"}</span>{r.answerGiven}</div>}
         {r?.correctAnswer && <div className="text-sm"><span className="label-caps mr-2">Answer</span><span className="font-semibold">{r.correctAnswer}</span></div>}
         {r?.explanation && <p className="text-sm text-muted-foreground leading-relaxed">{r.explanation}</p>}
         {r?.note && <p className="text-xs text-muted-foreground italic">{r.note}</p>}
+        {r && <QuestionReplay key={r.questionId} questionId={r.questionId} listen={room.settings.moderator !== "auto"} />}
         {room.you.isHost && (
           <div className="pt-1">
             <Btn data-testid="button-next" onClick={() => act({ type: "next" })}>Next <kbd className="font-mono text-[10px] opacity-70 ml-1">Enter</kbd></Btn>
@@ -986,6 +990,7 @@ function FinishedCard({ room, act }: { room: Room; act: Act }) {
   const winner = m.winner === "A" || m.winner === "B" ? m.teamNames[m.winner] : null;
   const ranked = [...m.seats].sort((a, b) => b.points - a.points);
   return (
+    <div className="grid gap-5">
     <Panel title="Final">
       <div className="p-6 grid gap-5">
         <div>
@@ -1014,6 +1019,8 @@ function FinishedCard({ room, act }: { room: Room; act: Act }) {
         </div>
       </div>
     </Panel>
+    {room.you.seat && <MatchReview matchId={m.id} note="Practicing opens a session of your own. Come back to the room any time with its code." />}
+    </div>
   );
 }
 

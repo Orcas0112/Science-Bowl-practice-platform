@@ -14,7 +14,7 @@ const NAV = [
   { href: "/multiplayer", label: "Multiplayer" },
   { href: "/daily", label: "Daily" },
   { href: "/bank", label: "Question Bank" },
-  { href: "/performance", label: "Performance" },
+  { href: "/performance", label: "My Progress" },
   { href: "/achievements", label: "Awards" },
   { href: "/collection", label: "Collection" },
   { href: "/settings", label: "Settings" },

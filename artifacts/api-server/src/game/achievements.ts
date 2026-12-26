@@ -25,6 +25,8 @@ export interface Facts {
   /** The buzzer sound and name color in use; see rewards.ts. */
   buzzer?: string;
   nameStyle?: string;
+  /** Why questions were missed, in the player's own view; see attempts.ts. */
+  missTags?: Record<string, "unknown" | "slip" | "early" | "misheard">;
 }
 export interface Context { matches: MatchRecord[]; facts: Facts; unlocked: Set<string> }
 
@@ -411,7 +413,10 @@ add(128, "A Different Dimension", "Try every available moderator voice.", "Uncom
 add(129, "The Silent Scientist", "Complete a typed-answer practice session with audio disabled.", "Common", "mute",
   (c) => any(c.clean.some((m) => m.config.answerMethod === "typed" && m.config.audioEnabled === false && !opponents(m))));
 add(130, "Testing, Testing", "Complete microphone and buzzer calibration.", "Common", "target", (c) => any(!!c.facts.calibrated));
-add(131, "Control Freak", "Create a session with percentages set for all six subjects.", "Common", "gear", (c) => any(c.matches.some((m) => (m.config.subjects?.filter((s) => s.percent > 0).length ?? 0) === 6)));
+add(131, "Control Freak", "Create a session with percentages set for all six subjects.", "Common", "gear", (c) => any(c.matches.some((m) => {
+  const shares = m.config.subjects?.filter((s) => s.percent > 0) ?? [];
+  return shares.length === 6 && shares.some((s) => s.percent !== 1); // 1 each is the even split nobody chose
+})));
 const sets = [...new Set(questions.map((q) => q.set))].sort((a, b) => a - b);
 const roundDone = (c: Derived, set: number) => c.finished.some((m) => m.corrections === 0 && m.config.sets?.length === 1 && m.config.sets[0] === set && m.config.rounds?.length === 1 && m.events.length > 0);
 add(132, "Time Capsule", "Complete a round from the oldest available question set.", "Common", "clock", (c) => any(roundDone(c, sets[0]!)));
@@ -433,7 +438,7 @@ const countOf = (ok: (a: Achievement) => boolean) => registry.filter((a) => !a.u
 const isMastery = (a: Achievement) => a.category === "mastery";
 add(141, "The Grand Unified Theory", "Unlock every available subject-mastery achievement.", "Legendary", "atom", (c) => unlockedShare(c, isMastery), { target: countOf(isMastery) });
 add(142, "Maximum Entropy", "Correctly answer 100 consecutive distinct randomly selected questions spanning all six subjects.", "Legendary", "dice", (c) => {
-  const x = c.mine.filter((e) => e.m.config.mode !== "review" && !e.m.config.sets?.length && !e.m.config.subtopics?.length);
+  const x = c.mine.filter((e) => e.m.config.mode !== "review" && !e.m.config.sets?.length && !e.m.config.subtopics?.length && !e.m.config.topics?.length);
   const n = run(x, (e) => e.correct, (e) => e.qid);
   return window(x, 100, (w) => w.every((e) => e.correct) && distinct(w) === 100 && new Set(w.map((e) => e.subject)).size === 6) ? 100 : Math.min(n, 99);
 }, { target: 100 });

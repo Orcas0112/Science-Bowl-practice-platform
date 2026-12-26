@@ -8,6 +8,7 @@
 import type { Accuracy } from './accuracy';
 import type { MatchSummary } from './matchSummary';
 import type { Moment } from './moment';
+import type { TopicProgress } from './topicProgress';
 
 export interface Stats {
   attempts: number;
@@ -27,4 +28,9 @@ export interface Stats {
   losses: number;
   recentMatches: MatchSummary[];
   moments: Moment[];
+  noBuzz: number;
+  firstTry: Accuracy;
+  recovered: number;
+  topics: TopicProgress[];
+  byTopic: Accuracy[];
 }

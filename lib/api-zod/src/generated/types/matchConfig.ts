@@ -36,4 +36,10 @@ export interface MatchConfig {
   answerSeconds?: number;
   audioEnabled?: boolean;
   voice?: string;
+  topics?: string[];
+  /**
+     * Review mode only: exactly these questions, each on its own
+     * @maxItems 200
+     */
+  questionIds?: string[];
 }

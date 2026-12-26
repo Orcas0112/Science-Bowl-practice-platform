@@ -1,0 +1,175 @@
+import { useEffect, useRef, useState } from "react";
+import { Check, ChevronDown, Eye, EyeOff, Minus, Volume2, VolumeX, X } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { getListAttemptsQueryKey, useListAttempts, useTagMiss, type Attempt, type MissTagInputTag } from "@workspace/api-client-react";
+import { Btn, Chip, ErrorRow } from "@/components/kit";
+import { Skeleton } from "@/components/ui/skeleton";
+import { usePlayer } from "@/lib/player";
+import { usePractice } from "@/lib/practice";
+import { playLine, stopSpeech, unlockAudio, withVoice, type PlayHandle } from "@/lib/speech";
+import { cn } from "@/lib/utils";
+
+/** Only for questions that are over. Listening comes first, so players keep training their ears. */
+export function QuestionReplay({ questionId, shown = false, listen: canListen = true }: { questionId: string; shown?: boolean; listen?: boolean }) {
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [show, setShow] = useState(shown);
+  const handle = useRef<PlayHandle | null>(null);
+  useEffect(() => () => handle.current?.cancel(), []);
+
+  const listen = async () => {
+    if (playing) return stopSpeech();
+    unlockAudio();
+    setFailed(false);
+    setPlaying(true);
+    const h = playLine(withVoice(`/api/questions/${questionId}/audio`));
+    handle.current = h;
+    const r = await h.done;
+    if (handle.current !== h) return;
+    setPlaying(false);
+    setFailed(r !== "ok");
+  };
+  /** After a mouse press the keyboard goes back to the page, so Enter still means Next. */
+  const release = (e: React.MouseEvent<HTMLButtonElement>) => e.detail > 0 && e.currentTarget.blur();
+
+  return (
+    <div className="grid grid-cols-1 gap-3">
+      <div className="flex flex-wrap items-center gap-2">
+        {canListen && (
+          <Btn variant="line" data-testid="button-listen-again" onClick={(e) => { release(e); void listen(); }}>
+            {playing ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />} {playing ? "Stop" : "Listen again"}
+          </Btn>
+        )}
+        <Btn variant="line" data-testid="button-show-question" aria-expanded={show} onClick={(e) => { release(e); setShow(!show); }}>
+          {show ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />} {show ? "Hide question" : "Show question"}
+        </Btn>
+        {!canListen && <span className="text-sm text-muted-foreground">You can listen again when the match is over.</span>}
+        {failed && <span role="alert" className="text-sm text-destructive">The recording did not play. Try again.</span>}
+      </div>
+      {show && (
+        <div className="bg-plate border p-3">
+          <img src={`/api/question-images/${questionId}.png`} alt="Printed question" className="w-full h-auto" data-testid="img-replay-question" />
+        </div>
+      )}
+    </div>
+  );
+}
+
+const RESULT = {
+  correct: { label: "Correct", icon: Check, tone: "text-ok" },
+  missed: { label: "Missed", icon: X, tone: "text-destructive" },
+  nobuzz: { label: "No buzz", icon: Minus, tone: "text-foreground" },
+  other: { label: "Someone else answered", icon: Minus, tone: "text-muted-foreground" },
+};
+const TAGS: { value: NonNullable<MissTagInputTag>; label: string }[] = [
+  { value: "unknown", label: "Didn't know it" },
+  { value: "slip", label: "Calculation slip" },
+  { value: "early", label: "Buzzed too early" },
+  { value: "misheard", label: "Misheard" },
+];
+export const isMiss = (a: Attempt) => a.result === "missed" || a.result === "nobuzz";
+export const refOf = (a: Attempt) => `Set ${a.set} · Round ${a.round} · ${a.kind === "tossup" ? "Toss-up" : "Bonus"} ${a.number}`;
+
+function AttemptRow({ a, n }: { a: Attempt; n?: number }) {
+  const [open, setOpen] = useState(false);
+  const { playerId } = usePlayer();
+  const { review, similar, pending } = usePractice();
+  const qc = useQueryClient();
+  const tagMiss = useTagMiss();
+  const [tag, setTag] = useState(a.tag);
+  useEffect(() => setTag(a.tag), [a.tag]);
+  const r = RESULT[a.result];
+  const mark = (value: NonNullable<MissTagInputTag>) => {
+    const next = tag === value ? null : value;
+    setTag(next);
+    tagMiss.mutate(
+      { playerId, data: { matchId: a.matchId, event: a.event, tag: next } },
+      { onError: () => setTag(a.tag), onSuccess: () => void qc.invalidateQueries({ queryKey: [getListAttemptsQueryKey({ playerId })[0]] }) },
+    );
+  };
+  return (
+    <li className="border-b last:border-b-0" data-testid={`attempt-${a.questionId}`}>
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="w-full text-left px-4 py-2.5 flex items-center gap-3 hover:bg-muted">
+        {n !== undefined && <span className="font-mono text-xs text-muted-foreground w-5 shrink-0">{n}</span>}
+        <r.icon className={cn("w-4 h-4 shrink-0", r.tone)} aria-hidden />
+        <span className="flex-1 min-w-0">
+          <span className="block text-sm font-medium truncate">{a.topic}</span>
+          <span className="block text-xs text-muted-foreground truncate">{a.subject} · {refOf(a)}</span>
+        </span>
+        <span className={cn("text-xs shrink-0 text-right max-w-[90px] sm:max-w-none", r.tone)}>{r.label}</span>
+        <ChevronDown className={cn("w-4 h-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-180")} aria-hidden />
+      </button>
+      {open && (
+        <div className="px-4 pb-4 pt-1 grid grid-cols-1 gap-3 text-sm sm:pl-11">
+          <dl className="grid sm:grid-cols-2 gap-3">
+            {a.result !== "other" && a.result !== "nobuzz" && (
+              <div>
+                <dt className="text-xs text-muted-foreground">My answer</dt>
+                <dd className={cn("text-base font-medium break-words", !a.given && "text-muted-foreground font-normal")} data-testid="text-my-answer">
+                  {a.given === null ? "Not recorded" : a.given === "" ? "Ran out of time" : a.given}
+                </dd>
+              </div>
+            )}
+            <div>
+              <dt className="text-xs text-muted-foreground">Correct answer</dt>
+              <dd className="text-base font-medium break-words" data-testid="text-correct-answer">{a.correctAnswer}</dd>
+            </div>
+          </dl>
+          {a.interrupted && <p className="text-xs text-muted-foreground">You buzzed before the question was finished.</p>}
+          {a.explanation && <p className="text-muted-foreground leading-relaxed max-w-[75ch]">{a.explanation}</p>}
+          {a.note && <p className="text-xs border-l-2 pl-2 text-muted-foreground">{a.note}</p>}
+          <QuestionReplay questionId={a.questionId} />
+          {isMiss(a) && (
+            <div className="grid gap-1.5" role="group" aria-label="Why did you miss it?">
+              <div className="text-xs text-muted-foreground">Why did you miss it? (optional)</div>
+              <div className="flex flex-wrap gap-1.5">
+                {TAGS.filter((t) => a.result === "missed" || t.value !== "early").map((t) => (
+                  <Chip key={t.value} testid={`chip-tag-${t.value}`} on={tag === t.value} onClick={() => mark(t.value)}>{t.label}</Chip>
+                ))}
+              </div>
+            </div>
+          )}
+          <div className="flex flex-wrap gap-2">
+            {a.scorable && <Btn variant="line" disabled={pending} data-testid="button-retry-question" onClick={() => review([a.questionId])}>Try this one again</Btn>}
+            <Btn variant="line" disabled={pending} data-testid="button-similar-one" onClick={() => void similar([a.topic])}>Practice similar questions</Btn>
+          </div>
+        </div>
+      )}
+    </li>
+  );
+}
+
+export function AttemptList({ items, numbered }: { items: Attempt[]; numbered?: boolean }) {
+  return <ol>{items.map((a, i) => <AttemptRow key={`${a.matchId}-${a.event}`} a={a} n={numbered ? i + 1 : undefined} />)}</ol>;
+}
+
+/** Every question of one match, with what to do about the misses. */
+export function MatchReview({ matchId, title = "Your questions", note }: { matchId: string; title?: string; note?: string }) {
+  const { playerId } = usePlayer();
+  const params = { playerId, matchId };
+  const q = useListAttempts(params, { query: { queryKey: getListAttemptsQueryKey(params) } });
+  const { review, similar, pending } = usePractice();
+  if (q.isLoading) return <Skeleton className="h-40" />;
+  if (q.isError || !q.data) return <div className="border bg-card"><ErrorRow onRetry={() => q.refetch()} what="your questions" /></div>;
+  const items = q.data.items;
+  if (!items.length) return null;
+  const misses = items.filter(isMiss), again = misses.filter((a) => a.scorable);
+  const count = (r: Attempt["result"]) => items.filter((a) => a.result === r).length;
+  const parts = [`${count("correct")} correct`, `${count("missed")} missed`, ...(count("nobuzz") ? [`${count("nobuzz")} no buzz`] : [])];
+  return (
+    <section className="border bg-card" data-testid="panel-match-review">
+      <div className="px-4 py-3 border-b flex flex-wrap items-center gap-x-4 gap-y-3">
+        <div className="flex-1 min-w-[180px]">
+          <h2 className="font-display text-lg font-semibold">{title}</h2>
+          <div className="text-sm text-muted-foreground">{parts.join(" · ")}</div>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {again.length > 0 && <Btn disabled={pending} data-testid="button-review-misses" onClick={() => review(again.map((a) => a.questionId))}>Review my misses</Btn>}
+          <Btn variant="line" disabled={pending} data-testid="button-practice-similar" onClick={() => void similar((misses.length ? misses : items).map((a) => a.topic))}>Practice similar questions</Btn>
+        </div>
+        {note && <p className="basis-full text-xs text-muted-foreground">{note}</p>}
+      </div>
+      <AttemptList items={items} numbered />
+    </section>
+  );
+}
