@@ -19,7 +19,9 @@ export function view(s: MatchState, now = Date.now()) {
   const peek = written || s.config.answerMethod === "judge";
   const responder = s.phase === "bonus" ? (s.bonusTeam ? captain(s, s.bonusTeam) : undefined) : recognized;
   return {
-    id: s.id, version: s.version, config: s.config, phase: s.phase, teamNames: s.teamNames, scores: s.scores,
+    id: s.id, version: s.version,
+    // The chosen questions would tell which one is being read.
+    config: s.phase === "finished" ? s.config : { ...s.config, questionIds: undefined }, phase: s.phase, teamNames: s.teamNames, scores: s.scores,
     seats: s.seats.map((x) => ({ ...x, ...seatTotals(s, x.code) })),
     questionNumber: s.index + 1, totalQuestions: s.queue.length, half: s.half, clockMs: clockMs(s, now),
     tiebreaker: s.tiebreakStart !== null,

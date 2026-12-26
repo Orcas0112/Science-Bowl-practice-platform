@@ -24,23 +24,41 @@ export function shuffle<T>(items: T[], random: () => number): T[] {
 
 export const isOfficial = (mode: string) => mode === "regional" || mode === "national";
 
-/** Returns [tossupId, bonusId] pairs. In bonuses-only mode the tossup is null. */
-export function buildQueue(config: MatchConfig, history: History, seed: string, count: number): [string | null, string | null][] {
-  const random = rng(seed);
+type Pair = [string | null, string | null];
+
+/** The questions a session may choose from, before any are picked. */
+export function candidates(config: MatchConfig, history: History) {
   const daily = config.mode === "daily";
   const c: MatchConfig = daily ? { mode: "daily", presentation: config.presentation, answerMethod: config.answerMethod } : config;
   const primary = c.mode === "bonuses" ? "bonus" : "tossup";
   const status = c.mode === "review" ? "missed" : (c.status ?? "any");
-  const pool = questions.filter((q) =>
-    q.kind === primary && !q.skipScoring && !((isOfficial(c.mode) || daily) && q.caution) &&
+  if (c.mode === "review" && c.questionIds?.length) {
+    const pool = [...new Set(c.questionIds)].map((id) => byId.get(id)).filter((q): q is Question => !!q && !q.skipScoring);
+    return { c, daily, primary, status, pool, bonuses: [] as Question[], chosen: true };
+  }
+  const fits = (q: Question) =>
+    !q.skipScoring && !((isOfficial(c.mode) || daily) && q.caution) &&
     (!c.subjects?.length || c.subjects.some((s) => s.name === q.subject && s.percent > 0)) &&
+    (!c.topics?.length || c.topics.includes(q.topic)) &&
     (!c.subtopics?.length || c.subtopics.includes(q.subtopic)) &&
     (!c.sets?.length || c.sets.includes(q.set)) &&
     (!c.rounds?.length || c.rounds.includes(q.round)) &&
     (!c.formats?.length || c.formats.includes(q.format)) &&
-    // "missed" in review mode also covers missed bonuses, handled as their own questions below
     (status === "any" || (status === "unseen" && !history.seen.has(q.id)) ||
-      (status === "missed" && history.missed.has(q.id)) || (status === "unanswered" && !history.answered.has(q.id))));
+      (status === "missed" && history.missed.has(q.id)) || (status === "unanswered" && !history.answered.has(q.id)));
+  const pool = questions.filter((q) => q.kind === primary && fits(q));
+  // A missed bonus returns by itself, because its toss-up may have been answered correctly.
+  const alone = status === "missed" && primary === "tossup" && c.mode !== "tossups" && !isOfficial(c.mode);
+  const bonuses = alone ? questions.filter((q) => q.kind === "bonus" && fits(q)) : [];
+  return { c, daily, primary, status, pool: [...pool, ...bonuses], bonuses, chosen: false };
+}
+
+/** Returns [tossupId, bonusId] pairs. A bonus asked by itself has no toss-up. */
+export function buildQueue(config: MatchConfig, history: History, seed: string, count: number): Pair[] {
+  const random = rng(seed);
+  const { c, daily, status, pool, bonuses, chosen } = candidates(config, history);
+  if (chosen) return shuffle(pool, random).slice(0, count).map((q): Pair => (q.kind === "bonus" ? [null, q.id] : [q.id, null]));
+  const separate = new Set(bonuses.map((q) => q.id));
 
   const original = c.sets?.length === 1 && c.rounds?.length === 1;
   let ordered: Question[];
@@ -60,14 +78,22 @@ export function buildQueue(config: MatchConfig, history: History, seed: string, 
     const quota = new Map(exact.map((e) => [e.name, Math.floor(e.x)]));
     let left = count - [...quota.values()].reduce((a, b) => a + b, 0);
     for (const e of [...exact].sort((a, b) => (b.x % 1) - (a.x % 1))) if (left-- > 0) quota.set(e.name, quota.get(e.name)! + 1);
-    picked = shuffle(exact.flatMap((e) => ordered.filter((q) => q.subject === e.name).slice(0, quota.get(e.name))), random).slice(0, count);
+    const shares = exact.flatMap((e) => ordered.filter((q) => q.subject === e.name).slice(0, quota.get(e.name)));
+    // A subject with too few questions is topped up from the others.
+    const taken = new Set(shares);
+    picked = shuffle([...shares, ...ordered.filter((q) => !taken.has(q)).slice(0, count - shares.length)], random);
   } else picked = ordered.slice(0, count);
 
-  return picked.map((q) => {
-    if (primary === "bonus") return [null, q.id];
+  // A practice on chosen topics keeps its bonuses on them too, and "unseen" means the bonus as well.
+  const onTopic = (q: Question) =>
+    (!c.topics?.length && !c.subtopics?.length) ||
+    ((!c.topics?.length || c.topics.includes(q.topic)) && (!c.subtopics?.length || c.subtopics.includes(q.subtopic)) &&
+      (status !== "unseen" || !history.seen.has(q.id)));
+  return picked.map((q): Pair => {
+    if (q.kind === "bonus") return [null, q.id];
     if (c.mode === "tossups" || daily) return [q.id, null];
     const pair = q.pairId ? byId.get(q.pairId) : undefined;
-    const usable = pair && pair.subject === q.subject && !pair.skipScoring && (!c.formats?.length || c.mode !== "custom" || c.formats.includes(pair.format));
+    const usable = pair && pair.subject === q.subject && !pair.skipScoring && !separate.has(pair.id) && onTopic(pair) && (!c.formats?.length || c.mode !== "custom" || c.formats.includes(pair.format));
     return [q.id, usable ? pair.id : null];
   });
 }

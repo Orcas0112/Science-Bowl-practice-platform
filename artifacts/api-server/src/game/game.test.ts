@@ -8,6 +8,8 @@ import assert from "node:assert/strict";
 import { byId, questions } from "./bank";
 import { evaluate } from "./answers";
 import { apply, loadQuestion, RuleError, type Action } from "./engine";
+import { attempts, history, topicProgress } from "./attempts";
+import { stats } from "./stats";
 import { buildQueue, rng } from "./select";
 import { view } from "./view";
 import { perspective } from "./perspective";
@@ -494,4 +496,162 @@ test("a room reads out the final score even when its voice is not ready at once,
   const b = await end();
   advance(b.room, b.m, b.now + 40_000, () => null, rng("t"));
   assert.deepEqual([b.room.flow!.step, b.room.flow!.clip], ["idle", null]);
+});
+
+const none = () => ({ seen: new Set<string>(), missed: new Set<string>(), answered: new Set<string>() });
+const results = (s: MatchState) => attempts([s]).map((a) => a.result);
+
+test("the student's own answer is kept, and older or judged records say it was not", () => {
+  const s = match();
+  act(s, ...read, buzz("A-C"), answer(wrong), { type: "timeout" });
+  const [row] = history([s], {}).items;
+  assert.equal(row!.given, wrong);
+  assert.match(row!.correctAnswer, new RegExp(`${letter}\\)`));
+  delete s.events[0]!.given; // as saved before answers were kept
+  assert.equal(history([s], {}).items[0]!.given, null);
+  const judged = match();
+  judged.config.answerMethod = "judge";
+  act(judged, ...read, buzz("A-C"), answer("__incorrect__"), { type: "timeout" });
+  assert.equal(history([judged], {}).items[0]!.given, null);
+  const late = match();
+  act(late, ...read, buzz("A-C"), { type: "timeout" }, { type: "timeout" });
+  assert.equal(history([late], {}).items[0]!.given, "");
+});
+
+test("no buzz counts only when time ran out and nobody on the team buzzed", () => {
+  const silent = match();
+  act(silent, ...read, { type: "timeout" });
+  assert.deepEqual(results(silent), ["nobuzz"]);
+  const wrongThenTimeout = match();
+  act(wrongThenTimeout, ...read, buzz("A-C"), answer(wrong), { type: "timeout" });
+  assert.equal(wrongThenTimeout.events.length, 2);
+  assert.deepEqual(results(wrongThenTimeout), ["missed"]);
+  const theyMissed = match();
+  act(theyMissed, ...read, buzz("B-C"), answer(wrong), { type: "timeout" });
+  assert.deepEqual(results(theyMissed), ["nobuzz"]);
+  // The same match from the other side: they did buzz.
+  assert.deepEqual(results(perspective(theyMissed, { x: "A-C", y: "B-C" }, "y").state), ["missed"]);
+  const theyGotIt = match();
+  act(theyGotIt, ...read, buzz("B-C"), answer(letter));
+  assert.deepEqual(results(theyGotIt), ["other"]);
+  assert.equal(stats([silent, wrongThenTimeout, theyMissed, theyGotIt]).noBuzz, 2);
+  // A teammate's miss is not the team staying silent.
+  const mate = match();
+  mate.seats.push({ code: "A-1", team: "A", type: "human", name: "Cy" });
+  act(mate, ...read, buzz("A-1"), answer(wrong), { type: "timeout" });
+  assert.deepEqual(results(mate), ["other"]);
+});
+
+test("a question still open to the other team is not in the history", () => {
+  const s = match();
+  act(s, ...read, buzz("A-C"), answer(wrong));
+  assert.equal(s.phase, "tossup");
+  assert.equal(history([s], {}).total, 0);
+  act(s, { type: "timeout" });
+  assert.equal(history([s], {}).total, 1);
+});
+
+test("a bonus missed after a correct toss-up comes back by itself, once", () => {
+  const tossup = questions.find((q) => q.kind === "tossup" && q.format === "mc" && !q.skipScoring && !q.validatedAnswer && q.pairId && !byId.get(q.pairId)!.skipScoring)!;
+  const bonus = tossup.pairId!, letter = tossup.answer[0]!;
+  const only = buildQueue({ ...config, mode: "review" }, { ...none(), missed: new Set([bonus]) }, "x", 20);
+  assert.deepEqual(only, [[null, bonus]]);
+  const both = buildQueue({ ...config, mode: "review" }, { ...none(), missed: new Set([bonus, tossup.id]) }, "x", 20);
+  assert.deepEqual(both.flat().filter(Boolean).sort(), [bonus, tossup.id].sort());
+  const chosen = buildQueue({ ...config, mode: "review", questionIds: [tossup.id, bonus, tossup.id, "nope"] }, none(), "x", 20);
+  assert.equal(chosen.length, 2);
+  assert.ok(chosen.some(([t, b]) => t === tossup.id && b === null) && chosen.some(([t, b]) => t === null && b === bonus));
+  // A match can hold both kinds.
+  const s = match("review");
+  s.queue = [[tossup.id, null], [null, bonus]];
+  act(s, ...read, buzz("A-C"), answer(letter), { type: "next" });
+  assert.equal(s.current, "bonus");
+  act(s, ...read, answer("__nothing like it__"));
+  if (s.phase === "judging") act(s, { type: "judge", correct: false });
+  act(s, { type: "next" });
+  assert.equal(s.phase, "finished");
+  assert.deepEqual(results(s), ["correct", "missed"]);
+});
+
+test("getting a question right later does not raise first-try accuracy", () => {
+  const first = match(), again = match();
+  act(first, ...read, buzz("A-C"), answer(wrong), { type: "timeout" });
+  act(again, ...read, buzz("A-C"), answer(letter));
+  const before = stats([first]), after = stats([first, again]);
+  assert.deepEqual([before.firstTry.correct, before.firstTry.attempts, before.recovered, before.missedCount], [0, 1, 0, 1]);
+  assert.deepEqual([after.firstTry.correct, after.firstTry.attempts, after.recovered, after.missedCount], [0, 1, 1, 0]);
+  // Every number opens a list of the same length.
+  for (const [n, result] of [[after.firstTry.attempts, "first"], [after.recovered, "recovered"], [after.missedCount, "toreview"], [after.attempts, "answered"]] as const)
+    assert.equal(history([first, again], { result }).total, n);
+});
+
+test("a topic is called weak only after five different questions", () => {
+  const topic = tossup.topic, list = questions.filter((q) => q.kind === "tossup" && q.topic === topic).slice(0, 5);
+  const play = (q: Question) => {
+    const s = match();
+    s.queue = [[q.id, null]];
+    s.config.answerMethod = "judge";
+    act(s, ...read, buzz("A-C"), answer("__incorrect__"), { type: "timeout" });
+    return s;
+  };
+  const four = list.slice(0, 4).map(play);
+  assert.equal(topicProgress(attempts([...four, play(list[0]!)]))[0]!.status, "unknown");
+  const five = topicProgress(attempts([...four, play(list[4]!)]))[0]!;
+  assert.deepEqual([five.status, five.tried, five.right], ["weak", 5, 0]);
+});
+
+test("chosen subjects and topics are kept to, shared evenly, and topped up when one runs short", () => {
+  const ask = (c: Partial<MatchConfig>, n = 10) => buildQueue({ ...config, mode: "custom", ...c }, none(), "x", n).map(([t]) => byId.get(t!)!);
+  const even = ask({ subjects: [{ name: "Physics", percent: 50 }, { name: "Energy", percent: 50 }] });
+  assert.deepEqual([even.filter((q) => q.subject === "Physics").length, even.filter((q) => q.subject === "Energy").length], [5, 5]);
+  const short = ask({ sets: [16], subjects: [{ name: "Physics", percent: 50 }, { name: "Energy", percent: 50 }] });
+  assert.equal(short.length, 10);
+  assert.equal(short.filter((q) => q.subject === "Energy").length, 1);
+  assert.equal(new Set(short.map((q) => q.id)).size, 10);
+  assert.ok(ask({ topics: ["Mechanics"] }).every((q) => q.topic === "Mechanics"));
+});
+
+test("an older session finished later does not change what the first try was", () => {
+  const older = match(), newer = match();
+  act(newer, ...read, buzz("A-C"), answer(wrong), { type: "timeout" });
+  for (const a of [...read, buzz("A-C"), answer(letter)]) apply(older, a, 9000, rng("y"));
+  const r = stats([older, newer]);
+  assert.deepEqual([r.firstTry.correct, r.firstTry.attempts, r.recovered, r.missedCount], [0, 1, 1, 0]);
+});
+
+test("numbers wait, like the lists, until a question is over", () => {
+  const s = match();
+  act(s, ...read, buzz("A-C"), answer(wrong));
+  assert.equal(s.phase, "tossup");
+  const r = stats([s]);
+  assert.deepEqual([r.attempts, r.tossup.attempts, r.interrupts.attempts, r.byTopic.length, r.bySubject.length], [0, 0, 0, 0, 0]);
+  act(s, { type: "timeout" });
+  assert.deepEqual([stats([s]).attempts, stats([s]).byTopic.length], [1, 1]);
+});
+
+test("bonuses in a topic practice are on the topic, and new when new questions were asked for", () => {
+  const topics = ["Mechanics"], topicOf = (id: string) => byId.get(id)!.topic;
+  const ask = (h = none(), status: MatchConfig["status"] = "any") => buildQueue({ ...config, mode: "custom", topics, status }, h, "x", 100);
+  const bonuses = ask().map(([, b]) => b).filter((b): b is string => !!b);
+  assert.ok(bonuses.length > 0 && bonuses.every((b) => topicOf(b) === "Mechanics"));
+  assert.ok(ask({ ...none(), seen: new Set(bonuses) }, "unseen").every(([, b]) => !b));
+});
+
+test("an even split across all subjects is not the percentages award", () => {
+  const names = [...new Set(questions.map((q) => q.subject))];
+  const record = (percents: number[]): MatchRecord => {
+    const s = match("custom");
+    return { id: "m", config: { ...s.config, subjects: names.map((name, i) => ({ name, percent: percents[i]! })) }, date: "2026-01-01", finished: false, scores: s.scores, winner: null, events: [], seats: s.seats, violations: 0, corrections: 0 };
+  };
+  assert.equal(names.length, 6);
+  assert.ok(!unlocks([record([1, 1, 1, 1, 1, 1])]).includes("Control Freak"));
+  assert.ok(unlocks([record([20, 20, 20, 20, 10, 10])]).includes("Control Freak"));
+});
+
+test("the chosen review questions are not sent while they are being played", () => {
+  const s = match("review");
+  s.config.questionIds = [tossup.id];
+  assert.ok(!JSON.stringify(view(s)).includes(tossup.id));
+  s.phase = "finished";
+  assert.deepEqual(view(s).config.questionIds, [tossup.id]);
 });

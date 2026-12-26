@@ -1,12 +1,27 @@
+import { useRef, useState, type ReactNode } from "react";
 import { Link } from "wouter";
 import { format, parseISO } from "date-fns";
-import { useGetPlayerStats, getGetPlayerStatsQueryKey, type Accuracy } from "@workspace/api-client-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { keepPreviousData } from "@tanstack/react-query";
+import {
+  getGetPlayerStatsQueryKey,
+  getListAttemptsQueryKey,
+  useGetBankSummary,
+  useGetPlayerStats,
+  useListAttempts,
+  type Accuracy,
+  type ListAttemptsParams,
+  type ListAttemptsResult,
+  type TopicProgress,
+} from "@workspace/api-client-react";
 import { PageHeader } from "@/components/shell";
-import { Btn, Empty, ErrorRow, Meter, Panel, pct } from "@/components/kit";
+import { Btn, Empty, ErrorRow, Meter, NativeSelect, Panel, pct } from "@/components/kit";
+import { AttemptList, MatchReview } from "@/components/question-review";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePlayer } from "@/lib/player";
-import { useLaunch } from "@/lib/use-launch";
+import { usePractice } from "@/lib/practice";
 import { MODE_LABEL } from "@/lib/match-config";
+import { cn } from "@/lib/utils";
 
 const d = (s: string, f = "d MMM") => {
   try {
@@ -15,200 +30,343 @@ const d = (s: string, f = "d MMM") => {
     return s;
   }
 };
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
-function AccTable({ rows, empty }: { rows: Accuracy[]; empty: string }) {
+type Filter = Omit<ListAttemptsParams, "playerId">;
+type Open = (f: Filter) => void;
+
+function AccTable({ rows, empty, onOpen }: { rows: Accuracy[]; empty: string; onOpen: (name: string) => void }) {
   if (!rows.length) return <Empty title={empty} />;
   return (
-    <table className="w-full text-sm">
-      <tbody>
-        {rows.map((r) => (
-          <tr key={r.name} className="border-b last:border-b-0">
-            <td className="px-4 py-2 truncate max-w-[180px]">{r.name}</td>
-            <td className="py-2 w-[30%]">
-              <Meter value={r.attempts ? r.correct / r.attempts : 0} />
-            </td>
-            <td className="px-3 py-2 font-mono text-xs text-right whitespace-nowrap">{pct(r.correct, r.attempts)}</td>
-            <td className="pr-4 py-2 font-mono text-[11px] text-muted-foreground text-right whitespace-nowrap">
-              {r.correct}/{r.attempts}
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <ul>
+      {rows.map((r) => (
+        <li key={r.name} className="border-b last:border-b-0">
+          <button type="button" onClick={() => onOpen(r.name)} className="w-full flex items-center gap-3 px-4 py-2 text-sm text-left hover:bg-muted">
+            <span className="flex-1 min-w-0 truncate">{r.name}</span>
+            <span className="w-[24%]"><Meter value={r.attempts ? r.correct / r.attempts : 0} /></span>
+            <span className="font-mono text-xs w-12 text-right">{pct(r.correct, r.attempts)}</span>
+            <span className="font-mono text-[11px] text-muted-foreground w-14 text-right">{r.correct}/{r.attempts}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }
 
-function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
+function Stat({ label, value, sub, onOpen }: { label: string; value: string; sub: string; onOpen: () => void }) {
   return (
-    <div className="p-4 border-r last:border-r-0 border-b md:border-b-0">
-      <div className="label-caps">{label}</div>
-      <div className="font-display text-3xl font-semibold tabular-nums mt-1">{value}</div>
-      {sub && <div className="font-mono text-[11px] text-muted-foreground">{sub}</div>}
-    </div>
+    <button type="button" onClick={onOpen} className="p-4 border-r border-b text-left hover:bg-muted" data-testid={`stat-${label.toLowerCase().replace(/\W+/g, "-")}`}>
+      <span className="block text-sm text-muted-foreground">{label}</span>
+      <span className="block font-display text-3xl font-semibold tabular-nums mt-1">{value}</span>
+      <span className="block text-xs text-muted-foreground">{sub}</span>
+    </button>
   );
 }
 
-export default function PerformancePage() {
-  const { playerId, player } = usePlayer();
+/* ---------------------------- What to study next --------------------------- */
+
+function Advice({ t, onOpen }: { t: TopicProgress; onOpen: Open }) {
+  const { similar, pending } = usePractice();
+  const misses = t.tried - t.right;
+  return (
+    <li className="p-4 border-b last:border-b-0 grid gap-3" data-testid={`advice-${t.topic}`}>
+      <div>
+        <div className="text-sm text-muted-foreground">{t.subject}</div>
+        <h3 className="font-display text-xl font-semibold">{t.topic}</h3>
+        <p className="text-sm mt-1 max-w-[70ch]">
+          You tried {t.tried} different questions and got {t.right} right on the first try.
+          {t.early > 0 && ` On ${t.early} of your ${plural(misses, "miss", "misses")}, you buzzed before the question was finished.`}
+          {t.noBuzz > 0 && ` ${plural(t.noBuzz, "more question")} ran out with no buzz from your team.`}
+          {" "}Read {misses === 1 ? "that explanation" : `those ${misses} explanations`}, then try 5 new questions.
+        </p>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <Btn data-testid="button-read-misses" onClick={() => onOpen({ topic: t.topic, result: "firstmissed" })}>Read my misses</Btn>
+        <Btn variant="line" disabled={pending} data-testid="button-new-on-topic" onClick={() => void similar([t.topic])}>Try 5 new questions</Btn>
+      </div>
+    </li>
+  );
+}
+
+function StudyNext({ topics, onOpen }: { topics: TopicProgress[]; onOpen: Open }) {
+  const weak = topics.filter((t) => t.status === "weak").sort((a, b) => a.right / a.tried - b.right / b.tried || b.tried - a.tried).slice(0, 2);
+  const judged = topics.filter((t) => t.status !== "unknown").length;
+  const waiting = topics.filter((t) => t.toReview > 0 && !weak.includes(t)).sort((a, b) => b.toReview - a.toReview).slice(0, weak.length ? 2 : 4);
+  const closest = topics.find((t) => t.status === "unknown");
+  return (
+    <Panel title="What to study next">
+      {weak.length > 0 ? (
+        <ul>{weak.map((t) => <Advice key={t.topic} t={t} onOpen={onOpen} />)}</ul>
+      ) : judged > 0 ? (
+        <Empty title="No weak topics so far.">You got at least 60% right on the first try in {judged === 1 ? "the one topic" : `all ${judged} topics`} with enough questions to judge.</Empty>
+      ) : (
+        <Empty title="Not enough data yet.">
+          A topic needs 5 different questions before it is worth giving advice.
+          {closest && closest.tried > 0 && ` The closest is ${closest.topic}, with ${closest.tried} of 5.`}
+        </Empty>
+      )}
+      {waiting.length > 0 && (
+        <div className="border-t px-4 py-3 text-sm">
+          <div className="text-muted-foreground mb-1.5">{weak.length ? "Also worth a look" : "Worth a look in the meantime"}</div>
+          <ul className="grid gap-1">
+            {waiting.map((t) => (
+              <li key={t.topic}>
+                <button type="button" className="underline underline-offset-4 text-left hover:text-muted-foreground" onClick={() => onOpen({ topic: t.topic, result: "toreview" })}>
+                  {t.topic}: {plural(t.toReview, "question")} to review
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </Panel>
+  );
+}
+
+/* ------------------------------ Question history --------------------------- */
+
+const RESULTS: { value: ListAttemptsResult; label: string }[] = [
+  { value: "answered", label: "I answered" },
+  { value: "correct", label: "Correct" },
+  { value: "missed", label: "Missed" },
+  { value: "nobuzz", label: "No buzz" },
+  { value: "toreview", label: "Still to review" },
+  { value: "first", label: "First tries" },
+  { value: "firstright", label: "Right on the first try" },
+  { value: "firstmissed", label: "Missed on the first try" },
+  { value: "recovered", label: "Right after review" },
+  { value: "interrupts", label: "Buzzed before the end" },
+  { value: "timed", label: "Buzzed after the end" },
+];
+
+function History({ filter, setFilter }: { filter: Filter; setFilter: (f: Filter) => void }) {
+  const { playerId } = usePlayer();
+  const summary = useGetBankSummary();
+  const params = { playerId, ...filter };
+  const q = useListAttempts(params, { query: { queryKey: getListAttemptsQueryKey(params), placeholderData: keepPreviousData } });
+  const { review, pending } = usePractice();
+  const set = (patch: Filter) => setFilter(Object.fromEntries(Object.entries({ ...filter, page: undefined, ...patch }).filter(([, v]) => v !== undefined && v !== "")));
+  const subjects = summary.data?.subjects ?? [];
+  const topics = subjects.filter((s) => !filter.subject || s.name === filter.subject).flatMap((s) => s.topics.map((t) => t.name));
+  const pages = q.data ? Math.max(1, Math.ceil(q.data.total / q.data.pageSize)) : 1, page = filter.page ?? 1;
+  const some = Object.keys(filter).some((k) => k !== "page");
+  const again = (q.data?.items ?? []).filter((a) => (a.result === "missed" || a.result === "nobuzz") && a.scorable);
+  return (
+    <section className="border bg-card" data-testid="panel-history">
+      <div className="px-4 py-3 border-b grid gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <h2 className="font-display text-lg font-semibold flex-1">
+            Question history {q.data && <span className="text-sm font-normal text-muted-foreground" data-testid="text-history-total">{plural(q.data.total, "question")}</span>}
+          </h2>
+          {some && (
+            <Btn variant="ghost" className="h-8 px-2" data-testid="button-clear-filters" onClick={() => setFilter({})}>
+              <X className="w-3.5 h-3.5" /> Show everything
+            </Btn>
+          )}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <NativeSelect aria-label="Subject" data-testid="history-subject" value={filter.subject ?? ""} onChange={(e) => set({ subject: e.target.value, topic: undefined })}>
+            <option value="">All subjects</option>
+            {subjects.map((s) => <option key={s.name}>{s.name}</option>)}
+          </NativeSelect>
+          <NativeSelect aria-label="Topic" data-testid="history-topic" className="max-w-[210px]" value={filter.topic ?? ""} onChange={(e) => set({ topic: e.target.value })}>
+            <option value="">All topics</option>
+            {topics.map((t) => <option key={t}>{t}</option>)}
+          </NativeSelect>
+          <NativeSelect aria-label="Set" data-testid="history-set" value={filter.set ?? ""} onChange={(e) => set({ set: e.target.value ? Number(e.target.value) : undefined })}>
+            <option value="">All sets</option>
+            {(summary.data?.sets ?? []).map((s) => <option key={s} value={s}>Set {s}</option>)}
+          </NativeSelect>
+          <NativeSelect aria-label="Toss-up or bonus" data-testid="history-kind" value={filter.kind ?? ""} onChange={(e) => set({ kind: (e.target.value || undefined) as Filter["kind"] })}>
+            <option value="">Toss-ups and bonuses</option>
+            <option value="tossup">Toss-ups</option>
+            <option value="bonus">Bonuses</option>
+          </NativeSelect>
+          <NativeSelect aria-label="Result" data-testid="history-result" value={filter.result ?? ""} onChange={(e) => set({ result: (e.target.value || undefined) as ListAttemptsResult | undefined })}>
+            <option value="">Any result</option>
+            {RESULTS.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
+          </NativeSelect>
+          {filter.day && <Btn variant="line" className="h-8 px-2.5" onClick={() => set({ day: undefined })}>{d(filter.day)} <X className="w-3 h-3" aria-label="Remove day" /></Btn>}
+          {filter.matchId && <Btn variant="line" className="h-8 px-2.5" onClick={() => set({ matchId: undefined })}>One session <X className="w-3 h-3" aria-label="Remove session" /></Btn>}
+        </div>
+      </div>
+      {q.isLoading ? (
+        <div className="p-3 space-y-2">{Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-12" />)}</div>
+      ) : q.isError || !q.data ? (
+        <ErrorRow onRetry={() => q.refetch()} what="question history" />
+      ) : !q.data.items.length ? (
+        <Empty title="No questions match.">Remove a filter to see more.</Empty>
+      ) : (
+        <div className={cn(q.isPlaceholderData && "opacity-60")}>
+          <AttemptList items={q.data.items} />
+        </div>
+      )}
+      {(pages > 1 || again.length > 1) && (
+        <div className="border-t px-4 py-3 flex flex-wrap items-center gap-3">
+          {again.length > 1 && (
+            <Btn variant="line" disabled={pending} data-testid="button-review-shown" onClick={() => review(again.map((a) => a.questionId))}>
+              Review the misses shown
+            </Btn>
+          )}
+          {pages > 1 && (
+            <div className="ml-auto flex items-center gap-1 text-sm">
+              <button type="button" aria-label="Previous page" disabled={page <= 1} onClick={() => set({ page: page - 1 })} className="w-9 h-9 grid place-items-center disabled:opacity-30"><ChevronLeft className="w-4 h-4" /></button>
+              {page} of {pages}
+              <button type="button" aria-label="Next page" disabled={page >= pages} onClick={() => set({ page: page + 1 })} className="w-9 h-9 grid place-items-center disabled:opacity-30"><ChevronRight className="w-4 h-4" /></button>
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
+/* ----------------------------------- Page ---------------------------------- */
+
+const Frame = ({ children }: { children: ReactNode }) => <div className="max-w-7xl mx-auto px-4 py-8">{children}</div>;
+
+export default function ProgressPage() {
+  const { playerId } = usePlayer();
   const stats = useGetPlayerStats(playerId, { query: { queryKey: getGetPlayerStatsQueryKey(playerId) } });
-  const { launch, pending } = useLaunch();
+  const [filter, setFilter] = useState<Filter>({});
+  const historyRef = useRef<HTMLDivElement>(null);
+  /** Every number on this page opens the questions behind it. */
+  const open: Open = (f) => {
+    setFilter(f);
+    requestAnimationFrame(() => historyRef.current?.scrollIntoView({ block: "start" }));
+  };
   const s = stats.data;
 
   if (stats.isLoading)
     return (
-      <div className="max-w-7xl mx-auto px-4 py-8 space-y-4">
-        <Skeleton className="h-10 w-60" />
-        <Skeleton className="h-24" />
-        <Skeleton className="h-72" />
-      </div>
+      <Frame>
+        <div className="space-y-4">
+          <Skeleton className="h-10 w-60" />
+          <Skeleton className="h-24" />
+          <Skeleton className="h-72" />
+        </div>
+      </Frame>
     );
-  if (stats.isError || !s)
-    return (
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        <Panel>
-          <ErrorRow onRetry={() => stats.refetch()} what="performance" />
-        </Panel>
-      </div>
-    );
+  if (stats.isError || !s) return <Frame><Panel><ErrorRow onRetry={() => stats.refetch()} what="your progress" /></Panel></Frame>;
 
-  if (!s.attempts)
+  const last = s.recentMatches[0];
+  if (!last)
     return (
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        <PageHeader title="Performance" />
+      <Frame>
+        <PageHeader title="My Progress" />
         <div className="border p-8 max-w-lg">
-          <div className="font-medium mb-1">No answered questions yet.</div>
-          <p className="text-sm text-muted-foreground mb-4">Accuracy, buzz timing and weak areas appear after your first session.</p>
+          <div className="font-medium mb-1">Nothing here yet.</div>
+          <p className="text-sm text-muted-foreground mb-4">After your first practice you will see every question you played, what to study next, and your accuracy.</p>
           <Link href="/" className="inline-flex h-9 px-3.5 items-center bg-primary text-primary-foreground rounded-sm text-sm" data-testid="link-play">
-            Play a session
+            Start a practice
           </Link>
         </div>
-      </div>
+      </Frame>
     );
 
   const maxDay = Math.max(1, ...s.byDay.map((x) => x.attempts));
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8">
-      <PageHeader title="Performance" meta={`${s.wins}–${s.losses} record · ${s.mastered} questions mastered · ${s.missedCount} to review`} />
-      <div className="border bg-card grid grid-cols-2 md:grid-cols-5 mb-6">
-        <Stat label="Overall" value={pct(s.correct, s.attempts)} sub={`${s.correct}/${s.attempts}`} />
-        <Stat label="Toss-ups" value={pct(s.tossup.correct, s.tossup.attempts)} sub={`${s.tossup.correct}/${s.tossup.attempts}`} />
-        <Stat label="Bonuses" value={pct(s.bonus.correct, s.bonus.attempts)} sub={`${s.bonus.correct}/${s.bonus.attempts}`} />
-        <Stat label="Interrupts" value={pct(s.interrupts.correct, s.interrupts.attempts)} sub={`${s.interrupts.correct}/${s.interrupts.attempts} correct`} />
-        <Stat label="Avg buzz" value={s.avgBuzzMs != null ? `${(s.avgBuzzMs / 1000).toFixed(2)}s` : "—"} sub="after reading ends" />
-      </div>
-
-      <div className="grid lg:grid-cols-[1fr_1fr] gap-6">
-        <Panel title="Daily trend">
-          {s.byDay.length === 0 ? (
-            <Empty title="No daily data yet." />
-          ) : (
-            <div className="p-4">
-              <div className="flex items-end gap-1 h-32">
-                {s.byDay.map((x) => (
-                  <div key={x.name} className="flex-1 flex flex-col justify-end h-full group relative" title={`${x.name}: ${x.correct}/${x.attempts}`}>
-                    <div className="bg-muted relative" style={{ height: `${(x.attempts / maxDay) * 100}%` }}>
-                      <div className="absolute bottom-0 inset-x-0 bg-chart-1" style={{ height: `${x.attempts ? (x.correct / x.attempts) * 100 : 0}%` }} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <div className="flex justify-between font-mono text-[10.5px] text-muted-foreground mt-2">
-                <span>{d(s.byDay[0].name)}</span>
-                <span>Bar height: attempts · fill: correct</span>
-                <span>{d(s.byDay[s.byDay.length - 1].name)}</span>
-              </div>
-            </div>
-          )}
-        </Panel>
-        <Panel title="Weak subtopics">
-          {s.weakSubtopics.length === 0 ? (
-            <Empty title="No weak areas identified yet.">More attempts per subtopic are needed.</Empty>
-          ) : (
-            <ul>
-              {s.weakSubtopics.map((w) => (
-                <li key={w.name} className="flex items-center gap-3 px-4 py-2 border-b last:border-b-0 text-sm">
-                  <span className="flex-1 truncate">{w.name}</span>
-                  <span className="font-mono text-xs">{pct(w.correct, w.attempts)}</span>
-                  <Btn
-                    variant="line"
-                    className="h-7 px-2 text-xs"
-                    disabled={pending}
-                    data-testid={`button-practice-${w.name}`}
-                    onClick={() =>
-                      launch({
-                        mode: "custom",
-                        subtopics: [w.name],
-                        questionCount: 10,
-                        presentation: "voice",
-                        answerMethod: "typed",
-                        answerSeconds: 8,
-                        audioEnabled: true,
-                        seats: [{ code: "A-C", type: "human", name: player.nickname }],
-                      })
-                    }
-                  >
-                    Practice
-                  </Btn>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Panel>
-        <Panel title="By subject">
-          <AccTable rows={s.bySubject} empty="No subject data." />
-        </Panel>
-        <Panel title="By subtopic">
-          <div className="max-h-[360px] overflow-y-auto">
-            <AccTable rows={s.bySubtopic} empty="No subtopic data." />
+    <Frame>
+      <PageHeader title="My Progress" meta={s.wins + s.losses ? `${plural(s.wins, "win")}, ${plural(s.losses, "loss", "losses")} against other teams` : undefined} />
+      <div className="grid grid-cols-1 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          <div className="max-h-[560px] overflow-y-auto">
+            <MatchReview matchId={last.id} title="Last practice" note={`${MODE_LABEL[last.mode] ?? last.mode}, ${d(last.date)}${last.finished ? "" : ". Not finished yet."}`} />
           </div>
-        </Panel>
-        <Panel title="Recent matches">
-          {s.recentMatches.length === 0 ? (
-            <Empty title="No matches yet." />
-          ) : (
-            <table className="w-full text-sm">
-              <tbody>
-                {s.recentMatches.map((m) => (
-                  <tr key={m.id} className="border-b last:border-b-0">
-                    <td className="px-4 py-2 font-mono text-xs">{d(m.date)}</td>
-                    <td className="py-2">{MODE_LABEL[m.mode] ?? m.mode}</td>
-                    <td className="py-2 font-mono text-xs">
-                      {m.scoreA}–{m.scoreB}
-                    </td>
-                    <td className="px-4 py-2 text-right">
-                      {m.finished ? (
-                        <span className="text-xs">{m.result}</span>
-                      ) : (
-                        <Link href={`/arena/${m.id}`} className="text-xs underline" data-testid={`link-resume-${m.id}`}>
-                          Resume
-                        </Link>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-        </Panel>
-        <Panel title="Moments">
-          {s.moments.length === 0 ? (
-            <Empty title="No standout moments recorded yet." />
-          ) : (
+          <StudyNext topics={s.topics} onOpen={open} />
+        </div>
+
+        <div ref={historyRef} className="scroll-mt-16"><History filter={filter} setFilter={setFilter} /></div>
+
+        <div>
+          <h2 className="font-display text-lg font-semibold mb-3">Your numbers</h2>
+          <div className="border-l border-t bg-card grid grid-cols-2 md:grid-cols-4">
+            <Stat label="First try" value={pct(s.firstTry.correct, s.firstTry.attempts)} sub={`${s.firstTry.correct} of ${s.firstTry.attempts} different questions`} onOpen={() => open({ result: "first" })} />
+            <Stat label="Right after review" value={`${s.recovered}`} sub="missed or heard before, correct later" onOpen={() => open({ result: "recovered" })} />
+            <Stat label="Still to review" value={`${s.missedCount}`} sub="missed or no buzz last time" onOpen={() => open({ result: "toreview" })} />
+            <Stat label="No buzz" value={`${s.noBuzz}`} sub="time ran out, nobody on your team buzzed" onOpen={() => open({ result: "nobuzz" })} />
+            <Stat label="Toss-ups" value={pct(s.tossup.correct, s.tossup.attempts)} sub={`${s.tossup.correct} of ${s.tossup.attempts}, repeats included`} onOpen={() => open({ kind: "tossup", result: "answered" })} />
+            <Stat label="Bonuses" value={pct(s.bonus.correct, s.bonus.attempts)} sub={`${s.bonus.correct} of ${s.bonus.attempts}, repeats included`} onOpen={() => open({ kind: "bonus", result: "answered" })} />
+            <Stat label="Early buzzes" value={pct(s.interrupts.correct, s.interrupts.attempts)} sub={`${s.interrupts.correct} of ${s.interrupts.attempts} correct`} onOpen={() => open({ result: "interrupts" })} />
+            <Stat label="Average buzz" value={s.avgBuzzMs != null ? `${(s.avgBuzzMs / 1000).toFixed(2)}s` : "—"} sub="after the reading ends" onOpen={() => open({ result: "timed" })} />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          <Panel title="Daily trend">
+            {s.byDay.length === 0 ? (
+              <Empty title="No daily data yet." />
+            ) : (
+              <div className="p-4">
+                <div className="flex items-end gap-1 h-32">
+                  {s.byDay.map((x) => (
+                    <button
+                      key={x.name}
+                      type="button"
+                      className="flex-1 max-w-16 flex flex-col justify-end h-full hover:opacity-75"
+                      aria-label={`${d(x.name)}: ${x.correct} of ${x.attempts} correct`}
+                      title={`${d(x.name)}: ${x.correct} of ${x.attempts} correct`}
+                      onClick={() => open({ day: x.name, result: "answered" })}
+                    >
+                      <span className="block w-full bg-muted relative" style={{ height: `${(x.attempts / maxDay) * 100}%` }}>
+                        <span className="absolute bottom-0 inset-x-0 bg-chart-1" style={{ height: `${x.attempts ? (x.correct / x.attempts) * 100 : 0}%` }} />
+                      </span>
+                    </button>
+                  ))}
+                </div>
+                <div className="flex justify-between gap-3 text-xs text-muted-foreground mt-2">
+                  <span>{d(s.byDay[0].name)}</span>
+                  <span className="text-center">Bar: questions answered. Filled part: correct.</span>
+                  <span>{d(s.byDay[s.byDay.length - 1].name)}</span>
+                </div>
+              </div>
+            )}
+          </Panel>
+          <Panel title="By subject">
+            <AccTable rows={s.bySubject} empty="No subject data." onOpen={(subject) => open({ subject, result: "answered" })} />
+          </Panel>
+          <Panel title="By topic">
+            <div className="max-h-[360px] overflow-y-auto">
+              <AccTable rows={s.byTopic} empty="No topic data." onOpen={(topic) => open({ topic, result: "answered" })} />
+            </div>
+          </Panel>
+          <Panel title="Recent sessions">
             <ul>
-              {s.moments.map((m, i) => (
-                <li key={i} className="px-4 py-2 border-b last:border-b-0">
-                  <div className="flex justify-between gap-3 text-sm">
-                    <span className="font-medium">{m.title}</span>
-                    <span className="font-mono text-[11px] text-muted-foreground">{d(m.date)}</span>
-                  </div>
-                  <div className="text-xs text-muted-foreground">{m.detail}</div>
+              {s.recentMatches.map((m) => (
+                <li key={m.id} className="border-b last:border-b-0 flex items-center gap-3 px-4 py-2 text-sm">
+                  <span className="font-mono text-xs w-14">{d(m.date)}</span>
+                  <span className="flex-1 min-w-0 truncate">{MODE_LABEL[m.mode] ?? m.mode}</span>
+                  <span className="font-mono text-xs">{m.scoreA}–{m.scoreB}</span>
+                  {m.finished ? (
+                    <span className="text-xs w-16 text-right">{m.result}</span>
+                  ) : (
+                    <Link href={`/arena/${m.id}`} className="text-xs underline w-16 text-right" data-testid={`link-resume-${m.id}`}>Resume</Link>
+                  )}
+                  <button type="button" className="text-xs underline" onClick={() => open({ matchId: m.id })} data-testid={`button-open-${m.id}`}>Questions</button>
                 </li>
               ))}
             </ul>
-          )}
-        </Panel>
+          </Panel>
+          <Panel title="Moments">
+            {s.moments.length === 0 ? (
+              <Empty title="No standout moments recorded yet." />
+            ) : (
+              <ul>
+                {s.moments.map((m, i) => (
+                  <li key={i} className="px-4 py-2 border-b last:border-b-0">
+                    <div className="flex justify-between gap-3 text-sm">
+                      <span className="font-medium">{m.title}</span>
+                      <span className="font-mono text-[11px] text-muted-foreground">{d(m.date)}</span>
+                    </div>
+                    <div className="text-xs text-muted-foreground">{m.detail}</div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Panel>
+        </div>
       </div>
-    </div>
+    </Frame>
   );
 }

@@ -3,9 +3,10 @@ import path from "node:path";
 import { Router, type IRouter, type Response } from "express";
 import { and, eq, gte, inArray, isNull, sql } from "drizzle-orm";
 import { db, matchesTable, playersTable, unlocksTable } from "@workspace/db";
-import { CreateMatchBody, CreatePlayerBody, MatchActionBody, RecordProfileEventBody, UpdatePlayerBody } from "@workspace/api-zod";
+import { CreateMatchBody, CreatePlayerBody, ListAttemptsQueryParams, MatchActionBody, PreviewMatchBody, RecordProfileEventBody, TagMissBody, UpdatePlayerBody } from "@workspace/api-zod";
 import { byId, questions, SUBJECTS } from "../game/bank";
-import { buildQueue, rng, type History } from "../game/select";
+import { attempts, answered, history as questionHistory, MISS_TAGS, RESULTS, tagKey, toReview } from "../game/attempts";
+import { buildQueue, candidates, isOfficial, rng, type History } from "../game/select";
 import { apply, currentQuestion, loadQuestion, RuleError } from "../game/engine";
 import { view } from "../game/view";
 import { ACHIEVEMENTS, type Facts } from "../game/achievements";
@@ -22,16 +23,12 @@ import type { MatchConfig, MatchState, Seat } from "../game/types";
 
 const router: IRouter = Router();
 function history(all: MatchState[]): History {
-  const h: History = { seen: new Set(), missed: new Set(), answered: new Set() };
-  for (const s of all)
-    for (const e of s.events) {
-      h.seen.add(e.qid);
-      if (e.seat !== "A-C") continue;
-      h.answered.add(e.qid);
-      if (e.correct) h.missed.delete(e.qid);
-      else h.missed.add(e.qid);
-    }
-  return h;
+  const list = attempts(all);
+  return {
+    seen: new Set(all.flatMap((s) => s.events.map((e) => e.qid))),
+    missed: new Set(toReview(list).map((a) => a.question.id)),
+    answered: new Set(list.filter(answered).map((a) => a.question.id)),
+  };
 }
 
 /** Renders the lines a match is about to need, so the moderator does not hesitate. */
@@ -114,7 +111,8 @@ router.get("/questions", (req, res) => {
   const found = questions.filter((q) =>
     (!f.subject || q.subject === f.subject) && (!f.subtopic || q.subtopic === f.subtopic) && (!f.set || q.set === Number(f.set)) &&
     (!f.round || q.round === Number(f.round)) && (!f.kind || q.kind === f.kind) && (!f.format || q.format === f.format) &&
-    (!search || q.id.toLowerCase().includes(search) || q.speech.toLowerCase().includes(search)));
+    (!search || q.id.toLowerCase().includes(search) || q.speech.toLowerCase().includes(search) ||
+      q.answer.toLowerCase().includes(search) || !!q.validatedAnswer?.toLowerCase().includes(search)));
   const page = Math.max(1, Math.floor(Number(f.page)) || 1), pageSize = 40;
   res.json({
     total: found.length, page, pageSize,
@@ -129,6 +127,20 @@ router.get("/questions/:questionId", (req, res) => {
   const q = byId.get(req.params.questionId);
   if (!q) throw new HttpError(404, "Question not found");
   res.json({ ...q, text: q.speech, imageUrl: `/api/question-images/${q.id}.png` });
+});
+
+/** A question read again after it is over, sentence by sentence as in a match. */
+router.get("/questions/:questionId/audio", (req, res) => {
+  const q = byId.get(req.params.questionId);
+  if (!q) throw new HttpError(404, "Question not found");
+  prefetchParts(voiceId(req.query.voice), q.speech, Rank.Soon);
+  res.set("Cache-Control", "no-store").json({ parts: speechify(q.speech).map((s) => s.length) });
+});
+router.get("/questions/:questionId/audio/:part", async (req, res) => {
+  const q = byId.get(req.params.questionId);
+  const sentence = q && speechify(q.speech)[Number(req.params.part)];
+  if (!sentence) throw new HttpError(404, "Nothing to read");
+  await sendClip(res, synthPart(voiceId(req.query.voice), sentence));
 });
 
 router.get("/question-images/:file", (req, res) => {
@@ -191,6 +203,27 @@ router.get("/flair/:achievementId", async (req, res) => {
 router.get("/players/:playerId/stats", async (req, res) => {
   const p = await findPlayer(req.params.playerId);
   res.json(stats(await states(p.id)));
+});
+/** The questions behind the numbers: one match, one topic, everything missed, and so on. */
+router.get("/attempts", async (req, res) => {
+  const { playerId, ...f } = ListAttemptsQueryParams.parse(req.query);
+  const p = await findPlayer(playerId);
+  res.json(questionHistory(await states(p.id), f, (p.facts as Facts).missTags));
+});
+const TAGS_KEPT = 2000;
+router.post("/players/:playerId/miss-tags", async (req, res) => {
+  const body = TagMissBody.parse(req.body);
+  await db.transaction(async (tx) => {
+    const [p] = await tx.select().from(playersTable).where(eq(playersTable.id, req.params.playerId)).for("update");
+    if (!p) throw new HttpError(404, "Player not found");
+    const a = attempts(await states(p.id, tx)).find((x) => x.matchId === body.matchId && x.event.n === body.event);
+    if (!a || (!RESULTS.missed(a) && !RESULTS.nobuzz(a))) throw new HttpError(404, "Missed question not found");
+    const { [tagKey(a)]: _old, ...rest } = (p.facts as Facts).missTags ?? {};
+    const tag = MISS_TAGS.find((t) => t === body.tag);
+    const missTags = Object.fromEntries([...Object.entries(rest), ...(tag ? [[tagKey(a), tag]] : [])].slice(-TAGS_KEPT));
+    await tx.update(playersTable).set({ facts: { ...(p.facts as Facts), missTags } }).where(eq(playersTable.id, p.id));
+  });
+  res.json({ tag: body.tag });
 });
 router.get("/players/:playerId/achievements", async (req, res) => {
   const p = await findPlayer(req.params.playerId);
@@ -274,6 +307,18 @@ async function startDaily(s: MatchState) {
   });
 }
 
+const wantedCount = (config: MatchConfig) =>
+  isOfficial(config.mode) ? 60 : config.mode === "daily" ? DAILY_POINTS.length : (config.questionCount ?? (config.mode === "quick" ? 10 : 20));
+
+/** How many questions a session could draw on, shown before it starts. */
+router.post("/matches/preview", async (req, res) => {
+  const body = PreviewMatchBody.parse(req.body);
+  const config = body.config as MatchConfig;
+  const player = await findPlayer(body.playerId);
+  const { pool } = candidates(config, history(await states(player.id)));
+  res.json({ available: pool.length, selected: Math.min(pool.length, wantedCount(config)), subjects: count(pool, (q) => q.subject) });
+});
+
 router.post("/matches", async (req, res) => {
   const body = CreateMatchBody.parse(req.body);
   const player = await findPlayer(body.playerId);
@@ -284,7 +329,7 @@ router.post("/matches", async (req, res) => {
   if (config.presentation === "voice") config.audioEnabled = true;
   const id = randomUUID(), now = Date.now();
   const halfMs = config.mode === "regional" ? 8 * 60_000 : config.mode === "national" ? 10 * 60_000 : null;
-  const wanted = halfMs ? 60 : config.mode === "daily" ? DAILY_POINTS.length : (config.questionCount ?? (config.mode === "quick" ? 10 : 20));
+  const wanted = wantedCount(config);
   const past = history(await states(player.id));
   const queue = buildQueue(config, past, config.mode === "daily" ? `daily-${localDay(now)}` : id, wanted);
   if (!queue.length) throw new HttpError(400, "No questions match these filters.");

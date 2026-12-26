@@ -1,4 +1,5 @@
 import { ACHIEVEMENTS, derive, localDay, type Context } from "./achievements";
+import { answered, attempts, recovered, RESULTS, toReview, topicProgress } from "./attempts";
 import { artFor } from "./art";
 import { cardOf, plateOf } from "./elements";
 import { rewardOf } from "./rewards";
@@ -35,16 +36,19 @@ export function momentsFor(s: MatchState) {
 }
 
 export function stats(all: MatchState[]) {
-  const events = all.flatMap((s) => s.events.filter((e) => e.seat === "A-C"));
+  const list = attempts(all);
+  const events = list.filter(answered).map((a) => a.event);
   const timed = events.filter((e) => e.msAfterRead !== null);
-  const state = new Map<string, boolean>();
-  for (const e of events) state.set(e.qid, e.correct);
   const subtopics = grouped(events, (e) => e.subtopic);
   const contested = all.filter((s) => s.phase === "finished" && s.seats.some((x) => x.team === "B"));
   return {
     attempts: events.length, correct: events.filter((e) => e.correct).length,
     mastered: new Set(events.filter((e) => e.correct).map((e) => e.qid)).size,
-    missedCount: [...state.values()].filter((v) => !v).length,
+    missedCount: toReview(list).length,
+    noBuzz: list.filter(RESULTS.nobuzz).length,
+    firstTry: { name: "First try", attempts: list.filter(RESULTS.first).length, correct: list.filter(RESULTS.firstright).length },
+    recovered: recovered(list).length,
+    topics: topicProgress(list), byTopic: grouped(events, (e) => e.topic),
     tossup: accuracy("Toss-ups", events.filter((e) => e.kind === "tossup")),
     bonus: accuracy("Bonuses", events.filter((e) => e.kind === "bonus")),
     interrupts: accuracy("Interrupts", events.filter((e) => e.interrupted)),

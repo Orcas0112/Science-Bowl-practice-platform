@@ -26,15 +26,20 @@ import type {
 
 import type {
   Achievement,
+  AttemptPage,
   BankSummary,
   DailyInfo,
   Error,
   FlairArt,
   HealthStatus,
+  ListAttemptsParams,
   ListQuestionsParams,
   MatchAction,
   MatchInput,
+  MatchPreview,
   MatchState,
+  MissTag,
+  MissTagInput,
   Player,
   PlayerInput,
   PlayerUpdate,
@@ -1868,4 +1873,257 @@ export const useSyncRoom = <TError = ErrorType<Error>,
       > => {
       return useMutation(getSyncRoomMutationOptions(options), queryClient);
     }
+
+export const getTagMissUrl = (playerId: string,) => {
+
+
+
+
+  return `/api/players/${playerId}/miss-tags`
+}
+
+/**
+ * @summary tagMiss
+ */
+export const tagMiss = async (playerId: string,
+    missTagInput: MissTagInput, options?: Parameters<typeof customFetch>[1]): Promise<MissTag> => {
+
+  return customFetch<MissTag>(getTagMissUrl(playerId),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(missTagInput)
+  }
+);}
+
+
+
+
+
+export const getTagMissMutationKey = () => ['tagMiss'] as const;
+
+export const getTagMissMutationOptions = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof tagMiss>>, TError,TagMissMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof tagMiss>>, TError,TagMissMutationVariables, TContext> => {
+
+const mutationKey = getTagMissMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof tagMiss>>, TagMissMutationVariables> = (props) => {
+          const {playerId,data} = props ?? {};
+
+          return  tagMiss(playerId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type TagMissMutationResult = NonNullable<Awaited<ReturnType<typeof tagMiss>>>
+    export type TagMissMutationBody = BodyType<MissTagInput>
+    export type TagMissMutationError = ErrorType<Error>
+    export type TagMissMutationVariables = {playerId: string;data: BodyType<MissTagInput>}
+
+    /** @summary tagMiss */
+export const useTagMiss = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof tagMiss>>, TError,TagMissMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof tagMiss>>,
+        TError,
+        TagMissMutationVariables,
+        TContext
+      > => {
+      return useMutation(getTagMissMutationOptions(options), queryClient);
+    }
+
+export const getPreviewMatchUrl = () => {
+
+
+
+
+  return `/api/matches/preview`
+}
+
+/**
+ * @summary previewMatch
+ */
+export const previewMatch = async (matchInput: MatchInput, options?: Parameters<typeof customFetch>[1]): Promise<MatchPreview> => {
+
+  return customFetch<MatchPreview>(getPreviewMatchUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(matchInput)
+  }
+);}
+
+
+
+
+
+export const getPreviewMatchMutationKey = () => ['previewMatch'] as const;
+
+export const getPreviewMatchMutationOptions = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof previewMatch>>, TError,PreviewMatchMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof previewMatch>>, TError,PreviewMatchMutationVariables, TContext> => {
+
+const mutationKey = getPreviewMatchMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof previewMatch>>, PreviewMatchMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  previewMatch(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PreviewMatchMutationResult = NonNullable<Awaited<ReturnType<typeof previewMatch>>>
+    export type PreviewMatchMutationBody = BodyType<MatchInput>
+    export type PreviewMatchMutationError = ErrorType<Error>
+    export type PreviewMatchMutationVariables = {data: BodyType<MatchInput>}
+
+    /** @summary previewMatch */
+export const usePreviewMatch = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof previewMatch>>, TError,PreviewMatchMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof previewMatch>>,
+        TError,
+        PreviewMatchMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPreviewMatchMutationOptions(options), queryClient);
+    }
+
+export const getListAttemptsUrl = (params: ListAttemptsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/attempts?${stringifiedParams}` : `/api/attempts`
+}
+
+/**
+ * @summary listAttempts
+ */
+export const listAttempts = async (params: ListAttemptsParams, options?: Parameters<typeof customFetch>[1]): Promise<AttemptPage> => {
+
+  return customFetch<AttemptPage>(getListAttemptsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListAttemptsQueryKey = (params?: ListAttemptsParams,) => {
+    return [
+    `/api/attempts`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListAttemptsQueryOptions = <TData = Awaited<ReturnType<typeof listAttempts>>, TError = ErrorType<Error>>(params: ListAttemptsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttempts>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListAttemptsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listAttempts>>> = ({ signal }) => listAttempts(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAttempts>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListAttemptsQueryResult = NonNullable<Awaited<ReturnType<typeof listAttempts>>>
+export type ListAttemptsQueryError = ErrorType<Error>
+
+
+/** @summary listAttempts */
+export function useListAttempts<TData = Awaited<ReturnType<typeof listAttempts>>, TError = ErrorType<Error>>(
+ params: ListAttemptsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttempts>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAttempts>>,
+          TError,
+          Awaited<ReturnType<typeof listAttempts>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary listAttempts */
+export function useListAttempts<TData = Awaited<ReturnType<typeof listAttempts>>, TError = ErrorType<Error>>(
+ params: ListAttemptsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttempts>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAttempts>>,
+          TError,
+          Awaited<ReturnType<typeof listAttempts>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary listAttempts */
+export function useListAttempts<TData = Awaited<ReturnType<typeof listAttempts>>, TError = ErrorType<Error>>(
+ params: ListAttemptsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttempts>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary listAttempts */
+export function useListAttempts<TData = Awaited<ReturnType<typeof listAttempts>>, TError = ErrorType<Error>>(
+ params: ListAttemptsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAttempts>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListAttemptsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
 

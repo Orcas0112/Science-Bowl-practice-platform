@@ -10,7 +10,7 @@ export const MODES: { value: MatchConfigMode; label: string; desc: string }[] = 
   { value: "tossups", label: "Toss-ups only", desc: "Buzzer speed" },
   { value: "bonuses", label: "Bonuses only", desc: "Twenty-second answers" },
   { value: "review", label: "Missed-question review", desc: "Questions you got wrong" },
-  { value: "custom", label: "Custom", desc: "Every option" },
+  { value: "custom", label: "Practice", desc: "Your own choice of questions" },
 ];
 
 export const BOT_NAMES = ["Noether", "Curie", "Kepler", "Lovelace", "Hubble", "Franklin", "Faraday"];
@@ -40,7 +40,7 @@ export function defaultConfig(mode: MatchConfigMode, nickname: string): MatchCon
     answerMethod: "typed",
     status: mode === "review" ? "missed" : "any",
     formats: ["mc", "short"],
-    questionCount: mode === "quick" ? 10 : full ? 23 : 15,
+    questionCount: mode === "quick" || mode === "custom" ? 10 : full ? 23 : 15,
     difficulty: "varsity",
     teamAName: nickname ? `${nickname}'s team` : "Team A",
     teamBName: full || mode === "computer" ? "Computer" : "Team B",

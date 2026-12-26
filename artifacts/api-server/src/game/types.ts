@@ -14,8 +14,10 @@ export interface Question {
 export interface MatchConfig {
   mode: "quick" | "solo" | "computer" | "regional" | "national" | "tossups" | "bonuses" | "custom" | "review" | "daily";
   subjects?: { name: string; percent: number }[];
-  subtopics?: string[]; sets?: number[]; rounds?: number[]; formats?: ("mc" | "short")[];
+  topics?: string[]; subtopics?: string[]; sets?: number[]; rounds?: number[]; formats?: ("mc" | "short")[];
   status?: "any" | "unseen" | "missed" | "unanswered";
+  /** Review mode: exactly these questions, each on its own. */
+  questionIds?: string[];
   questionCount?: number;
   presentation: "voice" | "text" | "both";
   answerMethod: "typed" | "spoken" | "judge";
@@ -35,6 +37,8 @@ export interface GameEvent {
   before: Record<Team, number>; after: Record<Team, number>;
   penaltyTo: Team | null; points: number; tossIndex: number;
   otherTeamBuzzed: boolean; tiebreaker: boolean;
+  /** What was answered; "" when time ran out first. Null or missing: not recorded (host ruling, blurt, or an older match). */
+  given?: string | null;
 }
 
 export interface Unlock { id: string; title: string; description: string; tier: string; icon: string; art?: string | null; card?: { element: number; special: boolean } | null; reward?: Reward | null; plate?: string | null }

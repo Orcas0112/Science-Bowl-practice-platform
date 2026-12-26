@@ -26,6 +26,7 @@ import { estimateMs, playClip, playLine, stopSpeech, unlockAudio, withVoice, WOR
 import { playBuzzer, unlockBuzzers } from "@/lib/buzzers";
 import { DailyResult } from "@/components/daily-result";
 import { Unlocks } from "@/components/rewards";
+import { MatchReview, QuestionReplay } from "@/components/question-review";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
@@ -447,7 +448,10 @@ export default function ArenaPage() {
       if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
       const s = stateRef.current;
       if (!s) return;
-      if (e.key === "Enter" && (s.phase === "result" || s.phase === "halftime")) {
+      const between = s.phase === "result" || s.phase === "halftime";
+      // Between questions, a focused button keeps its own Space. It keeps Enter only where the buttons are about the result.
+      if (between && t?.tagName === "BUTTON" && (e.key !== "Enter" || t.closest('[role="dialog"], [data-testid="panel-result"]'))) return;
+      if (e.key === "Enter" && between) {
         e.preventDefault();
         handlersRef.current.next();
         return;
@@ -531,6 +535,9 @@ export default function ArenaPage() {
   const clock = clockBase ? clockBase.ms - (s.phase === "finished" || s.phase === "halftime" ? 0 : tickNow - clockBase.at) : null;
 
   if (s.phase === "finished") return <Finished s={s} />;
+  const owner = s.seats.find((x) => x.code === "A-C" && x.type === "human");
+  const humans = s.seats.filter((x) => x.type === "human").length;
+  const mayBuzz = !!owner && buzzOpen && s.eligibleTeams.includes(owner.team);
 
   return (
     <div className="min-h-[100dvh] flex flex-col bg-background">
@@ -629,6 +636,31 @@ export default function ArenaPage() {
                   </button>
                 )}
               </div>
+            )}
+
+            {/* One large target for a thumb; the space bar and the seat cards still work. */}
+            {owner && (s.phase === "ready" || s.phase === "tossup") && q?.kind === "tossup" && (
+              <button
+                type="button"
+                data-testid="button-buzz"
+                disabled={!mayBuzz}
+                onPointerDown={(e) => {
+                  e.preventDefault();
+                  humanBuzz(owner.code);
+                }}
+                onClick={(e) => e.detail === 0 && humanBuzz(owner.code)}
+                className={cn(
+                  "h-40 w-full rounded-sm border-4 font-display text-4xl font-semibold tracking-wide select-none touch-manipulation active:scale-[0.98] transition-transform",
+                  mayBuzz ? "bg-primary text-primary-foreground border-primary" : "bg-muted text-muted-foreground border-border",
+                )}
+              >
+                BUZZ
+                <span className="block text-xs font-mono font-normal mt-2 opacity-80">
+                  {mayBuzz
+                    ? `${humans > 1 ? `For ${owner.name}. ` : ""}Tap or press ${keyLabel(prefs.keys["A-C"])}`
+                    : s.eligibleTeams.includes(owner.team) ? "Wait for the question" : "Your team has had its turn"}
+                </span>
+              </button>
             )}
 
             {/* answering */}
@@ -756,7 +788,7 @@ export default function ArenaPage() {
                 <div className="p-4 grid gap-3 text-sm">
                   {s.lastResult.answerGiven && (
                     <div>
-                      <span className="label-caps mr-2">Given</span>
+                      <span className="label-caps mr-2">{s.lastResult.seat === "A-C" ? "My answer" : "Given"}</span>
                       {s.lastResult.answerGiven}
                     </div>
                   )}
@@ -768,6 +800,7 @@ export default function ArenaPage() {
                   )}
                   {s.lastResult.explanation && <p className="text-muted-foreground leading-relaxed">{s.lastResult.explanation}</p>}
                   {s.lastResult.note && <p className="text-xs border-l-2 pl-2 text-muted-foreground">{s.lastResult.note}</p>}
+                  <QuestionReplay key={s.lastResult.questionId} questionId={s.lastResult.questionId} shown={!voiceOnly} />
                   <Unlocks list={s.newAchievements} />
                   <div className="flex justify-end">
                     <Btn data-testid="button-next" onClick={next} className="h-10 px-5">
@@ -1038,11 +1071,12 @@ function Finished({ s }: { s: MatchState }) {
   const [, navigate] = useLocation();
   const winnerName = s.winner === "A" || s.winner === "B" ? s.teamNames[s.winner] : null;
   const daily = s.config.mode === "daily";
+  const alone = !s.seats.some((x) => x.team === "B");
   return (
     <div className="min-h-[100dvh] max-w-4xl mx-auto px-4 py-10">
-      {!daily && <div className="label-caps">Final</div>}
+      {!daily && !alone && <div className="label-caps">Final</div>}
       <h1 className={cn("text-3xl font-semibold", daily ? "sr-only" : "mb-6")} data-testid="text-winner">
-        {winnerName ? `${winnerName} wins` : s.winner === "tie" || !s.winner ? "Match complete" : s.winner}
+        {alone ? "Practice complete" : winnerName ? `${winnerName} wins` : s.winner === "tie" || !s.winner ? "Match complete" : s.winner}
       </h1>
       {daily && <div className="mb-8"><DailyResult matchId={s.id} /></div>}
       {s.newAchievements.length > 0 && (
@@ -1051,7 +1085,8 @@ function Finished({ s }: { s: MatchState }) {
           <Unlocks list={s.newAchievements} />
         </section>
       )}
-      <div className={cn("grid grid-cols-2 border mb-8", daily && "hidden")}>
+      {alone && <div className="mb-8"><MatchReview matchId={s.id} /></div>}
+      <div className={cn("grid grid-cols-2 border mb-8", (daily || alone) && "hidden")}>
         {(["A", "B"] as const).map((t) => (
           <div key={t} className={cn("p-5 border-t-4", t === "A" ? "border-t-team-a border-r" : "border-t-team-b", s.winner === t && "bg-muted")}>
             <div className="label-caps">Team {t}</div>
@@ -1060,7 +1095,7 @@ function Finished({ s }: { s: MatchState }) {
           </div>
         ))}
       </div>
-      <div className={cn("grid md:grid-cols-2 gap-6 mb-8", daily && "hidden")}>
+      <div className={cn("grid md:grid-cols-2 gap-6 mb-8", (daily || (alone && !s.moments.length)) && "hidden")}>
         <div className="border">
           <div className="label-caps px-4 h-9 flex items-center border-b">Players</div>
           <table className="w-full text-sm">
@@ -1092,10 +1127,11 @@ function Finished({ s }: { s: MatchState }) {
           )}
         </div>
       </div>
+      {!alone && <div className="mb-8"><MatchReview matchId={s.id} /></div>}
       <div className="flex gap-2">
         {!daily && (
           <Btn data-testid="button-rematch" disabled={pending} onClick={() => launch(s.config)} className="h-10 px-5">
-            Rematch
+            {alone ? "Play again" : "Rematch"}
           </Btn>
         )}
         <Btn variant="line" data-testid="button-home" onClick={() => navigate("/")} className="h-10 px-5">
