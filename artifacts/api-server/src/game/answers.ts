@@ -196,9 +196,9 @@ function numberAnswer(q: Question, given: string, keys: string[], spoken: boolea
   return bare !== given && judged(q, bare, spoken) === "correct" ? "correct" : null;
 }
 
-/** Wording without capitals, punctuation or a leading "the"; numbers by their value. A minus sign becomes "~", so that it is not taken for a hyphen. */
+/** Wording without capitals, punctuation or a leading "the"; numbers by their value. A minus sign becomes "~", so that it is not taken for a hyphen; "1 - 3" has no minus sign. */
 const loose = (x: string) => {
-  const t = x.toLowerCase().replace(/[’']/g, "").replace(/(^|\s)[-−–]\s?(?=\.?\d)/g, "$1~").replace(/[\s_()\[\],;:!?–-]+|\.(?!\d)/g, " ").trim().replace(/^(?:the|an?) /, "");
+  const t = x.toLowerCase().replace(/[’']/g, "").replace(/(?<!\d\s*)(^|\s)[-−–]\s?(?=\.?\d)/g, "$1~").replace(/[\s_()\[\],;:!?–-]+|\.(?!\d)/g, " ").trim().replace(/^(?:the|an?) /, "");
   return /^\d+(?:\.\d+)?$/.test(t) ? String(Number(t)) : t;
 };
 
@@ -206,8 +206,12 @@ const loose = (x: string) => {
 export function otherAnswer(q: Question, given: string): OtherAnswer | null {
   const marked = q.format === "mc" ? /^\s*[([]?([wxyz])(?![a-z])[)\].:,-]*\s*(.+)$/is.exec(given) : null; // "Y) wind"
   return OTHER_ANSWERS[q.id]?.find((other) => {
-    const said = (text: string) => [other.answer.replace(/ \(accept:.*/, ""), ...(other.also ?? [])].some((x) => loose(x) === loose(text));
-    if (said(given) || (marked?.[1]!.toUpperCase() === other.answer[0] && said(marked![2]!))) return true;
+    const names = [other.answer.replace(/ \(accept:.*/, ""), ...(other.also ?? [])].map(loose);
+    // After the letter a small slip, such as "Z) Forces", still names the same choice. A number has to be the same.
+    const slip = (text: string) => names.map((x) => x.replace(/^[wxyz] /, "")).some((x) => x.length > 3 && !/\d/.test(x + text) && distance(text, x) <= Math.max(1, Math.floor(x.length / 6)));
+    const printed = Object.values(parseChoices(q.speech, loose)); // "Jawed with soft bodies" is another choice, not a slip for "jawless"
+    const choice = marked?.[1]!.toUpperCase() === other.answer[0] ? loose(marked![2]!) : null;
+    if (names.includes(loose(given)) || (choice !== null && (names.includes(choice) || (!printed.includes(choice) && slip(choice))))) return true;
     return judged({ ...q, id: "", answer: other.answer, validatedAnswer: null }, given, false) === "correct";
   }) ?? null;
 }
@@ -216,7 +220,7 @@ export function otherAnswer(q: Question, given: string): OtherAnswer | null {
 export function evaluate(q: Question, given: string, spoken = false): Verdict {
   let verdict = judged(q, given, spoken);
   // "15!" may be a factorial, which is another number than 15, or only an exclamation mark.
-  if (verdict === "correct" && !spoken && q.subject === "Mathematics" && printedItems(q.speech) < 2 && /[\dn)]\s*!/i.test(given) && !(q.validatedAnswer ?? q.answer).includes("!")) verdict = "review";
+  if (verdict === "correct" && !spoken && q.subject === "Mathematics" && printedItems(q.speech) < 2 && /(?:\d|\)|\bn)\s*!/i.test(given) && !(q.validatedAnswer ?? q.answer).includes("!")) verdict = "review";
   return verdict === "incorrect" && otherAnswer(q, given) ? "review" : verdict;
 }
 

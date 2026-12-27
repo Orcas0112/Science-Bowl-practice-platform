@@ -1328,7 +1328,8 @@ test("item numbers count in any common form, and only when the question numbers 
   check("S12-R14-B11", "correct", ["13", "31", "3-1", "3 then 1", "1; 3", "3, 1"]);
   check("S12-R14-B11", "incorrect", ["12", "1", "3"]);
   check("S12-R14-B11", "review", ["1-3", "123", "1, 2, 3"]); // all three: a reviewed answer that may also be right
-  check("S12-R14-B07", "review", ["1-3"]); // all three, which goes to a judge // key "1 and 2": wrong either way
+  check("S12-R14-B07", "review", ["1-3", "1 - 3", "1 – 3"]); // all three, which goes to a judge
+  for (const id of ["S14-R15-B12", "S16-R08-B16"]) check(id, "review", ["1-3", "1 - 3", "1 – 3"]);
   // The same inside a longer list, key "1, 3, 4"
   check("S13-R05-B09", "correct", ["1, 3, 4", "1-3-4", "431", "1, 3-4"]);
   check("S13-R05-B09", "review", ["1-3, 4"]);
@@ -1915,7 +1916,7 @@ test("only a bonus with no toss-up before it is counted as a bonus of its own", 
 test("small raised or lowered digits are never read as ordinary digits", () => {
   gives([
     ["S11-R01-TU07", "167", "correct"], ["S11-R01-TU07", "16⁷", "incorrect"], ["S11-R01-TU07", "16^7", "incorrect"], ["S11-R01-TU07", "16₇", "incorrect"], ["S11-R01-TU07", "1⁶7", "incorrect"], ["S11-R13-B15", "Cl-, Na+, Mg²⁺", "correct"],
-    ["S11-R01-B11", "15", "correct"], ["S11-R01-B11", "1⁵", "incorrect"], ["S11-R01-B11", "15°", "correct"], ["S11-R01-B11", "15!", "review"], ["S11-R01-B03", "1, 3, 4!", "correct"],
+    ["S11-R01-B11", "15", "correct"], ["S11-R01-B11", "1⁵", "incorrect"], ["S11-R01-B11", "15°", "correct"], ["S11-R01-B11", "15!", "review"], ["S13-R01-B10", "Octahedron!", "correct"], ["S11-R12-TU22", "seven!", "correct"], ["S11-R05-TU14", "Carbon-¹³", "correct"], ["S14-R06-B06", "Uranium-²³⁸", "correct"], ["S11-R01-B03", "1, 3, 4!", "correct"],
     ["S12-R08-B14", "CO₂", "correct"], ["S12-R08-B14", "CO2", "correct"], ["S12-R08-B14", "CO²", "incorrect"], ["S12-R08-B14", "CO^2", "incorrect"], ["S12-R08-B14", "carbon dioxide", "correct"],
     ["S11-R01-B08", "1.5 m/s²", "correct"], ["S11-R01-B08", "1.5 m/s^2", "correct"], ["S16-R06-B17", "1s²2s²2p¹", "correct"], ["S16-R06-B17", "1s^2 2s^2 2p^1", "correct"], ["S16-R06-B17", "1s²2s²2p²", "incorrect"],
   ]);
@@ -1948,7 +1949,7 @@ test("the reason why another answer may also be right is shown for that answer o
   const reason = (id: string, given: string) => otherAnswer(byId.get(id)!, given) !== null;
   for (const [id, given, verdict, shown] of [
     ["S12-R12-TU03", "Z", "review", true], ["S12-R12-TU03", "Force", "review", true], ["S12-R12-TU03", "Drag force", "review", true], ["S12-R12-TU03", "Z) drag force", "review", true],
-    ["S12-R12-TU03", "Z) net force", "incorrect", false], ["S12-R12-TU03", "Z) banana", "incorrect", false], ["S12-R12-TU03", "Z) Velocity", "incorrect", false], ["S12-R12-TU03", "X", "correct", false],
+    ["S12-R12-TU03", "Z) net force", "incorrect", false], ["S12-R12-TU03", "Z) Forces", "review", true], ["S12-R12-TU03", "W) Forces", "incorrect", false], ["S13-R17-TU20", "Y) Jawed with soft bodies", "incorrect", false], ["S11-R01-TU14", "X) Hyroelectric", "review", true], ["S11-R01-TU14", "Y) Hyroelectric", "incorrect", false], ["S11-R02-TU11", "X) 10", "review", true], ["S11-R02-TU11", "X) 11", "incorrect", false], ["S12-R12-TU03", "Z) banana", "incorrect", false], ["S12-R12-TU03", "Z) Velocity", "incorrect", false], ["S12-R12-TU03", "X", "correct", false],
     ["S11-R01-TU14", "X) Hydroelectric", "review", true], ["S11-R01-TU14", "X) hydropower", "review", true], ["S11-R01-TU14", "X", "review", true], ["S11-R01-TU14", "X) gas", "incorrect", false],
     // a minus sign is part of the number
     ["S13-R03-B13", "1800", "correct", false], ["S13-R03-B13", "1500", "review", true], ["S13-R03-B13", "1.5 kg", "review", true], ["S13-R03-B13", "1,500 grams", "review", true],

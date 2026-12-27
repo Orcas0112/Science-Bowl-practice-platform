@@ -782,7 +782,7 @@ export default function ArenaPage() {
                   </div>
                 </div>
                 {s.judgeNote && <div className="mb-4"><JudgeReason note={s.judgeNote} /></div>}
-                {humans === 1 && s.question?.id && <div className="mb-4"><QuestionReplay key={`ruling-${s.question.id}`} questionId={s.question.id} /></div>}
+                {humans === 1 && s.question?.id && <div className="mb-4"><QuestionReplay key={`ruling-${s.question.id}`} questionId={s.question.id} print={!imageVisible} /></div>}
                 <div className="flex flex-col sm:flex-row gap-2">
                   <Btn data-testid="button-rule-correct" className="min-h-11 sm:flex-1 bg-ok text-background" onClick={() => void send({ type: "judge", correct: true })}>
                     <Check className="w-4 h-4" /> {humans === 1 ? "Count my answer as correct" : "Accept"}

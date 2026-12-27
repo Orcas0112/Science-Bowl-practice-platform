@@ -12,7 +12,7 @@ import { playLine, stopSpeech, unlockAudio, withVoice, type PlayHandle } from "@
 import { cn } from "@/lib/utils";
 
 /** Only for questions that are over. Listening comes first, so players keep training their ears. */
-export function QuestionReplay({ questionId, shown = false, listen: canListen = true }: { questionId: string; shown?: boolean; listen?: boolean }) {
+export function QuestionReplay({ questionId, shown = false, listen: canListen = true, print: canShow = true }: { questionId: string; shown?: boolean; listen?: boolean; print?: boolean }) {
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
   const [show, setShow] = useState(shown);
@@ -42,13 +42,15 @@ export function QuestionReplay({ questionId, shown = false, listen: canListen = 
             {playing ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />} {playing ? "Stop" : "Listen again"}
           </Btn>
         )}
-        <Btn variant="line" data-testid="button-show-question" aria-expanded={show} onClick={(e) => { release(e); setShow(!show); }}>
-          {show ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />} {show ? "Hide question" : "Show question"}
-        </Btn>
+        {canShow && (
+          <Btn variant="line" data-testid="button-show-question" aria-expanded={show} onClick={(e) => { release(e); setShow(!show); }}>
+            {show ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />} {show ? "Hide question" : "Show question"}
+          </Btn>
+        )}
         {!canListen && <span className="text-sm text-muted-foreground">You can listen again when the match is over.</span>}
         {failed && <span role="alert" className="text-sm text-destructive">The recording did not play. Try again.</span>}
       </div>
-      {show && (
+      {canShow && show && (
         <div className="bg-plate border p-3">
           <img src={`/api/question-images/${questionId}.png`} alt="Printed question" className="w-full h-auto" data-testid="img-replay-question" />
         </div>

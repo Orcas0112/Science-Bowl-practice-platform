@@ -14,12 +14,12 @@ export const withCarets = (s: string) => s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹
 
 /**
  * Raised and lowered digits that the key does not print, written out: "16⁷" for 167 becomes "16^7", "CO²" for CO₂ becomes "CO^2", "16₇" becomes "16_7".
- * Without this, making the text plain would turn them into ordinary digits. A lowered digit after a letter stays, because "CO₂" and "CO2" are the same.
+ * Without this, making the text plain would turn them into ordinary digits. A lowered digit after a letter stays, because "CO₂" and "CO2" are the same, and so does the mass number in "Carbon-¹³".
  */
 export function keepNotation(given: string, printed: string[]): string {
   const asPrinted = (from: number, to: number) => { const piece = given.slice(Math.max(0, from - 1), to); return printed.some((k) => k.includes(piece)); };
   return given.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+|[₀₁₂₃₄₅₆₇₈₉]+/g, (run, at: number) => {
-    if (asPrinted(at, at + run.length)) return run;
+    if (asPrinted(at, at + run.length) || /[a-z]{2}-$/i.test(given.slice(0, at))) return run;
     if (RAISED.includes(run[0]!)) return `^${digits(run, RAISED)}`;
     const raisedInKey = printed.some((k) => k.includes(given.slice(Math.max(0, at - 1), at) + [...run].map((c) => RAISED[LOWERED.indexOf(c)]).join("")));
     return raisedInKey || /\d/.test(given[at - 1] ?? "") ? `_${digits(run, LOWERED)}` : run;
