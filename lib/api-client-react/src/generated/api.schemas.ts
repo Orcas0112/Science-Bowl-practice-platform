@@ -1112,6 +1112,26 @@ export const RoomStatus = {
   finished: 'finished',
 } as const;
 
+/**
+ * The player who saw the official answer of this toss-up to rule on it, and so cannot buzz on it
+ */
+export interface RoomReviewer {
+  seat: string;
+  /** The question ended because nobody else was left to answer */
+  nobodyLeft: boolean;
+}
+
+export interface RoomRuling {
+  seat: string;
+  /**
+     * Null when not recorded, as for a blurt; empty when time ran out
+     * @nullable
+     */
+  answer: string | null;
+  correct: boolean;
+  blurt: boolean;
+}
+
 export interface Room {
   code: string;
   version: number;
@@ -1131,6 +1151,9 @@ export interface Room {
      * @nullable
      */
   topicTossups: number | null;
+  reviewer: RoomReviewer | null;
+  /** Every answer to the question that has just ended; empty until nobody can answer it any more */
+  rulings: RoomRuling[];
 }
 
 export type AttemptKind = typeof AttemptKind[keyof typeof AttemptKind];

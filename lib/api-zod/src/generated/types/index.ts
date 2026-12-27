@@ -96,6 +96,8 @@ export * from './roomInput';
 export * from './roomJoin';
 export * from './roomMember';
 export * from './roomMemberRole';
+export * from './roomReviewer';
+export * from './roomRuling';
 export * from './roomSettings';
 export * from './roomSettingsAnswerMethod';
 export * from './roomSettingsDifficulty';

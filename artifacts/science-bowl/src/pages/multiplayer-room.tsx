@@ -691,7 +691,9 @@ function LiveMatch({ room, act, offsetRef, streamDown }: { room: Room; act: Act;
   // Same rule as the server: open while the question is being read and during the five-second window, not while its title is announced.
   const buzzersOpen =
     room.deadline?.label === "Buzz window" || (!!room.clip && room.clip.url.includes("/audio/question") && now >= room.clip.startAt);
-  const canBuzz = !!mySeat && m.phase === "tossup" && buzzersOpen && !!myTeam && m.eligibleTeams.includes(myTeam);
+  // Whoever saw the official answer to rule on it may not buzz on that question. The server refuses it too.
+  const iReviewed = !!mySeat && room.reviewer?.seat === mySeat;
+  const canBuzz = !!mySeat && m.phase === "tossup" && buzzersOpen && !!myTeam && m.eligibleTeams.includes(myTeam) && !iReviewed;
   const mayAnswer = !!mySeat && (m.phase === "recognized" || m.phase === "bonus") && m.recognizedSeat === mySeat;
   const finished = room.status === "finished" || m.phase === "finished";
 
@@ -785,6 +787,11 @@ function LiveMatch({ room, act, offsetRef, streamDown }: { room: Room; act: Act;
                 </section>
               )}
               {m.phase === "judging" && <JudgeCard room={room} act={act} />}
+              {room.reviewer && !iReviewed && m.phase !== "result" && (
+                <div className="border bg-card px-4 py-3 text-sm text-muted-foreground" data-testid="text-reviewer">
+                  {playerName(room, room.reviewer.seat)} reviewed the answer and cannot buzz on this question.
+                </div>
+              )}
               {mayAnswer ? (
                 <AnswerBox key={`${m.questionNumber}-${m.phase}`} room={room} act={act} />
               ) : (
@@ -801,7 +808,7 @@ function LiveMatch({ room, act, offsetRef, streamDown }: { room: Room; act: Act;
                   >
                     BUZZ
                     <span className="block text-xs font-mono font-normal mt-2 opacity-80">
-                      {canBuzz ? "Tap or press Space" : myTeam && m.phase === "tossup" && !m.eligibleTeams.includes(myTeam) ? "Your team is locked out" : "Wait for the question"}
+                      {canBuzz ? "Tap or press Space" : iReviewed ? "You reviewed the answer, so you cannot buzz on this question." : myTeam && m.phase === "tossup" && !m.eligibleTeams.includes(myTeam) ? "Your team is locked out" : "Wait for the question"}
                     </span>
                   </button>
                 )
@@ -1002,13 +1009,31 @@ function JudgeCard({ room, act }: { room: Room; act: Act }) {
   );
 }
 
+const playerName = (room: Room, seat: string) => room.match?.seats.find((s) => s.code === seat)?.name ?? seat;
+
 function ResultCard({ room, act }: { room: Room; act: Act }) {
   const r = room.match!.lastResult;
   return (
     <section className={cn("border bg-card border-l-4", r?.correct ? "border-l-team-a" : "border-l-destructive")} data-testid="panel-result">
       <div className="p-4 grid gap-2">
         <div className="font-display text-xl font-semibold">{r ? resultTitle(r) : "Question complete"}</div>
-        {r?.answerGiven && <div className="text-sm"><span className="label-caps mr-2">{r.seat && r.seat === room.you.seat ? "My answer" : "Given"}</span>{r.answerGiven}</div>}
+        {room.reviewer?.nobodyLeft && (
+          <p className="text-sm" data-testid="text-nobody-left">
+            {room.reviewer.seat === room.you.seat ? "You" : playerName(room, room.reviewer.seat)} reviewed the answer, and nobody else was left to buzz, so the question ended.
+          </p>
+        )}
+        {/* Optional while a deploy is under way: an older server does not send it. */}
+        {!!room.rulings?.length && (
+          <ul className="grid gap-1 text-sm" data-testid="list-rulings">
+            {room.rulings.map((x, i) => (
+              <li key={i} className="flex flex-wrap gap-x-2">
+                <span className="text-muted-foreground">{x.seat === room.you.seat ? "My answer" : playerName(room, x.seat)}:</span>
+                <span>{x.blurt ? "Blurt" : x.answer === "" ? "No answer in time" : x.answer ?? "Not recorded"}</span>
+                <span className={cn("font-semibold", x.correct ? "text-team-a" : "text-destructive")}>{x.correct ? "Correct" : "Incorrect"}</span>
+              </li>
+            ))}
+          </ul>
+        )}
         {r?.correctAnswer && <div className="text-sm"><span className="label-caps mr-2">Answer</span><span className="font-semibold">{r.correctAnswer}</span></div>}
         {r?.explanation && <p className="text-sm text-muted-foreground leading-relaxed">{r.explanation}</p>}
         {r?.note && <p className="text-xs text-muted-foreground italic">{r.note}</p>}

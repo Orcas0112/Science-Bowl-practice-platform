@@ -11,7 +11,7 @@ export type MissTags = Record<string, MissTag>;
 
 export interface Attempt {
   matchId: string; event: GameEvent; question: Question;
-  /** "other": someone else settled it, so it says nothing about this player. */
+  /** "other": someone else settled it, or the player had to see its answer to judge, so it says nothing about this player. */
   result: "correct" | "missed" | "nobuzz" | "other";
   /** The question was this player's own to take: they answered, or time ran out and no other person was on their team. */
   own: boolean;
@@ -49,7 +49,7 @@ export function attempts(all: MatchState[]): Attempt[] {
       if (!question) continue;
       const mine = list.find((e) => e.seat === "A-C");
       const timeout = list.find((e) => e.kind === "tossup" && e.seat === null);
-      const result = mine ? (mine.correct ? "correct" : "missed") : timeout && !list.some((e) => e.team === "A") ? "nobuzz" : "other";
+      const result = mine ? (mine.correct ? "correct" : "missed") : timeout && !list.some((e) => e.team === "A" || e.sawAnswer === "A-C") ? "nobuzz" : "other";
       const a: Attempt = {
         matchId: s.id, event: mine ?? timeout ?? list.at(-1)!, question, result,
         own: !!mine || (result === "nobuzz" && alone), first: false, firstAnswer: false, heardBefore: false,
