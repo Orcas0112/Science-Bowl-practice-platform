@@ -1,0 +1,102 @@
+// Checks a draft of new concepts for "Study this concept" and writes its pages for reviewers. The app does not read drafts.
+// Needs docs/study-drafts/<name>.json, which is deleted once its concepts are in the app.
+// Run from the repository root: node scripts/study-draft-review.mjs <name> [--links]
+import { readFileSync, writeFileSync } from "node:fs";
+
+const [name, links] = process.argv.slice(2);
+if (!/^[a-z-]+$/.test(name ?? "")) throw new Error("Name a draft, such as physics");
+const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
+const draft = read(`docs/study-drafts/${name}.json`), live = read("artifacts/api-server/data/study-concepts.json");
+const bank = new Map(read("artifacts/api-server/data/questions.json").map((q) => [q.id, q]));
+const problems = [], want = (ok, text) => ok || problems.push(text);
+const once = (ids, what) => ids.forEach((id, i) => want(ids.indexOf(id) === i, `${what} ${id} appears twice`));
+
+const asked = (c) => [...c.tossups, ...c.bonuses];
+const resources = new Map(draft.resources.map((r) => [r.id, r])), mapped = draft.concepts.flatMap(asked).map((q) => q.id);
+const liveIds = new Set(live.concepts.flatMap(asked).map((q) => q.id)), liveOut = new Set(live.heldOut.map((h) => h.questionId));
+once([...live.resources, ...draft.resources].map((r) => r.id), "resource"); once([...live.resources, ...draft.resources].map((r) => r.url), "address");
+once([...live.concepts, ...draft.concepts].map((c) => c.id), "concept"); once([...mapped, ...draft.heldOut.map((h) => h.questionId)], "question");
+for (const r of draft.resources) {
+  want(r.url.startsWith("https://"), `${r.id} has no https address`);
+  want(draft.concepts.some((c) => c.resourceId === r.id), `${r.id} is not used`);
+}
+for (const c of draft.concepts) {
+  want(resources.has(c.resourceId), `${c.id} names an unknown resource`);
+  want(asked(c).length >= 3, `${c.id} has fewer than 3 questions`);
+  want(/^(?:[^.!?]|\d\.\d)+\.$/.test(c.focus), `${c.id} needs one sentence of focus`);
+  for (const [list, kind] of [[c.tossups, "tossup"], [c.bonuses, "bonus"]])
+    for (const { id } of list) {
+      const q = bank.get(id);
+      want(q, `${id} is not in the bank`);
+      if (!q) continue;
+      want(q.kind === kind, `${id} is a ${q.kind}`);
+      want(q.subject === draft.subject, `${id} is from ${q.subject}`);
+      want(!q.skipScoring, `${id} is not scored`);
+      want(!liveIds.has(id), `${id} already has a concept in the app`);
+    }
+}
+for (const h of draft.heldOut) {
+  want(bank.has(h.questionId), `${h.questionId} is not in the bank`);
+  want(draft.concepts.some((c) => c.id === h.nearestConcept), `${h.questionId} names an unknown concept`);
+}
+if (links) {
+  const tried = await Promise.all(draft.resources.map(async (r) => {
+    const res = await fetch(r.url, { headers: { "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(40_000) }).catch((e) => ({ status: e.name }));
+    return [r, res.status];
+  }));
+  for (const [r, status] of tried) want(status === 200, `${r.url} answers ${status}`);
+}
+if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
+
+const cell = (s) => String(s).replace(/\s*\n\s*/g, " ").replace(/\|/g, "\\|");
+const row = (id, ...more) => { const q = bank.get(id); return `| ${[id, q.kind === "tossup" ? "Toss-up" : "Bonus", q.speech, q.answer, ...more].map(cell).join(" | ")} |`; };
+const parts = [...new Set(draft.concepts.map((c) => c.part))], file = (i) => `${name}-${i + 1}.md`;
+let n = 0;
+parts.forEach((part, i) => {
+  const list = draft.concepts.filter((c) => c.part === part), ids = new Set(list.map((c) => c.id)), out = draft.heldOut.filter((h) => ids.has(h.nearestConcept));
+  writeFileSync(new URL(`../docs/study-drafts/${file(i)}`, import.meta.url), `# ${draft.subject} draft, part ${i + 1} of ${parts.length}: ${part}
+
+Draft for review. The app does not use it. Lessons read on ${draft.checkedOn}. Made from \`${name}.json\` by \`node scripts/study-draft-review.mjs ${name}\`.
+
+${list.length} concepts, ${list.flatMap(asked).length} questions.
+
+## What to check
+
+1. Does each question really test the concept it is under, and not only mention it?
+2. Open the lesson. Does the named part teach that concept, for free, at a level a middle school student can follow?
+3. Is the focus sentence correct, and would it help a student who just missed one of these questions?
+4. Look at the questions left out at the end. Should any of them be in?
+
+Please answer per concept: agree, change (say what), or remove. Please report only, and do not edit the files.
+
+${list.map((c) => { const r = resources.get(c.resourceId); return `## ${++n}. ${c.name}
+
+- **Focus sentence:** ${c.focus}
+- **Lesson:** [${r.title}](${r.url}), ${r.publisher}. Level: ${r.level.toLowerCase()}. Type: ${r.type}.
+- **Where to look:** ${c.whereToLook}
+
+| Question | Kind | Text | Answer | Match |
+|---|---|---|---|---|
+${asked(c).map((q) => row(q.id, q.extraStep ?? "Direct")).join("\n")}`; }).join("\n\n")}
+
+## Near misses left out
+
+| Question | Kind | Text | Answer | Why it is out |
+|---|---|---|---|---|
+${out.map((h) => row(h.questionId, h.reason)).join("\n")}
+`);
+});
+const named = new Set([...mapped, ...liveIds, ...liveOut, ...draft.heldOut.map((h) => h.questionId)]);
+const rest = [...bank.values()].filter((q) => q.subject === draft.subject && !q.skipScoring && !named.has(q.id));
+writeFileSync(new URL(`../docs/study-drafts/${name}-no-card.md`, import.meta.url), `# ${draft.subject} questions with no card
+
+Most ask for one fact or name. The others share an idea with fewer than 3 questions. ${rest.length} questions.
+
+| Question | Kind | Text | Answer | Subtopic |
+|---|---|---|---|---|
+${rest.sort((a, b) => `${a.topic}${a.subtopic}`.localeCompare(`${b.topic}${b.subtopic}`)).map((q) => row(q.id, q.subtopic)).join("\n")}
+`);
+const moved = mapped.filter((id) => liveOut.has(id));
+console.log(`${draft.concepts.length} concepts, ${draft.resources.length} lessons, ${mapped.length} questions, ${draft.heldOut.length} near misses, ${rest.length} with no card: all checks passed${links ? ", every lesson opens" : ""}`);
+console.log(parts.map((p, i) => `${file(i)}: ${p}, ${draft.concepts.filter((c) => c.part === p).length} concepts`).join("\n"));
+console.log(`Left out of the first batch, now in: ${moved.join(", ") || "none"}`);

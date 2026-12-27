@@ -19,7 +19,7 @@ for (const r of draft.resources) {
 for (const c of draft.concepts) {
   want(resources.has(c.resourceId), `${c.id} names an unknown resource`);
   want(asked(c).length >= 2, `${c.id} has fewer than 2 questions`);
-  want(/^[^.!?]+[.]$/.test(c.focus), `${c.id} needs one sentence of focus`);
+  want(/^(?:[^.!?]|\d\.\d)+\.$/.test(c.focus), `${c.id} needs one sentence of focus`);
   for (const [list, kind] of [[c.tossups, "tossup"], [c.bonuses, "bonus"]])
     for (const { id } of list) {
       const q = bank.get(id);
