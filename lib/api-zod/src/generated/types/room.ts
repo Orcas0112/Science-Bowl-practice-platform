@@ -10,6 +10,8 @@ import type { PrivateQuestion } from './privateQuestion';
 import type { RoomClip } from './roomClip';
 import type { RoomDeadline } from './roomDeadline';
 import type { RoomMember } from './roomMember';
+import type { RoomReviewer } from './roomReviewer';
+import type { RoomRuling } from './roomRuling';
 import type { RoomSettings } from './roomSettings';
 import type { RoomStatus } from './roomStatus';
 import type { RoomYou } from './roomYou';
@@ -33,4 +35,7 @@ export interface Room {
      * @nullable
      */
   topicTossups: number | null;
+  reviewer: RoomReviewer | null;
+  /** Every answer to the question that has just ended; empty until nobody can answer it any more */
+  rulings: RoomRuling[];
 }

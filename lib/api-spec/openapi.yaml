@@ -4040,6 +4040,23 @@
        "null"
       ],
       "description": "How many toss-ups there are on the room's topic, or null without one"
+     },
+     "reviewer": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/RoomReviewer"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "rulings": {
+      "type": "array",
+      "description": "Every answer to the question that has just ended; empty until nobody can answer it any more",
+      "items": {
+       "$ref": "#/components/schemas/RoomRuling"
+      }
      }
     },
     "required": [
@@ -4055,7 +4072,53 @@
      "serverNow",
      "privateQuestion",
      "startBlocker",
-     "topicTossups"
+     "topicTossups",
+     "reviewer",
+     "rulings"
+    ]
+   },
+   "RoomReviewer": {
+    "type": "object",
+    "description": "The player who saw the official answer of this toss-up to rule on it, and so cannot buzz on it",
+    "properties": {
+     "seat": {
+      "type": "string"
+     },
+     "nobodyLeft": {
+      "type": "boolean",
+      "description": "The question ended because nobody else was left to answer"
+     }
+    },
+    "required": [
+     "seat",
+     "nobodyLeft"
+    ]
+   },
+   "RoomRuling": {
+    "type": "object",
+    "properties": {
+     "seat": {
+      "type": "string"
+     },
+     "answer": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Null when not recorded, as for a blurt; empty when time ran out"
+     },
+     "correct": {
+      "type": "boolean"
+     },
+     "blurt": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "seat",
+     "answer",
+     "correct",
+     "blurt"
     ]
    },
    "Reward": {

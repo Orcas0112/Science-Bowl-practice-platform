@@ -45,6 +45,8 @@ export interface GameEvent {
   otherTeamBuzzed: boolean; tiebreaker: boolean;
   /** What was answered; "" when time ran out first. Null or missing: not recorded (host ruling, blurt, or an older match). */
   given?: string | null;
+  /** Seat of the player who ruled this wrong for the other team, and so knows the official answer. They may not buzz on this question any more. */
+  sawAnswer?: string;
 }
 
 export interface Unlock { id: string; title: string; description: string; tier: string; icon: string; art?: string | null; card?: { element: number; special: boolean } | null; reward?: Reward | null; plate?: string | null }

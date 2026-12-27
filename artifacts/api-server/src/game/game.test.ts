@@ -12,7 +12,7 @@ import { ANY_ORDER, SET_ORDER } from "./part-answers";
 import { FULL_ANSWERS } from "./key-answers";
 import { OTHER_ANSWERS } from "./other-answers";
 import { apply, loadQuestion, RuleError, type Action } from "./engine";
-import { attempts, history, repeated, topicProgress } from "./attempts";
+import { attempts, history, repeated, studyAfter, topicProgress } from "./attempts";
 import { momentsFor, stats } from "./stats";
 import { buildQueue, candidates, rng, seenIn, similarPlan } from "./select";
 import { newOnConcept, setWithNew, studyCard } from "./study";
@@ -2136,4 +2136,186 @@ test("a number that begins with a lowered digit goes to a judge", () => {
   for (const q of whole) { assert.equal(evaluate(q, q.answer), "correct", q.id); for (const given of [low(q.answer), low(q.answer[0]!) + q.answer.slice(1)]) assert.equal(evaluate(q, given), "review", `${q.id}: ${given}`); }
   for (const [id, given] of [["S12-R08-B14", "CO₂"], ["S14-R10-B04", "Al(OH)₃"], ["S16-R06-TU17", "(NH₄)₂SO₄"], ["S13-R16-B02", "Y"]] as const) assert.equal(evaluate(byId.get(id)!, given), "correct", given);
   assert.equal(evaluate(byId.get("S16-R01-B01")!, "RNA polymerase 2"), "incorrect"); // the key: do not accept RNA polymerase II
+});
+
+/** A room up to the moment when team B's answer needs a ruling. "early": B buzzed during the reading. */
+async function awaitingRuling({ seats = {} as Record<string, string>, settings = {} as Partial<RoomState["settings"]>, early = false } = {}) {
+  const room = createRoom("ABCDEF", person("host"), settings, "m-host");
+  joinRoom(room, person("guest"), "m-guest");
+  for (const [id, seat] of Object.entries(seats)) {
+    joinRoom(room, person(id), `m-${id}`);
+    await applyAction(room, null, { playerId: id, type: "seat", seat }, 0, io);
+  }
+  for (const id of ["guest", ...Object.keys(seats)]) await applyAction(room, null, { playerId: id, type: "ready", ready: true }, 0, io);
+  const m = (await applyAction(room, null, { playerId: "host", type: "start" }, 0, io))!;
+  m.queue = [["S11-R01-TU14", null], ...m.queue.slice(1)];
+  m.bots = {};
+  const at = { now: 0 };
+  const until = (done: () => boolean) => { for (let i = 0; !done(); i++) { assert.ok(i < 3000); advance(room, m, (at.now += 100), io.clipMs, rng("t")); } };
+  const act = (playerId: string, type: string, more: { answer?: string; correct?: boolean } = {}) => applyAction(room, m, { playerId, type, ...more }, at.now, io);
+  until(() => room.flow!.step === (early ? "reading" : "window"));
+  if (early) at.now = room.flow!.clip!.startAt + 400;
+  await act("guest", "buzz");
+  await act("guest", "answer", { answer: "X" });
+  assert.equal(m.phase, "judging");
+  const shown = (id: string) => roomView(room, m, id, at.now);
+  return { room, m, at, act, until, shown };
+}
+
+test("a host who ruled on the other team's answer cannot buzz again on that question, but a teammate can", async () => {
+  const { room, m, at, act, until, shown } = await awaitingRuling({ seats: { mate: "A-1" } });
+  assert.ok(roomView(room, m, "host", at.now).match!.officialAnswer);
+  await act("host", "judge", { correct: false });
+  assert.deepEqual([m.phase, roomView(room, m, "mate", at.now).match!.eligibleTeams], ["tossup", ["A"]]);
+  for (const id of ["host", "mate", "guest"]) assert.deepEqual(shown(id).reviewer, { seat: "A-C", nobodyLeft: false });
+  await assert.rejects(applyAction(room, m, { playerId: "host", type: "blurt", seat: "A-C" }, at.now, io), /reviewed the answer/);
+  await assert.rejects(act("host", "buzz"), /reviewed the answer/);
+
+  // it is kept with the match, so a reload, a reconnection or a server restart changes nothing
+  const saved: [RoomState, MatchState] = JSON.parse(JSON.stringify([room, m]));
+  joinRoom(saved[0], person("host"), "again");
+  assert.equal(roomView(saved[0], saved[1], "host", at.now).reviewer!.seat, "A-C");
+  await assert.rejects(applyAction(saved[0], saved[1], { playerId: "host", type: "buzz" }, at.now, io), /reviewed the answer/);
+
+  await act("mate", "buzz");
+  assert.equal(m.recognized, "A-1");
+  // neither the first answer nor its ruling is shown while a second one is still to come
+  for (const id of ["mate", "guest"]) assert.doesNotMatch(JSON.stringify(shown(id)), /Hydroelectric|Solar/);
+  assert.deepEqual(shown("mate").rulings, []);
+  await act("mate", "answer", { answer: "Z" });
+  assert.equal(m.phase, "result");
+  for (const id of ["host", "mate", "guest"]) {
+    assert.deepEqual(shown(id).rulings, [
+      { seat: "B-C", answer: "X) Hydroelectric", correct: false, blurt: false }, { seat: "A-1", answer: withChoice(byId.get("S11-R01-TU14")!, "Z"), correct: false, blurt: false }]);
+    assert.deepEqual([shown(id).reviewer!.nobodyLeft, !!shown(id).match!.lastResult!.correctAnswer], [false, true]); // both teams had their turn
+  }
+
+  // the next question is open to everyone again
+  await act("host", "next");
+  assert.deepEqual([shown("host").reviewer, shown("host").rulings], [null, []]);
+  until(() => room.flow!.step === "window");
+  await act("host", "buzz");
+  assert.equal(m.recognized, "A-C");
+});
+
+test("a host who has seen the answer stays blocked while the question is read again", async () => {
+  const { room, m, at, act, until } = await awaitingRuling({ seats: { mate: "A-1" }, early: true });
+  await act("host", "judge", { correct: false });
+  assert.deepEqual([m.restartReading, m.scores], [true, { A: 4, B: 0 }]);
+  until(() => room.flow!.step === "reading");
+  at.now = room.flow!.clip!.startAt + 400;
+  await assert.rejects(act("host", "buzz"), /reviewed the answer/);
+  await act("mate", "buzz");
+  assert.equal(m.recognized, "A-1");
+});
+
+test("with two players, a wrong ruling by the host ends the question with the usual scoring", async () => {
+  for (const early of [false, true]) {
+    const { room, m, at, act } = await awaitingRuling({ early });
+    await act("host", "judge", { correct: false });
+    assert.deepEqual([m.phase, m.scores], ["result", { A: early ? 4 : 0, B: 0 }]);
+    for (const id of ["host", "guest"]) {
+      const v = roomView(room, m, id, at.now);
+      assert.ok(v.match!.lastResult!.correctAnswer);
+      assert.deepEqual([v.reviewer, v.rulings], [{ seat: "A-C", nobodyLeft: true }, [{ seat: "B-C", answer: "X) Hydroelectric", correct: false, blurt: false }]]);
+    }
+    assert.deepEqual(m.events.map((e) => [e.seat, e.correct, e.penaltyTo, e.points]), [["B-C", false, early ? "A" : null, 0]]);
+    await assert.rejects(act("host", "buzz"), RuleError);
+    await act("host", "end");
+    assert.equal(roomView(room, m, "host", at.now).reviewer, null);
+  }
+  const right = await awaitingRuling();
+  await right.act("host", "judge", { correct: true });
+  assert.deepEqual([right.m.phase, right.m.scores], ["result", { A: 0, B: 4 }]);
+});
+
+test("a computer teammate may still answer after the host has seen the answer", async () => {
+  const { m, act, until } = await awaitingRuling({ settings: { fillBots: true } });
+  m.bots = { "A-1": { knows: true, willBuzz: true, atFraction: null, afterReadMs: 500 } };
+  await act("host", "judge", { correct: false });
+  assert.equal(m.phase, "tossup");
+  until(() => m.phase === "result");
+  assert.deepEqual([m.scores.A, m.events.at(-1)!.seat], [4, "A-1"]);
+});
+
+test("a ruling blocks nobody when the host moderates, or rules on their own team", async () => {
+  const room = createRoom("ABCDEF", person("host"), { moderator: "human" }, "m-host");
+  for (const id of ["ann", "ben"]) {
+    joinRoom(room, person(id), id);
+    await applyAction(room, null, { playerId: id, type: "ready", ready: true }, 0, io);
+  }
+  const m = (await applyAction(room, null, { playerId: "host", type: "start" }, 0, io))!;
+  m.queue = [["S11-R01-TU14", null], ...m.queue.slice(1)];
+  let now = 0;
+  while (room.flow!.step !== "window") advance(room, m, (now += 100), io.clipMs, rng("t"));
+  await applyAction(room, m, { playerId: "ben", type: "buzz" }, now, io);
+  await applyAction(room, m, { playerId: "ben", type: "answer", answer: "X" }, now, io);
+  await applyAction(room, m, { playerId: "host", type: "judge", correct: false }, now, io);
+  assert.deepEqual([m.phase, roomView(room, m, "ann", now).reviewer, "sawAnswer" in m.events[0]!], ["tossup", null, false]);
+  await applyAction(room, m, { playerId: "ann", type: "buzz" }, now, io);
+  assert.equal(m.recognized, "A-C");
+
+  // a teammate's answer locks the team out as before, and the other team plays on
+  const own = await awaitingRuling({ seats: { mate: "B-1" } });
+  own.m.recognized = "A-C";
+  await own.act("host", "judge", { correct: false });
+  assert.deepEqual([own.m.phase, own.m.locked, own.shown("host").reviewer], ["tossup", ["A"], null]);
+});
+
+test("having to review an answer is no missed chance in the host's statistics, and the question still counts as seen", async () => {
+  const mine = (r: { room: RoomState; m: MatchState }, id: string) => perspective(r.m, r.room.participants, id);
+  const q = byId.get("S11-R01-TU14")!;
+  // two players: the question ends with the ruling
+  const two = await awaitingRuling();
+  // only computer teammates remain, and none of them buzzes
+  const bots = await awaitingRuling({ settings: { fillBots: true } });
+  // a teammate remains and stays silent
+  const mates = await awaitingRuling({ seats: { mate: "A-1" } });
+  for (const r of [two, bots, mates]) {
+    await r.act("host", "judge", { correct: false });
+    if (r.m.phase !== "result") r.until(() => r.m.phase === "result");
+    r.m.bots = {};
+    const { state, record } = mine(r, "host");
+    const s = stats([state]);
+    assert.deepEqual(attempts([state]).map((a) => [a.result, a.own]), [["other", false]]);
+    assert.deepEqual([s.attempts, s.noBuzz, s.missedCount, s.firstChances.tried, s.topics, s.weakSubtopics], [0, 0, 0, 0, [], []]);
+    assert.deepEqual([studyAfter(state), numbersOf(attempts([state])).weak], [null, []]);
+    assert.ok(numbersOf(attempts([state])).last[q.topic]); // met, so not a topic left alone for long
+    assert.ok(seenIn([state]).has(q.id));
+    assert.ok(!unlocks([record]).includes("Quick on the Buzzer"));
+    // the next chance at it is the first one, but an early buzz then proves nothing: it was heard before
+    const later = solo(q, "right");
+    later.createdAt = new Date(Date.parse(state.createdAt) + 9e6).toISOString();
+    for (const e of later.events) e.at = new Date(Date.parse(e.at) + 9e12).toISOString();
+    assert.deepEqual(attempts([state, later]).map((a) => [a.first, a.heardBefore]), [[false, false], [true, true]]);
+  }
+  // the player who answered wrong has their miss as before
+  assert.deepEqual(attempts([mine(two, "guest").state]).map((a) => a.result), ["missed"]);
+  assert.equal(mine(two, "guest").state.events[0]!.sawAnswer, "B-C");
+  // the teammate could have buzzed, so for the team it stays a question nobody buzzed on
+  assert.deepEqual(attempts([mine(mates, "mate").state]).map((a) => a.result), ["nobuzz"]);
+  const shared = (r: typeof mates) => ({ state: r.m, participants: r.room.participants! });
+  assert.deepEqual(teamNoBuzz([shared(mates)], ["host", "mate"]).map((t) => t.noBuzz), [1]);
+  for (const r of [two, bots]) assert.deepEqual(teamNoBuzz([shared(r)], ["host", "guest"]), []);
+});
+
+test("a match saved before rulings kept their reviewer plays on and counts as it did", async () => {
+  const r = await awaitingRuling({ seats: { mate: "A-1" } });
+  await r.act("host", "judge", { correct: false });
+  for (const e of r.m.events) delete e.sawAnswer;
+  assert.equal(r.shown("host").reviewer, null);
+  r.until(() => r.m.phase === "result");
+  assert.deepEqual(attempts([perspective(r.m, r.room.participants, "host").state]).map((a) => a.result), ["nobuzz"]);
+});
+
+test("skipping the question, or ending the match, ends the block as well", async () => {
+  const r = await awaitingRuling({ seats: { mate: "A-1" } });
+  await r.act("host", "judge", { correct: false });
+  await r.act("host", "skip_question");
+  assert.deepEqual([r.shown("host").reviewer, r.shown("host").rulings], [null, []]);
+  r.until(() => r.room.flow!.step === "window");
+  await r.act("host", "buzz");
+  assert.equal(r.m.recognized, "A-C");
+  await r.act("host", "end");
+  assert.deepEqual([r.shown("host").reviewer, r.shown("host").rulings], [null, []]);
 });

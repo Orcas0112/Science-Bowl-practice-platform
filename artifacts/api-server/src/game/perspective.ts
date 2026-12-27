@@ -22,7 +22,7 @@ export function perspective(s: MatchState, participants: Record<string, string> 
     teamNames: flip ? { A: s.teamNames.B, B: s.teamNames.A } : s.teamNames,
     winner: s.winner === "tie" ? "tie" : team(s.winner),
     seats: s.seats.map((x) => ({ ...x, code: seat(x.code), team: team(x.team) })),
-    events: s.events.map((e) => ({ ...e, seat: e.seat && seat(e.seat), team: team(e.team), penaltyTo: team(e.penaltyTo), before: scores(e.before), after: scores(e.after) })),
+    events: s.events.map((e) => ({ ...e, seat: e.seat && seat(e.seat), team: team(e.team), penaltyTo: team(e.penaltyTo), ...(e.sawAnswer ? { sawAnswer: seat(e.sawAnswer) } : {}), before: scores(e.before), after: scores(e.after) })),
   };
   const people = participants
     ? Object.fromEntries(Object.entries(participants).map(([id, code]) => [seat(code), id]))

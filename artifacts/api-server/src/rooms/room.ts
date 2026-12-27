@@ -1,7 +1,7 @@
 import { byId, inSubject, questions, SUBJECTS } from "../game/bank";
-import { apply, currentQuestion, loadQuestion, RuleError } from "../game/engine";
+import { apply, currentQuestion, eligibleTeams, loadQuestion, reviewer, RuleError } from "../game/engine";
 import { buildQueue, seenIn, type History } from "../game/select";
-import { view } from "../game/view";
+import { view, withChoice } from "../game/view";
 import { artFor } from "../game/art";
 import type { Facts } from "../game/achievements";
 import { frameView } from "../game/elements";
@@ -222,7 +222,7 @@ export async function applyAction(
       break;
     case "judge":
       need(judge, "Only the judge can rule.");
-      apply(m, { type: "judge", correct: a.correct }, now, io.random, t.moreTiebreakers);
+      apply(m, { type: "judge", correct: a.correct, judgeSeat: me!.seat ?? undefined }, now, io.random, t.moreTiebreakers);
       replan();
       break;
     case "next":
@@ -262,6 +262,21 @@ export function clipsNeeded(room: RoomState, match: MatchState | null) {
 
 const LABEL: Partial<Record<Flow["step"], [string, number]>> = { window: ["Buzz window", 5000], bonus: ["Bonus", 20_000], answer: ["Answer", 0], halftime: ["Halftime", 120_000] };
 
+/** Who judged the open toss-up and so may not buzz on it, and whether that left nobody to answer. */
+function reviewed(match: MatchState) {
+  const seat = match.phase === "finished" ? null : reviewer(match);
+  const left = !!seat && match.phase === "result" && !match.locked.includes(seat[0] as Team) && !eligibleTeams(match).length;
+  return seat ? { seat, nobodyLeft: left } : null;
+}
+
+/** Every answer to the question that has just ended. Until nobody can answer it any more, there are none to show. */
+function rulings(match: MatchState) {
+  const q = currentQuestion(match);
+  if (match.phase !== "result" || !q) return [];
+  return match.events.filter((e) => e.tossIndex === match.index && e.kind === match.current && e.seat)
+    .map((e) => ({ seat: e.seat!, answer: e.given == null ? null : withChoice(q, e.given), correct: e.correct, blurt: e.blurt }));
+}
+
 /** What one member's device may see. Each viewer gets their own copy; no one receives another player's id. */
 export function roomView(room: RoomState, match: MatchState | null, playerId: string, now: number) {
   const me = room.members.find((m) => m.playerId === playerId);
@@ -292,7 +307,7 @@ export function roomView(room: RoomState, match: MatchState | null, playerId: st
     topicTossups: room.settings.topic ? tossupsOn(room.settings.subjects[0], room.settings.topic) : null,
     you: { memberId: me?.id ?? "", seat: me?.seat ?? null, role, isHost: host, canJudge },
     members: room.members.map((m) => ({ id: m.id, nickname: m.nickname, initials: m.initials, seat: m.seat, ready: m.ready, role: roleOf(room, m), isHost: m.playerId === room.hostPlayerId, flair: flairView(m.flair, false), frame: frameView(m.frame, false), buzzer: m.buzzer ?? null, nameStyle: m.nameStyle ?? null })),
-    match: shown,
+    match: shown, reviewer: match && reviewed(match), rulings: match ? rulings(match) : [],
     clip: flow?.clip && room.status !== "lobby" ? { url: `/api/rooms/${room.code}/audio/${flow.clip.kind}?f=${flow.seq}-${flow.clip.startAt}`, startAt: flow.clip.startAt, rate: room.settings.speed } : null,
     deadline: label && flow!.at && room.status === "playing" ? { label: label[0], at: flow!.at, totalMs: total! } : null,
     serverNow: now,

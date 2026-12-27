@@ -1331,7 +1331,17 @@ export const CreateRoomResponse = zod.object({
   "answer": zod.string()
 }),zod.null()]),
   "startBlocker": zod.string().nullable(),
-  "topicTossups": zod.int().nullable().describe('How many toss-ups there are on the room\'s topic, or null without one')
+  "topicTossups": zod.int().nullable().describe('How many toss-ups there are on the room\'s topic, or null without one'),
+  "reviewer": zod.union([zod.object({
+  "seat": zod.string(),
+  "nobodyLeft": zod.boolean().describe('The question ended because nobody else was left to answer')
+}).describe('The player who saw the official answer of this toss-up to rule on it, and so cannot buzz on it'),zod.null()]),
+  "rulings": zod.array(zod.object({
+  "seat": zod.string(),
+  "answer": zod.string().nullable().describe('Null when not recorded, as for a blurt; empty when time ran out'),
+  "correct": zod.boolean(),
+  "blurt": zod.boolean()
+})).describe('Every answer to the question that has just ended; empty until nobody can answer it any more')
 })
 
 
@@ -1575,7 +1585,17 @@ export const JoinRoomResponse = zod.object({
   "answer": zod.string()
 }),zod.null()]),
   "startBlocker": zod.string().nullable(),
-  "topicTossups": zod.int().nullable().describe('How many toss-ups there are on the room\'s topic, or null without one')
+  "topicTossups": zod.int().nullable().describe('How many toss-ups there are on the room\'s topic, or null without one'),
+  "reviewer": zod.union([zod.object({
+  "seat": zod.string(),
+  "nobodyLeft": zod.boolean().describe('The question ended because nobody else was left to answer')
+}).describe('The player who saw the official answer of this toss-up to rule on it, and so cannot buzz on it'),zod.null()]),
+  "rulings": zod.array(zod.object({
+  "seat": zod.string(),
+  "answer": zod.string().nullable().describe('Null when not recorded, as for a blurt; empty when time ran out'),
+  "correct": zod.boolean(),
+  "blurt": zod.boolean()
+})).describe('Every answer to the question that has just ended; empty until nobody can answer it any more')
 })
 
 
@@ -1855,7 +1875,17 @@ export const RoomActionResponse = zod.object({
   "answer": zod.string()
 }),zod.null()]),
   "startBlocker": zod.string().nullable(),
-  "topicTossups": zod.int().nullable().describe('How many toss-ups there are on the room\'s topic, or null without one')
+  "topicTossups": zod.int().nullable().describe('How many toss-ups there are on the room\'s topic, or null without one'),
+  "reviewer": zod.union([zod.object({
+  "seat": zod.string(),
+  "nobodyLeft": zod.boolean().describe('The question ended because nobody else was left to answer')
+}).describe('The player who saw the official answer of this toss-up to rule on it, and so cannot buzz on it'),zod.null()]),
+  "rulings": zod.array(zod.object({
+  "seat": zod.string(),
+  "answer": zod.string().nullable().describe('Null when not recorded, as for a blurt; empty when time ran out'),
+  "correct": zod.boolean(),
+  "blurt": zod.boolean()
+})).describe('Every answer to the question that has just ended; empty until nobody can answer it any more')
 })
 
 
@@ -2099,7 +2129,17 @@ export const SyncRoomResponse = zod.object({
   "answer": zod.string()
 }),zod.null()]),
   "startBlocker": zod.string().nullable(),
-  "topicTossups": zod.int().nullable().describe('How many toss-ups there are on the room\'s topic, or null without one')
+  "topicTossups": zod.int().nullable().describe('How many toss-ups there are on the room\'s topic, or null without one'),
+  "reviewer": zod.union([zod.object({
+  "seat": zod.string(),
+  "nobodyLeft": zod.boolean().describe('The question ended because nobody else was left to answer')
+}).describe('The player who saw the official answer of this toss-up to rule on it, and so cannot buzz on it'),zod.null()]),
+  "rulings": zod.array(zod.object({
+  "seat": zod.string(),
+  "answer": zod.string().nullable().describe('Null when not recorded, as for a blurt; empty when time ran out'),
+  "correct": zod.boolean(),
+  "blurt": zod.boolean()
+})).describe('Every answer to the question that has just ended; empty until nobody can answer it any more')
 })
 
 

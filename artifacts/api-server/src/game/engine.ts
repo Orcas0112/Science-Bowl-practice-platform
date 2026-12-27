@@ -13,6 +13,8 @@ export class RuleError extends Error {}
 export interface Action {
   type: string; seat?: string; answer?: string; readFraction?: number; msAfterRead?: number;
   remainingMs?: number; correct?: boolean; team?: Team; points?: number;
+  /** The judge's own seat, if the judge also plays. Only a room sets it. */
+  judgeSeat?: string;
 }
 
 export function currentQuestion(s: MatchState): Question | null {
@@ -28,8 +30,12 @@ export const captain = (s: MatchState, t: Team): Seat | undefined =>
 export const unopposed = (s: MatchState) => !teamSeats(s, "A").length || !teamSeats(s, "B").length;
 /** Questions that are over, and how many of them were answered correctly. `team`: not by one player alone. */
 export const tally = (s: MatchState) => ({ team: teamSeats(s, "A").length > 1, right: s.events.filter((e) => e.correct).length, done: new Set(s.events.map((e) => e.qid)).size });
+/** Seat of the player who had to see the official answer of the open toss-up to rule on it. */
+export const reviewer = (s: MatchState) =>
+  (s.current === "tossup" && s.events.find((e) => e.kind === "tossup" && e.tossIndex === s.index && e.sawAnswer)?.sawAnswer) || null;
+/** Teams with someone left who may buzz: not locked out, and not only the player who has seen the answer. */
 export const eligibleTeams = (s: MatchState): Team[] =>
-  (["A", "B"] as Team[]).filter((t) => !s.locked.includes(t) && teamSeats(s, t).length > 0);
+  (["A", "B"] as Team[]).filter((t) => !s.locked.includes(t) && teamSeats(s, t).some((x) => x.code !== reviewer(s)));
 
 export function clockMs(s: MatchState, now: number): number | null {
   if (s.halfMs === null || s.tiebreakStart !== null) return null;
@@ -103,7 +109,7 @@ function trustedReaction(s: MatchState, claimed: number | undefined, now: number
 }
 
 /** Applies a ruling on the recognized player's toss-up or bonus response. */
-function rule(s: MatchState, correct: boolean, given: string | null, now: number, remainingMs: number | null, blurt = false) {
+function rule(s: MatchState, correct: boolean, given: string | null, now: number, remainingMs: number | null, blurt = false, judgeSeat?: string) {
   const q = currentQuestion(s)!;
   const seat = s.seats.find((x) => x.code === s.recognized)!;
   const before = { ...s.scores };
@@ -127,7 +133,7 @@ function rule(s: MatchState, correct: boolean, given: string | null, now: number
   const penalty = interrupted && teamSeats(s, other(team)).length ? other(team) : null;
   if (penalty) s.scores[penalty] += 4;
   s.locked.push(team);
-  record(s, q, now, { ...base, penaltyTo: penalty });
+  record(s, q, now, { ...base, penaltyTo: penalty, ...(judgeSeat && judgeSeat[0] !== team ? { sawAnswer: judgeSeat } : {}) });
   const what = blurt ? "Blurt." : "Incorrect.";
   const message = penalty ? `${what} Interrupt. Four points to ${s.teamNames[penalty]}.` : interrupted && !blurt && unopposed(s) ? `${EARLY_BUZZ} ${what}` : what;
   s.recognized = null; s.buzz = null; s.pending = null;
@@ -211,6 +217,7 @@ export function apply(s: MatchState, a: Action, now: number, random: () => numbe
     case "buzz":
       need(s.phase === "tossup" && !!seat, "Buzzers are closed.");
       need(eligibleTeams(s).includes(seat!.team), "That team is not eligible.");
+      need(seat!.code !== reviewer(s), "You reviewed the answer, so you cannot buzz on this question.");
       s.phase = "recognized";
       s.recognized = seat!.code;
       s.buzz = {
@@ -223,6 +230,7 @@ export function apply(s: MatchState, a: Action, now: number, random: () => numbe
     case "blurt": {
       need(!!seat && (s.phase === "tossup" || s.phase === "recognized") && s.current === "tossup", "A blurt applies only to an open toss-up.");
       need(!s.locked.includes(seat!.team), "That team has already had its chance.");
+      need(seat!.code !== reviewer(s), "That player reviewed the answer and has no turn on this question.");
       if (s.phase !== "recognized" || s.recognized === null) s.buzz = { interrupted: !s.readingDone, fraction: null, msAfterRead: null };
       s.recognized = seat!.code;
       return rule(s, false, null, now, null, true);
@@ -264,7 +272,7 @@ export function apply(s: MatchState, a: Action, now: number, random: () => numbe
     }
     case "judge":
       need(s.phase === "judging", "There is nothing to judge.");
-      return rule(s, !!a.correct, s.pending!.answer, now, s.pending!.remainingMs);
+      return rule(s, !!a.correct, s.pending!.answer, now, s.pending!.remainingMs, false, a.judgeSeat);
     case "timeout":
       if (s.phase === "recognized" || s.phase === "bonus") return rule(s, false, "", now, 0);
       need(s.phase === "tossup" && s.readingDone, "Time has not started.");
