@@ -29,6 +29,7 @@ import { DailyResult } from "@/components/daily-result";
 import { Unlocks } from "@/components/rewards";
 import { MatchReview, QuestionReplay } from "@/components/question-review";
 import { StudyCard } from "@/components/study-card";
+import { SymbolBar } from "@/components/symbol-bar";
 import { JudgeReason } from "@/components/judge-reason";
 import { counter, outOf, resultTitle } from "@/lib/result";
 import { useToast } from "@/hooks/use-toast";
@@ -724,6 +725,7 @@ export default function ArenaPage() {
                     Submit
                   </Btn>
                 </div>
+                <div className="mt-2"><SymbolBar input={inputRef} /></div>
                 {q?.format === "mc" && (
                   <div className="grid grid-cols-4 gap-2 mt-2">
                     {["W", "X", "Y", "Z"].map((l) => (

@@ -1,6 +1,6 @@
 import { itemNames, namedItems } from "./item-names";
 import { FULL_ANSWERS } from "./key-answers";
-import { hasMathNotation, keepNotation, lostNotation, mathForm, spellOut, withCarets } from "./math-notation";
+import { hasMathNotation, keepNotation, lostNotation, mathForm, plainBrackets, spellOut, withCarets } from "./math-notation";
 import { numberValue, readNumber } from "./numbers";
 import { allOrNone } from "./all-or-none";
 import { ALSO_RIGHT, OTHER_ANSWERS, type OtherAnswer } from "./other-answers";
@@ -210,7 +210,8 @@ export function negativeAmount(given: string): string | null {
 }
 
 /** The reviewed answer, other than the official one, that the player gave. Null for any other answer. */
-export function otherAnswer(q: Question, text: string): OtherAnswer | null {
+export function otherAnswer(q: Question, typed: string): OtherAnswer | null {
+  const text = asMeant(q, typed);
   const amount = negativeAmount(text), given = amount === null ? text : `-${amount}`;
   const marked = q.format === "mc" ? /^\s*[([]?([wxyz])(?![a-z])[)\].:,-]*\s*(.+)$/is.exec(given) : null; // "Y) wind"
   return OTHER_ANSWERS[q.id]?.find((other) => {
@@ -228,8 +229,12 @@ export function otherAnswer(q: Question, text: string): OtherAnswer | null {
   }) ?? null;
 }
 
+/** Without the extra brackets of the symbol buttons. "(1) (3)" may be the numbers of printed items, so those stay. */
+const asMeant = (q: Question, typed: string) => (printedItems(q.speech) > 1 ? typed : plainBrackets(typed));
+
 /** Deterministic evaluation. "review" means a human must rule. */
-export function evaluate(q: Question, given: string, spoken = false): Verdict {
+export function evaluate(q: Question, typed: string, spoken = false): Verdict {
+  const given = asMeant(q, typed);
   const amount = negativeAmount(given);
   let verdict = judged(q, amount === null || /^\s*[-−–]\s?[^\s(]+(\s[^()]*)?$/.test(given) ? given : `-${amount}`, spoken); // "(-3)" as "-3"
   if (verdict !== "correct" && ALSO_RIGHT[q.id]?.some((x) => loose(x) === loose(given))) return "correct";

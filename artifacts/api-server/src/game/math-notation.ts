@@ -66,3 +66,27 @@ export function mathForm(raw: string, normalize: (s: string) => string, xIsTimes
 /** The same characters with the power or the base run together: "1015" for 10^15, "13237" for 1323_7, "x2" for x^2. */
 export const lostNotation = (given: string, key: string) =>
   /[\^_]/.test(key) && given !== key && given.replace(/[\^_]/g, "") === key.replace(/[\^_]/g, "");
+
+const NUM = String.raw`\d+(?:\.\d+)?|\.\d+`, UP = "[²³]?";
+/** One thing that means the same with or without brackets: "10", "x", "π²", "√(3)". */
+const ONE = String.raw`(?:(?:${NUM}|pi|π|[a-z]|[√∛](?:\d+|π|[a-z]|\([^()]+\)))${UP})`;
+/** A product, which may stand without brackets above a fraction bar but not below it: "5π", "2√(3)". */
+const PRODUCT = String.raw`(?:(?:${NUM})${UP})?(?:(?:pi|π|[a-z]|[√∛](?:\d+|π|[a-z]|\([^()]+\)))${UP})*`;
+/** Where a new term starts: "2 (3)/(4)" is 2 3/4, but the brackets in "2(3)/(4)", "x^(3)/(4)" and "6/(3)/(4)" belong to what is before them. */
+const FRESH = String.raw`(?:^|[([,;=]|^[wxyz]\)|\b(?:and|or|is|equals)\s)\s*`;
+const START = String.raw`${FRESH}|(?<![/^]\s*)[-+−–×·*]\s*`;
+const TOP = new RegExp(String.raw`(?<=${START}|(?<![\d.^/]\s*)\b\d+\s+)\((?!\))(${PRODUCT})\)(?=\s*/)`, "gi");
+const NEGATIVE_TOP = new RegExp(String.raw`(?<=${FRESH})\(([-−–]${PRODUCT})\)(?=\s*/)`, "gi");
+const BOTTOM = new RegExp(String.raw`(/\s*)\((${ONE})\)(?=\s*(?:$|[)\],;=+×·*−–-]|\s[a-z]{2}))`, "gi");
+const FACTOR = new RegExp(String.raw`(?<=${START})\((${NUM})\)(?=\s*(?:π|pi\b|√|∛|sqrt|cbrt))`, "gi");
+const POWER = /(\^|\*\*)\(([-−–]?\d+|\d*[+−–-]|[a-z])\)(?![\d.^*²³]|\s*\^)/gi;
+
+/** "1s^(2)2s^(2)": raised digits keep the power apart from the number after it. */
+const SHELL = /(?<=\d[spdf])(?:\^|\*\*)\((\d+)\)(?=\d[spdf]|\s*$)/g;
+
+/**
+ * Drops brackets that change nothing, as the symbol buttons write them: "(3)/(10)" is "3/10", "(5)√(2)" is "5√(2)", "sp^(2)" is "sp^2".
+ * "(x+1)/(2)" keeps the first pair, "(1)/(2π)" the second. "÷" is a fraction bar.
+ */
+export const plainBrackets = (s: string) =>
+  s.replace(/\s*÷\s*/g, "/").replace(SHELL, (_m, n: string) => [...n].map((c) => RAISED[Number(c)]).join("")).replace(POWER, "$1$2").replace(TOP, "$1").replace(NEGATIVE_TOP, "$1").replace(BOTTOM, "$1$2").replace(FACTOR, "$1");

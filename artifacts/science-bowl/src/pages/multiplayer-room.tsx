@@ -13,6 +13,7 @@ import {
   type RoomSettings,
 } from "@workspace/api-client-react";
 import { Shell } from "@/components/shell";
+import { SymbolBar } from "@/components/symbol-bar";
 import { FlairBadge } from "@/components/flair";
 import { NameFrame, NameWithTitle } from "@/components/name-frame";
 import { Btn, Chip, Field, NativeSelect, Panel, Seg } from "@/components/kit";
@@ -930,6 +931,7 @@ function AnswerBox({ room, act }: { room: Room; act: Act }) {
   const [text, setText] = useState("");
   const [listening, setListening] = useState(false);
   const recRef = useRef<SR | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const spoken = room.settings.answerMethod === "spoken";
   const Ctor = (window as unknown as { SpeechRecognition?: new () => SR; webkitSpeechRecognition?: new () => SR }).SpeechRecognition ??
     (window as unknown as { webkitSpeechRecognition?: new () => SR }).webkitSpeechRecognition;
@@ -968,12 +970,14 @@ function AnswerBox({ room, act }: { room: Room; act: Act }) {
         }}
       >
         <input
+          ref={inputRef}
           autoFocus
+          autoComplete="off"
           data-testid="input-answer"
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder={spoken ? "Speak, then confirm" : mc ? "Or type the choice" : "Type your answer"}
-          className="flex-1 h-11 px-3 bg-background border border-input rounded-sm text-base focus:outline-none focus:ring-2 focus:ring-ring"
+          className="flex-1 min-w-0 h-11 px-3 bg-background border border-input rounded-sm text-base focus:outline-none focus:ring-2 focus:ring-ring"
         />
         {spoken && Ctor && (
           <Btn type="button" variant="line" className="h-11" data-testid="button-speak-answer" onClick={listen} disabled={listening}>
@@ -984,6 +988,7 @@ function AnswerBox({ room, act }: { room: Room; act: Act }) {
           Submit
         </Btn>
       </form>
+      <SymbolBar input={inputRef} />
     </section>
   );
 }
