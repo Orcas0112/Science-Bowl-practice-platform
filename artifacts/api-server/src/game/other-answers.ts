@@ -12,6 +12,9 @@ const NONE = ["none are true", "none are", "none is true", "none of them are tru
 
 const HALF = ["1/2", "½", "1⁄2", "0.5", ".5", "2/4", "one half", "a half", "half", "half a", "half of a"].flatMap((n) => [n, ...["square unit", "square units", "unit squared", "units squared", "units"].map((unit) => `${n} ${unit}`)]);
 
+/** Other names for the official answer that the key does not print, approved in review. They count, on that question only. */
+export const ALSO_RIGHT: Record<string, string[]> = { "S14-R13-B23": ["inorganic phosphate", "phosphate ion"] };
+
 export const OTHER_ANSWERS: Record<string, OtherAnswer[]> = {
   "S11-R01-TU14": [{ answer: "X) Hydroelectric", also: ["hydro", "hydropower", "hydro power", "hydroelectricity", "hydroelectric power", "hydroelectric energy"], reason: "This has changed since the question was written. In 2023, hydropower made about 10% of the renewable energy used in the United States and solar about 11%.", source: "https://www.eia.gov/energyexplained/renewable-sources/" }],
   "S11-R02-B18": [{ answer: "3, 4 (accept: shale, quartz sandstone)", also: ["shale and sandstone", "only 3 and 4", "just 3 and 4", "3 and 4 only"], reason: "Arkose is usually poorly to moderately sorted, so it can be left out." }],
@@ -53,7 +56,10 @@ export const OTHER_ANSWERS: Record<string, OtherAnswer[]> = {
   "S14-R09-B06": [{ answer: "Cosmic rays (accept: cosmic ray, cosmic radiation, galactic cosmic rays)", also: ["galactic cosmic radiation", "galactic cosmic ray", "cosmic rays from space"], reason: "Cosmic rays are the main source of the protons in the inner belt." }],
   "S14-R10-B19": [{ answer: "2, 3", also: ["dikes and cross cutting relationships", "only 2 and 3", "just 2 and 3", "2 and 3 only"], reason: "Strike and dip give the direction and tilt of a layer, not its age." }],
   "S14-R10-TU08": [{ answer: "W) Dissolving a salt in water", also: ["dissolving salt", "dissolving salt in water", "dissolving a salt"], reason: "Dissolving salt is usually taught as a physical change, so it is not a chemical change either." }],
-  "S14-R13-B23": [{ answer: "PO₄³⁻", also: ["PO4 3-", "PO4 (3-)"], reason: "PO₄³⁻ is the formula of the phosphate ion. The official answer leaves out its charge." }],
+  "S14-R13-B23": [
+    { answer: "PO₄³⁻", also: ["PO4 3-", "PO4 (3-)"], reason: "PO₄³⁻ is the formula of the phosphate ion. The official answer leaves out its charge." },
+    { answer: "HPO₄²⁻", also: ["HPO4 2-", "H₂PO₄⁻", "H2PO4^-", "H2PO4-", "Pi", "Pᵢ", "P_i"], reason: "Phosphate released in a cell is mostly HPO₄²⁻ and H₂PO₄⁻, together written Pᵢ (inorganic phosphate)." },
+  ],
   "S14-R15-B12": [{ answer: "1, 2, 3", also: ALL_THREE, reason: "A close call. Spindle microtubules are crosslinked during cytokinesis, but cytokinesis is often counted apart from mitosis." }],
   "S14-R16-TU12": [{ answer: "PO₄³⁻", also: ["PO4 3-", "PO4 (3-)"], reason: "PO₄³⁻ is the usual formula of the phosphate ion, which has a charge of 3−. The official answer prints PO₄⁻." }],
   "S16-R02-B16": [{ answer: "Y) Mercury", also: ["Hg"], reason: "It depends on the unit. Per mole, mercury needs about 59 kJ and water about 41. Per gram, water needs more." }],

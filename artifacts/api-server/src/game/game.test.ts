@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import assert from "node:assert/strict";
 import { byId, inSubject, questions, SUBJECTS } from "./bank";
-import { acceptedAnswers, evaluate, orderMatters, otherAnswer, type Verdict } from "./answers";
+import { acceptedAnswers, evaluate, negativeAmount, orderMatters, otherAnswer, type Verdict } from "./answers";
 import { readNumber } from "./numbers";
 import { ANY_ORDER, SET_ORDER } from "./part-answers";
 import { FULL_ANSWERS } from "./key-answers";
@@ -2098,4 +2098,42 @@ test("the judge gets the reason for every natural way to say one half, and for t
   assert.notEqual(evaluate(byId.get("S15-R04-TU10")!, "C-¹²"), "correct");
   assert.equal(evaluate(byId.get("S11-R07-TU11")!, "Z) Southest"), "incorrect"); // as near to Southeast
   assert.equal(evaluate(byId.get("S13-R17-TU20")!, "Y) Jawed with soft bodie"), "incorrect");
+});
+
+test("a minus sign counts wherever it is written, so the opposite of a reviewed answer is wrong", () => {
+  for (const [id, amounts] of [["S13-R03-B13", ["1500", "1,500", "1500 g"]], ["S13-R04-B13", ["90.8", "90.8 L"]], ["S11-R13-TU14", ["0.5", ".5", "1/2", "½", "1⁄2", "1/2 square units"]]] as const) for (const x of amounts) {
+    const q = byId.get(id)!, number = x.split(" ")[0]!, unit = x.slice(number.length);
+    for (const given of [x, `(${x})`, `(${number})${unit}`]) { assert.equal(evaluate(q, given), "review", given); if (given === x) assert.ok(otherAnswer(q, given), given); }
+    for (const minus of ["-", "−", "–", "－", "minus ", "negative "]) for (const given of [`${minus}${x}`, `(${minus}${x})`, `(${minus}${number})${unit}`, `${minus}(${number})${unit}`, `[${minus}${x}]`, `( ${minus} ${x} )`]) {
+      assert.equal(evaluate(q, given), "incorrect", `${id}: ${given}`);
+      assert.equal(otherAnswer(q, given), null, `${id}: ${given}`);
+      assert.notEqual(evaluate(q, given, true), "correct", given);
+    }
+  }
+  assert.deepEqual(["(-1/2)", "−(1500) g", "- 5", "3 - 5", "-3, 5", "(-1, 2)", "1500", "-x", "-(-5)"].map(negativeAmount), ["1/2", "1500 g", "5", null, null, null, null, null, null]);
+  // where the key itself is negative, every such spelling is right
+  const negative = questions.filter((q) => q.format !== "mc" && !q.skipScoring && /^[-−–]\d+(\.\d+)?$/.test(q.validatedAnswer ?? q.answer));
+  assert.ok(negative.length > 10);
+  for (const q of negative) { const n = (q.validatedAnswer ?? q.answer).slice(1); for (const given of [`-${n}`, `−${n}`, `(-${n})`, `minus ${n}`, `negative ${n}`]) assert.equal(evaluate(q, given), "correct", `${q.id}: ${given}`); assert.notEqual(evaluate(q, n), "correct", q.id); }
+});
+
+test("other names of phosphate count or go to a judge on their own question only, and π is not Pᵢ", () => {
+  const q = byId.get("S14-R13-B23")!;
+  for (const given of ["Inorganic phosphate", "phosphate ion", "the phosphate ion", "Phosphate", "PO4"]) for (const spoken of [false, true]) assert.equal(evaluate(q, given, spoken), "correct", given);
+  for (const given of ["Pi", "pi", "Pᵢ", "P_i", "HPO₄²⁻", "HPO4^2-", "HPO42-", "HPO4 2-", "H₂PO₄⁻", "H2PO4-", "H2PO4^-", "PO₄³⁻"]) { assert.equal(evaluate(q, given), "review", given); assert.ok(otherAnswer(q, given), given); }
+  for (const given of ["π", "3.14", "pie", "HPO₄₂⁻", "phosphorus", "ADP"]) { assert.notEqual(evaluate(q, given), "correct", given); assert.equal(otherAnswer(q, given), null, given); }
+  assert.equal(evaluate(q, "π"), "incorrect");
+  for (const id of ["S14-R16-TU12", "S15-R08-TU15"]) for (const given of ["Pi", "Pᵢ"]) assert.equal(otherAnswer(byId.get(id)!, given), null);
+  const circles = questions.filter((q) => q.subject === "Mathematics" && /π/.test(q.answer));
+  assert.ok(circles.length > 5);
+  for (const c of circles) { assert.notEqual(evaluate(c, "Pᵢ"), "correct", c.id); assert.notEqual(evaluate(c, "inorganic phosphate"), "correct", c.id); }
+});
+
+test("a number that begins with a lowered digit goes to a judge", () => {
+  const low = (s: string) => s.replace(/\d/g, (d) => "₀₁₂₃₄₅₆₇₈₉"[Number(d)]!);
+  const whole = questions.filter((q) => q.format !== "mc" && !q.skipScoring && /^\d{2,}$/.test(q.answer) && !q.validatedAnswer);
+  assert.ok(whole.length > 300);
+  for (const q of whole) { assert.equal(evaluate(q, q.answer), "correct", q.id); for (const given of [low(q.answer), low(q.answer[0]!) + q.answer.slice(1)]) assert.equal(evaluate(q, given), "review", `${q.id}: ${given}`); }
+  for (const [id, given] of [["S12-R08-B14", "CO₂"], ["S14-R10-B04", "Al(OH)₃"], ["S16-R06-TU17", "(NH₄)₂SO₄"], ["S13-R16-B02", "Y"]] as const) assert.equal(evaluate(byId.get(id)!, given), "correct", given);
+  assert.equal(evaluate(byId.get("S16-R01-B01")!, "RNA polymerase 2"), "incorrect"); // the key: do not accept RNA polymerase II
 });

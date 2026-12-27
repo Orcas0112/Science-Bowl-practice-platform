@@ -3,7 +3,7 @@ import { FULL_ANSWERS } from "./key-answers";
 import { hasMathNotation, keepNotation, lostNotation, mathForm, spellOut, withCarets } from "./math-notation";
 import { numberValue, readNumber } from "./numbers";
 import { allOrNone } from "./all-or-none";
-import { OTHER_ANSWERS, type OtherAnswer } from "./other-answers";
+import { ALSO_RIGHT, OTHER_ANSWERS, type OtherAnswer } from "./other-answers";
 import { partAnswer } from "./part-answers";
 import type { Question } from "./types";
 import { askedUnits, withoutUnit } from "./units";
@@ -21,7 +21,7 @@ export function normalize(s: string): string {
 }
 
 /** For comparing with "do not accept: Type I supernova": "Type 1 supernova" is the same answer. */
-const asBanned = (s: string) => normalize(s).replace(/\bi\b/g, "1");
+const asBanned = (s: string) => normalize(s).replace(/\bii?\b/g, (n) => String(n.length));
 
 const GROUP = /\(\s*((?:[^()]|\([^()]*\))*)\)/g; // brackets, with one more pair inside
 const REMARK = /^(must (give|say)\b|differs from the official key|(accept )?in (any|either) order|note:)/i;
@@ -202,8 +202,16 @@ const loose = (x: string) => {
   return /^\d+(?:\.\d+)?$/.test(t) ? String(Number(t)) : t;
 };
 
+const HALVES: Record<string, string> = { "½": "1/2", "¼": "1/4", "¾": "3/4", "⅓": "1/3", "⅔": "2/3" };
+/** The amount after the minus sign of one negative number, however it is written: "(-1/2)", "−(1500) g", "minus .5", "[-½]". Null for anything else. */
+export function negativeAmount(given: string): string | null {
+  const m = given.replace(/⁄/g, "/").match(/^[\s([{]*(?:[-−–﹣－]|(?:minus|negative)\s)[\s([{]*(\$?(?:\d[\d,]*(?:\.\d+)?|\.\d+)(?:\s?\/\s?\d+)?|[½¼¾⅓⅔])[)\]}\s]*?(\s?[a-z°%$][^\d()[\]{}]*)?[)\]}\s]*$/i);
+  return m && `${HALVES[m[1]!] ?? m[1]!}${m[2] ?? ""}`.trim();
+}
+
 /** The reviewed answer, other than the official one, that the player gave. Null for any other answer. */
-export function otherAnswer(q: Question, given: string): OtherAnswer | null {
+export function otherAnswer(q: Question, text: string): OtherAnswer | null {
+  const amount = negativeAmount(text), given = amount === null ? text : `-${amount}`;
   const marked = q.format === "mc" ? /^\s*[([]?([wxyz])(?![a-z])[)\].:,-]*\s*(.+)$/is.exec(given) : null; // "Y) wind"
   return OTHER_ANSWERS[q.id]?.find((other) => {
     const names = [other.answer.replace(/ \(accept:.*/, ""), ...(other.also ?? [])].map(loose);
@@ -222,7 +230,13 @@ export function otherAnswer(q: Question, given: string): OtherAnswer | null {
 
 /** Deterministic evaluation. "review" means a human must rule. */
 export function evaluate(q: Question, given: string, spoken = false): Verdict {
-  let verdict = judged(q, given, spoken);
+  const amount = negativeAmount(given);
+  let verdict = judged(q, amount === null || /^\s*[-−–]\s?[^\s(]+(\s[^()]*)?$/.test(given) ? given : `-${amount}`, spoken); // "(-3)" as "-3"
+  if (verdict !== "correct" && ALSO_RIGHT[q.id]?.some((x) => loose(x) === loose(given))) return "correct";
+  // "₁67" and "₁₆₇" are not how anyone writes 167. A lowered number belongs after a letter, as in "CO₂".
+  if (verdict === "correct" && /(?:^|[^\p{L}\p{N})\]])[₀-₉]/u.test(given) && !(q.validatedAnswer ?? q.answer).includes(given.trim())) verdict = "review";
+  // The opposite of a reviewed amount is not that amount, whatever the unit.
+  if (verdict === "review" && !spoken && amount !== null && otherAnswer(q, amount)) verdict = "incorrect";
   // "15!" may be a factorial, which is another number than 15, or only an exclamation mark.
   if (verdict === "correct" && !spoken && q.subject === "Mathematics" && printedItems(q.speech) < 2 && /(?:\d|\)|\bn)\s*!/i.test(given) && !(q.validatedAnswer ?? q.answer).includes("!")) verdict = "review";
   return verdict === "incorrect" && otherAnswer(q, given) ? "review" : verdict;
