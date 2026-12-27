@@ -1513,10 +1513,14 @@ test("when the question sets the order, only labels allow another one", () => {
   gives([
     ["S11-R16-TU09", "7, 3", "incorrect"], ["S13-R01-B14", "28, 5/2", "incorrect"], ["S12-R14-B10", "Paleozoic, Phanerozoic", "incorrect"],
     ["S16-R08-B17", "center (-5, 2), radius 2sqrt(10)", "correct"], ["S13-R01-B14", "y-intercept is 28 and slope is 2½", "correct"],
-    ["S13-R01-B14", "28, slope 5/2", "review"], ["S16-R07-B16", "one vertical and one horizontal", "correct"],
+    ["S13-R01-B14", "28, slope 5/2", "review"], ["S11-R08-B05", "2 or -1/2", "correct"], ["S15-R05-B14", "0 or 2", "correct"], ["S16-R04-TU05", "A, G", "correct"], ["S16-R04-TU05", "an adenine and a guanine", "correct"], ["S16-R07-B16", "one vertical and one horizontal", "correct"],
     ["S12-R14-B22", "(-3, -6)", "review"], ["S11-R11-TU16", "(-3, 8)", "review"],
     ["S12-R16-TU18", "x = 13 or x = -1", "correct"], ["S12-R05-TU21", "±1, -8", "correct"], ["S11-R08-B07", "Mercury and Venis", "review"], ["S11-R07-B16", "copper and zinc", "incorrect"],
   ]);
+  // A wrong label on one part, a comma inside a number, one part only, a choice or a fraction instead of two parts
+  for (const [id, given] of [["S14-R03-B01", "6 median, 6.5"], ["S11-R10-B10", "zinc (cathode), manganese oxide"], ["S12-R14-B10", "Phanerozoic era, Paleozoic"], ["S14-R13-TU21", "8 double, 0"], ["S13-R13-TU08", "11 smallest, 0"], ["S13-R01-B14", "5/2 y-intercept, 28"], ["S16-R08-B17", "2√10 center, (-5, 2)"],
+    ["S13-R01-B14", "2, 1/2, 28"], ["S14-R03-B01", "6, 6, 1/2"], ["S16-R04-TU05", "a guanine"], ["S14-R03-B01", "6 or 6.5"], ["S16-R07-B16", "1 or 1"], ["S13-R01-TU14", "1/3"], ["S13-R01-TU14", "1 or 3"], ["S12-R12-B14", "53/32"]])
+    for (const spoken of [false, true]) assert.notEqual(evaluate(byId.get(id!)!, given!, spoken), "correct", `${id}: ${given}`);
 });
 
 test("on multiple choice, a letter and words must name the same choice", () => {

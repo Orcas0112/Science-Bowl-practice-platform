@@ -1,4 +1,5 @@
 import { loose, type Normalize } from "./item-names";
+import type { Question } from "./types";
 
 /**
  * Questions whose answer has several parts, chosen by reading each question. "|" separates ways to write one part.
@@ -88,18 +89,21 @@ export const SET_ORDER: Record<string, [string, string][]> = {
   "S16-R08-B17": [["radius", "2√10"], ["center", "(-5, 2)|x = -5 and y = 2|x = -5, y = 2"]],
 };
 
-const JOIN = /^(?:\s|\/|&|and\b|then\b|or (?=[-\dx])|- (?!\d))+/;
+/** What may stand between two parts. "¦" is a comma. "1/3" is a fraction, so a slash only separates words. */
+const JOIN = /^(?:\s|¦|\/(?! ?-?\d)|&|and\b|then\b|- (?!\d))+/;
+/** "x = 5 or x = -3" is how the roots of an equation, or possible values, are often given. */
+const JOIN_OR = /^(?:\s|¦|\/(?! ?-?\d)|&|and\b|then\b|or\b|- (?!\d))+/;
 
 /**
  * "right" when the answer names every part once, in an order that counts. "wrong" when the question sets the order and the parts
- * come in another one without labels. "unclear" when only some have labels, or a name is misspelled. Null when it is something else.
+ * come in another one without labels. "unclear" when only some have labels ("6 median, 6.5"), or a name is misspelled. Null when it is something else.
  */
-export function partAnswer(id: string, given: string, close: (a: string, b: string) => boolean, normalize: Normalize): "right" | "wrong" | "unclear" | null {
-  const set = ANY_ORDER[id], labeled = SET_ORDER[id];
+export function partAnswer({ id, speech }: Question, given: string, close: (a: string, b: string) => boolean, normalize: Normalize): "right" | "wrong" | "unclear" | null {
+  const set = ANY_ORDER[id], labeled = SET_ORDER[id], join = set && /^solve\b|\bpossible\b/i.test(speech) ? JOIN_OR : JOIN;
   if (!set && !labeled) return null;
   const plain = (s: string) => {
-    const whole = s.replace(/(\d)\s*½/g, "$1 1/2").replace(/½/g, "1/2").replace(/(\d)\s*¾/g, "$1 3/4").replace(/±\s*(\d+)/g, "-$1, $1")
-      .replace(/\s*\*?\s*(?:\bthe )?(?:sqrt|\bsquare root of)\s*\(?\s*(\d+)\)?/gi, "√$1");
+    const whole = s.replace(/\s+/g, " ").replace(/ ?[,;] ?/g, "¦").replace(/(\d)\s*½/g, "$1 1/2").replace(/½/g, "1/2").replace(/(\d)\s*¾/g, "$1 3/4").replace(/±\s*(\d+)/g, "-$1¦$1")
+      .replace(/(?: ?\* ?| )?(?:\bthe )?(?:sqrt|\bsquare root of) ?\(? ?(\d+)\)?/gi, "√$1");
     return loose(whole, normalize).replace(/\s*=\s*|\b(is|are|of)\b/g, " ").replace(/\s+/g, " ").trim();
   };
   const forms: { text: string; part: number; label: boolean }[] = [];
@@ -115,14 +119,15 @@ export function partAnswer(id: string, given: string, close: (a: string, b: stri
     if (!rest) {
       if (used.length < count) return;
       const inOrder = used.every((part, i) => part === i);
-      results.add(set || inOrder || labels === count ? "right" : labels ? "unclear" : "wrong");
+      results.add(set || labels === count || (inOrder && !labels) ? "right" : labels ? "unclear" : "wrong");
       return;
     }
     const start = rest.replace(/^an? (?=..)/, "");
     for (const { text, part, label } of forms) for (const from of new Set([rest, start])) {
       if (used.includes(part) || !from.startsWith(text)) continue;
       const after = from.slice(text.length);
-      if (!after || JOIN.test(after)) walk(after.replace(JOIN, ""), [...used, part], labels + Number(label));
+      if (text === "a" && /^ (?!and\b)[a-z]{2}/.test(after)) continue; // "a guanine" does not name adenine
+      if (!after || join.test(after)) walk(after.replace(join, ""), [...used, part], labels + Number(label));
     }
   };
   const text = plain(given);

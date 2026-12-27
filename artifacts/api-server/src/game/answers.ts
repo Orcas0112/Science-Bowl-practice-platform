@@ -178,7 +178,7 @@ export function evaluate(q: Question, given: string, spoken = false): Verdict {
   if (key.all.includes(g) || (/\^|\*\*/.test(g) && key.raw.some((k) => normalize(withCarets(k)) === g.replace(/\*\*/g, "^")))) return "correct";
   const near = (a: string, b: string) => b.length > 3 && distance(a, b) <= Math.max(1, Math.floor(b.length / 6));
   // "Mars and Venus" for "Venus and Mars", on questions checked by hand
-  const parts = partAnswer(q.id, given, near, normalize);
+  const parts = partAnswer(q, given, near, normalize);
   if (parts === "right") return "correct";
   if (parts === "unclear") return "review";
   if (parts === "wrong" && !spoken && !q.caution && !disputed) return "incorrect";
