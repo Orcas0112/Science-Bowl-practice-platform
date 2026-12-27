@@ -379,6 +379,8 @@ export const MatchConfigDifficulty = {
 export type MatchConfigSimilarTo = {
   questionId: string;
   heard?: boolean;
+  /** Only new questions on the very same concept, from the chosen sets */
+  concept?: boolean;
 };
 
 export interface MatchConfig {
@@ -487,6 +489,23 @@ export const ResultKind = {
   bonus: 'bonus',
 } as const;
 
+export type StudyConceptLesson = {
+  title: string;
+  publisher: string;
+  url: string;
+};
+
+/**
+ * What to read about the one concept a missed question tests
+ */
+export interface StudyConcept {
+  id: string;
+  name: string;
+  focus: string;
+  whereToLook: string;
+  lesson: StudyConceptLesson;
+}
+
 export interface Result {
   questionId: string;
   kind: ResultKind;
@@ -507,6 +526,7 @@ export interface Result {
   note: string | null;
   /** Someone answered this question */
   tried: boolean;
+  study: StudyConcept | null;
 }
 
 export type RewardKind = typeof RewardKind[keyof typeof RewardKind];
@@ -1175,6 +1195,11 @@ export interface Attempt {
   heardBefore: boolean;
   /** The official category on the question sheet */
   printedCategory: string;
+  study: StudyConcept | null;
+  /** The sets chosen for that session; empty means all */
+  sets: number[];
+  /** Questions on the same concept, from those sets, that the player has not heard */
+  newOnConcept: number;
 }
 
 export interface AttemptPage {

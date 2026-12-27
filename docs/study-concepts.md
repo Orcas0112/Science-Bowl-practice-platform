@@ -1,14 +1,15 @@
-# Study this concept: draft for review
+# Study this concept: concepts and lessons
 
-Status: draft, not connected to the app. Lessons opened and read on 2026-12-26.
-This page is made from `artifacts/api-server/data/study-concepts.draft.json` by `node scripts/study-concepts-review.mjs`. Change the JSON file, not this page.
+Status: approved. The app reads the same file. Lessons opened and read on 2026-12-26.
+This page is made from `artifacts/api-server/data/study-concepts.json` by `node scripts/study-concepts-review.mjs`. Change the JSON file, not this page.
 
 10 concepts, 10 lessons, 52 questions (28 toss-ups and 24 bonuses).
 
 ## Reviews so far
 
 - **AGY:** Agreed with all 10 concepts after changes to 1, 3, 5, 8 and 9, which are made here. Extra-step questions stay.
-- **Owner, with the review rules:** Same decisions per concept. Asked for shorter and easier lessons where one covers the same questions. Seven lessons were replaced after reading them. Kept: OpenStax for work (plain W = Fd and lifting a weight; The Physics Classroom page uses cosines) and the two EIA pages (the Energy Kids versions have the same text inside much longer pages). The Physics Classroom pages are free and need no login, but they show ads. No tested section link worked, so every link opens the top of the page.
+- **Owner, with the review rules:** Same decisions per concept. Asked for shorter and easier lessons where one covers the same questions. Seven lessons were replaced after reading them. Kept: OpenStax for work (plain W = Fd and lifting a weight; The Physics Classroom page uses cosines) and the two EIA pages (the Energy Kids versions have the same text inside much longer pages). The Physics Classroom pages are free and need no login, but they show ads. They stay, because they are the clearest pages.
+- **Owner:** Approved all 10 concepts and lessons. Links open the top of the page, except for parallel circuits, which names its section. No book references.
 
 ## Rules agreed for this and later batches
 
@@ -39,7 +40,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Conduction, convection and radiation | [The Transfer of Heat Energy](https://www.noaa.gov/jetstream/atmosphere/transfer-of-heat-energy) (NOAA JetStream) | S12-R10-TU05, S14-R05-TU04, S14-R11-TU22, S14-R14-TU09, S16-R02-TU02 | none |
 | Wave speed equals frequency times wavelength | [The Wave Equation](https://www.physicsclassroom.com/tutorial/vibrations-and-waves/properties-of-a-wave/wave-equation) (The Physics Classroom) | S11-R17-TU10, S13-R13-TU19, S14-R04-TU23, S14-R13-TU06 | S11-R08-B21, S11-R11-B12, S12-R02-B06, S14-R14-B13, S16-R05-B02, S16-R08-B12 |
 | Ohm's law: voltage, current and resistance | [Ohm's Law](https://www.physicsclassroom.com/tutorial/Electric-Circuits/electrical-resistance-delta-vir-relationship/ohms-law) (The Physics Classroom) | S13-R01-TU16, S13-R11-TU09, S13-R13-TU07, S14-R02-TU13 | S14-R08-B18, S16-R02-B02 |
-| Equivalent resistance of resistors in parallel | [Parallel Circuits](https://www.physicsclassroom.com/tutorial/Electric-Circuits/circuit-connections/parallel-circuits) (The Physics Classroom) | S14-R07-TU20 | S14-R15-B01, S15-R08-B02 |
+| Equivalent resistance of resistors in parallel | [Parallel Circuits](https://www.physicsclassroom.com/tutorial/Electric-Circuits/circuit-connections/parallel-circuits#Equivalent-Resistance) (The Physics Classroom) | S14-R07-TU20 | S14-R15-B01, S15-R08-B02 |
 | Nuclear fission splits atoms and nuclear fusion joins them | [Fission and Fusion: What is the Difference?](https://www.energy.gov/ne/articles/fission-and-fusion-what-difference) (U.S. Department of Energy) | S11-R02-TU01, S12-R04-TU04, S13-R03-TU07 | S11-R02-B11, S16-R03-B10 |
 | Photovoltaic cells turn light directly into electricity | [Photovoltaics and electricity](https://www.eia.gov/energyexplained/solar/photovoltaics-and-electricity.php) (U.S. Energy Information Administration) | S12-R11-TU23, S14-R05-TU23 | S16-R02-B14 |
 | Hydrogen fuel cells make electricity and water | [Use of hydrogen](https://www.eia.gov/energyexplained/hydrogen/use-of-hydrogen.php) (U.S. Energy Information Administration) | S12-R02-TU16 | S11-R11-B01 |
@@ -140,7 +141,7 @@ Please answer per concept: agree, change (say what), or remove.
 ## 7. Equivalent resistance of resistors in parallel
 
 - **Focus sentence:** Add the reciprocals of the resistances, then flip the result; the total is always less than the smallest resistor.
-- **Lesson:** [Parallel Circuits](https://www.physicsclassroom.com/tutorial/Electric-Circuits/circuit-connections/parallel-circuits), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
+- **Lesson:** [Parallel Circuits](https://www.physicsclassroom.com/tutorial/Electric-Circuits/circuit-connections/parallel-circuits#Equivalent-Resistance), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** Go to "Equivalent Resistance": two 4-ohm resistors make 2 ohms, then the formula and two worked cases. The first part, on current, is not needed.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
@@ -153,7 +154,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 - **Focus sentence:** Decide whether a heavy nucleus such as uranium is splitting, or light nuclei such as hydrogen (including deuterium and tritium) are joining.
 - **Lesson:** [Fission and Fusion: What is the Difference?](https://www.energy.gov/ne/articles/fission-and-fusion-what-difference), U.S. Department of Energy. Level: general readers. Type: very short web page with a video.
-- **Where to look:** The two short sections "Fission" (uranium splits, used in power plants) and "Fusion" (hydrogen atoms join, as in the Sun). The page does not name deuterium or tritium.
+- **Where to look:** The two short sections "Fission" (uranium splits, used in power plants) and "Fusion" (hydrogen atoms join, as in the Sun).
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
@@ -186,13 +187,11 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R02-TU16 | Toss-up | Scientists at Argonne National Laboratory are working to enhance the performance and durability of polymer-electrolyte-membrane fuel cells, while simultaneously reducing their cost. These fuel cells produce electricity through the reaction of hydrogen and oxygen. What is the only chemical that these fuel cells emit? | Water | Energy Sources and Power Generation › Renewable Energy | Direct |
 | S11-R11-B01 | Bonus | What is the name of the device that uses hydrogen as a fuel and creates an electric current with the main waste product being water? | Hydrogen fuel cell (accept: fuel cell) | Energy Sources and Power Generation › Renewable Energy | Direct |
 
-## How the app works today (for steps 3 to 5)
+## How the app uses this
 
-- Every question has an ID, a subject, a topic and a subtopic in `artifacts/api-server/data/questions.json`. There is no narrower concept tag, so this file adds one by question ID.
-- A miss is an incorrect answer or a no buzz of one's own: `isMiss` in `artifacts/science-bowl/src/components/question-review.tsx`. The end of a session and My Progress both use the rows in that file, so one card there covers both. During a session, `pages/arena.tsx` shows the answer.
-- "Listen again" is already there (`QuestionReplay` in the same file).
-- "Practice similar questions" picks unseen questions by subtopic and then topic, across all six sets (`alike` in `artifacts/api-server/src/game/select.ts`). "Try a similar question" needs a stricter choice: the same concept only, and only the sets the student chose.
-- Chosen sets are saved with each session, not with the student, so the sets would come from the session with the miss.
+- The card appears only for a question that is over and was the player's own miss: an incorrect answer, or a no buzz with no human teammate. The server decides this (`missed` and `studyAfter` in `artifacts/api-server/src/game/attempts.ts`).
+- It shows on the answer screen of a session, in the review at its end, and in My Progress. A question that is not in this file has no card.
+- "Try a similar question" asks one unseen question on the same concept, from the sets chosen for the session with the miss. The review and My Progress show it only while there is one. "Practice similar questions" still goes by subtopic and topic.
 
 ## Questions left out on purpose
 

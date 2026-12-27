@@ -19,7 +19,11 @@ export interface MatchConfig {
   /** Review mode: exactly these questions, each on its own. */
   questionIds?: string[];
   /** Custom mode: questions like this one, from its subtopic first and then its topic. New ones, or only ones heard before. */
-  similarTo?: { questionId: string; heard?: boolean };
+  similarTo?: {
+    questionId: string; heard?: boolean;
+    /** Only new questions on the very same concept, from the sets of this session. */
+    concept?: boolean;
+  };
   questionCount?: number;
   presentation: "voice" | "text" | "both";
   answerMethod: "typed" | "spoken" | "judge";

@@ -1,9 +1,9 @@
-// Checks the draft of "Study this concept" against the question bank and writes the page for reviewers.
-// The app does not read the draft. Run from the repository root: node scripts/study-concepts-review.mjs
+// Checks the concepts and lessons behind "Study this concept" against the question bank, and writes the page for reviewers.
+// Run from the repository root: node scripts/study-concepts-review.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 
 const data = (name) => JSON.parse(readFileSync(new URL(`../artifacts/api-server/data/${name}`, import.meta.url), "utf8"));
-const draft = data("study-concepts.draft.json"), bank = new Map(data("questions.json").map((q) => [q.id, q]));
+const draft = data("study-concepts.json"), bank = new Map(data("questions.json").map((q) => [q.id, q]));
 const problems = [], want = (ok, text) => ok || problems.push(text);
 const once = (ids, what) => ids.forEach((id, i) => want(ids.indexOf(id) === i, `${what} ${id} appears twice`));
 
@@ -43,10 +43,10 @@ const rows = (c) => [["Toss-up", c.tossups], ["Bonus", c.bonuses]].flatMap(([kin
   return `| ${id} | ${kind} | ${cell(q.speech)} | ${cell(q.answer)} | ${cell(`${q.topic} › ${q.subtopic}`)} | ${extraStep ? cell(extraStep) : "Direct"} |`;
 }));
 const ids = (list) => list.map((q) => q.id).join(", ") || "none";
-const page = `# Study this concept: draft for review
+const page = `# Study this concept: concepts and lessons
 
-Status: draft, not connected to the app. Lessons opened and read on ${draft.checkedOn}.
-This page is made from \`artifacts/api-server/data/study-concepts.draft.json\` by \`node scripts/study-concepts-review.mjs\`. Change the JSON file, not this page.
+Status: ${draft.status}. The app reads the same file. Lessons opened and read on ${draft.checkedOn}.
+This page is made from \`artifacts/api-server/data/study-concepts.json\` by \`node scripts/study-concepts-review.mjs\`. Change the JSON file, not this page.
 
 ${draft.concepts.length} concepts, ${draft.resources.length} lessons, ${mapped.length} questions (${draft.concepts.reduce((n, c) => n + c.tossups.length, 0)} toss-ups and ${draft.concepts.reduce((n, c) => n + c.bonuses.length, 0)} bonuses).
 
@@ -89,13 +89,11 @@ ${draft.concepts.map((c, i) => { const r = resources.get(c.resourceId); return `
 |---|---|---|---|---|---|
 ${rows(c).join("\n")}`; }).join("\n\n")}
 
-## How the app works today (for steps 3 to 5)
+## How the app uses this
 
-- Every question has an ID, a subject, a topic and a subtopic in \`artifacts/api-server/data/questions.json\`. There is no narrower concept tag, so this file adds one by question ID.
-- A miss is an incorrect answer or a no buzz of one's own: \`isMiss\` in \`artifacts/science-bowl/src/components/question-review.tsx\`. The end of a session and My Progress both use the rows in that file, so one card there covers both. During a session, \`pages/arena.tsx\` shows the answer.
-- "Listen again" is already there (\`QuestionReplay\` in the same file).
-- "Practice similar questions" picks unseen questions by subtopic and then topic, across all six sets (\`alike\` in \`artifacts/api-server/src/game/select.ts\`). "Try a similar question" needs a stricter choice: the same concept only, and only the sets the student chose.
-- Chosen sets are saved with each session, not with the student, so the sets would come from the session with the miss.
+- The card appears only for a question that is over and was the player's own miss: an incorrect answer, or a no buzz with no human teammate. The server decides this (\`missed\` and \`studyAfter\` in \`artifacts/api-server/src/game/attempts.ts\`).
+- It shows on the answer screen of a session, in the review at its end, and in My Progress. A question that is not in this file has no card.
+- "Try a similar question" asks one unseen question on the same concept, from the sets chosen for the session with the miss. The review and My Progress show it only while there is one. "Practice similar questions" still goes by subtopic and topic.
 
 ## Questions left out on purpose
 
@@ -103,5 +101,5 @@ ${rows(c).join("\n")}`; }).join("\n\n")}
 |---|---|---|---|---|
 ${draft.heldOut.map((h) => { const q = bank.get(h.questionId); return `| ${h.questionId} | ${cell(draft.concepts.find((c) => c.id === h.nearestConcept).name)} | ${cell(q.speech)} | ${cell(q.answer)} | ${cell(h.reason)} |`; }).join("\n")}
 `;
-writeFileSync(new URL("../docs/study-concepts-draft.md", import.meta.url), page);
+writeFileSync(new URL("../docs/study-concepts.md", import.meta.url), page);
 console.log(`${draft.concepts.length} concepts, ${draft.resources.length} lessons, ${mapped.length} questions: all checks passed`);

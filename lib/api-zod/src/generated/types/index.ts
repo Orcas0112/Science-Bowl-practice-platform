@@ -112,6 +112,8 @@ export * from './seatType';
 export * from './sharedWeakTopic';
 export * from './similarPlan';
 export * from './stats';
+export * from './studyConcept';
+export * from './studyConceptLesson';
 export * from './subjectInfo';
 export * from './subjectProgress';
 export * from './subjectProgressStatus';

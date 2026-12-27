@@ -1,5 +1,7 @@
 import { byId } from "./bank";
 import { localDay } from "./achievements";
+import { seenIn } from "./select";
+import { newOnConcept, studyCard } from "./study";
 import type { GameEvent, MatchState, Question } from "./types";
 
 export const MISS_TAGS = ["unknown", "slip", "early", "misheard"] as const;
@@ -77,6 +79,13 @@ export const repeated = (list: Attempt[]) => new Set(list.filter((a) => a.heardB
 export const answered = (a: Attempt) => a.result === "correct" || a.result === "missed";
 const missed = (a: Attempt) => a.own && a.result !== "correct";
 
+/** What to study once the question on screen is over, if the player missed it. */
+export function studyAfter(s: MatchState) {
+  const id = s.phase === "result" ? s.lastResult?.questionId : undefined;
+  const a = id && attempts([s]).find((x) => x.question.id === id && x.event.tossIndex === s.index && x.event.kind === s.current);
+  return a && missed(a) ? studyCard(a.question.id) : null;
+}
+
 /** The latest try at each question that was the player's own. */
 export function latest(list: Attempt[]) {
   const m = new Map<string, Attempt>();
@@ -108,8 +117,19 @@ export interface HistoryFilter {
   result?: keyof typeof RESULTS | "toreview" | "recovered";
 }
 
+const LIVE_MS = 10 * 60_000;
+/** Everything read to the player, but not a question being played right now: a count that drops would tell what it is about. */
+function seenBeforeNow(all: MatchState[], now: number) {
+  return seenIn(all.map((s) => {
+    const id = s.queue[s.index]?.[s.current === "bonus" ? 1 : 0], at = id && s.heard?.[id];
+    // One left long ago is not being played any more.
+    if (!at || ["result", "halftime", "finished"].includes(s.phase) || now - Date.parse(at) > LIVE_MS) return s;
+    return { ...s, events: s.events.filter((e) => e.qid !== id), heard: Object.fromEntries(Object.entries(s.heard!).filter(([q]) => q !== id)) };
+  }));
+}
+
 /** The questions behind a number, newest first; one match is listed in the order it was played. */
-export function history(all: MatchState[], f: HistoryFilter, tags: MissTags = {}) {
+export function history(all: MatchState[], f: HistoryFilter, tags: MissTags = {}, now = Date.now()) {
   const list = attempts(all);
   const base = f.result === "toreview" ? toReview(list) : f.result === "recovered" ? recovered(list) : f.result ? list.filter(RESULTS[f.result]) : list;
   const found = base.filter((a) =>
@@ -117,6 +137,7 @@ export function history(all: MatchState[], f: HistoryFilter, tags: MissTags = {}
     (!f.set || a.question.set === f.set) && (!f.kind || a.question.kind === f.kind) && (!f.day || localDay(a.event.at) === f.day) &&
     (!f.tag || (missed(a) && (tags[tagKey(a)] ?? "none") === f.tag)));
   if (!f.matchId) found.sort((a, b) => b.event.at.localeCompare(a.event.at));
+  const seen = seenBeforeNow(all, now), sets = new Map(all.map((s) => [s.id, s.config.sets ?? []]));
   const page = Math.max(1, Math.floor(f.page ?? 1)), pageSize = f.matchId ? 200 : 25;
   return {
     total: found.length, different: new Set(found.map((a) => a.question.id)).size, page, pageSize,
@@ -128,6 +149,7 @@ export function history(all: MatchState[], f: HistoryFilter, tags: MissTags = {}
         // null: the answer was not kept (older records and questions judged by a host); "": time ran out first.
         given: answered(a) ? (e.given ?? null) : null,
         correctAnswer: keyText(q), explanation: q.explanation, note: q.note, scorable: !q.skipScoring, tag: missed(a) ? (tags[tagKey(a)] ?? null) : null,
+        study: missed(a) ? studyCard(q.id) : null, sets: sets.get(a.matchId)!, newOnConcept: missed(a) ? newOnConcept(q.id, seen, sets.get(a.matchId)).length : 0,
       };
     }),
   };

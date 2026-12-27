@@ -11,6 +11,8 @@ import { apply, loadQuestion, RuleError, type Action } from "./engine";
 import { attempts, history, repeated, topicProgress } from "./attempts";
 import { momentsFor, stats } from "./stats";
 import { buildQueue, candidates, rng, seenIn, similarPlan } from "./select";
+import { newOnConcept, studyCard } from "./study";
+import concepts from "../../data/study-concepts.json";
 import { view } from "./view";
 import { perspective } from "./perspective";
 import { applyAction, clipsNeeded, createRoom, openingSettings, joinRoom, roomView, advance, type RoomState } from "../rooms/room";
@@ -1284,4 +1286,135 @@ test("a practice session knows its owner from anyone else and from a page that s
   assert.equal(whoAsks("abc-1", "Bearer abc-1"), "owner");
   for (const other of ["Bearer abc-2", "Bearer abc-", "Bearer abc-11", "Bearer ABC-1"]) assert.equal(whoAsks("abc-1", other), "other", other);
   for (const none of [undefined, "", "Bearer ", "abc-1", "Bearer a b"]) assert.equal(whoAsks("abc-1", none), "unknown", String(none));
+});
+
+const mapped = concepts.concepts.map((c) => ({ id: c.id, ids: [...c.tossups, ...c.bonuses].map((q) => q.id) }));
+const waves = mapped.find((c) => c.id === "wave-speed-equation")!, missedWave = byId.get("S14-R04-TU23")!;
+const unmapped = questions.find((q) => q.kind === "tossup" && !q.skipScoring && !studyCard(q.id))!;
+const bonusAlone = (q: Question, right: boolean) => {
+  const s = solo(tossup, "right");
+  Object.assign(s, { queue: [[null, q.id]], current: "bonus", phase: "bonus", bonusTeam: "A", events: [], heard: {}, lastResult: null, recognized: "A-C" });
+  act(s, answer(right ? "__correct__" : "__incorrect__"));
+  assert.equal(s.phase, "result");
+  return s;
+};
+
+test("every mapped question is a scored middle school Physics or Energy question with one concept and a lesson", () => {
+  const ids = mapped.flatMap((c) => c.ids);
+  assert.deepEqual([mapped.length, ids.length, new Set(ids).size], [10, 52, 52]);
+  for (const id of ids) {
+    const q = byId.get(id)!, card = studyCard(id)!;
+    assert.ok(q && !q.skipScoring && ["Physics", "Energy"].includes(q.subject), id);
+    assert.ok(card.name && card.focus && card.whereToLook && card.lesson.title && card.lesson.url.startsWith("https://"), id);
+  }
+  for (const h of concepts.heldOut) assert.equal(studyCard(h.questionId), null, `${h.questionId} was left out on purpose`);
+});
+
+test("a miss of one's own names the concept to study, on the answer screen and in review", () => {
+  const both = (s: MatchState) => [view(s).lastResult!.study?.id ?? null, history([s], {}).items[0]!.study?.id ?? null];
+  assert.deepEqual(both(solo(missedWave, "wrong")), [waves.id, waves.id]);
+  assert.deepEqual(both(solo(missedWave, "silent")), [waves.id, waves.id], "a solo no buzz");
+  assert.deepEqual(both(solo(missedWave, "right")), [null, null]);
+  assert.deepEqual(both(solo(unmapped, "wrong")), [null, null], "a question with no concept");
+  const bonus = byId.get("S11-R08-B21")!;
+  assert.deepEqual([both(bonusAlone(bonus, false)), both(bonusAlone(bonus, true))], [[waves.id, waves.id], [null, null]]);
+});
+
+test("nothing about the concept is sent while the question can still be answered", () => {
+  const s = match("custom");
+  s.queue = [[missedWave.id, null]];
+  const quiet = () => assert.ok(!JSON.stringify(view(s)).includes(waves.id) && !JSON.stringify(history([s], {})).includes(waves.id), s.phase);
+  quiet();
+  act(s, ...read);
+  quiet();
+  act(s, buzz("A-C"));
+  quiet();
+  act(s, answer("__no__")); // the other team may still answer
+  assert.notEqual(s.phase, "result");
+  quiet();
+  act(s, { type: "timeout" });
+  assert.equal(view(s).lastResult!.study?.id, waves.id, "now it is over, and the first answer was this player's miss");
+});
+
+test("a no buzz with a human teammate, or a miss by the other team, is not this player's to study", () => {
+  const team = match("custom");
+  team.queue = [[missedWave.id, null]];
+  team.seats = [...team.seats, { code: "A-1", team: "A", type: "human", name: "Cy" }];
+  act(team, ...read, { type: "timeout" });
+  assert.deepEqual([view(team).lastResult!.study, history([team], {}).items[0]!.study], [null, null]);
+  const other = match("custom");
+  other.queue = [[missedWave.id, null]];
+  act(other, ...read, buzz("B-C"), answer("__no__"), buzz("A-C"), answer(missedWave.answer));
+  assert.deepEqual([view(other).lastResult!.correct, view(other).lastResult!.study, history([other], {}).items[0]!.study], [true, null, null]);
+});
+
+test("room: the shared result names no concept, and each player's own review does", () => {
+  const room = createRoom("ABCDEF", person("host"), undefined, "m-host");
+  joinRoom(room, person("guest"), "m-guest");
+  const m = match("custom"), seats = { host: "A-C", guest: "B-C" };
+  m.queue = [[missedWave.id, null]];
+  act(m, ...read, buzz("A-C"), answer("__no__"), buzz("B-C"), answer(missedWave.answer));
+  assert.equal(view(m).lastResult!.study?.id, waves.id);
+  for (const id of ["host", "guest"]) assert.equal(roomView(room, m, id, 0).match!.lastResult!.study, null);
+  const own = (id: string) => history([perspective(m, seats, id).state], {}).items[0]!.study?.id ?? null;
+  assert.deepEqual([own("host"), own("guest")], [waves.id, null]);
+});
+
+test("the count of new questions does not hint at the question being read", () => {
+  const miss = solo(missedWave, "wrong"), next = byId.get("S11-R17-TU10")!, live = match("custom");
+  live.id = "live";
+  live.queue = [[next.id, null]];
+  const shown = (now: number, ...more: MatchState[]) => history([miss, live, ...more], { matchId: miss.id }, {}, now).items[0]!.newOnConcept;
+  const before = shown(1000);
+  assert.equal(before, waves.ids.length - 1);
+  act(live, { type: "start_reading" });
+  assert.equal(shown(2000), before, "while it is read");
+  act(live, { type: "reading_finished" }, buzz("A-C"), answer("__no__"));
+  assert.notEqual(live.phase, "result");
+  assert.equal(shown(2000), before, "while the other team may answer");
+  assert.equal(shown(2000, { ...match("custom"), id: "old", heard: { [next.id]: "1969-01-01T00:00:00.000Z" } }), before - 1, "heard in another session already");
+  assert.equal(shown(60 * 60_000), before - 1, "left an hour ago");
+  act(live, { type: "timeout" });
+  assert.equal(shown(2000), before - 1, "over");
+});
+
+test("a similar question is new, on the same concept, and from the sets of the session with the miss", () => {
+  const ask = (sets: number[] | undefined, seen: string[], count = 100) => {
+    const h = { ...none(), seen: new Set([missedWave.id, ...seen]) }, c: MatchConfig = { ...config, mode: "custom", sets, similarTo: { questionId: missedWave.id, concept: true } };
+    const ids = buildQueue(c, h, "x", count).map(([t, b]) => (t ?? b)!);
+    assert.equal(ids.length, Math.min(count, newOnConcept(missedWave.id, h.seen, sets).length));
+    return ids.sort();
+  };
+  const others = waves.ids.filter((id) => id !== missedWave.id).sort(), of = (...sets: number[]) => others.filter((id) => sets.includes(byId.get(id)!.set));
+  assert.deepEqual(ask(undefined, []), others);
+  assert.deepEqual(ask([], []), others);
+  assert.deepEqual([ask([11, 16], []), of(11, 16).length], [of(11, 16), 5]);
+  assert.deepEqual(ask([15], []), [], "no question on it in this set, and none is borrowed");
+  assert.deepEqual(ask(undefined, others.slice(1)), [others[0]]);
+  assert.deepEqual(ask(undefined, others), [], "never one heard before");
+  for (const seed of ["a", "b", "c", "d"]) {
+    const [pair] = buildQueue({ ...config, mode: "custom", similarTo: { questionId: missedWave.id, concept: true } }, none(), seed, 1);
+    assert.equal(byId.get(pair![0]!)!.kind, "tossup", "the same kind of question first");
+  }
+  assert.deepEqual(buildQueue({ ...config, mode: "custom", similarTo: { questionId: unmapped.id, concept: true } }, none(), "x", 1), []);
+});
+
+test("the card stays when no new question is left on its concept, and the count follows the session's sets", () => {
+  const s = solo(missedWave, "wrong"), row = (all: MatchState[]) => history(all, { matchId: s.id }).items[0]!;
+  assert.deepEqual([row([s]).sets, row([s]).newOnConcept], [[], waves.ids.length - 1]);
+  s.config.sets = [12, 14];
+  const inSets = waves.ids.filter((id) => id !== missedWave.id && [12, 14].includes(byId.get(id)!.set));
+  assert.deepEqual([row([s]).sets, row([s]).newOnConcept], [[12, 14], inSets.length]);
+  const later = match("custom");
+  later.id = "later";
+  later.heard = Object.fromEntries(inSets.map((id) => [id, "2027-01-01T00:00:00.000Z"]));
+  assert.deepEqual([row([s, later]).newOnConcept, row([s, later]).study!.id], [0, waves.id]);
+});
+
+test("a similar question leaves the first try and the review list of the missed one alone", () => {
+  const miss = solo(missedWave, "wrong"), next = solo(byId.get("S11-R17-TU10")!, "right");
+  next.config.similarTo = { questionId: missedWave.id, concept: true };
+  const pick = (all: MatchState[]) => { const { study, newOnConcept: _, ...rest } = history(all, { matchId: miss.id }).items[0]!; return { ...rest, study: study!.id }; };
+  assert.deepEqual(pick([miss, next]), pick([miss]));
+  assert.deepEqual([count([miss, next], { result: "toreview" }), count([miss, next], { result: "firstmissed" }), count([miss, next], { result: "firstright" })], [1, 1, 1]);
 });

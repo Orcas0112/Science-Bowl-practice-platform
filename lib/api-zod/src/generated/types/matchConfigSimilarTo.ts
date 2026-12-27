@@ -12,4 +12,6 @@
 export type MatchConfigSimilarTo = {
   questionId: string;
   heard?: boolean;
+  /** Only new questions on the very same concept, from the chosen sets */
+  concept?: boolean;
 };

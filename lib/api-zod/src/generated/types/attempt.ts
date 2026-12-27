@@ -9,6 +9,7 @@ import type { AttemptFormat } from './attemptFormat';
 import type { AttemptKind } from './attemptKind';
 import type { AttemptResult } from './attemptResult';
 import type { AttemptTag } from './attemptTag';
+import type { StudyConcept } from './studyConcept';
 
 export interface Attempt {
   matchId: string;
@@ -43,4 +44,9 @@ export interface Attempt {
   heardBefore: boolean;
   /** The official category on the question sheet */
   printedCategory: string;
+  study: StudyConcept | null;
+  /** The sets chosen for that session; empty means all */
+  sets: number[];
+  /** Questions on the same concept, from those sets, that the player has not heard */
+  newOnConcept: number;
 }

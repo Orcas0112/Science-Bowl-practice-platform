@@ -1,5 +1,5 @@
 {
- "status": "draft",
+ "status": "approved",
  "checkedOn": "2026-12-26",
  "reviews": [
   {
@@ -8,7 +8,11 @@
   },
   {
    "by": "Owner, with the review rules",
-   "result": "Same decisions per concept. Asked for shorter and easier lessons where one covers the same questions. Seven lessons were replaced after reading them. Kept: OpenStax for work (plain W = Fd and lifting a weight; The Physics Classroom page uses cosines) and the two EIA pages (the Energy Kids versions have the same text inside much longer pages). The Physics Classroom pages are free and need no login, but they show ads. No tested section link worked, so every link opens the top of the page."
+   "result": "Same decisions per concept. Asked for shorter and easier lessons where one covers the same questions. Seven lessons were replaced after reading them. Kept: OpenStax for work (plain W = Fd and lifting a weight; The Physics Classroom page uses cosines) and the two EIA pages (the Energy Kids versions have the same text inside much longer pages). The Physics Classroom pages are free and need no login, but they show ads. They stay, because they are the clearest pages."
+  },
+  {
+   "by": "Owner",
+   "result": "Approved all 10 concepts and lessons. Links open the top of the page, except for parallel circuits, which names its section. No book references."
   }
  ],
  "resources": [
@@ -64,7 +68,7 @@
    "id": "pc-parallel-circuits",
    "title": "Parallel Circuits",
    "publisher": "The Physics Classroom",
-   "url": "https://www.physicsclassroom.com/tutorial/Electric-Circuits/circuit-connections/parallel-circuits",
+   "url": "https://www.physicsclassroom.com/tutorial/Electric-Circuits/circuit-connections/parallel-circuits#Equivalent-Resistance",
    "level": "High school, plain language",
    "type": "web page with practice"
   },
@@ -319,7 +323,7 @@
    "name": "Nuclear fission splits atoms and nuclear fusion joins them",
    "focus": "Decide whether a heavy nucleus such as uranium is splitting, or light nuclei such as hydrogen (including deuterium and tritium) are joining.",
    "resourceId": "doe-fission-and-fusion",
-   "whereToLook": "The two short sections \"Fission\" (uranium splits, used in power plants) and \"Fusion\" (hydrogen atoms join, as in the Sun). The page does not name deuterium or tritium.",
+   "whereToLook": "The two short sections \"Fission\" (uranium splits, used in power plants) and \"Fusion\" (hydrogen atoms join, as in the Sun).",
    "tossups": [
     {
      "id": "S11-R02-TU01"

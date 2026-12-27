@@ -6,6 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { ResultKind } from './resultKind';
+import type { StudyConcept } from './studyConcept';
 
 export interface Result {
   questionId: string;
@@ -27,4 +28,5 @@ export interface Result {
   note: string | null;
   /** Someone answered this question */
   tried: boolean;
+  study: StudyConcept | null;
 }

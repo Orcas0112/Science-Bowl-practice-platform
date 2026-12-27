@@ -28,6 +28,7 @@ import { playBuzzer, unlockBuzzers } from "@/lib/buzzers";
 import { DailyResult } from "@/components/daily-result";
 import { Unlocks } from "@/components/rewards";
 import { MatchReview, QuestionReplay } from "@/components/question-review";
+import { StudyCard } from "@/components/study-card";
 import { outOf, resultTitle } from "@/lib/result";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
@@ -458,8 +459,8 @@ export default function ArenaPage() {
       const s = stateRef.current;
       if (!s) return;
       const between = s.phase === "result" || s.phase === "halftime";
-      // Between questions, a focused button keeps its own Space. It keeps Enter only where the buttons are about the result.
-      if (between && t?.tagName === "BUTTON" && (e.key !== "Enter" || t.closest('[role="dialog"], [data-testid="panel-result"]'))) return;
+      // Between questions, a focused button or link keeps its own Space. It keeps Enter only where the buttons are about the result.
+      if (between && (t?.tagName === "BUTTON" || t?.tagName === "A") && (e.key !== "Enter" || t.closest('[role="dialog"], [data-testid="panel-result"]'))) return;
       if (e.key === "Enter" && between) {
         e.preventDefault();
         handlersRef.current.next();
@@ -819,6 +820,7 @@ export default function ArenaPage() {
                   {s.lastResult.explanation && <p className="text-muted-foreground leading-relaxed">{s.lastResult.explanation}</p>}
                   {s.lastResult.note && <p className="text-xs border-l-2 pl-2 text-muted-foreground">{s.lastResult.note}</p>}
                   <QuestionReplay key={s.lastResult.questionId} questionId={s.lastResult.questionId} shown={!voiceOnly} />
+                  {s.lastResult.study && <StudyCard study={s.lastResult.study} />}
                   <Unlocks list={s.newAchievements} />
                   <div className="flex justify-end">
                     <Btn data-testid="button-next" onClick={next} className="h-10 px-5">
@@ -1149,7 +1151,8 @@ function Finished({ s }: { s: MatchState }) {
       </div>
       {!alone && <div className="mb-8"><MatchReview matchId={s.id} /></div>}
       <div className="flex gap-2">
-        {!daily && (
+        {/* Its concept may have no new question left. The review above offers one while there is. */}
+        {!daily && !s.config.similarTo?.concept && (
           <Btn data-testid="button-rematch" disabled={pending} onClick={() => launch(s.config)} className="h-10 px-5">
             {alone ? "Play again" : "Rematch"}
           </Btn>

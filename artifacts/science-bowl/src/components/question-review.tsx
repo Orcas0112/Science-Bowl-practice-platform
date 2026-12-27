@@ -3,6 +3,7 @@ import { Check, ChevronDown, Eye, EyeOff, Minus, Volume2, VolumeX, X } from "luc
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getListAttemptsQueryKey, useListAttempts, useTagMiss, type Attempt, type MissTagInputTag, type SimilarPlan } from "@workspace/api-client-react";
 import { Btn, Chip, ErrorRow } from "@/components/kit";
+import { StudyCard } from "@/components/study-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { heardOffer } from "@/lib/left";
 import { usePlayer } from "@/lib/player";
@@ -132,7 +133,7 @@ function Similar({ questionId, topic }: { questionId: string; topic: string }) {
 function AttemptRow({ a, n }: { a: Attempt; n?: number }) {
   const [open, setOpen] = useState(false);
   const { playerId } = usePlayer();
-  const { review, pending } = usePractice();
+  const { review, onConcept, pending } = usePractice();
   const qc = useQueryClient();
   const tagMiss = useTagMiss();
   const [tag, setTag] = useState(a.tag);
@@ -188,6 +189,11 @@ function AttemptRow({ a, n }: { a: Attempt; n?: number }) {
           {a.explanation && <p className="text-muted-foreground leading-relaxed max-w-[75ch]">{a.explanation}</p>}
           {a.note && <p className="text-xs border-l-2 pl-2 text-muted-foreground">{a.note}</p>}
           <QuestionReplay questionId={a.questionId} />
+          {a.study && (
+            <StudyCard study={a.study}>
+              {a.newOnConcept > 0 && <Btn variant="line" disabled={pending} data-testid="button-try-similar" onClick={() => onConcept(a.questionId, a.sets)}>Try a similar question</Btn>}
+            </StudyCard>
+          )}
           {isMiss(a) && (
             <div className="grid gap-1.5" role="group" aria-label="Why did you miss it?">
               <div className="text-xs text-muted-foreground">Why did you miss it? (optional)</div>

@@ -1,4 +1,5 @@
 import { byId, inSubject, questions } from "./bank";
+import { newOnConcept } from "./study";
 import type { MatchConfig, MatchState, Question } from "./types";
 
 export function rng(seed: string): () => number {
@@ -32,8 +33,9 @@ const wantsPairs = (mode: string) => isOfficial(mode) || mode === "solo" || mode
 type Pair = [string | null, string | null];
 
 /** Questions like one the player has just had: from its subtopic, and from the rest of its topic. */
-function alike(to: NonNullable<MatchConfig["similarTo"]>, history: History) {
+function alike(to: NonNullable<MatchConfig["similarTo"]>, history: History, sets?: number[]) {
   const from = byId.get(to.questionId);
+  if (to.concept) return { from, close: newOnConcept(to.questionId, history.seen, sets), rest: [], heard: 0 };
   const near = from ? questions.filter((q) => q.id !== from.id && !q.skipScoring && q.subject === from.subject && q.topic === from.topic) : [];
   const own = near.filter((q) => history.seen.has(q.id) === !!to.heard);
   const close = own.filter((q) => q.subtopic === from!.subtopic);
@@ -42,7 +44,7 @@ function alike(to: NonNullable<MatchConfig["similarTo"]>, history: History) {
 /** What a practice on similar questions would be made of, to tell the player before it starts. */
 export function similarPlan(config: MatchConfig, history: History, count: number) {
   if (config.mode !== "custom" || !config.similarTo) return null;
-  const { from, close, rest, heard } = alike(config.similarTo, history);
+  const { from, close, rest, heard } = alike(config.similarTo, history, config.sets);
   if (!from) return null;
   const onSubtopic = Math.min(count, close.length);
   return { subtopic: from.subtopic, topic: from.topic, onSubtopic, onTopic: Math.min(count - onSubtopic, rest.length), heard };
@@ -59,7 +61,7 @@ export function candidates(config: MatchConfig, history: History) {
     return { c, daily, primary, status, pool, bonuses: [] as Question[], chosen: true };
   }
   if (c.mode === "custom" && c.similarTo) {
-    const { close, rest } = alike(c.similarTo, history);
+    const { close, rest } = alike(c.similarTo, history, c.sets);
     return { c, daily, primary, status, pool: [...close, ...rest], bonuses: [] as Question[], chosen: true };
   }
   const fits = (q: Question) =>
@@ -88,7 +90,7 @@ export function buildQueue(config: MatchConfig, history: History, seed: string, 
     if (c.similarTo) {
       // The closest first, and of those the same kind of question first.
       const from = byId.get(c.similarTo.questionId)!;
-      const far = (q: Question) => Number(q.subtopic !== from.subtopic) * 2 + Number(q.kind !== from.kind);
+      const far = (q: Question) => Number(!c.similarTo!.concept && q.subtopic !== from.subtopic) * 2 + Number(q.kind !== from.kind);
       picked = shuffle(picked.sort((a, b) => far(a) - far(b)).slice(0, count), random);
     }
     return picked.slice(0, count).map((q): Pair => (q.kind === "bonus" ? [null, q.id] : [q.id, null]));
