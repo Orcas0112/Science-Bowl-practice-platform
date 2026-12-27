@@ -9,11 +9,14 @@ const concepts = raw.concepts.map((c): Concept => ({
   id: c.id, name: c.name, focus: c.focus, whereToLook: c.whereToLook, lesson: lessons.get(c.resourceId)!,
   questions: [...c.tossups, ...c.bonuses].map((q) => byId.get(q.id)).filter((q): q is Question => !!q && !q.skipScoring),
 }));
+/** The reminders on the scientific skill cards. Those on the older cards were written for the reviewers, not for players, so they are not sent. */
+const tips = new Map(raw.concepts.flatMap((c) => "skill" in c ? [...c.tossups, ...c.bonuses].flatMap((q) => "extraStep" in q && q.extraStep ? [[q.id, q.extraStep] as const] : []) : []));
 const conceptOf = new Map(concepts.flatMap((c) => c.questions.map((q) => [q.id, c] as const)));
 
 /** What to read about the one concept a question tests, or null when it has none. It names the answer's idea, so only for a question that is over. */
 export function studyCard(questionId: string) {
-  return conceptCard(conceptOf.get(questionId)?.id);
+  const card = conceptCard(conceptOf.get(questionId)?.id), tip = tips.get(questionId);
+  return card && tip ? { ...card, tip } : card;
 }
 /** The card itself, for reading without a question. */
 export function conceptCard(id: string | undefined) {

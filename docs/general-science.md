@@ -6,7 +6,7 @@ Some questions, whatever their subject, need a general science skill: changing u
 
 `artifacts/api-server/data/skills.json` holds the 10 skills and the tags of 239 questions. The first number of a question is its **main skill**, the only one that is ever counted. A second number only helps to find the question in the Question Bank. Nothing else about a question changes: its ID, subject, topic, printed category, wording and answer stay as they are.
 
-The study cards on these skills are in `study-concepts.json`, with a `skill` number. `docs/study-concepts.md` lists them for review.
+The study cards on these skills are in `study-concepts.json`, with a `skill` number. `docs/study-concepts.md` lists them for review. After a miss, a card with a `skill` also shows the `extraStep` of that question, as "For this question". On the older cards an `extraStep` is only a note for reviewers and is never sent to players.
 
 ## The rules
 
