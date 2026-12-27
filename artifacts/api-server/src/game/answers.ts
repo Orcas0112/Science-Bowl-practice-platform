@@ -153,13 +153,13 @@ function distance(a: string, b: string): number {
   return prev[b.length];
 }
 
-/** Deterministic evaluation. "review" means a human must rule. */
 /** No spaces, except between two digits: "11/3" is not "1 1/3". A times sign before pi says nothing more. */
 const tight = (s: string) => normalize(`~${s}`).slice(1).replace(/(?<!\d)\s+|\s+(?!\d)/g, "").replace(/(\d)[*×·x]pi\b/g, "$1pi");
 
 /** "(8, -3)", "8, -3" and "x = 8, y = -3" as "8,-3". Null when it is not a pair of numbers. */
 function point(s: string): string | null {
-  const m = s.trim().match(/^\(?\s*(?:x\s*=\s*)?([^,()=]+?)\s*(?:,\s*(?:and\s+)?|\s+and\s+)(?:y\s*=\s*)?([^,()=]+?)\s*\)?$/i);
+  const text = s.replace(/\s+/g, " ").trim();
+  const m = text.length <= 80 && text.match(/^\(? ?(?:x ?= ?)?([^,()=]+?) ?(?:, ?(?:and )?| and )(?:y ?= ?)?([^,()=]+?) ?\)?$/i);
   const x = m && readNumber(m[1]!), y = m && readNumber(m[2]!);
   return x && y ? `${x},${y}` : null;
 }
@@ -176,6 +176,9 @@ function numberAnswer(q: Question, given: string, keys: string[], spoken: boolea
   if (numbers.length && read !== null) {
     if (numbers.includes(read)) return "correct";
     // The same number with a percent sign nobody asked for goes to a judge. So does another form of it, such as 2/4 for 1/2.
+    // So does a fraction rounded to two or more decimals, such as 2.67 for 2 2/3.
+    const places = read.match(/\.(\d{2,})$/)?.[1]!.length;
+    if (places && numbers.some((k) => k.includes("/") && numberValue(k).toFixed(places) === read)) return "review";
     return numbers.includes(read.replace("%", "")) || numbers.some((k) => Math.abs(numberValue(k) - numberValue(read)) < 1e-9 || (asksPercent && Math.abs(numberValue(k) / 100 - numberValue(read)) < 1e-9)) ? "review" : "incorrect";
   }
   // "49 pi", "h+18", "y=4x+5", and "7.5 x 10^-14 seconds"
@@ -183,9 +186,10 @@ function numberAnswer(q: Question, given: string, keys: string[], spoken: boolea
     const spelled = bare.replace(/^(.+?)\s+(?=pi$|π$)/i, (whole, n: string) => readNumber(n) ?? whole);
     if (keys.some((k) => /[-+=/()π−–]/.test(k) && tight(k) === tight(spelled))) return "correct";
   }
-  return bare !== given ? evaluate(q, bare, spoken) : null;
+  return bare !== given && evaluate(q, bare, spoken) === "correct" ? "correct" : null;
 }
 
+/** Deterministic evaluation. "review" means a human must rule. */
 export function evaluate(q: Question, given: string, spoken = false): Verdict {
   const disputed = Boolean(q.validatedAnswer);
   const key = acceptedAnswers(q.validatedAnswer ?? q.answer);

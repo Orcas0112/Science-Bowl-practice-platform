@@ -1538,7 +1538,12 @@ test("numbers count in words, with spaces around a slash, and as a pair without 
   ]);
   assert.equal(evaluate(byId.get("S11-R01-B17")!, "seven hundred twenty nine", true), "correct");
   assert.notEqual(evaluate(byId.get("S11-R11-TU16")!, "-3, 8"), "correct");
-  for (const [text, number] of [["twenty-five hundredths", "25/100"], ["two and two thirds", "2 2/3"], ["fifteen hundred", "1500"], ["12½%", "12 1/2%"], ["1,500", "1500"], ["seven twenty-nine", null], ["20 5", null], ["twenty fifth", null], ["one and two", null], ["5-3/5", null], ["1,2", null]])
+  for (const [id, given] of [["S12-R08-B04", "one thousand fifteen"], ["S12-R10-B06", "one thousand eleven"], ["S11-R10-B01", "three thousand forty-six"], ["S14-R17-TU15", "four hundred twenty-six"]])
+    for (const spoken of [false, true]) assert.notEqual(evaluate(byId.get(id!)!, given!, spoken), "correct", "a power or base is not part of the number");
+  const start = performance.now();
+  evaluate(byId.get("S15-R10-B04")!, `(1${" ".repeat(98)}and${" ".repeat(96)}=`);
+  assert.ok(performance.now() - start < 100, "a long answer is read quickly");
+  for (const [text, number] of [["twenty-five hundredths", "25/100"], ["two and two thirds", "2 2/3"], ["fifteen hundred", "1500"], ["12½%", "12 1/2%"], ["1,500", "1500"], ["seven twenty-nine", null], ["20 5", null], ["twenty fifth", null], ["twenty and five", null], ["seven hundred and two", "702"], ["two thousand and five", "2005"], ["one and two", null], ["5-3/5", null], ["1,2", null]])
     assert.equal(readNumber(text!), number, text!);
 });
 
@@ -1552,6 +1557,8 @@ test("a unit counts only when it is the one the question asks for", () => {
     ["S13-R03-B21", "10sqrt(3) meters per second", "correct"], ["S13-R08-B11", "7.5 x 10^-14 seconds", "correct"],
     // 8% is a probability, so 8 alone is another number. 156 answers "by what percent".
     ["S12-R06-B21", "8 percent", "correct"], ["S12-R06-B21", "8", "incorrect"], ["S12-R12-TU14", "156", "correct"], ["S12-R12-TU14", "156 percent", "correct"], ["S12-R12-TU14", "1.56", "review"], ["S15-R05-B15", "40", "correct"],
+    ["S12-R12-TU14", "about 156%", "review"], ["S12-R03-TU19", "$8.10 total", "review"], ["S12-R10-B06", "11 meters", "review"], ["S14-R12-B20", "7 kelvins", "review"],
+    ["S13-R01-TU16", "6 mV", "correct"], ["S13-R01-TU16", "6 MV", "review"], ["S16-R01-B17", "2.67", "review"], ["S16-R01-B17", "2.68", "incorrect"],
     ["S11-R13-TU10", "60%", "correct"], ["S11-R08-TU21", "1 mile east", "correct"], ["S11-R08-TU21", "1 mile", "review"],
   ]);
 });

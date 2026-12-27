@@ -11,7 +11,8 @@ function whole(text: string): string | null {
   if (/^\d+$/.test(text)) return text;
   if (/^\d{1,3}(,\d{3})+$/.test(text)) return text.replace(/,/g, "");
   let total = 0, group = 0, last = Infinity, scale = Infinity, used = false;
-  for (const word of text.replace(/^an? (?=hundred|thousand|million|billion)/, "one ").split(/ and (?=\S)|[ -]/)) {
+  for (const word of text.replace(/^an? (?=hundred|thousand|million|billion)/, "one ").replace(/ and (?=\S)/g, " & ").split(/[ -]/)) {
+    if (word === "&" && last >= 100 && last !== Infinity) continue; // "seven hundred and two", not "twenty and five"
     const digits = /^\d{1,3}$/.test(word) ? Number(word) : -1, one = ONES.indexOf(word), ten = (TENS.indexOf(word) + 2) * 10;
     const value = digits >= 0 ? digits : one >= 0 ? one : ten >= 20 ? ten : -1;
     if (value >= 0) {
@@ -54,6 +55,7 @@ function unsigned(text: string): string | null {
 
 /** The number in digits: "729", "-64", "3/10", "0.18", "3 1/2", "8%". Never works anything out. Null when the text is more, or less, than one number. */
 export function readNumber(raw: string): string | null {
+  if (/[⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉]/.test(raw)) return null; // 10¹⁵ is not 1015
   let text = raw.replace(/(\d)? ?([½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])/g, (_m, digit: string | undefined, sign: string) => `${digit ? `${digit} ` : ""}${SIGNS[sign]}`)
     .normalize("NFKC").toLowerCase().replace(/[−–—]/g, "-").replace(/\s+/g, " ").trim().replace(/[.!?]+$/, "");
   const percent = /(?: ?%| ?per ?cent)$/.test(text);

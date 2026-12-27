@@ -39,6 +39,7 @@ export function askedUnits(speech: string): Set<string> {
   const sentences = speech.replace(/\s*\[[^\]]*\]/g, "").replace(/\s+/g, " ").replace(/- (?=[a-z])/g, "-").split(/(?<=[.?!]) (?=[A-Z])/);
   const asking = sentences.filter((s, i) => i === sentences.length - 1 || /\?$/.test(s)).join(" ");
   const found = new Set<string>();
+  if (/\bpower of (10|ten)\b|\braised to what power\b/i.test(asking)) return found; // the answer is the power, not a quantity
   const start = /(?<!measured )\b(?:in|how many(?: additional)?|number of|(?:nearest|significant figures? (?:and )?in)(?: whole)?(?: (?:tenth|hundredth) of an?)?(?: \d+| hundred)?|what|as an?)\s+/gi;
   for (const m of asking.matchAll(start)) {
     const words = asking.slice(m.index + m[0].length).split(/[,?;:]|\.(?= |$)/)[0]!.split(" ").slice(0, 7);
@@ -65,6 +66,7 @@ export function withoutUnit(speech: string, given: string): string | null {
   }
   for (let i = 1; i < text.length; i++) {
     if (!/[\s\d)π½¼¾⅓⅔]/.test(text[i - 1]!) || !/[a-z%°¢Ω]/i.test(text[i]!)) continue;
+    if (/^M(V|W|J|Pa|Hz)\b/.test(text.slice(i))) continue; // mega, not milli
     const unit = unitName(text.slice(i), ANY);
     if (unit && (asked.has(unit) || (unit === "degree" && (asked.has("celsius") || asked.has("fahrenheit"))))) return text.slice(0, i).trim() || null;
   }
