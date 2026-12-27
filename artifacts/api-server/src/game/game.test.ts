@@ -2049,3 +2049,12 @@ test("the ruling screen gives the words of the chosen letter, and nobody else se
   assert.equal(withChoice(byId.get("S13-R03-B13")!, "x"), "x");
   for (const q of questions.filter((q) => q.format === "mc")) for (const letter of "WXYZ") assert.match(withChoice(q, letter), new RegExp(`^${letter}\\) [^\\n[\\]]+$`), q.id);
 });
+
+test("no lesson is on a site that hides its pages behind a browser check", () => {
+  for (const r of concepts.resources) assert.doesNotMatch(r.url, /\banl\.gov\b/, r.id);
+  const card = concepts.concepts.find((c) => c.id === "lithium-ion-materials")!;
+  const lesson = concepts.resources.find((r) => r.id === card.resourceId)!;
+  assert.match(lesson.url, /^https:\/\/www\.cei\.washington\.edu\//);
+  for (const word of ["graphite", "anode", "cobalt", "cathode", "expensive"]) assert.ok(card.focus.includes(word), word);
+  assert.deepEqual([...card.tossups, ...card.bonuses].map((x) => x.id), ["S12-R10-TU07", "S15-R08-TU14", "S15-R06-B06"]);
+});
