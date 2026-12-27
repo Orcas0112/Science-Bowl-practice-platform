@@ -8,7 +8,7 @@ export interface OtherAnswer { answer: string; also?: string[]; reason: string; 
 const US_POWER = "https://www.eia.gov/energyexplained/electricity/electricity-in-the-us.php";
 
 const ALL_THREE = ["all", "all 3", "all three", "all of them", "all of these", "all of the above", "all three of them", "all three statements", "all of the statements", "1-3", "1 to 3", "1 through 3", "everything"];
-const NONE = ["none are true", "none are", "none is true", "none of those", "none of the three", "none of the statements", "none of these statements", "none of the terms", "none of these terms", "neither", "not any"];
+const NONE = ["none are true", "none are", "none is true", "none of them are true", "none are correct", "0", "zero", "nothing", "none of the following", "none apply", "none of those", "none of the three", "none of the statements", "none of these statements", "none of the terms", "none of these terms", "neither", "not any"];
 
 export const OTHER_ANSWERS: Record<string, OtherAnswer[]> = {
   "S11-R01-TU14": [{ answer: "X) Hydroelectric", also: ["hydro", "hydropower", "hydro power", "hydroelectricity", "hydroelectric power", "hydroelectric energy"], reason: "This has changed since the question was written. In 2023, hydropower made about 10% of the renewable energy used in the United States and solar about 11%.", source: "https://www.eia.gov/energyexplained/renewable-sources/" }],
