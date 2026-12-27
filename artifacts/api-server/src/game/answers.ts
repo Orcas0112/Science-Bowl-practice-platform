@@ -191,7 +191,7 @@ export function evaluate(q: Question, given: string, spoken = false): Verdict {
   if (named === "right" && (asNumbers === null || !nameKeys.some((k) => k.join() === asNumbers))) return asNumbers === null ? "correct" : "review";
   if (named === "unclear" && asNumbers === null) return "review";
   // A microphone can hear "irrational" as "rational", so wrong names go on to the judge as before.
-  if (named === "wrong" && asNumbers === null && !spoken && !q.caution) return "incorrect";
+  if (named === "wrong" && asNumbers === null && !spoken && !q.caution && !disputed) return "incorrect";
   if (picked) {
     // "1-3" can also mean 1 to 3, unless it is part of a chain such as "1-3-4".
     if (!ordered && g.includes("-") && !/^\d(\s*-\s*\d){2,}$/.test(g)) {

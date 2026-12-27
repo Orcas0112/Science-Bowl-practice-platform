@@ -1448,9 +1448,14 @@ test("naming the printed items counts the same as giving their numbers", () => {
     ["S14-R16-B17", "A", "correct"], ["S14-R16-B17", "AB", "incorrect"], ["S14-R16-B17", "A and AB", "incorrect"],
     ["S12-R08-B18", "the Sun, Sirius, Proxima Centauri", "correct"], ["S12-R08-B18", "the Sun, Sirius", "incorrect"], ["S12-R08-B18", "all", "correct"],
     ["S11-R13-B15", "Cl-, Na+, Mg²⁺", "correct"], ["S11-R13-B15", "Na+, Cl-, Mg²⁺", "incorrect"],
+    // The right order written from the other end, a remark in brackets, a misspelling, wrong numbers, slashes
+    ["S11-R14-B12", "Industrial > Transportation > Residential > Commercial", "review"], ["S11-R14-B12", "Commercial, Residential, Transportation, Industrial", "correct"],
+    ["S11-R14-B12", "Industrial, Transportation, Residential, Commercial", "incorrect"],
+    ["S12-R12-B06", "Gabbo and basalt are chemically equivalent", "review"], ["S13-R07-B01", "1) Mars 2) Neptune 3) Jupiter", "review"], ["S12-R10-TU22", "Vitamin A/Vitamin D", "correct"],
     ["S12-R04-B16", "738 and 504", "correct"], ["S12-R04-B16", "504 and 469", "incorrect"],
   ]);
   assert.equal(evaluate(byId.get("S13-R06-B14")!, "methane ethane propane butane", true), "correct");
+  for (const g of ["[not] Mars", "Mars [no, Jupiter]", "not Mars"]) assert.notEqual(evaluate(byId.get("S12-R03-B09")!, g), "correct", g);
   assert.equal(evaluate(byId.get("S11-R01-TU17")!, "rational and real", true), "review", "a microphone may have lost the first letters");
 });
 
