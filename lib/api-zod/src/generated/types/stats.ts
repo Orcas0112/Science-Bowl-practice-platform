@@ -9,6 +9,7 @@ import type { Accuracy } from './accuracy';
 import type { FirstChances } from './firstChances';
 import type { MatchSummary } from './matchSummary';
 import type { Moment } from './moment';
+import type { SkillProgress } from './skillProgress';
 import type { SubjectProgress } from './subjectProgress';
 import type { TopicProgress } from './topicProgress';
 
@@ -38,4 +39,5 @@ export interface Stats {
   firstChances: FirstChances;
   subjects: SubjectProgress[];
   unfinished: MatchSummary | null;
+  skills: SkillProgress[];
 }

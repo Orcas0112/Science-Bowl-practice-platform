@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { useLocation } from "wouter";
+import { ChevronDown } from "lucide-react";
+import { Link, useLocation } from "wouter";
 import { getGetTeamSummaryQueryKey, useCreateRoom, useGetTeamSummary, isRefusal, type TeammateNumbers, type TeamSubjectCount, type TeamSuggestion, type TeamSummary } from "@workspace/api-client-react";
 import { Btn, Empty, ErrorRow, Panel } from "@/components/kit";
 import { MoreQuestions } from "@/components/question-review";
+import { SkillPractice } from "@/components/skill-practice";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePlayer } from "@/lib/player";
 import { ago, lastPracticed } from "@/lib/ago";
@@ -143,6 +145,45 @@ function NoBuzz({ s }: { s: TeamSummary }) {
   );
 }
 
+/** Closed until somebody asks for it. Like the topics, it says how many players and never who. */
+function Skills({ s }: { s: TeamSummary }) {
+  const [open, setOpen] = useState(false);
+  const weak = s.skills.filter((x) => x.players).sort((a, b) => b.players - a.players), never = s.skills.filter((x) => !x.tried);
+  return (
+    <section className="border bg-card" data-testid="panel-team-skills">
+      <h2>
+        <button type="button" aria-expanded={open} aria-controls="team-skills" onClick={() => setOpen(!open)} className="w-full text-left px-4 py-2.5 flex items-center gap-3 hover:bg-muted" data-testid="button-team-skills">
+          <span className="flex-1 min-w-0">
+            <span className="block label-caps !text-foreground">Scientific skills</span>
+            <span className="block font-sans text-sm font-normal text-muted-foreground">{weak.length ? `Shared weak skills: ${weak.length}` : "Skills that questions in every subject need"}</span>
+          </span>
+          <ChevronDown className={`w-4 h-4 shrink-0 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
+        </button>
+      </h2>
+      <div id="team-skills" hidden={!open} className="border-t">
+        {open && (
+          <>
+            {weak.length ? (
+              <ul>
+                {weak.map((x) => (
+                  <li key={x.skill} className="px-4 py-3 border-b last:border-b-0 text-sm flex flex-wrap items-center gap-3" data-testid={`weak-skill-${x.skill}`}>
+                    <span className="flex-1 min-w-[200px]"><span className="font-medium block">{x.name}</span>Weak for {x.players} of {s.members.length} players.</span>
+                    <SkillPractice skill={x.skill} name={x.name} />
+                  </li>
+                ))}
+              </ul>
+            ) : <Empty title="No shared weak skill so far.">A skill shows here when at least 2 players find it weak.</Empty>}
+            {never.length > 0 && <p className="px-4 py-3 border-t text-sm" data-testid="team-skills-never"><span className="font-medium">Nobody has practiced yet:</span> {never.map((x) => x.name).join("; ")}.</p>}
+            <p className="px-4 py-3 border-t text-xs text-muted-foreground">
+              To plan a group practice, pick one skill, read its <Link href="/skills" className="underline underline-offset-4">study cards</Link> together, then each practice it on your own device. Weak means under 60% right on the first chance, after at least 5 different questions. {s.members.length === 2 ? "In a team of two, a skill here is weak for both of you." : "The page does not name the players, but in a small team you can sometimes work it out."}
+            </p>
+          </>
+        )}
+      </div>
+    </section>
+  );
+}
+
 export const InviteFirst = () => (
   <Panel title="Practice together next">
     <Empty title="Invite your teammates first.">When a second player joins with the team code, this page shows what to practice together.</Empty>
@@ -188,6 +229,7 @@ export function TeamNumbers({ members, onGone }: { members: string; onGone: () =
       </Panel>
       <NoBuzz s={s} />
       <Shared s={s} />
+      <Skills s={s} />
       <WhoPracticed s={s} />
     </>
   );

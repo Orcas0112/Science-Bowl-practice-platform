@@ -45,4 +45,11 @@ export interface MatchConfig {
   questionIds?: string[];
   /** Custom mode only: questions like this one, new ones unless heard is set */
   similarTo?: MatchConfigSimilarTo;
+  /**
+     * Custom, toss-up and bonus practice only: questions whose main scientific skill is one of these, from every subject. Takes the place of subjects and topics.
+     * @maxItems 20
+     * @items.minimum 1
+     * @items.maximum 99
+     */
+  skills?: number[];
 }

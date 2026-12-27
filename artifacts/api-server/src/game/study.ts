@@ -13,7 +13,11 @@ const conceptOf = new Map(concepts.flatMap((c) => c.questions.map((q) => [q.id, 
 
 /** What to read about the one concept a question tests, or null when it has none. It names the answer's idea, so only for a question that is over. */
 export function studyCard(questionId: string) {
-  const c = conceptOf.get(questionId);
+  return conceptCard(conceptOf.get(questionId)?.id);
+}
+/** The card itself, for reading without a question. */
+export function conceptCard(id: string | undefined) {
+  const c = concepts.find((x) => x.id === id);
   return c ? { id: c.id, name: c.name, focus: c.focus, whereToLook: c.whereToLook, lesson: c.lesson } : null;
 }
 

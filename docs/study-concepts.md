@@ -3,7 +3,7 @@
 Status: approved. The app reads the same file. Lessons opened and read on 2026-12-27.
 This page is made from `artifacts/api-server/data/study-concepts.json` by `node scripts/study-concepts-review.mjs`. Change the JSON file, not this page.
 
-171 concepts, 166 lessons, 752 questions (378 toss-ups and 374 bonuses).
+188 concepts, 183 lessons, 820 questions (419 toss-ups and 401 bonuses).
 
 ## Reviews so far
 
@@ -19,6 +19,9 @@ This page is made from `artifacts/api-server/data/study-concepts.json` by `node 
 - **AGY, on Chemistry:** One review of the 73 concepts in the draft: agreed with 60, asked for small changes to 13 and removed none. It could not open the 51 LibreTexts lessons, so for those it judged the questions and the sentences only.
 - **GPT, on Chemistry:** One review. It opened every lesson. Asked to remove hybrid orbitals and making ammonia, to replace three lessons, to drop a few questions, to add three concepts, and for clearer focus sentences. All done here, except that molecule shapes keeps its lesson and points to its summary table, as AGY asked. It also suggested new wording or answers for some official questions; those stay as printed, and the doubtful ones have no card.
 - **Owner:** Chose to add the 74 Chemistry concepts after these reviews, and 11 Chemistry questions to cards already in the app.
+- **AGY, on General Science:** One review of the 17 cards for scientific skills. It opened every lesson, kept every card and asked for changes to 6. Done here, except that Ptolemy stays out of the astronomers sentence because the lesson does not name him, and the end of smallpox is a reminder on its question because the lesson does not cover it.
+- **GPT, on General Science:** Sent four reminders for the questions on evidence and conclusions. All added.
+- **Owner:** Chose to add the 17 General Science cards after these reviews, and 3 questions to cards already in the app.
 
 ## Rules agreed for this and later batches
 
@@ -28,6 +31,7 @@ This page is made from `artifacts/api-server/data/study-concepts.json` by `node 
 - Extra-step questions stay. Loose matches stay out. A concept is never widened to get more questions.
 - A concept with no unseen question left still shows its card, and only hides "Try 1 new question on this concept".
 - Later batches go one subject at a time, and start with concepts that have 3 or more questions. One-off fact questions get no card.
+- A card for a scientific skill may have one question or none, because the Scientific skills page shows it without a question.
 
 ## What to check
 
@@ -103,7 +107,7 @@ Please answer per concept: agree, change (say what), or remove.
 | A barometer measures air pressure | [Pressure in a Fluid](https://www.physicsclassroom.com/tutorial/fluids/pressure/pressure-in-a-fluid) (The Physics Classroom) | S12-R12-TU08, S13-R02-TU06, S14-R08-TU15 | S15-R08-B12 |
 | Pressure, volume and temperature of a gas | [Combined Gas Law](https://www.physicsclassroom.com/tutorial/gases-and-gas-laws/gas-laws/combined-gas-law) (The Physics Classroom) | none | S11-R17-B17, S12-R07-B15, S16-R07-B05, S15-R10-B05 |
 | Adiabatic and isobaric processes | [15.2 The First Law of Thermodynamics and Some Simple Processes](https://openstax.org/books/college-physics-2e/pages/15-2-the-first-law-of-thermodynamics-and-some-simple-processes) (OpenStax College Physics 2e) | S15-R10-TU15, S14-R06-TU07 | S11-R01-B12, S11-R05-B17 |
-| Change between Celsius and Fahrenheit | [11.1 Temperature and Thermal Energy](https://openstax.org/books/physics/pages/11-1-temperature-and-thermal-energy) (OpenStax Physics) | none | S12-R09-B22, S13-R05-B15, S14-R08-B15, S14-R16-B23 |
+| Change between Celsius and Fahrenheit | [11.1 Temperature and Thermal Energy](https://openstax.org/books/physics/pages/11-1-temperature-and-thermal-energy) (OpenStax Physics) | none | S12-R09-B22, S13-R05-B15, S14-R08-B15, S14-R16-B23, S12-R08-B08, S14-R04-B03 |
 | The seven SI base units | [SI Units](https://www.nist.gov/pml/owm/metric-si/si-units) (National Institute of Standards and Technology) | S14-R10-TU16, S16-R03-TU10, S16-R04-TU15 | S11-R03-B17, S14-R12-B19 |
 | Derived SI units with their own names | [NIST Guide to the SI, Chapter 4](https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes) (National Institute of Standards and Technology) | S11-R02-TU13, S13-R08-TU12, S13-R09-TU01, S16-R04-TU13 | S14-R01-B06, S14-R16-B20, S11-R03-B01 |
 | Accuracy and precision | [1.3 The Language of Physics: Physical Quantities and Units](https://openstax.org/books/physics/pages/1-3-the-language-of-physics-physical-quantities-and-units) (OpenStax Physics) | S14-R09-TU08 | S13-R04-B10, S14-R02-B11 |
@@ -119,7 +123,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Photoelectric effect: light knocks electrons out of metal | [21.2 Einstein and the Photoelectric Effect](https://openstax.org/books/physics/pages/21-2-einstein-and-the-photoelectric-effect) (OpenStax Physics) | S13-R05-TU22, S16-R01-TU12 | S11-R03-B15 |
 | Planck and the light from hot objects | [21.1 Planck and Quantum Nature of Light](https://openstax.org/books/physics/pages/21-1-planck-and-quantum-nature-of-light) (OpenStax Physics) | S13-R08-TU23 | S11-R10-B19, S14-R03-B05 |
 | Electron spin is plus or minus one half | [6.3 Development of Quantum Theory](https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory) (OpenStax Chemistry 2e) | S14-R03-TU05 | S16-R01-B16, S16-R07-B17 |
-| X-rays show where atoms are in crystals and proteins | [DOE Explains...Light Sources](https://www.energy.gov/science/doe-explainslight-sources) (U.S. Department of Energy) | S12-R10-TU01, S13-R04-TU08, S14-R05-TU10, S16-R09-TU17 | S12-R13-B05, S12-R15-B07, S13-R06-B15 |
+| X-rays show where atoms are in crystals and proteins | [DOE Explains...Light Sources](https://www.energy.gov/science/doe-explainslight-sources) (U.S. Department of Energy) | S12-R10-TU01, S13-R04-TU08, S14-R05-TU10, S16-R09-TU17, S12-R15-TU23 | S12-R13-B05, S12-R15-B07, S13-R06-B15 |
 | Superconductors have no resistance when very cold | [DOE Explains...Superconductivity](https://www.energy.gov/science/doe-explainssuperconductivity) (U.S. Department of Energy) | S13-R10-TU07, S13-R13-TU14 | S11-R08-B18 |
 | Graphene is a sheet of carbon one atom thick | [The Nobel Prize in Physics 2010: Popular Information](https://www.nobelprize.org/prizes/physics/2010/popular-information/) (The Nobel Prize) | S12-R08-TU04, S11-R16-TU17 | S12-R08-B07, S13-R01-B20, S15-R04-B15, S13-R06-B10 |
 | Potential energy: stored energy | [Forms of energy](https://www.eia.gov/energyexplained/what-is-energy/forms-of-energy.php) (U.S. Energy Information Administration) | S11-R05-TU18 | S11-R01-B13, S11-R06-B14 |
@@ -214,6 +218,23 @@ Please answer per concept: agree, change (say what), or remove.
 | Carboxylic acids have a -COOH group | [Carboxylic Acids](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.12%3A_Carboxylic_Acids) (CK-12 on LibreTexts) | S12-R10-TU10, S16-R09-TU07, S12-R03-TU21 | S14-R05-B20, S15-R02-B12 |
 | Esters come from an acid and an alcohol | [Condensation Reactions](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.18%3A_Condensation_Reactions) (CK-12 on LibreTexts) | S15-R10-TU10 | S16-R09-B07, S15-R10-B07 |
 | Polymers are long chains of small units | [Polymerization - Addition Polymers](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.19%3A_Polymerization_-_Addition_Polymers) (CK-12 on LibreTexts) | S14-R04-TU07, S14-R12-TU07 | S13-R13-B03 |
+| Planning a fair test | [Fair tests: A do-it-yourself guide](https://undsci.berkeley.edu/fair-tests-a-do-it-yourself-guide/) (Understanding Science, UC Berkeley) | none | none |
+| Independent, dependent and controlled variables | [Variables](https://www.thenational.academy/teachers/programmes/science-secondary-ks3/units/solutions/lessons/variables) (Oak National Academy) | none | none |
+| Control groups and placebos | [1.4 Experimental Design and Ethics](https://openstax.org/books/introductory-statistics-2e/pages/1-4-experimental-design-and-ethics) (OpenStax Introductory Statistics 2e) | S13-R12-TU11, S16-R06-TU04 | none |
+| Metric prefixes | [Metric (SI) Prefixes](https://www.nist.gov/pml/owm/metric-si-prefixes) (NIST) | S11-R07-TU14, S11-R09-TU06, S14-R01-TU23, S14-R03-TU14, S14-R09-TU17, S13-R17-TU06 | S12-R08-B04, S13-R08-B11 |
+| Changing units step by step | [1.2 Physical Quantities and Units](https://openstax.org/books/college-physics-2e/pages/1-2-physical-quantities-and-units) (OpenStax College Physics 2e) | S11-R08-TU05, S11-R10-TU16, S12-R09-TU07, S14-R02-TU23, S14-R07-TU05, S16-R05-TU13 | S12-R05-B14, S12-R10-B04, S12-R11-B14, S13-R04-B18, S13-R12-B17, S14-R02-B12, S14-R12-B05 |
+| Units of distance in space | [Cosmic Distances](https://science.nasa.gov/solar-system/cosmic-distances/) (NASA) | S12-R04-TU15, S12-R12-TU10, S12-R13-TU02 | S11-R11-B23, S12-R10-B06, S13-R02-B01 |
+| Counting and keeping significant figures | [1.3 Accuracy, Precision, and Significant Figures](https://openstax.org/books/college-physics-2e/pages/1-3-accuracy-precision-and-significant-figures) (OpenStax College Physics 2e) | S14-R07-TU09 | S11-R10-B06, S12-R07-B03 |
+| Scientific notation | [10.5 Integer Exponents and Scientific Notation](https://openstax.org/books/prealgebra-2e/pages/10-5-integer-exponents-and-scientific-notation) (OpenStax Prealgebra 2e) | S11-R06-TU20, S14-R12-TU17, S15-R05-TU04 | S11-R03-B10, S13-R05-B17, S15-R01-B10 |
+| Measuring liquids in glassware | [Measuring the Volume of Liquids](https://dept.harpercollege.edu/chemistry/chm/100/dgodambe/thedisk/labtech/volume.htm) (Harper College) | S12-R16-TU16, S13-R09-TU15, S13-R13-TU23 | S12-R15-B13 |
+| Choosing a microscope | [3.1 How Cells Are Studied](https://openstax.org/books/concepts-biology/pages/3-1-how-cells-are-studied) (OpenStax Concepts of Biology) | S11-R02-TU19, S11-R03-TU05, S14-R01-TU07, S14-R11-TU04 | S14-R09-B17 |
+| Staying safe in the lab | [General Lab and Safety Instructions](https://www.harpercollege.edu/academics/science/chemistry/docs/general-lab-and-safety-instructions.php) (Harper College) | none | S14-R02-B09 |
+| Slope and area on a graph | [2.4 Velocity vs. Time Graphs](https://openstax.org/books/physics/pages/2-4-velocity-vs-time-graphs) (OpenStax Physics) | none | none |
+| Random and systematic error | [Measurements and Error Analysis](https://www.webassign.net/question_assets/unccolphysmechl1/measurements/manual.html) (University of North Carolina, on WebAssign) | S16-R08-TU02 | S16-R05-B10 |
+| Observation, evidence and conclusion | [The logic of scientific arguments](https://undsci.berkeley.edu/understanding-science-101/how-science-works/the-logic-of-scientific-arguments/) (Understanding Science, UC Berkeley) | S12-R02-TU01, S12-R06-TU09, S15-R03-TU07 | S16-R06-B12 |
+| Astronomers who changed our picture of space | [Planetary Motion: The History of an Idea That Launched the Scientific Revolution](https://science.nasa.gov/earth/earth-observatory/planetary-motion/) (NASA Earth Observatory) | S13-R04-TU01, S13-R07-TU21, S14-R05-TU05 | S12-R08-B02, S13-R01-B02, S14-R01-B19 |
+| Darwin and natural selection | [11.1 Discovering How Populations Change](https://openstax.org/books/concepts-biology/pages/11-1-discovering-how-populations-change) (OpenStax Concepts of Biology) | S11-R08-TU04, S14-R08-TU08, S15-R02-TU08 | none |
+| Jenner and the smallpox vaccine | [Smallpox: Vaccination](https://www.nlm.nih.gov/exhibition/smallpox/sp_vaccination.html) (National Library of Medicine) | S14-R03-TU12, S16-R09-TU06 | none |
 
 ## 1. Newton's second law: force, mass and acceleration
 
@@ -1051,6 +1072,8 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R05-B15 | Bonus | What is 30 degrees Celsius expressed in degrees Fahrenheit? | 86 | Thermal Physics › Temperature and Temperature Scales | Direct |
 | S14-R08-B15 | Bonus | In degrees Celsius, at what temperature will the temperature as measured in degrees Fahrenheit be double that in Celsius? | 160 | Thermal Physics › Temperature and Temperature Scales | Needs an equation where Fahrenheit is twice Celsius. |
 | S14-R16-B23 | Bonus | What is the value of 86 degrees Fahrenheit in degrees Celsius? | 30 | Thermal Physics › Temperature and Temperature Scales | Direct |
+| S12-R08-B08 | Bonus | To the nearest whole number, what temperature in degrees Celsius is equivalent to 125 degrees Fahrenheit? | 52 | Algebra › Linear Equations and Inequalities | Direct |
+| S14-R04-B03 | Bonus | To the nearest whole number, what temperature in degrees Celsius is equivalent to 117 degrees Fahrenheit? | 47 | Algebra › Linear Equations and Inequalities | Direct |
 
 ## 62. The seven SI base units
 
@@ -1263,6 +1286,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R04-TU08 | Toss-up | Scientists at Argonne National Lab are building 3D structures of proteins associated with infectious diseases. What technique do they use with the Advanced Photon Source to determine these crystal structures? | X-ray crystallography | Energy Science and Technology › Physics in Research and Technology | The sentence on the card names the method. The lesson does not. |
 | S14-R05-TU10 | Toss-up | Researchers at SLAC [slack] National Accelerator Lab are improving the intensity of their Linac Coherent Light Source, or LCLS, laser, that they currently use to determine the structures of biological molecules and crystals. This laser operates in what region of the electromagnetic spectrum? | X-ray | Waves, Sound and Optics › Light and Color Phenomena | Direct |
 | S16-R09-TU17 | Toss-up | X-ray diffraction is a technique typically used to study the structure of what phase of matter? W) Plasma X) Solid Y) Liquid Z) Gas | X) Solid | Energy Science and Technology › Physics in Research and Technology | Direct |
+| S12-R15-TU23 | Toss-up | What method for identifying protein structures involves the interpretation of diffraction patterns of proteins in the solid state? | X-ray crystallography (accept: X-ray diffraction; do not accept: X-ray) | Biological Inquiry and Tools › Methods, Tools and History of Biology | Direct |
 | S12-R13-B05 | Bonus | DOE scientists have been studying pathogenicity in bacteria, which is known to be correlated with DNA supercoiling. To visualize the DNA coiling with HU proteins, the researchers used light from what range of the electromagnetic spectrum? | X-ray | Energy Science and Technology › Physics in Research and Technology | Direct |
 | S12-R15-B07 | Bonus | Scientists at Argonne National Lab have been using Bragg coherent diffraction imaging to probe the structures of nanometer-sized crystals. What part of the electromagnetic spectrum is used for this imaging? W) X-ray X) Ultraviolet Y) Visible Z) Infrared | W) X-ray | Energy Science and Technology › Physics in Research and Technology | Direct |
 | S13-R06-B15 | Bonus | Scientists at SLAC National Lab use brilliant, ultrafast pulses produced by the Linac Coherent Light Source, or LCLS, to perform mix-and-inject serial crystallography. From what portion of the electromagnetic spectrum do these pulses originate? | X-ray | Waves, Sound and Optics › Electromagnetic Spectrum | Direct |
@@ -2505,6 +2529,244 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R04-TU07 | Toss-up | What is the term for a molecule that is composed of a very large number of individual monomers bonded together? | Polymer | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
 | S14-R12-TU07 | Toss-up | Scientists at Lawrence Berkeley National Lab are working on methods to increase the recyclability of PET, a common material in plastic. Which of the following terms best describes PET? W) Inorganic material X) Organic polymer Y) Biopolymer Z) Alkane | X) Organic polymer | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | PET is a plastic, and plastics are organic polymers. |
 | S13-R13-B03 | Bonus | In high-density polyethylene, or HDPE, each carbon atom bonds to how many other carbon atoms? | 2 | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | In the middle of the chain each carbon has a carbon on both sides; only the two ends differ. |
+
+## 172. Planning a fair test
+
+- **Scientific skill:** Scientific method and experimental design.
+- **Focus sentence:** In a fair test you change one thing, keep everything else the same, and compare the results.
+- **Lesson:** [Fair tests: A do-it-yourself guide](https://undsci.berkeley.edu/fair-tests-a-do-it-yourself-guide/), Understanding Science, UC Berkeley. Level: middle school and up. Type: web page.
+- **Where to look:** The opening example, then the parts on controlling variables, avoiding bias and chance differences.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+
+
+## 173. Independent, dependent and controlled variables
+
+- **Scientific skill:** Independent, dependent and controlled variables.
+- **Focus sentence:** The independent variable is what you change, the dependent variable is what you measure, and controlled variables are what you keep the same.
+- **Lesson:** [Variables](https://www.thenational.academy/teachers/programmes/science-secondary-ks3/units/solutions/lessons/variables), Oak National Academy. Level: middle school. Type: lesson with practice.
+- **Where to look:** "Key learning points", then "Keywords" for the definitions.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+
+
+## 174. Control groups and placebos
+
+- **Scientific skill:** Scientific method and experimental design.
+- **Focus sentence:** A control group does not get the real treatment, and a placebo looks like the treatment but has no active effect, so the two groups can be compared.
+- **Lesson:** [1.4 Experimental Design and Ethics](https://openstax.org/books/introductory-statistics-2e/pages/1-4-experimental-design-and-ethics), OpenStax Introductory Statistics 2e. Level: high school. Type: open textbook.
+- **Where to look:** The paragraph on the control group and placebo, then the aspirin example.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R12-TU11 | Toss-up | What is the term for a treatment that has no active effect, but rather is used as a control during therapeutic trials? | Placebo | Biological Inquiry and Tools › Methods, Tools and History of Biology | Direct |
+| S16-R06-TU04 | Toss-up | In a clinical trial, a pharmacologically- inactive substance is often given as a substitute for an active substance to match as closely as possible the experience of a comparison group with that of a treatment group. This inactive substance is more commonly known as what? | Placebo | Biological Inquiry and Tools › Methods, Tools and History of Biology | Direct |
+
+## 175. Metric prefixes
+
+- **Scientific skill:** Measurement, SI units and conversions.
+- **Focus sentence:** Learn the powers of 10: peta is 10¹⁵, kilo 10³, centi 10⁻², milli 10⁻³, micro 10⁻⁶, nano 10⁻⁹, pico 10⁻¹², femto 10⁻¹⁵ and atto 10⁻¹⁸.
+- **Lesson:** [Metric (SI) Prefixes](https://www.nist.gov/pml/owm/metric-si-prefixes), NIST. Level: all levels. Type: web page with a table.
+- **Where to look:** The table under "Prefixes": read the name, symbol and factor.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R07-TU14 | Toss-up | How many centimeters is 35 millimeters? | 3.5 (accept: 3 ½) | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
+| S11-R09-TU06 | Toss-up | 4,800 meters is how many kilometers? W) 4.8 X) 48 Y) 480,000 Z) 4,800,000 | W) 4.8 | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
+| S14-R01-TU23 | Toss-up | Which of the following is the shortest amount of time? W) 5 microseconds X) 1 nanosecond Y) 2000 picoseconds [PEE-coh-seconds] Z) 15 milliseconds | X) 1 nanosecond | Measurement and Scientific Reasoning › SI Units and Prefixes | Direct |
+| S14-R03-TU14 | Toss-up | DOE researchers at the Lawrence Berkeley National Laboratory used the Advanced Light Source to perform X-ray diffraction on a mineral grain that was 10 microns in diameter, to determine its chemical makeup. This mineral grain’s size is closest to which of the following? W) 10 thousand picometers X) 10 million picometers Y) 10 billion picometers Z) 10 trillion picometers | X) 10 million picometers | Number Sense and Arithmetic › Units and Measurement Conversion | A micron is one micrometer (10⁻⁶ meters). |
+| S14-R09-TU17 | Toss-up | Scientists at Oak Ridge National Lab are using the Summit supercomputer, which has 200 petaflops of computational power. Which of the following correctly represents the number of floating-point operations per second of which this computer is capable? W) 2 times 10 to the 9 X) 2 times 10 to the 11 Y) 2 times 10 to the 14 Z) 2 times 10 to the 17 | Z) 2 × 10¹⁷ | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
+| S13-R17-TU06 | Toss-up | Researchers at SLAC National Accelerator Lab are using ultrashort pulses of an X-ray laser to make videos of molecular reactions in real time. The pulses of photons produced by the laser last 100 attoseconds. Expressing your answer in seconds as 10 raised to the nearest integer power, what is the duration of these pulses? | 10⁻¹⁶ | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
+| S12-R08-B04 | Bonus | SLAC [slack] scientists shined high-energy X-ray laser pulses into various solid samples, resulting in the ejection of high-energy electrons. These ultra-high intensity pulses last for only 1 femtosecond. Expressing your answer as 10 raised to a power, how many femtoseconds are in one second? | 10¹⁵ | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
+| S13-R08-B11 | Bonus | Scientists at SLAC National Accelerator Lab used energetic X-rays to heat water from room temperature to 100,000 degrees Celsius in 75 femtoseconds. Giving your answer in seconds and in scientific notation, how much time is 75 femtoseconds? | 7.5 × 10⁻¹⁴ | Number Sense and Arithmetic › Exponents, Roots and Scientific Notation | Direct |
+
+## 176. Changing units step by step
+
+- **Scientific skill:** Measurement, SI units and conversions.
+- **Focus sentence:** Multiply by a fraction equal to 1, such as 1000 meters over 1 kilometer, so the unit you do not want cancels.
+- **Lesson:** [1.2 Physical Quantities and Units](https://openstax.org/books/college-physics-2e/pages/1-2-physical-quantities-and-units), OpenStax College Physics 2e. Level: high school. Type: open textbook.
+- **Where to look:** "Unit Conversion and Dimensional Analysis", then the example "Unit Conversions: A Short Drive Home".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R08-TU05 | Toss-up | A map has a scale of 2 cm to 9 kilometers. What is the distance, in kilometers, between 2 cities that are 12 cm apart on the map? | 54 | Number Sense and Arithmetic › Ratios, Rates and Proportions | Direct |
+| S11-R10-TU16 | Toss-up | How many feet are in two miles? | 10,560 | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
+| S12-R09-TU07 | Toss-up | Which of the following is closest to the number of cubic inches in a cubic yard? W) 400 X) 4,000 Y) 40,000 Z) 400,000 | Y) 40,000 | Number Sense and Arithmetic › Units and Measurement Conversion | For cubic units, cube the conversion number: 36³. |
+| S14-R02-TU23 | Toss-up | Rachel is 5 feet 3 inches tall. Her friend Andy is 70 inches tall. In inches, how much taller is Andy than Rachel? | 7 | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
+| S14-R07-TU05 | Toss-up | What is the number of inches in 3.5 yards? | 126 | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
+| S16-R05-TU13 | Toss-up | A plane has a groundspeed of 453 miles per hour. To the nearest second, how long does it take for the plane to travel one mile? | 8 | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
+| S12-R05-B14 | Bonus | A cyclist travels 0.48 kilometers in one minute. What is the average speed of this cyclist in meters per second? | 8 | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
+| S12-R10-B04 | Bonus | To the nearest whole number, how many minutes would it take for a car traveling at 30 miles per hour to go 3,500 yards? | 4 | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
+| S12-R11-B14 | Bonus | To the nearest whole number, 130 kilometers per hour is how many meters per second? | 36 | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
+| S13-R04-B18 | Bonus | You measure someone’s pulse for 10 seconds and feel 15 beats. What is the person’s heart rate as measured in beats per minute? | 90 | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S13-R12-B17 | Bonus | To the nearest whole number, 111 kilometers per hour is how many meters per second? | 31 | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
+| S14-R02-B12 | Bonus | A three-toed sloth moves at a speed of 0.15 miles per hour. At this rate, how many minutes would it take the sloth to travel one mile? | 400 | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
+| S14-R12-B05 | Bonus | To the nearest whole number, 128 kilometers per hour is how many meters per second? | 36 | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
+
+## 177. Units of distance in space
+
+- **Scientific skill:** Measurement, SI units and conversions.
+- **Focus sentence:** An astronomical unit is the average distance from Earth to the Sun, a light-year is about 63,000 of those, and a parsec is 3.26 light-years.
+- **Lesson:** [Cosmic Distances](https://science.nasa.gov/solar-system/cosmic-distances/), NASA. Level: middle school and up. Type: web page.
+- **Where to look:** The paragraphs on astronomical units, light years and parsecs. The Sun is about 8 light minutes away.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R04-TU15 | Toss-up | What is the distance, in astronomical units to the nearest whole number, from the Earth to the Sun? | One (1) | Astronomy and Space Science › Space Exploration and Observation | Direct |
+| S12-R12-TU10 | Toss-up | Which of the following is closest to the number of astronomical units from the Earth to Proxima Centauri? W) 3 times ten to the 5th X) 3 times ten to the 6th Y) 3 times ten to the 7th Z) 3 times ten to the 8th | W) 3 × 10⁵ | Astronomy and Space Science › Space Exploration and Observation | Direct |
+| S12-R13-TU02 | Toss-up | Which of the following distances is NOT approximately equal to one light year? W) 0.3 parsecs X) 9.5 petameters Y) 3.2 giga-lightseconds Z) 5.9 teramiles | Y) 3.2 giga-lightseconds | Astronomy and Space Science › Space Exploration and Observation | Direct |
+| S11-R11-B23 | Bonus | Order the following 4 units of distance from the shortest to the longest: 1) AU; 2) Light-year; 3) Parsec, 4) Light-minute. | 4, 1, 2, 3 | Astronomy and Space Science › Space Exploration and Observation | Direct |
+| S12-R10-B06 | Bonus | Sunlight takes approximately 8 minutes to reach Earth. What integer power of 10 is nearest the number of meters in one astronomical unit? | 11 (accept: 10¹¹) | Astronomy and Space Science › Space Exploration and Observation | Multiply the speed of light by 8 minutes, in seconds. |
+| S13-R02-B01 | Bonus | What unit of astronomical distance is approximately 206,000 astronomical units? | Parsec | Astronomy and Space Science › Space Exploration and Observation | Direct |
+
+## 178. Counting and keeping significant figures
+
+- **Scientific skill:** Significant figures and scientific notation.
+- **Focus sentence:** When you add, keep as many decimal places as the least precise number, and when you multiply, keep as many significant figures as the number with the fewest.
+- **Lesson:** [1.3 Accuracy, Precision, and Significant Figures](https://openstax.org/books/college-physics-2e/pages/1-3-accuracy-precision-and-significant-figures), OpenStax College Physics 2e. Level: high school. Type: open textbook.
+- **Where to look:** "Precision of Measuring Tools and Significant Figures": read "Zeros" for counting, then the two rules in "Significant Figures in Calculations".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R07-TU09 | Toss-up | Using an analytical balance, Rishi determines the mass of a sample to be 6.243 grams. How many significant figures are in this measured value? | Four | Laboratory Methods and Applied Chemistry › Laboratory Equipment, Safety and Analysis | Direct |
+| S11-R10-B06 | Bonus | Add the following three terms and give the answer in centimeters to the appropriate number of significant figures: 2.5 centimeters, 0.50 centimeters, and 0.055 centimeters. | 3.1 | Number Sense and Arithmetic › Estimation, Rounding and Significant Figures | Direct |
+| S12-R07-B03 | Bonus | Assuming that the following numbers represent measurements, and giving your answer with the correct number of significant figures, simplify the following expression: 2.6 + 0.53 + 0.025. | 3.2 | Number Sense and Arithmetic › Estimation, Rounding and Significant Figures | Direct |
+
+## 179. Scientific notation
+
+- **Scientific skill:** Significant figures and scientific notation.
+- **Focus sentence:** Write a number that is at least 1 and less than 10, times a power of 10, and when you divide, subtract the exponents.
+- **Lesson:** [10.5 Integer Exponents and Scientific Notation](https://openstax.org/books/prealgebra-2e/pages/10-5-integer-exponents-and-scientific-notation), OpenStax Prealgebra 2e. Level: middle school. Type: open textbook with practice.
+- **Where to look:** "Convert from Decimal Notation to Scientific Notation", then "Multiply and Divide Using Scientific Notation".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R06-TU20 | Toss-up | Express the following number in scientific notation: 67,400 | 6.74 × 10⁴ | Number Sense and Arithmetic › Exponents, Roots and Scientific Notation | Direct |
+| S14-R12-TU17 | Toss-up | When 25 trillion is expressed in scientific notation, what is the exponent of 10? | 13 | Number Sense and Arithmetic › Exponents, Roots and Scientific Notation | Direct |
+| S15-R05-TU04 | Toss-up | Let a be the number 4 times 10⁹. Expressing your answer in scientific notation with one significant figure, what is the square root of a? | 6 × 10⁴ | Number Sense and Arithmetic › Exponents, Roots and Scientific Notation | It also asks for a square root. |
+| S11-R03-B10 | Bonus | Express the following in scientific notation rounded to two significant digits: the fraction with numerator 4.5 × 10⁵ and denominator 3.5 × 10⁻². | 1.3 × 10⁷ | Number Sense and Arithmetic › Exponents, Roots and Scientific Notation | Direct |
+| S13-R05-B17 | Bonus | Express the following in scientific notation rounded to two significant digits: the fraction with numerator 4.7 × 10⁵ and denominator 8.3 × 10⁻². | 5.7 × 10⁶ | Number Sense and Arithmetic › Exponents, Roots and Scientific Notation | Direct |
+| S15-R01-B10 | Bonus | Express the following in scientific notation rounded to two significant digits: the fraction with numerator 5.7 × 10⁵ and denominator 8.9 × 10⁻⁴. | 6.4 × 10⁸ | Number Sense and Arithmetic › Exponents, Roots and Scientific Notation | Direct |
+
+## 180. Measuring liquids in glassware
+
+- **Scientific skill:** Scientific tools and techniques.
+- **Focus sentence:** Read the bottom of the curved surface, called the meniscus, at eye level, and use a volumetric flask, buret or pipet when you need the most exact volume.
+- **Lesson:** [Measuring the Volume of Liquids](https://dept.harpercollege.edu/chemistry/chm/100/dgodambe/thedisk/labtech/volume.htm), Harper College. Level: high school, plain language. Type: short web page.
+- **Where to look:** "The Meniscus" and "Accuracy".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R16-TU16 | Toss-up | A student is preparing 500 milliliters of a 6-millimolar solution of copper (II) sulfate. Which of the following pieces of glassware would be best for the most precise measurement of 500 milliliters of this solution? W) Volumetric flask X) Erlenmeyer flask Y) Graduated cylinder Z) Beaker | W) Volumetric flask | Laboratory Methods and Applied Chemistry › Laboratory Equipment, Safety and Analysis | Direct |
+| S13-R09-TU15 | Toss-up | Which of the following pieces of glassware would be LEAST useful for measuring a given volume of liquid? W) Test tube X) Graduated cylinder Y) Erlenmeyer flask Z) Burette | W) Test tube | Laboratory Methods and Applied Chemistry › Laboratory Equipment, Safety and Analysis | Direct |
+| S13-R13-TU23 | Toss-up | What is the term for the curvature of the top of a liquid in a container? | Meniscus | Laboratory Methods and Applied Chemistry › Laboratory Equipment, Safety and Analysis | Direct |
+| S12-R15-B13 | Bonus | When measuring liquid in a buret [byur-ET], your eyes should be at the same height as the top of the liquid for accurate measurement. This is a best practice to correct for what? W) Concave meniscus X) Convex meniscus Y) Parallax Z) Preventing the formation of bubbles | Y) Parallax | Laboratory Methods and Applied Chemistry › Laboratory Equipment, Safety and Analysis | It also asks for the name of the eye-level error, parallax. |
+
+## 181. Choosing a microscope
+
+- **Scientific skill:** Scientific tools and techniques.
+- **Focus sentence:** A light microscope uses visible light and shows cells and bacteria, while an electron microscope uses electrons and shows much smaller things such as viruses.
+- **Lesson:** [3.1 How Cells Are Studied](https://openstax.org/books/concepts-biology/pages/3-1-how-cells-are-studied), OpenStax Concepts of Biology. Level: high school. Type: open textbook.
+- **Where to look:** "Light Microscopes" and "Electron Microscopes".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R02-TU19 | Toss-up | What type of microscope did van Leeuwenhoek [LOO-wen-hook] use when first observing cells? | Light microscope (accept: single-lens microscope) | Biological Inquiry and Tools › Methods, Tools and History of Biology | Direct |
+| S11-R03-TU05 | Toss-up | Which of the following magnifications is most appropriate for viewing bacteria through a light microscope? W) 5 times X) 50 times Y) 500 times Z) 5000 times | Y) 500 times | Biological Inquiry and Tools › Methods, Tools and History of Biology | Direct |
+| S14-R01-TU07 | Toss-up | Which of the following structures is too small to be seen reliably with a basic light microscope with a 400-times objective? W) Frog egg X) Viral capsid Y) Chloroplast Z) Bacterial cell | X) Viral capsid | Biological Inquiry and Tools › Methods, Tools and History of Biology | Direct |
+| S14-R11-TU04 | Toss-up | What general type of microscope uses visible wavelengths and lenses to enlarge an image of a sample? | Light microscope (accept: optical microscope) | Biological Inquiry and Tools › Methods, Tools and History of Biology | Direct |
+| S14-R09-B17 | Bonus | Researchers at the National Renewable Energy Lab are using microscopy to improve the recycling of lithium-ion batteries. What kind of microscope do they use to image structures smaller than a micron in lithium-ion batteries? | Electron microscope (accept: scanning electron microscope, SEM) | Energy Science and Technology › Physics in Research and Technology | Direct |
+
+## 182. Staying safe in the lab
+
+- **Scientific skill:** Laboratory safety.
+- **Focus sentence:** Wear goggles, read the hazard information on the label, add acid to water and never the other way, and treat every acid, weak or strong, as dangerous.
+- **Lesson:** [General Lab and Safety Instructions](https://www.harpercollege.edu/academics/science/chemistry/docs/general-lab-and-safety-instructions.php), Harper College. Level: high school, plain language. Type: web page.
+- **Where to look:** "Pre Lab" for clothing and goggles, then "In the Lab" for labels and acids.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R02-B09 | Bonus | Researchers at Thomas Jefferson National Accelerator Facility are studying ways to polish niobium superconducting cavities without hydrofluoric acid. Which of the following best describes the problem with using hydrofluoric acid? W) It is extremely dangerous to human health X) It is not a strong acid, so it cannot polish very well Y) Very high pressures are required to keep it in liquid form Z) It interferes with the superconducting properties of niobium | W) It is extremely dangerous to human health | Laboratory Methods and Applied Chemistry › Laboratory Equipment, Safety and Analysis | Direct |
+
+## 183. Slope and area on a graph
+
+- **Scientific skill:** Graphs and data interpretation.
+- **Focus sentence:** The slope tells how much the up-and-down quantity changes for each step across, and the area under a velocity-time line is the displacement.
+- **Lesson:** [2.4 Velocity vs. Time Graphs](https://openstax.org/books/physics/pages/2-4-velocity-vs-time-graphs), OpenStax Physics. Level: high school. Type: open textbook with practice.
+- **Where to look:** "Graphing Velocity as a Function of Time": what the slope and the area under the line stand for.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+
+
+## 184. Random and systematic error
+
+- **Scientific skill:** Accuracy, precision and experimental error.
+- **Focus sentence:** Random errors go both ways and shrink when you average many measurements, while a systematic error pushes every measurement the same way.
+- **Lesson:** [Measurements and Error Analysis](https://www.webassign.net/question_assets/unccolphysmechl1/measurements/manual.html), University of North Carolina, on WebAssign. Level: high school. Type: lab manual page.
+- **Where to look:** "Types of Errors": the two definitions at the start.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R08-TU02 | Toss-up | Which of the following is the best strategy to compensate for random errors during an experiment in an unbiased manner? W) Making repeated independent measurements X) Switching measurement devices Y) Using machine learning to model error Z) Apply a filter to reduce noise | W) Making repeated independent measurements | Laboratory Methods and Applied Chemistry › Laboratory Equipment, Safety and Analysis | Direct |
+| S16-R05-B10 | Bonus | Identify all of the following three factors that can introduce random errors to an experiment: 1) Uncontrolled variables; 2) Noisy measurement tools; 3) Truncating the measurements to two significant figures. | 1, 2 | Laboratory Methods and Applied Chemistry › Laboratory Equipment, Safety and Analysis | Direct |
+
+## 185. Observation, evidence and conclusion
+
+- **Scientific skill:** Scientific reasoning and evidence.
+- **Focus sentence:** Ask what you would expect to see if each idea were true, and choose the one that fits what was really observed.
+- **Lesson:** [The logic of scientific arguments](https://undsci.berkeley.edu/understanding-science-101/how-science-works/the-logic-of-scientific-arguments/), Understanding Science, UC Berkeley. Level: middle school and up. Type: web page.
+- **Where to look:** The opening part on ideas, expectations and observations, with the example of doctors' dirty hands.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R02-TU01 | Toss-up | As you are swimming in a river, you find two cobbles made of the same rock, but one is angular and one is rounded. Which of the following best explains this observation? W) The angular cobble was transported further X) The rounded cobble was transported further Y) The rounded cobble was formed in shallower water than the angular cobble Z) The angular cobble was formed in shallower water than the rounded cobble | X) The rounded cobble was transported further | Geology and Solid Earth › Weathering, Erosion and Landforms | Abrasion during transport can round rocks. |
+| S12-R06-TU09 | Toss-up | The skull of a new mammalian species is found and all of the teeth are sharp and angled. Based on this data, which of the following is the most reasonable conclusion? W) It was a carnivore X) It was an herbivore Y) It was an omnivore Z) It was a parasite | W) It was a carnivore | Animal Biology › Vertebrates | Tooth shape provides evidence about diet. |
+| S15-R03-TU07 | Toss-up | Pepper the cat that likes to hunt. He brings home the skull of an unidentified animal with very sharp and robust canines. What did this unknown animal most likely eat? W) Meat X) Detritus [deh-TRY-tus] Y) Grasses Z) Berries | W) Meat | Animal Biology › Vertebrates | Sharp canines can help animals tear meat. |
+| S16-R06-B12 | Bonus | You find an igneous rock that has large, coarse crystals in its structure. Identify all of the following three statements that are reasonable conclusions about this rock: 1) It is felsic; 2) It is mafic; 3) It cooled in Earth’s interior. | 3 | Geology and Solid Earth › Minerals and Rocks | Large crystals generally indicate slow cooling underground. |
+
+## 186. Astronomers who changed our picture of space
+
+- **Scientific skill:** History of science and discoveries.
+- **Focus sentence:** Brahe put Earth at the center, Copernicus put the Sun there, Galileo saw moons around Jupiter, and Kepler used Brahe's data to show that orbits are ellipses.
+- **Lesson:** [Planetary Motion: The History of an Idea That Launched the Scientific Revolution](https://science.nasa.gov/earth/earth-observatory/planetary-motion/), NASA Earth Observatory. Level: middle school and up. Type: web page.
+- **Where to look:** "Evolution of an Idea" and "Kepler's Laws of Planetary Motion". Stop at "Newton's Laws of Motion".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R04-TU01 | Toss-up | Discovered in the early 1600s, the four Galilean [gal-ih-LAY-en] moons orbit what planet? | Jupiter | Astronomy and Space Science › The Solar System | Direct |
+| S13-R07-TU21 | Toss-up | What astronomer was the first to observe that the line between a planet and the Sun sweeps out a constant area in a given amount of time? | Kepler | Astronomy and Space Science › Space Exploration and Observation | It is Kepler's second law: equal areas in equal times. |
+| S14-R05-TU05 | Toss-up | Using Tycho Brahe's [TEE-koh BRAH-haze] observations, what scientist is credited for discovering the elliptical nature of planetary orbits? | Kepler (accept: Johannes Kepler) | Astronomy and Space Science › Space Exploration and Observation | Direct |
+| S12-R08-B02 | Bonus | Identify all of the following three models of the solar system that are geocentric: 1) Copernican[koh-PER-nah-can]; 2) Ptolemaic [Tall-eh-MAY-ik]; 3) Tychonic [tee-KAWN-ik]. | 2 and 3 | Astronomy and Space Science › The Solar System | It also needs Ptolemy, whose model had Earth at the center. |
+| S13-R01-B02 | Bonus | Kepler's laws of planetary motion were empirically determined from data collected by what Danish astronomer? | Tycho Brahe | Astronomy and Space Science › Space Exploration and Observation | Direct |
+| S14-R01-B19 | Bonus | Nicolaus Copernicus [kah-PER-nah-kus] introduced what model of the solar system to explain the retrograde motion of the planets? | Heliocentric | Astronomy and Space Science › The Solar System | Direct |
+
+## 187. Darwin and natural selection
+
+- **Scientific skill:** History of science and discoveries.
+- **Focus sentence:** Charles Darwin explained evolution by natural selection, in which the individuals best suited to their environment leave the most offspring.
+- **Lesson:** [11.1 Discovering How Populations Change](https://openstax.org/books/concepts-biology/pages/11-1-discovering-how-populations-change), OpenStax Concepts of Biology. Level: high school. Type: open textbook.
+- **Where to look:** "Charles Darwin and Natural Selection".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R08-TU04 | Toss-up | What scientist posited the idea of natural selection in his book On the Origin of Species? | Charles Darwin (accept: Darwin) | Evolution › Natural Selection and Adaptation | Direct |
+| S14-R08-TU08 | Toss-up | Charles Darwin suggested that evolution in the wild occurs by what process, in which environmental conditions determine what individuals will produce the most offspring? | Natural selection | Evolution › Natural Selection and Adaptation | Direct |
+| S15-R02-TU08 | Toss-up | What theory did Charles Darwin propose as the mechanism for evolution? | Natural selection | Evolution › Natural Selection and Adaptation | Direct |
+
+## 188. Jenner and the smallpox vaccine
+
+- **Scientific skill:** History of science and discoveries.
+- **Focus sentence:** Edward Jenner showed that a mild cowpox infection protects people from smallpox, a far more deadly disease.
+- **Lesson:** [Smallpox: Vaccination](https://www.nlm.nih.gov/exhibition/smallpox/sp_vaccination.html), National Library of Medicine. Level: middle school and up. Type: short web page.
+- **Where to look:** The first paragraph, on Edward Jenner and James Phipps in 1796.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R03-TU12 | Toss-up | Edward Jenner found that inoculating patients with cowpox virus would cause a mild illness but would grant immunity to a much more deadly disease. What was this disease, which is now eradicated? | Smallpox (accept: variola) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
+| S16-R09-TU06 | Toss-up | In 1979, the World Health Organization declared which infectious disease eradicated? | Smallpox (accept: variola) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Smallpox is the only human disease ever wiped out. |
 
 ## How the app uses this
 

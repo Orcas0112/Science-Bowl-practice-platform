@@ -1,4 +1,5 @@
 import { byId, inSubject, questions } from "./bank";
+import { inTurns, mainSkill, skillsOf } from "./skills";
 import { newOnConcept } from "./study";
 import type { MatchConfig, MatchState, Question } from "./types";
 
@@ -64,16 +65,26 @@ export function candidates(config: MatchConfig, history: History) {
     const { close, rest } = alike(c.similarTo, history, c.sets);
     return { c, daily, primary, status, pool: [...close, ...rest], bonuses: [] as Question[], chosen: true };
   }
-  const fits = (q: Question) =>
-    !q.skipScoring && !((isOfficial(c.mode) || daily) && q.caution) &&
+  const skills = skillsOf(c);
+  // Skills cut across the subjects, so they take the place of subjects and topics.
+  const about = (q: Question) => (skills.length ? skills.includes(mainSkill(q)!) :
     (!c.subjects?.length || c.subjects.some((s) => s.percent > 0 && inSubject(q, s.name))) &&
     (!c.topics?.length || c.topics.includes(q.topic)) &&
-    (!c.subtopics?.length || c.subtopics.includes(q.subtopic)) &&
+    (!c.subtopics?.length || c.subtopics.includes(q.subtopic)));
+  const fits = (q: Question) =>
+    !q.skipScoring && !((isOfficial(c.mode) || daily) && q.caution) && about(q) &&
     (!c.sets?.length || c.sets.includes(q.set)) &&
     (!c.rounds?.length || c.rounds.includes(q.round)) &&
     (!c.formats?.length || c.formats.includes(q.format)) &&
     (status === "any" || (status === "unseen" && !history.seen.has(q.id)) || (status === "heard" && history.seen.has(q.id)) ||
       (status === "missed" && history.missed.has(q.id)) || (status === "unanswered" && !history.answered.has(q.id)));
+  if (skills.length) {
+    // Each question is asked by itself: the bonus printed with a toss-up is rarely on the same skill.
+    // A bonus asked by itself always goes to Team A, so against another team only toss-ups are fair.
+    const both = c.mode === "custom" && !c.seats?.some((s) => s.code.startsWith("B"));
+    const pool = questions.filter((q) => (both || q.kind === primary) && fits(q));
+    return { c, daily, primary, status, pool, bonuses: [] as Question[], chosen: true };
+  }
   const pool = questions.filter((q) => q.kind === primary && fits(q));
   // A missed bonus returns by itself, because its toss-up may have been answered correctly.
   const alone = status === "missed" && primary === "tossup" && c.mode !== "tossups" && !isOfficial(c.mode);
@@ -87,6 +98,11 @@ export function buildQueue(config: MatchConfig, history: History, seed: string, 
   const { c, daily, status, pool, bonuses, chosen } = candidates(config, history);
   if (chosen) {
     let picked = shuffle(pool, random);
+    const skills = skillsOf(c);
+    if (skills.length) {
+      if (status !== "missed") picked.sort((a, b) => Number(history.seen.has(a.id)) - Number(history.seen.has(b.id)));
+      picked = inTurns(skills.map((id) => picked.filter((q) => mainSkill(q) === id)), count);
+    }
     if (c.similarTo) {
       // The closest first, and of those the same kind of question first.
       const from = byId.get(c.similarTo.questionId)!;

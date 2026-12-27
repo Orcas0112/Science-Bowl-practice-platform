@@ -20,4 +20,5 @@ export type ListAttemptsParams = {
   result?: ListAttemptsResult;
   tag?: ListAttemptsTag;
   page?: number;
+  skill?: number;
 };

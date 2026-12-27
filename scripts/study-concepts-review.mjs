@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const data = (name) => JSON.parse(readFileSync(new URL(`../artifacts/api-server/data/${name}`, import.meta.url), "utf8"));
-const draft = data("study-concepts.json"), bank = new Map(data("questions.json").map((q) => [q.id, q]));
+const skills = data("skills.json"), draft = data("study-concepts.json"), bank = new Map(data("questions.json").map((q) => [q.id, q]));
 const problems = [], want = (ok, text) => ok || problems.push(text);
 const once = (ids, what) => ids.forEach((id, i) => want(ids.indexOf(id) === i, `${what} ${id} appears twice`));
 
@@ -18,7 +18,7 @@ for (const r of draft.resources) {
 }
 for (const c of draft.concepts) {
   want(resources.has(c.resourceId), `${c.id} names an unknown resource`);
-  want(asked(c).length >= 2, `${c.id} has fewer than 2 questions`);
+  want(c.skill || asked(c).length >= 2, `${c.id} has fewer than 2 questions`);
   want(/^(?:[^.!?]|\d\.\d)+\.$/.test(c.focus), `${c.id} needs one sentence of focus`);
   for (const [list, kind] of [[c.tossups, "tossup"], [c.bonuses, "bonus"]])
     for (const { id } of list) {
@@ -27,10 +27,11 @@ for (const c of draft.concepts) {
       if (!q) continue;
       want(q.kind === kind, `${id} is a ${q.kind}`);
       want(q.level === "Middle School" && q.set >= 11 && q.set <= 16, `${id} is not from middle school sets 11 to 16`);
-      want(["Physics", "Energy", "Chemistry"].includes(q.subject), `${id} is from ${q.subject}`);
+      want(["Physics", "Energy", "Chemistry"].includes(q.subject) || skills.questions[id], `${id} is from ${q.subject}`);
       want(!q.skipScoring, `${id} is not scored`);
     }
 }
+for (const s of skills.skills) for (const id of s.cards) want(draft.concepts.some((c) => c.id === id), `${s.name} names an unknown card ${id}`);
 for (const h of draft.heldOut) {
   want(bank.has(h.questionId), `${h.questionId} is not in the bank`);
   want(draft.concepts.some((c) => c.id === h.nearestConcept), `${h.questionId} names an unknown concept`);
@@ -62,6 +63,7 @@ ${draft.reviews.map((r) => `- **${r.by}:** ${r.result}`).join("\n")}
 - Extra-step questions stay. Loose matches stay out. A concept is never widened to get more questions.
 - A concept with no unseen question left still shows its card, and only hides "Try 1 new question on this concept".
 - Later batches go one subject at a time, and start with concepts that have 3 or more questions. One-off fact questions get no card.
+- A card for a scientific skill may have one question or none, because the Scientific skills page shows it without a question.
 
 ## What to check
 
@@ -81,7 +83,7 @@ ${draft.concepts.map((c) => { const r = resources.get(c.resourceId); return `| $
 
 ${draft.concepts.map((c, i) => { const r = resources.get(c.resourceId); return `## ${i + 1}. ${c.name}
 
-- **Focus sentence:** ${c.focus}
+${c.skill ? `- **Scientific skill:** ${skills.skills.find((s) => s.id === c.skill).name}.\n` : ""}- **Focus sentence:** ${c.focus}
 - **Lesson:** [${r.title}](${r.url}), ${r.publisher}. Level: ${r.level.toLowerCase()}. Type: ${r.type}.
 - **Where to look:** ${c.whereToLook}
 

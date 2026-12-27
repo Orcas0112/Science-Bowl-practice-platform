@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, CalendarDays, ChevronDown, RotateCcw, Save, Trash2, Users, Zap } from "lucide-react";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { getGetPlayerStatsQueryKey, previewMatch, useGetBankSummary, useGetPlayerStats, type MatchConfig, type MatchConfigMode, type SubjectInfo } from "@workspace/api-client-react";
+import { getGetPlayerStatsQueryKey, previewMatch, useGetBankSummary, useGetPlayerStats, useListSkills, type MatchConfig, type MatchConfigMode, type SubjectInfo } from "@workspace/api-client-react";
 import { PageHeader } from "@/components/shell";
 import { Btn, Chip, Field, NativeSelect, Panel, Seg, ErrorRow } from "@/components/kit";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -11,6 +11,7 @@ import { useLaunch } from "@/lib/use-launch";
 import { MODES, MODE_LABEL, defaultConfig, defaultSeats, toSeats, type SeatRow } from "@/lib/match-config";
 import { forPlayer } from "@/lib/for-player";
 import { SEAT_LABEL, keyLabel, usePrefs } from "@/lib/prefs";
+import { BALANCED, HISTORY, isBalanced, pressSkill, skillChoices, skillModes } from "@/lib/skills";
 import { topicsFor } from "@/lib/topics";
 import { cn } from "@/lib/utils";
 
@@ -35,6 +36,7 @@ function load<T>(key: string, fallback: T): T {
 }
 
 const OFFICIAL = ["regional", "national"];
+const bySkill = (b: Pick<Builder, "mode" | "skills">) => !!b.skills?.length && skillModes.includes(b.mode);
 
 /** Shares need not add up to 100: only their size beside each other counts. */
 function shares(b: Builder, names: string[]) {
@@ -57,6 +59,9 @@ function toConfig(b: Builder, names: string[]): MatchConfig {
   const { seatRows, picked, mixOn, mix: _mix, ...rest } = b;
   const cfg: MatchConfig = { ...rest, seats: toSeats(seatRows) };
   if (picked.length || mixOn || !OFFICIAL.includes(b.mode)) cfg.subjects = shares(b, names).map(({ name, percent }) => ({ name, percent }));
+  // Skills take the place of subjects and topics.
+  if (bySkill(b)) for (const k of ["subjects", "topics", "subtopics"] as const) delete cfg[k];
+  else delete cfg.skills;
   for (const k of ["subjects", "topics", "subtopics", "sets", "rounds"] as const) if (!cfg[k]?.length) delete cfg[k];
   return cfg;
 }
@@ -106,10 +111,11 @@ export default function PlayPage() {
   const prefs = usePrefs();
   const summary = useGetBankSummary();
   const stats = useGetPlayerStats(playerId, { query: { queryKey: getGetPlayerStatsQueryKey(playerId) } });
+  const skillList = useListSkills();
   const { launch, pending } = useLaunch();
   const [b, setB] = useState<Builder>(() => {
-    const last = load<{ picked?: string[]; sets?: number[] }>(LAST_KEY, {});
-    return { ...defaultConfig("custom", player.nickname), mixOn: false, mix: {}, picked: last.picked ?? [], sets: last.sets ?? [] };
+    const last = load<{ picked?: string[]; sets?: number[]; skills?: number[] }>(LAST_KEY, {});
+    return { ...defaultConfig("custom", player.nickname), mixOn: false, mix: {}, picked: last.picked ?? [], sets: last.sets ?? [], skills: last.skills ?? [] };
   });
   const [presets, setPresets] = useState<Preset[]>(() => load(PRESET_KEY, []));
   const [presetName, setPresetName] = useState("");
@@ -120,8 +126,8 @@ export default function PlayPage() {
 
   const set = (patch: Partial<Builder>) => setB((x) => ({ ...x, ...patch }));
   const setMode = (mode: MatchConfigMode) =>
-    setB((x) => ({ ...defaultConfig(mode, player.nickname), picked: x.picked, mixOn: x.mixOn, mix: x.mix, topics: x.topics, subtopics: x.subtopics, sets: x.sets, rounds: x.rounds }));
-  useEffect(() => localStorage.setItem(LAST_KEY, JSON.stringify({ picked: b.picked, sets: b.sets })), [b.picked, b.sets]);
+    setB((x) => ({ ...defaultConfig(mode, player.nickname), picked: x.picked, mixOn: x.mixOn, mix: x.mix, topics: x.topics, subtopics: x.subtopics, sets: x.sets, rounds: x.rounds, skills: skillModes.includes(mode) ? x.skills : [] }));
+  useEffect(() => localStorage.setItem(LAST_KEY, JSON.stringify({ picked: b.picked, sets: b.sets, skills: b.skills })), [b.picked, b.sets, b.skills]);
 
   const subjects = summary.data?.subjects ?? NONE;
   const names = subjects.map((s) => s.name);
@@ -148,15 +154,25 @@ export default function PlayPage() {
     };
   };
   const pickSets = (sets: number[]) => set({ sets, ...keepTopics(b.picked, sets) });
+  const skillsOn = bySkill(b), chosenSkills = b.skills ?? [];
+  // Toss-ups or bonuses only was chosen beside the skills, so it goes with them.
+  const withoutSkills: Partial<Builder> = skillsOn ? { skills: [], mode: "custom" } : { skills: [] };
   const pickSubjects = (next: string[]) => {
     const picked = next.length === names.length ? [] : next;
     // A subject just added at 0% would light up and bring nothing.
     const added = (picked.length ? picked : names).filter((n) => !(b.picked.length ? b.picked : names).includes(n) || !picked.length);
     set({
       picked,
+      ...withoutSkills,
       mix: b.mixOn ? { ...b.mix, ...Object.fromEntries(added.filter((n) => !b.mix[n]).map((n) => [n, 50])) } : b.mix,
       ...keepTopics(picked, b.sets ?? []),
     });
+  };
+  const choices = skillChoices(skillList.data ?? [], b.sets);
+  /** Skills reach every subject, so the subjects and topics chosen before are let go. */
+  const startSkills = () => {
+    if (skillsOn) set(withoutSkills);
+    else setB((x) => ({ ...(skillModes.includes(x.mode) ? x : { ...defaultConfig("custom", player.nickname), mix: x.mix, sets: x.sets, rounds: x.rounds }), skills: BALANCED, picked: [], mixOn: false, topics: [], subtopics: [] }));
   };
   /** Likewise the subtopics outside the chosen topics. */
   const pickTopics = (topics: string[]) => {
@@ -174,7 +190,9 @@ export default function PlayPage() {
   // What the choices above come to, asked of the server so it always matches what Start will do.
   const config = toConfig(b, names);
   const { seats: _seats, teamAName: _a, teamBName: _b, answerSeconds: _s, ...choice } = config;
-  const key = JSON.stringify(choice);
+  // Against another team, skill practice asks toss-ups only, so the count has to know about the seats.
+  const rivals = skillsOn && b.mode === "custom" && !!config.seats?.some((s) => s.code.startsWith("B"));
+  const key = JSON.stringify(rivals ? { ...choice, seats: config.seats } : choice);
   const [settled, setSettled] = useState(key);
   useEffect(() => {
     const t = window.setTimeout(() => setSettled(key), 200);
@@ -189,17 +207,20 @@ export default function PlayPage() {
   const checking = !names.length || settled !== key || preview.isFetching;
   const found = checking ? undefined : preview.data;
   const nothing = found?.available === 0;
-  const unit = b.mode === "bonuses" ? "bonus question" : b.mode === "review" || b.status === "missed" ? "question" : "toss-up";
+  const unit = b.mode === "bonuses" ? "bonus question" : b.mode === "review" || b.status === "missed" || (skillsOn && b.mode === "custom" && !rivals) ? "question" : "toss-up";
   const official = OFFICIAL.includes(b.mode);
   // A chosen subject that cannot fill its share.
   const short = found && b.picked.length > 1 ? shares(b, names).map((s) => ({ ...s, has: found.subjects.find((x) => x.name === s.name)?.count ?? 0 })).filter((s) => s.has < Math.floor((s.share / 100) * found.selected)) : [];
+  // Likewise a chosen skill. Scientific method and variables are one button, so only the first has a number.
+  const shortSkills = found && skillsOn ? found.skills.filter((s) => s.id !== 2 && s.selected < Math.floor(found.selected / found.skills.filter((x) => x.id !== 2).length)) : [];
   const used = shares(b, names).map((s) => s.name);
+  const skillNames = [...(isBalanced(chosenSkills) ? ["Balanced skills"] : []), ...choices.filter((c) => c.ids.every((id) => chosenSkills.includes(id)) && !(isBalanced(chosenSkills) && BALANCED.includes(c.ids[0]!))).map((c) => c.name)];
   const places = [
-    used.length < names.length ? used.join(" + ") : "All subjects",
+    skillsOn ? (skillNames.length > 2 ? `${skillNames.length} skills` : skillNames.join(" + ")) : used.length < names.length ? used.join(" + ") : "All subjects",
     b.sets?.length ? `${b.sets.length > 1 ? "Sets" : "Set"} ${ranges(b.sets)}` : "All sets",
     ...(b.rounds?.length ? [`${b.rounds.length > 1 ? "Rounds" : "Round"} ${ranges(b.rounds)}`] : []),
-    ...(b.topics?.length ? [b.topics.length > 2 ? `${b.topics.length} topics` : b.topics.join(" + ")] : []),
-    ...(b.subtopics?.length ? [plural(b.subtopics.length, "subtopic")] : []),
+    ...(b.topics?.length && !skillsOn ? [b.topics.length > 2 ? `${b.topics.length} topics` : b.topics.join(" + ")] : []),
+    ...(b.subtopics?.length && !skillsOn ? [plural(b.subtopics.length, "subtopic")] : []),
   ];
   const changed = [
     b.mode !== "custom" && MODE_LABEL[b.mode],
@@ -256,12 +277,39 @@ export default function PlayPage() {
                 <ErrorRow onRetry={() => summary.refetch()} what="subjects" />
               ) : (
                 <div className="flex flex-wrap gap-2">
-                  <Pick on={!b.picked.length} data-testid="pick-subject-all" onClick={() => pickSubjects([])}>All</Pick>
+                  <Pick on={!b.picked.length && !skillsOn} data-testid="pick-subject-all" onClick={() => pickSubjects([])}>All</Pick>
                   {names.map((n) => (
                     <Pick key={n} on={b.picked.includes(n)} data-testid={`pick-subject-${n}`} onClick={() => pickSubjects(toggleIn(b.picked, n))}>
                       {n}
                     </Pick>
                   ))}
+                </div>
+              )}
+            </section>
+
+            <section className="grid gap-3" data-testid="section-skills">
+              <h3 className="text-sm font-semibold">Cross-subject practice</h3>
+              <div><Pick on={skillsOn} data-testid="pick-skills" onClick={startSkills}>General Science & Scientific Skills</Pick></div>
+              {skillsOn && (
+                <div className="grid gap-3 border-l-2 pl-4">
+                  <p className="text-sm text-muted-foreground max-w-[70ch]">These questions come from several subjects. Each one needs a general science skill, such as changing units or reading a graph.</p>
+                  {skillList.isError ? <ErrorRow onRetry={() => void skillList.refetch()} what="the skills" /> : (
+                    <div className="flex flex-wrap gap-1.5">
+                      <Pick data-testid="chip-skill-balanced" on={isBalanced(chosenSkills)} onClick={() => set({ skills: [...BALANCED, ...chosenSkills.filter((id) => id === HISTORY)] })}>Balanced practice</Pick>
+                      {choices.map((c) => (
+                        <Pick key={c.ids[0]} data-testid={`chip-skill-${c.ids[0]}`} on={c.ids.every((id) => chosenSkills.includes(id)) && !(isBalanced(chosenSkills) && BALANCED.includes(c.ids[0]!))} onClick={() => set({ skills: pressSkill(chosenSkills, c.ids) })}>
+                          {c.name} <span className="font-normal opacity-70 inline-block whitespace-nowrap">{plural(c.tossups, "toss-up")}, {c.bonuses === 1 ? "1 bonus" : `${c.bonuses} bonuses`}</span>
+                        </Pick>
+                      ))}
+                    </div>
+                  )}
+                  <p className="text-xs text-muted-foreground max-w-[70ch]">Balanced practice takes turns between six skills. The history of science joins only when you choose it.</p>
+                  {rivals && <p className="text-sm" data-testid="text-skill-rivals">Team B has players, so only toss-ups are asked.</p>}
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <Seg testid="seg-skill-kind" value={b.mode as "custom" | "tossups" | "bonuses"} onChange={(mode) => set({ mode, presentation: mode === "custom" ? b.presentation : "voice" })}
+                      options={[{ value: "custom", label: "Both" }, { value: "tossups", label: "Toss-ups" }, { value: "bonuses", label: "Bonuses" }]} />
+                    <Link href="/skills" className="text-sm underline underline-offset-4 py-1" data-testid="link-skills">Read the study cards</Link>
+                  </div>
                 </div>
               )}
             </section>
@@ -278,7 +326,7 @@ export default function PlayPage() {
               </div>
             </section>
 
-            <section className="grid gap-2">
+            {!skillsOn && <section className="grid gap-2">
               <Opener open={showTopics} onClick={() => setTopicsOpen(!showTopics)} testid="button-topics" title="Topics" note={b.topics?.length ? `${b.topics.length} chosen` : "All"} />
               {showTopics && (
                 <div className="grid gap-3">
@@ -307,7 +355,7 @@ export default function PlayPage() {
                   )}
                 </div>
               )}
-            </section>
+            </section>}
 
             <section className="grid gap-4">
               <Opener open={moreOpen} onClick={() => setMoreOpen(!moreOpen)} testid="button-more-options" title="More options" note={changed.join(", ")} />
@@ -332,7 +380,7 @@ export default function PlayPage() {
                 </div>
               </Field>
 
-            <Field label="How much of each subject" hint={b.mixOn ? "The shares are adjusted for you, so they do not have to add up to 100." : undefined}>
+            {!skillsOn && <Field label="How much of each subject" hint={b.mixOn ? "The shares are adjusted for you, so they do not have to add up to 100." : undefined}>
               <div>
                 <Seg
                   testid="seg-mix"
@@ -364,9 +412,9 @@ export default function PlayPage() {
                   ))}
                 </div>
               )}
-            </Field>
+            </Field>}
 
-            <Field label={`Subtopics${b.subtopics?.length ? ` · ${b.subtopics.length} selected` : " · all"}`}>
+            {!skillsOn && <Field label={`Subtopics${b.subtopics?.length ? ` · ${b.subtopics.length} selected` : " · all"}`}>
               <input
                 data-testid="input-subtopic-filter"
                 placeholder="Search subtopics"
@@ -400,7 +448,7 @@ export default function PlayPage() {
                   </button>
                 )}
               </div>
-            </Field>
+            </Field>}
 
             <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
               <Field label="Format">
@@ -612,19 +660,20 @@ export default function PlayPage() {
                 </div>
               ) : nothing ? (
                 <div className="text-destructive mt-0.5" data-testid="text-no-match">
-                  {b.mode === "review" || b.status === "missed" ? "You have no missed questions here." : "No questions match."} Try another subject, set or topic.
+                  {b.mode === "review" || b.status === "missed" ? "You have no missed questions here." : "No questions match."} {skillsOn ? "Try another skill or set." : "Try another subject, set or topic."}
                 </div>
               ) : (
                 found && (
                   <div className="mt-0.5 text-muted-foreground">
                     {!official && found.selected < (b.questionCount ?? 10) ? (
                       <span className="text-foreground" data-testid="text-few-match">
-                        Only {plural(found.available, unit)} {found.available === 1 ? "matches" : "match"}, so this will be a short practice. Add a set, topic or subject for more.
+                        Only {plural(found.available, unit)} {found.available === 1 ? "matches" : "match"}, so this will be a short practice. {skillsOn ? "Add a skill or a set for more." : "Add a set, topic or subject for more."}
                       </span>
                     ) : (
                       <>
                         {found.available.toLocaleString()} to choose from.
                         {short.map((s) => ` ${s.name} has only ${s.has} here, so the others fill in.`)}
+                        {shortSkills.map((s) => ` ${s.name} has only ${plural(s.tossups + s.bonuses, "question")} here, so the other skills fill in.`)}
                       </>
                     )}
                   </div>

@@ -32,4 +32,6 @@ export interface QuestionDetail {
   /** @nullable */
   pairId: string | null;
   printedCategory: string;
+  /** Scientific skills it needs, the main one first. Most questions have none. */
+  skills?: number[];
 }

@@ -77,7 +77,8 @@ const summary = (await as(ben, `/players/${ben.id}/team/summary`)).data;
 await as(ben, `/players/${ben.id}/team`);
 eq("the team sees the shared weak topic", summary.weak, [{ subject: "Physics", topic: "Mechanics", players: 2 }]);
 eq("names in alphabetical order", summary.members.map((m) => m.nickname), ["Ann", "Ben"]);
-eq("nothing else beside them", Object.keys(summary).sort(), ["days", "members", "next", "noBuzz", "quiet", "subjects", "weak"]);
+eq("nothing else beside them", Object.keys(summary).sort(), ["days", "members", "next", "noBuzz", "quiet", "skills", "subjects", "weak"]);
+eq("skills: a name and a count, never who, never a count of one", summary.skills.every((s) => Object.keys(s).sort().join() === "name,players,skill,tried" && s.players !== 1), true);
 eq("numbers only", [Object.keys(summary.members[0]).sort(), Object.keys(summary.members[0].subjects[0]).sort()], [["id", "nickname", "subjects", "you"], ["right", "subject", "tried"]]);
 eq("a stranger sees no team", [(await as(eve, `/players/${eve.id}/team`)).data.team, (await as(eve, `/players/${eve.id}/team/summary`)).status], [null, 404]);
 for (const m of summary.members.filter((x) => !x.you)) {

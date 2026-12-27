@@ -166,6 +166,8 @@ export interface QuestionDetail {
   /** @nullable */
   pairId: string | null;
   printedCategory: string;
+  /** Scientific skills it needs, the main one first. Most questions have none. */
+  skills?: number[];
 }
 
 export interface PlayerInput {
@@ -413,6 +415,13 @@ export interface MatchConfig {
   questionIds?: string[];
   /** Custom mode only: questions like this one, new ones unless heard is set */
   similarTo?: MatchConfigSimilarTo;
+  /**
+     * Custom, toss-up and bonus practice only: questions whose main scientific skill is one of these, from every subject. Takes the place of subjects and topics.
+     * @maxItems 20
+     * @items.minimum 1
+     * @items.maximum 99
+     */
+  skills?: number[];
 }
 
 export interface MatchInput {
@@ -829,6 +838,34 @@ export interface SubjectProgress {
   status: SubjectProgressStatus;
 }
 
+export type SkillProgressStatus = typeof SkillProgressStatus[keyof typeof SkillProgressStatus];
+
+
+export const SkillProgressStatus = {
+  unknown: 'unknown',
+  weak: 'weak',
+  fine: 'fine',
+} as const;
+
+/**
+ * First chances only, by the main skill of each question. Never added to the subjects.
+ */
+export interface SkillProgress {
+  skill: number;
+  name: string;
+  /** Questions with this main skill */
+  total: number;
+  /** Of those, not read to the player yet */
+  left: number;
+  tried: number;
+  right: number;
+  wrong: number;
+  noBuzz: number;
+  early: number;
+  toReview: number;
+  status: SkillProgressStatus;
+}
+
 export interface Stats {
   attempts: number;
   correct: number;
@@ -855,6 +892,7 @@ export interface Stats {
   firstChances: FirstChances;
   subjects: SubjectProgress[];
   unfinished: MatchSummary | null;
+  skills: SkillProgress[];
 }
 
 export interface DailyFriend {
@@ -1282,6 +1320,18 @@ export interface SimilarPlan {
   heard: number;
 }
 
+/**
+ * What a session on chosen skills would hold of one skill
+ */
+export interface SkillPlan {
+  id: number;
+  name: string;
+  tossups: number;
+  bonuses: number;
+  /** How many of the session it fills */
+  selected: number;
+}
+
 export interface MatchPreview {
   available: number;
   selected: number;
@@ -1289,6 +1339,7 @@ export interface MatchPreview {
   similar: SimilarPlan | null;
   /** How many of the available questions the player has heard before */
   heard: number;
+  skills: SkillPlan[];
 }
 
 export interface RecoveryCodeInfo {
@@ -1453,6 +1504,15 @@ export interface TeamNoBuzz {
   noBuzz: number;
 }
 
+export interface TeamSkill {
+  skill: number;
+  name: string;
+  /** How many find it weak, or 0 when fewer than 2 do; never who */
+  players: number;
+  /** Whether anybody in the team has practiced it */
+  tried: boolean;
+}
+
 export interface TeamSummary {
   days: number;
   next: TeamSuggestion[];
@@ -1461,6 +1521,29 @@ export interface TeamSummary {
   subjects: string[];
   members: TeammateNumbers[];
   noBuzz: TeamNoBuzz[];
+  skills: TeamSkill[];
+}
+
+/**
+ * Questions with this main skill, by set
+ */
+export type SkillInfoTossups = {[key: string]: number};
+
+export type SkillInfoBonuses = {[key: string]: number};
+
+/**
+ * A scientific skill that questions from several subjects need
+ */
+export interface SkillInfo {
+  id: number;
+  name: string;
+  about: string;
+  /** Questions with this main skill, by set */
+  tossups: SkillInfoTossups;
+  bonuses: SkillInfoBonuses;
+  /** Questions the Question Bank lists for it, those with it as a second skill included */
+  found: number;
+  cards: StudyConcept[];
 }
 
 export type ListQuestionsParams = {
@@ -1472,6 +1555,7 @@ export type ListQuestionsParams = {
   format?: ListQuestionsFormat;
   search?: string;
   page?: number;
+  skill?: number;
 };
 
 export type ListQuestionsKind = typeof ListQuestionsKind[keyof typeof ListQuestionsKind];
@@ -1501,6 +1585,7 @@ export type ListAttemptsParams = {
   result?: ListAttemptsResult;
   tag?: ListAttemptsTag;
   page?: number;
+  skill?: number;
 };
 
 export type ListAttemptsKind = typeof ListAttemptsKind[keyof typeof ListAttemptsKind];

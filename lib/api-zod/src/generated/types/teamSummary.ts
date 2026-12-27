@@ -8,6 +8,7 @@
 import type { SharedWeakTopic } from './sharedWeakTopic';
 import type { TeammateNumbers } from './teammateNumbers';
 import type { TeamNoBuzz } from './teamNoBuzz';
+import type { TeamSkill } from './teamSkill';
 import type { TeamSuggestion } from './teamSuggestion';
 import type { TeamTopic } from './teamTopic';
 
@@ -19,4 +20,5 @@ export interface TeamSummary {
   subjects: string[];
   members: TeammateNumbers[];
   noBuzz: TeamNoBuzz[];
+  skills: TeamSkill[];
 }

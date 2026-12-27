@@ -17,4 +17,5 @@ export type ListQuestionsParams = {
   format?: ListQuestionsFormat;
   search?: string;
   page?: number;
+  skill?: number;
 };

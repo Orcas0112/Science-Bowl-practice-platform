@@ -7,6 +7,7 @@
  */
 import type { CountItem } from './countItem';
 import type { SimilarPlan } from './similarPlan';
+import type { SkillPlan } from './skillPlan';
 
 export interface MatchPreview {
   available: number;
@@ -15,4 +16,5 @@ export interface MatchPreview {
   similar: SimilarPlan | null;
   /** How many of the available questions the player has heard before */
   heard: number;
+  skills: SkillPlan[];
 }

@@ -66,6 +66,31 @@ export const GetBankSummaryResponse = zod.object({
 
 
 /**
+ * @summary listSkills
+ */
+export const ListSkillsResponseItem = zod.object({
+  "id": zod.int(),
+  "name": zod.string(),
+  "about": zod.string(),
+  "tossups": zod.record(zod.string(), zod.int()).describe('Questions with this main skill, by set'),
+  "bonuses": zod.record(zod.string(), zod.int()),
+  "found": zod.int().describe('Questions the Question Bank lists for it, those with it as a second skill included'),
+  "cards": zod.array(zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "focus": zod.string(),
+  "whereToLook": zod.string(),
+  "lesson": zod.object({
+  "title": zod.string(),
+  "publisher": zod.string(),
+  "url": zod.string()
+})
+}).describe('What to read about the one concept a missed question tests'))
+}).describe('A scientific skill that questions from several subjects need')
+export const ListSkillsResponse = zod.array(ListSkillsResponseItem)
+
+
+/**
  * @summary listQuestions
  */
 export const ListQuestionsQueryParams = zod.object({
@@ -76,7 +101,8 @@ export const ListQuestionsQueryParams = zod.object({
   "kind": zod.enum(['tossup', 'bonus']).optional(),
   "format": zod.enum(['mc', 'short']).optional(),
   "search": zod.coerce.string().optional(),
-  "page": zod.coerce.number().int().optional()
+  "page": zod.coerce.number().int().optional(),
+  "skill": zod.coerce.number().int().optional()
 })
 
 export const ListQuestionsResponse = zod.object({
@@ -126,7 +152,8 @@ export const GetQuestionResponse = zod.object({
   "status": zod.string(),
   "source": zod.string(),
   "pairId": zod.string().nullable(),
-  "printedCategory": zod.string()
+  "printedCategory": zod.string(),
+  "skills": zod.array(zod.int()).optional().describe('Scientific skills it needs, the main one first. Most questions have none.')
 })
 
 
@@ -400,7 +427,20 @@ export const GetPlayerStatsResponse = zod.object({
   "team": zod.boolean().describe('More than one player answered for the team')
 }).describe('Questions that are over, and how many were answered correctly'),
   "versus": zod.boolean().describe('There was another team')
-}),zod.null()])
+}),zod.null()]),
+  "skills": zod.array(zod.object({
+  "skill": zod.int(),
+  "name": zod.string(),
+  "total": zod.int().describe('Questions with this main skill'),
+  "left": zod.int().describe('Of those, not read to the player yet'),
+  "tried": zod.int(),
+  "right": zod.int(),
+  "wrong": zod.int(),
+  "noBuzz": zod.int(),
+  "early": zod.int(),
+  "toReview": zod.int(),
+  "status": zod.enum(['unknown', 'weak', 'fine'])
+}).describe('First chances only, by the main skill of each question. Never added to the subjects.'))
 })
 
 
@@ -524,6 +564,11 @@ export const createMatchBodyConfigQuestionCountMax = 100;
 
 export const createMatchBodyConfigQuestionIdsMax = 200;
 
+export const createMatchBodyConfigSkillsItemMin = 1;
+export const createMatchBodyConfigSkillsItemMax = 99;
+
+export const createMatchBodyConfigSkillsMax = 20;
+
 
 
 export const CreateMatchBody = zod.object({
@@ -559,7 +604,8 @@ export const CreateMatchBody = zod.object({
   "questionId": zod.string(),
   "heard": zod.boolean().optional(),
   "concept": zod.boolean().optional().describe('Only new questions on the very same concept, from the chosen sets')
-}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set'),
+  "skills": zod.array(zod.int().min(createMatchBodyConfigSkillsItemMin).max(createMatchBodyConfigSkillsItemMax)).max(createMatchBodyConfigSkillsMax).optional().describe('Custom, toss-up and bonus practice only: questions whose main scientific skill is one of these, from every subject. Takes the place of subjects and topics.')
 })
 })
 
@@ -567,6 +613,11 @@ export const createMatchResponseConfigQuestionCountMin = 1;
 export const createMatchResponseConfigQuestionCountMax = 100;
 
 export const createMatchResponseConfigQuestionIdsMax = 200;
+
+export const createMatchResponseConfigSkillsItemMin = 1;
+export const createMatchResponseConfigSkillsItemMax = 99;
+
+export const createMatchResponseConfigSkillsMax = 20;
 
 
 
@@ -604,7 +655,8 @@ export const CreateMatchResponse = zod.object({
   "questionId": zod.string(),
   "heard": zod.boolean().optional(),
   "concept": zod.boolean().optional().describe('Only new questions on the very same concept, from the chosen sets')
-}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set'),
+  "skills": zod.array(zod.int().min(createMatchResponseConfigSkillsItemMin).max(createMatchResponseConfigSkillsItemMax)).max(createMatchResponseConfigSkillsMax).optional().describe('Custom, toss-up and bonus practice only: questions whose main scientific skill is one of these, from every subject. Takes the place of subjects and topics.')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -728,6 +780,11 @@ export const getMatchResponseConfigQuestionCountMax = 100;
 
 export const getMatchResponseConfigQuestionIdsMax = 200;
 
+export const getMatchResponseConfigSkillsItemMin = 1;
+export const getMatchResponseConfigSkillsItemMax = 99;
+
+export const getMatchResponseConfigSkillsMax = 20;
+
 
 
 export const GetMatchResponse = zod.object({
@@ -764,7 +821,8 @@ export const GetMatchResponse = zod.object({
   "questionId": zod.string(),
   "heard": zod.boolean().optional(),
   "concept": zod.boolean().optional().describe('Only new questions on the very same concept, from the chosen sets')
-}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set'),
+  "skills": zod.array(zod.int().min(getMatchResponseConfigSkillsItemMin).max(getMatchResponseConfigSkillsItemMax)).max(getMatchResponseConfigSkillsMax).optional().describe('Custom, toss-up and bonus practice only: questions whose main scientific skill is one of these, from every subject. Takes the place of subjects and topics.')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -900,6 +958,11 @@ export const matchActionResponseConfigQuestionCountMax = 100;
 
 export const matchActionResponseConfigQuestionIdsMax = 200;
 
+export const matchActionResponseConfigSkillsItemMin = 1;
+export const matchActionResponseConfigSkillsItemMax = 99;
+
+export const matchActionResponseConfigSkillsMax = 20;
+
 
 
 export const MatchActionResponse = zod.object({
@@ -936,7 +999,8 @@ export const MatchActionResponse = zod.object({
   "questionId": zod.string(),
   "heard": zod.boolean().optional(),
   "concept": zod.boolean().optional().describe('Only new questions on the very same concept, from the chosen sets')
-}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set'),
+  "skills": zod.array(zod.int().min(matchActionResponseConfigSkillsItemMin).max(matchActionResponseConfigSkillsItemMax)).max(matchActionResponseConfigSkillsMax).optional().describe('Custom, toss-up and bonus practice only: questions whose main scientific skill is one of these, from every subject. Takes the place of subjects and topics.')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -1118,6 +1182,11 @@ export const createRoomResponseMatchOneConfigQuestionCountMax = 100;
 
 export const createRoomResponseMatchOneConfigQuestionIdsMax = 200;
 
+export const createRoomResponseMatchOneConfigSkillsItemMin = 1;
+export const createRoomResponseMatchOneConfigSkillsItemMax = 99;
+
+export const createRoomResponseMatchOneConfigSkillsMax = 20;
+
 
 
 export const CreateRoomResponse = zod.object({
@@ -1205,7 +1274,8 @@ export const CreateRoomResponse = zod.object({
   "questionId": zod.string(),
   "heard": zod.boolean().optional(),
   "concept": zod.boolean().optional().describe('Only new questions on the very same concept, from the chosen sets')
-}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set'),
+  "skills": zod.array(zod.int().min(createRoomResponseMatchOneConfigSkillsItemMin).max(createRoomResponseMatchOneConfigSkillsItemMax)).max(createRoomResponseMatchOneConfigSkillsMax).optional().describe('Custom, toss-up and bonus practice only: questions whose main scientific skill is one of these, from every subject. Takes the place of subjects and topics.')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -1372,6 +1442,11 @@ export const joinRoomResponseMatchOneConfigQuestionCountMax = 100;
 
 export const joinRoomResponseMatchOneConfigQuestionIdsMax = 200;
 
+export const joinRoomResponseMatchOneConfigSkillsItemMin = 1;
+export const joinRoomResponseMatchOneConfigSkillsItemMax = 99;
+
+export const joinRoomResponseMatchOneConfigSkillsMax = 20;
+
 
 
 export const JoinRoomResponse = zod.object({
@@ -1459,7 +1534,8 @@ export const JoinRoomResponse = zod.object({
   "questionId": zod.string(),
   "heard": zod.boolean().optional(),
   "concept": zod.boolean().optional().describe('Only new questions on the very same concept, from the chosen sets')
-}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set'),
+  "skills": zod.array(zod.int().min(joinRoomResponseMatchOneConfigSkillsItemMin).max(joinRoomResponseMatchOneConfigSkillsItemMax)).max(joinRoomResponseMatchOneConfigSkillsMax).optional().describe('Custom, toss-up and bonus practice only: questions whose main scientific skill is one of these, from every subject. Takes the place of subjects and topics.')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -1662,6 +1738,11 @@ export const roomActionResponseMatchOneConfigQuestionCountMax = 100;
 
 export const roomActionResponseMatchOneConfigQuestionIdsMax = 200;
 
+export const roomActionResponseMatchOneConfigSkillsItemMin = 1;
+export const roomActionResponseMatchOneConfigSkillsItemMax = 99;
+
+export const roomActionResponseMatchOneConfigSkillsMax = 20;
+
 
 
 export const RoomActionResponse = zod.object({
@@ -1749,7 +1830,8 @@ export const RoomActionResponse = zod.object({
   "questionId": zod.string(),
   "heard": zod.boolean().optional(),
   "concept": zod.boolean().optional().describe('Only new questions on the very same concept, from the chosen sets')
-}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set'),
+  "skills": zod.array(zod.int().min(roomActionResponseMatchOneConfigSkillsItemMin).max(roomActionResponseMatchOneConfigSkillsItemMax)).max(roomActionResponseMatchOneConfigSkillsMax).optional().describe('Custom, toss-up and bonus practice only: questions whose main scientific skill is one of these, from every subject. Takes the place of subjects and topics.')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -1916,6 +1998,11 @@ export const syncRoomResponseMatchOneConfigQuestionCountMax = 100;
 
 export const syncRoomResponseMatchOneConfigQuestionIdsMax = 200;
 
+export const syncRoomResponseMatchOneConfigSkillsItemMin = 1;
+export const syncRoomResponseMatchOneConfigSkillsItemMax = 99;
+
+export const syncRoomResponseMatchOneConfigSkillsMax = 20;
+
 
 
 export const SyncRoomResponse = zod.object({
@@ -2003,7 +2090,8 @@ export const SyncRoomResponse = zod.object({
   "questionId": zod.string(),
   "heard": zod.boolean().optional(),
   "concept": zod.boolean().optional().describe('Only new questions on the very same concept, from the chosen sets')
-}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set'),
+  "skills": zod.array(zod.int().min(syncRoomResponseMatchOneConfigSkillsItemMin).max(syncRoomResponseMatchOneConfigSkillsItemMax)).max(syncRoomResponseMatchOneConfigSkillsMax).optional().describe('Custom, toss-up and bonus practice only: questions whose main scientific skill is one of these, from every subject. Takes the place of subjects and topics.')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -2169,6 +2257,11 @@ export const previewMatchBodyConfigQuestionCountMax = 100;
 
 export const previewMatchBodyConfigQuestionIdsMax = 200;
 
+export const previewMatchBodyConfigSkillsItemMin = 1;
+export const previewMatchBodyConfigSkillsItemMax = 99;
+
+export const previewMatchBodyConfigSkillsMax = 20;
+
 
 
 export const PreviewMatchBody = zod.object({
@@ -2204,7 +2297,8 @@ export const PreviewMatchBody = zod.object({
   "questionId": zod.string(),
   "heard": zod.boolean().optional(),
   "concept": zod.boolean().optional().describe('Only new questions on the very same concept, from the chosen sets')
-}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set'),
+  "skills": zod.array(zod.int().min(previewMatchBodyConfigSkillsItemMin).max(previewMatchBodyConfigSkillsItemMax)).max(previewMatchBodyConfigSkillsMax).optional().describe('Custom, toss-up and bonus practice only: questions whose main scientific skill is one of these, from every subject. Takes the place of subjects and topics.')
 })
 })
 
@@ -2222,7 +2316,14 @@ export const PreviewMatchResponse = zod.object({
   "onTopic": zod.int(),
   "heard": zod.int()
 }),zod.null()]),
-  "heard": zod.int().describe('How many of the available questions the player has heard before')
+  "heard": zod.int().describe('How many of the available questions the player has heard before'),
+  "skills": zod.array(zod.object({
+  "id": zod.int(),
+  "name": zod.string(),
+  "tossups": zod.int(),
+  "bonuses": zod.int(),
+  "selected": zod.int().describe('How many of the session it fills')
+}).describe('What a session on chosen skills would hold of one skill'))
 })
 
 
@@ -2239,7 +2340,8 @@ export const ListAttemptsQueryParams = zod.object({
   "day": zod.coerce.string().optional(),
   "result": zod.enum(['answered', 'correct', 'missed', 'nobuzz', 'first', 'firstright', 'firstmissed', 'interrupts', 'timed', 'toreview', 'recovered', 'firstanswered', 'firstnobuzz', 'firstnotright']).optional(),
   "tag": zod.enum(['unknown', 'slip', 'early', 'misheard', 'none']).optional(),
-  "page": zod.coerce.number().int().optional()
+  "page": zod.coerce.number().int().optional(),
+  "skill": zod.coerce.number().int().optional()
 })
 
 export const ListAttemptsResponse = zod.object({
@@ -2644,6 +2746,12 @@ export const GetTeamSummaryResponse = zod.object({
   "topic": zod.string(),
   "tossups": zod.int().describe('Different toss-ups the team had a chance at in rooms'),
   "noBuzz": zod.int().describe('Of those, the ones on which time ran out before anybody on the team\'s side buzzed')
+})),
+  "skills": zod.array(zod.object({
+  "skill": zod.int(),
+  "name": zod.string(),
+  "players": zod.int().describe('How many find it weak, or 0 when fewer than 2 do; never who'),
+  "tried": zod.boolean().describe('Whether anybody in the team has practiced it')
 }))
 })
 
