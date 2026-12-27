@@ -1,8 +1,10 @@
 import { itemNames, namedItems } from "./item-names";
 import { FULL_ANSWERS } from "./key-answers";
 import { hasMathNotation, lostNotation, mathForm, spellOut, withCarets } from "./math-notation";
+import { numberValue, readNumber } from "./numbers";
 import { partAnswer } from "./part-answers";
 import type { Question } from "./types";
+import { askedUnits, withoutUnit } from "./units";
 
 export type Verdict = "correct" | "incorrect" | "review";
 
@@ -152,6 +154,38 @@ function distance(a: string, b: string): number {
 }
 
 /** Deterministic evaluation. "review" means a human must rule. */
+/** No spaces, except between two digits: "11/3" is not "1 1/3". A times sign before pi says nothing more. */
+const tight = (s: string) => normalize(`~${s}`).slice(1).replace(/(?<!\d)\s+|\s+(?!\d)/g, "").replace(/(\d)[*×·x]pi\b/g, "$1pi");
+
+/** "(8, -3)", "8, -3" and "x = 8, y = -3" as "8,-3". Null when it is not a pair of numbers. */
+function point(s: string): string | null {
+  const m = s.trim().match(/^\(?\s*(?:x\s*=\s*)?([^,()=]+?)\s*(?:,\s*(?:and\s+)?|\s+and\s+)(?:y\s*=\s*)?([^,()=]+?)\s*\)?$/i);
+  const x = m && readNumber(m[1]!), y = m && readNumber(m[2]!);
+  return x && y ? `${x},${y}` : null;
+}
+
+/** An answer that is one number, a point or an expression, in another spelling than the key. Null when it is something else. */
+function numberAnswer(q: Question, given: string, keys: string[], spoken: boolean): Verdict | null {
+  const pairs = keys.filter((k) => /^\(.*,.*\)$/.test(k.trim())).map(point);
+  if (pairs.some((k) => k !== null) && pairs.includes(point(given))) return "correct";
+
+  const bare = withoutUnit(q.speech, given) ?? given, asksPercent = askedUnits(q.speech).has("percent");
+  const clean = (k: string) => { const n = readNumber(k); return n && asksPercent ? n.replace("%", "") : n; };
+  const numbers = keys.map((k) => clean(k.replace(/^\$/, "").replace(/\s*\((?:zero|\d+)\)$/, ""))).filter((k) => k !== null); // "$8.10", "One (1)"
+  const read = clean(bare);
+  if (numbers.length && read !== null) {
+    if (numbers.includes(read)) return "correct";
+    // The same number with a percent sign nobody asked for goes to a judge. So does another form of it, such as 2/4 for 1/2.
+    return numbers.includes(read.replace("%", "")) || numbers.some((k) => Math.abs(numberValue(k) - numberValue(read)) < 1e-9 || (asksPercent && Math.abs(numberValue(k) / 100 - numberValue(read)) < 1e-9)) ? "review" : "incorrect";
+  }
+  // "49 pi", "h+18", "y=4x+5", and "7.5 x 10^-14 seconds"
+  if (q.subject === "Mathematics" || /π/.test(keys[0]!)) {
+    const spelled = bare.replace(/^(.+?)\s+(?=pi$|π$)/i, (whole, n: string) => readNumber(n) ?? whole);
+    if (keys.some((k) => /[-+=/()π−–]/.test(k) && tight(k) === tight(spelled))) return "correct";
+  }
+  return bare !== given ? evaluate(q, bare, spoken) : null;
+}
+
 export function evaluate(q: Question, given: string, spoken = false): Verdict {
   const disputed = Boolean(q.validatedAnswer);
   const key = acceptedAnswers(q.validatedAnswer ?? q.answer);
@@ -183,6 +217,10 @@ export function evaluate(q: Question, given: string, spoken = false): Verdict {
   if (parts === "unclear") return "review";
   if (parts === "wrong" && !spoken && !q.caution && !disputed) return "incorrect";
   const ordered = orderMatters(q.speech), items = printedItems(q.speech);
+  if (items < 2) {
+    const value = numberAnswer(q, given, key.raw, spoken);
+    if (value === "correct" || value === "review" || (value === "incorrect" && !q.caution && !disputed)) return value;
+  }
   // The lists the key accepts: "3, 1, 2", "All (accept: 1, 2, 3)", "3, 1, 2, 4 (commercial, ...)".
   const itemKeys = key.all.map((k) => itemList(k.replace(/\s*\([^()]*\)$/, ""), items, ordered)).filter((k) => k?.includes(","));
   // A key that says only "All" means every item. It adds that one right answer; any other answer is checked as before.

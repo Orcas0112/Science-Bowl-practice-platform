@@ -7,6 +7,7 @@ import path from "node:path";
 import assert from "node:assert/strict";
 import { byId, inSubject, questions, SUBJECTS } from "./bank";
 import { acceptedAnswers, evaluate, orderMatters, type Verdict } from "./answers";
+import { readNumber } from "./numbers";
 import { ANY_ORDER, SET_ORDER } from "./part-answers";
 import { FULL_ANSWERS } from "./key-answers";
 import { apply, loadQuestion, RuleError, type Action } from "./engine";
@@ -1521,6 +1522,38 @@ test("when the question sets the order, only labels allow another one", () => {
   for (const [id, given] of [["S14-R03-B01", "6 median, 6.5"], ["S11-R10-B10", "zinc (cathode), manganese oxide"], ["S12-R14-B10", "Phanerozoic era, Paleozoic"], ["S14-R13-TU21", "8 double, 0"], ["S13-R13-TU08", "11 smallest, 0"], ["S13-R01-B14", "5/2 y-intercept, 28"], ["S16-R08-B17", "2√10 center, (-5, 2)"],
     ["S13-R01-B14", "2, 1/2, 28"], ["S14-R03-B01", "6, 6, 1/2"], ["S16-R04-TU05", "a guanine"], ["S14-R03-B01", "6 or 6.5"], ["S16-R07-B16", "1 or 1"], ["S13-R01-TU14", "1/3"], ["S13-R01-TU14", "1 or 3"], ["S12-R12-B14", "53/32"]])
     for (const spoken of [false, true]) assert.notEqual(evaluate(byId.get(id!)!, given!, spoken), "correct", `${id}: ${given}`);
+});
+
+test("numbers count in words, with spaces around a slash, and as a pair without brackets", () => {
+  gives([
+    ["S11-R01-B17", "seven hundred twenty-nine", "correct"], ["S11-R01-B17", "seven hundred and twenty nine", "correct"], ["S11-R01-B17", "7 hundred 29", "correct"], ["S11-R01-B17", "seven hundred thirty", "incorrect"],
+    ["S11-R01-B11", "fifteen", "correct"], ["S11-R01-B11", "fifty", "incorrect"], ["S11-R01-B11", "1 5", "incorrect"],
+    ["S11-R05-B16", "minus 64", "correct"], ["S11-R05-B16", "negative sixty-four", "correct"], ["S11-R05-B16", "sixty-four", "incorrect"],
+    ["S11-R15-B22", ".18", "correct"], ["S11-R15-B22", "point one eight", "correct"], ["S11-R07-TU14", "3 1/2", "correct"], ["S11-R07-TU14", "three and a half", "correct"],
+    ["S14-R14-TU07", "1/2", "correct"], ["S14-R14-TU07", "2/4", "review"], ["S11-R03-B03", "3 / 10", "correct"], ["S11-R03-B03", "three tenths", "correct"],
+    // A space between two digits stays
+    ["S13-R17-TU07", "1 1/3", "correct"], ["S13-R17-TU07", "11/3", "incorrect"], ["S12-R12-B03", "11/3", "incorrect"], ["S12-R12-B03", "1 1/3", "review"],
+    ["S11-R11-TU16", "8, -3", "correct"], ["S11-R11-TU16", "(8,-3)", "correct"], ["S11-R11-TU16", "x=8, y=-3", "correct"], ["S11-R11-TU16", "x = 8, y = 3", "review"],
+    ["S11-R03-TU03", "49 pi", "correct"], ["S11-R03-TU03", "49*pi", "correct"], ["S11-R03-TU03", "forty-nine pi", "correct"], ["S12-R10-TU21", "h+18", "correct"], ["S11-R10-B16", "y=4x+5", "correct"], ["S13-R14-TU22", "a-15", "correct"], ["S13-R14-TU22", "15", "review"], ["S14-R14-B22", "4, -8", "correct"], ["S13-R16-B06", "(-1/4, -3 1/4)", "correct"],
+  ]);
+  assert.equal(evaluate(byId.get("S11-R01-B17")!, "seven hundred twenty nine", true), "correct");
+  assert.notEqual(evaluate(byId.get("S11-R11-TU16")!, "-3, 8"), "correct");
+  for (const [text, number] of [["twenty-five hundredths", "25/100"], ["two and two thirds", "2 2/3"], ["fifteen hundred", "1500"], ["12½%", "12 1/2%"], ["1,500", "1500"], ["seven twenty-nine", null], ["20 5", null], ["twenty fifth", null], ["one and two", null], ["5-3/5", null], ["1,2", null]])
+    assert.equal(readNumber(text!), number, text!);
+});
+
+test("a unit counts only when it is the one the question asks for", () => {
+  gives([
+    ["S11-R01-B08", "1.5 meters per second squared", "correct"], ["S11-R01-B08", "1.5 m/s²", "correct"], ["S11-R01-B08", "1.5 m/s^2", "correct"], ["S11-R01-B08", "1.5 meters per second per second", "correct"], ["S11-R01-B08", "1.5 meters per second", "review"],
+    ["S11-R02-B12", "3 hours", "correct"], ["S11-R02-B12", "three hours", "correct"], ["S11-R02-B12", "3 minutes", "review"], ["S11-R02-B12", "4 hours", "incorrect"],
+    ["S11-R09-B06", "84 dollars", "correct"], ["S11-R09-B06", "$84", "correct"], ["S11-R09-B06", "84 cents", "review"], ["S12-R02-B17", "210 cents", "correct"], ["S12-R02-B17", "210 dollars", "review"], ["S12-R02-B17", "$210", "review"], ["S11-R01-B11", "15%", "review"], ["S11-R01-B11", "$15", "review"],
+    ["S12-R03-TU19", "8.10 dollars", "correct"], ["S12-R03-TU19", "8.10", "correct"], ["S12-R03-TU19", "8 dollars and 10 cents", "correct"],
+    ["S11-R01-B11", "15°", "correct"], ["S13-R09-B11", "-273 degrees Celsius", "correct"], ["S13-R09-B11", "-273 F", "review"], ["S14-R08-B15", "160 degrees Fahrenheit", "review"],
+    ["S13-R03-B21", "10sqrt(3) meters per second", "correct"], ["S13-R08-B11", "7.5 x 10^-14 seconds", "correct"],
+    // 8% is a probability, so 8 alone is another number. 156 answers "by what percent".
+    ["S12-R06-B21", "8 percent", "correct"], ["S12-R06-B21", "8", "incorrect"], ["S12-R12-TU14", "156", "correct"], ["S12-R12-TU14", "156 percent", "correct"], ["S12-R12-TU14", "1.56", "review"], ["S15-R05-B15", "40", "correct"],
+    ["S11-R13-TU10", "60%", "correct"], ["S11-R08-TU21", "1 mile east", "correct"], ["S11-R08-TU21", "1 mile", "review"],
+  ]);
 });
 
 test("on multiple choice, a letter and words must name the same choice", () => {
