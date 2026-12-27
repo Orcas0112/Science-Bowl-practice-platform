@@ -42,9 +42,15 @@ function clean(s: RoomSettings): RoomSettings {
   };
 }
 
-export function createRoom(code: string, host: Person, settings: RoomSettings | undefined, memberId: string): RoomState {
+/** What a new room starts with: the settings sent along, or the usual ones on one subject. */
+export function openingSettings(settings?: RoomSettings, subject?: string): Partial<RoomSettings> | undefined {
+  if (subject && !SUBJECTS.includes(subject)) throw new RuleError("There is no such subject.");
+  return settings ?? (subject ? { subjects: [subject] } : undefined);
+}
+
+export function createRoom(code: string, host: Person, settings: Partial<RoomSettings> | undefined, memberId: string): RoomState {
   const room: RoomState = {
-    code, version: 1, hostPlayerId: host.id, settings: clean(settings ?? DEFAULTS), members: [], status: "lobby",
+    code, version: 1, hostPlayerId: host.id, settings: clean({ ...DEFAULTS, ...settings }), members: [], status: "lobby",
     matchId: null, flow: null, participants: null, unlocks: {},
   };
   joinRoom(room, host, memberId);

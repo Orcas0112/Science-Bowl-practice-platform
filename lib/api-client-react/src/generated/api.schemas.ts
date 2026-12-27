@@ -949,6 +949,11 @@ export interface RoomSettings {
 export interface RoomInput {
   playerId: string;
   settings?: RoomSettings;
+  /**
+     * Opens the room on this subject, with the usual settings
+     * @maxLength 60
+     */
+  subject?: string;
 }
 
 export interface RoomJoin {
@@ -1308,6 +1313,56 @@ export interface RemoveTeammateInput {
   playerId: string;
   /** @maxLength 60 */
   memberId: string;
+}
+
+export interface TeamTopic {
+  subject: string;
+  topic: string;
+}
+
+export interface SharedWeakTopic {
+  subject: string;
+  topic: string;
+  /** How many find it weak; never who */
+  players: number;
+}
+
+export type TeamSuggestionReason = typeof TeamSuggestionReason[keyof typeof TeamSuggestionReason];
+
+
+export const TeamSuggestionReason = {
+  weak: 'weak',
+  quiet: 'quiet',
+} as const;
+
+export interface TeamSuggestion {
+  subject: string;
+  topic: string;
+  players: number;
+  reason: TeamSuggestionReason;
+}
+
+export interface TeamSubjectCount {
+  subject: string;
+  /** Different questions they had a first chance at */
+  tried: number;
+  right: number;
+}
+
+export interface TeammateNumbers {
+  id: string;
+  nickname: string;
+  you: boolean;
+  subjects: TeamSubjectCount[];
+}
+
+export interface TeamSummary {
+  days: number;
+  next: TeamSuggestion[];
+  weak: SharedWeakTopic[];
+  quiet: TeamTopic[];
+  subjects: string[];
+  members: TeammateNumbers[];
 }
 
 export type ListQuestionsParams = {

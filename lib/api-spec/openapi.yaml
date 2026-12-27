@@ -1639,6 +1639,47 @@
      }
     }
    }
+  },
+  "/players/{playerId}/team/summary": {
+   "get": {
+    "operationId": "getTeamSummary",
+    "tags": [
+     "teams"
+    ],
+    "summary": "What the player's team has practiced, in numbers only",
+    "parameters": [
+     {
+      "name": "playerId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TeamSummary"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
   }
  },
  "components": {
@@ -3566,6 +3607,11 @@
      },
      "settings": {
       "$ref": "#/components/schemas/RoomSettings"
+     },
+     "subject": {
+      "type": "string",
+      "maxLength": 60,
+      "description": "Opens the room on this subject, with the usual settings"
      }
     },
     "required": [
@@ -4646,6 +4692,160 @@
     "required": [
      "playerId",
      "memberId"
+    ]
+   },
+   "TeamTopic": {
+    "type": "object",
+    "properties": {
+     "subject": {
+      "type": "string"
+     },
+     "topic": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "subject",
+     "topic"
+    ]
+   },
+   "SharedWeakTopic": {
+    "type": "object",
+    "properties": {
+     "subject": {
+      "type": "string"
+     },
+     "topic": {
+      "type": "string"
+     },
+     "players": {
+      "type": "integer",
+      "description": "How many find it weak; never who"
+     }
+    },
+    "required": [
+     "subject",
+     "topic",
+     "players"
+    ]
+   },
+   "TeamSuggestion": {
+    "type": "object",
+    "properties": {
+     "subject": {
+      "type": "string"
+     },
+     "topic": {
+      "type": "string"
+     },
+     "players": {
+      "type": "integer"
+     },
+     "reason": {
+      "type": "string",
+      "enum": [
+       "weak",
+       "quiet"
+      ]
+     }
+    },
+    "required": [
+     "subject",
+     "topic",
+     "players",
+     "reason"
+    ]
+   },
+   "TeamSubjectCount": {
+    "type": "object",
+    "properties": {
+     "subject": {
+      "type": "string"
+     },
+     "tried": {
+      "type": "integer",
+      "description": "Different questions they had a first chance at"
+     },
+     "right": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "subject",
+     "tried",
+     "right"
+    ]
+   },
+   "TeammateNumbers": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "nickname": {
+      "type": "string"
+     },
+     "you": {
+      "type": "boolean"
+     },
+     "subjects": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/TeamSubjectCount"
+      }
+     }
+    },
+    "required": [
+     "id",
+     "nickname",
+     "you",
+     "subjects"
+    ]
+   },
+   "TeamSummary": {
+    "type": "object",
+    "properties": {
+     "days": {
+      "type": "integer"
+     },
+     "next": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/TeamSuggestion"
+      }
+     },
+     "weak": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/SharedWeakTopic"
+      }
+     },
+     "quiet": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/TeamTopic"
+      }
+     },
+     "subjects": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "members": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/TeammateNumbers"
+      }
+     }
+    },
+    "required": [
+     "days",
+     "next",
+     "weak",
+     "quiet",
+     "subjects",
+     "members"
     ]
    }
   }

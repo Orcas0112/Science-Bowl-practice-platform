@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Check, ChevronDown, Eye, EyeOff, Minus, Volume2, VolumeX, X } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getListAttemptsQueryKey, useListAttempts, useTagMiss, type Attempt, type MissTagInputTag, type SimilarPlan } from "@workspace/api-client-react";
@@ -76,13 +76,13 @@ export function planText(p: SimilarPlan) {
 }
 
 /** More of these topics: new questions while there are any, and heard ones only when the player asks for them. */
-export function MoreQuestions({ topics, name, label, testid }: { topics: string[]; name: string; label: string; testid: string }) {
+export function MoreQuestions({ topics, name, label, testid, children }: { topics: string[]; name: string; label: string; testid: string; children?: ReactNode }) {
   const { playerId } = usePlayer();
   const { countOn, practiceOn, pending } = usePractice();
   const chosen = [...new Set(topics)].sort();
   const left = useQuery({ queryKey: ["questions-left", playerId, ...chosen], queryFn: () => countOn(chosen), refetchOnMount: "always" });
   if (left.isError)
-    return <span role="alert" className="text-sm self-center">Could not count the new questions. <button type="button" className="underline underline-offset-4" onClick={() => void left.refetch()}>Try again</button></span>;
+    return <>{children}<span role="alert" className="text-sm self-center">Could not count the new questions. <button type="button" className="underline underline-offset-4" onClick={() => void left.refetch()}>Try again</button></span></>;
   const known = !left.isFetching && left.data, fresh = known ? known.fresh : 5, again = known ? Math.min(5, known.heard) : 0;
   return (
     <>
@@ -96,6 +96,7 @@ export function MoreQuestions({ topics, name, label, testid }: { topics: string[
           {again === 1 ? "Practice 1 you have heard before" : `Practice ${again} you have heard before`}
         </Btn>
       )}
+      {children}
       <span role="status" className="basis-full text-xs text-muted-foreground" data-testid={`${testid}-left`}>
         {!known ? "Counting new questions…" : fresh ? `${fresh} new ${fresh === 1 ? "toss-up" : "toss-ups"} left on ${name}.` : `No new toss-ups left on ${name}.`}
       </span>

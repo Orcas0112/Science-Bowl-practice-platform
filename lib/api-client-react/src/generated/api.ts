@@ -62,6 +62,7 @@ import type {
   TeamCodeInput,
   TeamPlayer,
   TeamPreview,
+  TeamSummary,
   Voice
 } from './api.schemas';
 
@@ -2914,4 +2915,105 @@ export const useRemoveTeammate = <TError = ErrorType<Error>,
       > => {
       return useMutation(getRemoveTeammateMutationOptions(options), queryClient);
     }
+
+export const getGetTeamSummaryUrl = (playerId: string,) => {
+
+
+
+
+  return `/api/players/${playerId}/team/summary`
+}
+
+/**
+ * @summary What the player's team has practiced, in numbers only
+ */
+export const getTeamSummary = async (playerId: string, options?: Parameters<typeof customFetch>[1]): Promise<TeamSummary> => {
+
+  return customFetch<TeamSummary>(getGetTeamSummaryUrl(playerId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetTeamSummaryQueryKey = (playerId: string,) => {
+    return [
+    `/api/players/${playerId}/team/summary`
+    ] as const;
+    }
+
+
+export const getGetTeamSummaryQueryOptions = <TData = Awaited<ReturnType<typeof getTeamSummary>>, TError = ErrorType<Error>>(playerId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTeamSummary>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetTeamSummaryQueryKey(playerId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getTeamSummary>>> = ({ signal }) => getTeamSummary(playerId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: playerId !== null && playerId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getTeamSummary>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetTeamSummaryQueryResult = NonNullable<Awaited<ReturnType<typeof getTeamSummary>>>
+export type GetTeamSummaryQueryError = ErrorType<Error>
+
+
+/** @summary What the player's team has practiced, in numbers only */
+export function useGetTeamSummary<TData = Awaited<ReturnType<typeof getTeamSummary>>, TError = ErrorType<Error>>(
+ playerId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTeamSummary>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getTeamSummary>>,
+          TError,
+          Awaited<ReturnType<typeof getTeamSummary>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary What the player's team has practiced, in numbers only */
+export function useGetTeamSummary<TData = Awaited<ReturnType<typeof getTeamSummary>>, TError = ErrorType<Error>>(
+ playerId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTeamSummary>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getTeamSummary>>,
+          TError,
+          Awaited<ReturnType<typeof getTeamSummary>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary What the player's team has practiced, in numbers only */
+export function useGetTeamSummary<TData = Awaited<ReturnType<typeof getTeamSummary>>, TError = ErrorType<Error>>(
+ playerId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTeamSummary>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary What the player's team has practiced, in numbers only */
+export function useGetTeamSummary<TData = Awaited<ReturnType<typeof getTeamSummary>>, TError = ErrorType<Error>>(
+ playerId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTeamSummary>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetTeamSummaryQueryOptions(playerId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
 

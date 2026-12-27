@@ -13,7 +13,7 @@ import { momentsFor, stats } from "./stats";
 import { buildQueue, candidates, rng, seenIn, similarPlan } from "./select";
 import { view } from "./view";
 import { perspective } from "./perspective";
-import { applyAction, clipsNeeded, createRoom, joinRoom, roomView, advance, type RoomState } from "../rooms/room";
+import { applyAction, clipsNeeded, createRoom, openingSettings, joinRoom, roomView, advance, type RoomState } from "../rooms/room";
 import { joinClips, keyOf, readClip, saveClip } from "../speech/clip";
 import { STANDARD_LINES } from "../speech/lines";
 import { artFor } from "./art";
@@ -24,7 +24,7 @@ import { corrections } from "../speech/pronounce";
 import { CARDS, frameView, ownsFrame, PLATES, rowComplete } from "./elements";
 import { counter, LIMITS, limitsFor, network } from "../lib/limits";
 import { joinCode } from "../lib/codes";
-import { leaderOf, teamView, type MemberRow } from "./team";
+import { leaderOf, numbersOf, QUIET_DAYS, teamSummary, teamView, type MemberRow } from "./team";
 import { GUESSES, hashCode, nameKey, newCode, readCode, current, newDay, waitFor, waitText, wrongGuess } from "./recovery";
 import { ACHIEVEMENTS, newlyUnlocked, type MatchRecord } from "./achievements";
 import type { GameEvent, MatchConfig, MatchState, Question } from "./types";
@@ -1119,4 +1119,71 @@ test("a team shows its members by name, never their player ids, and the longest 
 test("trying team codes has its own allowance", () => {
   for (const path of ["/teams/lookup", "/teams/join"]) assert.deepEqual(limitsFor("POST", path), ["teamCodes"]);
   assert.deepEqual(limitsFor("POST", "/teams"), ["newTeams"]);
+});
+
+const onTopic = (topic: string, n: number) => questions.filter((q) => q.kind === "tossup" && q.topic === topic && !q.skipScoring).slice(0, n);
+const mate = (id: string, all: MatchState[]) => ({
+  row: { id, playerId: `secret-${id}`, joinedAt: new Date(0), nickname: id.toUpperCase(), initials: "X", color: "#000", facts: {} } satisfies MemberRow, numbers: numbersOf(attempts(all)),
+});
+/** Seen by the first of them, and read from the database in no particular order. */
+const summaryOf = (mates: ReturnType<typeof mate>[], now: number) =>
+  teamSummary(mates.map((m) => m.row).reverse(), new Map(mates.map((m) => [m.row.playerId, m.numbers])), mates[0]!.row.playerId, now);
+test("a team summary counts like My Progress and finds what two or more players are weak in", () => {
+  const mech = onTopic("Mechanics", 6);
+  const five = mech.slice(0, 5);
+  const weak = five.map((q, i) => solo(q, i < 2 ? "right" : i < 4 ? "wrong" : "silent")), good = five.map((q) => solo(q, "right")), few = five.slice(0, 4).map((q) => solo(q, "wrong"));
+  const now = Date.parse(weak[0]!.events[0]!.at) + 60_000;
+  const two = summaryOf([mate("a", weak), mate("b", weak), mate("c", good), mate("d", few), mate("e", [])], now);
+  assert.deepEqual(two.weak, [{ subject: "Physics", topic: "Mechanics", players: 2 }], "four questions are too few to judge");
+  assert.deepEqual(two.members.map((m) => [m.id, m.you]), [["a", true], ["b", false], ["c", false], ["d", false], ["e", false]]);
+  assert.deepEqual(two.next[0], { subject: "Physics", topic: "Mechanics", players: 2, reason: "weak" });
+  const own = stats(weak).subjects[0]!;
+  assert.deepEqual(two.members[0]!.subjects.find((s) => s.subject === "Physics"), { subject: "Physics", tried: own.tried, right: own.right });
+  assert.deepEqual([own.tried, own.right], [5, 2]);
+  assert.deepEqual(two.members[4]!.subjects.map((s) => s.tried), [0, 0, 0, 0, 0, 0], "no practice is shown as none");
+  assert.deepEqual(summaryOf([mate("a", weak), mate("c", good)], now).weak, [], "one weak player is told to nobody");
+  // Practicing again does not change a first chance.
+  assert.deepEqual(mate("a", [...weak, ...five.map((q) => solo(q, "right"))]).numbers.subjects, mate("a", weak).numbers.subjects);
+});
+test("a topic is quiet when nobody in the team met it for 14 days", () => {
+  const s = solo(onTopic("Mechanics", 1)[0]!, "right"), at = Date.parse(attempts([s])[0]!.event.at), day = 86_400_000;
+  const quiet = (now: number) => summaryOf([mate("a", []), mate("b", [s])], now);
+  assert.equal(quiet(at + QUIET_DAYS * day).quiet.some((t) => t.topic === "Mechanics"), false);
+  assert.equal(quiet(at + QUIET_DAYS * day + 1).quiet.some((t) => t.topic === "Mechanics"), true);
+  const r = quiet(at);
+  assert.equal(r.quiet.length, new Set(questions.map((q) => q.topic)).size - 1);
+  assert.equal(new Set(r.next.map((t) => t.subject)).size, 3, "three suggestions from three subjects");
+  assert.ok(r.next.every((t) => t.reason === "quiet"));
+});
+test("a team summary names no question, answer, reason, player id or weak player, and nothing for a team of one", () => {
+  const weak = onTopic("Mechanics", 5).map((q) => solo(q, "wrong"));
+  const r = summaryOf([mate("a", weak), mate("b", weak)], Date.now());
+  assert.deepEqual(Object.keys(r).sort(), ["days", "members", "next", "quiet", "subjects", "weak"]);
+  assert.deepEqual(Object.keys(r.members[1]!).sort(), ["id", "nickname", "subjects", "you"]);
+  assert.deepEqual(Object.keys(r.members[1]!.subjects[0]!).sort(), ["right", "subject", "tried"]);
+  assert.deepEqual(Object.keys(r.weak[0]!).sort(), ["players", "subject", "topic"]);
+  for (const n of r.next) assert.deepEqual(Object.keys(n).sort(), ["players", "reason", "subject", "topic"]);
+  assert.deepEqual(r.next.map((n) => n.reason), ["weak", "quiet", "quiet"]);
+  assert.doesNotMatch(JSON.stringify(r), /secret/);
+  const alone = summaryOf([mate("a", weak)], Date.now());
+  assert.deepEqual([alone.next, alone.weak, alone.quiet], [[], [], []]);
+});
+test("the topic most players are weak in comes first, and none is suggested twice", () => {
+  const wrong = (topic: string) => onTopic(topic, 5).map((q) => solo(q, "wrong"));
+  const astro = wrong("Astronomy and Space Science"), mech = wrong("Mechanics");
+  const r = summaryOf([mate("a", [...astro, ...mech]), mate("b", [...astro, ...mech]), mate("c", mech)], Date.now() + 365 * 86_400_000);
+  assert.deepEqual(r.weak.map((t) => [t.topic, t.players]), [["Mechanics", 3], ["Astronomy and Space Science", 2]]);
+  assert.ok(r.quiet.some((t) => t.topic === "Mechanics"), "weak and long ago");
+  assert.equal(new Set(r.next.map((t) => t.topic)).size, 3);
+});
+test("a member who left during the count is gone, and one who just joined waits for the next look", () => {
+  const a = mate("a", []), b = mate("b", []), c = mate("c", []);
+  const numbers = new Map([a, b].map((m) => [m.row.playerId, m.numbers]));
+  assert.deepEqual(teamSummary([a.row, c.row], numbers, "secret-a", 0).members.map((m) => m.id), ["a"]);
+});
+test("a room can open on one subject with the usual settings", () => {
+  const r = createRoom("ABCDEF", { id: "p", nickname: "P", initials: "P" }, openingSettings(undefined, "Physics"), "m");
+  assert.deepEqual([r.settings.subjects, r.settings.questionCount, r.settings.teamAName], [["Physics"], 10, "Team A"]);
+  assert.throws(() => openingSettings(undefined, "Nonsense"));
+  assert.equal(openingSettings(), undefined);
 });

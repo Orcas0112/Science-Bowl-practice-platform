@@ -124,6 +124,16 @@ eq("removed, new code", [r[0], r[1].members.length, r[1].code !== old], [200, 14
 eq("they see no team", await team(inn[14]), null);
 eq("cannot come back", (await c("/teams/join", { playerId: inn[14], code: old }))[0], 404);
 eq("removing twice", (await c("/teams/remove", { playerId: P[0], memberId: last }))[0], 404);
+const summary = (p) => c(`/players/${p}/team/summary`, undefined, "GET");
+r = await summary(P[0]);
+eq("summary: members by their team id only", [r[0], r[1].members.map((m) => m.id).sort()], [200, (await team(P[0])).members.map((m) => m.id).sort()]);
+eq("summary: not for a removed player, nor without a team", [(await summary(inn[14]))[0], (await summary(out[0]))[0]], [404, 404]);
+const goer = (await team(inn[13])).members.find((m) => m.you).id;
+await c("/teams/leave", { playerId: inn[13] });
+eq("summary: gone right after leaving", (await summary(P[0]))[1].members.some((m) => m.id === goer), false);
+await c("/teams/join", { playerId: inn[13], code: (await team(P[0])).code });
+eq("room on a subject", (await c("/rooms", { playerId: out[2], subject: "Physics" }))[1].settings.subjects, ["Physics"]);
+eq("room on an unknown subject", (await c("/rooms", { playerId: out[2], subject: "Nonsense" }))[0] >= 400, true);
 const own = await c(`/players/${inn[14]}`, undefined, "GET");
 eq("own record stays", own[0], 200);
 r = await Promise.all([c("/teams/leave", { playerId: P[0] }), c("/teams/leave", { playerId: P[1] }), c("/teams/code", { playerId: P[0] })]);

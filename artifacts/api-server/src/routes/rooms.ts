@@ -7,7 +7,7 @@ import { joinCode } from "../lib/codes";
 import { forLog, logger } from "../lib/logger";
 import { rng } from "../game/select";
 import { award, findPlayer, HttpError, states, type Tx } from "../game/store";
-import { advance, applyAction, clipsNeeded, createRoom, joinRoom, roomView, type RoomState } from "../rooms/room";
+import { advance, applyAction, clipsNeeded, createRoom, openingSettings, joinRoom, roomView, type RoomState } from "../rooms/room";
 import { closing, nextAt } from "../rooms/flow";
 import { peek, prefetch, synth } from "../speech/tts";
 import { voiceId } from "../speech/voices";
@@ -153,7 +153,7 @@ router.post("/rooms", async (req, res) => {
   const player = await findPlayer(body.playerId);
   for (let attempt = 0; ; attempt++) {
     const code = joinCode();
-    const room = createRoom(code, player, body.settings, randomUUID());
+    const room = createRoom(code, player, openingSettings(body.settings, body.subject), randomUUID());
     const made = await db.insert(roomsTable).values({ code, state: room }).onConflictDoNothing().returning();
     if (made.length) return void res.status(201).json(roomView(room, null, player.id, Date.now()));
     if (attempt > 5) throw new HttpError(503, "Could not create a room. Try again.");

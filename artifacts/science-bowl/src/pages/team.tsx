@@ -7,13 +7,14 @@ import {
 } from "@workspace/api-client-react";
 import { PageHeader } from "@/components/shell";
 import { Btn, ErrorRow, Panel } from "@/components/kit";
+import { InviteFirst, TeamNumbers } from "@/components/team-summary";
 import { FlairBadge } from "@/components/flair";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePlayer } from "@/lib/player";
 import { useToast } from "@/hooks/use-toast";
 import { apiErrorMessage } from "./multiplayer";
 
-const SHARED = "Your teammates will see your nickname and badge, how much you practiced, and your first-chance results, including practice from before you joined. They never see which questions you missed.";
+const SHARED = "Your teammates will see your nickname and badge, how much you practiced, and your first-chance results, including practice from before you joined. The page also shows how many players find a topic weak, without names. They never see which questions you missed.";
 const INPUT = "h-11 w-full min-w-0 px-3 bg-background border border-input rounded-sm text-base focus:outline-none focus:ring-2 focus:ring-ring";
 const Wrong = ({ error }: { error: unknown }) => (error ? <p role="alert" className="text-sm text-destructive">{apiErrorMessage(error)}</p> : null);
 
@@ -164,6 +165,9 @@ function MyTeamView({ team }: { team: Team }) {
   return (
     <>
       <PageHeader title={team.name} meta={`${team.members.length} of ${team.max} players`} />
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 mb-6">
+        {alone ? <InviteFirst /> : <TeamNumbers members={team.members.map((m) => m.id).sort().join()} />}
+      </div>
       <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-6 items-start">
         <Panel title="Players">
           <ul>{team.members.map((m) => <Mate key={m.id} m={m} manage={team.leader} />)}</ul>

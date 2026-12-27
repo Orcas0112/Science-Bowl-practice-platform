@@ -4,8 +4,9 @@ import { eq } from "drizzle-orm";
 import { db, playersTable, teamMembersTable, teamsTable } from "@workspace/db";
 import { CreateTeamBody, JoinTeamBody, LeaveTeamBody, LookUpTeamBody, RemoveTeammateBody, ReplaceTeamCodeBody } from "@workspace/api-zod";
 import { joinCode } from "../lib/codes";
-import { leaderOf, TEAM_MAX, teamView, type MemberRow } from "../game/team";
-import { findPlayer, HttpError, type Tx } from "../game/store";
+import { leaderOf, numbersOf, TEAM_MAX, teamSummary, teamView, type MemberRow, type Numbers } from "../game/team";
+import { attempts } from "../game/attempts";
+import { findPlayer, HttpError, states, type Tx } from "../game/store";
 
 const router: IRouter = Router();
 type Conn = Tx | typeof db;
@@ -62,6 +63,35 @@ router.get("/players/:playerId/team", async (req, res) => {
   const p = await findPlayer(req.params.playerId);
   const [row] = await db.select({ team: teamsTable }).from(teamMembersTable).innerJoin(teamsTable, eq(teamsTable.id, teamMembersTable.teamId)).where(eq(teamMembersTable.playerId, p.id));
   res.set("Cache-Control", "no-store").json({ team: row ? await show(db, row.team, p.id) : null });
+});
+
+/**
+ * Counting a player's whole history takes a moment, and teammates tend to look at the same time, so each count is
+ * kept for half a minute. Who is in the team is read every time.
+ */
+const KEPT_MS = 30_000;
+const counted = new Map<string, { until: number; numbers: Promise<Numbers> }>();
+function numbersFor(playerId: string, fresh: boolean) {
+  const now = Date.now(), known = counted.get(playerId);
+  if (!fresh && known && known.until > now) return known.numbers;
+  for (const [id, c] of counted) if (c.until <= now) counted.delete(id);
+  const numbers = states(playerId).then((all) => numbersOf(attempts(all)));
+  counted.set(playerId, { until: now + KEPT_MS, numbers });
+  numbers.catch(() => { if (counted.get(playerId)?.numbers === numbers) counted.delete(playerId); });
+  return numbers;
+}
+
+router.get("/players/:playerId/team/summary", async (req, res) => {
+  const p = await findPlayer(req.params.playerId);
+  const [mine] = await db.select({ teamId: teamMembersTable.teamId }).from(teamMembersTable).where(eq(teamMembersTable.playerId, p.id));
+  if (!mine) throw new HttpError(404, "You are not in a team.");
+  // One after another: fifteen long histories at once would fill the memory.
+  const numbers = new Map<string, Numbers>();
+  for (const m of await membersOf(db, mine.teamId)) numbers.set(m.playerId, await numbersFor(m.playerId, m.playerId === p.id)); // their own are always up to date
+  // Someone may have left meanwhile, or this player may have.
+  const members = await membersOf(db, mine.teamId);
+  if (!members.some((m) => m.playerId === p.id)) throw new HttpError(404, "You are not in a team.");
+  res.set("Cache-Control", "no-store").json(teamSummary(members, numbers, p.id, Date.now()));
 });
 
 router.post("/teams", async (req, res) => {

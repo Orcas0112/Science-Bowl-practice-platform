@@ -1021,6 +1021,8 @@ export const createRoomBodySettingsAnswerSecondsMax = 30;
 export const createRoomBodySettingsSpeedMin = 0.7;
 export const createRoomBodySettingsSpeedMax = 1.4;
 
+export const createRoomBodySubjectMax = 60;
+
 
 
 export const CreateRoomBody = zod.object({
@@ -1038,7 +1040,8 @@ export const CreateRoomBody = zod.object({
   "teamBName": zod.string(),
   "voice": zod.string(),
   "speed": zod.number().min(createRoomBodySettingsSpeedMin).max(createRoomBodySettingsSpeedMax)
-}).optional()
+}).optional(),
+  "subject": zod.string().max(createRoomBodySubjectMax).optional().describe('Opens the room on this subject, with the usual settings')
 })
 
 export const createRoomResponseSettingsQuestionCountMin = 1;
@@ -2395,6 +2398,44 @@ export const RemoveTeammateResponse = zod.object({
 }).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
   "you": zod.boolean(),
   "leader": zod.boolean()
+}))
+})
+
+
+/**
+ * @summary What the player's team has practiced, in numbers only
+ */
+export const GetTeamSummaryParams = zod.object({
+  "playerId": zod.coerce.string()
+})
+
+export const GetTeamSummaryResponse = zod.object({
+  "days": zod.int(),
+  "next": zod.array(zod.object({
+  "subject": zod.string(),
+  "topic": zod.string(),
+  "players": zod.int(),
+  "reason": zod.enum(['weak', 'quiet'])
+})),
+  "weak": zod.array(zod.object({
+  "subject": zod.string(),
+  "topic": zod.string(),
+  "players": zod.int().describe('How many find it weak; never who')
+})),
+  "quiet": zod.array(zod.object({
+  "subject": zod.string(),
+  "topic": zod.string()
+})),
+  "subjects": zod.array(zod.string()),
+  "members": zod.array(zod.object({
+  "id": zod.string(),
+  "nickname": zod.string(),
+  "you": zod.boolean(),
+  "subjects": zod.array(zod.object({
+  "subject": zod.string(),
+  "tried": zod.int().describe('Different questions they had a first chance at'),
+  "right": zod.int()
+}))
 }))
 })
 
