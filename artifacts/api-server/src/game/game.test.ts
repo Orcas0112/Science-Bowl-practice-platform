@@ -10,7 +10,7 @@ import { evaluate } from "./answers";
 import { apply, loadQuestion, RuleError, type Action } from "./engine";
 import { attempts, history, topicProgress } from "./attempts";
 import { stats } from "./stats";
-import { buildQueue, rng } from "./select";
+import { buildQueue, rng, seenIn } from "./select";
 import { view } from "./view";
 import { perspective } from "./perspective";
 import { applyAction, clipsNeeded, createRoom, joinRoom, roomView, advance, type RoomState } from "../rooms/room";
@@ -654,4 +654,68 @@ test("the chosen review questions are not sent while they are being played", () 
   assert.ok(!JSON.stringify(view(s)).includes(tossup.id));
   s.phase = "finished";
   assert.deepEqual(view(s).config.questionIds, [tossup.id]);
+});
+
+// S11-R01-TU16 is a Chemistry toss-up printed with a Physics bonus.
+const crossed = byId.get("S11-R01-TU16")!;
+const crossedOnly: Partial<MatchConfig> = { sets: [crossed.set], rounds: [crossed.round], subjects: [{ name: crossed.subject, percent: 1 }] };
+
+test("a toss-up keeps its printed bonus when the two have different subjects", () => {
+  assert.notEqual(byId.get(crossed.pairId!)!.subject, crossed.subject);
+  const pairs = questions.filter((q) => q.kind === "tossup" && !q.skipScoring && q.pairId && !byId.get(q.pairId)!.skipScoring);
+  assert.equal(pairs.filter((q) => byId.get(q.pairId!)!.subject !== q.subject).length, 284);
+  for (const mode of ["regional", "national", "computer", "solo", "custom"] as const)
+    assert.equal(buildQueue({ ...config, mode, ...crossedOnly }, none(), "x", 60).find(([t]) => t === crossed.id)![1], crossed.pairId, mode);
+  assert.ok(buildQueue({ ...config, mode: "tossups", ...crossedOnly }, none(), "x", 60).every(([, b]) => b === null));
+  assert.ok(buildQueue({ ...config, mode: "bonuses" }, none(), "x", 20).every(([t, b]) => t === null && b));
+});
+
+test("full matches are made of whole pairs that can be scored", () => {
+  for (const mode of ["regional", "national", "computer"] as const) {
+    const queue = buildQueue({ ...config, mode }, none(), mode, 60);
+    assert.equal(queue.length, 60);
+    assert.ok(queue.every(([t, b]) => b && byId.get(t!)!.pairId === b && !byId.get(b)!.skipScoring), mode);
+  }
+});
+
+test("unseen covers the bonus too, in any subject and without a topic", () => {
+  const seen = new Set([crossed.pairId!]);
+  const alone = buildQueue({ ...config, mode: "custom", status: "unseen", ...crossedOnly }, { ...none(), seen }, "x", 60);
+  assert.equal(alone.find(([t]) => t === crossed.id)![1], null);
+  // Heard bonuses in all sets but one: a match takes its pairs from that set.
+  const most = new Set(questions.filter((q) => q.kind === "bonus" && q.set !== 13).map((q) => q.id));
+  const match = buildQueue({ ...config, mode: "national", status: "unseen" }, { ...none(), seen: most }, "x", 60);
+  assert.ok(match.every(([t, b]) => b && byId.get(t!)!.set === 13 && !most.has(b)));
+});
+
+test("a session with bonuses takes pairs whose bonus is new, in every mode, and so does a room", async () => {
+  const heard = new Set(questions.filter((q) => q.kind === "bonus" && q.set !== 13).map((q) => q.id));
+  for (const mode of ["solo", "computer", "custom", "quick"] as const) {
+    const queue = buildQueue({ ...config, mode }, { ...none(), seen: heard }, "x", 20);
+    assert.ok(queue.some(([, b]) => b) && queue.every(([, b]) => !b || !heard.has(b)), mode);
+  }
+  const past = match();
+  past.heard = Object.fromEntries(questions.filter((q) => q.set !== 13).map((q) => [q.id, "2027-01-01T00:00:00.000Z"]));
+  const room = createRoom("ABCDEF", person("host"), undefined, "m-host");
+  joinRoom(room, person("guest"), "m-guest");
+  await applyAction(room, null, { playerId: "guest", type: "ready", ready: true }, 0, io);
+  const m = (await applyAction(room, null, { playerId: "host", type: "start" }, 0, { ...io, past: async () => [past] }))!;
+  assert.ok(m.queue.every(([t]) => byId.get(t!)!.set === 13));
+});
+
+test("the first time a question was heard is kept when it is read again", () => {
+  const s = match();
+  apply(s, { type: "start_reading" }, 1000, rng("x"));
+  const first = s.heard![tossup.id];
+  s.phase = "ready";
+  apply(s, { type: "start_reading" }, 9000, rng("x"));
+  assert.equal(s.heard![tossup.id], first);
+});
+
+test("a question left in the middle of its reading counts as heard", () => {
+  const s = match();
+  assert.equal(seenIn([s]).size, 0);
+  act(s, { type: "start_reading" });
+  assert.deepEqual([...seenIn([s])], [tossup.id]);
+  assert.ok(!("heard" in view(s)));
 });

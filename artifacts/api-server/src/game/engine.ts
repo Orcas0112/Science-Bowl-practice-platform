@@ -191,6 +191,7 @@ export function apply(s: MatchState, a: Action, now: number, random: () => numbe
       need(s.phase === "ready", "No question is waiting to be read.");
       s.phase = s.current === "tossup" ? "tossup" : "bonus";
       s.readingStarted = true;
+      if (!s.heard?.[q.id]) s.heard = { ...s.heard, [q.id]: new Date(now).toISOString() };
       if (s.halfMs !== null && s.clockStartedAt === null) s.clockStartedAt = now;
       return;
     case "reading_finished":

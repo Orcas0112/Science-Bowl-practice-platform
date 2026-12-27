@@ -52,6 +52,8 @@ export interface MatchState {
   readingStarted: boolean; readingDone: boolean; readingDoneAt?: number | null; restartReading: boolean;
   buzz: { interrupted: boolean; fraction: number | null; msAfterRead: number | null } | null;
   buzzedTeams: Team[];
+  /** When the reading of each question first began, also if nobody finished it. Missing in older matches. */
+  heard?: Record<string, string>;
   half: number; halfMs: number | null; clockStartedAt: number | null;
   tiebreakStart: number | null;
   bots: Record<string, { willBuzz: boolean; atFraction: number | null; afterReadMs: number | null; knows: boolean }>;

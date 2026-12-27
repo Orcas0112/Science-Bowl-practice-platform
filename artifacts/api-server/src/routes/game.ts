@@ -6,7 +6,7 @@ import { db, matchesTable, playersTable, unlocksTable } from "@workspace/db";
 import { CreateMatchBody, CreatePlayerBody, ListAttemptsQueryParams, MatchActionBody, PreviewMatchBody, RecordProfileEventBody, TagMissBody, UpdatePlayerBody } from "@workspace/api-zod";
 import { byId, questions, SUBJECTS } from "../game/bank";
 import { attempts, answered, history as questionHistory, MISS_TAGS, RESULTS, tagKey, toReview } from "../game/attempts";
-import { buildQueue, candidates, isOfficial, rng, type History } from "../game/select";
+import { buildQueue, candidates, isOfficial, rng, seenIn, type History } from "../game/select";
 import { apply, currentQuestion, loadQuestion, RuleError } from "../game/engine";
 import { view } from "../game/view";
 import { ACHIEVEMENTS, type Facts } from "../game/achievements";
@@ -25,7 +25,7 @@ const router: IRouter = Router();
 function history(all: MatchState[]): History {
   const list = attempts(all);
   return {
-    seen: new Set(all.flatMap((s) => s.events.map((e) => e.qid))),
+    seen: seenIn(all),
     missed: new Set(toReview(list).map((a) => a.question.id)),
     answered: new Set(list.filter(answered).map((a) => a.question.id)),
   };
