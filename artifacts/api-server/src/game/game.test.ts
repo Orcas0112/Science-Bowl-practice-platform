@@ -1325,6 +1325,11 @@ test("item numbers count in any common form, and only when the question numbers 
   check("S12-R14-B11", "incorrect", ["12", "123", "1", "3", "1, 2, 3"]);
   check("S12-R14-B11", "review", ["1-3"]);
   check("S12-R14-B07", "incorrect", ["1-3"]); // key "1 and 2": wrong either way
+  // The same inside a longer list, key "1, 3, 4"
+  check("S13-R05-B09", "correct", ["1, 3, 4", "1-3-4", "431", "1, 3-4"]);
+  check("S13-R05-B09", "review", ["1-3, 4"]);
+  check("S13-R05-B09", "incorrect", ["1-2, 4", "1-4", "1, 2-4", "1, 1, 3, 4"]);
+  check("S11-R17-B23", "review", ["1-3, 4", "1-4"]); // all four are right
   // "All (accept: 1, 2, 3)"
   for (const id of ["S11-R12-B22", "S11-R03-TU22"]) {
     check(id, "correct", ["All", "1, 2, 3", "3, 2, 1", "1 2 3", "123", "3-2-1"]);

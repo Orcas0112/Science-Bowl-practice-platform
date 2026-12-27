@@ -90,14 +90,15 @@ export function evaluate(q: Question, given: string, spoken = false): Verdict {
   g = g.replace(/^[wxyz]\)\s*/, "");
   if (key.all.includes(g)) return "correct";
   const ordered = orderMatters(q.speech), items = printedItems(q.speech);
-  // Every list the key prints: "3, 1, 2", "All (accept: 1, 2, 3)", "3, 1, 2, 4 (commercial, ...)".
+  // The lists the key accepts: "3, 1, 2", "All (accept: 1, 2, 3)", "3, 1, 2, 4 (commercial, ...)".
   const itemKeys = key.all.map((k) => itemList(k.replace(/\s*\([^()]*\)$/, ""), items, ordered)).filter((k) => k?.includes(","));
   const picked = itemKeys.length ? itemList(g, items, ordered) : null;
   if (picked) {
-    const range = !ordered && g.match(/^(\d)\s*-\s*(\d)$/); // "1-3" can also mean 1 to 3
-    if (range && Number(range[2]) - Number(range[1]) > 1) {
-      const between = Array.from({ length: Number(range[2]) - Number(range[1]) + 1 }, (_, i) => Number(range[1]) + i).join(",");
-      return itemKeys.includes(picked) || itemKeys.includes(between) ? "review" : "incorrect";
+    // "1-3" can also mean 1 to 3, unless it is part of a chain such as "1-3-4".
+    if (!ordered && g.includes("-") && !/^\d(\s*-\s*\d){2,}$/.test(g)) {
+      const spread = g.replace(/(\d)\s*-\s*(\d)/g, (_m, a: string, b: string) => Array.from({ length: Math.max(0, Number(b) - Number(a)) + 1 }, (_, i) => Number(a) + i).join(",") + (b < a ? `,${b}` : ""));
+      const range = itemList([...new Set(spread.match(/\d/g))].join(","), items, ordered);
+      if (range !== picked) return itemKeys.includes(picked) || itemKeys.includes(range!) ? "review" : "incorrect";
     }
     return itemKeys.includes(picked) ? "correct" : "incorrect";
   }
