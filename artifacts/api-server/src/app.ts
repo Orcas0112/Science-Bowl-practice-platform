@@ -33,7 +33,9 @@ app.use(
     },
   }),
 );
-app.use(cors());
+app.use(cors({ exposedHeaders: ["X-Answered-By", "Retry-After"] }));
+// A busy host answers 429 by itself, and pages repeat that request. This tells them when the refusal is ours, which is final.
+app.use("/api", (_req, res, next) => void (res.set("X-Answered-By", "science-bowl"), next()));
 app.use("/api", limits());
 app.use(express.json({ limit: "16kb" }));
 

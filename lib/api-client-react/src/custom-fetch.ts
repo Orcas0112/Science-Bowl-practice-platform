@@ -322,18 +322,24 @@ async function parseSuccessBody(
   }
 }
 
+/** Our server marks everything it answers, so a 429 without the mark is a busy host's. */
+export const hostIsBusy = (r: { status: number; headers: Headers }) => r.status === 429 && !r.headers.has("x-answered-by");
+/** Whether an error is our own server's "too many", which nobody should repeat by themselves. */
+export const isRefusal = (e: unknown) => e instanceof ApiError && e.status === 429 && !hostIsBusy(e);
+
 /** Waits between tries when the host is too busy to accept a request. */
 const BUSY_WAITS_MS = [500, 1000, 2000, 4000, 8000];
 
 /**
- * A 429 comes from the host, before the server sees the request, so repeating it is safe.
+ * A 429 from the host comes before the server sees the request, so repeating it is safe. One from our own server is a
+ * decision with a message, such as too many wrong codes, and is shown right away.
  * Match actions are left to the caller, since a late one could land on the next question. Room syncs already repeat.
  */
 async function fetchWhenFree(input: RequestInfo | URL, init: RequestInit): Promise<Response> {
   const once = /\/(actions|sync)(\?|$)/.test(resolveUrl(input));
   for (let i = 0; ; i++) {
     const response = await fetch(isRequest(input) ? input.clone() : input, init);
-    if (response.status !== 429 || once || i >= BUSY_WAITS_MS.length) return response;
+    if (!hostIsBusy(response) || once || i >= BUSY_WAITS_MS.length) return response;
     await new Promise((resolve) => setTimeout(resolve, BUSY_WAITS_MS[i]));
     init.signal?.throwIfAborted();
   }

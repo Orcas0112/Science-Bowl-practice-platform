@@ -1,3 +1,4 @@
+import { hostIsBusy } from "@workspace/api-client-react";
 import { unlockBuzzers } from "./buzzers";
 import { savedId } from "./identity";
 import { getPrefs } from "./prefs";
@@ -83,7 +84,7 @@ async function fetchAudio(url: string, signal: AbortSignal): Promise<Response> {
     const r = await fetch(url, { signal, headers: id ? { authorization: `Bearer ${id}` } : {} }).catch(() => null);
     signal.throwIfAborted();
     if (r?.ok) return r;
-    if ((r && r.status !== 429 && r.status < 500) || Date.now() + wait > giveUpAt) throw new Error(`Audio request failed: ${r?.status ?? "no connection"}`);
+    if ((r && !hostIsBusy(r) && r.status < 500) || Date.now() + wait > giveUpAt) throw new Error(`Audio request failed: ${r?.status ?? "no connection"}`);
     await new Promise((resolve) => setTimeout(resolve, wait));
     signal.throwIfAborted();
   }

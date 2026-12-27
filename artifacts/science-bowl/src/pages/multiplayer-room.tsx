@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { Link, useLocation, useParams } from "wouter";
 import { ArrowLeft, Copy, Crown, Mic, Share2, Volume2, VolumeX, WifiOff } from "lucide-react";
 import {
+  isRefusal,
   useGetBankSummary,
   useJoinRoom,
   useListVoices,
@@ -118,8 +119,15 @@ export default function MultiplayerRoomPage() {
 
   useEffect(() => {
     if (!streamDown) return;
+    let pausedUntil = 0;
     const t = window.setInterval(() => {
-      syncRef.current({ code, data: { playerId } }).then(apply).catch((e: { status?: number }) => {
+      if (Date.now() < pausedUntil) return;
+      syncRef.current({ code, data: { playerId } }).then(apply).catch((e: { status?: number; headers?: Headers }) => {
+        // Our server asked for a pause: say so, and wait as long as it said.
+        if (isRefusal(e)) {
+          pausedUntil = Date.now() + 1000 * (Number(e.headers?.get("retry-after")) || 30);
+          return void toast({ title: "Not connected", description: apiErrorMessage(e) });
+        }
         if (e.status !== 403) return;
         // Left in another tab. Joining again is up to the player.
         setRoom(null);
@@ -128,7 +136,7 @@ export default function MultiplayerRoomPage() {
       });
     }, 2000);
     return () => clearInterval(t);
-  }, [streamDown, code, playerId, apply]);
+  }, [streamDown, code, playerId, apply, toast]);
 
   useEffect(() => () => stopSpeech(), []);
 

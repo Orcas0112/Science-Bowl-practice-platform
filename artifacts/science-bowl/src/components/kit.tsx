@@ -1,3 +1,4 @@
+import { isRefusal } from "@workspace/api-client-react";
 import type { ReactNode, SelectHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
@@ -127,10 +128,11 @@ export function Empty({ title, children }: { title: string; children?: ReactNode
   );
 }
 
-export function ErrorRow({ onRetry, what = "data" }: { onRetry: () => void; what?: string }) {
+/** `error`: where our server refused, its own message says why and how long to wait. */
+export function ErrorRow({ onRetry, what = "data", error }: { onRetry: () => void; what?: string; error?: unknown }) {
   return (
     <div className="px-4 py-6 text-sm flex items-center gap-3">
-      <span className="text-destructive">Could not load {what}.</span>
+      <span className="text-destructive">{(isRefusal(error) && (error as { data?: { error?: string } }).data?.error) || `Could not load ${what}.`}</span>
       <Btn variant="line" onClick={onRetry} data-testid="button-retry">
         Retry
       </Btn>

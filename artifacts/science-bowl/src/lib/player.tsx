@@ -5,13 +5,17 @@ import {
   useRecordProfileEvent,
   getGetPlayerQueryKey,
   getListAchievementsQueryKey,
+  isRefusal,
   type Player,
   type UnlockNotice,
   type ProfileEventInput,
 } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import { forgetId, savedId, saveId } from "@/lib/identity";
+import { switchedAway } from "@/lib/switched";
+import { setPrefs } from "@/lib/prefs";
 import { plateName } from "@/lib/plates";
 import { element } from "@/lib/elements";
 import { Onboarding } from "@/components/onboarding";
@@ -23,6 +27,8 @@ interface Ctx {
   playerId: string;
   notify: (list: UnlockNotice[] | undefined) => void;
   recordEvent: (e: ProfileEventInput) => void;
+  /** Puts another profile in place of this one. `isNew`: it was made just now and has no recovery code. */
+  switchTo: (p: Player, isNew: boolean) => void;
 }
 
 const PlayerCtx = createContext<Ctx | null>(null);
@@ -42,16 +48,39 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const create = useCreatePlayer();
   const record = useRecordProfileEvent();
   const q = useGetPlayer(playerId ?? "", {
-    query: { enabled: !!playerId, queryKey: getGetPlayerQueryKey(playerId ?? ""), retry: (n, err) => (err as { status?: number })?.status !== 404 && n < 2 },
+    query: { enabled: !!playerId, queryKey: getGetPlayerQueryKey(playerId ?? ""), retry: (n, err) => (err as { status?: number })?.status !== 404 && !isRefusal(err) && n < 2 },
   });
+
+  const [, navigate] = useLocation();
+  const switchTo = useCallback((p: Player, isNew: boolean) => {
+    saveId(p.id);
+    qc.clear(); // nothing of the old profile may show in the new one
+    qc.setQueryData(getGetPlayerQueryKey(p.id), p);
+    setPrefs({ calKey: false, calMic: false, calibratedSent: false }); // each player tests the buzzer and microphone themself
+    setFresh(isNew);
+    setPlayerId(p.id);
+    navigate("/", { replace: true });
+  }, [qc, navigate]);
+
+  /** Another tab switched to a different profile. This one stops, so that two profiles never mix. */
+  const [away, setAway] = useState(false);
+  useEffect(() => {
+    const look = () => setAway(switchedAway(playerId, savedId()));
+    window.addEventListener("storage", look);
+    document.addEventListener("visibilitychange", look);
+    return () => {
+      window.removeEventListener("storage", look);
+      document.removeEventListener("visibilitychange", look);
+    };
+  }, [playerId]);
 
   useEffect(() => {
     const status = (q.error as { status?: number } | null)?.status;
     if (status === 404) {
-      forgetId();
+      if (savedId() === playerId) forgetId();
       setPlayerId(null);
     }
-  }, [q.error]);
+  }, [q.error, playerId]);
 
   const notify = useCallback(
     (list: UnlockNotice[] | undefined) => {
@@ -72,6 +101,17 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     },
     [playerId, recordFn, notify],
   );
+
+  if (away)
+    return (
+      <div className="min-h-[100dvh] grid place-items-center p-6" data-testid="panel-switched-away">
+        <div className="max-w-sm">
+          <h1 className="text-2xl font-semibold mb-2">This device now uses another profile</h1>
+          <p className="mb-5 text-muted-foreground">You switched profiles in another tab.</p>
+          <button className="h-11 px-4 bg-primary text-primary-foreground rounded-sm font-medium" onClick={() => window.location.assign(import.meta.env.BASE_URL)}>Continue with that profile</button>
+        </div>
+      </div>
+    );
 
   if (!playerId) {
     const enter = (p: Player) => {
@@ -105,7 +145,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         <div className="min-h-[100dvh] grid place-items-center p-6">
           <div className="max-w-sm text-sm">
             <div className="label-caps mb-2">Connection</div>
-            <p className="mb-4">The practice server did not respond.</p>
+            <p className="mb-4">{(isRefusal(q.error) && (q.error as { data?: { error?: string } }).data?.error) || "The practice server did not respond."}</p>
             <button data-testid="button-retry-player" className="h-9 px-4 bg-primary text-primary-foreground rounded-sm" onClick={() => q.refetch()}>
               Retry
             </button>
@@ -125,6 +165,6 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   if (fresh) return <OfferCode playerId={playerId} onDone={() => setFresh(false)} />;
 
   return (
-    <PlayerCtx.Provider value={{ player: q.data, playerId, notify, recordEvent }}>{children}</PlayerCtx.Provider>
+    <PlayerCtx.Provider key={playerId} value={{ player: q.data, playerId, notify, recordEvent, switchTo }}>{children}</PlayerCtx.Provider>
   );
 }

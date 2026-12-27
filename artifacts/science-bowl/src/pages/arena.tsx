@@ -3,6 +3,7 @@ import { Link, useLocation, useParams } from "wouter";
 import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Check, Eye, Mic, Square, Volume2, Wrench, X } from "lucide-react";
 import {
+  isRefusal,
   useGetMatch,
   useMatchAction,
   getGetMatchQueryKey,
@@ -30,6 +31,7 @@ import { MatchReview, QuestionReplay } from "@/components/question-review";
 import { outOf, resultTitle } from "@/lib/result";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import { apiErrorMessage } from "./multiplayer";
 
 interface Timer {
   label: string;
@@ -82,7 +84,7 @@ export default function ArenaPage() {
   const { matchId } = useParams<{ matchId: string }>();
   const qc = useQueryClient();
   const key = getGetMatchQueryKey(matchId);
-  const match = useGetMatch(matchId, { query: { queryKey: key, refetchOnWindowFocus: false, staleTime: Infinity, retry: (n, e) => !REFUSED.has((e as { status?: number }).status ?? 0) && n < 3 } });
+  const match = useGetMatch(matchId, { query: { queryKey: key, refetchOnWindowFocus: false, staleTime: Infinity, retry: (n, e) => !REFUSED.has((e as { status?: number }).status ?? 0) && !isRefusal(e) && n < 3 } });
   const state = match.data;
   const action = useMatchAction();
   const { player, recordEvent } = usePlayer();
@@ -141,12 +143,12 @@ export default function ArenaPage() {
         return s;
       } catch (e) {
         // 429: the host was too busy to pass this on. Repeat it only while nothing else has happened in the match.
-        if ((e as { status?: number }).status === 429 && REPEATABLE.has(a.type) && i < BUSY_WAITS_MS.length) {
+        if ((e as { status?: number }).status === 429 && !isRefusal(e) && REPEATABLE.has(a.type) && i < BUSY_WAITS_MS.length) {
           await new Promise((resolve) => setTimeout(resolve, BUSY_WAITS_MS[i]));
           if (n === sends.current && g === gen.current) continue;
           return null;
         }
-        toast({ title: "Action rejected", description: (e as Error).message, variant: "destructive" });
+        toast({ title: "Action rejected", description: apiErrorMessage(e), variant: "destructive" });
         return null;
       }
     },
@@ -515,7 +517,7 @@ export default function ArenaPage() {
       <div className="min-h-[100dvh] grid place-items-center p-6 text-sm">
         <div>
           <div className="label-caps mb-2">Match</div>
-          <p className="mb-4">{status === 403 ? "This practice belongs to another player." : "This match could not be loaded."}</p>
+          <p className="mb-4">{status === 403 ? "This practice belongs to another player." : isRefusal(match.error) ? apiErrorMessage(match.error) : "This match could not be loaded."}</p>
           <div className="flex gap-2">
             {status !== 403 && (
               <Btn onClick={() => match.refetch()} data-testid="button-retry-match">

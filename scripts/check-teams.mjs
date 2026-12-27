@@ -167,7 +167,8 @@ eq(
         headers: { "content-type": "application/json", "x-forwarded-for": "9.9.9.9" },
         body: JSON.stringify({ playerId: P[0], code: "ZZZZZ3" }),
       });
-      if (x.status === 429) k++;
+      // The mark tells a page that this refusal is final.
+      if (x.status === 429 && x.headers.has("x-answered-by") && (await x.json()).error) k++;
     }
     return k;
   })(),

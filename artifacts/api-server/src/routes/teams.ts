@@ -67,9 +67,9 @@ router.get("/players/:playerId/team", async (req, res) => {
 
 /**
  * Counting a player's whole history takes a moment, and teammates tend to look at the same time, so each count is
- * kept for half a minute. Who is in the team is read every time.
+ * kept for a moment. Pages ask every 30 seconds. Who is in the team is read every time.
  */
-const KEPT_MS = 30_000;
+const KEPT_MS = 15_000;
 const counted = new Map<string, { until: number; numbers: Promise<Numbers> }>();
 function numbersFor(playerId: string, fresh: boolean) {
   const now = Date.now(), known = counted.get(playerId);

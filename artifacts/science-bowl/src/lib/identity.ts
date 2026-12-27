@@ -5,5 +5,4 @@ const KEY = "sb.playerId";
 export const savedId = () => localStorage.getItem(KEY);
 export const saveId = (id: string) => localStorage.setItem(KEY, id);
 export const forgetId = () => localStorage.removeItem(KEY);
-
 setAuthTokenGetter(savedId);

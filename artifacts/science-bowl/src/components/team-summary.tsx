@@ -1,9 +1,11 @@
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
-import { getGetTeamSummaryQueryKey, useCreateRoom, useGetTeamSummary, type TeammateNumbers, type TeamSubjectCount, type TeamSuggestion, type TeamSummary } from "@workspace/api-client-react";
+import { getGetTeamSummaryQueryKey, useCreateRoom, useGetTeamSummary, isRefusal, type TeammateNumbers, type TeamSubjectCount, type TeamSuggestion, type TeamSummary } from "@workspace/api-client-react";
 import { Btn, Empty, ErrorRow, Panel } from "@/components/kit";
 import { MoreQuestions } from "@/components/question-review";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePlayer } from "@/lib/player";
+import { ago } from "@/lib/ago";
 import { unlockAudio } from "@/lib/speech";
 import { useToast } from "@/hooks/use-toast";
 import { apiErrorMessage } from "@/pages/multiplayer";
@@ -119,17 +121,36 @@ export const InviteFirst = () => (
   </Panel>
 );
 
+/** `failed`: the last try did not work, so these are the numbers from before. */
+function Updated({ at, failed }: { at: number; failed: boolean }) {
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 5000);
+    return () => clearInterval(t);
+  }, []);
+  return <span className="text-xs text-muted-foreground text-right" data-testid="text-updated">{failed && "Could not refresh. "}Updated {ago(Math.max(now, at) - at)}</span>;
+}
+
 /** What the team should practice next, and the numbers behind it. `members` changes with who is in the team, so the numbers do too. */
-export function TeamNumbers({ members }: { members: string }) {
+export function TeamNumbers({ members, onGone }: { members: string; onGone: () => void }) {
   const { playerId } = usePlayer();
-  const q = useGetTeamSummary(playerId, { query: { queryKey: [...getGetTeamSummaryQueryKey(playerId), members], refetchOnMount: "always", staleTime: 30_000 } });
+  const q = useGetTeamSummary(playerId, { query: { queryKey: [...getGetTeamSummaryQueryKey(playerId), members], refetchOnMount: "always", staleTime: 25_000,
+    // Only while the page can be seen, and at once when the player comes back to it.
+    refetchInterval: 30_000, refetchOnWindowFocus: true,
+    retry: (n, e) => (e as { status?: number }).status !== 404 && !isRefusal(e) && n < 3,
+  } });
+  // The player was removed, or left in another tab.
+  const gone = (q.error as { status?: number } | null)?.status === 404;
+  const tell = useRef(onGone);
+  tell.current = onGone;
+  useEffect(() => { if (gone) tell.current(); }, [gone, q.errorUpdatedAt]);
   const s = q.data;
-  if (q.isLoading) return <Skeleton className="h-64" />;
-  if (!s) return <Panel title="Practice together next"><ErrorRow onRetry={() => void q.refetch()} what="your team's practice" /></Panel>;
+  if (q.isLoading || gone) return <Skeleton className="h-64" />;
+  if (!s) return <Panel title="Practice together next"><ErrorRow onRetry={() => void q.refetch()} what="your team's practice" error={q.error} /></Panel>;
   if (s.members.length < 2) return <InviteFirst />;
   return (
     <>
-      <Panel title="Practice together next">
+      <Panel title="Practice together next" action={<Updated at={q.dataUpdatedAt} failed={q.isError} />}>
         {s.next.length ? (
           <>
             <ul>{s.next.map((t) => <Next key={t.topic} t={t} size={s.members.length} days={s.days} />)}</ul>
