@@ -3,8 +3,10 @@
 const RAISED = "⁰¹²³⁴⁵⁶⁷⁸⁹", LOWERED = "₀₁₂₃₄₅₆₇₈₉";
 const digits = (s: string, from: string) => [...s].map((c) => (c === "⁻" ? "-" : String(from.indexOf(c)))).join("");
 
+const ORDINALS = ["third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth"];
+
 /** Raised digits become ^7 and a lowered number base becomes _7, before anything flattens them to plain digits. */
-const spellOut = (s: string) =>
+export const spellOut = (s: string) =>
   s.replace(/⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => `^${digits(m, RAISED)}`).replace(/(?<=\d)[₀₁₂₃₄₅₆₇₈₉]+/g, (m) => `_${digits(m, LOWERED)}`);
 
 /** Chemistry with a typed power sign: "sp²" as "sp^2", "Fe³⁺" as "Fe^3+". Lowered digits get none, so "CO^2" is not "CO₂". */
@@ -23,15 +25,18 @@ export function mathForm(raw: string, normalize: (s: string) => string, xIsTimes
   // The "~" keeps `normalize` from dropping the "a" of "a ^ 12" as an article
   const t = normalize(`~${spellOut(raw).trim()}`).slice(1)
     .replace(/\*\*/g, "^")
+    .replace(new RegExp(`\\bto the (${ORDINALS.join("|")})\\b`, "g"), (_m, w: string) => `to the ${ORDINALS.indexOf(w) + 3}`)
+    .replace(/\bto the ((?:power (?:of )?)?)minus (?=\d)/g, "to the $1-").replace(/\bminus\b/g, "-").replace(/\bplus\b/g, "+")
     .replace(/\s*\bto the (?:power (?:of )?)?(-?\d+)(?:st|nd|rd|th)?(?: power)?\b/g, "^$1")
     .replace(/\s*\bsquared\b/g, "^2").replace(/\s*\bcubed\b/g, "^3")
     .replace(/(?:\bthe )?\bcube root(?: of)?\b|cbrt/g, "∛")
-    .replace(/(?:\bthe )?\bsquare root(?: of)?\b|sqrt|\broot\b/g, "√")
+    .replace(/(?:\bthe )?(?:\b|(?<=\d|pi))(?:square )?root(?: of)?\b|sqrt/g, "√")
     .replace(/,?\s*\(?(?:in )?\bbase (\d+)\)?$/, "_$1")
     .replace(/\btimes\b|[*·•⋅]/g, "×").replace(/÷/g, "/")
+    .replace(xIsTimes ? /(\d)e\+?(?=-?\d+$)/ : /$^/, "$1×10^") // "1.3e7"
     .replace(xIsTimes ? /(\d)\s*x\s*(?=[\d√∛])/g : /(\d)\s*x\s*(?=[√∛])/g, "$1×")
     .replace(/(?<!\d)\s+|\s+(?!\d)/g, "")
-    .replace(/\^\((-?\d+)\)/g, "^$1")
+    .replace(/\^\((-?\d+)\)(?![\d.])/g, "^$1")
     .replace(/([√∛])\((\d+(?:\.\d+)?|pi|[a-z])\)(?![\d.])/g, "$1$2");
   return t.replace(/(?<!\d)×(?!-)|×(?![\d-])/g, ""); // "2 × √3" is "2√3"; "2 × 3" keeps its sign
 }

@@ -1,5 +1,5 @@
 import { FULL_ANSWERS } from "./key-answers";
-import { hasMathNotation, lostNotation, mathForm, withCarets } from "./math-notation";
+import { hasMathNotation, lostNotation, mathForm, spellOut, withCarets } from "./math-notation";
 import type { Question } from "./types";
 
 export type Verdict = "correct" | "incorrect" | "review";
@@ -164,7 +164,7 @@ export function evaluate(q: Question, given: string, spoken = false): Verdict {
   const math = hasMathNotation(q.subject, q.format === "mc" ? [...key.raw, ...Object.values(parseChoices(q.speech, (s) => s))] : key.raw);
   const xIsTimes = key.raw.some((k) => /[×·]/.test(k));
   const form = (s: string) => mathForm(s, normalize, xIsTimes);
-  if (q.format === "mc" && key.letter) return math ? evaluateChoice(q, { letter: key.letter, all: key.raw }, given.trim().toLowerCase(), form) : evaluateChoice(q, { letter: key.letter, all: key.all }, g);
+  if (q.format === "mc" && key.letter) return math ? evaluateChoice(q, { letter: key.letter, all: key.raw }, normalize(spellOut(given)), form) : evaluateChoice(q, { letter: key.letter, all: key.all }, g);
   g = g.replace(/^[wxyz]\)\s*/, "");
   if (math) {
     const typed = form(given), forms = key.raw.map(form);
@@ -173,7 +173,7 @@ export function evaluate(q: Question, given: string, spoken = false): Verdict {
     const lost = forms.find((k) => lostNotation(typed, k));
     if (lost) return spoken || /[a-z]/.test(lost) ? "review" : "incorrect";
   }
-  if (key.all.includes(g) || (g.includes("^") && key.raw.some((k) => normalize(withCarets(k)) === g))) return "correct";
+  if (key.all.includes(g) || (/\^|\*\*/.test(g) && key.raw.some((k) => normalize(withCarets(k)) === g.replace(/\*\*/g, "^")))) return "correct";
   const ordered = orderMatters(q.speech), items = printedItems(q.speech);
   // The lists the key accepts: "3, 1, 2", "All (accept: 1, 2, 3)", "3, 1, 2, 4 (commercial, ...)".
   const itemKeys = key.all.map((k) => itemList(k.replace(/\s*\([^()]*\)$/, ""), items, ordered)).filter((k) => k?.includes(","));
