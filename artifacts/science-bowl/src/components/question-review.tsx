@@ -107,7 +107,7 @@ function AttemptRow({ a, n }: { a: Attempt; n?: number }) {
   const tagMiss = useTagMiss();
   const [tag, setTag] = useState(a.tag);
   useEffect(() => setTag(a.tag), [a.tag]);
-  const r = RESULT[a.result], label = a.result === "nobuzz" && !a.own ? "Team no buzz" : r.label;
+  const r = RESULT[a.result], label = a.result === "nobuzz" && !a.own ? "Team no buzz" : a.result === "missed" && a.given === "" ? "Time ran out" : r.label;
   const reason = TAGS.find((t) => t.value === tag)?.label;
   const mark = (value: NonNullable<MissTagInputTag>) => {
     const next = tag === value ? null : value;

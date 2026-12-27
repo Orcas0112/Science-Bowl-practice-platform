@@ -867,3 +867,95 @@ test("practice on similar questions is not a random selection", () => {
   const run = (extra: Partial<MatchConfig>) => unlocks([{ ...record(by.map((q, i) => event({ qid: q.id, subject: q.subject, tossIndex: i }))), config: { ...config, mode: "custom", ...extra } }]).includes("Maximum Entropy");
   assert.deepEqual([run({}), run({ similarTo: { questionId: tossup.id } })], [true, false]);
 });
+
+const FAST = ["Lightning Reflexes", "Faster Than Light", "Quick on the Buzzer", "Apparently I Knew That", "Worth the Risk", "Laser Precision", "Calculated Risk", "Clockwork", "Right on the Dot"];
+test("speed and early-buzz awards need a question never heard before, and old matches keep what they earned", () => {
+  const ids = questions.filter((q) => q.kind === "tossup" && !q.skipScoring).slice(0, 20).map((q) => q.id);
+  const at = (day: number) => new Date(Date.UTC(2027, 0, day)).toISOString();
+  const early = (day: number, heard: boolean): MatchRecord => ({
+    ...record(ids.map((qid, i) => event({ qid, at: at(day), tossIndex: i, interrupted: true, fraction: 0.1 }))), ...(heard && { heard: Object.fromEntries(ids.map((id) => [id, at(day)])) }),
+  });
+  const quick = (day: number, heard: boolean): MatchRecord => ({ ...early(day, heard), events: ids.map((qid, i) => event({ qid, at: at(day), tossIndex: i, msAfterRead: i < 10 ? 100 : 1000 })) });
+  const missed = (day: number, heard: boolean): MatchRecord => ({ ...early(day, heard), events: ids.map((qid, i) => event({ qid, at: at(day), tossIndex: i, correct: false, seat: null, team: null })) });
+  const fast = (ms: MatchRecord[]) => unlocks(ms).filter((t) => FAST.includes(t));
+  assert.deepEqual([fast([early(2, true)]).length, fast([quick(2, true)]).length], [5, 4], "all of them, on new questions");
+  assert.deepEqual(fast([missed(1, true), early(2, true), quick(3, true)]), [], "none, on questions heard before");
+  assert.deepEqual(fast([missed(1, false), early(2, true)]), [], "an old match shows that a question was heard");
+  assert.equal(fast([missed(1, false), early(2, false)]).length, 5, "old matches keep the old rule");
+  // Left in the middle, a question was still heard.
+  assert.deepEqual(fast([{ ...missed(1, true), events: [] }, early(2, true)]), []);
+  assert.ok(unlocks([missed(1, true), early(2, true)]).includes("Unbreakable Streak"), "other awards still count retries");
+  // An award already earned is never offered or taken again.
+  assert.ok(!unlocks([early(2, true)], new Set([ACHIEVEMENTS.find((a) => a.title === "Quick on the Buzzer")!.id])).includes("Quick on the Buzzer"));
+});
+
+test("Learned It still rewards a retry", () => {
+  const learned = ACHIEVEMENTS.find((a) => a.title === "Learned It")!;
+  const heard = (day: number) => ({ [tossup.id]: new Date(Date.UTC(2027, 0, day)).toISOString() });
+  const first: MatchRecord = { ...record([event({ correct: false, at: heard(1)[tossup.id] })]), heard: heard(1) };
+  const again: MatchRecord = { ...record([event({ at: heard(3)[tossup.id] })]), heard: heard(3) };
+  assert.ok(learned && newlyUnlocked({ matches: [first, again], facts: {}, unlocked: new Set() }).some((a) => a.id === learned.id));
+});
+
+test("practice alone gives no points to an absent team and ends in questions, not a score", () => {
+  const s = match("custom");
+  s.seats = s.seats.filter((x) => x.team === "A");
+  act(s, { type: "start_reading" }, buzz("A-C"), answer(wrong));
+  assert.deepEqual([s.phase, s.scores, s.lastResult!.message, s.lastResult!.points, s.events[0]!.penaltyTo], ["result", { A: 0, B: 0 }, "Incorrect.", 0, null]);
+  assert.deepEqual(view(s).tally, { team: false, right: 0, done: 1 });
+  apply(s, { type: "end" }, 2000, rng("x"));
+  assert.equal(s.announcement, "0 of 1 correct.");
+  const { versus, tally } = stats([s]).recentMatches[0]!;
+  assert.deepEqual([versus, tally], [false, { team: false, right: 0, done: 1 }]);
+  // Against a computer the penalty and the score stay.
+  const vs = match();
+  vs.seats[1]!.type = "computer";
+  act(vs, { type: "start_reading" }, buzz("A-C"), answer(wrong));
+  assert.equal(vs.scores.B, 4);
+  assert.match(vs.announcement, /Four points to/);
+  apply(vs, { type: "end" }, 2000, rng("x"));
+  assert.match(vs.announcement, /^Final score/);
+});
+
+test("no buzz and running out of answer time are told apart", () => {
+  const quiet = solo(tossup, "silent"), slow = match("custom");
+  slow.seats = slow.seats.filter((x) => x.team === "A");
+  act(slow, ...read, buzz("A-C"), { type: "timeout" });
+  assert.deepEqual([quiet.lastResult!.seat, quiet.lastResult!.answerGiven], [null, null]);
+  assert.deepEqual([slow.lastResult!.seat, slow.lastResult!.answerGiven], ["A-C", ""]);
+  assert.deepEqual([quiet, slow].map((m) => attempts([m])[0]!.result), ["nobuzz", "missed"]);
+});
+
+test("what was heard reaches the awards from a stored match, from either side of a room", () => {
+  const played = (id: string, day: number, right: boolean, seat: string) => {
+    const s = match();
+    Object.assign(s, { id, createdAt: new Date(Date.UTC(2027, 0, day)).toISOString() });
+    s.config.answerMethod = "judge";
+    for (const a of [{ type: "start_reading" }, buzz(seat), answer(right ? "__correct__" : "__incorrect__")] as Action[]) apply(s, a, Date.UTC(2027, 0, day), rng("x"));
+    return s;
+  };
+  for (const [people, seat] of [[null, "A-C"], [{ me: "B-C", other: "A-C" }, "B-C"]] as const) {
+    const quick = (...ms: MatchState[]) => unlocks(ms.map((s) => perspective(s, people, "me").record)).includes("Quick on the Buzzer");
+    assert.ok(quick(played("new", 2, true, seat)));
+    assert.ok(!quick(played("old", 1, false, seat), played("new", 2, true, seat)), seat);
+  }
+});
+
+test("a full match with nobody on the other side ends without a tiebreaker", () => {
+  const s = match("regional");
+  s.seats = s.seats.filter((x) => x.team === "A");
+  s.halfMs = 480_000;
+  s.queue = [[tossup.id, null]];
+  s.config.answerMethod = "judge";
+  let more = 0;
+  for (const a of [{ type: "start_reading" }, buzz("A-C"), answer("__incorrect__"), { type: "next" }] as Action[]) apply(s, a, 1000, rng("x"), () => (more++, [[tossup.id, null]]));
+  assert.deepEqual([s.phase, more], ["finished", 0]);
+});
+
+test("time running out after a wrong answer is not called no buzz", () => {
+  const s = match();
+  s.config.answerMethod = "judge";
+  act(s, ...read, buzz("A-C"), answer("__incorrect__"), { type: "timeout" });
+  assert.deepEqual([s.lastResult!.seat, view(s).lastResult!.tried], [null, true]);
+  assert.equal(view(solo(tossup, "silent")).lastResult!.tried, false);
+});

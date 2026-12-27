@@ -457,6 +457,8 @@ export interface Result {
   explanation: string | null;
   /** @nullable */
   note: string | null;
+  /** Someone answered this question */
+  tried: boolean;
 }
 
 export type RewardKind = typeof RewardKind[keyof typeof RewardKind];
@@ -528,6 +530,16 @@ export type MatchStateScores = {
   B: number;
 };
 
+/**
+ * Questions that are over, and how many were answered correctly
+ */
+export interface Tally {
+  right: number;
+  done: number;
+  /** More than one player answered for the team */
+  team: boolean;
+}
+
 export interface MatchState {
   id: string;
   version: number;
@@ -563,6 +575,7 @@ export interface MatchState {
   moments: Moment[];
   log: LogEntry[];
   audioKey: string;
+  tally: Tally;
 }
 
 export type MatchActionType = typeof MatchActionType[keyof typeof MatchActionType];
@@ -667,6 +680,9 @@ export interface MatchSummary {
   result: string;
   finished: boolean;
   online: boolean;
+  tally: Tally;
+  /** There was another team */
+  versus: boolean;
 }
 
 export type TopicProgressStatus = typeof TopicProgressStatus[keyof typeof TopicProgressStatus];

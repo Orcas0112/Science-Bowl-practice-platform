@@ -2119,6 +2119,10 @@
        "string",
        "null"
       ]
+     },
+     "tried": {
+      "type": "boolean",
+      "description": "Someone answered this question"
      }
     },
     "required": [
@@ -2132,7 +2136,8 @@
      "answerGiven",
      "correctAnswer",
      "explanation",
-     "note"
+     "note",
+     "tried"
     ]
    },
    "UnlockNotice": {
@@ -2399,6 +2404,9 @@
      },
      "audioKey": {
       "type": "string"
+     },
+     "tally": {
+      "$ref": "#/components/schemas/Tally"
      }
     },
     "required": [
@@ -2429,7 +2437,8 @@
      "newAchievements",
      "moments",
      "log",
-     "audioKey"
+     "audioKey",
+     "tally"
     ]
    },
    "MatchAction": {
@@ -2668,6 +2677,13 @@
      },
      "online": {
       "type": "boolean"
+     },
+     "tally": {
+      "$ref": "#/components/schemas/Tally"
+     },
+     "versus": {
+      "type": "boolean",
+      "description": "There was another team"
      }
     },
     "required": [
@@ -2678,7 +2694,9 @@
      "scoreB",
      "result",
      "finished",
-     "online"
+     "online",
+     "tally",
+     "versus"
     ]
    },
    "Stats": {
@@ -3817,6 +3835,27 @@
      "onSubtopic",
      "onTopic",
      "heard"
+    ]
+   },
+   "Tally": {
+    "type": "object",
+    "description": "Questions that are over, and how many were answered correctly",
+    "properties": {
+     "right": {
+      "type": "integer"
+     },
+     "done": {
+      "type": "integer"
+     },
+     "team": {
+      "type": "boolean",
+      "description": "More than one player answered for the team"
+     }
+    },
+    "required": [
+     "right",
+     "done",
+     "team"
     ]
    }
   }

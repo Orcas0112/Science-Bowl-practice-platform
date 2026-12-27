@@ -20,6 +20,7 @@ import { AttemptList, MatchReview, TAGS } from "@/components/question-review";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePlayer } from "@/lib/player";
 import { usePractice } from "@/lib/practice";
+import { outOf } from "@/lib/result";
 import { MODE_LABEL } from "@/lib/match-config";
 import { cn } from "@/lib/utils";
 
@@ -390,7 +391,7 @@ export default function ProgressPage() {
                 <li key={m.id} className="border-b last:border-b-0 flex items-center gap-3 px-4 py-2 text-sm">
                   <span className="font-mono text-xs w-14">{d(m.date)}</span>
                   <span className="flex-1 min-w-0 truncate">{MODE_LABEL[m.mode] ?? m.mode}</span>
-                  <span className="font-mono text-xs">{m.scoreA}–{m.scoreB}</span>
+                  <span className="font-mono text-xs">{m.versus ? `${m.scoreA}–${m.scoreB}` : outOf(m.tally)}</span>
                   {m.finished ? (
                     <span className="text-xs w-16 text-right">{m.result}</span>
                   ) : m.online ? (

@@ -5,6 +5,7 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { Tally } from './tally';
 
 export interface MatchSummary {
   id: string;
@@ -15,4 +16,7 @@ export interface MatchSummary {
   result: string;
   finished: boolean;
   online: boolean;
+  tally: Tally;
+  /** There was another team */
+  versus: boolean;
 }

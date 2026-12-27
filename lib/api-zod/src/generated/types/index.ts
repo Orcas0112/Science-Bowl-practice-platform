@@ -109,6 +109,7 @@ export * from './subjectInfo';
 export * from './subjectProgress';
 export * from './subjectProgressStatus';
 export * from './subjectWeight';
+export * from './tally';
 export * from './topicInfo';
 export * from './topicProgress';
 export * from './topicProgressStatus';

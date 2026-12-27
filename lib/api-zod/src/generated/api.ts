@@ -318,7 +318,13 @@ export const GetPlayerStatsResponse = zod.object({
   "scoreB": zod.int(),
   "result": zod.string(),
   "finished": zod.boolean(),
-  "online": zod.boolean()
+  "online": zod.boolean(),
+  "tally": zod.object({
+  "right": zod.int(),
+  "done": zod.int(),
+  "team": zod.boolean().describe('More than one player answered for the team')
+}).describe('Questions that are over, and how many were answered correctly'),
+  "versus": zod.boolean().describe('There was another team')
 })),
   "moments": zod.array(zod.object({
   "title": zod.string(),
@@ -375,7 +381,13 @@ export const GetPlayerStatsResponse = zod.object({
   "scoreB": zod.int(),
   "result": zod.string(),
   "finished": zod.boolean(),
-  "online": zod.boolean()
+  "online": zod.boolean(),
+  "tally": zod.object({
+  "right": zod.int(),
+  "done": zod.int(),
+  "team": zod.boolean().describe('More than one player answered for the team')
+}).describe('Questions that are over, and how many were answered correctly'),
+  "versus": zod.boolean().describe('There was another team')
 }),zod.null()])
 })
 
@@ -474,7 +486,13 @@ export const GetDailyResponse = zod.object({
   "scoreB": zod.int(),
   "result": zod.string(),
   "finished": zod.boolean(),
-  "online": zod.boolean()
+  "online": zod.boolean(),
+  "tally": zod.object({
+  "right": zod.int(),
+  "done": zod.int(),
+  "team": zod.boolean().describe('More than one player answered for the team')
+}).describe('Questions that are over, and how many were answered correctly'),
+  "versus": zod.boolean().describe('There was another team')
 })),
   "results": zod.array(zod.boolean()).nullable().describe('Right or wrong for each question, once finished'),
   "streak": zod.int(),
@@ -628,7 +646,8 @@ export const CreateMatchResponse = zod.object({
   "answerGiven": zod.string().nullable(),
   "correctAnswer": zod.string().nullable(),
   "explanation": zod.string().nullable(),
-  "note": zod.string().nullable()
+  "note": zod.string().nullable(),
+  "tried": zod.boolean().describe('Someone answered this question')
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -658,7 +677,12 @@ export const CreateMatchResponse = zod.object({
   "at": zod.string(),
   "text": zod.string()
 })),
-  "audioKey": zod.string()
+  "audioKey": zod.string(),
+  "tally": zod.object({
+  "right": zod.int(),
+  "done": zod.int(),
+  "team": zod.boolean().describe('More than one player answered for the team')
+}).describe('Questions that are over, and how many were answered correctly')
 })
 
 
@@ -765,7 +789,8 @@ export const GetMatchResponse = zod.object({
   "answerGiven": zod.string().nullable(),
   "correctAnswer": zod.string().nullable(),
   "explanation": zod.string().nullable(),
-  "note": zod.string().nullable()
+  "note": zod.string().nullable(),
+  "tried": zod.boolean().describe('Someone answered this question')
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -795,7 +820,12 @@ export const GetMatchResponse = zod.object({
   "at": zod.string(),
   "text": zod.string()
 })),
-  "audioKey": zod.string()
+  "audioKey": zod.string(),
+  "tally": zod.object({
+  "right": zod.int(),
+  "done": zod.int(),
+  "team": zod.boolean().describe('More than one player answered for the team')
+}).describe('Questions that are over, and how many were answered correctly')
 })
 
 
@@ -914,7 +944,8 @@ export const MatchActionResponse = zod.object({
   "answerGiven": zod.string().nullable(),
   "correctAnswer": zod.string().nullable(),
   "explanation": zod.string().nullable(),
-  "note": zod.string().nullable()
+  "note": zod.string().nullable(),
+  "tried": zod.boolean().describe('Someone answered this question')
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -944,7 +975,12 @@ export const MatchActionResponse = zod.object({
   "at": zod.string(),
   "text": zod.string()
 })),
-  "audioKey": zod.string()
+  "audioKey": zod.string(),
+  "tally": zod.object({
+  "right": zod.int(),
+  "done": zod.int(),
+  "team": zod.boolean().describe('More than one player answered for the team')
+}).describe('Questions that are over, and how many were answered correctly')
 })
 
 
@@ -1148,7 +1184,8 @@ export const CreateRoomResponse = zod.object({
   "answerGiven": zod.string().nullable(),
   "correctAnswer": zod.string().nullable(),
   "explanation": zod.string().nullable(),
-  "note": zod.string().nullable()
+  "note": zod.string().nullable(),
+  "tried": zod.boolean().describe('Someone answered this question')
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -1178,7 +1215,12 @@ export const CreateRoomResponse = zod.object({
   "at": zod.string(),
   "text": zod.string()
 })),
-  "audioKey": zod.string()
+  "audioKey": zod.string(),
+  "tally": zod.object({
+  "right": zod.int(),
+  "done": zod.int(),
+  "team": zod.boolean().describe('More than one player answered for the team')
+}).describe('Questions that are over, and how many were answered correctly')
 }),zod.null()]),
   "clip": zod.union([zod.object({
   "url": zod.string(),
@@ -1365,7 +1407,8 @@ export const JoinRoomResponse = zod.object({
   "answerGiven": zod.string().nullable(),
   "correctAnswer": zod.string().nullable(),
   "explanation": zod.string().nullable(),
-  "note": zod.string().nullable()
+  "note": zod.string().nullable(),
+  "tried": zod.boolean().describe('Someone answered this question')
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -1395,7 +1438,12 @@ export const JoinRoomResponse = zod.object({
   "at": zod.string(),
   "text": zod.string()
 })),
-  "audioKey": zod.string()
+  "audioKey": zod.string(),
+  "tally": zod.object({
+  "right": zod.int(),
+  "done": zod.int(),
+  "team": zod.boolean().describe('More than one player answered for the team')
+}).describe('Questions that are over, and how many were answered correctly')
 }),zod.null()]),
   "clip": zod.union([zod.object({
   "url": zod.string(),
@@ -1615,7 +1663,8 @@ export const RoomActionResponse = zod.object({
   "answerGiven": zod.string().nullable(),
   "correctAnswer": zod.string().nullable(),
   "explanation": zod.string().nullable(),
-  "note": zod.string().nullable()
+  "note": zod.string().nullable(),
+  "tried": zod.boolean().describe('Someone answered this question')
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -1645,7 +1694,12 @@ export const RoomActionResponse = zod.object({
   "at": zod.string(),
   "text": zod.string()
 })),
-  "audioKey": zod.string()
+  "audioKey": zod.string(),
+  "tally": zod.object({
+  "right": zod.int(),
+  "done": zod.int(),
+  "team": zod.boolean().describe('More than one player answered for the team')
+}).describe('Questions that are over, and how many were answered correctly')
 }),zod.null()]),
   "clip": zod.union([zod.object({
   "url": zod.string(),
@@ -1832,7 +1886,8 @@ export const SyncRoomResponse = zod.object({
   "answerGiven": zod.string().nullable(),
   "correctAnswer": zod.string().nullable(),
   "explanation": zod.string().nullable(),
-  "note": zod.string().nullable()
+  "note": zod.string().nullable(),
+  "tried": zod.boolean().describe('Someone answered this question')
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -1862,7 +1917,12 @@ export const SyncRoomResponse = zod.object({
   "at": zod.string(),
   "text": zod.string()
 })),
-  "audioKey": zod.string()
+  "audioKey": zod.string(),
+  "tally": zod.object({
+  "right": zod.int(),
+  "done": zod.int(),
+  "team": zod.boolean().describe('More than one player answered for the team')
+}).describe('Questions that are over, and how many were answered correctly')
 }),zod.null()]),
   "clip": zod.union([zod.object({
   "url": zod.string(),

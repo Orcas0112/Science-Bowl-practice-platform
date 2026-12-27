@@ -25,4 +25,6 @@ export interface Result {
   explanation: string | null;
   /** @nullable */
   note: string | null;
+  /** Someone answered this question */
+  tried: boolean;
 }

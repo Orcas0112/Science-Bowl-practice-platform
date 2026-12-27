@@ -15,6 +15,7 @@ import type { MatchStateTeamNames } from './matchStateTeamNames';
 import type { Moment } from './moment';
 import type { Result } from './result';
 import type { Seat } from './seat';
+import type { Tally } from './tally';
 import type { UnlockNotice } from './unlockNotice';
 
 export interface MatchState {
@@ -52,4 +53,5 @@ export interface MatchState {
   moments: Moment[];
   log: LogEntry[];
   audioKey: string;
+  tally: Tally;
 }

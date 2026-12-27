@@ -1,12 +1,13 @@
 import { ACHIEVEMENTS, derive, localDay, type Context } from "./achievements";
 import { answered, attempts, firstChances, recovered, RESULTS, subjectProgress, toReview, topicProgress } from "./attempts";
 import { artFor } from "./art";
+import { tally, unopposed } from "./engine";
 import { cardOf, plateOf } from "./elements";
 import { rewardOf } from "./rewards";
 import type { GameEvent, MatchState } from "./types";
 
 export const summary = (s: MatchState, online = false) => ({
-  online,
+  online, versus: !unopposed(s), tally: tally(s),
   id: s.id, date: localDay(s.createdAt), mode: s.config.mode, scoreA: s.scores.A, scoreB: s.scores.B,
   finished: s.phase === "finished",
   result: s.phase !== "finished" ? "In progress" : !s.seats.some((x) => x.team === "B") ? "Practice" : s.winner === "A" ? "Win" : s.winner === "B" ? "Loss" : "Tie",
