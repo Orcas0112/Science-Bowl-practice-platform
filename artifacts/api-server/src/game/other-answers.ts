@@ -33,6 +33,7 @@ export const OTHER_ANSWERS: Record<string, OtherAnswer[]> = {
   ],
   "S12-R10-TU11": [{ answer: "X) Jet stream", also: ["jet streams", "jetstream", "polar jet stream"], reason: "A close call. The jet stream also flows from west to east, but its position moves north and south." }],
   "S12-R12-TU03": [{ answer: "Z) Force", also: ["drag force", "drag", "air resistance", "force of air resistance"], reason: "The net force approaches zero, but the drag force approaches the object's weight, which is not zero." }],
+  "S12-R14-B07": [{ answer: "1, 2, 3", also: ALL_THREE, reason: "Sound in air is only longitudinal, but sound in solids can also be transverse, and the question does not say what the sound travels through.", source: "https://openstax.org/books/physics/pages/13-1-types-of-waves" }],
   "S12-R14-B11": [{ answer: "1, 2, 3", also: ALL_THREE, reason: "Per square meter, the open ocean has far less photosynthesis than a forest, so statement 2 can be true." }],
   "S12-R15-B17": [{ answer: "None (accept: none of them, none of the above, none of these)", also: NONE, reason: "Strictly, an alkene is made only of carbon and hydrogen, and some compounds with a carbon-carbon double bond are not." }],
   "S12-R15-TU02": [{ answer: "3", also: ["3 only", "only 3", "just 3", "photosynthesis only", "only photosynthesis", "just photosynthesis"], reason: "When calcite forms from bicarbonate in water, it releases carbon dioxide." }],
