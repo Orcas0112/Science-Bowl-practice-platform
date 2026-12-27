@@ -17,6 +17,7 @@ import CollectionPage from '@/pages/collection';
 import PerformancePage from '@/pages/performance';
 import SettingsPage from '@/pages/settings';
 import VersionPage from '@/pages/version';
+import TeamPage from '@/pages/team';
 import MultiplayerPage from '@/pages/multiplayer';
 import MultiplayerRoomPage from '@/pages/multiplayer-room';
 
@@ -39,7 +40,7 @@ function Router() {
     return (
       <RoutedErrorBoundary>
         <Switch>
-          <Route path="/multiplayer/:code" component={MultiplayerRoomPage} />
+          <Route path="/multiplayer/:code">{({ code }) => <MultiplayerRoomPage key={code} />}</Route>
         </Switch>
       </RoutedErrorBoundary>
     );
@@ -56,6 +57,7 @@ function Router() {
           <Route path="/performance" component={PerformancePage} />
           <Route path="/settings" component={SettingsPage} />
           <Route path="/version" component={VersionPage} />
+          <Route path="/team" component={TeamPage} />
           <Route path="/multiplayer" component={MultiplayerPage} />
           <Route component={NotFound} />
         </Switch>

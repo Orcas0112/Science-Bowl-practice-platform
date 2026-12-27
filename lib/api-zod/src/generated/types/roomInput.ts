@@ -10,4 +10,9 @@ import type { RoomSettings } from './roomSettings';
 export interface RoomInput {
   playerId: string;
   settings?: RoomSettings;
+  /**
+     * Opens the room on this subject, with the usual settings
+     * @maxLength 60
+     */
+  subject?: string;
 }

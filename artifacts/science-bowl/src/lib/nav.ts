@@ -1,9 +1,11 @@
 /** The main menu, and what the profile button opens. Daily has its own entry on Play. */
-export const MAIN = [
+/** `phone`: a shorter name where the full one would not fit. */
+export const MAIN: { href: string; label: string; phone?: string }[] = [
   { href: "/", label: "Play" },
   { href: "/multiplayer", label: "Multiplayer" },
-  { href: "/performance", label: "My Progress" },
-  { href: "/bank", label: "Question Bank" },
+  { href: "/team", label: "Team" },
+  { href: "/performance", label: "My Progress", phone: "Progress" },
+  { href: "/bank", label: "Question Bank", phone: "Questions" },
 ];
 export const PROFILE = [
   { href: "/achievements", label: "Awards" },

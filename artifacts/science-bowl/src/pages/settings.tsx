@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Mic, Play, Square } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useUpdatePlayer, getGetPlayerQueryKey, useListVoices, getListVoicesQueryKey, type Voice } from "@workspace/api-client-react";
+import { useUpdatePlayer, getGetPlayerQueryKey, useListVoices, getListVoicesQueryKey, useGetRecoveryCode, getGetRecoveryCodeQueryKey, type Voice } from "@workspace/api-client-react";
 import { PageHeader, useToggleTheme } from "@/components/shell";
 import { Btn, Empty, ErrorRow, Field, Panel, Seg } from "@/components/kit";
+import { WhoSees } from "@/components/who-sees";
+import { MakeCode } from "@/components/recovery-code";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePlayer } from "@/lib/player";
 import { SEAT_CODES, SEAT_LABEL, keyFromEvent, keyLabel, resetKeys, setPrefs, usePrefs, type SeatCode } from "@/lib/prefs";
@@ -19,6 +21,8 @@ export default function SettingsPage() {
       <PageHeader title="Settings" />
       <div className="grid gap-6">
         <Profile />
+        <Recovery />
+        <WhoSees />
         <VoicePicker />
         <Controls />
         <Calibration />
@@ -92,6 +96,33 @@ function Profile() {
           </span>
         </div>
       </form>
+    </Panel>
+  );
+}
+
+function Recovery() {
+  const { player, playerId } = usePlayer();
+  const info = useGetRecoveryCode(playerId, { query: { queryKey: getGetRecoveryCodeQueryKey(playerId) } });
+  const has = info.data?.nickname;
+  return (
+    <Panel title="Recovery code">
+      {info.isError && !info.data ? (
+        <ErrorRow onRetry={() => info.refetch()} what="your recovery code" />
+      ) : (
+        <div className="p-4 grid gap-4 max-w-[70ch]">
+          <p className="text-sm text-muted-foreground">
+            Lost or changed your device? With your nickname and a 6-digit code you can get your results, badges and frames back on another one.
+          </p>
+          {has && (
+            <p className="text-sm" data-testid="text-code-status">
+              You have a code for the nickname <span className="font-medium">{has}</span>
+              {info.data?.createdAt && <>, made on {new Date(info.data.createdAt).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}</>}.
+              {has !== player.nickname && " It still goes with that nickname. Make a new one to use your nickname of today."}
+            </p>
+          )}
+          {info.isLoading ? <Skeleton className="h-9 w-36" /> : <MakeCode playerId={playerId} replaces={!!has} />}
+        </div>
+      )}
     </Panel>
   );
 }

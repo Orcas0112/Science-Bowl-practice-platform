@@ -27,14 +27,14 @@ function MainNav({ className, tight }: { className?: string; tight?: boolean }) 
                 data-testid={`link-nav-${n.label.toLowerCase().replace(/\s/g, "-")}${tight ? "-phone" : ""}`}
                 className={cn(
                   "flex items-center gap-1.5 whitespace-nowrap border-b-2 border-transparent text-muted-foreground hover:text-foreground",
-                  tight ? "h-11 px-1 text-[13px] min-[360px]:text-sm" : "h-12 px-2.5",
+                  tight ? "h-11 px-1 text-[13px] min-[360px]:text-sm" : "h-12 px-2 lg:px-2.5",
                   active && "border-foreground text-foreground",
                   online && "font-semibold text-team-a hover:text-team-a",
                   online && active && "border-team-a",
                 )}
               >
-                {online && !tight && <Users className="w-3.5 h-3.5" />}
-                {n.label}
+                {online && !tight && <Users className="hidden lg:block w-3.5 h-3.5" />}
+                {tight ? (n.phone ?? n.label) : n.label}
               </Link>
             </li>
           );

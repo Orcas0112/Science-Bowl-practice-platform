@@ -10,6 +10,7 @@ import { usePlayer } from "@/lib/player";
 import { useLaunch } from "@/lib/use-launch";
 import { MODES, MODE_LABEL, defaultConfig, defaultSeats, toSeats, type SeatRow } from "@/lib/match-config";
 import { SEAT_LABEL, keyLabel, usePrefs } from "@/lib/prefs";
+import { topicsFor } from "@/lib/topics";
 import { cn } from "@/lib/utils";
 
 /** picked: chosen subjects, none meaning all of them. */
@@ -21,12 +22,6 @@ interface Preset {
 const NONE: SubjectInfo[] = [];
 /** How many subtopics are listed before asking for all of them. */
 const SOME_SUBTOPICS = 60;
-/** The chosen subjects with every topic they can reach. A topic also reached through its own subject is listed there only. */
-function topicsFor(subjects: SubjectInfo[], picked: string[]) {
-  const chosen = subjects.filter((s) => !picked.length || picked.includes(s.name));
-  const own = new Set(chosen.flatMap((s) => s.topics.map((t) => t.name)));
-  return chosen.map((s) => ({ ...s, topics: [...s.topics, ...s.alsoTopics.filter((t) => !own.has(t.name))] }));
-}
 const PRESET_KEY = "sb.presets";
 const LAST_KEY = "sb.practice";
 
@@ -129,8 +124,12 @@ export default function PlayPage() {
 
   const subjects = summary.data?.subjects ?? NONE;
   const names = subjects.map((s) => s.name);
-  const reach = (picked: string[]) => topicsFor(subjects, picked);
-  const shown = useMemo(() => topicsFor(subjects, b.picked), [subjects, b.picked]);
+  const kind = b.mode === "bonuses" ? "bonuses" : OFFICIAL.includes(b.mode) ? "official" : b.mode !== "tossups" && (b.mode === "review" || b.status === "missed") ? "both" : "tossups";
+  // A subject with a share of 0% is not asked, so its topics are not offered.
+  const asked = JSON.stringify(shares(b, names).map((s) => s.name));
+  const shown = useMemo(() => topicsFor(subjects, JSON.parse(asked) as string[], b.sets, kind), [subjects, asked, b.sets, kind]);
+  // A preset or another mode can bring topics with no questions here. They stay in sight, so they can be taken off.
+  const strays = subjects.length ? (b.topics ?? []).filter((n) => !shown.some((s) => s.topics.some((t) => t.name === n))) : [];
   const allSubtopics = useMemo(
     () => shown.flatMap((s) => s.topics.filter((t) => !b.topics?.length || b.topics.includes(t.name)).flatMap((t) => t.subtopics.map((st) => ({ subject: s.name, name: st.name, count: st.count })))),
     [shown, b.topics],
@@ -139,17 +138,23 @@ export default function PlayPage() {
   const shownSubtopics = everySubtopic ? foundSubtopics : foundSubtopics.slice(0, SOME_SUBTOPICS);
 
   const toggleIn = <T,>(arr: T[] | undefined, v: T) => (arr?.includes(v) ? arr.filter((x) => x !== v) : [...(arr ?? []), v]);
-  /** Topics of subjects no longer chosen are let go, so they cannot empty the session unseen. */
+  /** Topics with no question in the subjects and sets now chosen are let go, so they cannot empty the session unseen. */
+  const keepTopics = (picked: string[], sets: number[]) => {
+    const kept = topicsFor(subjects, picked, sets, kind).flatMap((s) => s.topics);
+    return {
+      topics: b.topics?.filter((t) => kept.some((x) => x.name === t)),
+      subtopics: b.subtopics?.filter((t) => kept.some((x) => x.subtopics.some((y) => y.name === t))),
+    };
+  };
+  const pickSets = (sets: number[]) => set({ sets, ...keepTopics(b.picked, sets) });
   const pickSubjects = (next: string[]) => {
     const picked = next.length === names.length ? [] : next;
-    const kept = reach(picked).flatMap((s) => s.topics);
     // A subject just added at 0% would light up and bring nothing.
     const added = (picked.length ? picked : names).filter((n) => !(b.picked.length ? b.picked : names).includes(n) || !picked.length);
     set({
       picked,
       mix: b.mixOn ? { ...b.mix, ...Object.fromEntries(added.filter((n) => !b.mix[n]).map((n) => [n, 50])) } : b.mix,
-      topics: b.topics?.filter((t) => kept.some((x) => x.name === t)),
-      subtopics: b.subtopics?.filter((t) => kept.some((x) => x.subtopics.some((y) => y.name === t))),
+      ...keepTopics(picked, b.sets ?? []),
     });
   };
   /** Likewise the subtopics outside the chosen topics. */
@@ -263,9 +268,9 @@ export default function PlayPage() {
             <section className="grid gap-2">
               <h3 className="text-sm font-semibold">Question sets</h3>
               <div className="flex flex-wrap gap-2">
-                <Pick on={!b.sets?.length} data-testid="pick-set-all" onClick={() => set({ sets: [] })}>All</Pick>
+                <Pick on={!b.sets?.length} data-testid="pick-set-all" onClick={() => pickSets([])}>All</Pick>
                 {(summary.data?.sets ?? []).map((s) => (
-                  <Pick key={s} on={!!b.sets?.includes(s)} data-testid={`pick-set-${s}`} onClick={() => set({ sets: toggleIn(b.sets, s) })}>
+                  <Pick key={s} on={!!b.sets?.includes(s)} data-testid={`pick-set-${s}`} onClick={() => pickSets(toggleIn(b.sets, s))}>
                     Set {s}
                   </Pick>
                 ))}
@@ -288,6 +293,12 @@ export default function PlayPage() {
                       </div>
                     </div>
                   ))}
+                  {strays.length > 0 && (
+                    <div className="grid gap-1.5" data-testid="topics-without-questions">
+                      <div className="text-xs text-muted-foreground">Chosen, but no questions here</div>
+                      <div className="flex flex-wrap gap-1.5">{strays.map((n) => <Chip key={n} on testid={`chip-topic-${n}`} onClick={() => pickTopics(toggleIn(b.topics, n))}>{n}</Chip>)}</div>
+                    </div>
+                  )}
                   {!!b.topics?.length && (
                     <button type="button" className="justify-self-start text-xs underline text-muted-foreground hover:text-foreground" onClick={() => pickTopics([])} data-testid="button-clear-topics">
                       Use all topics
@@ -334,7 +345,7 @@ export default function PlayPage() {
               </div>
               {b.mixOn && (
                 <div className="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 mt-1">
-                  {shown.map((s) => (
+                  {subjects.filter((s) => !b.picked.length || b.picked.includes(s.name)).map((s) => (
                     <label key={s.name} className="flex items-center gap-3 text-sm">
                       <span className="flex-1 truncate">{s.name}</span>
                       <input

@@ -18,10 +18,57 @@ export interface CountItem {
   count: number;
 }
 
+/**
+ * Questions that can be asked, by set number
+ */
+export type TopicInfoTossups = {[key: string]: number};
+
+/**
+ * Questions that can be asked, by set number
+ */
+export type TopicInfoBonuses = {[key: string]: number};
+
+/**
+ * Toss-ups allowed in full matches, by set number
+ */
+export type TopicInfoOfficial = {[key: string]: number};
+
+/**
+ * Questions that can be asked, by set number
+ */
+export type SubtopicInfoTossups = {[key: string]: number};
+
+/**
+ * Questions that can be asked, by set number
+ */
+export type SubtopicInfoBonuses = {[key: string]: number};
+
+/**
+ * Toss-ups allowed in full matches, by set number
+ */
+export type SubtopicInfoOfficial = {[key: string]: number};
+
+export interface SubtopicInfo {
+  name: string;
+  count: number;
+  /** Questions that can be asked, by set number */
+  tossups: SubtopicInfoTossups;
+  /** Questions that can be asked, by set number */
+  bonuses: SubtopicInfoBonuses;
+  /** Toss-ups allowed in full matches, by set number */
+  official: SubtopicInfoOfficial;
+}
+
 export interface TopicInfo {
   name: string;
   count: number;
-  subtopics: CountItem[];
+  subtopics: SubtopicInfo[];
+  /** Questions that can be asked, by set number */
+  tossups: TopicInfoTossups;
+  /** Questions that can be asked, by set number */
+  bonuses: TopicInfoBonuses;
+  /** Toss-ups allowed in full matches, by set number */
+  official: TopicInfoOfficial;
 }
 
 export interface SubjectInfo {
@@ -294,6 +341,7 @@ export type MatchConfigStatus = typeof MatchConfigStatus[keyof typeof MatchConfi
 export const MatchConfigStatus = {
   any: 'any',
   unseen: 'unseen',
+  heard: 'heard',
   missed: 'missed',
   unanswered: 'unanswered',
 } as const;
@@ -901,6 +949,11 @@ export interface RoomSettings {
 export interface RoomInput {
   playerId: string;
   settings?: RoomSettings;
+  /**
+     * Opens the room on this subject, with the usual settings
+     * @maxLength 60
+     */
+  subject?: string;
 }
 
 export interface RoomJoin {
@@ -1105,6 +1158,8 @@ export interface Attempt {
   own: boolean;
   firstAnswer: boolean;
   heardBefore: boolean;
+  /** The official category on the question sheet */
+  printedCategory: string;
 }
 
 export interface AttemptPage {
@@ -1112,6 +1167,8 @@ export interface AttemptPage {
   page: number;
   pageSize: number;
   items: Attempt[];
+  /** Different questions among all the attempts found */
+  different: number;
 }
 
 /**
@@ -1152,6 +1209,160 @@ export interface MatchPreview {
   selected: number;
   subjects: CountItem[];
   similar: SimilarPlan | null;
+  /** How many of the available questions the player has heard before */
+  heard: number;
+}
+
+export interface RecoveryCodeInfo {
+  /**
+     * Null when there is no code
+     * @nullable
+     */
+  nickname: string | null;
+  /** @nullable */
+  createdAt: string | null;
+}
+
+export interface RecoveryCode {
+  nickname: string;
+  /** Shown this once */
+  code: string;
+}
+
+export interface RecoverPlayerInput {
+  /**
+     * @minLength 1
+     * @maxLength 60
+     */
+  nickname: string;
+  /**
+     * @minLength 1
+     * @maxLength 20
+     */
+  code: string;
+}
+
+export interface Teammate {
+  /** Not the player's id */
+  id: string;
+  nickname: string;
+  initials: string;
+  color: string;
+  flair: Flair | null;
+  you: boolean;
+  leader: boolean;
+}
+
+export interface Team {
+  name: string;
+  code: string;
+  /** Whether you lead it */
+  leader: boolean;
+  max: number;
+  members: Teammate[];
+}
+
+export interface MyTeam {
+  team: Team | null;
+}
+
+export interface TeamPreview {
+  name: string;
+  size: number;
+}
+
+export interface NewTeam {
+  /**
+     * @minLength 1
+     * @maxLength 60
+     */
+  playerId: string;
+  /**
+     * @minLength 1
+     * @maxLength 30
+     */
+  name: string;
+}
+
+export interface TeamCodeInput {
+  /**
+     * @minLength 1
+     * @maxLength 60
+     */
+  playerId: string;
+  /**
+     * @minLength 1
+     * @maxLength 12
+     */
+  code: string;
+}
+
+export interface TeamPlayer {
+  /**
+     * @minLength 1
+     * @maxLength 60
+     */
+  playerId: string;
+}
+
+export interface RemoveTeammateInput {
+  /**
+     * @minLength 1
+     * @maxLength 60
+     */
+  playerId: string;
+  /** @maxLength 60 */
+  memberId: string;
+}
+
+export interface TeamTopic {
+  subject: string;
+  topic: string;
+}
+
+export interface SharedWeakTopic {
+  subject: string;
+  topic: string;
+  /** How many find it weak; never who */
+  players: number;
+}
+
+export type TeamSuggestionReason = typeof TeamSuggestionReason[keyof typeof TeamSuggestionReason];
+
+
+export const TeamSuggestionReason = {
+  weak: 'weak',
+  quiet: 'quiet',
+} as const;
+
+export interface TeamSuggestion {
+  subject: string;
+  topic: string;
+  players: number;
+  reason: TeamSuggestionReason;
+}
+
+export interface TeamSubjectCount {
+  subject: string;
+  /** Different questions they had a first chance at */
+  tried: number;
+  right: number;
+}
+
+export interface TeammateNumbers {
+  id: string;
+  nickname: string;
+  you: boolean;
+  subjects: TeamSubjectCount[];
+}
+
+export interface TeamSummary {
+  days: number;
+  next: TeamSuggestion[];
+  weak: SharedWeakTopic[];
+  quiet: TeamTopic[];
+  subjects: string[];
+  members: TeammateNumbers[];
 }
 
 export type ListQuestionsParams = {

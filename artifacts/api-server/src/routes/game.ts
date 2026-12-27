@@ -1,24 +1,25 @@
 import { randomUUID } from "node:crypto";
 import path from "node:path";
-import { Router, type IRouter, type Response } from "express";
+import { Router, type IRouter, type Request, type Response } from "express";
+import { whoAsks } from "../lib/owner";
 import { and, eq, gte, inArray, isNull, sql } from "drizzle-orm";
 import { db, matchesTable, playersTable, unlocksTable } from "@workspace/db";
 import { CreateMatchBody, CreatePlayerBody, ListAttemptsQueryParams, MatchActionBody, PreviewMatchBody, RecordProfileEventBody, TagMissBody, UpdatePlayerBody } from "@workspace/api-zod";
 import { byId, inSubject, questions, SUBJECTS } from "../game/bank";
-import { attempts, answered, history as questionHistory, MISS_TAGS, RESULTS, tagKey, toReview } from "../game/attempts";
+import { attempts, answered, repeated, history as questionHistory, MISS_TAGS, RESULTS, tagKey, toReview } from "../game/attempts";
 import { buildQueue, candidates, isOfficial, rng, seenIn, similarPlan, type History } from "../game/select";
-import { apply, currentQuestion, loadQuestion, RuleError } from "../game/engine";
+import { apply, currentQuestion, EARLY_BUZZ, loadQuestion, RuleError, unopposed } from "../game/engine";
 import { view } from "../game/view";
 import { ACHIEVEMENTS, type Facts } from "../game/achievements";
-import { award, findPlayer, HttpError, localDay, notice, records, states, type Player } from "../game/store";
+import { award, findPlayer, HttpError, localDay, notice, playerView, records, states, type Player } from "../game/store";
 import { artFor } from "../game/art";
-import { cardOf, frameView, ownsFrame } from "../game/elements";
+import { cardOf, ownsFrame } from "../game/elements";
 import { DAILY_POINTS, dailyResults, dailyScore, streaks } from "../game/daily";
 import { ownsReward } from "../game/rewards";
 import { speechify } from "../speech/normalize";
 import { prefetchParts, Rank, synth, synthPart, type Clip } from "../speech/tts";
 import { DEFAULT_VOICE, PHRASES, VOICES, voiceId } from "../speech/voices";
-import { achievementList, flairView, stats, summary, momentsFor } from "../game/stats";
+import { achievementList, stats, summary, momentsFor } from "../game/stats";
 import type { MatchConfig, MatchState, Question, Seat } from "../game/types";
 
 const router: IRouter = Router();
@@ -42,14 +43,10 @@ function rehearse(s: MatchState) {
     const q = id ? byId.get(id) : undefined;
     if (q) prefetchParts(voice, q.speech);
   }
+  // Newer than the published recordings, so it is made once, before it is needed.
+  if (unopposed(s)) prefetchParts(voice, EARLY_BUZZ);
   // Only team names the players chose are not recorded.
   for (const team of Object.values(s.teamNames)) prefetchParts(voice, `Four points to ${team}.`);
-}
-
-async function playerView(p: Player) {
-  const correct = new Set((await states(p.id)).flatMap((s) => s.events.filter((e) => e.seat === "A-C" && e.correct).map((e) => e.qid)));
-  const xp = correct.size * 10;
-  return { id: p.id, nickname: p.nickname, initials: p.initials, color: p.color, pinnedAchievements: p.pinned, flair: flairView((p.facts as Facts).flair), frame: frameView((p.facts as Facts).frame), buzzer: (p.facts as Facts).buzzer ?? null, nameStyle: (p.facts as Facts).nameStyle ?? null, xp, level: 1 + Math.floor(Math.sqrt(xp / 100)) };
 }
 
 // ---------------------------------------------------------------- moderator voice
@@ -79,13 +76,21 @@ router.get("/voices/:voiceId/preview", async (req, res) => {
 });
 
 // ---------------------------------------------------------------- question bank
+/** How many questions that can be asked each set holds, by kind. */
+const bySet = (own: Question[]) => {
+  const n = (fits: (q: Question) => boolean) => Object.fromEntries(count(own.filter((q) => fits(q) && !q.skipScoring), (q) => String(q.set)).map((x) => [x.name, x.count]));
+  return { tossups: n((q) => q.kind === "tossup"), bonuses: n((q) => q.kind === "bonus"), official: n((q) => q.kind === "tossup" && !q.caution) };
+};
 const count = <T>(items: T[], key: (t: T) => string) => {
   const m = new Map<string, number>();
   for (const i of items) m.set(key(i), (m.get(key(i)) ?? 0) + 1);
   return [...m].map(([name, count]) => ({ name, count }));
 };
 
-const topicsOf = (own: Question[]) => count(own, (q) => q.topic).map((t) => ({ ...t, subtopics: count(own.filter((q) => q.topic === t.name), (q) => q.subtopic) }));
+const topicsOf = (own: Question[]) => count(own, (q) => q.topic).map((t) => {
+  const inTopic = own.filter((q) => q.topic === t.name);
+  return { ...t, ...bySet(inTopic), subtopics: count(inTopic, (q) => q.subtopic).map((s) => ({ ...s, ...bySet(inTopic.filter((q) => q.subtopic === s.name)) })) };
+});
 
 router.get("/bank/summary", (_req, res) => {
   res.json({
@@ -324,7 +329,7 @@ router.post("/matches/preview", async (req, res) => {
   const { pool } = candidates(config, past);
   const names = config.subjects?.length ? [...new Set(config.subjects.filter((s) => s.percent > 0).map((s) => s.name))] : SUBJECTS;
   res.json({
-    available: pool.length, selected: Math.min(pool.length, wanted), similar: similarPlan(config, past, wanted),
+    available: pool.length, heard: pool.filter((q) => past.seen.has(q.id)).length, selected: Math.min(pool.length, wanted), similar: similarPlan(config, past, wanted),
     subjects: names.map((name) => ({ name, count: pool.filter((q) => (config.subjects?.length ? inSubject(q, name) : q.subject === name)).length })).filter((s) => s.count),
   });
 });
@@ -361,28 +366,36 @@ router.post("/matches", async (req, res) => {
   res.status(201).json(view(started));
 });
 
+/** A practice session is for the player who began it. Anyone else holding its address is turned away. */
+function ownState(row: typeof matchesTable.$inferSelect | undefined, req: Pick<Request, "headers">) {
+  if (!row || row.participants) throw new HttpError(404, "Match not found");
+  const who = whoAsks(row.playerId, req.headers.authorization);
+  if (who === "unknown") throw new HttpError(401, "Reload this page to continue.");
+  if (who === "other") throw new HttpError(403, "This practice belongs to another player.");
+  return row.state as MatchState;
+}
+
 router.get("/matches/:matchId", async (req, res) => {
   const [row] = await db.select().from(matchesTable).where(eq(matchesTable.id, req.params.matchId));
-  if (!row || row.participants) throw new HttpError(404, "Match not found");
-  res.json(view(row.state as MatchState));
+  res.set("Cache-Control", "no-store").json(view(ownState(row, req)));
 });
 
-async function lineOf(matchId: string, kind: string) {
+async function lineOf(req: Request<{ matchId: string; kind: string }>) {
+  const { matchId, kind } = req.params;
   const [row] = await db.select().from(matchesTable).where(eq(matchesTable.id, matchId));
-  if (!row || row.participants) throw new HttpError(404, "Match not found");
-  const s = row.state as MatchState;
+  const s = ownState(row, req);
   const text = kind === "question" ? currentQuestion(s)?.speech : s.announcement;
   if (!text) throw new HttpError(404, "Nothing to read");
   return text;
 }
 /** How a line is split for playback: the length of each sentence, never its words. */
 router.get("/matches/:matchId/audio/:kind", async (req, res) => {
-  const text = await lineOf(req.params.matchId, req.params.kind);
+  const text = await lineOf(req);
   prefetchParts(voiceId(req.query.voice), text, Rank.Next);
   res.set("Cache-Control", "no-store").json({ parts: speechify(text).map((s) => s.length) });
 });
 router.get("/matches/:matchId/audio/:kind/:part", async (req, res) => {
-  const sentence = speechify(await lineOf(req.params.matchId, req.params.kind))[Number(req.params.part)];
+  const sentence = speechify(await lineOf(req))[Number(req.params.part)];
   if (!sentence) throw new HttpError(404, "Nothing to read");
   await sendClip(res, synthPart(voiceId(req.query.voice), sentence));
 });
@@ -392,8 +405,7 @@ router.post("/matches/:matchId/actions", async (req, res) => {
   const state = await db.transaction(async (tx) => {
     // The row lock makes the first buzz to arrive win; later ones see the new state and are refused.
     const [row] = await tx.select().from(matchesTable).where(eq(matchesTable.id, req.params.matchId)).for("update");
-    if (!row || row.participants) throw new HttpError(404, "Match not found");
-    const s = row.state as MatchState;
+    const s = ownState(row, req);
     const now = Date.now(), random = rng(`${s.id}-${s.version}`);
     const events = s.events.length;
     apply(s, action, now, random, () => {
@@ -403,7 +415,7 @@ router.post("/matches/:matchId/actions", async (req, res) => {
     });
     s.version++;
     const finished = s.phase === "finished";
-    if (finished) s.moments = momentsFor(s);
+    if (finished) s.moments = momentsFor(s, repeated(attempts([...(await states(s.playerId, tx)).filter((m) => m.id !== s.id), s])));
     await tx.update(matchesTable).set({ state: s, finished }).where(eq(matchesTable.id, s.id));
     if (s.events.length > events || finished) {
       const player = await findPlayer(s.playerId, tx);

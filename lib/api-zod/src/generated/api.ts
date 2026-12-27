@@ -31,16 +31,28 @@ export const GetBankSummaryResponse = zod.object({
   "count": zod.int(),
   "subtopics": zod.array(zod.object({
   "name": zod.string(),
-  "count": zod.int()
-}))
+  "count": zod.int(),
+  "tossups": zod.record(zod.string(), zod.int()).describe('Questions that can be asked, by set number'),
+  "bonuses": zod.record(zod.string(), zod.int()).describe('Questions that can be asked, by set number'),
+  "official": zod.record(zod.string(), zod.int()).describe('Toss-ups allowed in full matches, by set number')
+})),
+  "tossups": zod.record(zod.string(), zod.int()).describe('Questions that can be asked, by set number'),
+  "bonuses": zod.record(zod.string(), zod.int()).describe('Questions that can be asked, by set number'),
+  "official": zod.record(zod.string(), zod.int()).describe('Toss-ups allowed in full matches, by set number')
 })),
   "alsoTopics": zod.array(zod.object({
   "name": zod.string(),
   "count": zod.int(),
   "subtopics": zod.array(zod.object({
   "name": zod.string(),
-  "count": zod.int()
-}))
+  "count": zod.int(),
+  "tossups": zod.record(zod.string(), zod.int()).describe('Questions that can be asked, by set number'),
+  "bonuses": zod.record(zod.string(), zod.int()).describe('Questions that can be asked, by set number'),
+  "official": zod.record(zod.string(), zod.int()).describe('Toss-ups allowed in full matches, by set number')
+})),
+  "tossups": zod.record(zod.string(), zod.int()).describe('Questions that can be asked, by set number'),
+  "bonuses": zod.record(zod.string(), zod.int()).describe('Questions that can be asked, by set number'),
+  "official": zod.record(zod.string(), zod.int()).describe('Toss-ups allowed in full matches, by set number')
 }))
 })),
   "sets": zod.array(zod.int()),
@@ -526,7 +538,7 @@ export const CreateMatchBody = zod.object({
   "sets": zod.array(zod.int()).optional(),
   "rounds": zod.array(zod.int()).optional(),
   "formats": zod.array(zod.enum(['mc', 'short'])).optional(),
-  "status": zod.enum(['any', 'unseen', 'missed', 'unanswered']).optional(),
+  "status": zod.enum(['any', 'unseen', 'heard', 'missed', 'unanswered']).optional(),
   "questionCount": zod.int().min(createMatchBodyConfigQuestionCountMin).max(createMatchBodyConfigQuestionCountMax).optional(),
   "presentation": zod.enum(['voice', 'text', 'both']),
   "answerMethod": zod.enum(['typed', 'spoken', 'judge']),
@@ -570,7 +582,7 @@ export const CreateMatchResponse = zod.object({
   "sets": zod.array(zod.int()).optional(),
   "rounds": zod.array(zod.int()).optional(),
   "formats": zod.array(zod.enum(['mc', 'short'])).optional(),
-  "status": zod.enum(['any', 'unseen', 'missed', 'unanswered']).optional(),
+  "status": zod.enum(['any', 'unseen', 'heard', 'missed', 'unanswered']).optional(),
   "questionCount": zod.int().min(createMatchResponseConfigQuestionCountMin).max(createMatchResponseConfigQuestionCountMax).optional(),
   "presentation": zod.enum(['voice', 'text', 'both']),
   "answerMethod": zod.enum(['typed', 'spoken', 'judge']),
@@ -713,7 +725,7 @@ export const GetMatchResponse = zod.object({
   "sets": zod.array(zod.int()).optional(),
   "rounds": zod.array(zod.int()).optional(),
   "formats": zod.array(zod.enum(['mc', 'short'])).optional(),
-  "status": zod.enum(['any', 'unseen', 'missed', 'unanswered']).optional(),
+  "status": zod.enum(['any', 'unseen', 'heard', 'missed', 'unanswered']).optional(),
   "questionCount": zod.int().min(getMatchResponseConfigQuestionCountMin).max(getMatchResponseConfigQuestionCountMax).optional(),
   "presentation": zod.enum(['voice', 'text', 'both']),
   "answerMethod": zod.enum(['typed', 'spoken', 'judge']),
@@ -868,7 +880,7 @@ export const MatchActionResponse = zod.object({
   "sets": zod.array(zod.int()).optional(),
   "rounds": zod.array(zod.int()).optional(),
   "formats": zod.array(zod.enum(['mc', 'short'])).optional(),
-  "status": zod.enum(['any', 'unseen', 'missed', 'unanswered']).optional(),
+  "status": zod.enum(['any', 'unseen', 'heard', 'missed', 'unanswered']).optional(),
   "questionCount": zod.int().min(matchActionResponseConfigQuestionCountMin).max(matchActionResponseConfigQuestionCountMax).optional(),
   "presentation": zod.enum(['voice', 'text', 'both']),
   "answerMethod": zod.enum(['typed', 'spoken', 'judge']),
@@ -1009,6 +1021,8 @@ export const createRoomBodySettingsAnswerSecondsMax = 30;
 export const createRoomBodySettingsSpeedMin = 0.7;
 export const createRoomBodySettingsSpeedMax = 1.4;
 
+export const createRoomBodySubjectMax = 60;
+
 
 
 export const CreateRoomBody = zod.object({
@@ -1026,7 +1040,8 @@ export const CreateRoomBody = zod.object({
   "teamBName": zod.string(),
   "voice": zod.string(),
   "speed": zod.number().min(createRoomBodySettingsSpeedMin).max(createRoomBodySettingsSpeedMax)
-}).optional()
+}).optional(),
+  "subject": zod.string().max(createRoomBodySubjectMax).optional().describe('Opens the room on this subject, with the usual settings')
 })
 
 export const createRoomResponseSettingsQuestionCountMin = 1;
@@ -1108,7 +1123,7 @@ export const CreateRoomResponse = zod.object({
   "sets": zod.array(zod.int()).optional(),
   "rounds": zod.array(zod.int()).optional(),
   "formats": zod.array(zod.enum(['mc', 'short'])).optional(),
-  "status": zod.enum(['any', 'unseen', 'missed', 'unanswered']).optional(),
+  "status": zod.enum(['any', 'unseen', 'heard', 'missed', 'unanswered']).optional(),
   "questionCount": zod.int().min(createRoomResponseMatchOneConfigQuestionCountMin).max(createRoomResponseMatchOneConfigQuestionCountMax).optional(),
   "presentation": zod.enum(['voice', 'text', 'both']),
   "answerMethod": zod.enum(['typed', 'spoken', 'judge']),
@@ -1331,7 +1346,7 @@ export const JoinRoomResponse = zod.object({
   "sets": zod.array(zod.int()).optional(),
   "rounds": zod.array(zod.int()).optional(),
   "formats": zod.array(zod.enum(['mc', 'short'])).optional(),
-  "status": zod.enum(['any', 'unseen', 'missed', 'unanswered']).optional(),
+  "status": zod.enum(['any', 'unseen', 'heard', 'missed', 'unanswered']).optional(),
   "questionCount": zod.int().min(joinRoomResponseMatchOneConfigQuestionCountMin).max(joinRoomResponseMatchOneConfigQuestionCountMax).optional(),
   "presentation": zod.enum(['voice', 'text', 'both']),
   "answerMethod": zod.enum(['typed', 'spoken', 'judge']),
@@ -1587,7 +1602,7 @@ export const RoomActionResponse = zod.object({
   "sets": zod.array(zod.int()).optional(),
   "rounds": zod.array(zod.int()).optional(),
   "formats": zod.array(zod.enum(['mc', 'short'])).optional(),
-  "status": zod.enum(['any', 'unseen', 'missed', 'unanswered']).optional(),
+  "status": zod.enum(['any', 'unseen', 'heard', 'missed', 'unanswered']).optional(),
   "questionCount": zod.int().min(roomActionResponseMatchOneConfigQuestionCountMin).max(roomActionResponseMatchOneConfigQuestionCountMax).optional(),
   "presentation": zod.enum(['voice', 'text', 'both']),
   "answerMethod": zod.enum(['typed', 'spoken', 'judge']),
@@ -1810,7 +1825,7 @@ export const SyncRoomResponse = zod.object({
   "sets": zod.array(zod.int()).optional(),
   "rounds": zod.array(zod.int()).optional(),
   "formats": zod.array(zod.enum(['mc', 'short'])).optional(),
-  "status": zod.enum(['any', 'unseen', 'missed', 'unanswered']).optional(),
+  "status": zod.enum(['any', 'unseen', 'heard', 'missed', 'unanswered']).optional(),
   "questionCount": zod.int().min(syncRoomResponseMatchOneConfigQuestionCountMin).max(syncRoomResponseMatchOneConfigQuestionCountMax).optional(),
   "presentation": zod.enum(['voice', 'text', 'both']),
   "answerMethod": zod.enum(['typed', 'spoken', 'judge']),
@@ -1983,7 +1998,7 @@ export const PreviewMatchBody = zod.object({
   "sets": zod.array(zod.int()).optional(),
   "rounds": zod.array(zod.int()).optional(),
   "formats": zod.array(zod.enum(['mc', 'short'])).optional(),
-  "status": zod.enum(['any', 'unseen', 'missed', 'unanswered']).optional(),
+  "status": zod.enum(['any', 'unseen', 'heard', 'missed', 'unanswered']).optional(),
   "questionCount": zod.int().min(previewMatchBodyConfigQuestionCountMin).max(previewMatchBodyConfigQuestionCountMax).optional(),
   "presentation": zod.enum(['voice', 'text', 'both']),
   "answerMethod": zod.enum(['typed', 'spoken', 'judge']),
@@ -2020,7 +2035,8 @@ export const PreviewMatchResponse = zod.object({
   "onSubtopic": zod.int(),
   "onTopic": zod.int(),
   "heard": zod.int()
-}),zod.null()])
+}),zod.null()]),
+  "heard": zod.int().describe('How many of the available questions the player has heard before')
 })
 
 
@@ -2068,7 +2084,358 @@ export const ListAttemptsResponse = zod.object({
   "tag": zod.union([zod.literal('unknown'),zod.literal('slip'),zod.literal('early'),zod.literal('misheard'),zod.literal(null)]).nullable(),
   "own": zod.boolean(),
   "firstAnswer": zod.boolean(),
-  "heardBefore": zod.boolean()
+  "heardBefore": zod.boolean(),
+  "printedCategory": zod.string().describe('The official category on the question sheet')
+})),
+  "different": zod.int().describe('Different questions among all the attempts found')
+})
+
+
+/**
+ * @summary Which nickname the player's recovery code goes with
+ */
+export const GetRecoveryCodeParams = zod.object({
+  "playerId": zod.coerce.string()
+})
+
+export const GetRecoveryCodeResponse = zod.object({
+  "nickname": zod.string().nullable().describe('Null when there is no code'),
+  "createdAt": zod.string().nullable()
+})
+
+
+/**
+ * @summary Makes a recovery code, replacing the one before
+ */
+export const MakeRecoveryCodeParams = zod.object({
+  "playerId": zod.coerce.string()
+})
+
+export const MakeRecoveryCodeResponse = zod.object({
+  "nickname": zod.string(),
+  "code": zod.string().describe('Shown this once')
+})
+
+
+/**
+ * @summary Gets a profile back with a nickname and recovery code
+ */
+export const recoverPlayerBodyNicknameMin = 1;
+export const recoverPlayerBodyNicknameMax = 60;
+
+export const recoverPlayerBodyCodeMin = 1;
+export const recoverPlayerBodyCodeMax = 20;
+
+
+
+export const RecoverPlayerBody = zod.object({
+  "nickname": zod.string().min(recoverPlayerBodyNicknameMin).max(recoverPlayerBodyNicknameMax),
+  "code": zod.string().min(recoverPlayerBodyCodeMin).max(recoverPlayerBodyCodeMax)
+})
+
+export const RecoverPlayerResponse = zod.object({
+  "id": zod.string(),
+  "nickname": zod.string(),
+  "initials": zod.string(),
+  "color": zod.string(),
+  "pinnedAchievements": zod.array(zod.string()),
+  "frame": zod.union([zod.object({
+  "id": zod.string(),
+  "tier": zod.string(),
+  "element": zod.int().nullable(),
+  "row": zod.int().nullable(),
+  "plate": zod.string().nullable().describe('A picture frame')
+}).describe('The frame around a player\'s name. One of element, row or plate is set'),zod.null()]),
+  "flair": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "tier": zod.string(),
+  "category": zod.string(),
+  "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
+  "level": zod.int(),
+  "xp": zod.int(),
+  "buzzer": zod.string().nullable(),
+  "nameStyle": zod.string().nullable()
+})
+
+
+/**
+ * @summary The team this player is in, if any
+ */
+export const GetMyTeamParams = zod.object({
+  "playerId": zod.coerce.string()
+})
+
+export const GetMyTeamResponse = zod.object({
+  "team": zod.union([zod.object({
+  "name": zod.string(),
+  "code": zod.string(),
+  "leader": zod.boolean().describe('Whether you lead it'),
+  "max": zod.int(),
+  "members": zod.array(zod.object({
+  "id": zod.string().describe('Not the player\'s id'),
+  "nickname": zod.string(),
+  "initials": zod.string(),
+  "color": zod.string(),
+  "flair": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "tier": zod.string(),
+  "category": zod.string(),
+  "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
+  "you": zod.boolean(),
+  "leader": zod.boolean()
+}))
+}),zod.null()])
+})
+
+
+/**
+ * @summary Creates a team with a code for teammates
+ */
+export const createTeamBodyPlayerIdMin = 1;
+export const createTeamBodyPlayerIdMax = 60;
+
+export const createTeamBodyNameMin = 1;
+export const createTeamBodyNameMax = 30;
+
+
+
+export const CreateTeamBody = zod.object({
+  "playerId": zod.string().min(createTeamBodyPlayerIdMin).max(createTeamBodyPlayerIdMax),
+  "name": zod.string().min(createTeamBodyNameMin).max(createTeamBodyNameMax)
+})
+
+export const CreateTeamResponse = zod.object({
+  "name": zod.string(),
+  "code": zod.string(),
+  "leader": zod.boolean().describe('Whether you lead it'),
+  "max": zod.int(),
+  "members": zod.array(zod.object({
+  "id": zod.string().describe('Not the player\'s id'),
+  "nickname": zod.string(),
+  "initials": zod.string(),
+  "color": zod.string(),
+  "flair": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "tier": zod.string(),
+  "category": zod.string(),
+  "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
+  "you": zod.boolean(),
+  "leader": zod.boolean()
+}))
+})
+
+
+/**
+ * @summary Which team a code opens
+ */
+export const lookUpTeamBodyPlayerIdMin = 1;
+export const lookUpTeamBodyPlayerIdMax = 60;
+
+export const lookUpTeamBodyCodeMin = 1;
+export const lookUpTeamBodyCodeMax = 12;
+
+
+
+export const LookUpTeamBody = zod.object({
+  "playerId": zod.string().min(lookUpTeamBodyPlayerIdMin).max(lookUpTeamBodyPlayerIdMax),
+  "code": zod.string().min(lookUpTeamBodyCodeMin).max(lookUpTeamBodyCodeMax)
+})
+
+export const LookUpTeamResponse = zod.object({
+  "name": zod.string(),
+  "size": zod.int()
+})
+
+
+/**
+ * @summary Joins the team with this code
+ */
+export const joinTeamBodyPlayerIdMin = 1;
+export const joinTeamBodyPlayerIdMax = 60;
+
+export const joinTeamBodyCodeMin = 1;
+export const joinTeamBodyCodeMax = 12;
+
+
+
+export const JoinTeamBody = zod.object({
+  "playerId": zod.string().min(joinTeamBodyPlayerIdMin).max(joinTeamBodyPlayerIdMax),
+  "code": zod.string().min(joinTeamBodyCodeMin).max(joinTeamBodyCodeMax)
+})
+
+export const JoinTeamResponse = zod.object({
+  "name": zod.string(),
+  "code": zod.string(),
+  "leader": zod.boolean().describe('Whether you lead it'),
+  "max": zod.int(),
+  "members": zod.array(zod.object({
+  "id": zod.string().describe('Not the player\'s id'),
+  "nickname": zod.string(),
+  "initials": zod.string(),
+  "color": zod.string(),
+  "flair": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "tier": zod.string(),
+  "category": zod.string(),
+  "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
+  "you": zod.boolean(),
+  "leader": zod.boolean()
+}))
+})
+
+
+/**
+ * @summary Leaves the team
+ */
+export const leaveTeamBodyPlayerIdMin = 1;
+export const leaveTeamBodyPlayerIdMax = 60;
+
+
+
+export const LeaveTeamBody = zod.object({
+  "playerId": zod.string().min(leaveTeamBodyPlayerIdMin).max(leaveTeamBodyPlayerIdMax)
+})
+
+export const LeaveTeamResponse = zod.object({
+  "team": zod.union([zod.object({
+  "name": zod.string(),
+  "code": zod.string(),
+  "leader": zod.boolean().describe('Whether you lead it'),
+  "max": zod.int(),
+  "members": zod.array(zod.object({
+  "id": zod.string().describe('Not the player\'s id'),
+  "nickname": zod.string(),
+  "initials": zod.string(),
+  "color": zod.string(),
+  "flair": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "tier": zod.string(),
+  "category": zod.string(),
+  "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
+  "you": zod.boolean(),
+  "leader": zod.boolean()
+}))
+}),zod.null()])
+})
+
+
+/**
+ * @summary Replaces the code; leader only
+ */
+export const replaceTeamCodeBodyPlayerIdMin = 1;
+export const replaceTeamCodeBodyPlayerIdMax = 60;
+
+
+
+export const ReplaceTeamCodeBody = zod.object({
+  "playerId": zod.string().min(replaceTeamCodeBodyPlayerIdMin).max(replaceTeamCodeBodyPlayerIdMax)
+})
+
+export const ReplaceTeamCodeResponse = zod.object({
+  "name": zod.string(),
+  "code": zod.string(),
+  "leader": zod.boolean().describe('Whether you lead it'),
+  "max": zod.int(),
+  "members": zod.array(zod.object({
+  "id": zod.string().describe('Not the player\'s id'),
+  "nickname": zod.string(),
+  "initials": zod.string(),
+  "color": zod.string(),
+  "flair": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "tier": zod.string(),
+  "category": zod.string(),
+  "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
+  "you": zod.boolean(),
+  "leader": zod.boolean()
+}))
+})
+
+
+/**
+ * @summary Removes a teammate and replaces the code; leader only
+ */
+export const removeTeammateBodyPlayerIdMin = 1;
+export const removeTeammateBodyPlayerIdMax = 60;
+
+export const removeTeammateBodyMemberIdMax = 60;
+
+
+
+export const RemoveTeammateBody = zod.object({
+  "playerId": zod.string().min(removeTeammateBodyPlayerIdMin).max(removeTeammateBodyPlayerIdMax),
+  "memberId": zod.string().max(removeTeammateBodyMemberIdMax)
+})
+
+export const RemoveTeammateResponse = zod.object({
+  "name": zod.string(),
+  "code": zod.string(),
+  "leader": zod.boolean().describe('Whether you lead it'),
+  "max": zod.int(),
+  "members": zod.array(zod.object({
+  "id": zod.string().describe('Not the player\'s id'),
+  "nickname": zod.string(),
+  "initials": zod.string(),
+  "color": zod.string(),
+  "flair": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "tier": zod.string(),
+  "category": zod.string(),
+  "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
+  "you": zod.boolean(),
+  "leader": zod.boolean()
+}))
+})
+
+
+/**
+ * @summary What the player's team has practiced, in numbers only
+ */
+export const GetTeamSummaryParams = zod.object({
+  "playerId": zod.coerce.string()
+})
+
+export const GetTeamSummaryResponse = zod.object({
+  "days": zod.int(),
+  "next": zod.array(zod.object({
+  "subject": zod.string(),
+  "topic": zod.string(),
+  "players": zod.int(),
+  "reason": zod.enum(['weak', 'quiet'])
+})),
+  "weak": zod.array(zod.object({
+  "subject": zod.string(),
+  "topic": zod.string(),
+  "players": zod.int().describe('How many find it weak; never who')
+})),
+  "quiet": zod.array(zod.object({
+  "subject": zod.string(),
+  "topic": zod.string()
+})),
+  "subjects": zod.array(zod.string()),
+  "members": zod.array(zod.object({
+  "id": zod.string(),
+  "nickname": zod.string(),
+  "you": zod.boolean(),
+  "subjects": zod.array(zod.object({
+  "subject": zod.string(),
+  "tried": zod.int().describe('Different questions they had a first chance at'),
+  "right": zod.int()
+}))
 }))
 })
 

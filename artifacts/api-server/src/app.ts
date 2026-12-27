@@ -4,6 +4,7 @@ import express, { type Express } from "express";
 import cors from "cors";
 import pinoHttp from "pino-http";
 import router from "./routes";
+import { errors } from "./routes/errors";
 import { limits } from "./lib/limits";
 import { logger } from "./lib/logger";
 
@@ -20,7 +21,8 @@ app.use(
         return {
           id: req.id,
           method: req.method,
-          url: req.url?.split("?")[0],
+          // A player id works like a password.
+          url: req.url?.split("?")[0]?.replace(/(\/players\/)[^/]+|[0-9a-f]{8}-[0-9a-f-]{27}/gi, "$1…"),
         };
       },
       res(res) {
@@ -46,5 +48,8 @@ if (existsSync(path.join(site, "index.html"))) {
   app.use(express.static(site, { index: false }));
   app.get("/{*page}", (_req, res) => res.sendFile(path.join(site, "index.html"), { headers: { "Cache-Control": "no-cache" } }));
 }
+
+// Also for what goes wrong before the routes are reached. Express itself would print the whole request body.
+app.use(errors);
 
 export default app;

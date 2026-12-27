@@ -5,10 +5,19 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
-import type { CountItem } from './countItem';
+import type { SubtopicInfo } from './subtopicInfo';
+import type { TopicInfoBonuses } from './topicInfoBonuses';
+import type { TopicInfoOfficial } from './topicInfoOfficial';
+import type { TopicInfoTossups } from './topicInfoTossups';
 
 export interface TopicInfo {
   name: string;
   count: number;
-  subtopics: CountItem[];
+  subtopics: SubtopicInfo[];
+  /** Questions that can be asked, by set number */
+  tossups: TopicInfoTossups;
+  /** Questions that can be asked, by set number */
+  bonuses: TopicInfoBonuses;
+  /** Toss-ups allowed in full matches, by set number */
+  official: TopicInfoOfficial;
 }

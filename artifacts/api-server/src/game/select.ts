@@ -70,7 +70,7 @@ export function candidates(config: MatchConfig, history: History) {
     (!c.sets?.length || c.sets.includes(q.set)) &&
     (!c.rounds?.length || c.rounds.includes(q.round)) &&
     (!c.formats?.length || c.formats.includes(q.format)) &&
-    (status === "any" || (status === "unseen" && !history.seen.has(q.id)) ||
+    (status === "any" || (status === "unseen" && !history.seen.has(q.id)) || (status === "heard" && history.seen.has(q.id)) ||
       (status === "missed" && history.missed.has(q.id)) || (status === "unanswered" && !history.answered.has(q.id)));
   const pool = questions.filter((q) => q.kind === primary && fits(q));
   // A missed bonus returns by itself, because its toss-up may have been answered correctly.
@@ -102,7 +102,7 @@ export function buildQueue(config: MatchConfig, history: History, seed: string, 
     if (c.mode === "tossups" || daily) return null;
     const pair = q.pairId ? byId.get(q.pairId) : undefined;
     const usable = pair && !pair.skipScoring && !separate.has(pair.id) && onTopic(pair) &&
-      (status !== "unseen" || !history.seen.has(pair.id)) && (status !== "unanswered" || !history.answered.has(pair.id)) &&
+      (status !== "unseen" || !history.seen.has(pair.id)) && (status !== "heard" || history.seen.has(pair.id)) && (status !== "unanswered" || !history.answered.has(pair.id)) &&
       (!c.formats?.length || c.mode !== "custom" || c.formats.includes(pair.format));
     return usable ? pair : null;
   };

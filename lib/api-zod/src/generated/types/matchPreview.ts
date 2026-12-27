@@ -13,4 +13,6 @@ export interface MatchPreview {
   selected: number;
   subjects: CountItem[];
   similar: SimilarPlan | null;
+  /** How many of the available questions the player has heard before */
+  heard: number;
 }

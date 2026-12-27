@@ -12,6 +12,7 @@ export type MatchConfigStatus = typeof MatchConfigStatus[keyof typeof MatchConfi
 export const MatchConfigStatus = {
   any: 'any',
   unseen: 'unseen',
+  heard: 'heard',
   missed: 'missed',
   unanswered: 'unanswered',
 } as const;

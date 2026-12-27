@@ -1,19 +1,19 @@
-import { randomInt, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import { Router, type IRouter, type Response } from "express";
 import { eq, inArray } from "drizzle-orm";
 import { db, matchesTable, roomsTable } from "@workspace/db";
 import { CreateRoomBody, JoinRoomBody, RoomActionBody } from "@workspace/api-zod";
-import { logger } from "../lib/logger";
+import { joinCode } from "../lib/codes";
+import { forLog, logger } from "../lib/logger";
 import { rng } from "../game/select";
 import { award, findPlayer, HttpError, states, type Tx } from "../game/store";
-import { advance, applyAction, clipsNeeded, createRoom, joinRoom, roomView, type RoomState } from "../rooms/room";
+import { advance, applyAction, clipsNeeded, createRoom, openingSettings, joinRoom, roomView, type RoomState } from "../rooms/room";
 import { closing, nextAt } from "../rooms/flow";
 import { peek, prefetch, synth } from "../speech/tts";
 import { voiceId } from "../speech/voices";
 import type { MatchState } from "../game/types";
 
 const router: IRouter = Router();
-const LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 const clipMs = (room: RoomState) => (text: string) => {
   const clip = peek(voiceId(room.settings.voice), text);
@@ -83,7 +83,7 @@ function schedule(code: string, room: RoomState) {
   const at = room.flow && (room.status === "playing" || closing(room.status, room.flow)) ? nextAt(room.flow) : null;
   if (at === null || !listeners.get(code)?.size) return;
   // The timetable is stored in the database; this timer only wakes the server while somebody is watching.
-  timers.set(code, setTimeout(() => void change(code).catch((err) => logger.error({ err }, "Room tick failed")), Math.max(20, at - Date.now())));
+  timers.set(code, setTimeout(() => void change(code).catch((err) => logger.error({ problem: forLog(err) }, "Room tick failed")), Math.max(20, at - Date.now())));
 }
 
 async function broadcast(code: string) {
@@ -92,13 +92,19 @@ async function broadcast(code: string) {
   try {
     const { room, match } = await load(db, code, false);
     for (const l of set) {
+      if (!isIn(room, l.playerId)) {
+        // They left the room. Closed at once: a polite end could wait for a stalled phone while the heartbeat still writes.
+        set.delete(l);
+        l.res.destroy();
+        continue;
+      }
       if (l.sent >= room.version) continue;
       l.sent = room.version;
       l.res.write(`data: ${JSON.stringify(roomView(room, match, l.playerId, Date.now()))}\n\n`);
     }
     schedule(code, room);
   } catch (err) {
-    logger.error({ err }, "Room broadcast failed");
+    logger.error({ problem: forLog(err) }, "Room broadcast failed");
   }
 }
 
@@ -120,14 +126,20 @@ function watch() {
         else if (room.flow && (room.status === "playing" || closing(room.status, room.flow)) && (nextAt(room.flow) ?? Infinity) < Date.now() - 250) await change(row.code);
       }
     } catch (err) {
-      logger.error({ err }, "Room watch failed");
+      logger.error({ problem: forLog(err) }, "Room watch failed");
     }
   }, 300);
 }
 
+/** A room is followed only by those in it, whom the others can see in its list. The page joins before it follows. */
+const isIn = (room: RoomState, playerId: string) => room.members.some((m) => m.playerId === playerId);
+const mustBeIn = (room: RoomState, playerId: string) => {
+  if (!isIn(room, playerId)) throw new HttpError(403, "Join this room first.");
+};
+
 router.get("/rooms/:code/events", async (req, res) => {
   const code = req.params.code.toUpperCase(), playerId = String(req.query.playerId ?? "");
-  await load(db, code, false);
+  mustBeIn((await load(db, code, false)).room, playerId);
   if (res.closed) return; // the visitor left meanwhile, so no "close" event would ever remove them
   res.set({ "Content-Type": "text/event-stream", "Cache-Control": "no-cache, no-transform", Connection: "keep-alive", "X-Accel-Buffering": "no" });
   res.flushHeaders();
@@ -152,8 +164,8 @@ router.post("/rooms", async (req, res) => {
   const body = CreateRoomBody.parse(req.body);
   const player = await findPlayer(body.playerId);
   for (let attempt = 0; ; attempt++) {
-    const code = Array.from({ length: 6 }, () => LETTERS[randomInt(LETTERS.length)]).join("");
-    const room = createRoom(code, player, body.settings, randomUUID());
+    const code = joinCode();
+    const room = createRoom(code, player, openingSettings(body.settings, body.subject), randomUUID());
     const made = await db.insert(roomsTable).values({ code, state: room }).onConflictDoNothing().returning();
     if (made.length) return void res.status(201).json(roomView(room, null, player.id, Date.now()));
     if (attempt > 5) throw new HttpError(503, "Could not create a room. Try again.");
@@ -168,7 +180,7 @@ router.post("/rooms/:code/join", async (req, res) => {
 
 router.post("/rooms/:code/sync", async (req, res) => {
   const { playerId } = JoinRoomBody.parse(req.body);
-  const { room, match } = await change(req.params.code);
+  const { room, match } = await change(req.params.code, (room, match) => (mustBeIn(room, playerId), match));
   res.json(roomView(room, match, playerId, Date.now()));
 });
 

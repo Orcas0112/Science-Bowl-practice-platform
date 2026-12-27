@@ -11,7 +11,7 @@ export interface Attempt {
   matchId: string; event: GameEvent; question: Question;
   /** "other": someone else settled it, so it says nothing about this player. */
   result: "correct" | "missed" | "nobuzz" | "other";
-  /** The question was this player's own to take: they answered, or time ran out and they had no teammates. */
+  /** The question was this player's own to take: they answered, or time ran out and no other person was on their team. */
   own: boolean;
   /** Their first chance of their own at this question. An earlier hearing, answered by someone else, was not one. */
   first: boolean;
@@ -39,7 +39,8 @@ export function attempts(all: MatchState[]): Attempt[] {
       const key = `${e.tossIndex} ${e.kind}`;
       played.set(key, [...(played.get(key) ?? []), e]);
     }
-    const alone = s.seats.filter((x) => x.team === "A").length < 2;
+    // Computer teammates decide nothing for a player; another person could have buzzed instead.
+    const alone = !s.seats.some((x) => x.team === "A" && x.code !== "A-C" && x.type === "human");
     for (const [id, at] of Object.entries(s.heard ?? {})) hear(id, at);
     for (const list of played.values()) {
       const question = byId.get(list[0]!.qid);
@@ -72,13 +73,14 @@ export function attempts(all: MatchState[]): Attempt[] {
   return out;
 }
 
+export const repeated = (list: Attempt[]) => new Set(list.filter((a) => a.heardBefore).map((a) => a.event));
 export const answered = (a: Attempt) => a.result === "correct" || a.result === "missed";
-const missed = (a: Attempt) => a.result === "missed" || a.result === "nobuzz";
+const missed = (a: Attempt) => a.own && a.result !== "correct";
 
-/** The latest try at each question, where the player or their team had the chance to answer. */
+/** The latest try at each question that was the player's own. */
 export function latest(list: Attempt[]) {
   const m = new Map<string, Attempt>();
-  for (const a of list) if (a.result !== "other") m.set(a.question.id, a);
+  for (const a of list) if (a.own) m.set(a.question.id, a);
   return [...m.values()];
 }
 export const toReview = (list: Attempt[]) => latest(list).filter((a) => missed(a) && !a.question.skipScoring);
@@ -95,7 +97,7 @@ export function recovered(list: Attempt[]) {
 export const tagKey = (a: Attempt) => `${a.matchId.slice(0, 8)}-${a.event.n}`;
 
 export const RESULTS = {
-  answered, correct: (a: Attempt) => a.result === "correct", missed: (a: Attempt) => a.result === "missed", nobuzz: (a: Attempt) => a.result === "nobuzz",
+  answered, correct: (a: Attempt) => a.result === "correct", missed: (a: Attempt) => a.result === "missed", nobuzz: (a: Attempt) => a.own && a.result === "nobuzz",
   first: (a: Attempt) => a.first, firstanswered: (a: Attempt) => a.first && answered(a), firstright: (a: Attempt) => a.first && a.result === "correct",
   firstmissed: (a: Attempt) => a.first && a.result === "missed", firstnobuzz: (a: Attempt) => a.first && a.result === "nobuzz",
   firstnotright: (a: Attempt) => a.first && a.result !== "correct",
@@ -117,15 +119,15 @@ export function history(all: MatchState[], f: HistoryFilter, tags: MissTags = {}
   if (!f.matchId) found.sort((a, b) => b.event.at.localeCompare(a.event.at));
   const page = Math.max(1, Math.floor(f.page ?? 1)), pageSize = f.matchId ? 200 : 25;
   return {
-    total: found.length, page, pageSize,
+    total: found.length, different: new Set(found.map((a) => a.question.id)).size, page, pageSize,
     items: found.slice((page - 1) * pageSize, page * pageSize).map((a) => {
       const { question: q, event: e } = a;
       return {
-        matchId: a.matchId, event: e.n, at: e.at, questionId: q.id, kind: q.kind, format: q.format, subject: q.subject, topic: q.topic, subtopic: q.subtopic,
+        matchId: a.matchId, event: e.n, at: e.at, questionId: q.id, kind: q.kind, format: q.format, subject: q.subject, printedCategory: q.printedCategory, topic: q.topic, subtopic: q.subtopic,
         set: q.set, round: q.round, number: q.number, result: a.result, own: a.own, first: a.first, firstAnswer: a.firstAnswer, heardBefore: a.heardBefore, interrupted: answered(a) && e.interrupted,
         // null: the answer was not kept (older records and questions judged by a host); "": time ran out first.
         given: answered(a) ? (e.given ?? null) : null,
-        correctAnswer: keyText(q), explanation: q.explanation, note: q.note, scorable: !q.skipScoring, tag: tags[tagKey(a)] ?? null,
+        correctAnswer: keyText(q), explanation: q.explanation, note: q.note, scorable: !q.skipScoring, tag: missed(a) ? (tags[tagKey(a)] ?? null) : null,
       };
     }),
   };
@@ -146,7 +148,7 @@ export function firstChances(list: Attempt[]) {
 }
 function grouped(list: Attempt[], key: (a: Attempt) => string) {
   const m = new Map<string, Attempt[]>();
-  for (const a of list) if (a.result !== "other") {
+  for (const a of list) if (a.own) {
     const k = key(a), group = m.get(k);
     if (group) group.push(a);
     else m.set(k, [a]);

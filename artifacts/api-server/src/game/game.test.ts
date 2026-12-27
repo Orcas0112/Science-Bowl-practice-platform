@@ -8,12 +8,12 @@ import assert from "node:assert/strict";
 import { byId, inSubject, questions, SUBJECTS } from "./bank";
 import { evaluate } from "./answers";
 import { apply, loadQuestion, RuleError, type Action } from "./engine";
-import { attempts, history, topicProgress } from "./attempts";
-import { stats } from "./stats";
+import { attempts, history, repeated, topicProgress } from "./attempts";
+import { momentsFor, stats } from "./stats";
 import { buildQueue, candidates, rng, seenIn, similarPlan } from "./select";
 import { view } from "./view";
 import { perspective } from "./perspective";
-import { applyAction, clipsNeeded, createRoom, joinRoom, roomView, advance, type RoomState } from "../rooms/room";
+import { applyAction, clipsNeeded, createRoom, openingSettings, joinRoom, roomView, advance, type RoomState } from "../rooms/room";
 import { joinClips, keyOf, readClip, saveClip } from "../speech/clip";
 import { STANDARD_LINES } from "../speech/lines";
 import { artFor } from "./art";
@@ -22,7 +22,11 @@ import { ownsReward, REWARDS } from "./rewards";
 import { speechify } from "../speech/normalize";
 import { corrections } from "../speech/pronounce";
 import { CARDS, frameView, ownsFrame, PLATES, rowComplete } from "./elements";
-import { counter, LIMITS, network } from "../lib/limits";
+import { counter, LIMITS, limitsFor, network } from "../lib/limits";
+import { whoAsks } from "../lib/owner";
+import { joinCode } from "../lib/codes";
+import { leaderOf, numbersOf, QUIET_DAYS, teamSummary, teamView, type MemberRow } from "./team";
+import { GUESSES, hashCode, nameKey, newCode, readCode, current, newDay, waitFor, waitText, wrongGuess } from "./recovery";
 import { ACHIEVEMENTS, newlyUnlocked, type MatchRecord } from "./achievements";
 import type { GameEvent, MatchConfig, MatchState, Question } from "./types";
 
@@ -765,17 +769,31 @@ test("someone else's answer is neither a miss, a no buzz nor a chance, and being
   assert.deepEqual([r.firstChances.right, r.firstChances.tried, r.recovered, r.noBuzz], [1, 1, 0, 0]);
 });
 
-test("time running out is a player's own no buzz only when they had no teammates", () => {
+test("time running out is a player's own no buzz unless another person was on their team", () => {
   const bots = match();
   bots.seats[1]!.type = "computer";
   act(bots, ...read, { type: "timeout" });
   assert.deepEqual(attempts([bots]).map((a) => [a.result, a.first]), [["nobuzz", true]]);
-  const team = match();
-  team.seats.push({ code: "A-1", team: "A", type: "computer", name: "Bot" });
-  act(team, ...read, { type: "timeout" });
-  assert.deepEqual(attempts([team]).map((a) => [a.result, a.own, a.first]), [["nobuzz", false, false]]);
-  assert.equal(stats([team]).topics[0]!.tried, 0);
-  assert.equal(stats([team]).noBuzz, 1);
+  const withMates = (...types: ("human" | "computer")[]) => {
+    const s = match();
+    types.forEach((type, i) => s.seats.push({ code: `A-${i + 1}`, team: "A", type, name: `Mate ${i}` }));
+    act(s, ...read, { type: "timeout" });
+    return s;
+  };
+  const alone = stats([withMates("computer", "computer")]);
+  assert.deepEqual([alone.missedCount, alone.noBuzz, alone.firstChances.noBuzz, alone.topics[0]!.toReview], [1, 1, 1, 1], "bots decide nothing for the player");
+  for (const team of [withMates("human"), withMates("computer", "human")]) {
+    assert.deepEqual(attempts([team]).map((a) => [a.result, a.own, a.first]), [["nobuzz", false, false]]);
+    const r = stats([team]);
+    assert.deepEqual([r.missedCount, r.noBuzz, r.firstChances.tried, r.topics.length], [0, 0, 0, 0]);
+    for (const f of [{ result: "toreview" }, { result: "nobuzz" }, { result: "firstnotright" }, { tag: "none" }] as const) assert.equal(count([team], f), 0, JSON.stringify(f));
+    assert.equal(count([team], {}), 1, "the team's timeout stays in the full history");
+    assert.equal(history([team], {}, { [`${team.id.slice(0, 8)}-0`]: "unknown" }).items[0]!.tag, null, "a reason saved under the old rule is not shown");
+  }
+  // A person on the other side is not a teammate, also when the match is seen from there.
+  assert.equal(attempts([perspective(match2(), { x: "A-C", y: "B-C" }, "y").state])[0]!.own, true);
+  // The team's silence later does not clear a miss that is the player's own.
+  assert.equal(stats([solo(tossup, "wrong"), withMates("human")]).missedCount, 1);
 });
 
 test("a first answer after a silent first chance is told apart, and a recovered question counts once", () => {
@@ -901,7 +919,7 @@ test("practice alone gives no points to an absent team and ends in questions, no
   const s = match("custom");
   s.seats = s.seats.filter((x) => x.team === "A");
   act(s, { type: "start_reading" }, buzz("A-C"), answer(wrong));
-  assert.deepEqual([s.phase, s.scores, s.lastResult!.message, s.lastResult!.points, s.events[0]!.penaltyTo], ["result", { A: 0, B: 0 }, "Incorrect.", 0, null]);
+  assert.deepEqual([s.phase, s.scores, s.lastResult!.message, s.lastResult!.points, s.events[0]!.penaltyTo], ["result", { A: 0, B: 0 }, "Early buzz. Incorrect.", 0, null]);
   assert.deepEqual(view(s).tally, { team: false, right: 0, done: 1 });
   apply(s, { type: "end" }, 2000, rng("x"));
   assert.equal(s.announcement, "0 of 1 correct.");
@@ -958,4 +976,221 @@ test("time running out after a wrong answer is not called no buzz", () => {
   act(s, ...read, buzz("A-C"), answer("__incorrect__"), { type: "timeout" });
   assert.deepEqual([s.lastResult!.seat, view(s).lastResult!.tried], [null, true]);
   assert.equal(view(solo(tossup, "silent")).lastResult!.tried, false);
+});
+
+/** Two people, one a side, and nobody buzzed. */
+function match2() {
+  const s = match();
+  act(s, ...read, { type: "timeout" });
+  return s;
+}
+
+test("a question printed as Energy is announced as Energy and keeps its learning subject in review", () => {
+  const q = questions.find((x) => x.kind === "tossup" && x.printedCategory === "Energy" && x.subject === "Physics")!;
+  const s = match("custom");
+  s.queue = [[q.id, null]];
+  loadQuestion(s, "tossup", 0, rng("x"));
+  assert.match(s.announcement, /^Toss-up 1\. Energy\. /);
+  assert.equal(view(s).question!.subject, "Energy");
+  act(s, ...read, { type: "timeout" });
+  const item = history([s], {}).items[0]!;
+  assert.deepEqual([item.subject, item.printedCategory], ["Physics", "Energy"]);
+  // Any other printed category leaves the learning subject to be said.
+  const other = questions.find((x) => x.kind === "tossup" && x.printedCategory !== "Energy" && x.subject === "Mathematics")!;
+  s.queue = [[other.id, null]];
+  loadQuestion(s, "tossup", 0, rng("x"));
+  assert.equal(view(s).question!.subject, "Mathematics");
+});
+
+test("new questions and heard ones are never mixed, toss-ups and bonuses alike", () => {
+  const pairs = questions.filter((q) => q.kind === "tossup" && q.topic === "Mechanics" && !q.skipScoring && q.pairId && byId.get(q.pairId)!.topic === "Mechanics" && !byId.get(q.pairId)!.skipScoring);
+  const pool = questions.filter((q) => q.kind === "tossup" && q.topic === "Mechanics" && !q.skipScoring);
+  // All heard but three; and half of the bonuses.
+  const fresh = pairs.slice(0, 3), seen = new Set([...pool.filter((q) => !fresh.includes(q)).map((q) => q.id), fresh[0]!.pairId!, ...pairs.slice(3, 5).map((q) => q.pairId!)]);
+  assert.ok(pairs.length > 5, "some heard toss-ups have a bonus that is still new");
+  const ask = (status: MatchConfig["status"]) => buildQueue({ ...config, mode: "custom", topics: ["Mechanics"], status }, { ...none(), seen }, "x", 100);
+  const fresh3 = ask("unseen"), heard = ask("heard");
+  assert.deepEqual(fresh3.map(([t]) => t).sort(), fresh.map((q) => q.id).sort(), "three left means three, not five");
+  assert.ok(fresh3.flat().every((id) => !id || !seen.has(id)));
+  assert.equal(fresh3.filter(([, b]) => b).length, 2);
+  assert.ok(heard.length > 5 && heard.some(([, b]) => b) && heard.flat().every((id) => !id || seen.has(id)));
+});
+
+test("an early interrupt is a moment only the first time a question is heard", () => {
+  const early = (id: string, at: number) => {
+    const s = match("custom");
+    Object.assign(s, { id, createdAt: new Date(at).toISOString() });
+    for (const a of [{ type: "start_reading" }, { type: "buzz", seat: "A-C", readFraction: 0.1 }, answer(letter), { type: "end" }] as Action[]) apply(s, a, at, rng("y"));
+    assert.ok(s.events[0]!.fraction! <= 0.3 && s.events[0]!.correct, "a real early interrupt");
+    return s;
+  };
+  const one = early("one", 1_000_000), two = early("two", 2_000_000);
+  const titles = (s: MatchState, all: MatchState[]) => momentsFor(s, repeated(attempts(all))).filter((m) => m.title === "Early interrupt").length;
+  assert.deepEqual([titles(one, [one, two]), titles(two, [one, two]), titles(two, [two])], [1, 0, 1]);
+  assert.equal(stats([one, two]).moments.filter((m) => m.title === "Early interrupt").length, 1);
+  // Read again after the other side's early miss.
+  const again = match();
+  act(again, { type: "start_reading" }, buzz("B-C"), answer(wrong), { type: "buzz", seat: "A-C", readFraction: 0.1 }, answer(letter));
+  assert.ok(again.events[1]!.correct && again.events[1]!.interrupted && again.events[1]!.fraction! <= 0.3);
+  assert.equal(titles(again, [again]), 0);
+  // Heard before, without an answer.
+  const left = match("custom");
+  apply(left, { type: "start_reading" }, 500_000, rng("y"));
+  assert.equal(titles(one, [left, one]), 0);
+});
+
+test("only a wrong early buzz alone is called early", () => {
+  const alone = (...steps: Action[]) => {
+    const s = match("custom");
+    s.seats = s.seats.filter((x) => x.team === "A");
+    act(s, ...steps);
+    return s.lastResult!.message;
+  };
+  assert.equal(alone({ type: "start_reading" }, buzz("A-C"), answer(wrong)), "Early buzz. Incorrect.");
+  assert.equal(alone(...read, buzz("A-C"), answer(wrong)), "Incorrect.");
+  assert.equal(alone({ type: "start_reading" }, buzz("A-C"), answer(letter)), "Correct.");
+});
+
+test("the history counts attempts and the different questions among them, over all pages", () => {
+  const h = history([solo(tossup, "wrong"), solo(tossup, "wrong"), solo(crossed, "right"), solo(tossup, "right")], {});
+  assert.deepEqual([h.total, h.different], [4, 2]);
+  const many = history(Array.from({ length: 30 }, () => solo(tossup, "right")), { page: 2 });
+  assert.deepEqual([many.items.length, many.total, many.different], [5, 30, 1]);
+});
+
+test("recovery codes: six digits, spaced as you like, kept only as a hash that belongs to the nickname", async () => {
+  for (let i = 0; i < 200; i++) assert.match(newCode(), /^\d{6}$/);
+  assert.deepEqual(["012345", "012 345", " 012-345 ", "12345", "1234567", "12345a", "", "１２３４５６"].map(readCode), ["012345", "012345", "012345", null, null, null, null, null]);
+  assert.equal(nameKey("  MAYA  Lee "), nameKey("maya lee"));
+  assert.notEqual(nameKey("mayalee"), nameKey("maya lee"));
+  const a = await hashCode(nameKey("Maya"), "012345");
+  assert.ok(!a.includes("012345"));
+  assert.equal(a, await hashCode(nameKey("maya "), "012345"));
+  assert.notEqual(a, await hashCode(nameKey("Noah"), "012345"), "the same digits under another nickname look different");
+});
+
+test("recovery guesses: five wrong ones pause a nickname, twenty in a day stop it until the day is over", () => {
+  let now = 1_000_000, g = { ...newDay(1_000_000), made: 7 }, tried = 0;
+  const day = now + GUESSES.day;
+  for (let round = 1; round <= 4; round++) {
+    for (let i = 1; i <= GUESSES.recent; i++) {
+      assert.equal(waitFor(g, now), 0, `guess ${tried + 1} is allowed`);
+      g = wrongGuess(g, now);
+      tried++;
+    }
+    const wait = waitFor(g, now);
+    assert.equal(wait, round < 4 ? GUESSES.pause : day - now);
+    assert.ok(waitFor(g, now + wait - 1) > 0);
+    now += wait;
+  }
+  assert.equal(tried, GUESSES.today);
+  assert.equal(waitFor(g, day), 0);
+  assert.equal(g.made, 7, "guessing does not touch the count of codes made");
+  assert.equal(current(g, day - 1), g);
+  const next = current(g, day);
+  assert.deepEqual([next.today, next.made, next.recent, waitFor(next, day)], [0, 0, 0, 0], "a new day starts again");
+  // Five wrong just before the day ends: the pause runs on into the next one.
+  let late = { ...newDay(0), today: 3 };
+  for (let i = 0; i < 5; i++) late = wrongGuess(late, GUESSES.day - 1000) as typeof late;
+  assert.equal(waitFor(current(late, GUESSES.day), GUESSES.day), GUESSES.pause - 1000);
+  assert.deepEqual([60_000, 61_000, 15 * 60_000, 23.2 * 3_600_000].map(waitText), ["1 minute", "2 minutes", "15 minutes", "24 hours"]);
+});
+
+test("recovery has its own allowance for each network", () => {
+  assert.deepEqual(limitsFor("POST", "/recovery"), ["recoveries", "recoveriesToday"]);
+  assert.deepEqual(limitsFor("POST", "/players/abc/recovery-code"), ["newCodes"]);
+  assert.deepEqual(limitsFor("GET", "/players/abc/recovery-code"), []);
+  assert.deepEqual([limitsFor("POST", "/players"), limitsFor("POST", "/matches/x/actions")], [["newPlayers"], []]);
+});
+
+test("a team shows its members by name, never their player ids, and the longest member leads", () => {
+  const at = (n: number) => new Date(1_000_000 + n);
+  const row = (id: string, nickname: string, joined: number): MemberRow => ({ id, playerId: `secret-${id}`, joinedAt: at(joined), nickname, initials: nickname[0]!, color: "#000", facts: { missTags: { x: "slip" }, flair: ACHIEVEMENTS[0]!.id } });
+  const rows = [row("m1", "Zoe", 5), row("m2", "Ann", 9), row("m3", "Max", 7)];
+  const seen = teamView({ name: "Quarks", code: "ABCDEF" }, rows, "secret-m2");
+  assert.deepEqual(seen.members.map((m) => [m.nickname, m.you, m.leader]), [["Ann", true, false], ["Max", false, false], ["Zoe", false, true]]);
+  assert.equal(seen.leader, false);
+  assert.equal(teamView({ name: "Quarks", code: "ABCDEF" }, rows, "secret-m1").leader, true);
+  assert.doesNotMatch(JSON.stringify(seen), /secret|missTags|joinedAt/);
+  assert.deepEqual(Object.keys(seen.members[0]!).sort(), ["color", "flair", "id", "initials", "leader", "nickname", "you"]);
+  assert.equal(leaderOf(rows.slice(1))!.id, "m3", "the next longest takes over");
+  assert.equal(leaderOf([row("b", "B", 1), row("a", "A", 1)])!.id, "a", "everyone agrees who leads, also after a tie");
+  for (let i = 0; i < 100; i++) assert.match(joinCode(), /^[A-HJ-NP-Z2-9]{6}$/);
+});
+test("trying team codes has its own allowance", () => {
+  for (const path of ["/teams/lookup", "/teams/join"]) assert.deepEqual(limitsFor("POST", path), ["teamCodes"]);
+  assert.deepEqual(limitsFor("POST", "/teams"), ["newTeams"]);
+});
+
+const onTopic = (topic: string, n: number) => questions.filter((q) => q.kind === "tossup" && q.topic === topic && !q.skipScoring).slice(0, n);
+const mate = (id: string, all: MatchState[]) => ({
+  row: { id, playerId: `secret-${id}`, joinedAt: new Date(0), nickname: id.toUpperCase(), initials: "X", color: "#000", facts: {} } satisfies MemberRow, numbers: numbersOf(attempts(all)),
+});
+/** Seen by the first of them, and read from the database in no particular order. */
+const summaryOf = (mates: ReturnType<typeof mate>[], now: number) =>
+  teamSummary(mates.map((m) => m.row).reverse(), new Map(mates.map((m) => [m.row.playerId, m.numbers])), mates[0]!.row.playerId, now);
+test("a team summary counts like My Progress and finds what two or more players are weak in", () => {
+  const mech = onTopic("Mechanics", 6);
+  const five = mech.slice(0, 5);
+  const weak = five.map((q, i) => solo(q, i < 2 ? "right" : i < 4 ? "wrong" : "silent")), good = five.map((q) => solo(q, "right")), few = five.slice(0, 4).map((q) => solo(q, "wrong"));
+  const now = Date.parse(weak[0]!.events[0]!.at) + 60_000;
+  const two = summaryOf([mate("a", weak), mate("b", weak), mate("c", good), mate("d", few), mate("e", [])], now);
+  assert.deepEqual(two.weak, [{ subject: "Physics", topic: "Mechanics", players: 2 }], "four questions are too few to judge");
+  assert.deepEqual(two.members.map((m) => [m.id, m.you]), [["a", true], ["b", false], ["c", false], ["d", false], ["e", false]]);
+  assert.deepEqual(two.next[0], { subject: "Physics", topic: "Mechanics", players: 2, reason: "weak" });
+  const own = stats(weak).subjects[0]!;
+  assert.deepEqual(two.members[0]!.subjects.find((s) => s.subject === "Physics"), { subject: "Physics", tried: own.tried, right: own.right });
+  assert.deepEqual([own.tried, own.right], [5, 2]);
+  assert.deepEqual(two.members[4]!.subjects.map((s) => s.tried), [0, 0, 0, 0, 0, 0], "no practice is shown as none");
+  assert.deepEqual(summaryOf([mate("a", weak), mate("c", good)], now).weak, [], "one weak player is told to nobody");
+  // Practicing again does not change a first chance.
+  assert.deepEqual(mate("a", [...weak, ...five.map((q) => solo(q, "right"))]).numbers.subjects, mate("a", weak).numbers.subjects);
+});
+test("a topic is quiet when nobody in the team met it for 14 days", () => {
+  const s = solo(onTopic("Mechanics", 1)[0]!, "right"), at = Date.parse(attempts([s])[0]!.event.at), day = 86_400_000;
+  const quiet = (now: number) => summaryOf([mate("a", []), mate("b", [s])], now);
+  assert.equal(quiet(at + QUIET_DAYS * day).quiet.some((t) => t.topic === "Mechanics"), false);
+  assert.equal(quiet(at + QUIET_DAYS * day + 1).quiet.some((t) => t.topic === "Mechanics"), true);
+  const r = quiet(at);
+  assert.equal(r.quiet.length, new Set(questions.map((q) => q.topic)).size - 1);
+  assert.equal(new Set(r.next.map((t) => t.subject)).size, 3, "three suggestions from three subjects");
+  assert.ok(r.next.every((t) => t.reason === "quiet"));
+});
+test("a team summary names no question, answer, reason, player id or weak player, and nothing for a team of one", () => {
+  const weak = onTopic("Mechanics", 5).map((q) => solo(q, "wrong"));
+  const r = summaryOf([mate("a", weak), mate("b", weak)], Date.now());
+  assert.deepEqual(Object.keys(r).sort(), ["days", "members", "next", "quiet", "subjects", "weak"]);
+  assert.deepEqual(Object.keys(r.members[1]!).sort(), ["id", "nickname", "subjects", "you"]);
+  assert.deepEqual(Object.keys(r.members[1]!.subjects[0]!).sort(), ["right", "subject", "tried"]);
+  assert.deepEqual(Object.keys(r.weak[0]!).sort(), ["players", "subject", "topic"]);
+  for (const n of r.next) assert.deepEqual(Object.keys(n).sort(), ["players", "reason", "subject", "topic"]);
+  assert.deepEqual(r.next.map((n) => n.reason), ["weak", "quiet", "quiet"]);
+  assert.doesNotMatch(JSON.stringify(r), /secret/);
+  const alone = summaryOf([mate("a", weak)], Date.now());
+  assert.deepEqual([alone.next, alone.weak, alone.quiet], [[], [], []]);
+});
+test("the topic most players are weak in comes first, and none is suggested twice", () => {
+  const wrong = (topic: string) => onTopic(topic, 5).map((q) => solo(q, "wrong"));
+  const astro = wrong("Astronomy and Space Science"), mech = wrong("Mechanics");
+  const r = summaryOf([mate("a", [...astro, ...mech]), mate("b", [...astro, ...mech]), mate("c", mech)], Date.now() + 365 * 86_400_000);
+  assert.deepEqual(r.weak.map((t) => [t.topic, t.players]), [["Mechanics", 3], ["Astronomy and Space Science", 2]]);
+  assert.ok(r.quiet.some((t) => t.topic === "Mechanics"), "weak and long ago");
+  assert.equal(new Set(r.next.map((t) => t.topic)).size, 3);
+});
+test("a member who left during the count is gone, and one who just joined waits for the next look", () => {
+  const a = mate("a", []), b = mate("b", []), c = mate("c", []);
+  const numbers = new Map([a, b].map((m) => [m.row.playerId, m.numbers]));
+  assert.deepEqual(teamSummary([a.row, c.row], numbers, "secret-a", 0).members.map((m) => m.id), ["a"]);
+});
+test("a room can open on one subject with the usual settings", () => {
+  const r = createRoom("ABCDEF", { id: "p", nickname: "P", initials: "P" }, openingSettings(undefined, "Physics"), "m");
+  assert.deepEqual([r.settings.subjects, r.settings.questionCount, r.settings.teamAName], [["Physics"], 10, "Team A"]);
+  assert.throws(() => openingSettings(undefined, "Nonsense"));
+  assert.equal(openingSettings(), undefined);
+});
+
+test("a practice session knows its owner from anyone else and from a page that says nothing", () => {
+  assert.equal(whoAsks("abc-1", "Bearer abc-1"), "owner");
+  for (const other of ["Bearer abc-2", "Bearer abc-", "Bearer abc-11", "Bearer ABC-1"]) assert.equal(whoAsks("abc-1", other), "other", other);
+  for (const none of [undefined, "", "Bearer ", "abc-1", "Bearer a b"]) assert.equal(whoAsks("abc-1", none), "unknown", String(none));
 });

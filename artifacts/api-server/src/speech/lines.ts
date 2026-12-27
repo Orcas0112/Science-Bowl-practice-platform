@@ -1,4 +1,5 @@
 import { SUBJECTS } from "../game/bank";
+import { EARLY_BUZZ } from "../game/engine";
 import { PHRASES } from "./voices";
 
 const count = (n: number, line: (i: number) => string) => Array.from({ length: n }, (_, i) => line(i));
@@ -7,7 +8,7 @@ const TEAMS = ["Team A", "Team B", "Computer"];
 
 /** Everything the moderator says besides the questions, with the standard team names. Recorded ahead by record.ts. */
 export const STANDARD_LINES = [
-  ...Object.values(PHRASES), "Correct.", "Incorrect.", "Blurt.", "Interrupt.",
+  ...Object.values(PHRASES), "Correct.", "Incorrect.", "Blurt.", "Interrupt.", EARLY_BUZZ,
   "The question will be read again.", "Halftime.", "Tiebreaker.", "Five toss-ups.", "Question replaced.", "Judge's ruling needed.",
   "Multiple choice.", "Short answer.", ...SUBJECTS.map((s) => `${s}.`),
   ...SEATS.flatMap((s) => [`${s}.`, `Communication violation recorded for ${s}.`]),

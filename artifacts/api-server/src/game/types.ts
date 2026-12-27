@@ -15,7 +15,7 @@ export interface MatchConfig {
   mode: "quick" | "solo" | "computer" | "regional" | "national" | "tossups" | "bonuses" | "custom" | "review" | "daily";
   subjects?: { name: string; percent: number }[];
   topics?: string[]; subtopics?: string[]; sets?: number[]; rounds?: number[]; formats?: ("mc" | "short")[];
-  status?: "any" | "unseen" | "missed" | "unanswered";
+  status?: "any" | "unseen" | "heard" | "missed" | "unanswered";
   /** Review mode: exactly these questions, each on its own. */
   questionIds?: string[];
   /** Custom mode: questions like this one, from its subtopic first and then its topic. New ones, or only ones heard before. */

@@ -2,9 +2,10 @@ import { asc, eq, or, sql, and, isNull } from "drizzle-orm";
 import { db, matchesTable, playersTable, unlocksTable } from "@workspace/db";
 import { localDay, newlyUnlocked, type Achievement, type Facts, type MatchRecord } from "./achievements";
 import { artFor } from "./art";
-import { cardOf, plateOf } from "./elements";
+import { cardOf, frameView, plateOf } from "./elements";
 import { rewardOf } from "./rewards";
 import { perspective } from "./perspective";
+import { flairView } from "./stats";
 import type { MatchState, Unlock } from "./types";
 
 export type Player = typeof playersTable.$inferSelect;
@@ -27,6 +28,13 @@ export async function records(playerId: string, conn: typeof db | Tx = db): Prom
   return rows.map((r) => perspective(r.state as MatchState, r.participants, playerId));
 }
 export const states = async (playerId: string, conn: typeof db | Tx = db) => (await records(playerId, conn)).map((r) => r.state);
+
+/** A profile as its own player sees it. The id in it works like a password, so it goes to nobody else. */
+export async function playerView(p: Player) {
+  const correct = new Set((await states(p.id)).flatMap((s) => s.events.filter((e) => e.seat === "A-C" && e.correct).map((e) => e.qid)));
+  const xp = correct.size * 10;
+  return { id: p.id, nickname: p.nickname, initials: p.initials, color: p.color, pinnedAchievements: p.pinned, flair: flairView((p.facts as Facts).flair), frame: frameView((p.facts as Facts).frame), buzzer: (p.facts as Facts).buzzer ?? null, nameStyle: (p.facts as Facts).nameStyle ?? null, xp, level: 1 + Math.floor(Math.sqrt(xp / 100)) };
+}
 
 /** What a player is told about an award they just earned. */
 export const notice = (a: Achievement): Unlock =>

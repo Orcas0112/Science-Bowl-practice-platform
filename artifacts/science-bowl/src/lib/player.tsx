@@ -11,9 +11,11 @@ import {
 } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
+import { forgetId, savedId, saveId } from "@/lib/identity";
 import { plateName } from "@/lib/plates";
 import { element } from "@/lib/elements";
 import { Onboarding } from "@/components/onboarding";
+import { OfferCode } from "@/components/recovery-code";
 import { Skeleton } from "@/components/ui/skeleton";
 
 interface Ctx {
@@ -24,7 +26,6 @@ interface Ctx {
 }
 
 const PlayerCtx = createContext<Ctx | null>(null);
-const ID_KEY = "sb.playerId";
 
 export function usePlayer() {
   const c = useContext(PlayerCtx);
@@ -33,7 +34,9 @@ export function usePlayer() {
 }
 
 export function PlayerProvider({ children }: { children: ReactNode }) {
-  const [playerId, setPlayerId] = useState<string | null>(() => localStorage.getItem(ID_KEY));
+  const [playerId, setPlayerId] = useState<string | null>(savedId);
+  /** A profile made a moment ago, which has no recovery code yet. */
+  const [fresh, setFresh] = useState(false);
   const qc = useQueryClient();
   const { toast } = useToast();
   const create = useCreatePlayer();
@@ -45,7 +48,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const status = (q.error as { status?: number } | null)?.status;
     if (status === 404) {
-      localStorage.removeItem(ID_KEY);
+      forgetId();
       setPlayerId(null);
     }
   }, [q.error]);
@@ -71,8 +74,14 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   );
 
   if (!playerId) {
+    const enter = (p: Player) => {
+      saveId(p.id);
+      qc.setQueryData(getGetPlayerQueryKey(p.id), p);
+      setPlayerId(p.id);
+    };
     return (
       <Onboarding
+        onRecovered={enter}
         pending={create.isPending}
         error={create.isError ? "Could not create profile. Try again." : null}
         onSubmit={(nickname, initials) =>
@@ -80,9 +89,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
             { data: { nickname, initials } },
             {
               onSuccess: (p) => {
-                localStorage.setItem(ID_KEY, p.id);
-                qc.setQueryData(getGetPlayerQueryKey(p.id), p);
-                setPlayerId(p.id);
+                setFresh(true);
+                enter(p);
               },
             },
           )
@@ -113,6 +121,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       </div>
     );
   }
+
+  if (fresh) return <OfferCode playerId={playerId} onDone={() => setFresh(false)} />;
 
   return (
     <PlayerCtx.Provider value={{ player: q.data, playerId, notify, recordEvent }}>{children}</PlayerCtx.Provider>

@@ -1,0 +1,144 @@
+import { useLocation } from "wouter";
+import { getGetTeamSummaryQueryKey, useCreateRoom, useGetTeamSummary, type TeammateNumbers, type TeamSubjectCount, type TeamSuggestion, type TeamSummary } from "@workspace/api-client-react";
+import { Btn, Empty, ErrorRow, Panel } from "@/components/kit";
+import { MoreQuestions } from "@/components/question-review";
+import { Skeleton } from "@/components/ui/skeleton";
+import { usePlayer } from "@/lib/player";
+import { unlockAudio } from "@/lib/speech";
+import { useToast } from "@/hooks/use-toast";
+import { apiErrorMessage } from "@/pages/multiplayer";
+
+const count = (s: TeamSubjectCount) => (s.tried ? `${s.right} of ${s.tried}` : "None yet");
+
+function Next({ t, size, days }: { t: TeamSuggestion; size: number; days: number }) {
+  const { playerId } = usePlayer();
+  const [, navigate] = useLocation();
+  const { toast } = useToast();
+  const create = useCreateRoom();
+  const open = () => {
+    unlockAudio();
+    create.mutate({ data: { playerId, subject: t.subject } }, {
+      onSuccess: (room) => navigate(`/multiplayer/${room.code}`),
+      onError: (e) => toast({ title: "Could not create room", description: apiErrorMessage(e), variant: "destructive" }),
+    });
+  };
+  return (
+    <li className="px-4 py-4 border-b last:border-b-0 grid gap-3" data-testid={`next-${t.topic}`}>
+      <div>
+        <h3 className="font-display text-xl font-semibold">{t.topic}</h3>
+        <p className="text-sm">{t.reason === "weak" ? `Weak for ${t.players} of ${size} players.` : `Nobody has practiced this in the last ${days} days.`} <span className="text-muted-foreground">{t.subject}</span></p>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <MoreQuestions topics={[t.topic]} name={t.topic} label="Practice this topic" testid={`button-practice-${t.topic}`}>
+          <Btn variant="line" disabled={create.isPending} onClick={open} data-testid={`button-room-${t.topic}`}>Open a room: {t.subject}</Btn>
+        </MoreQuestions>
+      </div>
+    </li>
+  );
+}
+
+function WhoPracticed({ s }: { s: TeamSummary }) {
+  const name = (m: TeammateNumbers) => <>{m.nickname}{m.you && <span className="font-normal text-muted-foreground"> (you)</span>}</>;
+  return (
+    <Panel title="Who practiced what">
+      <p className="px-4 pt-3 text-sm text-muted-foreground">Right answers out of the different questions each player had a first chance at. No buzz counts as a first chance.</p>
+      <table className="hidden lg:table w-full text-sm mt-2" data-testid="table-practiced">
+        <thead>
+          <tr className="border-b">
+            <th scope="col" className="text-left font-medium px-4 py-2">Player</th>
+            {s.subjects.map((x) => <th key={x} scope="col" className="text-left font-medium px-2 py-2 align-bottom">{x}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {s.members.map((m) => (
+            <tr key={m.id} className="border-b last:border-b-0">
+              <th scope="row" className="text-left font-medium px-4 py-2.5 break-words max-w-48">{name(m)}</th>
+              {m.subjects.map((x) => <td key={x.subject} className={x.tried ? "px-2 py-2.5 tabular-nums" : "px-2 py-2.5 text-muted-foreground"}>{count(x)}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <ul className="lg:hidden mt-2" data-testid="list-practiced">
+        {s.members.map((m) => {
+          const some = m.subjects.filter((x) => x.tried);
+          return (
+            <li key={m.id} className="px-4 py-3 border-t text-sm">
+              <h3 className="font-medium break-words">{name(m)}</h3>
+              {some.length ? (
+                <dl className="mt-1 grid gap-0.5">
+                  {some.map((x) => <div key={x.subject} className="flex justify-between gap-3"><dt className="text-muted-foreground">{x.subject}</dt><dd className="tabular-nums shrink-0">{count(x)}</dd></div>)}
+                </dl>
+              ) : <p className="text-muted-foreground">No practice yet</p>}
+            </li>
+          );
+        })}
+      </ul>
+    </Panel>
+  );
+}
+
+function Shared({ s }: { s: TeamSummary }) {
+  const size = s.members.length;
+  const quiet = s.subjects.map((subject) => ({ subject, topics: s.quiet.filter((t) => t.subject === subject).map((t) => t.topic) })).filter((g) => g.topics.length);
+  return (
+    <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 gap-6 items-start">
+      <Panel title="Shared weak topics">
+        {s.weak.length ? (
+          <ul>
+            {s.weak.map((t) => (
+              <li key={t.topic} className="px-4 py-2.5 border-b text-sm flex items-baseline justify-between gap-3" data-testid={`weak-${t.topic}`}>
+                <span><span className="font-medium">{t.topic}</span> <span className="block text-xs text-muted-foreground">{t.subject}</span></span>
+                <span className="shrink-0">{t.players} of {size} players</span>
+              </li>
+            ))}
+          </ul>
+        ) : <Empty title="None so far.">A topic shows here when at least 2 players find it weak.</Empty>}
+        <p className="px-4 py-3 text-xs text-muted-foreground">
+          Weak means under 60% right on the first chance, after at least 5 different questions. {size === 2 ? "In a team of two, a topic here is weak for both of you." : "The page does not name the players, but in a small team you can sometimes work it out."}
+        </p>
+      </Panel>
+      <Panel title={`Not practiced in ${s.days} days`}>
+        {quiet.length ? (
+          <ul>
+            {quiet.map((g) => (
+              <li key={g.subject} className="px-4 py-2.5 border-b last:border-b-0 text-sm" data-testid={`quiet-${g.subject}`}>
+                <h3 className="font-medium">{g.subject}</h3>
+                <p className="text-muted-foreground">{g.topics.join(", ")}</p>
+              </li>
+            ))}
+          </ul>
+        ) : <Empty title="Your team has practiced every topic lately." />}
+      </Panel>
+    </div>
+  );
+}
+
+export const InviteFirst = () => (
+  <Panel title="Practice together next">
+    <Empty title="Invite your teammates first.">When a second player joins with the team code, this page shows what to practice together.</Empty>
+  </Panel>
+);
+
+/** What the team should practice next, and the numbers behind it. `members` changes with who is in the team, so the numbers do too. */
+export function TeamNumbers({ members }: { members: string }) {
+  const { playerId } = usePlayer();
+  const q = useGetTeamSummary(playerId, { query: { queryKey: [...getGetTeamSummaryQueryKey(playerId), members], refetchOnMount: "always", staleTime: 30_000 } });
+  const s = q.data;
+  if (q.isLoading) return <Skeleton className="h-64" />;
+  if (!s) return <Panel title="Practice together next"><ErrorRow onRetry={() => void q.refetch()} what="your team's practice" /></Panel>;
+  if (s.members.length < 2) return <InviteFirst />;
+  return (
+    <>
+      <Panel title="Practice together next">
+        {s.next.length ? (
+          <>
+            <ul>{s.next.map((t) => <Next key={t.topic} t={t} size={s.members.length} days={s.days} />)}</ul>
+            <p className="px-4 py-3 border-t text-xs text-muted-foreground">A room covers the whole subject, not only the topic. Send your teammates the room code to play together.</p>
+          </>
+        ) : <Empty title="Nothing stands out.">Your team has no shared weak topics and has practiced every topic lately.</Empty>}
+      </Panel>
+      <WhoPracticed s={s} />
+      <Shared s={s} />
+    </>
+  );
+}
