@@ -1237,6 +1237,79 @@ export interface RecoverPlayerInput {
   code: string;
 }
 
+export interface Teammate {
+  /** Not the player's id */
+  id: string;
+  nickname: string;
+  initials: string;
+  color: string;
+  flair: Flair | null;
+  you: boolean;
+  leader: boolean;
+}
+
+export interface Team {
+  name: string;
+  code: string;
+  /** Whether you lead it */
+  leader: boolean;
+  max: number;
+  members: Teammate[];
+}
+
+export interface MyTeam {
+  team: Team | null;
+}
+
+export interface TeamPreview {
+  name: string;
+  size: number;
+}
+
+export interface NewTeam {
+  /**
+     * @minLength 1
+     * @maxLength 60
+     */
+  playerId: string;
+  /**
+     * @minLength 1
+     * @maxLength 30
+     */
+  name: string;
+}
+
+export interface TeamCodeInput {
+  /**
+     * @minLength 1
+     * @maxLength 60
+     */
+  playerId: string;
+  /**
+     * @minLength 1
+     * @maxLength 12
+     */
+  code: string;
+}
+
+export interface TeamPlayer {
+  /**
+     * @minLength 1
+     * @maxLength 60
+     */
+  playerId: string;
+}
+
+export interface RemoveTeammateInput {
+  /**
+     * @minLength 1
+     * @maxLength 60
+     */
+  playerId: string;
+  /** @maxLength 60 */
+  memberId: string;
+}
+
 export type ListQuestionsParams = {
   subject?: string;
   subtopic?: string;

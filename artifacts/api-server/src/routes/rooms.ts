@@ -1,8 +1,9 @@
-import { randomInt, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import { Router, type IRouter, type Response } from "express";
 import { eq, inArray } from "drizzle-orm";
 import { db, matchesTable, roomsTable } from "@workspace/db";
 import { CreateRoomBody, JoinRoomBody, RoomActionBody } from "@workspace/api-zod";
+import { joinCode } from "../lib/codes";
 import { forLog, logger } from "../lib/logger";
 import { rng } from "../game/select";
 import { award, findPlayer, HttpError, states, type Tx } from "../game/store";
@@ -13,7 +14,6 @@ import { voiceId } from "../speech/voices";
 import type { MatchState } from "../game/types";
 
 const router: IRouter = Router();
-const LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 const clipMs = (room: RoomState) => (text: string) => {
   const clip = peek(voiceId(room.settings.voice), text);
@@ -152,7 +152,7 @@ router.post("/rooms", async (req, res) => {
   const body = CreateRoomBody.parse(req.body);
   const player = await findPlayer(body.playerId);
   for (let attempt = 0; ; attempt++) {
-    const code = Array.from({ length: 6 }, () => LETTERS[randomInt(LETTERS.length)]).join("");
+    const code = joinCode();
     const room = createRoom(code, player, body.settings, randomUUID());
     const made = await db.insert(roomsTable).values({ code, state: room }).onConflictDoNothing().returning();
     if (made.length) return void res.status(201).json(roomView(room, null, player.id, Date.now()));

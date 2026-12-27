@@ -6,6 +6,8 @@ export const LIMITS = {
   newPlayers: { max: 90, seconds: 600 },
   newRooms: { max: 60, seconds: 600 },
   newMatches: { max: 200, seconds: 600 },
+  newTeams: { max: 60, seconds: 600 },
+  teamCodes: { max: 120, seconds: 600 },
   newCodes: { max: 90, seconds: 600 },
   // Every try counts here, right or wrong, whatever the nickname. These are only a brake: like all counts here they start
   // again with the server. The limits that protect a profile are kept in the database, see game/recovery.ts.
@@ -42,7 +44,7 @@ export function counter() {
   };
 }
 
-const NEW: Record<string, Limit[]> = { "/players": ["newPlayers"], "/rooms": ["newRooms"], "/matches": ["newMatches"], "/recovery": ["recoveries", "recoveriesToday"] };
+const NEW: Record<string, Limit[]> = { "/players": ["newPlayers"], "/rooms": ["newRooms"], "/matches": ["newMatches"], "/teams": ["newTeams"], "/teams/lookup": ["teamCodes"], "/teams/join": ["teamCodes"], "/recovery": ["recoveries", "recoveriesToday"] };
 export const limitsFor = (method: string, path: string): Limit[] =>
   method !== "POST" ? [] : /^\/players\/[^/]+\/recovery-code$/.test(path) ? ["newCodes"] : (NEW[path] ?? []);
 

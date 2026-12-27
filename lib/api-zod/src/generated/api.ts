@@ -2157,3 +2157,245 @@ export const RecoverPlayerResponse = zod.object({
 })
 
 
+/**
+ * @summary The team this player is in, if any
+ */
+export const GetMyTeamParams = zod.object({
+  "playerId": zod.coerce.string()
+})
+
+export const GetMyTeamResponse = zod.object({
+  "team": zod.union([zod.object({
+  "name": zod.string(),
+  "code": zod.string(),
+  "leader": zod.boolean().describe('Whether you lead it'),
+  "max": zod.int(),
+  "members": zod.array(zod.object({
+  "id": zod.string().describe('Not the player\'s id'),
+  "nickname": zod.string(),
+  "initials": zod.string(),
+  "color": zod.string(),
+  "flair": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "tier": zod.string(),
+  "category": zod.string(),
+  "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
+  "you": zod.boolean(),
+  "leader": zod.boolean()
+}))
+}),zod.null()])
+})
+
+
+/**
+ * @summary Creates a team with a code for teammates
+ */
+export const createTeamBodyPlayerIdMin = 1;
+export const createTeamBodyPlayerIdMax = 60;
+
+export const createTeamBodyNameMin = 1;
+export const createTeamBodyNameMax = 30;
+
+
+
+export const CreateTeamBody = zod.object({
+  "playerId": zod.string().min(createTeamBodyPlayerIdMin).max(createTeamBodyPlayerIdMax),
+  "name": zod.string().min(createTeamBodyNameMin).max(createTeamBodyNameMax)
+})
+
+export const CreateTeamResponse = zod.object({
+  "name": zod.string(),
+  "code": zod.string(),
+  "leader": zod.boolean().describe('Whether you lead it'),
+  "max": zod.int(),
+  "members": zod.array(zod.object({
+  "id": zod.string().describe('Not the player\'s id'),
+  "nickname": zod.string(),
+  "initials": zod.string(),
+  "color": zod.string(),
+  "flair": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "tier": zod.string(),
+  "category": zod.string(),
+  "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
+  "you": zod.boolean(),
+  "leader": zod.boolean()
+}))
+})
+
+
+/**
+ * @summary Which team a code opens
+ */
+export const lookUpTeamBodyPlayerIdMin = 1;
+export const lookUpTeamBodyPlayerIdMax = 60;
+
+export const lookUpTeamBodyCodeMin = 1;
+export const lookUpTeamBodyCodeMax = 12;
+
+
+
+export const LookUpTeamBody = zod.object({
+  "playerId": zod.string().min(lookUpTeamBodyPlayerIdMin).max(lookUpTeamBodyPlayerIdMax),
+  "code": zod.string().min(lookUpTeamBodyCodeMin).max(lookUpTeamBodyCodeMax)
+})
+
+export const LookUpTeamResponse = zod.object({
+  "name": zod.string(),
+  "size": zod.int()
+})
+
+
+/**
+ * @summary Joins the team with this code
+ */
+export const joinTeamBodyPlayerIdMin = 1;
+export const joinTeamBodyPlayerIdMax = 60;
+
+export const joinTeamBodyCodeMin = 1;
+export const joinTeamBodyCodeMax = 12;
+
+
+
+export const JoinTeamBody = zod.object({
+  "playerId": zod.string().min(joinTeamBodyPlayerIdMin).max(joinTeamBodyPlayerIdMax),
+  "code": zod.string().min(joinTeamBodyCodeMin).max(joinTeamBodyCodeMax)
+})
+
+export const JoinTeamResponse = zod.object({
+  "name": zod.string(),
+  "code": zod.string(),
+  "leader": zod.boolean().describe('Whether you lead it'),
+  "max": zod.int(),
+  "members": zod.array(zod.object({
+  "id": zod.string().describe('Not the player\'s id'),
+  "nickname": zod.string(),
+  "initials": zod.string(),
+  "color": zod.string(),
+  "flair": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "tier": zod.string(),
+  "category": zod.string(),
+  "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
+  "you": zod.boolean(),
+  "leader": zod.boolean()
+}))
+})
+
+
+/**
+ * @summary Leaves the team
+ */
+export const leaveTeamBodyPlayerIdMin = 1;
+export const leaveTeamBodyPlayerIdMax = 60;
+
+
+
+export const LeaveTeamBody = zod.object({
+  "playerId": zod.string().min(leaveTeamBodyPlayerIdMin).max(leaveTeamBodyPlayerIdMax)
+})
+
+export const LeaveTeamResponse = zod.object({
+  "team": zod.union([zod.object({
+  "name": zod.string(),
+  "code": zod.string(),
+  "leader": zod.boolean().describe('Whether you lead it'),
+  "max": zod.int(),
+  "members": zod.array(zod.object({
+  "id": zod.string().describe('Not the player\'s id'),
+  "nickname": zod.string(),
+  "initials": zod.string(),
+  "color": zod.string(),
+  "flair": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "tier": zod.string(),
+  "category": zod.string(),
+  "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
+  "you": zod.boolean(),
+  "leader": zod.boolean()
+}))
+}),zod.null()])
+})
+
+
+/**
+ * @summary Replaces the code; leader only
+ */
+export const replaceTeamCodeBodyPlayerIdMin = 1;
+export const replaceTeamCodeBodyPlayerIdMax = 60;
+
+
+
+export const ReplaceTeamCodeBody = zod.object({
+  "playerId": zod.string().min(replaceTeamCodeBodyPlayerIdMin).max(replaceTeamCodeBodyPlayerIdMax)
+})
+
+export const ReplaceTeamCodeResponse = zod.object({
+  "name": zod.string(),
+  "code": zod.string(),
+  "leader": zod.boolean().describe('Whether you lead it'),
+  "max": zod.int(),
+  "members": zod.array(zod.object({
+  "id": zod.string().describe('Not the player\'s id'),
+  "nickname": zod.string(),
+  "initials": zod.string(),
+  "color": zod.string(),
+  "flair": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "tier": zod.string(),
+  "category": zod.string(),
+  "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
+  "you": zod.boolean(),
+  "leader": zod.boolean()
+}))
+})
+
+
+/**
+ * @summary Removes a teammate and replaces the code; leader only
+ */
+export const removeTeammateBodyPlayerIdMin = 1;
+export const removeTeammateBodyPlayerIdMax = 60;
+
+export const removeTeammateBodyMemberIdMax = 60;
+
+
+
+export const RemoveTeammateBody = zod.object({
+  "playerId": zod.string().min(removeTeammateBodyPlayerIdMin).max(removeTeammateBodyPlayerIdMax),
+  "memberId": zod.string().max(removeTeammateBodyMemberIdMax)
+})
+
+export const RemoveTeammateResponse = zod.object({
+  "name": zod.string(),
+  "code": zod.string(),
+  "leader": zod.boolean().describe('Whether you lead it'),
+  "max": zod.int(),
+  "members": zod.array(zod.object({
+  "id": zod.string().describe('Not the player\'s id'),
+  "nickname": zod.string(),
+  "initials": zod.string(),
+  "color": zod.string(),
+  "flair": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "tier": zod.string(),
+  "category": zod.string(),
+  "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
+  "you": zod.boolean(),
+  "leader": zod.boolean()
+}))
+})
+
+

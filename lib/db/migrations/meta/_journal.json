@@ -15,6 +15,13 @@
       "when": 1798338621558,
       "tag": "0001_recovery",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798339172997,
+      "tag": "0002_teams",
+      "breakpoints": true
     }
   ]
 }

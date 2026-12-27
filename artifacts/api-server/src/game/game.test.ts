@@ -23,6 +23,8 @@ import { speechify } from "../speech/normalize";
 import { corrections } from "../speech/pronounce";
 import { CARDS, frameView, ownsFrame, PLATES, rowComplete } from "./elements";
 import { counter, LIMITS, limitsFor, network } from "../lib/limits";
+import { joinCode } from "../lib/codes";
+import { leaderOf, teamView, type MemberRow } from "./team";
 import { GUESSES, hashCode, nameKey, newCode, readCode, current, newDay, waitFor, waitText, wrongGuess } from "./recovery";
 import { ACHIEVEMENTS, newlyUnlocked, type MatchRecord } from "./achievements";
 import type { GameEvent, MatchConfig, MatchState, Question } from "./types";
@@ -1098,4 +1100,23 @@ test("recovery has its own allowance for each network", () => {
   assert.deepEqual(limitsFor("POST", "/players/abc/recovery-code"), ["newCodes"]);
   assert.deepEqual(limitsFor("GET", "/players/abc/recovery-code"), []);
   assert.deepEqual([limitsFor("POST", "/players"), limitsFor("POST", "/matches/x/actions")], [["newPlayers"], []]);
+});
+
+test("a team shows its members by name, never their player ids, and the longest member leads", () => {
+  const at = (n: number) => new Date(1_000_000 + n);
+  const row = (id: string, nickname: string, joined: number): MemberRow => ({ id, playerId: `secret-${id}`, joinedAt: at(joined), nickname, initials: nickname[0]!, color: "#000", facts: { missTags: { x: "slip" }, flair: ACHIEVEMENTS[0]!.id } });
+  const rows = [row("m1", "Zoe", 5), row("m2", "Ann", 9), row("m3", "Max", 7)];
+  const seen = teamView({ name: "Quarks", code: "ABCDEF" }, rows, "secret-m2");
+  assert.deepEqual(seen.members.map((m) => [m.nickname, m.you, m.leader]), [["Ann", true, false], ["Max", false, false], ["Zoe", false, true]]);
+  assert.equal(seen.leader, false);
+  assert.equal(teamView({ name: "Quarks", code: "ABCDEF" }, rows, "secret-m1").leader, true);
+  assert.doesNotMatch(JSON.stringify(seen), /secret|missTags|joinedAt/);
+  assert.deepEqual(Object.keys(seen.members[0]!).sort(), ["color", "flair", "id", "initials", "leader", "nickname", "you"]);
+  assert.equal(leaderOf(rows.slice(1))!.id, "m3", "the next longest takes over");
+  assert.equal(leaderOf([row("b", "B", 1), row("a", "A", 1)])!.id, "a", "everyone agrees who leads, also after a tie");
+  for (let i = 0; i < 100; i++) assert.match(joinCode(), /^[A-HJ-NP-Z2-9]{6}$/);
+});
+test("trying team codes has its own allowance", () => {
+  for (const path of ["/teams/lookup", "/teams/join"]) assert.deepEqual(limitsFor("POST", path), ["teamCodes"]);
+  assert.deepEqual(limitsFor("POST", "/teams"), ["newTeams"]);
 });

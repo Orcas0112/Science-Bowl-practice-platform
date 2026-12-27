@@ -1292,6 +1292,353 @@
      }
     }
    }
+  },
+  "/players/{playerId}/team": {
+   "get": {
+    "operationId": "getMyTeam",
+    "tags": [
+     "teams"
+    ],
+    "summary": "The team this player is in, if any",
+    "parameters": [
+     {
+      "name": "playerId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MyTeam"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/teams": {
+   "post": {
+    "operationId": "createTeam",
+    "tags": [
+     "teams"
+    ],
+    "summary": "Creates a team with a code for teammates",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewTeam"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Team"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/teams/lookup": {
+   "post": {
+    "operationId": "lookUpTeam",
+    "tags": [
+     "teams"
+    ],
+    "summary": "Which team a code opens",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TeamCodeInput"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TeamPreview"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/teams/join": {
+   "post": {
+    "operationId": "joinTeam",
+    "tags": [
+     "teams"
+    ],
+    "summary": "Joins the team with this code",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TeamCodeInput"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Team"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/teams/leave": {
+   "post": {
+    "operationId": "leaveTeam",
+    "tags": [
+     "teams"
+    ],
+    "summary": "Leaves the team",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TeamPlayer"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MyTeam"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/teams/code": {
+   "post": {
+    "operationId": "replaceTeamCode",
+    "tags": [
+     "teams"
+    ],
+    "summary": "Replaces the code; leader only",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TeamPlayer"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Team"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/teams/remove": {
+   "post": {
+    "operationId": "removeTeammate",
+    "tags": [
+     "teams"
+    ],
+    "summary": "Removes a teammate and replaces the code; leader only",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RemoveTeammateInput"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Team"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
   }
  },
  "components": {
@@ -4124,7 +4471,184 @@
      "nickname",
      "code"
     ]
+   },
+   "Teammate": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Not the player's id"
+     },
+     "nickname": {
+      "type": "string"
+     },
+     "initials": {
+      "type": "string"
+     },
+     "color": {
+      "type": "string"
+     },
+     "flair": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Flair"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "you": {
+      "type": "boolean"
+     },
+     "leader": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "id",
+     "nickname",
+     "initials",
+     "color",
+     "flair",
+     "you",
+     "leader"
+    ]
+   },
+   "Team": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "code": {
+      "type": "string"
+     },
+     "leader": {
+      "type": "boolean",
+      "description": "Whether you lead it"
+     },
+     "max": {
+      "type": "integer"
+     },
+     "members": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Teammate"
+      }
+     }
+    },
+    "required": [
+     "name",
+     "code",
+     "leader",
+     "max",
+     "members"
+    ]
+   },
+   "MyTeam": {
+    "type": "object",
+    "properties": {
+     "team": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Team"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "team"
+    ]
+   },
+   "TeamPreview": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "size": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "name",
+     "size"
+    ]
+   },
+   "NewTeam": {
+    "type": "object",
+    "properties": {
+     "playerId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 30
+     }
+    },
+    "required": [
+     "playerId",
+     "name"
+    ]
+   },
+   "TeamCodeInput": {
+    "type": "object",
+    "properties": {
+     "playerId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+     },
+     "code": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12
+     }
+    },
+    "required": [
+     "playerId",
+     "code"
+    ]
+   },
+   "TeamPlayer": {
+    "type": "object",
+    "properties": {
+     "playerId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+     }
+    },
+    "required": [
+     "playerId"
+    ]
+   },
+   "RemoveTeammateInput": {
+    "type": "object",
+    "properties": {
+     "playerId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+     },
+     "memberId": {
+      "type": "string",
+      "maxLength": 60
+     }
+    },
+    "required": [
+     "playerId",
+     "memberId"
+    ]
    }
   }
- }
+ },
+ "tags": []
 }
