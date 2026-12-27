@@ -820,7 +820,7 @@ export default function ArenaPage() {
                   {s.lastResult.explanation && <p className="text-muted-foreground leading-relaxed">{s.lastResult.explanation}</p>}
                   {s.lastResult.note && <p className="text-xs border-l-2 pl-2 text-muted-foreground">{s.lastResult.note}</p>}
                   <QuestionReplay key={s.lastResult.questionId} questionId={s.lastResult.questionId} shown={!voiceOnly} />
-                  {s.lastResult.study && <StudyCard study={s.lastResult.study} />}
+                  {s.lastResult.study && <StudyCard key={`study-${s.lastResult.questionId}`} study={s.lastResult.study} />}
                   <Unlocks list={s.newAchievements} />
                   <div className="flex justify-end">
                     <Btn data-testid="button-next" onClick={next} className="h-10 px-5">

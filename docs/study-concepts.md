@@ -190,7 +190,7 @@ Please answer per concept: agree, change (say what), or remove.
 ## How the app uses this
 
 - The card appears only for a question that is over and was the player's own miss: an incorrect answer, or a no buzz with no human teammate. The server decides this (`missed` and `studyAfter` in `artifacts/api-server/src/game/attempts.ts`).
-- It shows on the answer screen of a session, in the review at its end, and in My Progress. A question that is not in this file has no card.
+- It shows on the answer screen of a session, in the review at its end, and in My Progress. A question that is not in this file has no card. The card starts closed, with only the concept name showing.
 - "Try a similar question" asks one unseen question on the same concept, from the sets chosen for the session with the miss. The review and My Progress show it only while there is one. "Practice similar questions" still goes by subtopic and topic.
 
 ## Questions left out on purpose
