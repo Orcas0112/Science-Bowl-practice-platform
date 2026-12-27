@@ -1,6 +1,7 @@
 import { itemNames, namedItems } from "./item-names";
 import { FULL_ANSWERS } from "./key-answers";
 import { hasMathNotation, lostNotation, mathForm, spellOut, withCarets } from "./math-notation";
+import { partAnswer } from "./part-answers";
 import type { Question } from "./types";
 
 export type Verdict = "correct" | "incorrect" | "review";
@@ -175,6 +176,12 @@ export function evaluate(q: Question, given: string, spoken = false): Verdict {
     if (lost) return spoken || /[a-z]/.test(lost) ? "review" : "incorrect";
   }
   if (key.all.includes(g) || (/\^|\*\*/.test(g) && key.raw.some((k) => normalize(withCarets(k)) === g.replace(/\*\*/g, "^")))) return "correct";
+  const near = (a: string, b: string) => b.length > 3 && distance(a, b) <= Math.max(1, Math.floor(b.length / 6));
+  // "Mars and Venus" for "Venus and Mars", on questions checked by hand
+  const parts = partAnswer(q, given, near, normalize);
+  if (parts === "right") return "correct";
+  if (parts === "unclear") return "review";
+  if (parts === "wrong" && !spoken && !q.caution && !disputed) return "incorrect";
   const ordered = orderMatters(q.speech), items = printedItems(q.speech);
   // The lists the key accepts: "3, 1, 2", "All (accept: 1, 2, 3)", "3, 1, 2, 4 (commercial, ...)".
   const itemKeys = key.all.map((k) => itemList(k.replace(/\s*\([^()]*\)$/, ""), items, ordered)).filter((k) => k?.includes(","));
@@ -185,7 +192,6 @@ export function evaluate(q: Question, given: string, spoken = false): Verdict {
   // "Mars, Neptune, Jupiter" for "1, 3, 2". Numbers are read as item numbers first: an item can itself be a number.
   const names = items > 1 ? itemNames(q.speech, normalize) : [];
   const nameKeys = names.length === items ? [...new Set([...itemKeys, ...key.all.map((k) => itemList(k, items, ordered))])].filter((k) => k !== null && k !== undefined).map((k) => k.split(",").map(Number)) : [];
-  const near = (a: string, b: string) => b.length > 3 && distance(a, b) <= Math.max(1, Math.floor(b.length / 6));
   const named = nameKeys.length ? namedItems(given, names, nameKeys, ordered, near, normalize) : null;
   const asNumbers = itemList(g, items, ordered);
   if (named === "right" && (asNumbers === null || !nameKeys.some((k) => k.join() === asNumbers))) return asNumbers === null ? "correct" : "review";
