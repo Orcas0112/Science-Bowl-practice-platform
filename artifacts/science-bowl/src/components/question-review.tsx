@@ -191,7 +191,10 @@ function AttemptRow({ a, n }: { a: Attempt; n?: number }) {
           <QuestionReplay questionId={a.questionId} />
           {a.study && (
             <StudyCard study={a.study}>
-              {a.newOnConcept > 0 && <Btn variant="line" disabled={pending} data-testid="button-try-similar" onClick={() => onConcept(a.questionId, a.sets)}>Try a similar question</Btn>}
+              {(a.newOnConcept > 0 || a.newInSet !== null) && (
+                <Btn variant="line" disabled={pending} data-testid="button-try-similar" onClick={() => onConcept(a.questionId, a.newInSet === null ? a.sets : [a.newInSet])}>Try 1 new question on this concept</Btn>
+              )}
+              {a.newInSet !== null && <p className="basis-full text-xs text-muted-foreground" data-testid="text-other-set">No new one is left in the sets you chose, so this one is from Set {a.newInSet}.</p>}
             </StudyCard>
           )}
           {isMiss(a) && (

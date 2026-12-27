@@ -27,7 +27,7 @@ export function usePractice() {
   const likeConfig = (questionId: string, heard = false, questionCount = 5): MatchConfig => ({ ...base, mode: "custom", similarTo: { questionId, heard }, questionCount });
   const planLike = async (questionId: string) => (await previewMatch({ playerId, config: likeConfig(questionId) })).similar ?? null;
   const like = (questionId: string, heard: boolean, count: number) => launch(likeConfig(questionId, heard, count));
-  /** One new question on the same concept, from the sets of the session it was missed in. */
+  /** One new question on the same concept, from these sets. */
   const onConcept = (questionId: string, sets: number[]) => launch({ ...base, mode: "custom", similarTo: { questionId, concept: true }, sets, questionCount: 1 });
   return { review, countOn, practiceOn, planLike, like, onConcept, pending };
 }

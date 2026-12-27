@@ -644,6 +644,8 @@ export interface MatchState {
   log: LogEntry[];
   audioKey: string;
   tally: Tally;
+  /** This question is a bonus without a toss-up before it */
+  bonusAlone: boolean;
 }
 
 export type MatchActionType = typeof MatchActionType[keyof typeof MatchActionType];
@@ -1200,6 +1202,11 @@ export interface Attempt {
   sets: number[];
   /** Questions on the same concept, from those sets, that the player has not heard */
   newOnConcept: number;
+  /**
+     * Once those sets have none left: another set with a new question on the same concept
+     * @nullable
+     */
+  newInSet: number | null;
 }
 
 export interface AttemptPage {

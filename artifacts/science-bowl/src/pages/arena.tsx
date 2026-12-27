@@ -29,7 +29,7 @@ import { DailyResult } from "@/components/daily-result";
 import { Unlocks } from "@/components/rewards";
 import { MatchReview, QuestionReplay } from "@/components/question-review";
 import { StudyCard } from "@/components/study-card";
-import { outOf, resultTitle } from "@/lib/result";
+import { counter, outOf, resultTitle } from "@/lib/result";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { apiErrorMessage } from "./multiplayer";
@@ -566,7 +566,7 @@ export default function ArenaPage() {
             {cfg.mode.toUpperCase()}{versus && ` · ${s.tiebreaker ? "TIEBREAKER" : `HALF ${s.half}`}`}
           </span>
           <span className="ml-auto font-mono text-xs" data-testid="text-question-number">
-            TU {s.questionNumber}/{s.totalQuestions}
+            {counter(s)}
           </span>
           {clock != null && (
             <span className="font-mono text-xs tabular-nums" data-testid="text-clock">

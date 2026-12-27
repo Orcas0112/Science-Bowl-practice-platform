@@ -119,11 +119,11 @@ export function Meter({ value, className }: { value: number; className?: string 
   );
 }
 
-export function Empty({ title, children }: { title: string; children?: ReactNode }) {
+export function Empty({ title, children }: { title?: string; children?: ReactNode }) {
   return (
     <div className="px-4 py-8 text-sm">
-      <div className="font-medium">{title}</div>
-      {children && <div className="text-muted-foreground mt-1">{children}</div>}
+      {title && <div className="font-medium">{title}</div>}
+      {children && <div className={cn("text-muted-foreground", title && "mt-1")}>{children}</div>}
     </div>
   );
 }

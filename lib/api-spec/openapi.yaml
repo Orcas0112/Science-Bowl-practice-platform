@@ -3006,6 +3006,10 @@
      },
      "tally": {
       "$ref": "#/components/schemas/Tally"
+     },
+     "bonusAlone": {
+      "type": "boolean",
+      "description": "This question is a bonus without a toss-up before it"
      }
     },
     "required": [
@@ -3037,7 +3041,8 @@
      "moments",
      "log",
      "audioKey",
-     "tally"
+     "tally",
+     "bonusAlone"
     ]
    },
    "MatchAction": {
@@ -4192,6 +4197,13 @@
      "newOnConcept": {
       "type": "integer",
       "description": "Questions on the same concept, from those sets, that the player has not heard"
+     },
+     "newInSet": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Once those sets have none left: another set with a new question on the same concept"
      }
     },
     "required": [
@@ -4222,7 +4234,8 @@
      "printedCategory",
      "study",
      "sets",
-     "newOnConcept"
+     "newOnConcept",
+     "newInSet"
     ]
    },
    "AttemptPage": {

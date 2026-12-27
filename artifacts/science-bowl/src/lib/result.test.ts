@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { historyTitle, outOf, resultTitle } from "./result.ts";
+import { counter, historyTitle, outOf, resultTitle } from "./result.ts";
 
 const missed = { correct: false, seat: "A-C", answerGiven: "" as string | null, message: "Incorrect.", tried: true };
 test("no buzz, no answer in time and a wrong answer have different names", () => {
@@ -17,6 +17,10 @@ test("no buzz, no answer in time and a wrong answer have different names", () =>
 test("practice alone is told in questions", () => {
   assert.equal(outOf({ right: 3, done: 5, team: false }), "3 of 5 correct");
   assert.equal(outOf({ right: 3, done: 5, team: true }), "Team: 3 of 5 correct");
+});
+test("a bonus on its own is counted as a bonus", () => {
+  assert.equal(counter({ bonusAlone: true, questionNumber: 1, totalQuestions: 1 }), "Bonus 1/1");
+  assert.equal(counter({ bonusAlone: false, questionNumber: 3, totalQuestions: 20 }), "TU 3/20");
 });
 test("the history title counts attempts and different questions", () => {
   assert.equal(historyTitle({ total: 4, different: 2 }), "4 attempts, 2 different questions");
