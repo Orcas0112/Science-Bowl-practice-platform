@@ -1,0 +1,94 @@
+// Checks the draft of "Study this concept" against the question bank and writes the page for reviewers.
+// The app does not read the draft. Run from the repository root: node scripts/study-concepts-review.mjs
+import { readFileSync, writeFileSync } from "node:fs";
+
+const data = (name) => JSON.parse(readFileSync(new URL(`../artifacts/api-server/data/${name}`, import.meta.url), "utf8"));
+const draft = data("study-concepts.draft.json"), bank = new Map(data("questions.json").map((q) => [q.id, q]));
+const problems = [], want = (ok, text) => ok || problems.push(text);
+const once = (ids, what) => ids.forEach((id, i) => want(ids.indexOf(id) === i, `${what} ${id} appears twice`));
+
+const resources = new Map(draft.resources.map((r) => [r.id, r]));
+const asked = (c) => [...c.tossups, ...c.bonuses];
+const mapped = draft.concepts.flatMap(asked).map((q) => q.id);
+once(draft.resources.map((r) => r.id), "resource"); once(draft.resources.map((r) => r.url), "address");
+once(draft.concepts.map((c) => c.id), "concept"); once([...mapped, ...draft.heldOut.map((h) => h.questionId)], "question");
+for (const r of draft.resources) {
+  want(r.url.startsWith("https://"), `${r.id} has no https address`);
+  want(draft.concepts.some((c) => c.resourceId === r.id), `${r.id} is not used`);
+}
+for (const c of draft.concepts) {
+  want(resources.has(c.resourceId), `${c.id} names an unknown resource`);
+  want(asked(c).length >= 2, `${c.id} has fewer than 2 questions`);
+  want(/^[^.!?]+[.]$/.test(c.focus), `${c.id} needs one sentence of focus`);
+  for (const [list, kind] of [[c.tossups, "tossup"], [c.bonuses, "bonus"]])
+    for (const { id } of list) {
+      const q = bank.get(id);
+      want(q, `${id} is not in the bank`);
+      if (!q) continue;
+      want(q.kind === kind, `${id} is a ${q.kind}`);
+      want(q.level === "Middle School" && q.set >= 11 && q.set <= 16, `${id} is not from middle school sets 11 to 16`);
+      want(["Physics", "Energy"].includes(q.subject), `${id} is from ${q.subject}`);
+      want(!q.skipScoring, `${id} is not scored`);
+    }
+}
+for (const h of draft.heldOut) {
+  want(bank.has(h.questionId), `${h.questionId} is not in the bank`);
+  want(draft.concepts.some((c) => c.id === h.nearestConcept), `${h.questionId} names an unknown concept`);
+}
+if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
+
+const cell = (s) => String(s).replace(/\s*\n\s*/g, " ").replace(/\|/g, "\\|");
+const rows = (c) => [["Toss-up", c.tossups], ["Bonus", c.bonuses]].flatMap(([kind, list]) => list.map(({ id, extraStep }) => {
+  const q = bank.get(id);
+  return `| ${id} | ${kind} | ${cell(q.speech)} | ${cell(q.answer)} | ${cell(`${q.topic} › ${q.subtopic}`)} | ${extraStep ? cell(extraStep) : "Direct"} |`;
+}));
+const ids = (list) => list.map((q) => q.id).join(", ") || "none";
+const page = `# Study this concept: draft for review
+
+Status: draft, not connected to the app. Lessons opened and read on ${draft.checkedOn}.
+This page is made from \`artifacts/api-server/data/study-concepts.draft.json\` by \`node scripts/study-concepts-review.mjs\`. Change the JSON file, not this page.
+
+${draft.concepts.length} concepts, ${draft.resources.length} lessons, ${mapped.length} questions (${draft.concepts.reduce((n, c) => n + c.tossups.length, 0)} toss-ups and ${draft.concepts.reduce((n, c) => n + c.bonuses.length, 0)} bonuses).
+
+## What to check
+
+1. Does each question really test the concept it is under, and not only mention it?
+2. Open the lesson. Does the named part teach that exact concept, for free, at a level a middle school student can follow?
+3. Is the focus sentence correct, and would it help a student who just missed one of these questions?
+4. Questions marked with an extra step need something more than the concept. Should they stay?
+5. Look at the questions left out. Should any of them be in?
+
+Please answer per concept: agree, change (say what), or remove.
+
+## Summary
+
+| Concept | Lesson | Toss-ups | Bonuses |
+|---|---|---|---|
+${draft.concepts.map((c) => { const r = resources.get(c.resourceId); return `| ${cell(c.name)} | [${cell(r.title)}](${r.url}) (${cell(r.publisher)}) | ${ids(c.tossups)} | ${ids(c.bonuses)} |`; }).join("\n")}
+
+${draft.concepts.map((c, i) => { const r = resources.get(c.resourceId); return `## ${i + 1}. ${c.name}
+
+- **Focus sentence:** ${c.focus}
+- **Lesson:** [${r.title}](${r.url}), ${r.publisher}. Level: ${r.level.toLowerCase()}. Type: ${r.type}.
+- **Where to look:** ${c.whereToLook}
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+${rows(c).join("\n")}`; }).join("\n\n")}
+
+## How the app works today (for steps 3 to 5)
+
+- Every question has an ID, a subject, a topic and a subtopic in \`artifacts/api-server/data/questions.json\`. There is no narrower concept tag, so this file adds one by question ID.
+- A miss is an incorrect answer or a no buzz of one's own: \`isMiss\` in \`artifacts/science-bowl/src/components/question-review.tsx\`. The end of a session and My Progress both use the rows in that file, so one card there covers both. During a session, \`pages/arena.tsx\` shows the answer.
+- "Listen again" is already there (\`QuestionReplay\` in the same file).
+- "Practice similar questions" picks unseen questions by subtopic and then topic, across all six sets (\`alike\` in \`artifacts/api-server/src/game/select.ts\`). "Try a similar question" needs a stricter choice: the same concept only, and only the sets the student chose.
+- Chosen sets are saved with each session, not with the student, so the sets would come from the session with the miss.
+
+## Questions left out on purpose
+
+| Question | Nearest concept | Text | Answer | Why it is out |
+|---|---|---|---|---|
+${draft.heldOut.map((h) => { const q = bank.get(h.questionId); return `| ${h.questionId} | ${cell(draft.concepts.find((c) => c.id === h.nearestConcept).name)} | ${cell(q.speech)} | ${cell(q.answer)} | ${cell(h.reason)} |`; }).join("\n")}
+`;
+writeFileSync(new URL("../docs/study-concepts-draft.md", import.meta.url), page);
+console.log(`${draft.concepts.length} concepts, ${draft.resources.length} lessons, ${mapped.length} questions: all checks passed`);
