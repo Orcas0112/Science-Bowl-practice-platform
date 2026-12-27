@@ -5,9 +5,9 @@ import { and, eq, gte, inArray, isNull, sql } from "drizzle-orm";
 import { db, matchesTable, playersTable, unlocksTable } from "@workspace/db";
 import { CreateMatchBody, CreatePlayerBody, ListAttemptsQueryParams, MatchActionBody, PreviewMatchBody, RecordProfileEventBody, TagMissBody, UpdatePlayerBody } from "@workspace/api-zod";
 import { byId, inSubject, questions, SUBJECTS } from "../game/bank";
-import { attempts, answered, history as questionHistory, MISS_TAGS, RESULTS, tagKey, toReview } from "../game/attempts";
+import { attempts, answered, repeated, history as questionHistory, MISS_TAGS, RESULTS, tagKey, toReview } from "../game/attempts";
 import { buildQueue, candidates, isOfficial, rng, seenIn, similarPlan, type History } from "../game/select";
-import { apply, currentQuestion, loadQuestion, RuleError } from "../game/engine";
+import { apply, currentQuestion, EARLY_BUZZ, loadQuestion, RuleError, unopposed } from "../game/engine";
 import { view } from "../game/view";
 import { ACHIEVEMENTS, type Facts } from "../game/achievements";
 import { award, findPlayer, HttpError, localDay, notice, records, states, type Player } from "../game/store";
@@ -42,6 +42,8 @@ function rehearse(s: MatchState) {
     const q = id ? byId.get(id) : undefined;
     if (q) prefetchParts(voice, q.speech);
   }
+  // Newer than the published recordings, so it is made once, before it is needed.
+  if (unopposed(s)) prefetchParts(voice, EARLY_BUZZ);
   // Only team names the players chose are not recorded.
   for (const team of Object.values(s.teamNames)) prefetchParts(voice, `Four points to ${team}.`);
 }
@@ -79,13 +81,21 @@ router.get("/voices/:voiceId/preview", async (req, res) => {
 });
 
 // ---------------------------------------------------------------- question bank
+/** How many questions that can be asked each set holds, by kind. */
+const bySet = (own: Question[]) => {
+  const n = (fits: (q: Question) => boolean) => Object.fromEntries(count(own.filter((q) => fits(q) && !q.skipScoring), (q) => String(q.set)).map((x) => [x.name, x.count]));
+  return { tossups: n((q) => q.kind === "tossup"), bonuses: n((q) => q.kind === "bonus"), official: n((q) => q.kind === "tossup" && !q.caution) };
+};
 const count = <T>(items: T[], key: (t: T) => string) => {
   const m = new Map<string, number>();
   for (const i of items) m.set(key(i), (m.get(key(i)) ?? 0) + 1);
   return [...m].map(([name, count]) => ({ name, count }));
 };
 
-const topicsOf = (own: Question[]) => count(own, (q) => q.topic).map((t) => ({ ...t, subtopics: count(own.filter((q) => q.topic === t.name), (q) => q.subtopic) }));
+const topicsOf = (own: Question[]) => count(own, (q) => q.topic).map((t) => {
+  const inTopic = own.filter((q) => q.topic === t.name);
+  return { ...t, ...bySet(inTopic), subtopics: count(inTopic, (q) => q.subtopic).map((s) => ({ ...s, ...bySet(inTopic.filter((q) => q.subtopic === s.name)) })) };
+});
 
 router.get("/bank/summary", (_req, res) => {
   res.json({
@@ -324,7 +334,7 @@ router.post("/matches/preview", async (req, res) => {
   const { pool } = candidates(config, past);
   const names = config.subjects?.length ? [...new Set(config.subjects.filter((s) => s.percent > 0).map((s) => s.name))] : SUBJECTS;
   res.json({
-    available: pool.length, selected: Math.min(pool.length, wanted), similar: similarPlan(config, past, wanted),
+    available: pool.length, heard: pool.filter((q) => past.seen.has(q.id)).length, selected: Math.min(pool.length, wanted), similar: similarPlan(config, past, wanted),
     subjects: names.map((name) => ({ name, count: pool.filter((q) => (config.subjects?.length ? inSubject(q, name) : q.subject === name)).length })).filter((s) => s.count),
   });
 });
@@ -403,7 +413,7 @@ router.post("/matches/:matchId/actions", async (req, res) => {
     });
     s.version++;
     const finished = s.phase === "finished";
-    if (finished) s.moments = momentsFor(s);
+    if (finished) s.moments = momentsFor(s, repeated(attempts([...(await states(s.playerId, tx)).filter((m) => m.id !== s.id), s])));
     await tx.update(matchesTable).set({ state: s, finished }).where(eq(matchesTable.id, s.id));
     if (s.events.length > events || finished) {
       const player = await findPlayer(s.playerId, tx);

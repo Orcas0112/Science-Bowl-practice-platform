@@ -1,3 +1,4 @@
+import { announcedSubject } from "./bank";
 import { captain, clockMs, currentQuestion, eligibleTeams, tally } from "./engine";
 import type { MatchState } from "./types";
 
@@ -25,7 +26,7 @@ export function view(s: MatchState, now = Date.now()) {
     seats: s.seats.map((x) => ({ ...x, ...seatTotals(s, x.code) })),
     questionNumber: s.index + 1, totalQuestions: s.queue.length, half: s.half, clockMs: clockMs(s, now),
     tiebreaker: s.tiebreakStart !== null,
-    question: q ? { id: peek ? q.id : null, kind: q.kind, format: q.format, subject: q.subject, speechText: written ? q.speech : null, imageUrl: peek ? `/api/question-images/${q.id}.png` : null } : null,
+    question: q ? { id: peek ? q.id : null, kind: q.kind, format: q.format, subject: announcedSubject(q), speechText: written ? q.speech : null, imageUrl: peek ? `/api/question-images/${q.id}.png` : null } : null,
     audioKey: `${s.index}-${s.current}-${s.version}`,
     eligibleTeams: s.current === "tossup" ? eligibleTeams(s) : [],
     recognizedSeat: s.recognized, bonusTeam: s.bonusTeam, restartReading: s.restartReading, botBuzzes,

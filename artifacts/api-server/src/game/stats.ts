@@ -1,5 +1,5 @@
 import { ACHIEVEMENTS, derive, localDay, type Context } from "./achievements";
-import { answered, attempts, firstChances, recovered, RESULTS, subjectProgress, toReview, topicProgress } from "./attempts";
+import { answered, attempts, firstChances, recovered, repeated, RESULTS, subjectProgress, toReview, topicProgress } from "./attempts";
 import { artFor } from "./art";
 import { tally, unopposed } from "./engine";
 import { cardOf, plateOf } from "./elements";
@@ -24,7 +24,8 @@ function grouped(events: GameEvent[], key: (e: GameEvent) => string) {
   return [...m].map(([name, list]) => accuracy(name, list));
 }
 
-export function momentsFor(s: MatchState) {
+/** `repeats`: this player's answers to questions they had heard before. Buzzing early on those proves nothing. */
+export function momentsFor(s: MatchState, repeats: Set<GameEvent>) {
   const date = localDay(s.createdAt), out: { title: string; detail: string; date: string }[] = [];
   const add = (title: string, detail: string) => out.push({ title, detail, date });
   const deficit = Math.max(0, ...s.events.map((e) => e.before.B - e.before.A));
@@ -32,8 +33,10 @@ export function momentsFor(s: MatchState) {
   const score = `${s.scores.A}-${s.scores.B}`;
   if (s.winner === "A" && deficit >= 20) add("Comeback", `${s.teamNames.A} trailed by ${deficit} and won ${score}.`);
   if (s.winner === "A" && s.events.some((e) => e.tiebreaker)) add("Tiebreaker victory", `${s.teamNames.A} won the tiebreaker, ${score}.`);
+  /** After someone else's early miss the question is read again, so part of it was already known. */
+  const reread = (e: GameEvent) => s.events.some((x) => x.n < e.n && x.tossIndex === e.tossIndex && x.kind === e.kind);
   for (const e of s.events)
-    if (e.seat === "A-C" && e.correct && e.interrupted && e.fraction !== null && e.fraction <= 0.3)
+    if (e.seat === "A-C" && e.correct && e.interrupted && e.fraction !== null && e.fraction <= 0.3 && !repeats.has(e) && !reread(e))
       add("Early interrupt", `${name} answered ${e.qid} correctly after about ${Math.round(e.fraction * 100)}% of the reading.`);
   let run = 0, best = 0;
   for (const e of s.events.filter((x) => x.seat === "A-C")) best = Math.max(best, (run = e.correct ? run + 1 : 0));
@@ -48,7 +51,7 @@ export function stats(all: MatchState[], online = new Set<string>()) {
   const timed = events.filter((e) => e.msAfterRead !== null);
   const subtopics = grouped(events, (e) => e.subtopic);
   const played = new Set(list.map((a) => a.matchId)), newest = all.at(-1);
-  const firsts = firstChances(list);
+  const firsts = firstChances(list), repeats = repeated(list);
   const contested = all.filter((s) => s.phase === "finished" && s.seats.some((x) => x.team === "B"));
   return {
     attempts: events.length, correct: events.filter((e) => e.correct).length,
@@ -71,7 +74,7 @@ export function stats(all: MatchState[], online = new Set<string>()) {
     recentMatches: [...all].reverse().filter((s) => played.has(s.id)).slice(0, 15).map((s) => summary(s, online.has(s.id))),
     // The newest session, if it was left before its first question was over.
     unfinished: newest && newest.phase !== "finished" && !played.has(newest.id) ? summary(newest, online.has(newest.id)) : null,
-    moments: [...all].reverse().flatMap((s) => s.moments).slice(0, 20),
+    moments: [...all].reverse().filter((s) => s.phase === "finished").flatMap((s) => momentsFor(s, repeats)).slice(0, 20),
   };
 }
 

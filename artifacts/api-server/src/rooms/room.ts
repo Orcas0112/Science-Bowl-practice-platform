@@ -5,7 +5,7 @@ import { view } from "../game/view";
 import { artFor } from "../game/art";
 import type { Facts } from "../game/achievements";
 import { frameView } from "../game/elements";
-import { flairView, momentsFor } from "../game/stats";
+import { flairView } from "../game/stats";
 import type { MatchConfig, MatchState, Seat, Team, Unlock } from "../game/types";
 import { advanceFlow, buzz, closing, idle, plan, type Flow, type Timing } from "./flow";
 
@@ -123,10 +123,8 @@ function timing(room: RoomState, match: MatchState, clipMs: Timing["clipMs"], ra
 }
 
 function settle(room: RoomState, match: MatchState) {
-  if (match.phase === "finished" && room.status === "playing") {
-    room.status = "finished";
-    match.moments = momentsFor(match);
-  }
+  // Moments differ for each player, so My Progress works them out.
+  if (match.phase === "finished" && room.status === "playing") room.status = "finished";
 }
 
 /** Runs the timetable forward to the present. */

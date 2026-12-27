@@ -41,4 +41,6 @@ export interface Attempt {
   own: boolean;
   firstAnswer: boolean;
   heardBefore: boolean;
+  /** The official category on the question sheet */
+  printedCategory: string;
 }

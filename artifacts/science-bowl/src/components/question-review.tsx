@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Eye, EyeOff, Minus, Volume2, VolumeX, X } from "lucide-react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getListAttemptsQueryKey, useListAttempts, useTagMiss, type Attempt, type MissTagInputTag, type SimilarPlan } from "@workspace/api-client-react";
 import { Btn, Chip, ErrorRow } from "@/components/kit";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -67,12 +67,40 @@ export const TAGS: { value: NonNullable<MissTagInputTag>; label: string }[] = [
   { value: "early", label: "Buzzed too early" },
   { value: "misheard", label: "Misheard" },
 ];
-export const isMiss = (a: Attempt) => a.result === "missed" || a.result === "nobuzz";
+export const isMiss = (a: Attempt) => a.own && a.result !== "correct";
 export const refOf = (a: Attempt) => `Set ${a.set} · Round ${a.round} · ${a.kind === "tossup" ? "Toss-up" : "Bonus"} ${a.number}`;
 
 /** "2 on this subtopic + 3 more on Mechanics" */
 export function planText(p: SimilarPlan) {
   return [p.onSubtopic && `${p.onSubtopic} on this subtopic`, p.onTopic && `${p.onTopic} ${p.onSubtopic ? "more " : ""}on ${p.topic}`].filter(Boolean).join(" + ");
+}
+
+/** More of these topics: new questions while there are any, and heard ones only when the player asks for them. */
+export function MoreQuestions({ topics, name, label, testid }: { topics: string[]; name: string; label: string; testid: string }) {
+  const { playerId } = usePlayer();
+  const { countOn, practiceOn, pending } = usePractice();
+  const chosen = [...new Set(topics)].sort();
+  const left = useQuery({ queryKey: ["questions-left", playerId, ...chosen], queryFn: () => countOn(chosen), refetchOnMount: "always" });
+  if (left.isError)
+    return <span role="alert" className="text-sm self-center">Could not count the new questions. <button type="button" className="underline underline-offset-4" onClick={() => void left.refetch()}>Try again</button></span>;
+  const known = !left.isFetching && left.data, fresh = known ? known.fresh : 5, again = known ? Math.min(5, known.heard) : 0;
+  return (
+    <>
+      {fresh > 0 && (
+        <Btn variant="line" disabled={pending || !known} data-testid={testid} onClick={() => practiceOn(chosen, false, Math.min(5, fresh))}>
+          {fresh >= 5 ? label : fresh === 1 ? "Try the last new question" : `Try the last ${fresh} new questions`}
+        </Btn>
+      )}
+      {again > 0 && (
+        <Btn variant="line" disabled={pending} data-testid={`${testid}-heard`} onClick={() => practiceOn(chosen, true, again)}>
+          {again === 1 ? "Practice 1 you have heard before" : `Practice ${again} you have heard before`}
+        </Btn>
+      )}
+      <span role="status" className="basis-full text-xs text-muted-foreground" data-testid={`${testid}-left`}>
+        {!known ? "Counting new questions…" : fresh ? `${fresh} new ${fresh === 1 ? "toss-up" : "toss-ups"} left on ${name}.` : `No new toss-ups left on ${name}.`}
+      </span>
+    </>
+  );
 }
 
 /** New questions like this one. The player sees what was found before starting. */
@@ -125,6 +153,7 @@ function AttemptRow({ a, n }: { a: Attempt; n?: number }) {
         <span className="flex-1 min-w-0">
           <span className="block text-sm font-medium truncate">{a.topic}</span>
           <span className="block text-xs text-muted-foreground truncate">{a.subject} · {refOf(a)}</span>
+          {a.printedCategory === "Energy" && <span className="inline-block text-[11px] leading-4 border px-1 mt-0.5 text-muted-foreground" data-testid="label-official">Official: Energy</span>}
         </span>
         <span className={cn("text-xs shrink-0 text-right max-w-[90px] sm:max-w-none", r.tone)}>
           {label}
@@ -186,14 +215,16 @@ export function MatchReview({ matchId, title = "Your questions", note }: { match
   const { playerId } = usePlayer();
   const params = { playerId, matchId };
   const q = useListAttempts(params, { query: { queryKey: getListAttemptsQueryKey(params), refetchOnMount: "always" } });
-  const { review, similar, pending } = usePractice();
+  const { review, pending } = usePractice();
   if (q.isLoading) return <Skeleton className="h-40" />;
   if (q.isError || !q.data) return <div className="border bg-card"><ErrorRow onRetry={() => q.refetch()} what="your questions" /></div>;
   const items = q.data.items;
   if (!items.length) return null;
   const misses = items.filter(isMiss), again = misses.filter((a) => a.scorable);
   const count = (r: Attempt["result"]) => items.filter((a) => a.result === r).length;
-  const parts = [`${count("correct")} correct`, `${count("missed")} incorrect`, ...(count("nobuzz") ? [`${count("nobuzz")} no buzz`] : [])];
+  const silent = items.filter((a) => a.result === "nobuzz" && a.own).length, team = count("nobuzz") - silent;
+  const parts = [`${count("correct")} correct`, `${count("missed")} incorrect`, ...(silent ? [`${silent} no buzz`] : []), ...(team ? [`${team} team no buzz`] : [])];
+  const topics = (misses.length ? misses : items).map((a) => a.topic), different = new Set(topics).size;
   return (
     <section className="border bg-card" data-testid="panel-match-review">
       <div className="px-4 py-3 border-b flex flex-wrap items-center gap-x-4 gap-y-3">
@@ -203,7 +234,7 @@ export function MatchReview({ matchId, title = "Your questions", note }: { match
         </div>
         <div className="flex flex-wrap gap-2">
           {again.length > 0 && <Btn disabled={pending} data-testid="button-review-misses" onClick={() => review(again.map((a) => a.questionId))}>Review my misses</Btn>}
-          <Btn variant="line" disabled={pending} data-testid="button-practice-similar" onClick={() => void similar((misses.length ? misses : items).map((a) => a.topic))}>Practice similar questions</Btn>
+          <MoreQuestions topics={topics} name={different === 1 ? topics[0]! : misses.length ? `the ${different} topics you missed` : `these ${different} topics`} label="Practice similar questions" testid="button-practice-similar" />
         </div>
         {note && <p className="basis-full text-xs text-muted-foreground">{note}</p>}
       </div>

@@ -16,11 +16,12 @@ import {
 } from "@workspace/api-client-react";
 import { PageHeader } from "@/components/shell";
 import { Btn, Empty, ErrorRow, Meter, NativeSelect, Panel, pct } from "@/components/kit";
-import { AttemptList, MatchReview, TAGS } from "@/components/question-review";
+import { AttemptList, isMiss, MatchReview, MoreQuestions, TAGS } from "@/components/question-review";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePlayer } from "@/lib/player";
 import { usePractice } from "@/lib/practice";
-import { outOf } from "@/lib/result";
+import { historyTitle, outOf } from "@/lib/result";
+import { liveTopics } from "@/lib/topics";
 import { MODE_LABEL } from "@/lib/match-config";
 import { cn } from "@/lib/utils";
 
@@ -94,7 +95,6 @@ function Stat({ label, value, sub, onOpen }: { label: string; value: string; sub
 /* ---------------------------- What to study next --------------------------- */
 
 function Advice({ t, onOpen }: { t: TopicProgress; onOpen: Open }) {
-  const { similar, pending } = usePractice();
   const misses = t.tried - t.right, answered = t.right + t.wrong;
   return (
     <li className="p-4 border-b last:border-b-0 grid gap-3" data-testid={`advice-${t.topic}`}>
@@ -106,12 +106,12 @@ function Advice({ t, onOpen }: { t: TopicProgress; onOpen: Open }) {
           {answered > 0 && ` You answered ${answered} of them, ${t.wrong} incorrectly.`}
           {t.early > 0 && ` On ${t.early} of those ${t.early === 1 ? "you" : "answers you"} buzzed before the question was finished.`}
           {t.noBuzz > 0 && ` ${t.noBuzz} ended with no buzz.`}
-          {" "}Read {misses === 1 ? "the explanation" : `the ${misses} explanations`}, then try 5 new questions.
+          {" "}Read {misses === 1 ? "the explanation" : `the ${misses} explanations`} first, then practice this topic again.
         </p>
       </div>
       <div className="flex flex-wrap gap-2">
         <Btn data-testid="button-read-misses" onClick={() => onOpen({ topic: t.topic, result: "firstnotright" })}>{t.noBuzz === 0 ? `Read the ${misses} incorrect` : t.wrong === 0 ? `Read the ${misses} with no buzz` : `Read the ${misses} incorrect or no buzz`}</Btn>
-        <Btn variant="line" disabled={pending} data-testid="button-new-on-topic" onClick={() => void similar([t.topic])}>Try 5 new questions</Btn>
+        <MoreQuestions topics={[t.topic]} name={t.topic} label="Try 5 new questions" testid="button-new-on-topic" />
       </div>
     </li>
   );
@@ -179,16 +179,18 @@ function History({ filter, setFilter }: { filter: Filter; setFilter: (f: Filter)
   const { review, pending } = usePractice();
   const set = (patch: Filter) => setFilter(Object.fromEntries(Object.entries({ ...filter, page: undefined, ...patch }).filter(([, v]) => v !== undefined && v !== "")));
   const subjects = summary.data?.subjects ?? [];
-  const topics = subjects.filter((s) => !filter.subject || s.name === filter.subject).flatMap((s) => s.topics.map((t) => t.name));
+  const topicsIn = (f: Filter) => liveTopics(subjects.filter((s) => !f.subject || s.name === f.subject).flatMap((s) => s.topics), f.set ? [f.set] : [], "both").map((t) => t.name);
+  const topics = topicsIn(filter);
+  if (filter.topic && !topics.includes(filter.topic)) topics.unshift(filter.topic);
   const pages = q.data ? Math.max(1, Math.ceil(q.data.total / q.data.pageSize)) : 1, page = filter.page ?? 1;
   const some = Object.keys(filter).some((k) => k !== "page");
-  const again = (q.data?.items ?? []).filter((a) => (a.result === "missed" || a.result === "nobuzz") && a.scorable);
+  const again = (q.data?.items ?? []).filter((a) => isMiss(a) && a.scorable);
   return (
     <section className="border bg-card" data-testid="panel-history">
       <div className="px-4 py-3 border-b grid gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <h2 className="font-display text-lg font-semibold flex-1">
-            Question history {q.data && <span className="text-sm font-normal text-muted-foreground" data-testid="text-history-total">{plural(q.data.total, "question")}</span>}
+            Question history {q.data && <span className="text-sm font-normal text-muted-foreground" data-testid="text-history-total">{historyTitle(q.data)}</span>}
           </h2>
           {some && (
             <Btn variant="ghost" className="h-8 px-2" data-testid="button-clear-filters" onClick={() => setFilter({})}>
@@ -205,7 +207,10 @@ function History({ filter, setFilter }: { filter: Filter; setFilter: (f: Filter)
             <option value="">All topics</option>
             {topics.map((t) => <option key={t}>{t}</option>)}
           </NativeSelect>
-          <NativeSelect aria-label="Set" data-testid="history-set" value={filter.set ?? ""} onChange={(e) => set({ set: e.target.value ? Number(e.target.value) : undefined })}>
+          <NativeSelect aria-label="Set" data-testid="history-set" value={filter.set ?? ""} onChange={(e) => {
+            const next = e.target.value ? Number(e.target.value) : undefined;
+            set({ set: next, ...(filter.topic && !topicsIn({ ...filter, set: next }).includes(filter.topic) && { topic: undefined }) });
+          }}>
             <option value="">All sets</option>
             {(summary.data?.sets ?? []).map((s) => <option key={s} value={s}>Set {s}</option>)}
           </NativeSelect>
@@ -335,7 +340,7 @@ export default function ProgressPage() {
             <Stat label="No buzz" value={`${s.firstChances.noBuzz}`} sub="first chances where time ran out" onOpen={() => open({ result: "firstnobuzz" })} />
             <Stat label="Right after review" value={`${s.recovered}`} sub="incorrect or no buzz the first time, correct later" onOpen={() => open({ result: "recovered" })} />
             <Stat label="Still to review" value={`${s.missedCount}`} sub="incorrect or no buzz last time" onOpen={() => open({ result: "toreview" })} />
-            <Stat label="All no buzzes" value={`${s.noBuzz}`} sub="repeats and team timeouts included" onOpen={() => open({ result: "nobuzz" })} />
+            <Stat label="All no buzzes" value={`${s.noBuzz}`} sub="repeats included" onOpen={() => open({ result: "nobuzz" })} />
             <Stat label="Toss-ups" value={pct(s.tossup.correct, s.tossup.attempts)} sub={`${s.tossup.correct} of ${s.tossup.attempts}, repeats included`} onOpen={() => open({ kind: "tossup", result: "answered" })} />
             <Stat label="Bonuses" value={pct(s.bonus.correct, s.bonus.attempts)} sub={`${s.bonus.correct} of ${s.bonus.attempts}, repeats included`} onOpen={() => open({ kind: "bonus", result: "answered" })} />
             <Stat label="Early buzzes" value={pct(s.interrupts.correct, s.interrupts.attempts)} sub={`${s.interrupts.correct} of ${s.interrupts.attempts} correct, repeats included`} onOpen={() => open({ result: "interrupts" })} />

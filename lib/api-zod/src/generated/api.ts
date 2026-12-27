@@ -31,16 +31,28 @@ export const GetBankSummaryResponse = zod.object({
   "count": zod.int(),
   "subtopics": zod.array(zod.object({
   "name": zod.string(),
-  "count": zod.int()
-}))
+  "count": zod.int(),
+  "tossups": zod.record(zod.string(), zod.int()).describe('Questions that can be asked, by set number'),
+  "bonuses": zod.record(zod.string(), zod.int()).describe('Questions that can be asked, by set number'),
+  "official": zod.record(zod.string(), zod.int()).describe('Toss-ups allowed in full matches, by set number')
+})),
+  "tossups": zod.record(zod.string(), zod.int()).describe('Questions that can be asked, by set number'),
+  "bonuses": zod.record(zod.string(), zod.int()).describe('Questions that can be asked, by set number'),
+  "official": zod.record(zod.string(), zod.int()).describe('Toss-ups allowed in full matches, by set number')
 })),
   "alsoTopics": zod.array(zod.object({
   "name": zod.string(),
   "count": zod.int(),
   "subtopics": zod.array(zod.object({
   "name": zod.string(),
-  "count": zod.int()
-}))
+  "count": zod.int(),
+  "tossups": zod.record(zod.string(), zod.int()).describe('Questions that can be asked, by set number'),
+  "bonuses": zod.record(zod.string(), zod.int()).describe('Questions that can be asked, by set number'),
+  "official": zod.record(zod.string(), zod.int()).describe('Toss-ups allowed in full matches, by set number')
+})),
+  "tossups": zod.record(zod.string(), zod.int()).describe('Questions that can be asked, by set number'),
+  "bonuses": zod.record(zod.string(), zod.int()).describe('Questions that can be asked, by set number'),
+  "official": zod.record(zod.string(), zod.int()).describe('Toss-ups allowed in full matches, by set number')
 }))
 })),
   "sets": zod.array(zod.int()),
@@ -526,7 +538,7 @@ export const CreateMatchBody = zod.object({
   "sets": zod.array(zod.int()).optional(),
   "rounds": zod.array(zod.int()).optional(),
   "formats": zod.array(zod.enum(['mc', 'short'])).optional(),
-  "status": zod.enum(['any', 'unseen', 'missed', 'unanswered']).optional(),
+  "status": zod.enum(['any', 'unseen', 'heard', 'missed', 'unanswered']).optional(),
   "questionCount": zod.int().min(createMatchBodyConfigQuestionCountMin).max(createMatchBodyConfigQuestionCountMax).optional(),
   "presentation": zod.enum(['voice', 'text', 'both']),
   "answerMethod": zod.enum(['typed', 'spoken', 'judge']),
@@ -570,7 +582,7 @@ export const CreateMatchResponse = zod.object({
   "sets": zod.array(zod.int()).optional(),
   "rounds": zod.array(zod.int()).optional(),
   "formats": zod.array(zod.enum(['mc', 'short'])).optional(),
-  "status": zod.enum(['any', 'unseen', 'missed', 'unanswered']).optional(),
+  "status": zod.enum(['any', 'unseen', 'heard', 'missed', 'unanswered']).optional(),
   "questionCount": zod.int().min(createMatchResponseConfigQuestionCountMin).max(createMatchResponseConfigQuestionCountMax).optional(),
   "presentation": zod.enum(['voice', 'text', 'both']),
   "answerMethod": zod.enum(['typed', 'spoken', 'judge']),
@@ -713,7 +725,7 @@ export const GetMatchResponse = zod.object({
   "sets": zod.array(zod.int()).optional(),
   "rounds": zod.array(zod.int()).optional(),
   "formats": zod.array(zod.enum(['mc', 'short'])).optional(),
-  "status": zod.enum(['any', 'unseen', 'missed', 'unanswered']).optional(),
+  "status": zod.enum(['any', 'unseen', 'heard', 'missed', 'unanswered']).optional(),
   "questionCount": zod.int().min(getMatchResponseConfigQuestionCountMin).max(getMatchResponseConfigQuestionCountMax).optional(),
   "presentation": zod.enum(['voice', 'text', 'both']),
   "answerMethod": zod.enum(['typed', 'spoken', 'judge']),
@@ -868,7 +880,7 @@ export const MatchActionResponse = zod.object({
   "sets": zod.array(zod.int()).optional(),
   "rounds": zod.array(zod.int()).optional(),
   "formats": zod.array(zod.enum(['mc', 'short'])).optional(),
-  "status": zod.enum(['any', 'unseen', 'missed', 'unanswered']).optional(),
+  "status": zod.enum(['any', 'unseen', 'heard', 'missed', 'unanswered']).optional(),
   "questionCount": zod.int().min(matchActionResponseConfigQuestionCountMin).max(matchActionResponseConfigQuestionCountMax).optional(),
   "presentation": zod.enum(['voice', 'text', 'both']),
   "answerMethod": zod.enum(['typed', 'spoken', 'judge']),
@@ -1108,7 +1120,7 @@ export const CreateRoomResponse = zod.object({
   "sets": zod.array(zod.int()).optional(),
   "rounds": zod.array(zod.int()).optional(),
   "formats": zod.array(zod.enum(['mc', 'short'])).optional(),
-  "status": zod.enum(['any', 'unseen', 'missed', 'unanswered']).optional(),
+  "status": zod.enum(['any', 'unseen', 'heard', 'missed', 'unanswered']).optional(),
   "questionCount": zod.int().min(createRoomResponseMatchOneConfigQuestionCountMin).max(createRoomResponseMatchOneConfigQuestionCountMax).optional(),
   "presentation": zod.enum(['voice', 'text', 'both']),
   "answerMethod": zod.enum(['typed', 'spoken', 'judge']),
@@ -1331,7 +1343,7 @@ export const JoinRoomResponse = zod.object({
   "sets": zod.array(zod.int()).optional(),
   "rounds": zod.array(zod.int()).optional(),
   "formats": zod.array(zod.enum(['mc', 'short'])).optional(),
-  "status": zod.enum(['any', 'unseen', 'missed', 'unanswered']).optional(),
+  "status": zod.enum(['any', 'unseen', 'heard', 'missed', 'unanswered']).optional(),
   "questionCount": zod.int().min(joinRoomResponseMatchOneConfigQuestionCountMin).max(joinRoomResponseMatchOneConfigQuestionCountMax).optional(),
   "presentation": zod.enum(['voice', 'text', 'both']),
   "answerMethod": zod.enum(['typed', 'spoken', 'judge']),
@@ -1587,7 +1599,7 @@ export const RoomActionResponse = zod.object({
   "sets": zod.array(zod.int()).optional(),
   "rounds": zod.array(zod.int()).optional(),
   "formats": zod.array(zod.enum(['mc', 'short'])).optional(),
-  "status": zod.enum(['any', 'unseen', 'missed', 'unanswered']).optional(),
+  "status": zod.enum(['any', 'unseen', 'heard', 'missed', 'unanswered']).optional(),
   "questionCount": zod.int().min(roomActionResponseMatchOneConfigQuestionCountMin).max(roomActionResponseMatchOneConfigQuestionCountMax).optional(),
   "presentation": zod.enum(['voice', 'text', 'both']),
   "answerMethod": zod.enum(['typed', 'spoken', 'judge']),
@@ -1810,7 +1822,7 @@ export const SyncRoomResponse = zod.object({
   "sets": zod.array(zod.int()).optional(),
   "rounds": zod.array(zod.int()).optional(),
   "formats": zod.array(zod.enum(['mc', 'short'])).optional(),
-  "status": zod.enum(['any', 'unseen', 'missed', 'unanswered']).optional(),
+  "status": zod.enum(['any', 'unseen', 'heard', 'missed', 'unanswered']).optional(),
   "questionCount": zod.int().min(syncRoomResponseMatchOneConfigQuestionCountMin).max(syncRoomResponseMatchOneConfigQuestionCountMax).optional(),
   "presentation": zod.enum(['voice', 'text', 'both']),
   "answerMethod": zod.enum(['typed', 'spoken', 'judge']),
@@ -1983,7 +1995,7 @@ export const PreviewMatchBody = zod.object({
   "sets": zod.array(zod.int()).optional(),
   "rounds": zod.array(zod.int()).optional(),
   "formats": zod.array(zod.enum(['mc', 'short'])).optional(),
-  "status": zod.enum(['any', 'unseen', 'missed', 'unanswered']).optional(),
+  "status": zod.enum(['any', 'unseen', 'heard', 'missed', 'unanswered']).optional(),
   "questionCount": zod.int().min(previewMatchBodyConfigQuestionCountMin).max(previewMatchBodyConfigQuestionCountMax).optional(),
   "presentation": zod.enum(['voice', 'text', 'both']),
   "answerMethod": zod.enum(['typed', 'spoken', 'judge']),
@@ -2020,7 +2032,8 @@ export const PreviewMatchResponse = zod.object({
   "onSubtopic": zod.int(),
   "onTopic": zod.int(),
   "heard": zod.int()
-}),zod.null()])
+}),zod.null()]),
+  "heard": zod.int().describe('How many of the available questions the player has heard before')
 })
 
 
@@ -2068,8 +2081,10 @@ export const ListAttemptsResponse = zod.object({
   "tag": zod.union([zod.literal('unknown'),zod.literal('slip'),zod.literal('early'),zod.literal('misheard'),zod.literal(null)]).nullable(),
   "own": zod.boolean(),
   "firstAnswer": zod.boolean(),
-  "heardBefore": zod.boolean()
-}))
+  "heardBefore": zod.boolean(),
+  "printedCategory": zod.string().describe('The official category on the question sheet')
+})),
+  "different": zod.int().describe('Different questions among all the attempts found')
 })
 
 

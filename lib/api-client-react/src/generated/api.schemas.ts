@@ -18,10 +18,57 @@ export interface CountItem {
   count: number;
 }
 
+/**
+ * Questions that can be asked, by set number
+ */
+export type TopicInfoTossups = {[key: string]: number};
+
+/**
+ * Questions that can be asked, by set number
+ */
+export type TopicInfoBonuses = {[key: string]: number};
+
+/**
+ * Toss-ups allowed in full matches, by set number
+ */
+export type TopicInfoOfficial = {[key: string]: number};
+
+/**
+ * Questions that can be asked, by set number
+ */
+export type SubtopicInfoTossups = {[key: string]: number};
+
+/**
+ * Questions that can be asked, by set number
+ */
+export type SubtopicInfoBonuses = {[key: string]: number};
+
+/**
+ * Toss-ups allowed in full matches, by set number
+ */
+export type SubtopicInfoOfficial = {[key: string]: number};
+
+export interface SubtopicInfo {
+  name: string;
+  count: number;
+  /** Questions that can be asked, by set number */
+  tossups: SubtopicInfoTossups;
+  /** Questions that can be asked, by set number */
+  bonuses: SubtopicInfoBonuses;
+  /** Toss-ups allowed in full matches, by set number */
+  official: SubtopicInfoOfficial;
+}
+
 export interface TopicInfo {
   name: string;
   count: number;
-  subtopics: CountItem[];
+  subtopics: SubtopicInfo[];
+  /** Questions that can be asked, by set number */
+  tossups: TopicInfoTossups;
+  /** Questions that can be asked, by set number */
+  bonuses: TopicInfoBonuses;
+  /** Toss-ups allowed in full matches, by set number */
+  official: TopicInfoOfficial;
 }
 
 export interface SubjectInfo {
@@ -294,6 +341,7 @@ export type MatchConfigStatus = typeof MatchConfigStatus[keyof typeof MatchConfi
 export const MatchConfigStatus = {
   any: 'any',
   unseen: 'unseen',
+  heard: 'heard',
   missed: 'missed',
   unanswered: 'unanswered',
 } as const;
@@ -1105,6 +1153,8 @@ export interface Attempt {
   own: boolean;
   firstAnswer: boolean;
   heardBefore: boolean;
+  /** The official category on the question sheet */
+  printedCategory: string;
 }
 
 export interface AttemptPage {
@@ -1112,6 +1162,8 @@ export interface AttemptPage {
   page: number;
   pageSize: number;
   items: Attempt[];
+  /** Different questions among all the attempts found */
+  different: number;
 }
 
 /**
@@ -1152,6 +1204,8 @@ export interface MatchPreview {
   selected: number;
   subjects: CountItem[];
   similar: SimilarPlan | null;
+  /** How many of the available questions the player has heard before */
+  heard: number;
 }
 
 export type ListQuestionsParams = {

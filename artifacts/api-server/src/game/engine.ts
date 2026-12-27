@@ -1,4 +1,4 @@
-import { byId } from "./bank";
+import { announcedSubject, byId } from "./bank";
 import { acceptedAnswers, evaluate } from "./answers";
 import { keyText } from "./attempts";
 import { isOfficial } from "./select";
@@ -42,6 +42,8 @@ function say(s: MatchState, text: string, now: number) {
   if (s.log.length > 300) s.log.shift();
 }
 
+/** Alone there is no penalty to announce, but the player should still hear that the buzz was early. */
+export const EARLY_BUZZ = "Early buzz.";
 const RATES = { rookie: { know: 0.35, interrupt: 0.1 }, varsity: { know: 0.55, interrupt: 0.2 }, champion: { know: 0.75, interrupt: 0.3 } };
 
 /** Computer players decide from chance and difficulty only; never from the answer key or unread text. */
@@ -69,7 +71,7 @@ export function loadQuestion(s: MatchState, kind: "tossup" | "bonus", now: numbe
   planBots(s, random);
   const q = currentQuestion(s)!;
   const n = s.tiebreakStart !== null ? `Tiebreaker ${s.index - s.tiebreakStart + 1}` : `${kind === "tossup" ? "Toss-up" : "Bonus"} ${s.index + 1}`;
-  say(s, `${n}. ${q.subject}. ${q.format === "mc" ? "Multiple choice" : "Short answer"}.`, now);
+  say(s, `${n}. ${announcedSubject(q)}. ${q.format === "mc" ? "Multiple choice" : "Short answer"}.`, now);
 }
 
 function record(s: MatchState, q: Question, now: number, e: Partial<GameEvent> & { before: Record<Team, number> }) {
@@ -127,7 +129,7 @@ function rule(s: MatchState, correct: boolean, given: string | null, now: number
   s.locked.push(team);
   record(s, q, now, { ...base, penaltyTo: penalty });
   const what = blurt ? "Blurt." : "Incorrect.";
-  const message = penalty ? `${what} Interrupt. Four points to ${s.teamNames[penalty]}.` : what;
+  const message = penalty ? `${what} Interrupt. Four points to ${s.teamNames[penalty]}.` : interrupted && !blurt && unopposed(s) ? `${EARLY_BUZZ} ${what}` : what;
   s.recognized = null; s.buzz = null; s.pending = null;
   if (eligibleTeams(s).length) {
     s.phase = "tossup";

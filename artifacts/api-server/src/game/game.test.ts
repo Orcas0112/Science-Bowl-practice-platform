@@ -8,8 +8,8 @@ import assert from "node:assert/strict";
 import { byId, inSubject, questions, SUBJECTS } from "./bank";
 import { evaluate } from "./answers";
 import { apply, loadQuestion, RuleError, type Action } from "./engine";
-import { attempts, history, topicProgress } from "./attempts";
-import { stats } from "./stats";
+import { attempts, history, repeated, topicProgress } from "./attempts";
+import { momentsFor, stats } from "./stats";
 import { buildQueue, candidates, rng, seenIn, similarPlan } from "./select";
 import { view } from "./view";
 import { perspective } from "./perspective";
@@ -765,17 +765,31 @@ test("someone else's answer is neither a miss, a no buzz nor a chance, and being
   assert.deepEqual([r.firstChances.right, r.firstChances.tried, r.recovered, r.noBuzz], [1, 1, 0, 0]);
 });
 
-test("time running out is a player's own no buzz only when they had no teammates", () => {
+test("time running out is a player's own no buzz unless another person was on their team", () => {
   const bots = match();
   bots.seats[1]!.type = "computer";
   act(bots, ...read, { type: "timeout" });
   assert.deepEqual(attempts([bots]).map((a) => [a.result, a.first]), [["nobuzz", true]]);
-  const team = match();
-  team.seats.push({ code: "A-1", team: "A", type: "computer", name: "Bot" });
-  act(team, ...read, { type: "timeout" });
-  assert.deepEqual(attempts([team]).map((a) => [a.result, a.own, a.first]), [["nobuzz", false, false]]);
-  assert.equal(stats([team]).topics[0]!.tried, 0);
-  assert.equal(stats([team]).noBuzz, 1);
+  const withMates = (...types: ("human" | "computer")[]) => {
+    const s = match();
+    types.forEach((type, i) => s.seats.push({ code: `A-${i + 1}`, team: "A", type, name: `Mate ${i}` }));
+    act(s, ...read, { type: "timeout" });
+    return s;
+  };
+  const alone = stats([withMates("computer", "computer")]);
+  assert.deepEqual([alone.missedCount, alone.noBuzz, alone.firstChances.noBuzz, alone.topics[0]!.toReview], [1, 1, 1, 1], "bots decide nothing for the player");
+  for (const team of [withMates("human"), withMates("computer", "human")]) {
+    assert.deepEqual(attempts([team]).map((a) => [a.result, a.own, a.first]), [["nobuzz", false, false]]);
+    const r = stats([team]);
+    assert.deepEqual([r.missedCount, r.noBuzz, r.firstChances.tried, r.topics.length], [0, 0, 0, 0]);
+    for (const f of [{ result: "toreview" }, { result: "nobuzz" }, { result: "firstnotright" }, { tag: "none" }] as const) assert.equal(count([team], f), 0, JSON.stringify(f));
+    assert.equal(count([team], {}), 1, "the team's timeout stays in the full history");
+    assert.equal(history([team], {}, { [`${team.id.slice(0, 8)}-0`]: "unknown" }).items[0]!.tag, null, "a reason saved under the old rule is not shown");
+  }
+  // A person on the other side is not a teammate, also when the match is seen from there.
+  assert.equal(attempts([perspective(match2(), { x: "A-C", y: "B-C" }, "y").state])[0]!.own, true);
+  // The team's silence later does not clear a miss that is the player's own.
+  assert.equal(stats([solo(tossup, "wrong"), withMates("human")]).missedCount, 1);
 });
 
 test("a first answer after a silent first chance is told apart, and a recovered question counts once", () => {
@@ -901,7 +915,7 @@ test("practice alone gives no points to an absent team and ends in questions, no
   const s = match("custom");
   s.seats = s.seats.filter((x) => x.team === "A");
   act(s, { type: "start_reading" }, buzz("A-C"), answer(wrong));
-  assert.deepEqual([s.phase, s.scores, s.lastResult!.message, s.lastResult!.points, s.events[0]!.penaltyTo], ["result", { A: 0, B: 0 }, "Incorrect.", 0, null]);
+  assert.deepEqual([s.phase, s.scores, s.lastResult!.message, s.lastResult!.points, s.events[0]!.penaltyTo], ["result", { A: 0, B: 0 }, "Early buzz. Incorrect.", 0, null]);
   assert.deepEqual(view(s).tally, { team: false, right: 0, done: 1 });
   apply(s, { type: "end" }, 2000, rng("x"));
   assert.equal(s.announcement, "0 of 1 correct.");
@@ -958,4 +972,84 @@ test("time running out after a wrong answer is not called no buzz", () => {
   act(s, ...read, buzz("A-C"), answer("__incorrect__"), { type: "timeout" });
   assert.deepEqual([s.lastResult!.seat, view(s).lastResult!.tried], [null, true]);
   assert.equal(view(solo(tossup, "silent")).lastResult!.tried, false);
+});
+
+/** Two people, one a side, and nobody buzzed. */
+function match2() {
+  const s = match();
+  act(s, ...read, { type: "timeout" });
+  return s;
+}
+
+test("a question printed as Energy is announced as Energy and keeps its learning subject in review", () => {
+  const q = questions.find((x) => x.kind === "tossup" && x.printedCategory === "Energy" && x.subject === "Physics")!;
+  const s = match("custom");
+  s.queue = [[q.id, null]];
+  loadQuestion(s, "tossup", 0, rng("x"));
+  assert.match(s.announcement, /^Toss-up 1\. Energy\. /);
+  assert.equal(view(s).question!.subject, "Energy");
+  act(s, ...read, { type: "timeout" });
+  const item = history([s], {}).items[0]!;
+  assert.deepEqual([item.subject, item.printedCategory], ["Physics", "Energy"]);
+  // Any other printed category leaves the learning subject to be said.
+  const other = questions.find((x) => x.kind === "tossup" && x.printedCategory !== "Energy" && x.subject === "Mathematics")!;
+  s.queue = [[other.id, null]];
+  loadQuestion(s, "tossup", 0, rng("x"));
+  assert.equal(view(s).question!.subject, "Mathematics");
+});
+
+test("new questions and heard ones are never mixed, toss-ups and bonuses alike", () => {
+  const pairs = questions.filter((q) => q.kind === "tossup" && q.topic === "Mechanics" && !q.skipScoring && q.pairId && byId.get(q.pairId)!.topic === "Mechanics" && !byId.get(q.pairId)!.skipScoring);
+  const pool = questions.filter((q) => q.kind === "tossup" && q.topic === "Mechanics" && !q.skipScoring);
+  // All heard but three; and half of the bonuses.
+  const fresh = pairs.slice(0, 3), seen = new Set([...pool.filter((q) => !fresh.includes(q)).map((q) => q.id), fresh[0]!.pairId!, ...pairs.slice(3, 5).map((q) => q.pairId!)]);
+  assert.ok(pairs.length > 5, "some heard toss-ups have a bonus that is still new");
+  const ask = (status: MatchConfig["status"]) => buildQueue({ ...config, mode: "custom", topics: ["Mechanics"], status }, { ...none(), seen }, "x", 100);
+  const fresh3 = ask("unseen"), heard = ask("heard");
+  assert.deepEqual(fresh3.map(([t]) => t).sort(), fresh.map((q) => q.id).sort(), "three left means three, not five");
+  assert.ok(fresh3.flat().every((id) => !id || !seen.has(id)));
+  assert.equal(fresh3.filter(([, b]) => b).length, 2);
+  assert.ok(heard.length > 5 && heard.some(([, b]) => b) && heard.flat().every((id) => !id || seen.has(id)));
+});
+
+test("an early interrupt is a moment only the first time a question is heard", () => {
+  const early = (id: string, at: number) => {
+    const s = match("custom");
+    Object.assign(s, { id, createdAt: new Date(at).toISOString() });
+    for (const a of [{ type: "start_reading" }, { type: "buzz", seat: "A-C", readFraction: 0.1 }, answer(letter), { type: "end" }] as Action[]) apply(s, a, at, rng("y"));
+    assert.ok(s.events[0]!.fraction! <= 0.3 && s.events[0]!.correct, "a real early interrupt");
+    return s;
+  };
+  const one = early("one", 1_000_000), two = early("two", 2_000_000);
+  const titles = (s: MatchState, all: MatchState[]) => momentsFor(s, repeated(attempts(all))).filter((m) => m.title === "Early interrupt").length;
+  assert.deepEqual([titles(one, [one, two]), titles(two, [one, two]), titles(two, [two])], [1, 0, 1]);
+  assert.equal(stats([one, two]).moments.filter((m) => m.title === "Early interrupt").length, 1);
+  // Read again after the other side's early miss.
+  const again = match();
+  act(again, { type: "start_reading" }, buzz("B-C"), answer(wrong), { type: "buzz", seat: "A-C", readFraction: 0.1 }, answer(letter));
+  assert.ok(again.events[1]!.correct && again.events[1]!.interrupted && again.events[1]!.fraction! <= 0.3);
+  assert.equal(titles(again, [again]), 0);
+  // Heard before, without an answer.
+  const left = match("custom");
+  apply(left, { type: "start_reading" }, 500_000, rng("y"));
+  assert.equal(titles(one, [left, one]), 0);
+});
+
+test("only a wrong early buzz alone is called early", () => {
+  const alone = (...steps: Action[]) => {
+    const s = match("custom");
+    s.seats = s.seats.filter((x) => x.team === "A");
+    act(s, ...steps);
+    return s.lastResult!.message;
+  };
+  assert.equal(alone({ type: "start_reading" }, buzz("A-C"), answer(wrong)), "Early buzz. Incorrect.");
+  assert.equal(alone(...read, buzz("A-C"), answer(wrong)), "Incorrect.");
+  assert.equal(alone({ type: "start_reading" }, buzz("A-C"), answer(letter)), "Correct.");
+});
+
+test("the history counts attempts and the different questions among them, over all pages", () => {
+  const h = history([solo(tossup, "wrong"), solo(tossup, "wrong"), solo(crossed, "right"), solo(tossup, "right")], {});
+  assert.deepEqual([h.total, h.different], [4, 2]);
+  const many = history(Array.from({ length: 30 }, () => solo(tossup, "right")), { page: 2 });
+  assert.deepEqual([many.items.length, many.total, many.different], [5, 30, 1]);
 });

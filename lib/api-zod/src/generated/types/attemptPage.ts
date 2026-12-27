@@ -12,4 +12,6 @@ export interface AttemptPage {
   page: number;
   pageSize: number;
   items: Attempt[];
+  /** Different questions among all the attempts found */
+  different: number;
 }
