@@ -6,7 +6,8 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import assert from "node:assert/strict";
 import { byId, inSubject, questions, SUBJECTS } from "./bank";
-import { evaluate, orderMatters, type Verdict } from "./answers";
+import { acceptedAnswers, evaluate, orderMatters, type Verdict } from "./answers";
+import { FULL_ANSWERS } from "./key-answers";
 import { apply, loadQuestion, RuleError, type Action } from "./engine";
 import { attempts, history, repeated, topicProgress } from "./attempts";
 import { momentsFor, stats } from "./stats";
@@ -1342,6 +1343,52 @@ test("item numbers count in any common form, and only when the question numbers 
   for (const a of ["1-3-2", "1 > 3 > 2", "1, 3, 2"]) assert.notEqual(evaluate(whole, a), "correct", a);
   check("S13-R16-TU09", "correct", ["2, 3, and 5", "5, 3, 2"]);
   for (const a of ["235", "2-3-5", "2 > 3 > 5"]) assert.notEqual(evaluate(byId.get("S13-R16-TU09")!, a), "correct", a);
+});
+
+const gives = (rows: [string, string, string][]) => { for (const [id, given, want] of rows) assert.equal(evaluate(byId.get(id)!, given), want, `${id}: ${given}`); };
+
+test("each accepted answer in the key counts on its own, and remarks for the judge are not part of the answer", () => {
+  gives([
+    ["S13-R02-B08", "citric acid cycle", "correct"], ["S13-R02-B08", "tricarboxylic acid cycle", "correct"],
+    ["S12-R05-TU12", "NOx", "correct"], ["S12-R05-TU12", "NO and NO2", "correct"],
+    ["S12-R11-TU12", "Doppler", "correct"], ["S12-R11-TU12", "Doppler effect", "correct"],
+    ["S11-R16-TU09", "3 and 7", "correct"], ["S11-R16-TU09", "3, 7", "correct"],
+    ["S11-R03-B14", "-8 and 15", "correct"], ["S11-R13-TU21", "x + 8", "correct"], ["S14-R16-B11", "10269", "correct"],
+    ["S13-R08-B06", "Mars and Venus", "correct"], ["S14-R10-TU12", "H2O and CO2", "correct"],
+    ["S16-R09-TU15", "Eukarya", "correct"], ["S14-R05-TU11", "(-12, 0)", "correct"], ["S12-R15-TU21", "10,000 to 1", "correct"],
+  ]);
+  gives([["S13-R09-TU19", "x = -6 and y = 0", "correct"], ["S13-R09-TU19", "-6", "correct"]]);
+  // No accepted answer gets lost: every one that stands between semicolons counts, in every key
+  let checked = 0;
+  for (const q of questions.filter((q) => q.format !== "mc" && !q.skipScoring && !q.validatedAnswer)) {
+    for (const [, body] of q.answer.matchAll(/\((?:also )?accept: ((?:[^()]|\([^()]*\))*)\)/g))
+      for (const one of body!.split(/;\s*do not accept/)[0]!.split(/;\s*/).filter((x) => !/,|\bor\b|\bfor\b/.test(x))) { checked++; assert.equal(evaluate(q, one), "correct", `${q.id}: ${one}`); }
+  }
+  assert.ok(checked > 200, String(checked));
+  // Every scored question accepts its own printed key, with and without the remarks
+  for (const q of questions.filter((q) => q.format !== "mc" && !q.skipScoring && !q.validatedAnswer)) {
+    assert.equal(evaluate(q, acceptedAnswers(q.answer).main), "correct", q.id);
+    for (const loose of ["in any order", "in either order", "in that order", "accept", "do not accept"]) assert.notEqual(evaluate(q, loose), "correct", q.id);
+  }
+});
+
+test("a part of an answer, a refused answer or the other order is never accepted by reading the key", () => {
+  const no: [string, string[]][] = [
+    ["S12-R06-B02", ["5½", "11/2", "6", "6 and 5½"]], ["S14-R03-B01", ["6½", "13/2", "6"]], ["S11-R11-B02", ["-1.75", "-1¾", "3", "-7/4 and 3"]],
+    ["S13-R01-B14", ["2.5", "2½", "28", "28 and 5/2"]], ["S12-R02-TU07", ["methane for natural gas", "petroleum", "methane"]], ["S15-R01-TU12", ["full moon", "full moon for after", "full and first quarter"]],
+    ["S14-R10-TU12", ["CO2", "water", "in any order"]], ["S12-R17-TU12", ["x = 8", "y = -3", "8"]], ["S16-R06-B02", ["x = -9"]], ["S16-R08-B17", ["x = -5 and y = 2"]],
+    ["S11-R16-TU09", ["7 and 3", "7, 3", "3", "7"]], ["S13-R17-TU15", ["9 and 3"]], ["S11-R16-B13", ["6"]], ["S11-R08-TU21", ["1 mile"]], ["S11-R10-B10", ["in that order", "zinc", "manganese oxide and zinc"]],
+    ["S11-R12-B22", ["1", "2"]], ["S11-R02-B18", ["arkose", "shale"]], ["S11-R17-B12", ["hybrid"]], ["S11-R03-B14", ["15", "-8"]],
+    ["S14-R16-TU09", ["NADP", "NADP+"]], ["S13-R11-B06", ["adrenaline", "epinephrine"]], ["S14-R02-TU19", ["watershed", "catchment"]], ["S15-R07-TU03", ["special theory of relativity"]], ["S12-R16-TU05", ["H+"]],
+  ];
+  for (const [id, list] of no) for (const given of list) for (const spoken of [false, true]) assert.notEqual(evaluate(byId.get(id)!, given, spoken), "correct", `${id}: ${given}`);
+});
+
+test("the answers written out by hand belong to keys that are in the bank", () => {
+  const keys = new Set(questions.map((q) => q.answer));
+  for (const key of Object.keys(FULL_ANSWERS)) assert.ok(keys.has(key), key);
+  // An accepted answer for one part ("... for the mean") always needs a full answer written out
+  for (const q of questions) if (/\baccept\b[^;)]*\bfor\b/i.test(q.answer)) assert.ok(FULL_ANSWERS[q.answer], q.id);
 });
 
 test("on multiple choice, a letter and words must name the same choice", () => {
