@@ -7,6 +7,7 @@ import path from "node:path";
 import assert from "node:assert/strict";
 import { byId, inSubject, questions, SUBJECTS } from "./bank";
 import { acceptedAnswers, evaluate, negativeAmount, orderMatters, otherAnswer, type Verdict } from "./answers";
+import { plainBrackets } from "./math-notation";
 import { readNumber } from "./numbers";
 import { ANY_ORDER, SET_ORDER } from "./part-answers";
 import { FULL_ANSWERS } from "./key-answers";
@@ -1429,6 +1430,41 @@ test("powers, roots and number bases count as typed on a keyboard or said aloud"
   const root = { ...byId.get("S12-R01-B11")!, answer: "√2/2" };
   assert.equal(evaluate(root, "sqrt(2)/2"), "correct");
   assert.notEqual(evaluate(root, "sqrt(2/2)"), "correct");
+});
+
+test("answers written with the symbol buttons mean what they show", () => {
+  const right: Record<string, string[]> = {
+    "S11-R05-TU07": ["x²−3x−10", "x^2-3x-10", "x**2-3x-10", "x^(2)−3x−10"], "S13-R02-B12": ["x^(4)−6x³+6x²+9x"], "S13-R03-TU01": ["4x³y^(4)"],
+    "S12-R01-B11": ["√(110)", "√110", "sqrt(110)"], "S11-R01-B19": ["5√(2)", "5×√(2)", "(5)√(2)", "5sqrt(2)"], "S11-R15-B12": ["∛(4)", "cbrt(4)"], "S11-R03-B23": ["−2+√(3)", "√(3)−2"], "S11-R09-B12": ["24√(π)"],
+    "S11-R03-TU03": ["49π", "49×π", "(49)π", "49pi"], "S13-R05-B21": ["16π²", "16π^(2)"], "S13-R17-TU06": ["10^(−16)", "10^-16"], "S13-R08-B11": ["7.5×10^(−14)"], "S11-R07-B19": ["2×3×7²"],
+    "S11-R03-B03": ["(3)/(10)", "3÷10", "3/10"], "S11-R04-B18": ["−(7)/(9)", "(−7)/(9)", "−(7/9)"], "S11-R12-TU18": ["(1)/(x)", "1÷x"], "S16-R09-B05": ["(v)/(4)", "v÷4"], "S11-R02-B04": ["((2)/(3), (−26)/(3))", "((2)/(3), −8 (2)/(3))"],
+    "S14-R12-TU12": ["sp²", "sp^(2)"], "S16-R06-B17": ["1s^(2)2s^(2)2p^(1)", "1s²2s²2p^(1)", "1s^(2) 2s^(2) 2p^(1)", "1s² 2s² 2p^(1)", "1s^2 2s^2 2p^(1)", "1s^2 2s^2 2p^1", "1s^22s^22p^1"], "S12-R11-B01": ["Fe³⁺", "Fe^(3+)"], "S11-R08-B11": ["CO2"], "S12-R05-TU21": ["−8, ±1"], "S11-R05-B16": ["−64", "(−64)"], "S11-R11-TU16": ["(8, −3)"],
+  };
+  for (const [id, all] of Object.entries(right)) for (const given of all) assert.equal(evaluate(byId.get(id)!, given), "correct", `${id}: ${given}`);
+  const wrong: Record<string, string[]> = {
+    "S11-R05-TU07": ["x²−3x+10", "x³−3x−10", "(x−3)²−10", "x²−3x"], "S12-R01-B11": ["√(11)", "∛(110)", "√(110)+1", "√()", "110"], "S11-R01-B19": ["√(5)2", "2√(5)", "√(5×2)", "2(5)√(2)", "5+√(2)", "−5√(2)"],
+    "S11-R15-B12": ["√(4)", "3√(4)", "4³"], "S11-R03-B23": ["2+√(3)", "−2−√(3)", "√(3−2)", "−2±√(3)"], "S11-R16-TU18": ["4±√(10)", "√(4+10)"], "S11-R09-B12": ["√(24π)", "24π"],
+    "S11-R03-TU03": ["49π²", "49", "π", "4(9)π", "−49π"], "S13-R05-B21": ["(16π)²", "16π³"], "S13-R17-TU06": ["10^(16)", "−10^(16)", "(−10)^(16)"], "S13-R08-B11": ["7.5×10^(14)", "7.5÷10^(−14)"],
+    "S11-R03-B03": ["(10)/(3)", "(3)(10)", "2 (3)/(10)", "2(3)/(10)", "−(3)/(10)", "(3)/()"], "S11-R04-B18": ["(7)/(9)", "−(9)/(7)", "(−7)/(−9)", "3−(7)/(9)"], "S11-R12-TU18": ["(x)/(1)", "(1)/(x²)", "−(1)/(x)"], "S16-R09-B05": ["(4)/(v)", "(v)/(2)"],
+    "S14-R12-TU12": ["sp³", "sp^(3)"], "S16-R06-B17": ["1s^(2)2s^(2)2p^(2)", "1s^(2)2s^(1)2p^(2)", "1s^(2) 2s^(2) 2p^(2)", "1s^(2) 2s^(1) 2p^(2)", "1s^(2) 2s^(2)", "1s^(2) 2s^(2) 3p^(1)", "1s^(2) 2s^(2) 2p^(11)"], "S12-R11-B01": ["Fe^(2+)", "Fe^(3−)"], "S11-R08-B11": ["CO²", "CO^(2)"], "S11-R05-B16": ["64", "±64"], "S11-R11-TU16": ["(−3, 8)", "(8, 3)"],
+  };
+  for (const [id, all] of Object.entries(wrong)) for (const given of all) assert.notEqual(evaluate(byId.get(id)!, given), "correct", `${id}: ${given}`);
+  assert.equal(evaluate(byId.get("S11-R03-B03")!, "(3)/(10)", true), "correct", "typed while the spoken way is on");
+  const half = byId.get("S11-R13-TU14")!;
+  for (const given of ["(1)/(2)", "1÷2"]) assert.deepEqual(otherAnswer(half, given), otherAnswer(half, "1/2"), "the judge is told the same");
+  assert.ok(otherAnswer(half, "(1)/(2)"));
+  // Only brackets that change nothing are dropped
+  for (const [given, plain] of [["(x+2)²", "(x+2)²"], ["√(x+1)", "√(x+1)"], ["(x+1)/(2)", "(x+1)/2"], ["(1)/(2π)", "1/(2π)"], ["(5π)/(6)", "5π/6"], ["(√(3))/(2)", "√(3)/2"], ["2 (3)/(4)", "2 3/4"], ["2(3)/(4)", "2(3)/4"],
+    ["6/(2π)/(3)", "6/(2π)/3"], ["6÷(2π)/(3)", "6/(2π)/3"], ["7/(−9)", "7/(−9)"], ["(1)/(4)v", "1/(4)v"], ["(2)/(3)²", "2/(3)²"], ["x^((1)/(2))", "x^(1/2)"], ["10^(3)²", "10^(3)²"], ["a^(1)2", "a^(1)2"], ["10 (3)π", "10 (3)π"], ["()/()", "()/()"], ["sqrt(3π)/2", "sqrt(3π)/2"], ["ln(2)/(k)", "ln(2)/k"], ["π/−(2x)÷x", "π/−(2x)/x"], ["10^−(3)/(4)", "10^−(3)/4"], ["iron(III)", "iron(III)"]]) assert.equal(plainBrackets(given!), plain);
+  const square = { ...byId.get("S11-R05-TU07")!, answer: "(x+2)²" }, root = { ...square, answer: "√(x+1)" };
+  assert.equal(evaluate(square, "(x+2)^2"), "correct");
+  assert.equal(evaluate(root, "sqrt(x+1)"), "correct");
+  for (const given of ["x+2²", "(x²+2)", "(x−2)²", "(x+2)³"]) assert.notEqual(evaluate(square, given), "correct", given);
+  for (const given of ["√(x)+1", "√x+1", "√(x−1)", "∛(x+1)"]) assert.notEqual(evaluate(root, given), "correct", given);
+  // An answer nobody would type must not hold the server up
+  const t = performance.now();
+  for (const c of ["(", "1", " ", "1s^(2) ", "(1)/", "√(", "(1 ", "a "]) plainBrackets(c.repeat(2000));
+  assert.ok(performance.now() - t < 1500, String(performance.now() - t));
 });
 
 test("no key accepts itself with its powers run together, outside chemistry", () => {
