@@ -1,3 +1,4 @@
+import { itemNames, namedItems } from "./item-names";
 import { FULL_ANSWERS } from "./key-answers";
 import { hasMathNotation, lostNotation, mathForm, spellOut, withCarets } from "./math-notation";
 import type { Question } from "./types";
@@ -181,6 +182,16 @@ export function evaluate(q: Question, given: string, spoken = false): Verdict {
   const onlyAll = !itemKeys.length && items > 1 && /^all( of them)?( \([^()]*\))?$/.test(key.main);
   if (onlyAll) itemKeys.push(Array.from({ length: items }, (_, i) => i + 1).join(","));
   const picked = itemKeys.length ? itemList(g, items, ordered) : null;
+  // "Mars, Neptune, Jupiter" for "1, 3, 2". Numbers are read as item numbers first: an item can itself be a number.
+  const names = items > 1 ? itemNames(q.speech, normalize) : [];
+  const nameKeys = names.length === items ? [...new Set([...itemKeys, ...key.all.map((k) => itemList(k, items, ordered))])].filter((k) => k !== null && k !== undefined).map((k) => k.split(",").map(Number)) : [];
+  const near = (a: string, b: string) => b.length > 3 && distance(a, b) <= Math.max(1, Math.floor(b.length / 6));
+  const named = nameKeys.length ? namedItems(given, names, nameKeys, ordered, near, normalize) : null;
+  const asNumbers = itemList(g, items, ordered);
+  if (named === "right" && (asNumbers === null || !nameKeys.some((k) => k.join() === asNumbers))) return asNumbers === null ? "correct" : "review";
+  if (named === "unclear" && asNumbers === null) return "review";
+  // A microphone can hear "irrational" as "rational", so wrong names go on to the judge as before.
+  if (named === "wrong" && asNumbers === null && !spoken && !q.caution) return "incorrect";
   if (picked) {
     // "1-3" can also mean 1 to 3, unless it is part of a chain such as "1-3-4".
     if (!ordered && g.includes("-") && !/^\d(\s*-\s*\d){2,}$/.test(g)) {
