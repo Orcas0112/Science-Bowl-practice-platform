@@ -8,6 +8,16 @@ This page is made from `artifacts/api-server/data/study-concepts.draft.json` by 
 ## Reviews so far
 
 - **AGY:** Agreed with all 10 concepts after changes to 1, 3, 5, 8 and 9, which are made here. Extra-step questions stay.
+- **Owner, with the review rules:** Same decisions per concept. Asked for shorter and easier lessons where one covers the same questions. Seven lessons were replaced after reading them. Kept: OpenStax for work (plain W = Fd and lifting a weight; The Physics Classroom page uses cosines) and the two EIA pages (the Energy Kids versions have the same text inside much longer pages). The Physics Classroom pages are free and need no login, but they show ads. No tested section link worked, so every link opens the top of the page.
+
+## Rules agreed for this and later batches
+
+- Lessons are free, need no login, come from a school, university, open textbook or government source, and are opened and read before they are used.
+- A short page on the one concept, with the formula the questions need, is better than a long chapter or an easy page without the formula.
+- The card shows "Where to look" next to the lesson, and links to the section when the page has a stable link for it.
+- Extra-step questions stay. Loose matches stay out. A concept is never widened to get more questions.
+- A concept with no unseen question left still shows its card, and only hides "Try a similar question".
+- Later batches go one subject at a time, and start with concepts that have 3 or more questions. One-off fact questions get no card.
 
 ## What to check
 
@@ -23,22 +33,22 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Concept | Lesson | Toss-ups | Bonuses |
 |---|---|---|---|
-| Newton's second law: force, mass and acceleration | [4.3 Newton's Second Law of Motion](https://openstax.org/books/physics/pages/4-3-newtons-second-law-of-motion) (OpenStax Physics) | S11-R11-TU20 | S11-R01-B08, S11-R10-B17, S11-R17-B10, S14-R04-B07 |
+| Newton's second law: force, mass and acceleration | [Newton's Second Law](https://www.physicsclassroom.com/tutorial/newtons-laws/newtons-second-law/newtons-second-law) (The Physics Classroom) | S11-R11-TU20 | S11-R01-B08, S11-R10-B17, S11-R17-B10, S14-R04-B07 |
 | Work is force times distance in the direction of the force | [9.1 Work, Power, and the Work–Energy Theorem](https://openstax.org/books/physics/pages/9-1-work-power-and-the-work-energy-theorem) (OpenStax Physics) | S11-R05-TU05, S12-R02-TU22, S14-R03-TU23, S14-R16-TU05, S14-R16-TU16 | S11-R16-B07, S13-R06-B23, S14-R01-B16, S15-R07-B13 |
-| Kinetic energy: ½mv² and the square of speed | [Kinetic energy review](https://www.khanacademy.org/science/in-in-class11th-physics/in-in-class11th-physics-work-energy-and-power/in-in-class11-kinetic-energy-ap/a/kinetic-energy-ap1) (Khan Academy) | S11-R17-TU04, S13-R06-TU23 | S11-R04-B17, S16-R01-B12 |
-| Conduction, convection and radiation | [11.2 Heat, Specific Heat, and Heat Transfer](https://openstax.org/books/physics/pages/11-2-heat-specific-heat-and-heat-transfer) (OpenStax Physics) | S12-R10-TU05, S14-R05-TU04, S14-R11-TU22, S14-R14-TU09, S16-R02-TU02 | none |
-| Wave speed equals frequency times wavelength | [13.2 Wave Properties: Speed, Amplitude, Frequency, and Period](https://openstax.org/books/physics/pages/13-2-wave-properties-speed-amplitude-frequency-and-period) (OpenStax Physics) | S11-R17-TU10, S13-R13-TU19, S14-R04-TU23, S14-R13-TU06 | S11-R08-B21, S11-R11-B12, S12-R02-B06, S14-R14-B13, S16-R05-B02, S16-R08-B12 |
-| Ohm's law: voltage, current and resistance | [19.1 Ohm's law](https://openstax.org/books/physics/pages/19-1-ohms-law) (OpenStax Physics) | S13-R01-TU16, S13-R11-TU09, S13-R13-TU07, S14-R02-TU13 | S14-R08-B18, S16-R02-B02 |
-| Equivalent resistance of resistors in parallel | [19.3 Parallel Circuits](https://openstax.org/books/physics/pages/19-3-parallel-circuits) (OpenStax Physics) | S14-R07-TU20 | S14-R15-B01, S15-R08-B02 |
-| Nuclear fission splits atoms and nuclear fusion joins them | [Nuclear explained](https://www.eia.gov/energyexplained/nuclear/) (U.S. Energy Information Administration) | S11-R02-TU01, S12-R04-TU04, S13-R03-TU07 | S11-R02-B11, S16-R03-B10 |
+| Kinetic energy: ½mv² and the square of speed | [Kinetic Energy](https://www.physicsclassroom.com/tutorial/work-and-energy/forms-of-energy/kinetic-energy) (The Physics Classroom) | S11-R17-TU04, S13-R06-TU23 | S11-R04-B17, S16-R01-B12 |
+| Conduction, convection and radiation | [The Transfer of Heat Energy](https://www.noaa.gov/jetstream/atmosphere/transfer-of-heat-energy) (NOAA JetStream) | S12-R10-TU05, S14-R05-TU04, S14-R11-TU22, S14-R14-TU09, S16-R02-TU02 | none |
+| Wave speed equals frequency times wavelength | [The Wave Equation](https://www.physicsclassroom.com/tutorial/vibrations-and-waves/properties-of-a-wave/wave-equation) (The Physics Classroom) | S11-R17-TU10, S13-R13-TU19, S14-R04-TU23, S14-R13-TU06 | S11-R08-B21, S11-R11-B12, S12-R02-B06, S14-R14-B13, S16-R05-B02, S16-R08-B12 |
+| Ohm's law: voltage, current and resistance | [Ohm's Law](https://www.physicsclassroom.com/tutorial/Electric-Circuits/electrical-resistance-delta-vir-relationship/ohms-law) (The Physics Classroom) | S13-R01-TU16, S13-R11-TU09, S13-R13-TU07, S14-R02-TU13 | S14-R08-B18, S16-R02-B02 |
+| Equivalent resistance of resistors in parallel | [Parallel Circuits](https://www.physicsclassroom.com/tutorial/Electric-Circuits/circuit-connections/parallel-circuits) (The Physics Classroom) | S14-R07-TU20 | S14-R15-B01, S15-R08-B02 |
+| Nuclear fission splits atoms and nuclear fusion joins them | [Fission and Fusion: What is the Difference?](https://www.energy.gov/ne/articles/fission-and-fusion-what-difference) (U.S. Department of Energy) | S11-R02-TU01, S12-R04-TU04, S13-R03-TU07 | S11-R02-B11, S16-R03-B10 |
 | Photovoltaic cells turn light directly into electricity | [Photovoltaics and electricity](https://www.eia.gov/energyexplained/solar/photovoltaics-and-electricity.php) (U.S. Energy Information Administration) | S12-R11-TU23, S14-R05-TU23 | S16-R02-B14 |
 | Hydrogen fuel cells make electricity and water | [Use of hydrogen](https://www.eia.gov/energyexplained/hydrogen/use-of-hydrogen.php) (U.S. Energy Information Administration) | S12-R02-TU16 | S11-R11-B01 |
 
 ## 1. Newton's second law: force, mass and acceleration
 
 - **Focus sentence:** Use force = mass × acceleration, or acceleration = force ÷ mass, and change grams to kilograms first.
-- **Lesson:** [4.3 Newton's Second Law of Motion](https://openstax.org/books/physics/pages/4-3-newtons-second-law-of-motion), OpenStax Physics. Level: high school. Type: web page.
-- **Where to look:** "Describing Newton's Second Law of Motion" gives the rule. Then read the lawn mower worked example: 51 N on 240 kg.
+- **Lesson:** [Newton's Second Law](https://www.physicsclassroom.com/tutorial/newtons-laws/newtons-second-law/newtons-second-law), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
+- **Where to look:** "The BIG Equation" gives a = F ÷ m and F = m × a. Then try the table in "Your Turn to Practice", which finds force, mass and acceleration.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
@@ -69,8 +79,8 @@ Please answer per concept: agree, change (say what), or remove.
 ## 3. Kinetic energy: ½mv² and the square of speed
 
 - **Focus sentence:** Use kinetic energy = ½ × mass × speed², with mass in kilograms, so twice the speed gives four times the energy.
-- **Lesson:** [Kinetic energy review](https://www.khanacademy.org/science/in-in-class11th-physics/in-in-class11th-physics-work-energy-and-power/in-in-class11-kinetic-energy-ap/a/kinetic-energy-ap1), Khan Academy. Level: high school. Type: short article.
-- **Where to look:** "Equations", first row, gives the formula. "Common mistakes and misconceptions" covers an object at rest and why doubling the speed gives four times the energy.
+- **Lesson:** [Kinetic Energy](https://www.physicsclassroom.com/tutorial/work-and-energy/forms-of-energy/kinetic-energy), The Physics Classroom. Level: high school, plain language. Type: short web page with practice.
+- **Where to look:** The formula near the top, and the paragraph under it on two, three and four times the speed. Questions 1 and 2 in "Check Your Understanding" show both ideas with numbers. An object at rest has a speed of zero, so the formula gives zero.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
@@ -82,8 +92,8 @@ Please answer per concept: agree, change (say what), or remove.
 ## 4. Conduction, convection and radiation
 
 - **Focus sentence:** Ask how the heat travels: by touch, by a moving liquid or gas, or by waves that need no material.
-- **Lesson:** [11.2 Heat, Specific Heat, and Heat Transfer](https://openstax.org/books/physics/pages/11-2-heat-specific-heat-and-heat-transfer), OpenStax Physics. Level: high school. Type: web page.
-- **Where to look:** "Conduction, Convection, and Radiation": the fireplace picture, the pot of water on the stove, and the paragraph on heat from the Sun.
+- **Lesson:** [The Transfer of Heat Energy](https://www.noaa.gov/jetstream/atmosphere/transfer-of-heat-energy), NOAA JetStream. Level: general readers. Type: short web page.
+- **Where to look:** The three short sections "Radiation" (campfire and sunlight), "Conduction" (metal spoon in hot soup) and "Convection" (boiling liquid and rising air).
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
@@ -96,8 +106,8 @@ Please answer per concept: agree, change (say what), or remove.
 ## 5. Wave speed equals frequency times wavelength
 
 - **Focus sentence:** Use speed = frequency × wavelength, and remember that light travels at about 3 × 10⁸ meters per second and sound in air at about 340.
-- **Lesson:** [13.2 Wave Properties: Speed, Amplitude, Frequency, and Period](https://openstax.org/books/physics/pages/13-2-wave-properties-speed-amplitude-frequency-and-period), OpenStax Physics. Level: high school. Type: web page.
-- **Where to look:** "The Relationship between Wave Frequency, Period, Wavelength, and Velocity", equation 13.4. The toy spring worked example uses two waves each second.
+- **Lesson:** [The Wave Equation](https://www.physicsclassroom.com/tutorial/vibrations-and-waves/properties-of-a-wave/wave-equation), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
+- **Where to look:** The line "Speed = Wavelength • Frequency" and the slinky table under it. Question 4 in "Check Your Understanding" (the hummingbird) finds a wavelength from the speed of sound.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
@@ -115,8 +125,8 @@ Please answer per concept: agree, change (say what), or remove.
 ## 6. Ohm's law: voltage, current and resistance
 
 - **Focus sentence:** Voltage equals current times resistance, so any two of them give you the third.
-- **Lesson:** [19.1 Ohm's law](https://openstax.org/books/physics/pages/19-1-ohms-law), OpenStax Physics. Level: high school. Type: web page.
-- **Where to look:** "Resistance and Ohm's Law" gives V = IR. Then read the worked example "Resistance of a Headlight". The first half, on types of current, is not needed.
+- **Lesson:** [Ohm's Law](https://www.physicsclassroom.com/tutorial/Electric-Circuits/electrical-resistance-delta-vir-relationship/ohms-law), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
+- **Where to look:** The equation at the top, where ΔV means voltage, and the table in "Ohm's Law as a Predictor of Current".
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
@@ -130,20 +140,20 @@ Please answer per concept: agree, change (say what), or remove.
 ## 7. Equivalent resistance of resistors in parallel
 
 - **Focus sentence:** Add the reciprocals of the resistances, then flip the result; the total is always less than the smallest resistor.
-- **Lesson:** [19.3 Parallel Circuits](https://openstax.org/books/physics/pages/19-3-parallel-circuits), OpenStax Physics. Level: high school. Type: web page.
-- **Where to look:** "Resistors in Parallel": the three-resistor figure, the formula, and the worked example "Find the Current through Parallel Resistors". "Resistors in Parallel and in Series" covers mixed circuits.
+- **Lesson:** [Parallel Circuits](https://www.physicsclassroom.com/tutorial/Electric-Circuits/circuit-connections/parallel-circuits), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
+- **Where to look:** Go to "Equivalent Resistance": two 4-ohm resistors make 2 ohms, then the formula and two worked cases. The first part, on current, is not needed.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S14-R07-TU20 | Toss-up | The equivalent resistance of two resistors in parallel is 2 ohms. If one of the resistors has a resistance of 4 ohms, then in ohms, what is the resistance of the other one? | 4 | Electricity and Magnetism › DC Circuits | The formula must be solved for one resistor. |
 | S14-R15-B01 | Bonus | A 1-ohm resistor and a 2-ohm resistor are connected in parallel. This circuit is connected in series to a 9-volt battery. In ohms, what is the total resistance of the circuit? | 2/3 | Electricity and Magnetism › DC Circuits | Direct |
-| S15-R08-B02 | Bonus | A 6-ohm and an 8-ohm resistor are connected in parallel, and then this circuit is connected in series to a 5-ohm resistor. In ohms, what is the equivalent resistance of this circuit? | 59/7 (accept: 8 3/7) | Electricity and Magnetism › DC Circuits | A series resistor is added at the end. |
+| S15-R08-B02 | Bonus | A 6-ohm and an 8-ohm resistor are connected in parallel, and then this circuit is connected in series to a 5-ohm resistor. In ohms, what is the equivalent resistance of this circuit? | 59/7 (accept: 8 3/7) | Electricity and Magnetism › DC Circuits | A series resistor is added at the end; the lesson's next part, "Combination Circuits", covers this. |
 
 ## 8. Nuclear fission splits atoms and nuclear fusion joins them
 
 - **Focus sentence:** Decide whether a heavy nucleus such as uranium is splitting, or light nuclei such as hydrogen (including deuterium and tritium) are joining.
-- **Lesson:** [Nuclear explained](https://www.eia.gov/energyexplained/nuclear/), U.S. Energy Information Administration. Level: general readers. Type: web page.
-- **Where to look:** "Nuclear fission and nuclear fusion", two short paragraphs, then "Nuclear fuel—uranium". The page does not name deuterium or tritium.
+- **Lesson:** [Fission and Fusion: What is the Difference?](https://www.energy.gov/ne/articles/fission-and-fusion-what-difference), U.S. Department of Energy. Level: general readers. Type: very short web page with a video.
+- **Where to look:** The two short sections "Fission" (uranium splits, used in power plants) and "Fusion" (hydrogen atoms join, as in the Sun). The page does not name deuterium or tritium.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|

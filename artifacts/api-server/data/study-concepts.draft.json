@@ -5,16 +5,20 @@
   {
    "by": "AGY",
    "result": "Agreed with all 10 concepts after changes to 1, 3, 5, 8 and 9, which are made here. Extra-step questions stay."
+  },
+  {
+   "by": "Owner, with the review rules",
+   "result": "Same decisions per concept. Asked for shorter and easier lessons where one covers the same questions. Seven lessons were replaced after reading them. Kept: OpenStax for work (plain W = Fd and lifting a weight; The Physics Classroom page uses cosines) and the two EIA pages (the Energy Kids versions have the same text inside much longer pages). The Physics Classroom pages are free and need no login, but they show ads. No tested section link worked, so every link opens the top of the page."
   }
  ],
  "resources": [
   {
-   "id": "openstax-newtons-second-law",
-   "title": "4.3 Newton's Second Law of Motion",
-   "publisher": "OpenStax Physics",
-   "url": "https://openstax.org/books/physics/pages/4-3-newtons-second-law-of-motion",
-   "level": "High school",
-   "type": "web page"
+   "id": "pc-newtons-second-law",
+   "title": "Newton's Second Law",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/newtons-laws/newtons-second-law/newtons-second-law",
+   "level": "High school, plain language",
+   "type": "web page with practice"
   },
   {
    "id": "openstax-work",
@@ -25,52 +29,52 @@
    "type": "web page"
   },
   {
-   "id": "khan-kinetic-energy-review",
-   "title": "Kinetic energy review",
-   "publisher": "Khan Academy",
-   "url": "https://www.khanacademy.org/science/in-in-class11th-physics/in-in-class11th-physics-work-energy-and-power/in-in-class11-kinetic-energy-ap/a/kinetic-energy-ap1",
-   "level": "High school",
-   "type": "short article"
+   "id": "pc-kinetic-energy",
+   "title": "Kinetic Energy",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/work-and-energy/forms-of-energy/kinetic-energy",
+   "level": "High school, plain language",
+   "type": "short web page with practice"
   },
   {
-   "id": "openstax-heat-transfer",
-   "title": "11.2 Heat, Specific Heat, and Heat Transfer",
-   "publisher": "OpenStax Physics",
-   "url": "https://openstax.org/books/physics/pages/11-2-heat-specific-heat-and-heat-transfer",
-   "level": "High school",
-   "type": "web page"
-  },
-  {
-   "id": "openstax-wave-properties",
-   "title": "13.2 Wave Properties: Speed, Amplitude, Frequency, and Period",
-   "publisher": "OpenStax Physics",
-   "url": "https://openstax.org/books/physics/pages/13-2-wave-properties-speed-amplitude-frequency-and-period",
-   "level": "High school",
-   "type": "web page"
-  },
-  {
-   "id": "openstax-ohms-law",
-   "title": "19.1 Ohm's law",
-   "publisher": "OpenStax Physics",
-   "url": "https://openstax.org/books/physics/pages/19-1-ohms-law",
-   "level": "High school",
-   "type": "web page"
-  },
-  {
-   "id": "openstax-parallel-circuits",
-   "title": "19.3 Parallel Circuits",
-   "publisher": "OpenStax Physics",
-   "url": "https://openstax.org/books/physics/pages/19-3-parallel-circuits",
-   "level": "High school",
-   "type": "web page"
-  },
-  {
-   "id": "eia-nuclear",
-   "title": "Nuclear explained",
-   "publisher": "U.S. Energy Information Administration",
-   "url": "https://www.eia.gov/energyexplained/nuclear/",
+   "id": "noaa-heat-transfer",
+   "title": "The Transfer of Heat Energy",
+   "publisher": "NOAA JetStream",
+   "url": "https://www.noaa.gov/jetstream/atmosphere/transfer-of-heat-energy",
    "level": "General readers",
-   "type": "web page"
+   "type": "short web page"
+  },
+  {
+   "id": "pc-wave-equation",
+   "title": "The Wave Equation",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/vibrations-and-waves/properties-of-a-wave/wave-equation",
+   "level": "High school, plain language",
+   "type": "web page with practice"
+  },
+  {
+   "id": "pc-ohms-law",
+   "title": "Ohm's Law",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/Electric-Circuits/electrical-resistance-delta-vir-relationship/ohms-law",
+   "level": "High school, plain language",
+   "type": "web page with practice"
+  },
+  {
+   "id": "pc-parallel-circuits",
+   "title": "Parallel Circuits",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/Electric-Circuits/circuit-connections/parallel-circuits",
+   "level": "High school, plain language",
+   "type": "web page with practice"
+  },
+  {
+   "id": "doe-fission-and-fusion",
+   "title": "Fission and Fusion: What is the Difference?",
+   "publisher": "U.S. Department of Energy",
+   "url": "https://www.energy.gov/ne/articles/fission-and-fusion-what-difference",
+   "level": "General readers",
+   "type": "very short web page with a video"
   },
   {
    "id": "eia-photovoltaics",
@@ -94,8 +98,8 @@
    "id": "newtons-second-law",
    "name": "Newton's second law: force, mass and acceleration",
    "focus": "Use force = mass × acceleration, or acceleration = force ÷ mass, and change grams to kilograms first.",
-   "resourceId": "openstax-newtons-second-law",
-   "whereToLook": "\"Describing Newton's Second Law of Motion\" gives the rule. Then read the lawn mower worked example: 51 N on 240 kg.",
+   "resourceId": "pc-newtons-second-law",
+   "whereToLook": "\"The BIG Equation\" gives a = F ÷ m and F = m × a. Then try the table in \"Your Turn to Practice\", which finds force, mass and acceleration.",
    "tossups": [
     {
      "id": "S11-R11-TU20",
@@ -165,8 +169,8 @@
    "id": "kinetic-energy",
    "name": "Kinetic energy: ½mv² and the square of speed",
    "focus": "Use kinetic energy = ½ × mass × speed², with mass in kilograms, so twice the speed gives four times the energy.",
-   "resourceId": "khan-kinetic-energy-review",
-   "whereToLook": "\"Equations\", first row, gives the formula. \"Common mistakes and misconceptions\" covers an object at rest and why doubling the speed gives four times the energy.",
+   "resourceId": "pc-kinetic-energy",
+   "whereToLook": "The formula near the top, and the paragraph under it on two, three and four times the speed. Questions 1 and 2 in \"Check Your Understanding\" show both ideas with numbers. An object at rest has a speed of zero, so the formula gives zero.",
    "tossups": [
     {
      "id": "S11-R17-TU04",
@@ -190,8 +194,8 @@
    "id": "heat-transfer-types",
    "name": "Conduction, convection and radiation",
    "focus": "Ask how the heat travels: by touch, by a moving liquid or gas, or by waves that need no material.",
-   "resourceId": "openstax-heat-transfer",
-   "whereToLook": "\"Conduction, Convection, and Radiation\": the fireplace picture, the pot of water on the stove, and the paragraph on heat from the Sun.",
+   "resourceId": "noaa-heat-transfer",
+   "whereToLook": "The three short sections \"Radiation\" (campfire and sunlight), \"Conduction\" (metal spoon in hot soup) and \"Convection\" (boiling liquid and rising air).",
    "tossups": [
     {
      "id": "S12-R10-TU05"
@@ -215,8 +219,8 @@
    "id": "wave-speed-equation",
    "name": "Wave speed equals frequency times wavelength",
    "focus": "Use speed = frequency × wavelength, and remember that light travels at about 3 × 10⁸ meters per second and sound in air at about 340.",
-   "resourceId": "openstax-wave-properties",
-   "whereToLook": "\"The Relationship between Wave Frequency, Period, Wavelength, and Velocity\", equation 13.4. The toy spring worked example uses two waves each second.",
+   "resourceId": "pc-wave-equation",
+   "whereToLook": "The line \"Speed = Wavelength • Frequency\" and the slinky table under it. Question 4 in \"Check Your Understanding\" (the hummingbird) finds a wavelength from the speed of sound.",
    "tossups": [
     {
      "id": "S11-R17-TU10"
@@ -262,8 +266,8 @@
    "id": "ohms-law",
    "name": "Ohm's law: voltage, current and resistance",
    "focus": "Voltage equals current times resistance, so any two of them give you the third.",
-   "resourceId": "openstax-ohms-law",
-   "whereToLook": "\"Resistance and Ohm's Law\" gives V = IR. Then read the worked example \"Resistance of a Headlight\". The first half, on types of current, is not needed.",
+   "resourceId": "pc-ohms-law",
+   "whereToLook": "The equation at the top, where ΔV means voltage, and the table in \"Ohm's Law as a Predictor of Current\".",
    "tossups": [
     {
      "id": "S13-R01-TU16"
@@ -292,8 +296,8 @@
    "id": "parallel-equivalent-resistance",
    "name": "Equivalent resistance of resistors in parallel",
    "focus": "Add the reciprocals of the resistances, then flip the result; the total is always less than the smallest resistor.",
-   "resourceId": "openstax-parallel-circuits",
-   "whereToLook": "\"Resistors in Parallel\": the three-resistor figure, the formula, and the worked example \"Find the Current through Parallel Resistors\". \"Resistors in Parallel and in Series\" covers mixed circuits.",
+   "resourceId": "pc-parallel-circuits",
+   "whereToLook": "Go to \"Equivalent Resistance\": two 4-ohm resistors make 2 ohms, then the formula and two worked cases. The first part, on current, is not needed.",
    "tossups": [
     {
      "id": "S14-R07-TU20",
@@ -306,7 +310,7 @@
     },
     {
      "id": "S15-R08-B02",
-     "extraStep": "A series resistor is added at the end."
+     "extraStep": "A series resistor is added at the end; the lesson's next part, \"Combination Circuits\", covers this."
     }
    ]
   },
@@ -314,8 +318,8 @@
    "id": "fission-and-fusion",
    "name": "Nuclear fission splits atoms and nuclear fusion joins them",
    "focus": "Decide whether a heavy nucleus such as uranium is splitting, or light nuclei such as hydrogen (including deuterium and tritium) are joining.",
-   "resourceId": "eia-nuclear",
-   "whereToLook": "\"Nuclear fission and nuclear fusion\", two short paragraphs, then \"Nuclear fuel—uranium\". The page does not name deuterium or tritium.",
+   "resourceId": "doe-fission-and-fusion",
+   "whereToLook": "The two short sections \"Fission\" (uranium splits, used in power plants) and \"Fusion\" (hydrogen atoms join, as in the Sun). The page does not name deuterium or tritium.",
    "tossups": [
     {
      "id": "S11-R02-TU01"

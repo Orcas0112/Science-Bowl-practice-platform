@@ -54,6 +54,15 @@ ${draft.concepts.length} concepts, ${draft.resources.length} lessons, ${mapped.l
 
 ${draft.reviews.map((r) => `- **${r.by}:** ${r.result}`).join("\n")}
 
+## Rules agreed for this and later batches
+
+- Lessons are free, need no login, come from a school, university, open textbook or government source, and are opened and read before they are used.
+- A short page on the one concept, with the formula the questions need, is better than a long chapter or an easy page without the formula.
+- The card shows "Where to look" next to the lesson, and links to the section when the page has a stable link for it.
+- Extra-step questions stay. Loose matches stay out. A concept is never widened to get more questions.
+- A concept with no unseen question left still shows its card, and only hides "Try a similar question".
+- Later batches go one subject at a time, and start with concepts that have 3 or more questions. One-off fact questions get no card.
+
 ## What to check
 
 1. Does each question really test the concept it is under, and not only mention it?
