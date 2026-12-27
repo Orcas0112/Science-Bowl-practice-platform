@@ -1,4 +1,4 @@
-import { questions, byId } from "./bank";
+import { byId, inSubject, questions } from "./bank";
 import type { MatchConfig, MatchState, Question } from "./types";
 
 export function rng(seed: string): () => number {
@@ -31,6 +31,23 @@ const wantsPairs = (mode: string) => isOfficial(mode) || mode === "solo" || mode
 
 type Pair = [string | null, string | null];
 
+/** Questions like one the player has just had: from its subtopic, and from the rest of its topic. */
+function alike(to: NonNullable<MatchConfig["similarTo"]>, history: History) {
+  const from = byId.get(to.questionId);
+  const near = from ? questions.filter((q) => q.id !== from.id && !q.skipScoring && q.subject === from.subject && q.topic === from.topic) : [];
+  const own = near.filter((q) => history.seen.has(q.id) === !!to.heard);
+  const close = own.filter((q) => q.subtopic === from!.subtopic);
+  return { from, close, rest: own.filter((q) => q.subtopic !== from!.subtopic), heard: near.filter((q) => history.seen.has(q.id)).length };
+}
+/** What a practice on similar questions would be made of, to tell the player before it starts. */
+export function similarPlan(config: MatchConfig, history: History, count: number) {
+  if (config.mode !== "custom" || !config.similarTo) return null;
+  const { from, close, rest, heard } = alike(config.similarTo, history);
+  if (!from) return null;
+  const onSubtopic = Math.min(count, close.length);
+  return { subtopic: from.subtopic, topic: from.topic, onSubtopic, onTopic: Math.min(count - onSubtopic, rest.length), heard };
+}
+
 /** The questions a session may choose from, before any are picked. */
 export function candidates(config: MatchConfig, history: History) {
   const daily = config.mode === "daily";
@@ -41,9 +58,13 @@ export function candidates(config: MatchConfig, history: History) {
     const pool = [...new Set(c.questionIds)].map((id) => byId.get(id)).filter((q): q is Question => !!q && !q.skipScoring);
     return { c, daily, primary, status, pool, bonuses: [] as Question[], chosen: true };
   }
+  if (c.mode === "custom" && c.similarTo) {
+    const { close, rest } = alike(c.similarTo, history);
+    return { c, daily, primary, status, pool: [...close, ...rest], bonuses: [] as Question[], chosen: true };
+  }
   const fits = (q: Question) =>
     !q.skipScoring && !((isOfficial(c.mode) || daily) && q.caution) &&
-    (!c.subjects?.length || c.subjects.some((s) => s.name === q.subject && s.percent > 0)) &&
+    (!c.subjects?.length || c.subjects.some((s) => s.percent > 0 && inSubject(q, s.name))) &&
     (!c.topics?.length || c.topics.includes(q.topic)) &&
     (!c.subtopics?.length || c.subtopics.includes(q.subtopic)) &&
     (!c.sets?.length || c.sets.includes(q.set)) &&
@@ -62,7 +83,16 @@ export function candidates(config: MatchConfig, history: History) {
 export function buildQueue(config: MatchConfig, history: History, seed: string, count: number): Pair[] {
   const random = rng(seed);
   const { c, daily, status, pool, bonuses, chosen } = candidates(config, history);
-  if (chosen) return shuffle(pool, random).slice(0, count).map((q): Pair => (q.kind === "bonus" ? [null, q.id] : [q.id, null]));
+  if (chosen) {
+    let picked = shuffle(pool, random);
+    if (c.similarTo) {
+      // The closest first, and of those the same kind of question first.
+      const from = byId.get(c.similarTo.questionId)!;
+      const far = (q: Question) => Number(q.subtopic !== from.subtopic) * 2 + Number(q.kind !== from.kind);
+      picked = shuffle(picked.sort((a, b) => far(a) - far(b)).slice(0, count), random);
+    }
+    return picked.slice(0, count).map((q): Pair => (q.kind === "bonus" ? [null, q.id] : [q.id, null]));
+  }
   const separate = new Set(bonuses.map((q) => q.id));
 
   // A practice on chosen topics keeps its bonuses on them too.
@@ -103,9 +133,22 @@ export function buildQueue(config: MatchConfig, history: History, seed: string, 
     const quota = new Map(exact.map((e) => [e.name, Math.floor(e.x)]));
     let left = count - [...quota.values()].reduce((a, b) => a + b, 0);
     for (const e of [...exact].sort((a, b) => (b.x % 1) - (a.x % 1))) if (left-- > 0) quota.set(e.name, quota.get(e.name)! + 1);
-    const shares = exact.flatMap((e) => ordered.filter((q) => q.subject === e.name).slice(0, quota.get(e.name)));
+    // A question can belong to two chosen subjects, and counts for one of them.
+    const owner = new Map<Question, string>();
+    const give = (name: string, tried: Set<Question>): boolean => {
+      const own = ordered.filter((q) => inSubject(q, name)), free = own.find((q) => !owner.has(q));
+      if (free) return !!owner.set(free, name);
+      // None left, so ask a subject holding a shared one to take another instead.
+      for (const q of own) {
+        if (tried.has(q) || owner.get(q) === name) continue;
+        tried.add(q);
+        if (give(owner.get(q)!, tried)) return !!owner.set(q, name);
+      }
+      return false;
+    };
+    for (const e of exact) for (let i = 0; i < quota.get(e.name)! && give(e.name, new Set()); i++);
     // A subject with too few questions is topped up from the others.
-    const taken = new Set(shares);
+    const shares = ordered.filter((q) => owner.has(q)), taken = new Set(shares);
     picked = shuffle([...shares, ...ordered.filter((q) => !taken.has(q)).slice(0, count - shares.length)], random);
   } else picked = ordered.slice(0, count);
 

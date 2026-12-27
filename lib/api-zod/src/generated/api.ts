@@ -33,6 +33,14 @@ export const GetBankSummaryResponse = zod.object({
   "name": zod.string(),
   "count": zod.int()
 }))
+})),
+  "alsoTopics": zod.array(zod.object({
+  "name": zod.string(),
+  "count": zod.int(),
+  "subtopics": zod.array(zod.object({
+  "name": zod.string(),
+  "count": zod.int()
+}))
 }))
 })),
   "sets": zod.array(zod.int()),
@@ -105,7 +113,8 @@ export const GetQuestionResponse = zod.object({
   "note": zod.string().nullable(),
   "status": zod.string(),
   "source": zod.string(),
-  "pairId": zod.string().nullable()
+  "pairId": zod.string().nullable(),
+  "printedCategory": zod.string()
 })
 
 
@@ -515,7 +524,11 @@ export const CreateMatchBody = zod.object({
   "audioEnabled": zod.boolean().optional(),
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
-  "questionIds": zod.array(zod.string()).max(createMatchBodyConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
+  "questionIds": zod.array(zod.string()).max(createMatchBodyConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "similarTo": zod.object({
+  "questionId": zod.string(),
+  "heard": zod.boolean().optional()
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 })
 })
 
@@ -555,7 +568,11 @@ export const CreateMatchResponse = zod.object({
   "audioEnabled": zod.boolean().optional(),
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
-  "questionIds": zod.array(zod.string()).max(createMatchResponseConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
+  "questionIds": zod.array(zod.string()).max(createMatchResponseConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "similarTo": zod.object({
+  "questionId": zod.string(),
+  "heard": zod.boolean().optional()
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -688,7 +705,11 @@ export const GetMatchResponse = zod.object({
   "audioEnabled": zod.boolean().optional(),
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
-  "questionIds": zod.array(zod.string()).max(getMatchResponseConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
+  "questionIds": zod.array(zod.string()).max(getMatchResponseConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "similarTo": zod.object({
+  "questionId": zod.string(),
+  "heard": zod.boolean().optional()
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -833,7 +854,11 @@ export const MatchActionResponse = zod.object({
   "audioEnabled": zod.boolean().optional(),
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
-  "questionIds": zod.array(zod.string()).max(matchActionResponseConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
+  "questionIds": zod.array(zod.string()).max(matchActionResponseConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "similarTo": zod.object({
+  "questionId": zod.string(),
+  "heard": zod.boolean().optional()
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -1063,7 +1088,11 @@ export const CreateRoomResponse = zod.object({
   "audioEnabled": zod.boolean().optional(),
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
-  "questionIds": zod.array(zod.string()).max(createRoomResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
+  "questionIds": zod.array(zod.string()).max(createRoomResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "similarTo": zod.object({
+  "questionId": zod.string(),
+  "heard": zod.boolean().optional()
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -1276,7 +1305,11 @@ export const JoinRoomResponse = zod.object({
   "audioEnabled": zod.boolean().optional(),
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
-  "questionIds": zod.array(zod.string()).max(joinRoomResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
+  "questionIds": zod.array(zod.string()).max(joinRoomResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "similarTo": zod.object({
+  "questionId": zod.string(),
+  "heard": zod.boolean().optional()
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -1522,7 +1555,11 @@ export const RoomActionResponse = zod.object({
   "audioEnabled": zod.boolean().optional(),
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
-  "questionIds": zod.array(zod.string()).max(roomActionResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
+  "questionIds": zod.array(zod.string()).max(roomActionResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "similarTo": zod.object({
+  "questionId": zod.string(),
+  "heard": zod.boolean().optional()
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -1735,7 +1772,11 @@ export const SyncRoomResponse = zod.object({
   "audioEnabled": zod.boolean().optional(),
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
-  "questionIds": zod.array(zod.string()).max(syncRoomResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
+  "questionIds": zod.array(zod.string()).max(syncRoomResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "similarTo": zod.object({
+  "questionId": zod.string(),
+  "heard": zod.boolean().optional()
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -1898,7 +1939,11 @@ export const PreviewMatchBody = zod.object({
   "audioEnabled": zod.boolean().optional(),
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
-  "questionIds": zod.array(zod.string()).max(previewMatchBodyConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
+  "questionIds": zod.array(zod.string()).max(previewMatchBodyConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "similarTo": zod.object({
+  "questionId": zod.string(),
+  "heard": zod.boolean().optional()
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 })
 })
 
@@ -1908,7 +1953,14 @@ export const PreviewMatchResponse = zod.object({
   "subjects": zod.array(zod.object({
   "name": zod.string(),
   "count": zod.int()
-}))
+})),
+  "similar": zod.union([zod.object({
+  "subtopic": zod.string(),
+  "topic": zod.string(),
+  "onSubtopic": zod.int(),
+  "onTopic": zod.int(),
+  "heard": zod.int()
+}),zod.null()])
 })
 
 

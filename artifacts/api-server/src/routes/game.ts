@@ -4,9 +4,9 @@ import { Router, type IRouter, type Response } from "express";
 import { and, eq, gte, inArray, isNull, sql } from "drizzle-orm";
 import { db, matchesTable, playersTable, unlocksTable } from "@workspace/db";
 import { CreateMatchBody, CreatePlayerBody, ListAttemptsQueryParams, MatchActionBody, PreviewMatchBody, RecordProfileEventBody, TagMissBody, UpdatePlayerBody } from "@workspace/api-zod";
-import { byId, questions, SUBJECTS } from "../game/bank";
+import { byId, inSubject, questions, SUBJECTS } from "../game/bank";
 import { attempts, answered, history as questionHistory, MISS_TAGS, RESULTS, tagKey, toReview } from "../game/attempts";
-import { buildQueue, candidates, isOfficial, rng, seenIn, type History } from "../game/select";
+import { buildQueue, candidates, isOfficial, rng, seenIn, similarPlan, type History } from "../game/select";
 import { apply, currentQuestion, loadQuestion, RuleError } from "../game/engine";
 import { view } from "../game/view";
 import { ACHIEVEMENTS, type Facts } from "../game/achievements";
@@ -19,7 +19,7 @@ import { speechify } from "../speech/normalize";
 import { prefetchParts, Rank, synth, synthPart, type Clip } from "../speech/tts";
 import { DEFAULT_VOICE, PHRASES, VOICES, voiceId } from "../speech/voices";
 import { achievementList, flairView, stats, summary, momentsFor } from "../game/stats";
-import type { MatchConfig, MatchState, Seat } from "../game/types";
+import type { MatchConfig, MatchState, Question, Seat } from "../game/types";
 
 const router: IRouter = Router();
 function history(all: MatchState[]): History {
@@ -85,6 +85,8 @@ const count = <T>(items: T[], key: (t: T) => string) => {
   return [...m].map(([name, count]) => ({ name, count }));
 };
 
+const topicsOf = (own: Question[]) => count(own, (q) => q.topic).map((t) => ({ ...t, subtopics: count(own.filter((q) => q.topic === t.name), (q) => q.subtopic) }));
+
 router.get("/bank/summary", (_req, res) => {
   res.json({
     total: questions.length,
@@ -92,7 +94,9 @@ router.get("/bank/summary", (_req, res) => {
       const own = questions.filter((q) => q.subject === name);
       return {
         name, count: own.length, tossups: own.filter((q) => q.kind === "tossup").length, bonuses: own.filter((q) => q.kind === "bonus").length,
-        topics: count(own, (q) => q.topic).map((t) => ({ ...t, subtopics: count(own.filter((q) => q.topic === t.name), (q) => q.subtopic) })),
+        topics: topicsOf(own),
+        // Topics of other subjects that a practice on this one can reach.
+        alsoTopics: topicsOf(questions.filter((q) => q.subject !== name && inSubject(q, name))),
       };
     }),
     sets: [...new Set(questions.map((q) => q.set))].sort((a, b) => a - b),
@@ -316,8 +320,13 @@ router.post("/matches/preview", async (req, res) => {
   const body = PreviewMatchBody.parse(req.body);
   const config = body.config as MatchConfig;
   const player = await findPlayer(body.playerId);
-  const { pool } = candidates(config, history(await states(player.id)));
-  res.json({ available: pool.length, selected: Math.min(pool.length, wantedCount(config)), subjects: count(pool, (q) => q.subject) });
+  const past = history(await states(player.id)), wanted = wantedCount(config);
+  const { pool } = candidates(config, past);
+  const names = config.subjects?.length ? [...new Set(config.subjects.filter((s) => s.percent > 0).map((s) => s.name))] : SUBJECTS;
+  res.json({
+    available: pool.length, selected: Math.min(pool.length, wanted), similar: similarPlan(config, past, wanted),
+    subjects: names.map((name) => ({ name, count: pool.filter((q) => (config.subjects?.length ? inSubject(q, name) : q.subject === name)).length })).filter((s) => s.count),
+  });
 });
 
 router.post("/matches", async (req, res) => {

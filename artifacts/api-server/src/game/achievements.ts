@@ -438,7 +438,7 @@ const countOf = (ok: (a: Achievement) => boolean) => registry.filter((a) => !a.u
 const isMastery = (a: Achievement) => a.category === "mastery";
 add(141, "The Grand Unified Theory", "Unlock every available subject-mastery achievement.", "Legendary", "atom", (c) => unlockedShare(c, isMastery), { target: countOf(isMastery) });
 add(142, "Maximum Entropy", "Correctly answer 100 consecutive distinct randomly selected questions spanning all six subjects.", "Legendary", "dice", (c) => {
-  const x = c.mine.filter((e) => e.m.config.mode !== "review" && !e.m.config.sets?.length && !e.m.config.subtopics?.length && !e.m.config.topics?.length);
+  const x = c.mine.filter((e) => e.m.config.mode !== "review" && !e.m.config.sets?.length && !e.m.config.subtopics?.length && !e.m.config.topics?.length && !e.m.config.similarTo);
   const n = run(x, (e) => e.correct, (e) => e.qid);
   return window(x, 100, (w) => w.every((e) => e.correct) && distinct(w) === 100 && new Set(w.map((e) => e.subject)).size === 6) ? 100 : Math.min(n, 99);
 }, { target: 100 });

@@ -13,4 +13,5 @@ export interface SubjectInfo {
   tossups: number;
   bonuses: number;
   topics: TopicInfo[];
+  alsoTopics: TopicInfo[];
 }

@@ -30,6 +30,7 @@ export interface SubjectInfo {
   tossups: number;
   bonuses: number;
   topics: TopicInfo[];
+  alsoTopics: TopicInfo[];
 }
 
 export interface BankSummary {
@@ -117,6 +118,7 @@ export interface QuestionDetail {
   source: string;
   /** @nullable */
   pairId: string | null;
+  printedCategory: string;
 }
 
 export interface PlayerInput {
@@ -323,6 +325,14 @@ export const MatchConfigDifficulty = {
   champion: 'champion',
 } as const;
 
+/**
+ * Custom mode only: questions like this one, new ones unless heard is set
+ */
+export type MatchConfigSimilarTo = {
+  questionId: string;
+  heard?: boolean;
+};
+
 export interface MatchConfig {
   mode: MatchConfigMode;
   subjects?: SubjectWeight[];
@@ -351,6 +361,8 @@ export interface MatchConfig {
      * @maxItems 200
      */
   questionIds?: string[];
+  /** Custom mode only: questions like this one, new ones unless heard is set */
+  similarTo?: MatchConfigSimilarTo;
 }
 
 export interface MatchInput {
@@ -1111,10 +1123,19 @@ export interface MissTag {
   tag: string | null;
 }
 
+export interface SimilarPlan {
+  subtopic: string;
+  topic: string;
+  onSubtopic: number;
+  onTopic: number;
+  heard: number;
+}
+
 export interface MatchPreview {
   available: number;
   selected: number;
   subjects: CountItem[];
+  similar: SimilarPlan | null;
 }
 
 export type ListQuestionsParams = {

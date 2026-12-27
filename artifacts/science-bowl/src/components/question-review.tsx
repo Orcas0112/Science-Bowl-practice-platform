@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Eye, EyeOff, Minus, Volume2, VolumeX, X } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { getListAttemptsQueryKey, useListAttempts, useTagMiss, type Attempt, type MissTagInputTag } from "@workspace/api-client-react";
+import { getListAttemptsQueryKey, useListAttempts, useTagMiss, type Attempt, type MissTagInputTag, type SimilarPlan } from "@workspace/api-client-react";
 import { Btn, Chip, ErrorRow } from "@/components/kit";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePlayer } from "@/lib/player";
@@ -70,10 +70,39 @@ export const TAGS: { value: NonNullable<MissTagInputTag>; label: string }[] = [
 export const isMiss = (a: Attempt) => a.result === "missed" || a.result === "nobuzz";
 export const refOf = (a: Attempt) => `Set ${a.set} · Round ${a.round} · ${a.kind === "tossup" ? "Toss-up" : "Bonus"} ${a.number}`;
 
+/** "2 on this subtopic + 3 more on Mechanics" */
+export function planText(p: SimilarPlan) {
+  return [p.onSubtopic && `${p.onSubtopic} on this subtopic`, p.onTopic && `${p.onTopic} ${p.onSubtopic ? "more " : ""}on ${p.topic}`].filter(Boolean).join(" + ");
+}
+
+/** New questions like this one. The player sees what was found before starting. */
+function Similar({ questionId, topic }: { questionId: string; topic: string }) {
+  const { planLike, like, pending } = usePractice();
+  const [plan, setPlan] = useState<SimilarPlan | "looking" | "failed" | null>(null);
+  const look = async () => {
+    setPlan("looking");
+    setPlan((await planLike(questionId).catch(() => null)) ?? "failed");
+  };
+  if (plan === null || plan === "looking")
+    return <Btn variant="line" disabled={pending || plan === "looking"} data-testid="button-similar-one" onClick={() => void look()}>{plan ? "Looking…" : "Practice similar questions"}</Btn>;
+  if (plan === "failed")
+    return <span role="alert" className="text-sm">Could not look for similar questions. <button type="button" className="underline underline-offset-4" onClick={() => void look()}>Try again</button></span>;
+  const fresh = plan.onSubtopic + plan.onTopic, again = Math.min(5, plan.heard);
+  return (
+    <div role="status" className="basis-full border p-3 grid gap-3" data-testid="panel-similar">
+      <p>{fresh ? <><span className="font-medium">{fresh} new {fresh === 1 ? "question" : "questions"}:</span> {planText(plan)}.</> : `You have heard every question on ${topic}.`}</p>
+      <div className="flex flex-wrap gap-2">
+        {fresh > 0 && <Btn disabled={pending} data-testid="button-start-similar" onClick={() => like(questionId, false, fresh)}>Start</Btn>}
+        {fresh < 5 && again > 0 && <Btn variant="line" disabled={pending} data-testid="button-similar-heard" onClick={() => like(questionId, true, again)}>{again === 1 ? "Practice 1 you have heard before" : `Practice ${again} you have heard before`}</Btn>}
+      </div>
+    </div>
+  );
+}
+
 function AttemptRow({ a, n }: { a: Attempt; n?: number }) {
   const [open, setOpen] = useState(false);
   const { playerId } = usePlayer();
-  const { review, similar, pending } = usePractice();
+  const { review, pending } = usePractice();
   const qc = useQueryClient();
   const tagMiss = useTagMiss();
   const [tag, setTag] = useState(a.tag);
@@ -140,7 +169,7 @@ function AttemptRow({ a, n }: { a: Attempt; n?: number }) {
           )}
           <div className="flex flex-wrap gap-2">
             {a.scorable && <Btn variant="line" disabled={pending} data-testid="button-retry-question" onClick={() => review([a.questionId])}>Try this one again</Btn>}
-            <Btn variant="line" disabled={pending} data-testid="button-similar-one" onClick={() => void similar([a.topic])}>Practice similar questions</Btn>
+            <Similar questionId={a.questionId} topic={a.topic} />
           </div>
         </div>
       )}

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, ChevronDown, RotateCcw, Save, Trash2, Users, Zap } from "lucide-react";
 import { Link } from "wouter";
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { getGetPlayerStatsQueryKey, previewMatch, useGetBankSummary, useGetPlayerStats, type MatchConfig, type MatchConfigMode } from "@workspace/api-client-react";
+import { useQuery } from "@tanstack/react-query";
+import { getGetPlayerStatsQueryKey, previewMatch, useGetBankSummary, useGetPlayerStats, type MatchConfig, type MatchConfigMode, type SubjectInfo } from "@workspace/api-client-react";
 import { PageHeader } from "@/components/shell";
 import { Btn, Chip, Field, NativeSelect, Panel, Seg, ErrorRow } from "@/components/kit";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -17,6 +17,15 @@ type Builder = ReturnType<typeof defaultConfig> & { picked: string[]; mixOn: boo
 interface Preset {
   name: string;
   b: Omit<Builder, "picked"> & { picked?: string[] };
+}
+const NONE: SubjectInfo[] = [];
+/** How many subtopics are listed before asking for all of them. */
+const SOME_SUBTOPICS = 60;
+/** The chosen subjects with every topic they can reach. A topic also reached through its own subject is listed there only. */
+function topicsFor(subjects: SubjectInfo[], picked: string[]) {
+  const chosen = subjects.filter((s) => !picked.length || picked.includes(s.name));
+  const own = new Set(chosen.flatMap((s) => s.topics.map((t) => t.name)));
+  return chosen.map((s) => ({ ...s, topics: [...s.topics, ...s.alsoTopics.filter((t) => !own.has(t.name))] }));
 }
 const PRESET_KEY = "sb.presets";
 const LAST_KEY = "sb.practice";
@@ -38,6 +47,14 @@ function shares(b: Builder, names: string[]) {
   const list = own.length ? own : chosen.map((name) => ({ name, percent: 1 }));
   const total = list.reduce((n, s) => n + s.percent, 0);
   return list.map((s) => ({ ...s, share: Math.round((100 * s.percent) / total) }));
+}
+
+/** Saved choices as the builder needs them. Presets from before subjects were buttons hold only percentages, so the
+ *  buttons are set from what those percentages really ask for. */
+function fromPreset({ b }: Preset, names: string[], nickname: string): Builder {
+  const whole: Builder = { ...defaultConfig(b.mode, nickname), ...b, mixOn: b.mixOn ?? false, mix: b.mix ?? {}, picked: (b.picked ?? []).filter((n) => names.includes(n)) };
+  const used = shares(whole, names).map((s) => s.name);
+  return { ...whole, picked: used.length === names.length ? [] : used };
 }
 
 function toConfig(b: Builder, names: string[]): MatchConfig {
@@ -101,6 +118,7 @@ export default function PlayPage() {
   const [presets, setPresets] = useState<Preset[]>(() => load(PRESET_KEY, []));
   const [presetName, setPresetName] = useState("");
   const [topicFilter, setTopicFilter] = useState("");
+  const [everySubtopic, setEverySubtopic] = useState(false);
   const [topicsOpen, setTopicsOpen] = useState<boolean | null>(null);
   const [moreOpen, setMoreOpen] = useState(false);
 
@@ -109,26 +127,35 @@ export default function PlayPage() {
     setB((x) => ({ ...defaultConfig(mode, player.nickname), picked: x.picked, mixOn: x.mixOn, mix: x.mix, topics: x.topics, subtopics: x.subtopics, sets: x.sets, rounds: x.rounds }));
   useEffect(() => localStorage.setItem(LAST_KEY, JSON.stringify({ picked: b.picked, sets: b.sets })), [b.picked, b.sets]);
 
-  const subjects = summary.data?.subjects ?? [];
+  const subjects = summary.data?.subjects ?? NONE;
   const names = subjects.map((s) => s.name);
-  const shown = subjects.filter((s) => !b.picked.length || b.picked.includes(s.name));
+  const reach = (picked: string[]) => topicsFor(subjects, picked);
+  const shown = useMemo(() => topicsFor(subjects, b.picked), [subjects, b.picked]);
   const allSubtopics = useMemo(
-    () => shown.flatMap((s) => s.topics.flatMap((t) => t.subtopics.map((st) => ({ subject: s.name, name: st.name, count: st.count })))),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [summary.data, b.picked],
+    () => shown.flatMap((s) => s.topics.filter((t) => !b.topics?.length || b.topics.includes(t.name)).flatMap((t) => t.subtopics.map((st) => ({ subject: s.name, name: st.name, count: st.count })))),
+    [shown, b.topics],
   );
-  const shownSubtopics = allSubtopics.filter((s) => (s.name + s.subject).toLowerCase().includes(topicFilter.toLowerCase())).slice(0, 60);
+  const foundSubtopics = allSubtopics.filter((s) => (s.name + s.subject).toLowerCase().includes(topicFilter.trim().toLowerCase()));
+  const shownSubtopics = everySubtopic ? foundSubtopics : foundSubtopics.slice(0, SOME_SUBTOPICS);
 
   const toggleIn = <T,>(arr: T[] | undefined, v: T) => (arr?.includes(v) ? arr.filter((x) => x !== v) : [...(arr ?? []), v]);
   /** Topics of subjects no longer chosen are let go, so they cannot empty the session unseen. */
   const pickSubjects = (next: string[]) => {
     const picked = next.length === names.length ? [] : next;
-    const kept = subjects.filter((s) => !picked.length || picked.includes(s.name)).flatMap((s) => s.topics);
+    const kept = reach(picked).flatMap((s) => s.topics);
+    // A subject just added at 0% would light up and bring nothing.
+    const added = (picked.length ? picked : names).filter((n) => !(b.picked.length ? b.picked : names).includes(n) || !picked.length);
     set({
       picked,
+      mix: b.mixOn ? { ...b.mix, ...Object.fromEntries(added.filter((n) => !b.mix[n]).map((n) => [n, 50])) } : b.mix,
       topics: b.topics?.filter((t) => kept.some((x) => x.name === t)),
       subtopics: b.subtopics?.filter((t) => kept.some((x) => x.subtopics.some((y) => y.name === t))),
     });
+  };
+  /** Likewise the subtopics outside the chosen topics. */
+  const pickTopics = (topics: string[]) => {
+    const kept = shown.flatMap((s) => s.topics).filter((t) => !topics.length || topics.includes(t.name));
+    set({ topics, subtopics: b.subtopics?.filter((n) => kept.some((t) => t.subtopics.some((y) => y.name === n))) });
   };
   const plain = (mode: MatchConfigMode) => toConfig({ ...defaultConfig(mode, player.nickname), picked: [], mixOn: false, mix: {} }, []);
   const savePresets = (p: Preset[]) => {
@@ -151,11 +178,11 @@ export default function PlayPage() {
     queryKey: ["preview", playerId, settled],
     queryFn: () => previewMatch({ playerId, config: JSON.parse(settled) as MatchConfig }),
     enabled: names.length > 0,
-    placeholderData: keepPreviousData,
   });
-  const found = preview.data;
-  const checking = settled !== key || preview.isPlaceholderData;
-  const nothing = !checking && found?.available === 0;
+  // A count is shown only while it belongs to the choices on screen.
+  const checking = !names.length || settled !== key || preview.isFetching;
+  const found = checking ? undefined : preview.data;
+  const nothing = found?.available === 0;
   const unit = b.mode === "bonuses" ? "bonus question" : b.mode === "review" || b.status === "missed" ? "question" : "toss-up";
   const official = OFFICIAL.includes(b.mode);
   // A chosen subject that cannot fill its share.
@@ -242,12 +269,12 @@ export default function PlayPage() {
               <Opener open={showTopics} onClick={() => setTopicsOpen(!showTopics)} testid="button-topics" title="Topics" note={b.topics?.length ? `${b.topics.length} chosen` : "All"} />
               {showTopics && (
                 <div className="grid gap-3">
-                  {shown.map((s) => (
+                  {shown.filter((s) => s.topics.length).map((s) => (
                     <div key={s.name} className="grid gap-1.5">
                       {shown.length > 1 && <div className="text-xs text-muted-foreground">{s.name}</div>}
                       <div className="flex flex-wrap gap-1.5">
                         {s.topics.map((t) => (
-                          <Chip key={t.name} testid={`chip-topic-${t.name}`} on={!!b.topics?.includes(t.name)} onClick={() => set({ topics: toggleIn(b.topics, t.name) })}>
+                          <Chip key={t.name} testid={`chip-topic-${t.name}`} on={!!b.topics?.includes(t.name)} onClick={() => pickTopics(toggleIn(b.topics, t.name))}>
                             {t.name}
                           </Chip>
                         ))}
@@ -255,7 +282,7 @@ export default function PlayPage() {
                     </div>
                   ))}
                   {!!b.topics?.length && (
-                    <button type="button" className="justify-self-start text-xs underline text-muted-foreground hover:text-foreground" onClick={() => set({ topics: [] })} data-testid="button-clear-topics">
+                    <button type="button" className="justify-self-start text-xs underline text-muted-foreground hover:text-foreground" onClick={() => pickTopics([])} data-testid="button-clear-topics">
                       Use all topics
                     </button>
                   )}
@@ -323,12 +350,13 @@ export default function PlayPage() {
             <Field label={`Subtopics${b.subtopics?.length ? ` · ${b.subtopics.length} selected` : " · all"}`}>
               <input
                 data-testid="input-subtopic-filter"
-                placeholder="Filter subtopics"
+                placeholder="Search subtopics"
+                aria-label="Search subtopics"
                 value={topicFilter}
                 onChange={(e) => setTopicFilter(e.target.value)}
                 className="h-8 px-2 bg-card border border-input rounded-sm text-sm max-w-xs"
               />
-              <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto">
+              <div className={cn("flex flex-wrap gap-1.5 overflow-y-auto", everySubtopic ? "max-h-72" : "max-h-40")}>
                 {(b.subtopics ?? []).filter((s) => !shownSubtopics.some((x) => x.name === s)).map((s) => (
                   <Chip key={s} on onClick={() => set({ subtopics: toggleIn(b.subtopics, s) })}>
                     {s}
@@ -344,6 +372,14 @@ export default function PlayPage() {
                     {s.name} <span className="opacity-60">{s.count}</span>
                   </Chip>
                 ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground" data-testid="text-subtopics-shown">
+                {foundSubtopics.length ? `Showing ${shownSubtopics.length} of ${plural(foundSubtopics.length, "subtopic")}` : "No subtopic matches."}
+                {foundSubtopics.length > SOME_SUBTOPICS && (
+                  <button type="button" className="underline underline-offset-4 py-1 hover:text-foreground" onClick={() => setEverySubtopic(!everySubtopic)} data-testid="button-all-subtopics">
+                    {everySubtopic ? "Show fewer" : "Show all"}
+                  </button>
+                )}
               </div>
             </Field>
 
@@ -549,13 +585,19 @@ export default function PlayPage() {
               <div className="font-medium">
                 {official ? "Full match" : plural(b.questionCount ?? 10, unit)} · {places.join(" · ")}
               </div>
-              {nothing ? (
+              {checking ? (
+                <div className="mt-0.5 text-muted-foreground" data-testid="text-checking">Checking…</div>
+              ) : preview.isError ? (
+                <div className="mt-0.5 text-muted-foreground">
+                  Could not check these choices. <button type="button" className="underline underline-offset-4" onClick={() => preview.refetch()}>Try again</button>
+                </div>
+              ) : nothing ? (
                 <div className="text-destructive mt-0.5" data-testid="text-no-match">
                   {b.mode === "review" || b.status === "missed" ? "You have no missed questions here." : "No questions match."} Try another subject, set or topic.
                 </div>
               ) : (
                 found && (
-                  <div className={cn("mt-0.5 text-muted-foreground", checking && "opacity-60")}>
+                  <div className="mt-0.5 text-muted-foreground">
                     {!official && found.selected < (b.questionCount ?? 10) ? (
                       <span className="text-foreground" data-testid="text-few-match">
                         Only {plural(found.available, unit)} {found.available === 1 ? "matches" : "match"}, so this will be a short practice. Add a set, topic or subject for more.
@@ -620,7 +662,8 @@ export default function PlayPage() {
                   <li key={p.name + i} className="border-b last:border-b-0 flex items-center">
                     <button
                       data-testid={`button-load-preset-${i}`}
-                      onClick={() => setB({ ...p.b, picked: p.b.picked ?? [] })}
+                      disabled={!names.length}
+                      onClick={() => setB(fromPreset(p, names, player.nickname))}
                       className="flex-1 text-left px-4 py-2 hover:bg-muted"
                     >
                       <div className="text-sm font-medium">{p.name}</div>
@@ -630,7 +673,8 @@ export default function PlayPage() {
                     </button>
                     <button
                       data-testid={`button-launch-preset-${i}`}
-                      onClick={() => launch(toConfig({ ...p.b, picked: p.b.picked ?? [] }, names))}
+                      disabled={pending || !names.length}
+                      onClick={() => launch(toConfig(fromPreset(p, names, player.nickname), names))}
                       className="w-9 h-9 grid place-items-center text-muted-foreground hover:text-foreground"
                       aria-label="Launch preset"
                     >

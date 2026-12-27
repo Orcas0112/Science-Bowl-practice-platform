@@ -6,9 +6,11 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { CountItem } from './countItem';
+import type { SimilarPlan } from './similarPlan';
 
 export interface MatchPreview {
   available: number;
   selected: number;
   subjects: CountItem[];
+  similar: SimilarPlan | null;
 }

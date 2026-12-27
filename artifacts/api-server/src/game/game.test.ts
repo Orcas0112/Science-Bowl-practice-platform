@@ -5,12 +5,12 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import assert from "node:assert/strict";
-import { byId, questions } from "./bank";
+import { byId, inSubject, questions, SUBJECTS } from "./bank";
 import { evaluate } from "./answers";
 import { apply, loadQuestion, RuleError, type Action } from "./engine";
 import { attempts, history, topicProgress } from "./attempts";
 import { stats } from "./stats";
-import { buildQueue, rng, seenIn } from "./select";
+import { buildQueue, candidates, rng, seenIn, similarPlan } from "./select";
 import { view } from "./view";
 import { perspective } from "./perspective";
 import { applyAction, clipsNeeded, createRoom, joinRoom, roomView, advance, type RoomState } from "../rooms/room";
@@ -143,8 +143,9 @@ test("answer evaluation", () => {
 test("selection respects subject percentages, pairing and the daily seed", () => {
   const past = { seen: new Set<string>(), missed: new Set<string>(), answered: new Set<string>() };
   const queue = buildQueue({ ...config, mode: "custom", subjects: [{ name: "Mathematics", percent: 50 }, { name: "Physics", percent: 30 }, { name: "Energy", percent: 20 }] }, past, "s", 10);
-  const subjects = queue.map(([t]) => byId.get(t!)!.subject);
-  assert.deepEqual(["Mathematics", "Physics", "Energy"].map((n) => subjects.filter((x) => x === n).length), [5, 3, 2]);
+  const held = queue.map(([t]) => byId.get(t!)!);
+  assert.equal(held.filter((q) => q.subject === "Mathematics" && q.printedCategory !== "Energy").length, 5);
+  assert.ok(held.every((q) => ["Mathematics", "Physics", "Energy"].some((n) => inSubject(q, n))));
   for (const [t, b] of queue) if (b) assert.equal(byId.get(b)!.id, byId.get(t!)!.pairId);
   const daily = () => buildQueue({ ...config, mode: "daily" }, past, "daily-2026-12-23", 10);
   assert.deepEqual(daily(), daily());
@@ -152,7 +153,7 @@ test("selection respects subject percentages, pairing and the daily seed", () =>
 
 test("a subject repeated in a request gets one share, never more questions than asked for", () => {
   const none = { seen: new Set<string>(), missed: new Set<string>(), answered: new Set<string>() };
-  const [x, y] = [...new Set(questions.map((q) => q.subject))];
+  const [x, y] = ["Mathematics", "Chemistry"];
   const subjects = [...Array(500).fill({ name: x, percent: 50 }), { name: y, percent: 50 }] as MatchConfig["subjects"];
   const queue = buildQueue({ ...config, mode: "custom", subjects }, none, "s", 20);
   assert.equal(queue.length, 20);
@@ -606,11 +607,11 @@ test("a topic is called weak only after five different questions", () => {
 test("chosen subjects and topics are kept to, shared evenly, and topped up when one runs short", () => {
   const ask = (c: Partial<MatchConfig>, n = 10) => buildQueue({ ...config, mode: "custom", ...c }, none(), "x", n).map(([t]) => byId.get(t!)!);
   const even = ask({ subjects: [{ name: "Physics", percent: 50 }, { name: "Energy", percent: 50 }] });
-  assert.deepEqual([even.filter((q) => q.subject === "Physics").length, even.filter((q) => q.subject === "Energy").length], [5, 5]);
-  const short = ask({ sets: [16], subjects: [{ name: "Physics", percent: 50 }, { name: "Energy", percent: 50 }] });
-  assert.equal(short.length, 10);
-  assert.equal(short.filter((q) => q.subject === "Energy").length, 1);
-  assert.equal(new Set(short.map((q) => q.id)).size, 10);
+  assert.ok(even.filter((q) => q.subject === "Physics").length >= 5 && even.filter((q) => inSubject(q, "Energy")).length >= 5);
+  // Set 16 has 27 Energy toss-ups for a share of 32, so Physics fills in.
+  const short = ask({ sets: [16], subjects: [{ name: "Energy", percent: 90 }, { name: "Physics", percent: 10 }] }, 36);
+  assert.equal(short.filter((q) => inSubject(q, "Energy")).length, 27);
+  assert.equal(new Set(short.map((q) => q.id)).size, 36);
   assert.ok(ask({ topics: ["Mechanics"] }).every((q) => q.topic === "Mechanics"));
 });
 
@@ -800,4 +801,69 @@ test("a session left before its first result can be resumed, with the last one t
   assert.deepEqual([r.unfinished?.id, r.recentMatches.map((m) => m.id)], ["left", [done.id]]);
   assert.equal(stats([left, done]).unfinished, null);
   assert.equal(stats([left], new Set(["left"])).unfinished!.online, true);
+});
+
+test("every question carries its printed category beside its learning subject", () => {
+  const n = new Map<string, number>();
+  for (const q of questions) n.set(q.printedCategory, (n.get(q.printedCategory) ?? 0) + 1);
+  assert.deepEqual(Object.fromEntries([...n].sort()), { Biology: 54, Chemistry: 54, "Earth and Space Science": 798, Energy: 522, "Life Science": 740, Mathematics: 794, "Physical Science": 736, Physics: 54 });
+  assert.equal(byId.get("S11-R14-TU05")!.subject, "Physics");
+  assert.equal(byId.get("S11-R14-TU05")!.printedCategory, "Energy");
+});
+
+test("Energy practice holds learning-subject and printed Energy, 264 toss-ups and 27 in Set 16, each once", () => {
+  const energy = [{ name: "Energy", percent: 1 }];
+  const pool = (c: Partial<MatchConfig>) => candidates({ ...config, mode: "custom", ...c }, none()).pool;
+  const all = pool({ subjects: energy });
+  assert.equal(all.length, 264);
+  assert.equal(new Set(all).size, 264);
+  assert.ok(all.some((q) => q.subject === "Energy" && q.printedCategory !== "Energy") && all.some((q) => q.subject !== "Energy"));
+  assert.equal(pool({ subjects: energy, sets: [16] }).length, 27);
+  const both = { sets: [16], subjects: [...energy, { name: "Physics", percent: 1 }, { name: "Biology and Life Science", percent: 1 }] };
+  const queue = buildQueue({ ...config, mode: "custom", ...both }, none(), "x", 100);
+  assert.equal(queue.length, pool(both).length, "the preview counts what a session can hold");
+  assert.equal(new Set(queue.map(([t]) => t)).size, queue.length);
+  assert.ok(candidates({ ...config, mode: "bonuses", subjects: energy }, none()).pool.every((q) => q.kind === "bonus" && inSubject(q, "Energy")));
+  // In results an Energy question keeps its learning subject.
+  assert.equal(stats([solo(byId.get("S11-R14-TU05")!, "right")]).subjects[0]!.subject, "Physics");
+});
+
+test("a question of two chosen subjects never costs either its share", () => {
+  for (const other of ["Biology and Life Science", "Physics", "Chemistry"])
+    for (const names of [["Energy", other], [other, "Energy"]]) {
+      const c = { ...config, mode: "custom" as const, sets: [16], subjects: names.map((name) => ({ name, percent: 1 })) };
+      const { pool } = candidates(c, none());
+      const only = (a: string, b: string) => pool.filter((q) => inSubject(q, a) && !inSubject(q, b)).length, shared = pool.length - only("Energy", other) - only(other, "Energy");
+      const picked = buildQueue(c, none(), "x", 40).map(([t]) => byId.get(t!)!);
+      assert.equal(picked.length, Math.min(40, pool.length));
+      // Each side reaches 20, or everything it has.
+      for (const [a, b] of [["Energy", other], [other, "Energy"]] as const)
+        assert.ok(picked.filter((q) => inSubject(q, a)).length >= Math.min(20, only(a, b) + shared), `${a} beside ${b}`);
+    }
+});
+
+test("similar questions come from the subtopic first, then the topic, new ones only", () => {
+  const near = (q: Question) => questions.filter((x) => !x.skipScoring && x.id !== q.id && x.subject === q.subject && x.topic === q.topic);
+  const from = questions.find((q) => q.kind === "tossup" && near(q).filter((x) => x.subtopic === q.subtopic).length > 6 && near(q).filter((x) => x.subtopic !== q.subtopic).length > 9)!;
+  const close = near(from).filter((x) => x.subtopic === from.subtopic), rest = near(from).filter((x) => x.subtopic !== from.subtopic);
+  const ask = (seen: Question[], heard = false) => {
+    const h = { ...none(), seen: new Set([from, ...seen].map((q) => q.id)) }, c: MatchConfig = { ...config, mode: "custom", similarTo: { questionId: from.id, heard } };
+    const queue = buildQueue(c, h, "x", 5), ids = queue.map(([t, b]) => (t ?? b)!), got = ids.map((id) => byId.get(id)!), plan = similarPlan(c, h, 5)!;
+    assert.equal(new Set(ids).size, ids.length);
+    assert.ok(!ids.includes(from.id) && got.every((q) => h.seen.has(q.id) === heard && q.topic === from.topic));
+    assert.deepEqual([plan.onSubtopic, plan.onTopic], [got.filter((q) => q.subtopic === from.subtopic).length, got.filter((q) => q.subtopic !== from.subtopic).length], "what is told is what is played");
+    return [plan.onSubtopic, plan.onTopic, plan.heard];
+  };
+  assert.deepEqual(ask([]), [5, 0, 0]);
+  assert.deepEqual(ask(close.slice(2)), [2, 3, close.length - 2]);
+  assert.deepEqual(ask([...close.slice(1), ...rest.slice(1)]), [1, 1, close.length + rest.length - 2], "fewer than asked for, and not filled with heard ones");
+  assert.deepEqual(ask([...close, ...rest]).slice(0, 2), [0, 0]);
+  assert.deepEqual(ask([...close, ...rest], true).slice(0, 2), [5, 0]);
+  assert.deepEqual(buildQueue({ ...config, mode: "custom", similarTo: { questionId: "nope" } }, none(), "x", 5), []);
+});
+
+test("practice on similar questions is not a random selection", () => {
+  const by = SUBJECTS.flatMap((s) => questions.filter((q) => q.subject === s && !q.skipScoring).slice(0, 17));
+  const run = (extra: Partial<MatchConfig>) => unlocks([{ ...record(by.map((q, i) => event({ qid: q.id, subject: q.subject, tossIndex: i }))), config: { ...config, mode: "custom", ...extra } }]).includes("Maximum Entropy");
+  assert.deepEqual([run({}), run({ similarTo: { questionId: tossup.id } })], [true, false]);
 });

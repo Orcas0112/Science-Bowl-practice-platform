@@ -37,5 +37,9 @@ export function usePractice() {
     busy.current = false;
     setLooking(false);
   };
-  return { review, similar, pending: pending || looking };
+  /** Questions like this one. What it will be made of is asked first, so the player can be told. */
+  const likeConfig = (questionId: string, heard = false, questionCount = 5): MatchConfig => ({ ...base, mode: "custom", similarTo: { questionId, heard }, questionCount });
+  const planLike = async (questionId: string) => (await previewMatch({ playerId, config: likeConfig(questionId) })).similar ?? null;
+  const like = (questionId: string, heard: boolean, count: number) => launch(likeConfig(questionId, heard, count));
+  return { review, similar, planLike, like, pending: pending || looking };
 }

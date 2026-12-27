@@ -31,4 +31,5 @@ export interface QuestionDetail {
   source: string;
   /** @nullable */
   pairId: string | null;
+  printedCategory: string;
 }

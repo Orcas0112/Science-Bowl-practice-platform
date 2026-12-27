@@ -4,7 +4,7 @@ export type Team = "A" | "B";
 export type Kind = "tossup" | "bonus";
 
 export interface Question {
-  id: string; subject: string; level: string; topic: string; subtopic: string;
+  id: string; subject: string; printedCategory: string; level: string; topic: string; subtopic: string;
   set: number; round: number; number: number; kind: Kind; format: "mc" | "short";
   speech: string; ocrConfidence: number; caution: boolean; skipScoring: boolean;
   answer: string; validatedAnswer: string | null; explanation: string; note: string | null;
@@ -18,6 +18,8 @@ export interface MatchConfig {
   status?: "any" | "unseen" | "missed" | "unanswered";
   /** Review mode: exactly these questions, each on its own. */
   questionIds?: string[];
+  /** Custom mode: questions like this one, from its subtopic first and then its topic. New ones, or only ones heard before. */
+  similarTo?: { questionId: string; heard?: boolean };
   questionCount?: number;
   presentation: "voice" | "text" | "both";
   answerMethod: "typed" | "spoken" | "judge";

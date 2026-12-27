@@ -1244,6 +1244,12 @@
       "items": {
        "$ref": "#/components/schemas/TopicInfo"
       }
+     },
+     "alsoTopics": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/TopicInfo"
+      }
      }
     },
     "required": [
@@ -1251,7 +1257,8 @@
      "count",
      "tossups",
      "bonuses",
-     "topics"
+     "topics",
+     "alsoTopics"
     ]
    },
    "BankSummary": {
@@ -1458,6 +1465,9 @@
        "string",
        "null"
       ]
+     },
+     "printedCategory": {
+      "type": "string"
      }
     },
     "required": [
@@ -1479,7 +1489,8 @@
      "note",
      "status",
      "source",
-     "pairId"
+     "pairId",
+     "printedCategory"
     ]
    },
    "PlayerInput": {
@@ -1901,6 +1912,21 @@
       },
       "maxItems": 200,
       "description": "Review mode only: exactly these questions, each on its own"
+     },
+     "similarTo": {
+      "type": "object",
+      "description": "Custom mode only: questions like this one, new ones unless heard is set",
+      "properties": {
+       "questionId": {
+        "type": "string"
+       },
+       "heard": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "questionId"
+      ]
      }
     },
     "required": [
@@ -3613,12 +3639,23 @@
       "items": {
        "$ref": "#/components/schemas/CountItem"
       }
+     },
+     "similar": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/SimilarPlan"
+       },
+       {
+        "type": "null"
+       }
+      ]
      }
     },
     "required": [
      "available",
      "selected",
-     "subjects"
+     "subjects",
+     "similar"
     ]
    },
    "TopicProgress": {
@@ -3753,6 +3790,33 @@
      "early",
      "toReview",
      "status"
+    ]
+   },
+   "SimilarPlan": {
+    "type": "object",
+    "properties": {
+     "subtopic": {
+      "type": "string"
+     },
+     "topic": {
+      "type": "string"
+     },
+     "onSubtopic": {
+      "type": "integer"
+     },
+     "onTopic": {
+      "type": "integer"
+     },
+     "heard": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "subtopic",
+     "topic",
+     "onSubtopic",
+     "onTopic",
+     "heard"
     ]
    }
   }
