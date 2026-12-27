@@ -202,7 +202,8 @@ router.get("/flair/:achievementId", async (req, res) => {
 });
 router.get("/players/:playerId/stats", async (req, res) => {
   const p = await findPlayer(req.params.playerId);
-  res.json(stats(await states(p.id)));
+  const own = await records(p.id);
+  res.json(stats(own.map((r) => r.state), new Set(own.filter((r) => r.record.people).map((r) => r.state.id))));
 });
 /** The questions behind the numbers: one match, one topic, everything missed, and so on. */
 router.get("/attempts", async (req, res) => {

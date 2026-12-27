@@ -1129,7 +1129,25 @@
         "interrupts",
         "timed",
         "toreview",
-        "recovered"
+        "recovered",
+        "firstanswered",
+        "firstnobuzz",
+        "firstnotright"
+       ]
+      }
+     },
+     {
+      "name": "tag",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "unknown",
+        "slip",
+        "early",
+        "misheard",
+        "none"
        ]
       }
      },
@@ -2621,6 +2639,9 @@
      },
      "finished": {
       "type": "boolean"
+     },
+     "online": {
+      "type": "boolean"
      }
     },
     "required": [
@@ -2630,7 +2651,8 @@
      "scoreA",
      "scoreB",
      "result",
-     "finished"
+     "finished",
+     "online"
     ]
    },
    "Stats": {
@@ -2725,6 +2747,25 @@
       "items": {
        "$ref": "#/components/schemas/Accuracy"
       }
+     },
+     "firstChances": {
+      "$ref": "#/components/schemas/FirstChances"
+     },
+     "subjects": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/SubjectProgress"
+      }
+     },
+     "unfinished": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/MatchSummary"
+       },
+       {
+        "type": "null"
+       }
+      ]
      }
     },
     "required": [
@@ -2748,7 +2789,10 @@
      "firstTry",
      "recovered",
      "topics",
-     "byTopic"
+     "byTopic",
+     "firstChances",
+     "subjects",
+     "unfinished"
     ]
    },
    "DailyInfo": {
@@ -3448,6 +3492,15 @@
        "misheard",
        null
       ]
+     },
+     "own": {
+      "type": "boolean"
+     },
+     "firstAnswer": {
+      "type": "boolean"
+     },
+     "heardBefore": {
+      "type": "boolean"
      }
     },
     "required": [
@@ -3471,7 +3524,10 @@
      "explanation",
      "note",
      "scorable",
-     "tag"
+     "tag",
+     "own",
+     "firstAnswer",
+     "heardBefore"
     ]
    },
    "AttemptPage": {
@@ -3596,6 +3652,9 @@
        "weak",
        "fine"
       ]
+     },
+     "wrong": {
+      "type": "integer"
      }
     },
     "required": [
@@ -3605,6 +3664,93 @@
      "right",
      "early",
      "noBuzz",
+     "toReview",
+     "status",
+     "wrong"
+    ]
+   },
+   "FirstChances": {
+    "type": "object",
+    "description": "First chances only: the player answered, or time ran out while they had no teammates",
+    "properties": {
+     "tried": {
+      "type": "integer"
+     },
+     "right": {
+      "type": "integer"
+     },
+     "wrong": {
+      "type": "integer"
+     },
+     "noBuzz": {
+      "type": "integer"
+     },
+     "early": {
+      "type": "integer"
+     },
+     "toReview": {
+      "type": "integer"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "unknown",
+       "weak",
+       "fine"
+      ]
+     }
+    },
+    "required": [
+     "tried",
+     "right",
+     "wrong",
+     "noBuzz",
+     "early",
+     "toReview",
+     "status"
+    ]
+   },
+   "SubjectProgress": {
+    "type": "object",
+    "description": "First chances only: the player answered, or time ran out while they had no teammates",
+    "properties": {
+     "subject": {
+      "type": "string"
+     },
+     "tried": {
+      "type": "integer"
+     },
+     "right": {
+      "type": "integer"
+     },
+     "wrong": {
+      "type": "integer"
+     },
+     "noBuzz": {
+      "type": "integer"
+     },
+     "early": {
+      "type": "integer"
+     },
+     "toReview": {
+      "type": "integer"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "unknown",
+       "weak",
+       "fine"
+      ]
+     }
+    },
+    "required": [
+     "subject",
+     "tried",
+     "right",
+     "wrong",
+     "noBuzz",
+     "early",
      "toReview",
      "status"
     ]

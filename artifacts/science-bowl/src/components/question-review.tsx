@@ -57,11 +57,11 @@ export function QuestionReplay({ questionId, shown = false, listen: canListen = 
 
 const RESULT = {
   correct: { label: "Correct", icon: Check, tone: "text-ok" },
-  missed: { label: "Missed", icon: X, tone: "text-destructive" },
+  missed: { label: "Incorrect", icon: X, tone: "text-destructive" },
   nobuzz: { label: "No buzz", icon: Minus, tone: "text-foreground" },
   other: { label: "Someone else answered", icon: Minus, tone: "text-muted-foreground" },
 };
-const TAGS: { value: NonNullable<MissTagInputTag>; label: string }[] = [
+export const TAGS: { value: NonNullable<MissTagInputTag>; label: string }[] = [
   { value: "unknown", label: "Didn't know it" },
   { value: "slip", label: "Calculation slip" },
   { value: "early", label: "Buzzed too early" },
@@ -78,7 +78,8 @@ function AttemptRow({ a, n }: { a: Attempt; n?: number }) {
   const tagMiss = useTagMiss();
   const [tag, setTag] = useState(a.tag);
   useEffect(() => setTag(a.tag), [a.tag]);
-  const r = RESULT[a.result];
+  const r = RESULT[a.result], label = a.result === "nobuzz" && !a.own ? "Team no buzz" : r.label;
+  const reason = TAGS.find((t) => t.value === tag)?.label;
   const mark = (value: NonNullable<MissTagInputTag>) => {
     const next = tag === value ? null : value;
     setTag(next);
@@ -96,7 +97,10 @@ function AttemptRow({ a, n }: { a: Attempt; n?: number }) {
           <span className="block text-sm font-medium truncate">{a.topic}</span>
           <span className="block text-xs text-muted-foreground truncate">{a.subject} · {refOf(a)}</span>
         </span>
-        <span className={cn("text-xs shrink-0 text-right max-w-[90px] sm:max-w-none", r.tone)}>{r.label}</span>
+        <span className={cn("text-xs shrink-0 text-right max-w-[90px] sm:max-w-none", r.tone)}>
+          {label}
+          {reason && <span className="block text-muted-foreground" data-testid="text-miss-reason">{reason}</span>}
+        </span>
         <ChevronDown className={cn("w-4 h-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-180")} aria-hidden />
       </button>
       {open && (
@@ -115,6 +119,11 @@ function AttemptRow({ a, n }: { a: Attempt; n?: number }) {
               <dd className="text-base font-medium break-words" data-testid="text-correct-answer">{a.correctAnswer}</dd>
             </div>
           </dl>
+          {(a.first ? a.heardBefore : a.firstAnswer) && (
+            <p className="text-xs text-muted-foreground" data-testid="text-first-note">
+              {a.first ? "Your first chance at this question, but it had been read to you before." : "Your first answer to this question. You did not buzz on your first chance."}
+            </p>
+          )}
           {a.interrupted && <p className="text-xs text-muted-foreground">You buzzed before the question was finished.</p>}
           {a.explanation && <p className="text-muted-foreground leading-relaxed max-w-[75ch]">{a.explanation}</p>}
           {a.note && <p className="text-xs border-l-2 pl-2 text-muted-foreground">{a.note}</p>}
@@ -147,7 +156,7 @@ export function AttemptList({ items, numbered }: { items: Attempt[]; numbered?: 
 export function MatchReview({ matchId, title = "Your questions", note }: { matchId: string; title?: string; note?: string }) {
   const { playerId } = usePlayer();
   const params = { playerId, matchId };
-  const q = useListAttempts(params, { query: { queryKey: getListAttemptsQueryKey(params) } });
+  const q = useListAttempts(params, { query: { queryKey: getListAttemptsQueryKey(params), refetchOnMount: "always" } });
   const { review, similar, pending } = usePractice();
   if (q.isLoading) return <Skeleton className="h-40" />;
   if (q.isError || !q.data) return <div className="border bg-card"><ErrorRow onRetry={() => q.refetch()} what="your questions" /></div>;
@@ -155,13 +164,13 @@ export function MatchReview({ matchId, title = "Your questions", note }: { match
   if (!items.length) return null;
   const misses = items.filter(isMiss), again = misses.filter((a) => a.scorable);
   const count = (r: Attempt["result"]) => items.filter((a) => a.result === r).length;
-  const parts = [`${count("correct")} correct`, `${count("missed")} missed`, ...(count("nobuzz") ? [`${count("nobuzz")} no buzz`] : [])];
+  const parts = [`${count("correct")} correct`, `${count("missed")} incorrect`, ...(count("nobuzz") ? [`${count("nobuzz")} no buzz`] : [])];
   return (
     <section className="border bg-card" data-testid="panel-match-review">
       <div className="px-4 py-3 border-b flex flex-wrap items-center gap-x-4 gap-y-3">
         <div className="flex-1 min-w-[180px]">
           <h2 className="font-display text-lg font-semibold">{title}</h2>
-          <div className="text-sm text-muted-foreground">{parts.join(" · ")}</div>
+          <div className="text-sm text-muted-foreground">{parts.join(" · ")}{q.isFetching && <span role="status"> · Updating…</span>}</div>
         </div>
         <div className="flex flex-wrap gap-2">
           {again.length > 0 && <Btn disabled={pending} data-testid="button-review-misses" onClick={() => review(again.map((a) => a.questionId))}>Review my misses</Btn>}

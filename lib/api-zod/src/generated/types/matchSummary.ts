@@ -14,4 +14,5 @@ export interface MatchSummary {
   scoreB: number;
   result: string;
   finished: boolean;
+  online: boolean;
 }

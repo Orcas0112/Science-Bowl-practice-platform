@@ -308,7 +308,8 @@ export const GetPlayerStatsResponse = zod.object({
   "scoreA": zod.int(),
   "scoreB": zod.int(),
   "result": zod.string(),
-  "finished": zod.boolean()
+  "finished": zod.boolean(),
+  "online": zod.boolean()
 })),
   "moments": zod.array(zod.object({
   "title": zod.string(),
@@ -330,13 +331,43 @@ export const GetPlayerStatsResponse = zod.object({
   "early": zod.int(),
   "noBuzz": zod.int(),
   "toReview": zod.int(),
-  "status": zod.enum(['unknown', 'weak', 'fine'])
+  "status": zod.enum(['unknown', 'weak', 'fine']),
+  "wrong": zod.int()
 })),
   "byTopic": zod.array(zod.object({
   "name": zod.string(),
   "attempts": zod.int(),
   "correct": zod.int()
-}))
+})),
+  "firstChances": zod.object({
+  "tried": zod.int(),
+  "right": zod.int(),
+  "wrong": zod.int(),
+  "noBuzz": zod.int(),
+  "early": zod.int(),
+  "toReview": zod.int(),
+  "status": zod.enum(['unknown', 'weak', 'fine'])
+}).describe('First chances only: the player answered, or time ran out while they had no teammates'),
+  "subjects": zod.array(zod.object({
+  "subject": zod.string(),
+  "tried": zod.int(),
+  "right": zod.int(),
+  "wrong": zod.int(),
+  "noBuzz": zod.int(),
+  "early": zod.int(),
+  "toReview": zod.int(),
+  "status": zod.enum(['unknown', 'weak', 'fine'])
+}).describe('First chances only: the player answered, or time ran out while they had no teammates')),
+  "unfinished": zod.union([zod.object({
+  "id": zod.string(),
+  "date": zod.string(),
+  "mode": zod.string(),
+  "scoreA": zod.int(),
+  "scoreB": zod.int(),
+  "result": zod.string(),
+  "finished": zod.boolean(),
+  "online": zod.boolean()
+}),zod.null()])
 })
 
 
@@ -433,7 +464,8 @@ export const GetDailyResponse = zod.object({
   "scoreA": zod.int(),
   "scoreB": zod.int(),
   "result": zod.string(),
-  "finished": zod.boolean()
+  "finished": zod.boolean(),
+  "online": zod.boolean()
 })),
   "results": zod.array(zod.boolean()).nullable().describe('Right or wrong for each question, once finished'),
   "streak": zod.int(),
@@ -1891,7 +1923,8 @@ export const ListAttemptsQueryParams = zod.object({
   "set": zod.coerce.number().int().optional(),
   "kind": zod.enum(['tossup', 'bonus']).optional(),
   "day": zod.coerce.string().optional(),
-  "result": zod.enum(['answered', 'correct', 'missed', 'nobuzz', 'first', 'firstright', 'firstmissed', 'interrupts', 'timed', 'toreview', 'recovered']).optional(),
+  "result": zod.enum(['answered', 'correct', 'missed', 'nobuzz', 'first', 'firstright', 'firstmissed', 'interrupts', 'timed', 'toreview', 'recovered', 'firstanswered', 'firstnobuzz', 'firstnotright']).optional(),
+  "tag": zod.enum(['unknown', 'slip', 'early', 'misheard', 'none']).optional(),
   "page": zod.coerce.number().int().optional()
 })
 
@@ -1920,7 +1953,10 @@ export const ListAttemptsResponse = zod.object({
   "explanation": zod.string(),
   "note": zod.string().nullable(),
   "scorable": zod.boolean(),
-  "tag": zod.union([zod.literal('unknown'),zod.literal('slip'),zod.literal('early'),zod.literal('misheard'),zod.literal(null)]).nullable()
+  "tag": zod.union([zod.literal('unknown'),zod.literal('slip'),zod.literal('early'),zod.literal('misheard'),zod.literal(null)]).nullable(),
+  "own": zod.boolean(),
+  "firstAnswer": zod.boolean(),
+  "heardBefore": zod.boolean()
 }))
 })
 

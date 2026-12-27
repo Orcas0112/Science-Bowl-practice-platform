@@ -21,4 +21,7 @@ export const ListAttemptsResult = {
   timed: 'timed',
   toreview: 'toreview',
   recovered: 'recovered',
+  firstanswered: 'firstanswered',
+  firstnobuzz: 'firstnobuzz',
+  firstnotright: 'firstnotright',
 } as const;

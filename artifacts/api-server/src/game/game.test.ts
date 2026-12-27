@@ -598,6 +598,9 @@ test("a topic is called weak only after five different questions", () => {
   assert.equal(topicProgress(attempts([...four, play(list[0]!)]))[0]!.status, "unknown");
   const five = topicProgress(attempts([...four, play(list[4]!)]))[0]!;
   assert.deepEqual([five.status, five.tried, five.right], ["weak", 5, 0]);
+  // 60% is fine, anything under it is weak.
+  const status = (right: number) => topicProgress(attempts(list.map((q, i) => solo(q, i < right ? "right" : "wrong"))))[0]!.status;
+  assert.deepEqual([status(2), status(3)], ["weak", "fine"]);
 });
 
 test("chosen subjects and topics are kept to, shared evenly, and topped up when one runs short", () => {
@@ -718,4 +721,83 @@ test("a question left in the middle of its reading counts as heard", () => {
   act(s, { type: "start_reading" });
   assert.deepEqual([...seenIn([s])], [tossup.id]);
   assert.ok(!("heard" in view(s)));
+});
+
+/** One toss-up played alone, a second after the one before it. */
+let tick = 0;
+function solo(q: Question, how: "right" | "wrong" | "silent") {
+  const s = match("custom");
+  Object.assign(s, { id: `solo-${++tick}`, seats: s.seats.filter((x) => x.team === "A"), queue: [[q.id, null]] });
+  s.config.answerMethod = "judge";
+  const steps: Action[] = [...read, ...(how === "silent" ? [{ type: "timeout" }] : [buzz("A-C"), answer(how === "right" ? "__correct__" : "__incorrect__")])];
+  for (const a of steps) apply(s, a, 1_000_000 + tick * 1000, rng("y"));
+  assert.equal(s.phase, "result");
+  return s;
+}
+const count = (all: MatchState[], f: Parameters<typeof history>[1]) => history(all, f).total;
+
+test("fifteen first chances: 4 correct, 1 incorrect and 10 with no buzz", () => {
+  const list = questions.filter((q) => q.kind === "tossup" && q.topic === "Mechanics" && !q.skipScoring).slice(0, 15);
+  const all = list.map((q, i) => solo(q, i < 4 ? "right" : i < 5 ? "wrong" : "silent"));
+  const check = (r: ReturnType<typeof stats>) => {
+    for (const x of [r.firstChances, r.topics[0]!, r.subjects[0]!]) assert.deepEqual([x.right, x.wrong, x.noBuzz, x.tried, x.status], [4, 1, 10, 15, "weak"]);
+  };
+  check(stats(all));
+  for (const where of [{}, { topic: "Mechanics" }, { subject: "Physics" }])
+    for (const [result, n] of [["first", 15], ["firstanswered", 5], ["firstright", 4], ["firstmissed", 1], ["firstnobuzz", 10], ["firstnotright", 11]] as const)
+      assert.equal(count(all, { ...where, result }), n, result);
+  assert.deepEqual(history(all, { result: "firstnobuzz" }).items.map((x) => x.questionId).sort(), list.slice(5).map((q) => q.id).sort());
+  // Playing them all again, and right, leaves the first results as they were.
+  const again = [...all, ...list.map((q) => solo(q, "right"))];
+  check(stats(again));
+  assert.equal(stats(again).recovered, 11);
+  assert.equal(count(again, { result: "recovered" }), 11);
+});
+
+test("someone else's answer is neither a miss, a no buzz nor a chance, and being right later is not a recovery", () => {
+  const theirs = match();
+  act(theirs, ...read, buzz("B-C"), answer(letter));
+  const later = solo(tossup, "right");
+  const list = attempts([theirs, later]);
+  assert.deepEqual(list.map((a) => [a.result, a.own, a.first, a.firstAnswer, a.heardBefore]), [["other", false, false, false, false], ["correct", true, true, true, true]]);
+  const r = stats([theirs, later]);
+  assert.deepEqual([r.firstChances.right, r.firstChances.tried, r.recovered, r.noBuzz], [1, 1, 0, 0]);
+});
+
+test("time running out is a player's own no buzz only when they had no teammates", () => {
+  const bots = match();
+  bots.seats[1]!.type = "computer";
+  act(bots, ...read, { type: "timeout" });
+  assert.deepEqual(attempts([bots]).map((a) => [a.result, a.first]), [["nobuzz", true]]);
+  const team = match();
+  team.seats.push({ code: "A-1", team: "A", type: "computer", name: "Bot" });
+  act(team, ...read, { type: "timeout" });
+  assert.deepEqual(attempts([team]).map((a) => [a.result, a.own, a.first]), [["nobuzz", false, false]]);
+  assert.equal(stats([team]).topics[0]!.tried, 0);
+  assert.equal(stats([team]).noBuzz, 1);
+});
+
+test("a first answer after a silent first chance is told apart, and a recovered question counts once", () => {
+  const all = [solo(tossup, "silent"), solo(tossup, "wrong"), solo(tossup, "right"), solo(tossup, "right")];
+  assert.deepEqual(attempts(all).map((a) => [a.first, a.firstAnswer]), [[true, false], [false, true], [false, false], [false, false]]);
+  assert.equal(stats(all).recovered, 1);
+  assert.equal(stats([solo(tossup, "right"), solo(tossup, "wrong"), solo(tossup, "right")]).recovered, 0);
+});
+
+test("history can be narrowed to a reason, and misses without one stay listed", () => {
+  const all = [solo(tossup, "wrong"), solo(crossed, "silent"), solo(tossup, "right")];
+  const tags = { [`${all[0]!.id.slice(0, 8)}-0`]: "slip" as const };
+  assert.deepEqual(history(all, { tag: "slip" }, tags).items.map((x) => [x.questionId, x.tag]), [[tossup.id, "slip"]]);
+  assert.deepEqual(history(all, { tag: "none" }, tags).items.map((x) => x.questionId), [crossed.id]);
+  assert.equal(history(all, {}, tags).total, 3);
+});
+
+test("a session left before its first result can be resumed, with the last one that has results", () => {
+  const done = solo(tossup, "right"), left = match("custom");
+  left.id = "left";
+  act(left, { type: "start_reading" });
+  const r = stats([done, left]);
+  assert.deepEqual([r.unfinished?.id, r.recentMatches.map((m) => m.id)], ["left", [done.id]]);
+  assert.equal(stats([left, done]).unfinished, null);
+  assert.equal(stats([left], new Set(["left"])).unfinished!.online, true);
 });
