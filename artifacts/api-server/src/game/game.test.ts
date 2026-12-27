@@ -1636,6 +1636,30 @@ test("the reason is shown with the ruling only, and in a room only to the judge"
   assert.equal(roomView(room, given("S11-R01-TU14", "X"), "guest", 0).match!.judgeNote, null);
 });
 
+test("on numbered items, the common ways to say all or none count, and no other answer does", () => {
+  const plain = (q: Question) => (q.validatedAnswer ?? q.answer).replace(/ \(.*/, "");
+  const numbered = questions.filter((q) => q.format === "short" && !q.skipScoring && /1\).*2\)/s.test(q.speech) && !orderMatters(q.speech));
+  const how = (q: Question) => q.speech.match(/(?:^|[\s;:,(])\d\)/g)!.length, word = ["", "", "two", "three", "four", "five"];
+  const all = numbered.filter((q) => /^all( of them)?$/i.test(plain(q))), none = numbered.filter((q) => /^none( of them)?$/i.test(plain(q)));
+  assert.deepEqual([all.length, none.length], [42, 12]); // with one corrected key, S13-R13-B06
+  const ALL = (n: number) => ["all", "All of them", "all of these", "all of the above", `all ${n}`, `all ${word[n]}`, `all ${word[n]} of them`, `all of the ${word[n]}`, "all of the statements", "all of the following", "“All of the above”?", "all-of-the-above", "everything", `all of them (${"1, 2, 3, 4".slice(0, 3 * n - 2)})`];
+  const NONE = (n: number) => ["none", "None of them", "none of these", "none of the above", `none of the ${word[n]}`, "none of the statements", "none of the following"];
+  for (const spoken of [false, true]) {
+    for (const q of all) for (const g of ALL(how(q))) assert.equal(evaluate(q, g, spoken), "correct", `${q.id}: ${g}`);
+    for (const q of none) for (const g of NONE(how(q))) assert.equal(evaluate(q, g, spoken), "correct", `${q.id}: ${g}`);
+  }
+  for (const q of all) for (const g of [...NONE(how(q)), `all ${word[how(q) - 1]}`, "all but 2", "all except 1", "all of them but 3", "all are true besides 2", "all or none", "not all", "zero", "all of them (1, 2)"]) for (const spoken of [false, true]) assert.notEqual(evaluate(q, g, spoken), "correct", `${q.id}: ${g}`);
+  for (const q of none) for (const g of [...ALL(how(q)), "none but 1", "none except 2", "one"]) for (const spoken of [false, true]) assert.notEqual(evaluate(q, g, spoken), "correct", `${q.id}: ${g}`);
+  // a key that names only some of the items is not "all" or "none"
+  for (const q of numbered) if (!all.includes(q) && !none.includes(q)) for (const g of [...ALL(how(q)), ...NONE(how(q))]) for (const spoken of [false, true]) assert.notEqual(evaluate(q, g, spoken), "correct", `${q.id}: ${g}`);
+  gives([
+    ["S11-R04-B23", "all three rocks", "correct"], ["S12-R16-TU11", "all three rock types", "correct"], ["S15-R03-B11", "all three kingdoms of life", "correct"], ["S11-R17-B23", "all four tectonic features", "correct"],
+    ["S12-R01-B02", "all three phases", "correct"], ["S12-R01-B02", "all earthquake", "incorrect"], ["S14-R08-B10", "none of the characteristics", "correct"], ["S12-R01-B02", "they all apply", "review"], ["S12-R01-B02", "all are true besides 2", "incorrect"],
+    ["S12-R06-B23", "not any of them", "review"], ["S14-R05-B04", "zero", "review"], ["S12-R15-B17", "none are correct", "review"], ["S11-R04-B23", "all three metals", "incorrect"], ["S11-R04-B23", "all four", "incorrect"],
+    ["S12-R06-B23", "zero", "review"], ["S12-R06-B23", "none are true", "review"], ["S12-R01-B02", "all are true", "review"], ["S13-R05-B09", "all but 2", "correct"],
+  ]);
+});
+
 test("on multiple choice, a letter and words must name the same choice", () => {
   const all = questions.filter((q) => q.format === "mc" && !q.skipScoring && !q.validatedAnswer && /^[WXYZ]\)/.test(q.answer));
   assert.ok(all.length > 1000);

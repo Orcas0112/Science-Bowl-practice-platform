@@ -2,6 +2,7 @@ import { itemNames, namedItems } from "./item-names";
 import { FULL_ANSWERS } from "./key-answers";
 import { hasMathNotation, lostNotation, mathForm, spellOut, withCarets } from "./math-notation";
 import { numberValue, readNumber } from "./numbers";
+import { allOrNone } from "./all-or-none";
 import { OTHER_ANSWERS, type OtherAnswer } from "./other-answers";
 import { partAnswer } from "./part-answers";
 import type { Question } from "./types";
@@ -253,6 +254,9 @@ function judged(q: Question, given: string, spoken: boolean): Verdict {
   // A key that says only "All" means every item. It adds that one right answer; any other answer is checked as before.
   const onlyAll = !itemKeys.length && items > 1 && /^all( of them)?( \([^()]*\))?$/.test(key.main);
   if (onlyAll) itemKeys.push(Array.from({ length: items }, (_, i) => i + 1).join(","));
+  // "All three" for "All", "none of the above" for "None"
+  const group = ordered ? null : allOrNone(given, q.speech, items);
+  if (group && (group.means === "all" ? itemKeys.some((k) => k?.split(",").length === items) : /^none( of them)?$/.test(key.main))) return group.sure ? "correct" : "review";
   const picked = itemKeys.length ? itemList(g, items, ordered) : null;
   // "Mars, Neptune, Jupiter" for "1, 3, 2". Numbers are read as item numbers first: an item can itself be a number.
   const names = items > 1 ? itemNames(q.speech, normalize) : [];
