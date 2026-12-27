@@ -11,6 +11,7 @@ import {
 } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
+import { forgetId, savedId, saveId } from "@/lib/identity";
 import { plateName } from "@/lib/plates";
 import { element } from "@/lib/elements";
 import { Onboarding } from "@/components/onboarding";
@@ -25,7 +26,6 @@ interface Ctx {
 }
 
 const PlayerCtx = createContext<Ctx | null>(null);
-const ID_KEY = "sb.playerId";
 
 export function usePlayer() {
   const c = useContext(PlayerCtx);
@@ -34,7 +34,7 @@ export function usePlayer() {
 }
 
 export function PlayerProvider({ children }: { children: ReactNode }) {
-  const [playerId, setPlayerId] = useState<string | null>(() => localStorage.getItem(ID_KEY));
+  const [playerId, setPlayerId] = useState<string | null>(savedId);
   /** A profile made a moment ago, which has no recovery code yet. */
   const [fresh, setFresh] = useState(false);
   const qc = useQueryClient();
@@ -48,7 +48,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const status = (q.error as { status?: number } | null)?.status;
     if (status === 404) {
-      localStorage.removeItem(ID_KEY);
+      forgetId();
       setPlayerId(null);
     }
   }, [q.error]);
@@ -75,7 +75,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
 
   if (!playerId) {
     const enter = (p: Player) => {
-      localStorage.setItem(ID_KEY, p.id);
+      saveId(p.id);
       qc.setQueryData(getGetPlayerQueryKey(p.id), p);
       setPlayerId(p.id);
     };

@@ -1,4 +1,5 @@
 import { unlockBuzzers } from "./buzzers";
+import { savedId } from "./identity";
 import { getPrefs } from "./prefs";
 
 /** The moderator voice is rendered by the server; the browser only plays audio. There is no robotic device-voice fallback. */
@@ -78,7 +79,8 @@ const RETRY_FOR_MS = 60_000;
 async function fetchAudio(url: string, signal: AbortSignal): Promise<Response> {
   const giveUpAt = Date.now() + RETRY_FOR_MS;
   for (let wait = 500; ; wait = Math.min(wait * 2, 4000)) {
-    const r = await fetch(url, { signal }).catch(() => null);
+    const id = savedId();
+    const r = await fetch(url, { signal, headers: id ? { authorization: `Bearer ${id}` } : {} }).catch(() => null);
     signal.throwIfAborted();
     if (r?.ok) return r;
     if ((r && r.status !== 429 && r.status < 500) || Date.now() + wait > giveUpAt) throw new Error(`Audio request failed: ${r?.status ?? "no connection"}`);

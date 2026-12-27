@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import path from "node:path";
-import { Router, type IRouter, type Response } from "express";
+import { Router, type IRouter, type Request, type Response } from "express";
+import { whoAsks } from "../lib/owner";
 import { and, eq, gte, inArray, isNull, sql } from "drizzle-orm";
 import { db, matchesTable, playersTable, unlocksTable } from "@workspace/db";
 import { CreateMatchBody, CreatePlayerBody, ListAttemptsQueryParams, MatchActionBody, PreviewMatchBody, RecordProfileEventBody, TagMissBody, UpdatePlayerBody } from "@workspace/api-zod";
@@ -365,28 +366,36 @@ router.post("/matches", async (req, res) => {
   res.status(201).json(view(started));
 });
 
+/** A practice session is for the player who began it. Anyone else holding its address is turned away. */
+function ownState(row: typeof matchesTable.$inferSelect | undefined, req: Pick<Request, "headers">) {
+  if (!row || row.participants) throw new HttpError(404, "Match not found");
+  const who = whoAsks(row.playerId, req.headers.authorization);
+  if (who === "unknown") throw new HttpError(401, "Reload this page to continue.");
+  if (who === "other") throw new HttpError(403, "This practice belongs to another player.");
+  return row.state as MatchState;
+}
+
 router.get("/matches/:matchId", async (req, res) => {
   const [row] = await db.select().from(matchesTable).where(eq(matchesTable.id, req.params.matchId));
-  if (!row || row.participants) throw new HttpError(404, "Match not found");
-  res.json(view(row.state as MatchState));
+  res.set("Cache-Control", "no-store").json(view(ownState(row, req)));
 });
 
-async function lineOf(matchId: string, kind: string) {
+async function lineOf(req: Request<{ matchId: string; kind: string }>) {
+  const { matchId, kind } = req.params;
   const [row] = await db.select().from(matchesTable).where(eq(matchesTable.id, matchId));
-  if (!row || row.participants) throw new HttpError(404, "Match not found");
-  const s = row.state as MatchState;
+  const s = ownState(row, req);
   const text = kind === "question" ? currentQuestion(s)?.speech : s.announcement;
   if (!text) throw new HttpError(404, "Nothing to read");
   return text;
 }
 /** How a line is split for playback: the length of each sentence, never its words. */
 router.get("/matches/:matchId/audio/:kind", async (req, res) => {
-  const text = await lineOf(req.params.matchId, req.params.kind);
+  const text = await lineOf(req);
   prefetchParts(voiceId(req.query.voice), text, Rank.Next);
   res.set("Cache-Control", "no-store").json({ parts: speechify(text).map((s) => s.length) });
 });
 router.get("/matches/:matchId/audio/:kind/:part", async (req, res) => {
-  const sentence = speechify(await lineOf(req.params.matchId, req.params.kind))[Number(req.params.part)];
+  const sentence = speechify(await lineOf(req))[Number(req.params.part)];
   if (!sentence) throw new HttpError(404, "Nothing to read");
   await sendClip(res, synthPart(voiceId(req.query.voice), sentence));
 });
@@ -396,8 +405,7 @@ router.post("/matches/:matchId/actions", async (req, res) => {
   const state = await db.transaction(async (tx) => {
     // The row lock makes the first buzz to arrive win; later ones see the new state and are refused.
     const [row] = await tx.select().from(matchesTable).where(eq(matchesTable.id, req.params.matchId)).for("update");
-    if (!row || row.participants) throw new HttpError(404, "Match not found");
-    const s = row.state as MatchState;
+    const s = ownState(row, req);
     const now = Date.now(), random = rng(`${s.id}-${s.version}`);
     const events = s.events.length;
     apply(s, action, now, random, () => {

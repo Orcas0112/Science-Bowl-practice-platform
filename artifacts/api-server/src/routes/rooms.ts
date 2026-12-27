@@ -92,6 +92,12 @@ async function broadcast(code: string) {
   try {
     const { room, match } = await load(db, code, false);
     for (const l of set) {
+      if (!isIn(room, l.playerId)) {
+        // They left the room. Closed at once: a polite end could wait for a stalled phone while the heartbeat still writes.
+        set.delete(l);
+        l.res.destroy();
+        continue;
+      }
       if (l.sent >= room.version) continue;
       l.sent = room.version;
       l.res.write(`data: ${JSON.stringify(roomView(room, match, l.playerId, Date.now()))}\n\n`);
@@ -125,9 +131,15 @@ function watch() {
   }, 300);
 }
 
+/** A room is followed only by those in it, whom the others can see in its list. The page joins before it follows. */
+const isIn = (room: RoomState, playerId: string) => room.members.some((m) => m.playerId === playerId);
+const mustBeIn = (room: RoomState, playerId: string) => {
+  if (!isIn(room, playerId)) throw new HttpError(403, "Join this room first.");
+};
+
 router.get("/rooms/:code/events", async (req, res) => {
   const code = req.params.code.toUpperCase(), playerId = String(req.query.playerId ?? "");
-  await load(db, code, false);
+  mustBeIn((await load(db, code, false)).room, playerId);
   if (res.closed) return; // the visitor left meanwhile, so no "close" event would ever remove them
   res.set({ "Content-Type": "text/event-stream", "Cache-Control": "no-cache, no-transform", Connection: "keep-alive", "X-Accel-Buffering": "no" });
   res.flushHeaders();
@@ -168,7 +180,7 @@ router.post("/rooms/:code/join", async (req, res) => {
 
 router.post("/rooms/:code/sync", async (req, res) => {
   const { playerId } = JoinRoomBody.parse(req.body);
-  const { room, match } = await change(req.params.code);
+  const { room, match } = await change(req.params.code, (room, match) => (mustBeIn(room, playerId), match));
   res.json(roomView(room, match, playerId, Date.now()));
 });
 

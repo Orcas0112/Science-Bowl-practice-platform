@@ -23,6 +23,7 @@ import { speechify } from "../speech/normalize";
 import { corrections } from "../speech/pronounce";
 import { CARDS, frameView, ownsFrame, PLATES, rowComplete } from "./elements";
 import { counter, LIMITS, limitsFor, network } from "../lib/limits";
+import { whoAsks } from "../lib/owner";
 import { joinCode } from "../lib/codes";
 import { leaderOf, numbersOf, QUIET_DAYS, teamSummary, teamView, type MemberRow } from "./team";
 import { GUESSES, hashCode, nameKey, newCode, readCode, current, newDay, waitFor, waitText, wrongGuess } from "./recovery";
@@ -1186,4 +1187,10 @@ test("a room can open on one subject with the usual settings", () => {
   assert.deepEqual([r.settings.subjects, r.settings.questionCount, r.settings.teamAName], [["Physics"], 10, "Team A"]);
   assert.throws(() => openingSettings(undefined, "Nonsense"));
   assert.equal(openingSettings(), undefined);
+});
+
+test("a practice session knows its owner from anyone else and from a page that says nothing", () => {
+  assert.equal(whoAsks("abc-1", "Bearer abc-1"), "owner");
+  for (const other of ["Bearer abc-2", "Bearer abc-", "Bearer abc-11", "Bearer ABC-1"]) assert.equal(whoAsks("abc-1", other), "other", other);
+  for (const none of [undefined, "", "Bearer ", "abc-1", "Bearer a b"]) assert.equal(whoAsks("abc-1", none), "unknown", String(none));
 });

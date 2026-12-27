@@ -40,7 +40,7 @@ function Router() {
     return (
       <RoutedErrorBoundary>
         <Switch>
-          <Route path="/multiplayer/:code" component={MultiplayerRoomPage} />
+          <Route path="/multiplayer/:code">{({ code }) => <MultiplayerRoomPage key={code} />}</Route>
         </Switch>
       </RoutedErrorBoundary>
     );

@@ -4,6 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useUpdatePlayer, getGetPlayerQueryKey, useListVoices, getListVoicesQueryKey, useGetRecoveryCode, getGetRecoveryCodeQueryKey, type Voice } from "@workspace/api-client-react";
 import { PageHeader, useToggleTheme } from "@/components/shell";
 import { Btn, Empty, ErrorRow, Field, Panel, Seg } from "@/components/kit";
+import { WhoSees } from "@/components/who-sees";
 import { MakeCode } from "@/components/recovery-code";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePlayer } from "@/lib/player";
@@ -21,6 +22,7 @@ export default function SettingsPage() {
       <div className="grid gap-6">
         <Profile />
         <Recovery />
+        <WhoSees />
         <VoicePicker />
         <Controls />
         <Calibration />

@@ -75,11 +75,14 @@ function getSR(): (new () => SR) | null {
 const REPEATABLE = new Set<MatchAction["type"]>(["start_reading", "reading_finished", "buzz", "bot_answer", "timeout", "next"]);
 const BUSY_WAITS_MS = [500, 1000, 2000, 4000, 8000, 8000, 8000];
 
+/** Asking again would not help: not this player's session, or no session at all. */
+const REFUSED = new Set([401, 403, 404]);
+
 export default function ArenaPage() {
   const { matchId } = useParams<{ matchId: string }>();
   const qc = useQueryClient();
   const key = getGetMatchQueryKey(matchId);
-  const match = useGetMatch(matchId, { query: { queryKey: key, refetchOnWindowFocus: false, staleTime: Infinity } });
+  const match = useGetMatch(matchId, { query: { queryKey: key, refetchOnWindowFocus: false, staleTime: Infinity, retry: (n, e) => !REFUSED.has((e as { status?: number }).status ?? 0) && n < 3 } });
   const state = match.data;
   const action = useMatchAction();
   const { player, recordEvent } = usePlayer();
@@ -507,15 +510,18 @@ export default function ArenaPage() {
     );
   }
   if (!state) {
+    const status = (match.error as { status?: number } | null)?.status;
     return (
       <div className="min-h-[100dvh] grid place-items-center p-6 text-sm">
         <div>
           <div className="label-caps mb-2">Match</div>
-          <p className="mb-4">This match could not be loaded.</p>
+          <p className="mb-4">{status === 403 ? "This practice belongs to another player." : "This match could not be loaded."}</p>
           <div className="flex gap-2">
-            <Btn onClick={() => match.refetch()} data-testid="button-retry-match">
-              Retry
-            </Btn>
+            {status !== 403 && (
+              <Btn onClick={() => match.refetch()} data-testid="button-retry-match">
+                Retry
+              </Btn>
+            )}
             <Link href="/" className="h-9 px-3.5 inline-flex items-center border rounded-sm text-sm">
               Home
             </Link>

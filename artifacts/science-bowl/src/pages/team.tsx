@@ -14,7 +14,7 @@ import { usePlayer } from "@/lib/player";
 import { useToast } from "@/hooks/use-toast";
 import { apiErrorMessage } from "./multiplayer";
 
-const SHARED = "Your teammates will see your nickname and badge, how much you practiced, and your first-chance results, including practice from before you joined. The page also shows how many players find a topic weak, without names. They never see which questions you missed.";
+const SHARED = "Your teammates will see your nickname and badge, how much you practiced, and your first-chance results, including practice from before you joined. The page also shows how many players find a topic weak and which topics nobody has practiced lately, without names. They never see which questions you missed.";
 const INPUT = "h-11 w-full min-w-0 px-3 bg-background border border-input rounded-sm text-base focus:outline-none focus:ring-2 focus:ring-ring";
 const Wrong = ({ error }: { error: unknown }) => (error ? <p role="alert" className="text-sm text-destructive">{apiErrorMessage(error)}</p> : null);
 
@@ -76,7 +76,7 @@ function Join() {
             <p className="text-sm text-muted-foreground">{found.size === 1 ? "1 player" : `${found.size} players`}</p>
           </div>
           <p>{SHARED}</p>
-          <p className="text-sm text-muted-foreground">You can leave at any time. Your own record stays with you.</p>
+          <p className="text-sm text-muted-foreground">You can leave at any time. Your own record stays with you. <a href={`${import.meta.env.BASE_URL}settings#privacy`} target="_blank" rel="noreferrer" className="underline underline-offset-4">What others can see</a></p>
           <Wrong error={join.error} />
           <div className="flex flex-wrap gap-2">
             <Btn className="h-11" disabled={join.isPending} data-testid="button-confirm-join" onClick={() => join.mutate({ data: { playerId, code } }, { onSuccess: show, onError: refresh })}>

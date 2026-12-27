@@ -48,6 +48,8 @@ function seatName(code: string) {
 
 /* ------------------------------------------------------------------ */
 
+const LEFT = "You left this room.";
+
 export default function MultiplayerRoomPage() {
   const params = useParams<{ code: string }>();
   const code = (params.code ?? "").toUpperCase();
@@ -117,7 +119,13 @@ export default function MultiplayerRoomPage() {
   useEffect(() => {
     if (!streamDown) return;
     const t = window.setInterval(() => {
-      syncRef.current({ code, data: { playerId } }).then(apply).catch(() => {});
+      syncRef.current({ code, data: { playerId } }).then(apply).catch((e: { status?: number }) => {
+        if (e.status !== 403) return;
+        // Left in another tab. Joining again is up to the player.
+        setRoom(null);
+        setStreamDown(false);
+        setJoinError(LEFT);
+      });
     }, 2000);
     return () => clearInterval(t);
   }, [streamDown, code, playerId, apply]);
@@ -146,7 +154,7 @@ export default function MultiplayerRoomPage() {
               <div className="p-6 grid gap-3 text-sm">
                 <div className="text-destructive" data-testid="text-join-error">{joinError}</div>
                 <div className="flex gap-2">
-                  <Btn data-testid="button-retry-join" onClick={doJoin}>Try again</Btn>
+                  <Btn data-testid="button-retry-join" onClick={doJoin}>{joinError === LEFT ? "Join again" : "Try again"}</Btn>
                   <Link href="/multiplayer" className="inline-flex items-center h-9 px-3.5 border border-input rounded-sm text-[13.5px] hover:bg-muted">
                     Back to Multiplayer
                   </Link>
