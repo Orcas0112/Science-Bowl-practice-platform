@@ -20,6 +20,9 @@ export function normalize(s: string): string {
   return t.replace(/\s+/g, " ").trim();
 }
 
+/** For comparing with "do not accept: Type I supernova": "Type 1 supernova" is the same answer. */
+const asBanned = (s: string) => normalize(s).replace(/\bi\b/g, "1");
+
 const GROUP = /\(\s*((?:[^()]|\([^()]*\))*)\)/g; // brackets, with one more pair inside
 const REMARK = /^(must (give|say)\b|differs from the official key|(accept )?in (any|either) order|note:)/i;
 
@@ -31,10 +34,10 @@ function eachAnswer(list: string, main: string): string[] {
 
 /**
  * The main answer plus accepted alternatives printed in the key. Remarks for the judge, such as "(must give both answers)", are left out.
- * `printed` is the text of those brackets as it stands: `evaluate` uses it to send a near miss to a judge.
+ * `banned` holds the answers after "do not accept". `printed` is the text of those brackets as it stands: `evaluate` uses it to send a near miss to a judge.
  */
-export function acceptedAnswers(key: string): { letter: string | null; main: string; all: string[]; raw: string[]; printed: string[]; remark: boolean } {
-  const alts: string[] = [], printed: string[] = [];
+export function acceptedAnswers(key: string): { letter: string | null; main: string; all: string[]; raw: string[]; printed: string[]; banned: string[]; remark: boolean } {
+  const alts: string[] = [], printed: string[] = [], banned: string[] = [];
   let anyOrder = false, both = false, one = false, remark = false;
   const stripped = key.replace(GROUP, (whole, body: string) => {
     const isRemark = REMARK.test(body);
@@ -45,6 +48,8 @@ export function acceptedAnswers(key: string): { letter: string | null; main: str
     one ||= /must give at least one/i.test(body);
     let accepting = false; // "accept: −6; x = −6 and y = 0" accepts both
     for (const part of body.split(";").map((x) => x.trim())) {
+      const not = part.match(/^do not accept\s*:?\s*(.*)$/i);
+      if (not) banned.push(...not[1]!.split(/,\s*|\s+or\s+/));
       anyOrder ||= /\bin (any|either) order\b/i.test(part);
       const m = part.match(/^(?:also\s+)?accept\s*:?\s*(.*)$/i);
       accepting = m ? true : accepting && !/^do not accept\b/i.test(part);
@@ -62,7 +67,7 @@ export function acceptedAnswers(key: string): { letter: string | null; main: str
   if (anyOrder) for (const a of [...all]) if (a.split(" and ").length === 2) all.push(a.split(" and ").reverse().join(" and "));
   all.push(...(FULL_ANSWERS[key] ?? []));
   if (remark) all.push(key.replace(/^[WXYZ]\)\s*/, "")); // the key copied as it stands
-  return { letter: m ? m[1].toLowerCase() : null, main: normalize(main), all: [...new Set(all.map(normalize))].filter(Boolean), raw: all, printed: printed.map(normalize).filter(Boolean), remark };
+  return { letter: m ? m[1].toLowerCase() : null, main: normalize(main), all: [...new Set(all.map(normalize))].filter(Boolean), raw: all, printed: printed.map(normalize).filter(Boolean), banned: banned.map(asBanned).filter(Boolean), remark };
 }
 
 export function parseChoices(speech: string, read = plainWords): Record<string, string> {
@@ -191,20 +196,19 @@ function numberAnswer(q: Question, given: string, keys: string[], spoken: boolea
   return bare !== given && judged(q, bare, spoken) === "correct" ? "correct" : null;
 }
 
-/** Wording without capitals, punctuation or a leading "the"; numbers by their value. */
+/** Wording without capitals, punctuation or a leading "the"; numbers by their value. A minus sign becomes "~", so that it is not taken for a hyphen. */
 const loose = (x: string) => {
-  const t = x.toLowerCase().replace(/[’']/g, "").replace(/[\s_()\[\],;:!?–-]+|\.(?!\d)/g, " ").trim().replace(/^(?:the|an?) /, "");
+  const t = x.toLowerCase().replace(/[’']/g, "").replace(/(^|\s)[-−–]\s?(?=\.?\d)/g, "$1~").replace(/[\s_()\[\],;:!?–-]+|\.(?!\d)/g, " ").trim().replace(/^(?:the|an?) /, "");
   return /^\d+(?:\.\d+)?$/.test(t) ? String(Number(t)) : t;
 };
 
 /** The reviewed answer, other than the official one, that the player gave. Null for any other answer. */
 export function otherAnswer(q: Question, given: string): OtherAnswer | null {
-  const letter = q.format === "mc" ? /^\s*[([]?([wxyz])(?![a-z])/i.exec(given)?.[1]?.toUpperCase() : undefined;
+  const marked = q.format === "mc" ? /^\s*[([]?([wxyz])(?![a-z])[)\].:,-]*\s*(.+)$/is.exec(given) : null; // "Y) wind"
   return OTHER_ANSWERS[q.id]?.find((other) => {
-    if ([other.answer.replace(/ \(accept:.*/, ""), ...(other.also ?? [])].some((x) => loose(x) === loose(given))) return true;
-    const verdict = judged({ ...q, id: "", answer: other.answer, validatedAnswer: null }, given, false);
-    // Or its own letter with words that name no choice, such as "Y) wind".
-    return verdict === "correct" || (verdict === "review" && letter === other.answer[0]);
+    const said = (text: string) => [other.answer.replace(/ \(accept:.*/, ""), ...(other.also ?? [])].some((x) => loose(x) === loose(text));
+    if (said(given) || (marked?.[1]!.toUpperCase() === other.answer[0] && said(marked![2]!))) return true;
+    return judged({ ...q, id: "", answer: other.answer, validatedAnswer: null }, given, false) === "correct";
   }) ?? null;
 }
 
@@ -219,6 +223,8 @@ export function evaluate(q: Question, given: string, spoken = false): Verdict {
 function judged(q: Question, answer: string, spoken: boolean): Verdict {
   const disputed = Boolean(q.validatedAnswer);
   const key = acceptedAnswers(q.validatedAnswer ?? q.answer);
+  // The key says "do not accept" this answer. A microphone can mishear one word for the other, as in "fluoride" and "fluorine", so a spoken one is checked as before.
+  if (!spoken && !key.all.includes(normalize(answer)) && key.banned.includes(asBanned(answer))) return "incorrect";
   const given = keepNotation(answer, [...key.raw, ...(q.format === "mc" ? Object.values(parseChoices(q.speech, (s) => s)) : []), ...(printedItems(q.speech) > 1 ? [q.speech] : [])]);
   let g = normalize(given);
   if (!g) return "incorrect";
@@ -291,6 +297,8 @@ function judged(q: Question, answer: string, spoken: boolean): Verdict {
   // "16^7" for 167, or "16_7", is another number. "2^5" for 32 is the same one, not worked out.
   const power = kn !== null && !spoken && !q.caution && !disputed ? g.match(/^(-?\d+)([\^_])(-?\d+)$/) : null;
   if (power && (power[2] === "_" || Math.abs(Number(power[1]) ** Number(power[3]) - kn!) > 1e-9)) return "incorrect";
+  // "-1.5 kg" for 1800: a negative amount is never a positive one, whatever the unit.
+  if (kn !== null && kn > 0 && !spoken && !q.caution && !disputed && /^-\s?[\d.,]+\s*[a-z°%$/ ]*$/.test(g)) return "incorrect";
   if (kn !== null) return /\d/.test(g) ? "review" : "incorrect";
   if (spoken || q.caution) return "review";
   const close = [...key.all, ...key.printed].some((k) => k.length > 3 && (distance(k, g) <= Math.max(1, Math.floor(k.length / 6)) || k.includes(g) || g.includes(k)));

@@ -1943,3 +1943,45 @@ test("the one multiple-choice question without choices is played as short answer
   Object.assign(s, { seats: s.seats.filter((x) => x.team === "A"), queue: [[null, q.id]], current: "bonus", bonusTeam: "A", phase: "bonus" });
   assert.equal(view(s).question!.format, "short");
 });
+
+test("the reason why another answer may also be right is shown for that answer only", () => {
+  const reason = (id: string, given: string) => otherAnswer(byId.get(id)!, given) !== null;
+  for (const [id, given, verdict, shown] of [
+    ["S12-R12-TU03", "Z", "review", true], ["S12-R12-TU03", "Force", "review", true], ["S12-R12-TU03", "Drag force", "review", true], ["S12-R12-TU03", "Z) drag force", "review", true],
+    ["S12-R12-TU03", "Z) net force", "incorrect", false], ["S12-R12-TU03", "Z) banana", "incorrect", false], ["S12-R12-TU03", "Z) Velocity", "incorrect", false], ["S12-R12-TU03", "X", "correct", false],
+    ["S11-R01-TU14", "X) Hydroelectric", "review", true], ["S11-R01-TU14", "X) hydropower", "review", true], ["S11-R01-TU14", "X", "review", true], ["S11-R01-TU14", "X) gas", "incorrect", false],
+    // a minus sign is part of the number
+    ["S13-R03-B13", "1800", "correct", false], ["S13-R03-B13", "1500", "review", true], ["S13-R03-B13", "1.5 kg", "review", true], ["S13-R03-B13", "1,500 grams", "review", true],
+    ["S13-R03-B13", "-1500", "incorrect", false], ["S13-R03-B13", "−1500", "incorrect", false], ["S13-R03-B13", "negative 1500", "incorrect", false], ["S13-R03-B13", "-1.5 kg", "incorrect", false], ["S13-R03-B13", "15.00", "incorrect", false],
+    ["S13-R04-B13", "-90.8", "incorrect", false], ["S14-R09-B06", "cosmic-rays", "review", true],
+  ] as const) {
+    assert.equal(evaluate(byId.get(id)!, given), verdict, `${id}: ${given}`);
+    assert.equal(reason(id, given), shown, `${id}: ${given}`);
+  }
+  for (const [id, others] of Object.entries(OTHER_ANSWERS)) for (const { answer, also = [] } of others) {
+    const letter = /^[WXYZ]\)/.exec(answer)?.[0];
+    if (letter) for (const words of ["banana", "none of these"]) assert.equal(reason(id, `${letter} ${words}`), false, id);
+    for (const given of [answer.replace(/ \(accept:.*/, ""), ...also]) if (/^\d/.test(given)) assert.equal(reason(id, `-${given}`), false, `${id}: -${given}`);
+  }
+});
+
+test("an answer the official key says not to accept is wrong", () => {
+  gives([
+    ["S12-R03-TU09", "Type I supernova", "incorrect"], ["S12-R03-TU09", "Type 1 supernova", "incorrect"], ["S12-R03-TU09", "Type II supernova", "correct"], ["S12-R03-TU09", "supernova", "correct"],
+    ["S12-R02-TU14", "Telophase", "incorrect"], ["S12-R02-TU14", "mitosis", "correct"], ["S12-R07-B18", "Chlorine", "incorrect"], ["S12-R07-B18", "chlorine and sodium", "review"],
+    ["S11-R07-B23", "The sediment.", "incorrect"], ["S11-R07-B23", "glacial flour", "correct"], ["S12-R11-B01", "Fe³⁺", "correct"], ["S14-R16-TU09", "NADP⁺", "incorrect"],
+  ]);
+  let keys = 0, answers = 0;
+  for (const q of questions.filter((q) => !q.skipScoring)) {
+    const key = acceptedAnswers(q.validatedAnswer ?? q.answer);
+    if (/do not accept/i.test(q.answer)) { keys++; assert.ok(key.banned.length, q.id); }
+    for (const banned of key.banned) {
+      answers++;
+      assert.equal(evaluate(q, banned), "incorrect", `${q.id}: ${banned}`);
+      assert.notEqual(evaluate(q, banned, true), "correct", `${q.id} spoken: ${banned}`);
+    }
+  }
+  assert.deepEqual([keys, answers], [65, 75]);
+  // a microphone can hear "fluoride" for "fluorine"
+  assert.equal(evaluate(byId.get("S14-R04-B04")!, "fluoride", true), "review");
+});
