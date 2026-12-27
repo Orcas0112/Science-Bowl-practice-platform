@@ -7,6 +7,7 @@
  */
 import type { BotBuzz } from './botBuzz';
 import type { CurrentQuestion } from './currentQuestion';
+import type { JudgeNote } from './judgeNote';
 import type { LogEntry } from './logEntry';
 import type { MatchConfig } from './matchConfig';
 import type { MatchStatePhase } from './matchStatePhase';
@@ -46,6 +47,8 @@ export interface MatchState {
   pendingAnswer: string | null;
   /** @nullable */
   officialAnswer: string | null;
+  /** Why the given answer may also be right, for whoever rules on it */
+  judgeNote: JudgeNote | null;
   lastResult: Result | null;
   /** @nullable */
   winner: string | null;

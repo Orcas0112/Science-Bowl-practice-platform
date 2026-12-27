@@ -574,6 +574,12 @@ export interface Moment {
   date: string;
 }
 
+export interface JudgeNote {
+  reason: string;
+  /** @nullable */
+  source: string | null;
+}
+
 export type MatchStatePhase = typeof MatchStatePhase[keyof typeof MatchStatePhase];
 
 
@@ -636,6 +642,8 @@ export interface MatchState {
   pendingAnswer: string | null;
   /** @nullable */
   officialAnswer: string | null;
+  /** Why the given answer may also be right, for whoever rules on it */
+  judgeNote: JudgeNote | null;
   lastResult: Result | null;
   /** @nullable */
   winner: string | null;

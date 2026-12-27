@@ -30,6 +30,7 @@ export * from './firstChancesStatus';
 export * from './flair';
 export * from './flairArt';
 export * from './healthStatus';
+export * from './judgeNote';
 export * from './listAttemptsKind';
 export * from './listAttemptsParams';
 export * from './listAttemptsResult';
