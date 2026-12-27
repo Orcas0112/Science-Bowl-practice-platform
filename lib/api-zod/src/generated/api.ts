@@ -557,7 +557,8 @@ export const CreateMatchBody = zod.object({
   "questionIds": zod.array(zod.string()).max(createMatchBodyConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
   "similarTo": zod.object({
   "questionId": zod.string(),
-  "heard": zod.boolean().optional()
+  "heard": zod.boolean().optional(),
+  "concept": zod.boolean().optional().describe('Only new questions on the very same concept, from the chosen sets')
 }).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 })
 })
@@ -601,7 +602,8 @@ export const CreateMatchResponse = zod.object({
   "questionIds": zod.array(zod.string()).max(createMatchResponseConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
   "similarTo": zod.object({
   "questionId": zod.string(),
-  "heard": zod.boolean().optional()
+  "heard": zod.boolean().optional(),
+  "concept": zod.boolean().optional().describe('Only new questions on the very same concept, from the chosen sets')
 }).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
@@ -659,7 +661,18 @@ export const CreateMatchResponse = zod.object({
   "correctAnswer": zod.string().nullable(),
   "explanation": zod.string().nullable(),
   "note": zod.string().nullable(),
-  "tried": zod.boolean().describe('Someone answered this question')
+  "tried": zod.boolean().describe('Someone answered this question'),
+  "study": zod.union([zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "focus": zod.string(),
+  "whereToLook": zod.string(),
+  "lesson": zod.object({
+  "title": zod.string(),
+  "publisher": zod.string(),
+  "url": zod.string()
+})
+}).describe('What to read about the one concept a missed question tests'),zod.null()])
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -744,7 +757,8 @@ export const GetMatchResponse = zod.object({
   "questionIds": zod.array(zod.string()).max(getMatchResponseConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
   "similarTo": zod.object({
   "questionId": zod.string(),
-  "heard": zod.boolean().optional()
+  "heard": zod.boolean().optional(),
+  "concept": zod.boolean().optional().describe('Only new questions on the very same concept, from the chosen sets')
 }).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
@@ -802,7 +816,18 @@ export const GetMatchResponse = zod.object({
   "correctAnswer": zod.string().nullable(),
   "explanation": zod.string().nullable(),
   "note": zod.string().nullable(),
-  "tried": zod.boolean().describe('Someone answered this question')
+  "tried": zod.boolean().describe('Someone answered this question'),
+  "study": zod.union([zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "focus": zod.string(),
+  "whereToLook": zod.string(),
+  "lesson": zod.object({
+  "title": zod.string(),
+  "publisher": zod.string(),
+  "url": zod.string()
+})
+}).describe('What to read about the one concept a missed question tests'),zod.null()])
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -899,7 +924,8 @@ export const MatchActionResponse = zod.object({
   "questionIds": zod.array(zod.string()).max(matchActionResponseConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
   "similarTo": zod.object({
   "questionId": zod.string(),
-  "heard": zod.boolean().optional()
+  "heard": zod.boolean().optional(),
+  "concept": zod.boolean().optional().describe('Only new questions on the very same concept, from the chosen sets')
 }).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
@@ -957,7 +983,18 @@ export const MatchActionResponse = zod.object({
   "correctAnswer": zod.string().nullable(),
   "explanation": zod.string().nullable(),
   "note": zod.string().nullable(),
-  "tried": zod.boolean().describe('Someone answered this question')
+  "tried": zod.boolean().describe('Someone answered this question'),
+  "study": zod.union([zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "focus": zod.string(),
+  "whereToLook": zod.string(),
+  "lesson": zod.object({
+  "title": zod.string(),
+  "publisher": zod.string(),
+  "url": zod.string()
+})
+}).describe('What to read about the one concept a missed question tests'),zod.null()])
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -1151,7 +1188,8 @@ export const CreateRoomResponse = zod.object({
   "questionIds": zod.array(zod.string()).max(createRoomResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
   "similarTo": zod.object({
   "questionId": zod.string(),
-  "heard": zod.boolean().optional()
+  "heard": zod.boolean().optional(),
+  "concept": zod.boolean().optional().describe('Only new questions on the very same concept, from the chosen sets')
 }).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
@@ -1209,7 +1247,18 @@ export const CreateRoomResponse = zod.object({
   "correctAnswer": zod.string().nullable(),
   "explanation": zod.string().nullable(),
   "note": zod.string().nullable(),
-  "tried": zod.boolean().describe('Someone answered this question')
+  "tried": zod.boolean().describe('Someone answered this question'),
+  "study": zod.union([zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "focus": zod.string(),
+  "whereToLook": zod.string(),
+  "lesson": zod.object({
+  "title": zod.string(),
+  "publisher": zod.string(),
+  "url": zod.string()
+})
+}).describe('What to read about the one concept a missed question tests'),zod.null()])
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -1378,7 +1427,8 @@ export const JoinRoomResponse = zod.object({
   "questionIds": zod.array(zod.string()).max(joinRoomResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
   "similarTo": zod.object({
   "questionId": zod.string(),
-  "heard": zod.boolean().optional()
+  "heard": zod.boolean().optional(),
+  "concept": zod.boolean().optional().describe('Only new questions on the very same concept, from the chosen sets')
 }).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
@@ -1436,7 +1486,18 @@ export const JoinRoomResponse = zod.object({
   "correctAnswer": zod.string().nullable(),
   "explanation": zod.string().nullable(),
   "note": zod.string().nullable(),
-  "tried": zod.boolean().describe('Someone answered this question')
+  "tried": zod.boolean().describe('Someone answered this question'),
+  "study": zod.union([zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "focus": zod.string(),
+  "whereToLook": zod.string(),
+  "lesson": zod.object({
+  "title": zod.string(),
+  "publisher": zod.string(),
+  "url": zod.string()
+})
+}).describe('What to read about the one concept a missed question tests'),zod.null()])
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -1641,7 +1702,8 @@ export const RoomActionResponse = zod.object({
   "questionIds": zod.array(zod.string()).max(roomActionResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
   "similarTo": zod.object({
   "questionId": zod.string(),
-  "heard": zod.boolean().optional()
+  "heard": zod.boolean().optional(),
+  "concept": zod.boolean().optional().describe('Only new questions on the very same concept, from the chosen sets')
 }).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
@@ -1699,7 +1761,18 @@ export const RoomActionResponse = zod.object({
   "correctAnswer": zod.string().nullable(),
   "explanation": zod.string().nullable(),
   "note": zod.string().nullable(),
-  "tried": zod.boolean().describe('Someone answered this question')
+  "tried": zod.boolean().describe('Someone answered this question'),
+  "study": zod.union([zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "focus": zod.string(),
+  "whereToLook": zod.string(),
+  "lesson": zod.object({
+  "title": zod.string(),
+  "publisher": zod.string(),
+  "url": zod.string()
+})
+}).describe('What to read about the one concept a missed question tests'),zod.null()])
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -1868,7 +1941,8 @@ export const SyncRoomResponse = zod.object({
   "questionIds": zod.array(zod.string()).max(syncRoomResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
   "similarTo": zod.object({
   "questionId": zod.string(),
-  "heard": zod.boolean().optional()
+  "heard": zod.boolean().optional(),
+  "concept": zod.boolean().optional().describe('Only new questions on the very same concept, from the chosen sets')
 }).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
@@ -1926,7 +2000,18 @@ export const SyncRoomResponse = zod.object({
   "correctAnswer": zod.string().nullable(),
   "explanation": zod.string().nullable(),
   "note": zod.string().nullable(),
-  "tried": zod.boolean().describe('Someone answered this question')
+  "tried": zod.boolean().describe('Someone answered this question'),
+  "study": zod.union([zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "focus": zod.string(),
+  "whereToLook": zod.string(),
+  "lesson": zod.object({
+  "title": zod.string(),
+  "publisher": zod.string(),
+  "url": zod.string()
+})
+}).describe('What to read about the one concept a missed question tests'),zod.null()])
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -2042,7 +2127,8 @@ export const PreviewMatchBody = zod.object({
   "questionIds": zod.array(zod.string()).max(previewMatchBodyConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
   "similarTo": zod.object({
   "questionId": zod.string(),
-  "heard": zod.boolean().optional()
+  "heard": zod.boolean().optional(),
+  "concept": zod.boolean().optional().describe('Only new questions on the very same concept, from the chosen sets')
 }).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 })
 })
@@ -2110,7 +2196,20 @@ export const ListAttemptsResponse = zod.object({
   "own": zod.boolean(),
   "firstAnswer": zod.boolean(),
   "heardBefore": zod.boolean(),
-  "printedCategory": zod.string().describe('The official category on the question sheet')
+  "printedCategory": zod.string().describe('The official category on the question sheet'),
+  "study": zod.union([zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "focus": zod.string(),
+  "whereToLook": zod.string(),
+  "lesson": zod.object({
+  "title": zod.string(),
+  "publisher": zod.string(),
+  "url": zod.string()
+})
+}).describe('What to read about the one concept a missed question tests'),zod.null()]),
+  "sets": zod.array(zod.int()).describe('The sets chosen for that session; empty means all'),
+  "newOnConcept": zod.int().describe('Questions on the same concept, from those sets, that the player has not heard')
 })),
   "different": zod.int().describe('Different questions among all the attempts found')
 })

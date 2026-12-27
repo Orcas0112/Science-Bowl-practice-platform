@@ -1,0 +1,453 @@
+{
+ "status": "approved",
+ "checkedOn": "2026-12-26",
+ "reviews": [
+  {
+   "by": "AGY",
+   "result": "Agreed with all 10 concepts after changes to 1, 3, 5, 8 and 9, which are made here. Extra-step questions stay."
+  },
+  {
+   "by": "Owner, with the review rules",
+   "result": "Same decisions per concept. Asked for shorter and easier lessons where one covers the same questions. Seven lessons were replaced after reading them. Kept: OpenStax for work (plain W = Fd and lifting a weight; The Physics Classroom page uses cosines) and the two EIA pages (the Energy Kids versions have the same text inside much longer pages). The Physics Classroom pages are free and need no login, but they show ads. They stay, because they are the clearest pages."
+  },
+  {
+   "by": "Owner",
+   "result": "Approved all 10 concepts and lessons. Links open the top of the page, except for parallel circuits, which names its section. No book references."
+  }
+ ],
+ "resources": [
+  {
+   "id": "pc-newtons-second-law",
+   "title": "Newton's Second Law",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/newtons-laws/newtons-second-law/newtons-second-law",
+   "level": "High school, plain language",
+   "type": "web page with practice"
+  },
+  {
+   "id": "openstax-work",
+   "title": "9.1 Work, Power, and the Work–Energy Theorem",
+   "publisher": "OpenStax Physics",
+   "url": "https://openstax.org/books/physics/pages/9-1-work-power-and-the-work-energy-theorem",
+   "level": "High school",
+   "type": "web page"
+  },
+  {
+   "id": "pc-kinetic-energy",
+   "title": "Kinetic Energy",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/work-and-energy/forms-of-energy/kinetic-energy",
+   "level": "High school, plain language",
+   "type": "short web page with practice"
+  },
+  {
+   "id": "noaa-heat-transfer",
+   "title": "The Transfer of Heat Energy",
+   "publisher": "NOAA JetStream",
+   "url": "https://www.noaa.gov/jetstream/atmosphere/transfer-of-heat-energy",
+   "level": "General readers",
+   "type": "short web page"
+  },
+  {
+   "id": "pc-wave-equation",
+   "title": "The Wave Equation",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/vibrations-and-waves/properties-of-a-wave/wave-equation",
+   "level": "High school, plain language",
+   "type": "web page with practice"
+  },
+  {
+   "id": "pc-ohms-law",
+   "title": "Ohm's Law",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/Electric-Circuits/electrical-resistance-delta-vir-relationship/ohms-law",
+   "level": "High school, plain language",
+   "type": "web page with practice"
+  },
+  {
+   "id": "pc-parallel-circuits",
+   "title": "Parallel Circuits",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/Electric-Circuits/circuit-connections/parallel-circuits#Equivalent-Resistance",
+   "level": "High school, plain language",
+   "type": "web page with practice"
+  },
+  {
+   "id": "doe-fission-and-fusion",
+   "title": "Fission and Fusion: What is the Difference?",
+   "publisher": "U.S. Department of Energy",
+   "url": "https://www.energy.gov/ne/articles/fission-and-fusion-what-difference",
+   "level": "General readers",
+   "type": "very short web page with a video"
+  },
+  {
+   "id": "eia-photovoltaics",
+   "title": "Photovoltaics and electricity",
+   "publisher": "U.S. Energy Information Administration",
+   "url": "https://www.eia.gov/energyexplained/solar/photovoltaics-and-electricity.php",
+   "level": "General readers",
+   "type": "web page"
+  },
+  {
+   "id": "eia-use-of-hydrogen",
+   "title": "Use of hydrogen",
+   "publisher": "U.S. Energy Information Administration",
+   "url": "https://www.eia.gov/energyexplained/hydrogen/use-of-hydrogen.php",
+   "level": "General readers",
+   "type": "web page"
+  }
+ ],
+ "concepts": [
+  {
+   "id": "newtons-second-law",
+   "name": "Newton's second law: force, mass and acceleration",
+   "focus": "Use force = mass × acceleration, or acceleration = force ÷ mass, and change grams to kilograms first.",
+   "resourceId": "pc-newtons-second-law",
+   "whereToLook": "\"The BIG Equation\" gives a = F ÷ m and F = m × a. Then try the table in \"Your Turn to Practice\", which finds force, mass and acceleration.",
+   "tossups": [
+    {
+     "id": "S11-R11-TU20",
+     "extraStep": "Speed = acceleration × time comes after it."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R01-B08"
+    },
+    {
+     "id": "S11-R10-B17"
+    },
+    {
+     "id": "S11-R17-B10",
+     "extraStep": "Grams must be changed to kilograms."
+    },
+    {
+     "id": "S14-R04-B07",
+     "extraStep": "Speed = acceleration × time comes after it."
+    }
+   ]
+  },
+  {
+   "id": "work-force-times-distance",
+   "name": "Work is force times distance in the direction of the force",
+   "focus": "Multiply the force by the distance moved in the force's direction; if nothing moves that way, the work is zero.",
+   "resourceId": "openstax-work",
+   "whereToLook": "\"The Work–Energy Theorem\" starts with W = fd, why homework is not work, and the rock being lifted and carried.",
+   "tossups": [
+    {
+     "id": "S11-R05-TU05"
+    },
+    {
+     "id": "S12-R02-TU22"
+    },
+    {
+     "id": "S14-R03-TU23",
+     "extraStep": "The student must see that the holding force points up while the motion is sideways."
+    },
+    {
+     "id": "S14-R16-TU05"
+    },
+    {
+     "id": "S14-R16-TU16"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R16-B07",
+     "extraStep": "Weight must be found first (mass times 9.8)."
+    },
+    {
+     "id": "S13-R06-B23",
+     "extraStep": "Weight must be found first (mass times 9.8)."
+    },
+    {
+     "id": "S14-R01-B16"
+    },
+    {
+     "id": "S15-R07-B13",
+     "extraStep": "Weight must be found first (mass times 9.8)."
+    }
+   ]
+  },
+  {
+   "id": "kinetic-energy",
+   "name": "Kinetic energy: ½mv² and the square of speed",
+   "focus": "Use kinetic energy = ½ × mass × speed², with mass in kilograms, so twice the speed gives four times the energy.",
+   "resourceId": "pc-kinetic-energy",
+   "whereToLook": "The formula near the top, and the paragraph under it on two, three and four times the speed. Questions 1 and 2 in \"Check Your Understanding\" show both ideas with numbers. An object at rest has a speed of zero, so the formula gives zero.",
+   "tossups": [
+    {
+     "id": "S11-R17-TU04",
+     "extraStep": "Grams must be changed to kilograms."
+    },
+    {
+     "id": "S13-R06-TU23",
+     "extraStep": "The work needed to stop the car equals its kinetic energy."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R04-B17"
+    },
+    {
+     "id": "S16-R01-B12"
+    }
+   ]
+  },
+  {
+   "id": "heat-transfer-types",
+   "name": "Conduction, convection and radiation",
+   "focus": "Ask how the heat travels: by touch, by a moving liquid or gas, or by waves that need no material.",
+   "resourceId": "noaa-heat-transfer",
+   "whereToLook": "The three short sections \"Radiation\" (campfire and sunlight), \"Conduction\" (metal spoon in hot soup) and \"Convection\" (boiling liquid and rising air).",
+   "tossups": [
+    {
+     "id": "S12-R10-TU05"
+    },
+    {
+     "id": "S14-R05-TU04"
+    },
+    {
+     "id": "S14-R11-TU22"
+    },
+    {
+     "id": "S14-R14-TU09"
+    },
+    {
+     "id": "S16-R02-TU02"
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "wave-speed-equation",
+   "name": "Wave speed equals frequency times wavelength",
+   "focus": "Use speed = frequency × wavelength, and remember that light travels at about 3 × 10⁸ meters per second and sound in air at about 340.",
+   "resourceId": "pc-wave-equation",
+   "whereToLook": "The line \"Speed = Wavelength • Frequency\" and the slinky table under it. Question 4 in \"Check Your Understanding\" (the hummingbird) finds a wavelength from the speed of sound.",
+   "tossups": [
+    {
+     "id": "S11-R17-TU10"
+    },
+    {
+     "id": "S13-R13-TU19",
+     "extraStep": "The speed of light must be remembered."
+    },
+    {
+     "id": "S14-R04-TU23",
+     "extraStep": "The speed of sound must be remembered."
+    },
+    {
+     "id": "S14-R13-TU06"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R08-B21",
+     "extraStep": "Centimeters must be changed to meters."
+    },
+    {
+     "id": "S11-R11-B12",
+     "extraStep": "The speed of light must be remembered."
+    },
+    {
+     "id": "S12-R02-B06"
+    },
+    {
+     "id": "S14-R14-B13",
+     "extraStep": "The speed of light must be remembered, and that tera means 10¹²."
+    },
+    {
+     "id": "S16-R05-B02"
+    },
+    {
+     "id": "S16-R08-B12",
+     "extraStep": "The speed of sound must be remembered."
+    }
+   ]
+  },
+  {
+   "id": "ohms-law",
+   "name": "Ohm's law: voltage, current and resistance",
+   "focus": "Voltage equals current times resistance, so any two of them give you the third.",
+   "resourceId": "pc-ohms-law",
+   "whereToLook": "The equation at the top, where ΔV means voltage, and the table in \"Ohm's Law as a Predictor of Current\".",
+   "tossups": [
+    {
+     "id": "S13-R01-TU16"
+    },
+    {
+     "id": "S13-R11-TU09"
+    },
+    {
+     "id": "S13-R13-TU07"
+    },
+    {
+     "id": "S14-R02-TU13",
+     "extraStep": "The student must use the highest voltage and the largest safe current."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R08-B18"
+    },
+    {
+     "id": "S16-R02-B02"
+    }
+   ]
+  },
+  {
+   "id": "parallel-equivalent-resistance",
+   "name": "Equivalent resistance of resistors in parallel",
+   "focus": "Add the reciprocals of the resistances, then flip the result; the total is always less than the smallest resistor.",
+   "resourceId": "pc-parallel-circuits",
+   "whereToLook": "Go to \"Equivalent Resistance\": two 4-ohm resistors make 2 ohms, then the formula and two worked cases. The first part, on current, is not needed.",
+   "tossups": [
+    {
+     "id": "S14-R07-TU20",
+     "extraStep": "The formula must be solved for one resistor."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R15-B01"
+    },
+    {
+     "id": "S15-R08-B02",
+     "extraStep": "A series resistor is added at the end; the lesson's next part, \"Combination Circuits\", covers this."
+    }
+   ]
+  },
+  {
+   "id": "fission-and-fusion",
+   "name": "Nuclear fission splits atoms and nuclear fusion joins them",
+   "focus": "Decide whether a heavy nucleus such as uranium is splitting, or light nuclei such as hydrogen (including deuterium and tritium) are joining.",
+   "resourceId": "doe-fission-and-fusion",
+   "whereToLook": "The two short sections \"Fission\" (uranium splits, used in power plants) and \"Fusion\" (hydrogen atoms join, as in the Sun).",
+   "tossups": [
+    {
+     "id": "S11-R02-TU01"
+    },
+    {
+     "id": "S12-R04-TU04"
+    },
+    {
+     "id": "S13-R03-TU07",
+     "extraStep": "The student must know that deuterium and tritium are forms of hydrogen; the focus sentence says so, the lesson does not."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R02-B11"
+    },
+    {
+     "id": "S16-R03-B10"
+    }
+   ]
+  },
+  {
+   "id": "photovoltaic-energy-change",
+   "name": "Photovoltaic cells turn light directly into electricity",
+   "focus": "Name the energy that goes in, which is light (radiant energy), and the energy that comes out, which is electricity.",
+   "resourceId": "eia-photovoltaics",
+   "whereToLook": "\"Photovoltaic cells\", first paragraph, and \"The flow of electricity in a solar cell\".",
+   "tossups": [
+    {
+     "id": "S12-R11-TU23"
+    },
+    {
+     "id": "S14-R05-TU23"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S16-R02-B14"
+    }
+   ]
+  },
+  {
+   "id": "hydrogen-fuel-cells",
+   "name": "Hydrogen fuel cells make electricity and water",
+   "focus": "Remember what goes in, hydrogen and oxygen, and what comes out: electricity, water and a little heat.",
+   "resourceId": "eia-use-of-hydrogen",
+   "whereToLook": "\"Hydrogen fuel cells produce electricity\": the first paragraph and the fuel cell diagram.",
+   "tossups": [
+    {
+     "id": "S12-R02-TU16"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R11-B01"
+    }
+   ]
+  }
+ ],
+ "heldOut": [
+  {
+   "questionId": "S16-R06-B09",
+   "nearestConcept": "newtons-second-law",
+   "reason": "Tests that constant velocity means no acceleration (first law), not force divided by mass."
+  },
+  {
+   "questionId": "S14-R02-B13",
+   "nearestConcept": "newtons-second-law",
+   "reason": "Needs net force against gravity and then distance from acceleration; too many ideas for this card."
+  },
+  {
+   "questionId": "S12-R13-B19",
+   "nearestConcept": "work-force-times-distance",
+   "reason": "Tests reading work from a graph, which this lesson does not show."
+  },
+  {
+   "questionId": "S14-R02-B18",
+   "nearestConcept": "work-force-times-distance",
+   "reason": "Mostly tests friction."
+  },
+  {
+   "questionId": "S11-R01-TU12",
+   "nearestConcept": "heat-transfer-types",
+   "reason": "Tests which material conducts heat best, not the type of heat transfer."
+  },
+  {
+   "questionId": "S11-R02-B13",
+   "nearestConcept": "wave-speed-equation",
+   "reason": "Only asks what frequency is related to; no calculation or equation is tested."
+  },
+  {
+   "questionId": "S16-R08-TU06",
+   "nearestConcept": "ohms-law",
+   "reason": "Tests resistance against resistivity."
+  },
+  {
+   "questionId": "S14-R01-B09",
+   "nearestConcept": "ohms-law",
+   "reason": "Tests electric power, which is a concept of its own."
+  },
+  {
+   "questionId": "S14-R10-B12",
+   "nearestConcept": "fission-and-fusion",
+   "reason": "Tests what a tokamak is; the lesson does not mention it."
+  },
+  {
+   "questionId": "S11-R03-TU11",
+   "nearestConcept": "photovoltaic-energy-change",
+   "reason": "Tests the material, silicon, which the lesson does not name."
+  },
+  {
+   "questionId": "S11-R15-B02",
+   "nearestConcept": "hydrogen-fuel-cells",
+   "reason": "Covers several fuels, not only hydrogen."
+  },
+  {
+   "questionId": "S16-R02-TU05",
+   "nearestConcept": "fission-and-fusion",
+   "reason": "Good match, but its subject is Earth and Space Science, outside this first draft."
+  },
+  {
+   "questionId": "S12-R01-TU08",
+   "nearestConcept": "fission-and-fusion",
+   "reason": "Good match, but its subject is Earth and Space Science, outside this first draft."
+  }
+ ]
+}

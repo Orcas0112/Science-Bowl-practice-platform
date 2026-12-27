@@ -276,6 +276,8 @@ export function roomView(room: RoomState, match: MatchState | null, playerId: st
     shown = {
       ...v,
       question: v.question ? { ...v.question, id: null, speechText: null, imageUrl: null } : null,
+      // Everyone sees the same result here. What each player missed is in their own review at the end.
+      lastResult: v.lastResult && { ...v.lastResult, study: null },
       botBuzzes: [], botWillAnswer: v.botWillAnswer,
       pendingAnswer: canJudge ? v.pendingAnswer : null, officialAnswer: canJudge ? v.officialAnswer : null,
       newAchievements: match.phase === "finished" ? (room.unlocks[playerId] ?? []).map((u) => ({ ...u, art: artFor(u.id) })) : [],

@@ -1,7 +1,7 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 import { Link } from "wouter";
 import { format, parseISO } from "date-fns";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { keepPreviousData } from "@tanstack/react-query";
 import {
   getGetPlayerStatsQueryKey,
@@ -117,38 +117,54 @@ function Advice({ t, onOpen }: { t: TopicProgress; onOpen: Open }) {
   );
 }
 
+/** Closed until the player asks for it. The row already says which topics it is about. */
 function StudyNext({ topics, onOpen }: { topics: TopicProgress[]; onOpen: Open }) {
   const weak = topics.filter((t) => t.status === "weak").sort((a, b) => a.right / a.tried - b.right / b.tried || b.tried - a.tried).slice(0, 2);
   const judged = topics.filter((t) => t.status !== "unknown").length;
   const waiting = topics.filter((t) => t.toReview > 0 && !weak.includes(t)).sort((a, b) => b.toReview - a.toReview).slice(0, weak.length ? 2 : 4);
   const closest = topics.find((t) => t.status === "unknown");
+  const [shown, setShown] = useState(false);
+  const body = useId();
   return (
-    <Panel title="What to study next">
-      {weak.length > 0 ? (
-        <ul>{weak.map((t) => <Advice key={t.topic} t={t} onOpen={onOpen} />)}</ul>
-      ) : judged > 0 ? (
-        <Empty title="No weak topics so far.">You got at least 60% right on the first chance in {judged === 1 ? "the one topic" : `all ${judged} topics`} with enough questions to judge.</Empty>
-      ) : (
-        <Empty title="Not enough data yet.">
-          A topic needs a first chance at 5 different questions before it is worth giving advice.
-          {closest && closest.tried > 0 && ` The closest is ${closest.topic}, with ${closest.tried} of 5.`}
-        </Empty>
-      )}
-      {waiting.length > 0 && (
-        <div className="border-t px-4 py-3 text-sm">
-          <div className="text-muted-foreground mb-1.5">{weak.length ? "Also worth a look" : "Worth a look in the meantime"}</div>
-          <ul className="grid gap-1">
-            {waiting.map((t) => (
-              <li key={t.topic}>
-                <button type="button" className="underline underline-offset-4 text-left hover:text-muted-foreground" onClick={() => onOpen({ topic: t.topic, result: "toreview" })}>
-                  {t.topic}: {plural(t.toReview, "question")} to review
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </Panel>
+    <section className="border bg-card" data-testid="panel-study-next">
+      <h2>
+        <button type="button" aria-expanded={shown} aria-controls={body} onClick={() => setShown(!shown)} className="w-full text-left px-4 py-2.5 flex items-center gap-3 hover:bg-muted" data-testid="button-study-next">
+          <span className="flex-1 min-w-0">
+            <span className="block label-caps !text-foreground">What to study next</span>
+            <span className="block font-sans text-sm font-normal text-muted-foreground" data-testid="text-study-next">
+              {weak.length ? weak.map((t) => t.topic).join(" and ") : judged ? "No weak topics so far" : "Not enough data yet"}
+            </span>
+          </span>
+          <ChevronDown className={cn("w-4 h-4 shrink-0 text-muted-foreground transition-transform", shown && "rotate-180")} aria-hidden />
+        </button>
+      </h2>
+      <div id={body} hidden={!shown} className="border-t">
+        {shown && (weak.length > 0 ? (
+          <ul>{weak.map((t) => <Advice key={t.topic} t={t} onOpen={onOpen} />)}</ul>
+        ) : judged > 0 ? (
+          <Empty title="No weak topics so far.">You got at least 60% right on the first chance in {judged === 1 ? "the one topic" : `all ${judged} topics`} with enough questions to judge.</Empty>
+        ) : (
+          <Empty title="Not enough data yet.">
+            A topic needs a first chance at 5 different questions before it is worth giving advice.
+            {closest && closest.tried > 0 && ` The closest is ${closest.topic}, with ${closest.tried} of 5.`}
+          </Empty>
+        ))}
+        {shown && waiting.length > 0 && (
+          <div className="border-t px-4 py-3 text-sm">
+            <div className="text-muted-foreground mb-1.5">{weak.length ? "Also worth a look" : "Worth a look in the meantime"}</div>
+            <ul className="grid gap-1">
+              {waiting.map((t) => (
+                <li key={t.topic}>
+                  <button type="button" className="underline underline-offset-4 text-left hover:text-muted-foreground" onClick={() => onOpen({ topic: t.topic, result: "toreview" })}>
+                    {t.topic}: {plural(t.toReview, "question")} to review
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
   );
 }
 
@@ -323,11 +339,9 @@ export default function ProgressPage() {
       <p role="status" className="text-sm text-muted-foreground h-5 -mt-4 mb-2" data-testid="progress-updating">{stats.isFetching ? "Updating your results…" : ""}</p>
       {resume}
       <div className="grid grid-cols-1 gap-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-          <div className="max-h-[560px] overflow-y-auto">
-            <MatchReview matchId={last.id} title={resume ? "Last session with results" : "Last session"} note={`${MODE_LABEL[last.mode] ?? last.mode}, ${d(last.date)}${last.finished ? "" : ". Not finished yet."}`} />
-          </div>
-          <StudyNext topics={s.topics} onOpen={open} />
+        <StudyNext topics={s.topics} onOpen={open} />
+        <div className="max-h-[560px] overflow-y-auto">
+          <MatchReview matchId={last.id} title={resume ? "Last session with results" : "Last session"} note={`${MODE_LABEL[last.mode] ?? last.mode}, ${d(last.date)}${last.finished ? "" : ". Not finished yet."}`} />
         </div>
 
         <div ref={historyRef} className="scroll-mt-16"><History filter={filter} setFilter={setFilter} /></div>
