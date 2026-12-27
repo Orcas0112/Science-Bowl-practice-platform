@@ -20,6 +20,7 @@ export const OTHER_ANSWERS: Record<string, OtherAnswer[]> = {
   "S11-R07-TU11": [{ answer: "Z) Southwest", also: ["south west", "south-west", "the southwest"], reason: "California and Nevada lead the United States in geothermal power, and they are often counted as the Southwest." }],
   "S11-R11-B05": [{ answer: "Two", also: ["2", "two ATP", "2 ATP", "2 molecules", "two molecules", "two molecules of ATP", "2 molecules of ATP", "2 per glucose", "two per glucose", "2 ATP per glucose"], reason: "One turn of the cycle makes one ATP, but one glucose drives two turns. The question does not say which it means." }],
   "S11-R13-TU09": [{ answer: "W) Agriculture", also: ["irrigation", "farming"], reason: "This has changed since the question was written. In 2015, irrigation took 42% of US fresh water and power plants 34%.", source: "https://pubs.usgs.gov/publication/cir1441" }],
+  "S11-R13-TU14": [{ answer: "1/2", also: ["0.5", "½", "one half", "a half", "half"], reason: "An isosceles triangle with two sides of length 1 also fits in a corner of this rectangle, and its area is 1/2. The question does not say which triangle it means." }],
   "S11-R14-TU06": [
     { answer: "W) Sodium carbonate", reason: "Sodium carbonate contains no hydroxide (OH⁻) of its own, which is the same reason the official answer counts." },
     { answer: "Z) Potassium oxide", reason: "Potassium oxide contains no hydroxide (OH⁻) of its own. This is a weaker case, because it turns into potassium hydroxide in water." },

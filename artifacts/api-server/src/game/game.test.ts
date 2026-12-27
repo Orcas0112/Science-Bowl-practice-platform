@@ -1566,7 +1566,7 @@ test("a unit counts only when it is the one the question asks for", () => {
 });
 
 test("a reviewed answer that may also be right goes to a judge, however it is written, and never counts by itself", () => {
-  assert.equal(Object.keys(OTHER_ANSWERS).length, 36);
+  assert.equal(Object.keys(OTHER_ANSWERS).length, 37);
   for (const [id, others] of Object.entries(OTHER_ANSWERS)) {
     const q = byId.get(id)!;
     assert.equal(evaluate(q, q.answer.replace(/ \((?:accept|do not accept):.*/, "")), "correct", id);
@@ -1599,11 +1599,11 @@ test("a reviewed answer that may also be right goes to a judge, however it is wr
     // a letter with another choice's words is still wrong, and so is every choice that was not reviewed
     ["S11-R01-TU14", "X) Wind", "incorrect"], ["S11-R01-TU14", "Z", "incorrect"], ["S11-R02-TU11", "Y", "incorrect"], ["S11-R14-TU06", "Y", "incorrect"],
     ["S12-R12-TU03", "Y", "incorrect"], ["S11-R16-TU08", "dry steam", "incorrect"], ["S14-R08-TU12", "six", "incorrect"], ["S12-R14-B11", "2, 3", "incorrect"], ["S12-R14-B07", "1 and 2", "correct"], ["S12-R14-B07", "water, light and sound", "review"], ["S12-R14-B07", "all three", "review"], ["S12-R14-B07", "2 and 3", "incorrect"], ["S12-R14-B07", "2", "incorrect"],
-    // the seven that the review keeps wrong
+    // the six that the review keeps wrong
     ["S11-R04-TU08", "Y", "incorrect"], ["S11-R12-B09", "Y", "incorrect"], ["S13-R13-B11", "nickel", "incorrect"],
-    ["S16-R04-B03", "1", "incorrect"], ["S11-R13-TU14", "1/2", "incorrect"], ["S11-R07-B16", "zinc and copper", "incorrect"], ["S14-R16-TU23", "zero", "incorrect"],
+    ["S16-R04-B03", "1", "incorrect"], ["S11-R13-TU14", "2", "correct"], ["S11-R13-TU14", "1/2", "review"], ["S11-R13-TU14", "0.5", "review"], ["S11-R13-TU14", "one half", "review"], ["S11-R13-TU14", "one-half", "review"], ["S11-R13-TU14", "½", "review"], ["S11-R13-TU14", "1/2 square units", "review"], ["S11-R13-TU14", "-1/2", "incorrect"], ["S11-R13-TU14", "1", "incorrect"], ["S11-R13-TU14", "4", "incorrect"], ["S11-R13-TU14", "12", "incorrect"], ["S11-R07-B16", "zinc and copper", "incorrect"], ["S14-R16-TU23", "zero", "incorrect"],
   ]);
-  for (const id of ["S11-R04-TU08", "S11-R12-B09", "S11-R13-TU14", "S13-R13-B11", "S16-R04-B03", "S11-R07-B16", "S14-R16-TU23"]) assert.equal(id in OTHER_ANSWERS, false);
+  for (const id of ["S11-R04-TU08", "S11-R12-B09", "S13-R13-B11", "S16-R04-B03", "S11-R07-B16", "S14-R16-TU23"]) assert.equal(id in OTHER_ANSWERS, false);
 });
 
 test("the reason is shown with the ruling only, and in a room only to the judge", () => {
