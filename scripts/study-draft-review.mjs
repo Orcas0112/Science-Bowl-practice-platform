@@ -1,5 +1,6 @@
 // Checks a draft of new concepts for "Study this concept" and writes its pages for reviewers. The app does not read drafts.
-// Run from the repository root: node scripts/study-draft-review.mjs physics [--links]
+// Needs docs/study-drafts/<name>.json, which is deleted once its concepts are in the app.
+// Run from the repository root: node scripts/study-draft-review.mjs <name> [--links]
 import { readFileSync, writeFileSync } from "node:fs";
 
 const [name, links] = process.argv.slice(2);

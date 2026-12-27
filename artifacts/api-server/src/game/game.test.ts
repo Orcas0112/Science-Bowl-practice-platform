@@ -1301,13 +1301,23 @@ const bonusAlone = (q: Question, right: boolean) => {
 
 test("every mapped question is a scored middle school Physics or Energy question with one concept and a lesson", () => {
   const ids = mapped.flatMap((c) => c.ids);
-  assert.deepEqual([mapped.length, ids.length, new Set(ids).size], [10, 52, 52]);
+  assert.deepEqual([mapped.length, ids.length, new Set(ids).size], [79, 355, 355]);
   for (const id of ids) {
     const q = byId.get(id)!, card = studyCard(id)!;
     assert.ok(q && !q.skipScoring && ["Physics", "Energy"].includes(q.subject), id);
     assert.ok(card.name && card.focus && card.whereToLook && card.lesson.title && card.lesson.url.startsWith("https://"), id);
   }
   for (const h of concepts.heldOut) assert.equal(studyCard(h.questionId), null, `${h.questionId} was left out on purpose`);
+});
+
+test("each concept has one sentence, a lesson of its own list, and at least 2 questions", () => {
+  const lessons = concepts.resources.map((r) => r.id);
+  assert.equal(new Set(concepts.resources.map((r) => r.url)).size, lessons.length);
+  for (const c of concepts.concepts) {
+    assert.match(c.focus, /^(?:[^.!?]|\d\.\d)+\.$/, c.id);
+    assert.ok(lessons.includes(c.resourceId) && c.tossups.length + c.bonuses.length >= 2, c.id);
+  }
+  assert.ok(!concepts.resources.some((r) => r.url.includes("noaa.gov")), "that lesson stopped opening");
 });
 
 test("a miss of one's own names the concept to study, on the answer screen and in review", () => {
