@@ -36,10 +36,12 @@ export function acceptedAnswers(key: string): { letter: string | null; main: str
     else if (!/^do/i.test(body)) printed.push(...body.replace(/^(also\s+)?accept\s*:?/i, "").split(/;|\bor\b/i));
     both ||= /must give both/i.test(body);
     one ||= /must give at least one/i.test(body);
+    let accepting = false; // "accept: −6; x = −6 and y = 0" accepts both
     for (const part of body.split(";").map((x) => x.trim())) {
       anyOrder ||= /\bin (any|either) order\b/i.test(part);
       const m = part.match(/^(?:also\s+)?accept\s*:?\s*(.*)$/i);
-      const list = m?.[1].replace(/,?\s*\bin (any|either|that) order\b/i, "").replace(/["“”]/g, "").trim();
+      accepting = m ? true : accepting && !/^do not accept\b/i.test(part);
+      const list = accepting && (m ? m[1] : part).replace(/,?\s*\bin (any|either|that) order\b/i, "").replace(/["“”]/g, "").trim();
       if (list && !/\bfor\b/i.test(list)) alts.push(list); // "for" names one part: see key-answers.ts
     }
     return "";

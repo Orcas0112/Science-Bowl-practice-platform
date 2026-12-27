@@ -1357,6 +1357,14 @@ test("each accepted answer in the key counts on its own, and remarks for the jud
     ["S13-R08-B06", "Mars and Venus", "correct"], ["S14-R10-TU12", "H2O and CO2", "correct"],
     ["S16-R09-TU15", "Eukarya", "correct"], ["S14-R05-TU11", "(-12, 0)", "correct"], ["S12-R15-TU21", "10,000 to 1", "correct"],
   ]);
+  gives([["S13-R09-TU19", "x = -6 and y = 0", "correct"], ["S13-R09-TU19", "-6", "correct"]]);
+  // No accepted answer gets lost: every one that stands between semicolons counts, in every key
+  let checked = 0;
+  for (const q of questions.filter((q) => q.format !== "mc" && !q.skipScoring && !q.validatedAnswer)) {
+    for (const [, body] of q.answer.matchAll(/\((?:also )?accept: ((?:[^()]|\([^()]*\))*)\)/g))
+      for (const one of body!.split(/;\s*do not accept/)[0]!.split(/;\s*/).filter((x) => !/,|\bor\b|\bfor\b/.test(x))) { checked++; assert.equal(evaluate(q, one), "correct", `${q.id}: ${one}`); }
+  }
+  assert.ok(checked > 200, String(checked));
   // Every scored question accepts its own printed key, with and without the remarks
   for (const q of questions.filter((q) => q.format !== "mc" && !q.skipScoring && !q.validatedAnswer)) {
     assert.equal(evaluate(q, acceptedAnswers(q.answer).main), "correct", q.id);
