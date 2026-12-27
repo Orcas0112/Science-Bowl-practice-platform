@@ -6,10 +6,11 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import assert from "node:assert/strict";
 import { byId, inSubject, questions, SUBJECTS } from "./bank";
-import { acceptedAnswers, evaluate, orderMatters, type Verdict } from "./answers";
+import { acceptedAnswers, evaluate, orderMatters, otherAnswer, type Verdict } from "./answers";
 import { readNumber } from "./numbers";
 import { ANY_ORDER, SET_ORDER } from "./part-answers";
 import { FULL_ANSWERS } from "./key-answers";
+import { OTHER_ANSWERS } from "./other-answers";
 import { apply, loadQuestion, RuleError, type Action } from "./engine";
 import { attempts, history, repeated, topicProgress } from "./attempts";
 import { momentsFor, stats } from "./stats";
@@ -1325,8 +1326,8 @@ test("item numbers count in any common form, and only when the question numbers 
   check("S11-R14-B12", "incorrect", ["1, 2, 3, 4", "4213", "3, 1, 2"]);
   // Identify all, key "1 and 3": any order, but "1-3" could mean 1 to 3
   check("S12-R14-B11", "correct", ["13", "31", "3-1", "3 then 1", "1; 3", "3, 1"]);
-  check("S12-R14-B11", "incorrect", ["12", "123", "1", "3", "1, 2, 3"]);
-  check("S12-R14-B11", "review", ["1-3"]);
+  check("S12-R14-B11", "incorrect", ["12", "1", "3"]);
+  check("S12-R14-B11", "review", ["1-3", "123", "1, 2, 3"]); // all three: a reviewed answer that may also be right
   check("S12-R14-B07", "incorrect", ["1-3"]); // key "1 and 2": wrong either way
   // The same inside a longer list, key "1, 3, 4"
   check("S13-R05-B09", "correct", ["1, 3, 4", "1-3-4", "431", "1, 3-4"]);
@@ -1563,6 +1564,78 @@ test("a unit counts only when it is the one the question asks for", () => {
   ]);
 });
 
+test("a reviewed answer that may also be right goes to a judge, however it is written, and never counts by itself", () => {
+  assert.equal(Object.keys(OTHER_ANSWERS).length, 35);
+  for (const [id, others] of Object.entries(OTHER_ANSWERS)) {
+    const q = byId.get(id)!;
+    assert.equal(evaluate(q, q.answer.replace(/ \((?:accept|do not accept):.*/, "")), "correct", id);
+    for (const other of others) {
+      const { answer, also = [], reason, source } = other;
+      const [, letter, words] = /^([WXYZ])\) (.+)$/.exec(answer) ?? [];
+      const bare = answer.replace(/ \(accept:.*/, "");
+      const listed = /\(accept: (.*)\)$/.exec(answer)?.[1]?.split(", ") ?? [];
+      for (const given of letter ? [letter, letter.toLowerCase(), words!, `${letter}) ${words}`, `${letter} ${words}`] : /\d, \d/.test(answer) ? [bare, bare.replace(/, /g, " and ")] : [bare, bare.toLowerCase(), ...listed]) {
+        assert.equal(otherAnswer(q, given), other, `${id}: ${given}`); // its own reason, not another one
+        assert.equal(evaluate(q, given), "review", `${id}: ${given}`);
+        assert.equal(evaluate(q, given, true), "review", `${id} spoken: ${given}`);
+      }
+      for (const given of also) {
+        assert.equal(evaluate(q, given), "review", `${id}: ${given}`);
+        assert.equal(otherAnswer(q, given), other, `${id}: ${given}`);
+      }
+      assert.ok(reason.length > 20 && reason.length < 200 && !reason.includes("http"), id);
+      assert.ok(source === undefined || source.startsWith("https://"), id);
+    }
+  }
+  gives([
+    // number words, item names, short names
+    ["S11-R11-B05", "2", "review"], ["S14-R08-TU12", "2", "review"], ["S13-R04-B13", "90.8 liters", "review"], ["S13-R03-B13", "1,500 grams", "review"],
+    ["S13-R14-B16", "Earth, Venus, Mercury", "review"], ["S14-R10-B19", "intrusion of dikes and cross-cutting relationships", "review"],
+    ["S12-R10-B01", "Idaho", "review"], ["S12-R10-B01", "INL", "review"], ["S12-R10-B01", "Oak Ridge", "review"], ["S11-R16-TU08", "binary", "review"],
+    ["S14-R05-B04", "none of them", "review"], ["S12-R15-B17", "none", "review"],
+    ["S11-R06-TU07", "Y) wind", "review"], ["S11-R02-TU11", "X) 10%", "review"], ["S14-R09-B06", "cosmic-rays", "review"], ["S11-R11-B05", "2.0", "review"], ["S14-R15-B12", "all of them", "review"],
+    ["S11-R14-TU06", "W or X", "incorrect"], ["S11-R06-TU07", "Z) wind", "incorrect"], ["S14-R09-B06", "cosmic dust", "incorrect"], ["S12-R10-B01", "Los Alamos", "incorrect"],
+    // a letter with another choice's words is still wrong, and so is every choice that was not reviewed
+    ["S11-R01-TU14", "X) Wind", "incorrect"], ["S11-R01-TU14", "Z", "incorrect"], ["S11-R02-TU11", "Y", "incorrect"], ["S11-R14-TU06", "Y", "incorrect"],
+    ["S12-R12-TU03", "Y", "incorrect"], ["S11-R16-TU08", "dry steam", "incorrect"], ["S14-R08-TU12", "six", "incorrect"], ["S12-R14-B11", "2, 3", "incorrect"],
+    // the eight that the review keeps wrong
+    ["S11-R04-TU08", "Y", "incorrect"], ["S11-R12-B09", "Y", "incorrect"], ["S12-R14-B07", "1, 2, 3", "incorrect"], ["S13-R13-B11", "nickel", "incorrect"],
+    ["S16-R04-B03", "1", "incorrect"], ["S11-R13-TU14", "1/2", "incorrect"], ["S11-R07-B16", "zinc and copper", "incorrect"], ["S14-R16-TU23", "zero", "incorrect"],
+  ]);
+  for (const id of ["S11-R04-TU08", "S11-R12-B09", "S11-R13-TU14", "S12-R14-B07", "S13-R13-B11", "S16-R04-B03", "S11-R07-B16", "S14-R16-TU23"]) assert.equal(id in OTHER_ANSWERS, false);
+});
+
+test("the reason is shown with the ruling only, and in a room only to the judge", () => {
+  const given = (id: string, text: string, presentation: MatchConfig["presentation"] = "text") => {
+    const s = match("custom");
+    Object.assign(s, { seats: s.seats.filter((x) => x.team === "A"), queue: [[id, null]] });
+    s.config.answerMethod = "typed"; s.config.presentation = presentation;
+    const before: Action[] = [...read, buzz("A-C")];
+    for (const a of before) { act(s, a); assert.equal(view(s).judgeNote, null); }
+    act(s, answer(text));
+    return s;
+  };
+  const s = given("S11-R01-TU14", "X");
+  assert.equal(s.phase, "judging");
+  assert.deepEqual(view(s).judgeNote, { reason: OTHER_ANSWERS["S11-R01-TU14"]![0]!.reason, source: OTHER_ANSWERS["S11-R01-TU14"]![0]!.source });
+  assert.equal(view(s).officialAnswer, "W) Solar");
+  act(s, { type: "judge", correct: false });
+  assert.deepEqual([s.phase, view(s).judgeNote, view(s).lastResult!.correct], ["result", null, false]);
+  // each answer has its own reason
+  assert.notEqual(view(given("S12-R10-B01", "Oak Ridge")).judgeNote!.reason, view(given("S12-R10-B01", "Idaho")).judgeNote!.reason);
+  assert.match(view(given("S12-R10-B01", "Oak Ridge")).judgeNote!.reason, /^Oak Ridge's Graphite Reactor/);
+  assert.match(view(given("S11-R14-TU06", "Z")).judgeNote!.reason, /^Potassium oxide/);
+  // a ruling for another cause has no reason, and voice-only play still hides the question
+  assert.equal(view(given("S11-R02-B18", "2 and 4")).judgeNote, null);
+  const heard = view(given("S11-R01-TU14", "X", "voice"));
+  assert.ok(heard.judgeNote);
+  assert.deepEqual([heard.question!.id, heard.question!.speechText, heard.question!.imageUrl], [null, null, null]);
+  const room = createRoom("ABCDEF", person("host"), undefined, "m-host");
+  joinRoom(room, person("guest"), "m-guest");
+  assert.ok(roomView(room, given("S11-R01-TU14", "X"), "host", 0).match!.judgeNote);
+  assert.equal(roomView(room, given("S11-R01-TU14", "X"), "guest", 0).match!.judgeNote, null);
+});
+
 test("on multiple choice, a letter and words must name the same choice", () => {
   const all = questions.filter((q) => q.format === "mc" && !q.skipScoring && !q.validatedAnswer && /^[WXYZ]\)/.test(q.answer));
   assert.ok(all.length > 1000);
@@ -1573,7 +1646,9 @@ test("on multiple choice, a letter and words must name the same choice", () => {
       const is = (given: string, want: string) => assert.equal(evaluate(q, given, spoken), want, `${q.id}: ${given}`);
       for (const given of [right, right.toLowerCase(), `${right})`, `(${right})`, `${right}.`, q.answer, plain(right), `${right}) ${text[right]}`, `${right}) ${plain(right)}`, `(${right}) ${plain(right)}`, `${right} ${plain(right)}`]) is(given, "correct");
       for (const l of ["W", "X", "Y", "Z"].filter((l) => l !== right)) {
-        for (const given of [l, `(${l})`, plain(l), `${right}) ${plain(l)}`, `(${right}) ${text[l]}`, `${right} ${plain(l)}`, `${l}) ${plain(right)}`, `${l} ${plain(right)}`, `${l}) ${plain(l)}`, `${right} or ${l}`, `${l}, ${right}`]) is(given, "incorrect");
+        const reviewed = OTHER_ANSWERS[q.id]?.some((o) => o.answer.startsWith(`${l})`));
+        for (const given of [l, `(${l})`, plain(l), `${l}) ${plain(l)}`]) is(given, reviewed ? "review" : "incorrect");
+        for (const given of [`${right}) ${plain(l)}`, `(${right}) ${text[l]}`, `${right} ${plain(l)}`, `${l}) ${plain(right)}`, `${l} ${plain(right)}`, `${right} or ${l}`, `${l}, ${right}`]) is(given, "incorrect");
       }
       is(`${right}) something else entirely`, "review");
     }

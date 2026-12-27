@@ -2833,6 +2833,24 @@
      "date"
     ]
    },
+   "JudgeNote": {
+    "type": "object",
+    "properties": {
+     "reason": {
+      "type": "string"
+     },
+     "source": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "reason",
+     "source"
+    ]
+   },
    "MatchState": {
     "type": "object",
     "properties": {
@@ -2967,6 +2985,17 @@
        "null"
       ]
      },
+     "judgeNote": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/JudgeNote"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Why the given answer may also be right, for whoever rules on it"
+     },
      "lastResult": {
       "oneOf": [
        {
@@ -3035,6 +3064,7 @@
      "announcement",
      "pendingAnswer",
      "officialAnswer",
+     "judgeNote",
      "lastResult",
      "winner",
      "newAchievements",

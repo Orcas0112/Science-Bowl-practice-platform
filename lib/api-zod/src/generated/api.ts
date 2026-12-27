@@ -649,6 +649,10 @@ export const CreateMatchResponse = zod.object({
   "announcement": zod.string(),
   "pendingAnswer": zod.string().nullable(),
   "officialAnswer": zod.string().nullable(),
+  "judgeNote": zod.union([zod.object({
+  "reason": zod.string(),
+  "source": zod.string().nullable()
+}),zod.null()]).describe('Why the given answer may also be right, for whoever rules on it'),
   "lastResult": zod.union([zod.object({
   "questionId": zod.string(),
   "kind": zod.enum(['tossup', 'bonus']),
@@ -805,6 +809,10 @@ export const GetMatchResponse = zod.object({
   "announcement": zod.string(),
   "pendingAnswer": zod.string().nullable(),
   "officialAnswer": zod.string().nullable(),
+  "judgeNote": zod.union([zod.object({
+  "reason": zod.string(),
+  "source": zod.string().nullable()
+}),zod.null()]).describe('Why the given answer may also be right, for whoever rules on it'),
   "lastResult": zod.union([zod.object({
   "questionId": zod.string(),
   "kind": zod.enum(['tossup', 'bonus']),
@@ -973,6 +981,10 @@ export const MatchActionResponse = zod.object({
   "announcement": zod.string(),
   "pendingAnswer": zod.string().nullable(),
   "officialAnswer": zod.string().nullable(),
+  "judgeNote": zod.union([zod.object({
+  "reason": zod.string(),
+  "source": zod.string().nullable()
+}),zod.null()]).describe('Why the given answer may also be right, for whoever rules on it'),
   "lastResult": zod.union([zod.object({
   "questionId": zod.string(),
   "kind": zod.enum(['tossup', 'bonus']),
@@ -1238,6 +1250,10 @@ export const CreateRoomResponse = zod.object({
   "announcement": zod.string(),
   "pendingAnswer": zod.string().nullable(),
   "officialAnswer": zod.string().nullable(),
+  "judgeNote": zod.union([zod.object({
+  "reason": zod.string(),
+  "source": zod.string().nullable()
+}),zod.null()]).describe('Why the given answer may also be right, for whoever rules on it'),
   "lastResult": zod.union([zod.object({
   "questionId": zod.string(),
   "kind": zod.enum(['tossup', 'bonus']),
@@ -1478,6 +1494,10 @@ export const JoinRoomResponse = zod.object({
   "announcement": zod.string(),
   "pendingAnswer": zod.string().nullable(),
   "officialAnswer": zod.string().nullable(),
+  "judgeNote": zod.union([zod.object({
+  "reason": zod.string(),
+  "source": zod.string().nullable()
+}),zod.null()]).describe('Why the given answer may also be right, for whoever rules on it'),
   "lastResult": zod.union([zod.object({
   "questionId": zod.string(),
   "kind": zod.enum(['tossup', 'bonus']),
@@ -1754,6 +1774,10 @@ export const RoomActionResponse = zod.object({
   "announcement": zod.string(),
   "pendingAnswer": zod.string().nullable(),
   "officialAnswer": zod.string().nullable(),
+  "judgeNote": zod.union([zod.object({
+  "reason": zod.string(),
+  "source": zod.string().nullable()
+}),zod.null()]).describe('Why the given answer may also be right, for whoever rules on it'),
   "lastResult": zod.union([zod.object({
   "questionId": zod.string(),
   "kind": zod.enum(['tossup', 'bonus']),
@@ -1994,6 +2018,10 @@ export const SyncRoomResponse = zod.object({
   "announcement": zod.string(),
   "pendingAnswer": zod.string().nullable(),
   "officialAnswer": zod.string().nullable(),
+  "judgeNote": zod.union([zod.object({
+  "reason": zod.string(),
+  "source": zod.string().nullable()
+}),zod.null()]).describe('Why the given answer may also be right, for whoever rules on it'),
   "lastResult": zod.union([zod.object({
   "questionId": zod.string(),
   "kind": zod.enum(['tossup', 'bonus']),

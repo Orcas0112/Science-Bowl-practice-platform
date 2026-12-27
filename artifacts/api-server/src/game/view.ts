@@ -1,7 +1,8 @@
 import { studyAfter } from "./attempts";
+import { otherAnswer } from "./answers";
 import { announcedSubject } from "./bank";
 import { captain, clockMs, currentQuestion, eligibleTeams, tally } from "./engine";
-import type { MatchState } from "./types";
+import type { MatchState, Question } from "./types";
 
 /** What the browser may see. Answer keys stay here until a question is resolved. */
 export function view(s: MatchState, now = Date.now()) {
@@ -34,9 +35,16 @@ export function view(s: MatchState, now = Date.now()) {
     botWillAnswer: responder?.type === "computer" && (s.phase === "recognized" || s.phase === "bonus"),
     announcement: s.announcement, pendingAnswer: s.phase === "judging" ? s.pending!.answer : null,
     officialAnswer: s.phase === "judging" && q ? (q.validatedAnswer ?? q.answer) : null,
+    judgeNote: s.phase === "judging" && q ? noteFor(q, s.pending!.answer) : null,
     lastResult: s.phase === "result" && s.lastResult ? { ...s.lastResult, tried: s.events.some((e) => e.qid === s.lastResult!.questionId && e.seat !== null), study: studyAfter(s) } : null, winner: s.winner,
     newAchievements: s.newAchievements, moments: s.moments, log: s.log.slice(-60),
   };
+}
+
+/** Why an answer other than the official one may also be right. */
+function noteFor(q: Question, given: string) {
+  const other = otherAnswer(q, given);
+  return other && { reason: other.reason, source: other.source ?? null };
 }
 
 function seatTotals(s: MatchState, code: string) {

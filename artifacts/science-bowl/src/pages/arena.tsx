@@ -29,6 +29,7 @@ import { DailyResult } from "@/components/daily-result";
 import { Unlocks } from "@/components/rewards";
 import { MatchReview, QuestionReplay } from "@/components/question-review";
 import { StudyCard } from "@/components/study-card";
+import { JudgeReason } from "@/components/judge-reason";
 import { counter, outOf, resultTitle } from "@/lib/result";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
@@ -780,6 +781,7 @@ export default function ArenaPage() {
                     </div>
                   </div>
                 </div>
+                {s.judgeNote && <div className="mb-4"><JudgeReason note={s.judgeNote} /></div>}
                 <div className="flex gap-2">
                   <Btn data-testid="button-rule-correct" className="h-11 flex-1 bg-ok text-background" onClick={() => void send({ type: "judge", correct: true })}>
                     <Check className="w-4 h-4" /> Accept

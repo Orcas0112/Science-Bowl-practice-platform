@@ -2,6 +2,7 @@ import { itemNames, namedItems } from "./item-names";
 import { FULL_ANSWERS } from "./key-answers";
 import { hasMathNotation, lostNotation, mathForm, spellOut, withCarets } from "./math-notation";
 import { numberValue, readNumber } from "./numbers";
+import { OTHER_ANSWERS, type OtherAnswer } from "./other-answers";
 import { partAnswer } from "./part-answers";
 import type { Question } from "./types";
 import { askedUnits, withoutUnit } from "./units";
@@ -186,11 +187,33 @@ function numberAnswer(q: Question, given: string, keys: string[], spoken: boolea
     const spelled = bare.replace(/^(.+?)\s+(?=pi$|π$)/i, (whole, n: string) => readNumber(n) ?? whole);
     if (keys.some((k) => /[-+=/()π−–]/.test(k) && tight(k) === tight(spelled))) return "correct";
   }
-  return bare !== given && evaluate(q, bare, spoken) === "correct" ? "correct" : null;
+  return bare !== given && judged(q, bare, spoken) === "correct" ? "correct" : null;
+}
+
+/** Wording without capitals, punctuation or a leading "the"; numbers by their value. */
+const loose = (x: string) => {
+  const t = x.toLowerCase().replace(/[’']/g, "").replace(/[\s_()\[\],;:!?–-]+|\.(?!\d)/g, " ").trim().replace(/^(?:the|an?) /, "");
+  return /^\d+(?:\.\d+)?$/.test(t) ? String(Number(t)) : t;
+};
+
+/** The reviewed answer, other than the official one, that the player gave. Null for any other answer. */
+export function otherAnswer(q: Question, given: string): OtherAnswer | null {
+  const letter = q.format === "mc" ? /^\s*[([]?([wxyz])(?![a-z])/i.exec(given)?.[1]?.toUpperCase() : undefined;
+  return OTHER_ANSWERS[q.id]?.find((other) => {
+    if ([other.answer.replace(/ \(accept:.*/, ""), ...(other.also ?? [])].some((x) => loose(x) === loose(given))) return true;
+    const verdict = judged({ ...q, id: "", answer: other.answer, validatedAnswer: null }, given, false);
+    // Or its own letter with words that name no choice, such as "Y) wind".
+    return verdict === "correct" || (verdict === "review" && letter === other.answer[0]);
+  }) ?? null;
 }
 
 /** Deterministic evaluation. "review" means a human must rule. */
 export function evaluate(q: Question, given: string, spoken = false): Verdict {
+  const verdict = judged(q, given, spoken);
+  return verdict === "incorrect" && otherAnswer(q, given) ? "review" : verdict;
+}
+
+function judged(q: Question, given: string, spoken: boolean): Verdict {
   const disputed = Boolean(q.validatedAnswer);
   const key = acceptedAnswers(q.validatedAnswer ?? q.answer);
   let g = normalize(given);

@@ -22,6 +22,7 @@ import { SEAT_CODES } from "@/lib/prefs";
 import { playClip, stopSpeech, unlockAudio, withVoice } from "@/lib/speech";
 import { playBuzzer } from "@/lib/buzzers";
 import { Unlocks } from "@/components/rewards";
+import { JudgeReason } from "@/components/judge-reason";
 import { MatchReview, QuestionReplay } from "@/components/question-review";
 import { resultTitle } from "@/lib/result";
 import { useToast } from "@/hooks/use-toast";
@@ -992,6 +993,7 @@ function JudgeCard({ room, act }: { room: Room; act: Act }) {
         <div><div className="label-caps">Given</div><div className="text-lg font-semibold">{m.pendingAnswer || "(no answer)"}</div></div>
         <div><div className="label-caps">Official</div><div className="text-lg">{m.officialAnswer}</div></div>
       </div>
+      <JudgeReason note={m.judgeNote} />
       <div className="flex gap-2">
         <Btn className="flex-1 h-11" data-testid="button-judge-correct" onClick={() => act({ type: "judge", correct: true })}>Correct</Btn>
         <Btn variant="danger" className="flex-1 h-11" data-testid="button-judge-incorrect" onClick={() => act({ type: "judge", correct: false })}>Incorrect</Btn>
