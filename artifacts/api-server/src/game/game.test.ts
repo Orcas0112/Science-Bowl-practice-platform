@@ -1911,3 +1911,35 @@ test("only a bonus with no toss-up before it is counted as a bonus of its own", 
   assert.deepEqual([view(s).question!.kind, view(s).bonusAlone], ["bonus", false], "a bonus after its toss-up");
   assert.equal(view(bonusAlone(byId.get("S11-R08-B21")!, false)).bonusAlone, true);
 });
+
+test("small raised or lowered digits are never read as ordinary digits", () => {
+  gives([
+    ["S11-R01-TU07", "167", "correct"], ["S11-R01-TU07", "16⁷", "incorrect"], ["S11-R01-TU07", "16^7", "incorrect"], ["S11-R01-TU07", "16₇", "incorrect"], ["S11-R01-TU07", "1⁶7", "incorrect"], ["S11-R13-B15", "Cl-, Na+, Mg²⁺", "correct"],
+    ["S11-R01-B11", "15", "correct"], ["S11-R01-B11", "1⁵", "incorrect"], ["S11-R01-B11", "15°", "correct"], ["S11-R01-B11", "15!", "review"], ["S11-R01-B03", "1, 3, 4!", "correct"],
+    ["S12-R08-B14", "CO₂", "correct"], ["S12-R08-B14", "CO2", "correct"], ["S12-R08-B14", "CO²", "incorrect"], ["S12-R08-B14", "CO^2", "incorrect"], ["S12-R08-B14", "carbon dioxide", "correct"],
+    ["S11-R01-B08", "1.5 m/s²", "correct"], ["S11-R01-B08", "1.5 m/s^2", "correct"], ["S16-R06-B17", "1s²2s²2p¹", "correct"], ["S16-R06-B17", "1s^2 2s^2 2p^1", "correct"], ["S16-R06-B17", "1s²2s²2p²", "incorrect"],
+  ]);
+  const RAISED = "⁰¹²³⁴⁵⁶⁷⁸⁹", LOWERED = "₀₁₂₃₄₅₆₇₈₉";
+  let numbers = 0;
+  for (const q of questions.filter((q) => !q.skipScoring)) {
+    const key = acceptedAnswers(q.validatedAnswer ?? q.answer);
+    for (const k of key.raw) {
+      if (!q.validatedAnswer) assert.equal(evaluate(q, k), "correct", `${q.id}: ${k}`);
+      if (!/^\d*\d{2}$/.test(k)) continue;
+      numbers++;
+      for (const signs of [RAISED, LOWERED]) for (const spoken of [false, true])
+        assert.notEqual(evaluate(q, k.replace(/\d$/, (d) => signs[Number(d)]!), spoken), "correct", `${q.id}: ${k}`);
+    }
+  }
+  assert.ok(numbers >= 436, String(numbers));
+});
+
+test("the one multiple-choice question without choices is played as short answer", () => {
+  const q = byId.get("S12-R06-B12")!;
+  assert.equal(q.format, "short");
+  assert.ok(questions.every((x) => x.format === "short" || /^W\)/m.test(x.speech)));
+  gives([[q.id, "30", "correct"], [q.id, "thirty", "correct"], [q.id, "30 campers", "review"]]);
+  const s = match("custom");
+  Object.assign(s, { seats: s.seats.filter((x) => x.team === "A"), queue: [[null, q.id]], current: "bonus", bonusTeam: "A", phase: "bonus" });
+  assert.equal(view(s).question!.format, "short");
+});

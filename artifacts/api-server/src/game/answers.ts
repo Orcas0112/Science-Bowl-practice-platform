@@ -1,6 +1,6 @@
 import { itemNames, namedItems } from "./item-names";
 import { FULL_ANSWERS } from "./key-answers";
-import { hasMathNotation, lostNotation, mathForm, spellOut, withCarets } from "./math-notation";
+import { hasMathNotation, keepNotation, lostNotation, mathForm, spellOut, withCarets } from "./math-notation";
 import { numberValue, readNumber } from "./numbers";
 import { allOrNone } from "./all-or-none";
 import { OTHER_ANSWERS, type OtherAnswer } from "./other-answers";
@@ -210,13 +210,16 @@ export function otherAnswer(q: Question, given: string): OtherAnswer | null {
 
 /** Deterministic evaluation. "review" means a human must rule. */
 export function evaluate(q: Question, given: string, spoken = false): Verdict {
-  const verdict = judged(q, given, spoken);
+  let verdict = judged(q, given, spoken);
+  // "15!" may be a factorial, which is another number than 15, or only an exclamation mark.
+  if (verdict === "correct" && !spoken && q.subject === "Mathematics" && printedItems(q.speech) < 2 && /[\dn)]\s*!/i.test(given) && !(q.validatedAnswer ?? q.answer).includes("!")) verdict = "review";
   return verdict === "incorrect" && otherAnswer(q, given) ? "review" : verdict;
 }
 
-function judged(q: Question, given: string, spoken: boolean): Verdict {
+function judged(q: Question, answer: string, spoken: boolean): Verdict {
   const disputed = Boolean(q.validatedAnswer);
   const key = acceptedAnswers(q.validatedAnswer ?? q.answer);
+  const given = keepNotation(answer, [...key.raw, ...(q.format === "mc" ? Object.values(parseChoices(q.speech, (s) => s)) : []), ...(printedItems(q.speech) > 1 ? [q.speech] : [])]);
   let g = normalize(given);
   if (!g) return "incorrect";
   // The printed official answer to a corrected question: its words, with or without its letter.
@@ -285,6 +288,9 @@ function judged(q: Question, given: string, spoken: boolean): Verdict {
   }
   // With a remark such as "(must give both answers)", other numbers or another order go to a judge.
   if (gl && kl && !key.remark) return gl === kl ? "correct" : "incorrect";
+  // "16^7" for 167, or "16_7", is another number. "2^5" for 32 is the same one, not worked out.
+  const power = kn !== null && !spoken && !q.caution && !disputed ? g.match(/^(-?\d+)([\^_])(-?\d+)$/) : null;
+  if (power && (power[2] === "_" || Math.abs(Number(power[1]) ** Number(power[3]) - kn!) > 1e-9)) return "incorrect";
   if (kn !== null) return /\d/.test(g) ? "review" : "incorrect";
   if (spoken || q.caution) return "review";
   const close = [...key.all, ...key.printed].some((k) => k.length > 3 && (distance(k, g) <= Math.max(1, Math.floor(k.length / 6)) || k.includes(g) || g.includes(k)));
