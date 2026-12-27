@@ -3,7 +3,11 @@
 Status: draft, not connected to the app. Lessons opened and read on 2026-12-26.
 This page is made from `artifacts/api-server/data/study-concepts.draft.json` by `node scripts/study-concepts-review.mjs`. Change the JSON file, not this page.
 
-10 concepts, 10 lessons, 50 questions (27 toss-ups and 23 bonuses).
+10 concepts, 10 lessons, 52 questions (28 toss-ups and 24 bonuses).
+
+## Reviews so far
+
+- **AGY:** Agreed with all 10 concepts after changes to 1, 3, 5, 8 and 9, which are made here. Extra-step questions stay.
 
 ## What to check
 
@@ -21,9 +25,9 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|
 | Newton's second law: force, mass and acceleration | [4.3 Newton's Second Law of Motion](https://openstax.org/books/physics/pages/4-3-newtons-second-law-of-motion) (OpenStax Physics) | S11-R11-TU20 | S11-R01-B08, S11-R10-B17, S11-R17-B10, S14-R04-B07 |
 | Work is force times distance in the direction of the force | [9.1 Work, Power, and the Work–Energy Theorem](https://openstax.org/books/physics/pages/9-1-work-power-and-the-work-energy-theorem) (OpenStax Physics) | S11-R05-TU05, S12-R02-TU22, S14-R03-TU23, S14-R16-TU05, S14-R16-TU16 | S11-R16-B07, S13-R06-B23, S14-R01-B16, S15-R07-B13 |
-| Kinetic energy grows with the square of speed | [Learn and try: Kinetic energy](https://www.khanacademy.org/science/grade-6-science-fl/xd83b4b97d9ecd807:energy/xd83b4b97d9ecd807:kinetic-energy/a/kinetic-energy) (Khan Academy, Grade 6 science) | S13-R06-TU23 | S11-R04-B17, S16-R01-B12 |
+| Kinetic energy: ½mv² and the square of speed | [Kinetic energy review](https://www.khanacademy.org/science/in-in-class11th-physics/in-in-class11th-physics-work-energy-and-power/in-in-class11-kinetic-energy-ap/a/kinetic-energy-ap1) (Khan Academy) | S11-R17-TU04, S13-R06-TU23 | S11-R04-B17, S16-R01-B12 |
 | Conduction, convection and radiation | [11.2 Heat, Specific Heat, and Heat Transfer](https://openstax.org/books/physics/pages/11-2-heat-specific-heat-and-heat-transfer) (OpenStax Physics) | S12-R10-TU05, S14-R05-TU04, S14-R11-TU22, S14-R14-TU09, S16-R02-TU02 | none |
-| Wave speed equals frequency times wavelength | [13.2 Wave Properties: Speed, Amplitude, Frequency, and Period](https://openstax.org/books/physics/pages/13-2-wave-properties-speed-amplitude-frequency-and-period) (OpenStax Physics) | S11-R17-TU10, S13-R13-TU19, S14-R04-TU23, S14-R13-TU06 | S11-R08-B21, S11-R11-B12, S12-R02-B06, S16-R05-B02, S16-R08-B12 |
+| Wave speed equals frequency times wavelength | [13.2 Wave Properties: Speed, Amplitude, Frequency, and Period](https://openstax.org/books/physics/pages/13-2-wave-properties-speed-amplitude-frequency-and-period) (OpenStax Physics) | S11-R17-TU10, S13-R13-TU19, S14-R04-TU23, S14-R13-TU06 | S11-R08-B21, S11-R11-B12, S12-R02-B06, S14-R14-B13, S16-R05-B02, S16-R08-B12 |
 | Ohm's law: voltage, current and resistance | [19.1 Ohm's law](https://openstax.org/books/physics/pages/19-1-ohms-law) (OpenStax Physics) | S13-R01-TU16, S13-R11-TU09, S13-R13-TU07, S14-R02-TU13 | S14-R08-B18, S16-R02-B02 |
 | Equivalent resistance of resistors in parallel | [19.3 Parallel Circuits](https://openstax.org/books/physics/pages/19-3-parallel-circuits) (OpenStax Physics) | S14-R07-TU20 | S14-R15-B01, S15-R08-B02 |
 | Nuclear fission splits atoms and nuclear fusion joins them | [Nuclear explained](https://www.eia.gov/energyexplained/nuclear/) (U.S. Energy Information Administration) | S11-R02-TU01, S12-R04-TU04, S13-R03-TU07 | S11-R02-B11, S16-R03-B10 |
@@ -32,7 +36,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 1. Newton's second law: force, mass and acceleration
 
-- **Focus sentence:** Divide the net force by the mass to get the acceleration, and change grams to kilograms first.
+- **Focus sentence:** Use force = mass × acceleration, or acceleration = force ÷ mass, and change grams to kilograms first.
 - **Lesson:** [4.3 Newton's Second Law of Motion](https://openstax.org/books/physics/pages/4-3-newtons-second-law-of-motion), OpenStax Physics. Level: high school. Type: web page.
 - **Where to look:** "Describing Newton's Second Law of Motion" gives the rule. Then read the lawn mower worked example: 51 N on 240 kg.
 
@@ -62,14 +66,15 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R01-B16 | Bonus | A 1200-kilogram car is parked on a 30-degree incline. If the car remains parked for eight hours, how much work, in joules, is done by the brakes to keep it from rolling down the incline? | Zero | Mechanics › Work, Energy and Power | Direct |
 | S15-R07-B13 | Bonus | A power lifter performs a clean and jerk, lifting a 250-kilogram barbell vertically by 2 meters. In joules, how much work did he perform on the barbell? | 4900 | Mechanics › Work, Energy and Power | Weight must be found first (mass times 9.8). |
 
-## 3. Kinetic energy grows with the square of speed
+## 3. Kinetic energy: ½mv² and the square of speed
 
-- **Focus sentence:** Compare the speeds first, then square that number to see how the kinetic energy changes.
-- **Lesson:** [Learn and try: Kinetic energy](https://www.khanacademy.org/science/grade-6-science-fl/xd83b4b97d9ecd807:energy/xd83b4b97d9ecd807:kinetic-energy/a/kinetic-energy), Khan Academy, Grade 6 science. Level: middle school. Type: article with questions.
-- **Where to look:** "Dependence on speed": the bowling ball graph and the asteroid questions (twice the speed, four times the energy). "Key points" covers an object at rest.
+- **Focus sentence:** Use kinetic energy = ½ × mass × speed², with mass in kilograms, so twice the speed gives four times the energy.
+- **Lesson:** [Kinetic energy review](https://www.khanacademy.org/science/in-in-class11th-physics/in-in-class11th-physics-work-energy-and-power/in-in-class11-kinetic-energy-ap/a/kinetic-energy-ap1), Khan Academy. Level: high school. Type: short article.
+- **Where to look:** "Equations", first row, gives the formula. "Common mistakes and misconceptions" covers an object at rest and why doubling the speed gives four times the energy.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
+| S11-R17-TU04 | Toss-up | A 500-gram object is moving at 4 meters per second. What is its kinetic energy in joules [jools]? | 4 | Mechanics › Work, Energy and Power | Grams must be changed to kilograms. |
 | S13-R06-TU23 | Toss-up | A car traveling at a certain speed requires 1200 joules of work to be brought to rest. How much energy, in joules, is required to stop the car if it is traveling at twice that initial speed? | 4800 | Mechanics › Work, Energy and Power | The work needed to stop the car equals its kinetic energy. |
 | S11-R04-B17 | Bonus | If the speed of an object is tripled, by what factor is the kinetic energy multiplied? | Nine | Mechanics › Work, Energy and Power | Direct |
 | S16-R01-B12 | Bonus | In joules, what is the kinetic energy of a 50-gram object at rest? | 0 | Mechanics › Work, Energy and Power | Direct |
@@ -90,7 +95,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 5. Wave speed equals frequency times wavelength
 
-- **Focus sentence:** Use speed = frequency × wavelength, and rearrange it for the quantity you are asked to find.
+- **Focus sentence:** Use speed = frequency × wavelength, and remember that light travels at about 3 × 10⁸ meters per second and sound in air at about 340.
 - **Lesson:** [13.2 Wave Properties: Speed, Amplitude, Frequency, and Period](https://openstax.org/books/physics/pages/13-2-wave-properties-speed-amplitude-frequency-and-period), OpenStax Physics. Level: high school. Type: web page.
 - **Where to look:** "The Relationship between Wave Frequency, Period, Wavelength, and Velocity", equation 13.4. The toy spring worked example uses two waves each second.
 
@@ -103,6 +108,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R08-B21 | Bonus | The distance between crests of a wave is 2 centimeters. If the wave travels at 10 meters per second, what is its frequency in Hertz? | 500 | Waves, Sound and Optics › Wave Properties | Centimeters must be changed to meters. |
 | S11-R11-B12 | Bonus | Expressing your answer in meters, to 2 significant figures, what is the wavelength of a light wave that has a frequency of 200,000 hertz? | 1500 | Waves, Sound and Optics › Wave Properties | The speed of light must be remembered. |
 | S12-R02-B06 | Bonus | Middle C on a piano is 256 hertz. Given that the speed of sound in air is 330 meters per second, which of the following is closest to the wavelength of middle C in meters? W) 0.75 X) 1.3 Y) 4.3 Z) 8.7 | X) 1.3 | Waves, Sound and Optics › Wave Properties | Direct |
+| S14-R14-B13 | Bonus | Scientists at Los Alamos National Lab are using terahertz radiation for short-range communication. Which of the following is closest to the wavelength of this terahertz radiation? W) 1 millimeter X) 1 decimeter Y) 1 meter Z) 1 decameter | W) 1 millimeter | Waves, Sound and Optics › Wave Properties | The speed of light must be remembered, and that tera means 10¹². |
 | S16-R05-B02 | Bonus | A wave has a wavelength of 2 meters and a frequency of 6 hertz. In meters per second, what is its speed? | 12 | Waves, Sound and Optics › Wave Properties | Direct |
 | S16-R08-B12 | Bonus | In meters to two significant figures, what is the wavelength of a sound wave produced by a 225-hertz tuning fork? | 1.5 | Waves, Sound and Optics › Wave Properties | The speed of sound must be remembered. |
 
@@ -135,7 +141,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 8. Nuclear fission splits atoms and nuclear fusion joins them
 
-- **Focus sentence:** Decide whether a heavy nucleus such as uranium is splitting, or light nuclei such as hydrogen are joining.
+- **Focus sentence:** Decide whether a heavy nucleus such as uranium is splitting, or light nuclei such as hydrogen (including deuterium and tritium) are joining.
 - **Lesson:** [Nuclear explained](https://www.eia.gov/energyexplained/nuclear/), U.S. Energy Information Administration. Level: general readers. Type: web page.
 - **Where to look:** "Nuclear fission and nuclear fusion", two short paragraphs, then "Nuclear fuel—uranium". The page does not name deuterium or tritium.
 
@@ -143,13 +149,13 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R02-TU01 | Toss-up | Nuclear power plants generate energy by which of the following processes? W) Fission X) Fusion Y) Formation Z) Fracture | W) Fission | Energy Sources and Power Generation › Nuclear Energy | Direct |
 | S12-R04-TU04 | Toss-up | What type of nuclear-energy-producing reaction uses hydrogen isotopes like deuterium [doo-TEER-ee-um] and tritium [TRIH-tee-um]? | Fusion (accept: nuclear fusion) | Energy Sources and Power Generation › Nuclear Energy | Direct |
-| S13-R03-TU07 | Toss-up | Researchers at Princeton Plasma Physics Lab are studying a nuclear reaction that involves deuterium [doo-TEER-ee-um] and tritium as reactants. What general type of nuclear reaction is this? | Fusion (accept: nuclear fusion) | Energy Sources and Power Generation › Nuclear Energy | The student must know that deuterium and tritium are forms of hydrogen; the lesson does not say so. |
+| S13-R03-TU07 | Toss-up | Researchers at Princeton Plasma Physics Lab are studying a nuclear reaction that involves deuterium [doo-TEER-ee-um] and tritium as reactants. What general type of nuclear reaction is this? | Fusion (accept: nuclear fusion) | Energy Sources and Power Generation › Nuclear Energy | The student must know that deuterium and tritium are forms of hydrogen; the focus sentence says so, the lesson does not. |
 | S11-R02-B11 | Bonus | Scientists from two DOE labs, Pacific Northwest and Oak Ridge National Labs, have developed new methods for extracting uranium from seawater. Which of the following would this be used to fuel? W) Fission reactors X) Fusion reactors Y) Chemical reactors Z) Hybrid reactors | W) Fission reactors | Energy Sources and Power Generation › Nuclear Energy | Direct |
 | S16-R03-B10 | Bonus | What is the term for a process in which two or more atomic nuclei are combined to form a single atomic nucleus? | Nuclear fusion (accept: fusion) | Modern Physics › Nuclear Physics and Radioactivity | Direct |
 
 ## 9. Photovoltaic cells turn light directly into electricity
 
-- **Focus sentence:** Name the energy that goes in, which is light, and the energy that comes out, which is electricity.
+- **Focus sentence:** Name the energy that goes in, which is light (radiant energy), and the energy that comes out, which is electricity.
 - **Lesson:** [Photovoltaics and electricity](https://www.eia.gov/energyexplained/solar/photovoltaics-and-electricity.php), U.S. Energy Information Administration. Level: general readers. Type: web page.
 - **Where to look:** "Photovoltaic cells", first paragraph, and "The flow of electricity in a solar cell".
 
@@ -182,7 +188,6 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Question | Nearest concept | Text | Answer | Why it is out |
 |---|---|---|---|---|
-| S11-R17-TU04 | Kinetic energy grows with the square of speed | A 500-gram object is moving at 4 meters per second. What is its kinetic energy in joules [jools]? | 4 | Needs the formula ½mv², and the chosen lesson does not give it. |
 | S16-R06-B09 | Newton's second law: force, mass and acceleration | A 1000-kilogram plane is cruising at constant velocity. Its engines are exerting a constant thrust of 90,000 newtons. In meters per second squared, what is the acceleration of the plane? | 0 | Tests that constant velocity means no acceleration (first law), not force divided by mass. |
 | S14-R02-B13 | Newton's second law: force, mass and acceleration | A 6-kilogram quadcopter has four rotors, each of which exerts 20 newtons of upward thrust. Given that the quadcopter starts at rest, how long, to the nearest second, will it take to reach a height of 30 meters by flying directly upwards? | 4 | Needs net force against gravity and then distance from acceleration; too many ideas for this card. |
 | S12-R13-B19 | Work is force times distance in the direction of the force | On a graph of force versus displacement, what quantity is best represented by the area underneath the curve? | Work | Tests reading work from a graph, which this lesson does not show. |

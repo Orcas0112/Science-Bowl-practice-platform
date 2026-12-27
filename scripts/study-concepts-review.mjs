@@ -50,6 +50,10 @@ This page is made from \`artifacts/api-server/data/study-concepts.draft.json\` b
 
 ${draft.concepts.length} concepts, ${draft.resources.length} lessons, ${mapped.length} questions (${draft.concepts.reduce((n, c) => n + c.tossups.length, 0)} toss-ups and ${draft.concepts.reduce((n, c) => n + c.bonuses.length, 0)} bonuses).
 
+## Reviews so far
+
+${draft.reviews.map((r) => `- **${r.by}:** ${r.result}`).join("\n")}
+
 ## What to check
 
 1. Does each question really test the concept it is under, and not only mention it?
