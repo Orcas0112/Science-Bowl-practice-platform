@@ -7,6 +7,7 @@ import path from "node:path";
 import assert from "node:assert/strict";
 import { byId, inSubject, questions, SUBJECTS } from "./bank";
 import { acceptedAnswers, evaluate, orderMatters, type Verdict } from "./answers";
+import { ANY_ORDER, SET_ORDER } from "./part-answers";
 import { FULL_ANSWERS } from "./key-answers";
 import { apply, loadQuestion, RuleError, type Action } from "./engine";
 import { attempts, history, repeated, topicProgress } from "./attempts";
@@ -1478,6 +1479,44 @@ test("every question with printed items takes the names of the right items", () 
     if (wrong.length) assert.notEqual(evaluate(q, wrong.map((n) => parts[n - 1]).join(", ")), "correct", q.id);
   }
   assert.ok(checked > 280, String(checked));
+});
+
+test("the parts of an approved question count in any order, however they are joined", () => {
+  const orders = <T,>(a: T[]): T[][] => (a.length < 2 ? [a] : a.flatMap((x, i) => orders(a.filter((_, j) => j !== i)).map((rest) => [x, ...rest])));
+  for (const [id, parts] of Object.entries(ANY_ORDER)) {
+    const q = byId.get(id)!;
+    assert.ok(q && q.format !== "mc" && !q.skipScoring && !SET_ORDER[id], id);
+    for (const p of parts) assert.ok(p.split("|").some((v) => q.answer.replace(/[−–]/g, "-").replace("±1", "-1, 1").toLowerCase().includes(v.toLowerCase())), `${id}: ${p} is in the key`);
+    for (const n of [0, 9]) {
+      const names = parts.map((p) => p.split("|")[n] ?? p.split("|").at(-1)!);
+      for (const list of orders(names)) for (const join of [" and ", ", ", " "]) for (const spoken of [false, true])
+        assert.equal(evaluate(q, list.join(join), spoken), "correct", `${id}: ${list.join(join)}`);
+      assert.notEqual(evaluate(q, names.slice(1).join(" and ")), "correct", `${id} without its first part`);
+      assert.notEqual(evaluate(q, [...names, "helium"].join(", ")), "correct", `${id} with one too many`);
+      assert.notEqual(evaluate(q, `${names[0]} and ${names[0]}`), "correct", `${id} with one part twice`);
+    }
+  }
+});
+
+test("when the question sets the order, only labels allow another one", () => {
+  for (const [id, parts] of Object.entries(SET_ORDER)) {
+    const q = byId.get(id)!, values = parts.map(([, v]) => v.split("|")[0]!), labels = parts.map(([l]) => l.split("|")[0]!);
+    assert.ok(q && q.format !== "mc" && !q.skipScoring, id);
+    assert.equal(evaluate(q, values.join(", ")), "correct", id);
+    if (labels[0]) {
+      const named = labels.map((l, i) => `${l} = ${values[i]}`);
+      for (const g of [named.join(", "), [...named].reverse().join(", "), labels.map((l, i) => `${values[i]} ${l}`).reverse().join(" and ")]) assert.equal(evaluate(q, g), "correct", `${id}: ${g}`);
+      if (values[0] !== values[1]) assert.notEqual(evaluate(q, `${labels[0]} = ${values[1]}, ${labels[1]} = ${values[0]}`), "correct", `${id} with the labels swapped`);
+    }
+    if (new Set(values).size > 1) for (const spoken of [false, true]) assert.notEqual(evaluate(q, [...values].reverse().join(", "), spoken), "correct", id);
+  }
+  gives([
+    ["S11-R16-TU09", "7, 3", "incorrect"], ["S13-R01-B14", "28, 5/2", "incorrect"], ["S12-R14-B10", "Paleozoic, Phanerozoic", "incorrect"],
+    ["S16-R08-B17", "center (-5, 2), radius 2sqrt(10)", "correct"], ["S13-R01-B14", "y-intercept is 28 and slope is 2½", "correct"],
+    ["S13-R01-B14", "28, slope 5/2", "review"], ["S16-R07-B16", "one vertical and one horizontal", "correct"],
+    ["S12-R14-B22", "(-3, -6)", "review"], ["S11-R11-TU16", "(-3, 8)", "review"],
+    ["S12-R16-TU18", "x = 13 or x = -1", "correct"], ["S12-R05-TU21", "±1, -8", "correct"], ["S11-R08-B07", "Mercury and Venis", "review"], ["S11-R07-B16", "copper and zinc", "incorrect"],
+  ]);
 });
 
 test("on multiple choice, a letter and words must name the same choice", () => {

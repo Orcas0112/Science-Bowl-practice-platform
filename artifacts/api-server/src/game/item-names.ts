@@ -1,9 +1,9 @@
 /** Naming the items of a question that prints "1) Mars; 2) Jupiter; 3) Neptune" instead of giving their numbers. */
 
-type Normalize = (s: string) => string;
+export type Normalize = (s: string) => string;
 
 /** Commas, brackets and hyphens between letters do not matter in a name. The "~" keeps `normalize` from dropping the item "A" as an article. */
-const loose = (s: string, normalize: Normalize) =>
+export const loose = (s: string, normalize: Normalize) =>
   normalize(`~${s.trim()}`).slice(1)
     .replace(/[,;:"“”()]/g, " ").replace(/(?<=[a-z])-(?=[a-z])|(?<=[a-z]{3})-\s+(?=[a-z])/g, " ").replace(/\s+([+=])\s+/g, "$1").replace(/\bthe (?=.)/g, "").replace(/\s+/g, " ").trim();
 
