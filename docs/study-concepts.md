@@ -3,7 +3,7 @@
 Status: approved. The app reads the same file. Lessons opened and read on 2026-12-27.
 This page is made from `artifacts/api-server/data/study-concepts.json` by `node scripts/study-concepts-review.mjs`. Change the JSON file, not this page.
 
-97 concepts, 92 lessons, 415 questions (199 toss-ups and 216 bonuses).
+171 concepts, 166 lessons, 752 questions (378 toss-ups and 374 bonuses).
 
 ## Reviews so far
 
@@ -16,6 +16,9 @@ This page is made from `artifacts/api-server/data/study-concepts.json` by `node 
 - **GPT, on Energy:** One review. It could not open the Physics Classroom lesson, which was checked separately. Asked to remove crude oil refining and sodium-ion batteries, to drop two loose questions, and for clearer focus sentences and pointers. All done here.
 - **AGY, on Energy:** Two reviews. In the first it could not open the lessons; in the second it opened all but the Argonne interview, which showed it a browser check. The first asked to remove sodium-ion batteries and the second to keep them. That card is out, because its lesson does not teach what two of its three questions ask.
 - **Owner:** Chose to add the 18 Energy concepts after these reviews, and 4 Energy questions to cards already in the app.
+- **AGY, on Chemistry:** One review of the 73 concepts in the draft: agreed with 60, asked for small changes to 13 and removed none. It could not open the 51 LibreTexts lessons, so for those it judged the questions and the sentences only.
+- **GPT, on Chemistry:** One review. It opened every lesson. Asked to remove hybrid orbitals and making ammonia, to replace three lessons, to drop a few questions, to add three concepts, and for clearer focus sentences. All done here, except that molecule shapes keeps its lesson and points to its summary table, as AGY asked. It also suggested new wording or answers for some official questions; those stay as printed, and the doubtful ones have no card.
+- **Owner:** Chose to add the 74 Chemistry concepts after these reviews, and 11 Chemistry questions to cards already in the app.
 
 ## Rules agreed for this and later batches
 
@@ -95,17 +98,17 @@ Please answer per concept: agree, change (say what), or remove.
 | Electric power is current times voltage | [Electric Power Revisited](https://www.physicsclassroom.com/tutorial/electric-circuits/electrical-resistance-delta-vir-relationship/power-revisited) (The Physics Classroom) | S14-R08-TU21 | S13-R04-B20, S14-R01-B09, S14-R01-B23, S14-R05-B09 |
 | Transformers change voltage with the number of turns | [Transformers](https://www.physicsclassroom.com/tutorial/electromagnetic-induction/generators-and-power-transmission/transformers) (The Physics Classroom) | S14-R09-TU12, S15-R07-TU13 | S14-R17-B14 |
 | Archimedes' principle: buoyant force equals the weight of the fluid pushed aside | [Buoyant Force and Archimedes’ Principle](https://www.physicsclassroom.com/tutorial/fluids/pressure/buoyant-force-and-archimedes-principle) (The Physics Classroom) | S12-R10-TU19, S14-R12-TU16, S15-R08-TU12, S16-R05-TU14 | S11-R03-B04, S12-R17-B21, S14-R13-B12, S16-R04-B01 |
-| Floating depends on density compared with water | [Sinking and Floating](https://www.physicsclassroom.com/tutorial/fluids/pressure/sinking-and-floating) (The Physics Classroom) | none | S13-R03-B06, S14-R07-B16, S14-R09-B21, S16-R03-B04 |
+| Floating depends on density compared with water | [Sinking and Floating](https://www.physicsclassroom.com/tutorial/fluids/pressure/sinking-and-floating) (The Physics Classroom) | S13-R03-TU06 | S13-R03-B06, S14-R07-B16, S14-R09-B21, S16-R03-B04, S13-R09-B15 |
 | Pressure is force divided by area | [Pressure](https://www.physicsclassroom.com/tutorial/fluids/pressure/pressure) (The Physics Classroom) | S14-R03-TU19 | S11-R17-B14, S12-R02-B22, S12-R05-B15, S14-R13-B21, S14-R15-B19, S16-R01-B06 |
 | A barometer measures air pressure | [Pressure in a Fluid](https://www.physicsclassroom.com/tutorial/fluids/pressure/pressure-in-a-fluid) (The Physics Classroom) | S12-R12-TU08, S13-R02-TU06, S14-R08-TU15 | S15-R08-B12 |
-| Pressure, volume and temperature of a gas | [Combined Gas Law](https://www.physicsclassroom.com/tutorial/gases-and-gas-laws/gas-laws/combined-gas-law) (The Physics Classroom) | none | S11-R17-B17, S12-R07-B15, S16-R07-B05 |
-| Adiabatic and isobaric processes | [15.2 The First Law of Thermodynamics and Some Simple Processes](https://openstax.org/books/college-physics-2e/pages/15-2-the-first-law-of-thermodynamics-and-some-simple-processes) (OpenStax College Physics 2e) | S15-R10-TU15 | S11-R01-B12, S11-R05-B17 |
+| Pressure, volume and temperature of a gas | [Combined Gas Law](https://www.physicsclassroom.com/tutorial/gases-and-gas-laws/gas-laws/combined-gas-law) (The Physics Classroom) | none | S11-R17-B17, S12-R07-B15, S16-R07-B05, S15-R10-B05 |
+| Adiabatic and isobaric processes | [15.2 The First Law of Thermodynamics and Some Simple Processes](https://openstax.org/books/college-physics-2e/pages/15-2-the-first-law-of-thermodynamics-and-some-simple-processes) (OpenStax College Physics 2e) | S15-R10-TU15, S14-R06-TU07 | S11-R01-B12, S11-R05-B17 |
 | Change between Celsius and Fahrenheit | [11.1 Temperature and Thermal Energy](https://openstax.org/books/physics/pages/11-1-temperature-and-thermal-energy) (OpenStax Physics) | none | S12-R09-B22, S13-R05-B15, S14-R08-B15, S14-R16-B23 |
-| The seven SI base units | [SI Units](https://www.nist.gov/pml/owm/metric-si/si-units) (National Institute of Standards and Technology) | S14-R10-TU16, S16-R03-TU10 | S11-R03-B17, S14-R12-B19 |
+| The seven SI base units | [SI Units](https://www.nist.gov/pml/owm/metric-si/si-units) (National Institute of Standards and Technology) | S14-R10-TU16, S16-R03-TU10, S16-R04-TU15 | S11-R03-B17, S14-R12-B19 |
 | Derived SI units with their own names | [NIST Guide to the SI, Chapter 4](https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes) (National Institute of Standards and Technology) | S11-R02-TU13, S13-R08-TU12, S13-R09-TU01, S16-R04-TU13 | S14-R01-B06, S14-R16-B20, S11-R03-B01 |
 | Accuracy and precision | [1.3 The Language of Physics: Physical Quantities and Units](https://openstax.org/books/physics/pages/1-3-the-language-of-physics-physical-quantities-and-units) (OpenStax Physics) | S14-R09-TU08 | S13-R04-B10, S14-R02-B11 |
-| Alpha, beta and gamma radiation | [Nuclear Decay Processes](https://www.physicsclassroom.com/tutorial/nuclear-chemistry-and-radiation/nuclear-radiation/radioactive-decay) (The Physics Classroom) | S11-R04-TU13, S11-R06-TU11 | S13-R14-B20 |
-| Alpha decay takes away 2 protons and 2 neutrons | [Nuclear Decay Processes](https://www.physicsclassroom.com/tutorial/nuclear-chemistry-and-radiation/nuclear-radiation/radioactive-decay) (The Physics Classroom) | none | S11-R05-B14, S14-R08-B04, S14-R17-B12 |
+| Alpha, beta and gamma radiation | [Nuclear Decay Processes](https://www.physicsclassroom.com/tutorial/nuclear-chemistry-and-radiation/nuclear-radiation/radioactive-decay) (The Physics Classroom) | S11-R04-TU13, S11-R06-TU11 | S13-R14-B20, S13-R02-B07 |
+| Alpha decay takes away 2 protons and 2 neutrons | [Nuclear Decay Processes](https://www.physicsclassroom.com/tutorial/nuclear-chemistry-and-radiation/nuclear-radiation/radioactive-decay) (The Physics Classroom) | S14-R05-TU07 | S11-R05-B14, S14-R08-B04, S14-R17-B12 |
 | Beta-minus decay turns a neutron into a proton | [Nuclear Decay Processes](https://www.physicsclassroom.com/tutorial/nuclear-chemistry-and-radiation/nuclear-radiation/radioactive-decay) (The Physics Classroom) | none | S11-R01-B16, S13-R02-B06, S14-R08-B09, S14-R15-B09, S16-R02-B08 |
 | Protons and neutrons are made of quarks | [DOE Explains...Protons](https://www.energy.gov/science/doe-explainsprotons) (U.S. Department of Energy) | S11-R03-TU17, S14-R05-TU01 | S12-R03-B06 |
 | The strong force holds quarks and nuclei together | [DOE Explains...The Strong Force](https://www.energy.gov/science/doe-explainsthe-strong-force) (U.S. Department of Energy) | S11-R15-TU14, S16-R08-TU10 | S11-R02-B20, S12-R06-B05, S13-R07-B13, S14-R04-B11, S14-R17-B04 |
@@ -118,11 +121,11 @@ Please answer per concept: agree, change (say what), or remove.
 | Electron spin is plus or minus one half | [6.3 Development of Quantum Theory](https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory) (OpenStax Chemistry 2e) | S14-R03-TU05 | S16-R01-B16, S16-R07-B17 |
 | X-rays show where atoms are in crystals and proteins | [DOE Explains...Light Sources](https://www.energy.gov/science/doe-explainslight-sources) (U.S. Department of Energy) | S12-R10-TU01, S13-R04-TU08, S14-R05-TU10, S16-R09-TU17 | S12-R13-B05, S12-R15-B07, S13-R06-B15 |
 | Superconductors have no resistance when very cold | [DOE Explains...Superconductivity](https://www.energy.gov/science/doe-explainssuperconductivity) (U.S. Department of Energy) | S13-R10-TU07, S13-R13-TU14 | S11-R08-B18 |
-| Graphene is a sheet of carbon one atom thick | [The Nobel Prize in Physics 2010: Popular Information](https://www.nobelprize.org/prizes/physics/2010/popular-information/) (The Nobel Prize) | S12-R08-TU04 | S12-R08-B07, S13-R01-B20, S15-R04-B15 |
+| Graphene is a sheet of carbon one atom thick | [The Nobel Prize in Physics 2010: Popular Information](https://www.nobelprize.org/prizes/physics/2010/popular-information/) (The Nobel Prize) | S12-R08-TU04, S11-R16-TU17 | S12-R08-B07, S13-R01-B20, S15-R04-B15, S13-R06-B10 |
 | Potential energy: stored energy | [Forms of energy](https://www.eia.gov/energyexplained/what-is-energy/forms-of-energy.php) (U.S. Energy Information Administration) | S11-R05-TU18 | S11-R01-B13, S11-R06-B14 |
-| Temperature and moving particles | [Thermometers as Speedometers](https://www.physicsclassroom.com/tutorial/Thermal-Physics/heat-and-temperature/thermometers-as-speedometers) (The Physics Classroom) | S13-R12-TU04 | S13-R02-B04, S11-R04-B06 |
+| Temperature and moving particles | [Thermometers as Speedometers](https://www.physicsclassroom.com/tutorial/Thermal-Physics/heat-and-temperature/thermometers-as-speedometers) (The Physics Classroom) | S13-R12-TU04 | S13-R02-B04, S11-R04-B06, S15-R09-B01 |
 | Energy, power and kilowatt-hours | [Measuring electricity](https://www.eia.gov/energyexplained/electricity/measuring-electricity.php) (U.S. Energy Information Administration) | none | S11-R08-B16, S11-R17-B01, S11-R06-B02 |
-| What burning a fuel makes | [Where greenhouse gases come from](https://www.eia.gov/energyexplained/energy-and-the-environment/where-greenhouse-gases-come-from.php) (U.S. Energy Information Administration) | S13-R01-TU10, S12-R07-TU13, S14-R10-TU12 | S11-R05-B02 |
+| What burning a fuel makes | [Where greenhouse gases come from](https://www.eia.gov/energyexplained/energy-and-the-environment/where-greenhouse-gases-come-from.php) (U.S. Energy Information Administration) | S13-R01-TU10, S12-R07-TU13, S14-R10-TU12 | S11-R05-B02, S12-R06-B07 |
 | Air pollution from burning fuels | [Coal and the environment](https://www.eia.gov/energyexplained/coal/coal-and-the-environment.php) (U.S. Energy Information Administration) | S11-R14-TU10, S12-R05-TU12 | S11-R05-B18 |
 | Carbon capture and sequestration | [DOE Explains...Carbon Sequestration](https://www.energy.gov/science/doe-explainscarbon-sequestration) (U.S. Department of Energy) | S11-R09-TU02, S13-R02-TU04, S12-R16-TU01 | none |
 | Natural gas is mostly methane | [Natural gas explained](https://www.eia.gov/energyexplained/natural-gas/) (U.S. Energy Information Administration) | S11-R17-TU01, S15-R03-TU01 | S14-R05-B07 |
@@ -137,6 +140,80 @@ Please answer per concept: agree, change (say what), or remove.
 | Lithium-ion batteries in cars and electronics | [Batteries for Electric Vehicles](https://afdc.energy.gov/vehicles/electric-batteries) (U.S. Department of Energy) | none | S11-R02-B01, S13-R09-B03, S16-R01-B10 |
 | What lithium-ion batteries are made of | [Lithium-Ion Battery](https://www.cei.washington.edu/research/energy-storage/lithium-ion-battery/) (University of Washington Clean Energy Institute) | S12-R10-TU07, S15-R08-TU14 | S15-R06-B06 |
 | Machine learning and neural networks | [Machine learning, explained](https://mitsloan.mit.edu/ideas-made-to-matter/machine-learning-explained) (MIT Sloan) | S15-R10-TU07 | S14-R15-B05, S16-R05-B06 |
+| How the parts of the atom were found | [2.2 Evolution of Atomic Theory](https://openstax.org/books/chemistry-2e/pages/2-2-evolution-of-atomic-theory) (OpenStax Chemistry 2e) | S12-R01-TU06, S12-R09-TU22, S13-R14-TU17, S12-R06-TU23 | S14-R09-B15, S13-R10-B05 |
+| Where protons, neutrons and electrons are | [Lesson 4.1: Protons, Neutrons, and Electrons](https://www.acs.org/middleschoolchemistry/lessonplans/chapter4/lesson1.html) (American Chemical Society) | S12-R03-TU03, S14-R06-TU08, S14-R14-TU10, S13-R03-TU04 | none |
+| Atomic number counts protons | [Atomic Number](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/04%3A_Atomic_Structure/4.16%3A_Atomic_Number) (CK-12 on LibreTexts) | S12-R04-TU17, S13-R01-TU12, S15-R08-TU02 | S14-R10-B08, S12-R01-B16, S14-R11-B07 |
+| Mass number and counting neutrons | [Mass Number](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/04%3A_Atomic_Structure/4.17%3A_Mass_Number) (CK-12 on LibreTexts) | S12-R04-TU08, S13-R05-TU11, S14-R13-TU17, S11-R05-TU14, S11-R07-TU13, S13-R11-TU17 | S11-R07-B13, S11-R11-B03, S14-R07-B23, S11-R04-B05 |
+| Isotopes | [Isotopes](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/04%3A_Atomic_Structure/4.18%3A_Isotopes) (CK-12 on LibreTexts) | S11-R09-TU05, S13-R02-TU18, S14-R02-TU11, S15-R04-TU10 | S12-R02-B11, S15-R02-B07 |
+| Average atomic mass | [Calculating Average Atomic Mass](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/04%3A_Atomic_Structure/4.20%3A_Calculating_Average_Atomic_Mass) (CK-12 on LibreTexts) | S12-R14-TU02 | S14-R17-B17, S16-R02-B04, S13-R03-B10 |
+| Ions have gained or lost electrons | [Metals, Nonmetals, and Ions](https://www.physicsclassroom.com/tutorial/elements-atoms-and-ions/ions/metals-nonmetals-and-ions) (The Physics Classroom) | S16-R02-TU12, S13-R06-TU05, S14-R13-TU03, S14-R03-TU15 | S11-R02-B05, S16-R02-B12 |
+| How many electrons each energy level holds | [Energy Level](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/05%3A_Electrons_in_Atoms/5.12%3A_Energy_Level) (CK-12 on LibreTexts) | S12-R02-TU11, S14-R17-TU08 | S12-R10-B14, S15-R10-B15 |
+| How electrons fill orbitals | [Electron Configurations](https://www.physicsclassroom.com/tutorial/modern-atomic-model/electrons/electron-configurations) (The Physics Classroom) | S16-R07-TU13, S14-R15-TU09 | S16-R06-B17 |
+| Valence electrons | [Valence Electrons](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/05%3A_Electrons_in_Atoms/5.19%3A_Valence_Electrons) (CK-12 on LibreTexts) | S15-R02-TU05 | S12-R11-B16, S16-R01-B14 |
+| Full outer levels, like a noble gas | [Octet Rule](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/08%3A_Ionic_and_Metallic_Bonding/8.02%3A_Octet_Rule) (CK-12 on LibreTexts) | S12-R09-TU05, S12-R11-TU09, S14-R16-TU23 | S12-R12-B16 |
+| Flame colors | [Flame Test](https://chem.libretexts.org/Courses/University_of_California_Davis/UCDemos/Flame_Test) (UC Davis on LibreTexts) | S15-R01-TU01 | S15-R03-B04, S12-R02-B18 |
+| Metals, nonmetals and metalloids | [2.5 The Periodic Table](https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table) (OpenStax Chemistry 2e) | S12-R02-TU06, S11-R09-TU14, S16-R03-TU18 | S12-R12-B08, S13-R06-B03 |
+| Elements in the same column behave alike | [Modern Periodic Table: Periods and Groups](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/06%3A_The_Periodic_Table/6.04%3A_Modern_Periodic_Table-_Periods_and_Groups) (CK-12 on LibreTexts) | S13-R06-TU14, S16-R03-TU06, S12-R13-TU23, S12-R11-TU16 | none |
+| Blocks of the periodic table: s, p, d and f | [Electrons and the Periodic Table](https://www.physicsclassroom.com/tutorial/modern-atomic-model/electrons/electrons-and-the-periodic-table) (The Physics Classroom) | S14-R09-TU03, S14-R16-TU03 | S12-R17-B09 |
+| Rare earth elements | [Rare Earth Elements: Critical Resources for High Technology](https://pubs.usgs.gov/fs/2002/fs087-02/) (U.S. Geological Survey) | S13-R17-TU11, S15-R06-TU06 | S15-R04-B10 |
+| Electronegativity | [Periodic Trends: Electronegativity](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/06%3A_The_Periodic_Table/6.21%3A_Periodic_Trends-_Electronegativity) (CK-12 on LibreTexts) | S13-R10-TU14, S15-R03-TU04 | S11-R14-B13 |
+| The size of atoms | [Periodic Trends: Atomic Radius](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/06%3A_The_Periodic_Table/6.15%3A_Periodic_Trends-_Atomic_Radius) (CK-12 on LibreTexts) | S16-R01-TU14 | S12-R16-B05, S16-R04-B15 |
+| Ionization energy | [Periodic Trends: Ionization Energy](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/06%3A_The_Periodic_Table/6.17%3A_Periodic_Trends_-_Ionization_Energy) (CK-12 on LibreTexts) | none | S11-R17-B04, S16-R05-B16, S16-R06-B13 |
+| Ionic bonds | [Ionic Bonding](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/08%3A_Ionic_and_Metallic_Bonding/8.06%3A_Ionic_Bonding) (CK-12 on LibreTexts) | S11-R06-TU21, S12-R03-TU10, S13-R17-TU18 | S11-R05-B11 |
+| Covalent bonds | [Covalent Bond](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/09%3A_Covalent_Bonding/9.02%3A_Covalent_Bond) (CK-12 on LibreTexts) | S11-R09-TU20, S12-R12-TU16, S12-R13-TU07 | S14-R16-B13 |
+| Polar bonds | [Bond Polarity](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/09%3A_Covalent_Bonding/9.16%3A_Bond_Polarity) (CK-12 on LibreTexts) | S16-R09-TU01 | S15-R04-B03, S13-R12-B03 |
+| Lone pairs in Lewis diagrams | [Lewis Electron Dot Structures](https://www.physicsclassroom.com/tutorial/chemical-bonding-and-molecular-shape/covalent-bonding/lewis-electron-dot-structures) (The Physics Classroom) | S11-R16-TU13, S12-R08-TU15, S15-R09-TU06 | S11-R14-B06, S12-R10-B10 |
+| Shapes of molecules (VSEPR) | [Advanced VSEPR](https://www.physicsclassroom.com/tutorial/chemical-bonding-and-molecular-shape/molecular-shape/advanced-vsepr) (The Physics Classroom) | S11-R12-TU21, S11-R15-TU23, S15-R05-TU10 | S15-R04-B13, S16-R03-B12, S13-R12-B22 |
+| Polar molecules | [Polar Molecules](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/09%3A_Covalent_Bonding/9.17%3A_Polar_Molecules) (CK-12 on LibreTexts) | S13-R08-TU15 | S12-R13-B07, S13-R13-B23, S14-R11-B02, S15-R07-B08, S12-R12-B22 |
+| Hydrogen bonds | [Hydrogen Bonding](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/09%3A_Covalent_Bonding/9.19%3A_Hydrogen_Bonding) (CK-12 on LibreTexts) | S11-R07-TU09, S13-R02-TU22, S12-R10-TU14 | S14-R10-B17, S14-R13-B09 |
+| Counting atoms in a formula | [2.4 Chemical Formulas](https://openstax.org/books/chemistry-2e/pages/2-4-chemical-formulas) (OpenStax Chemistry 2e) | S13-R16-TU02, S11-R17-TU21 | S11-R03-B19 |
+| Writing formulas for ionic compounds | [Formulas for Binary Ionic Compounds](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/07%3A_Chemical_Nomenclature/7.08%3A_Formulas_for_Binary_Ionic_Compounds) (CK-12 on LibreTexts) | S13-R02-TU16, S12-R14-TU17 | S16-R03-B06, S13-R17-B04, S14-R10-B04, S16-R01-B02 |
+| Naming compounds | [2.7 Chemical Nomenclature](https://openstax.org/books/chemistry-2e/pages/2-7-chemical-nomenclature) (OpenStax Chemistry 2e) | S11-R02-TU05, S11-R14-TU11, S12-R05-TU19 | S12-R01-B09, S11-R13-B02 |
+| Oxidation numbers | [Assigning Oxidation Numbers](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/22%3A_Oxidation-Reduction_Reactions/22.06%3A_Assigning_Oxidation_Numbers) (CK-12 on LibreTexts) | S16-R07-TU15, S14-R13-TU07, S14-R10-TU17 | S11-R16-B13, S12-R07-B20, S13-R12-B12, S16-R09-B13, S13-R03-B03, S16-R08-B14, S12-R09-B11, S13-R04-B12, S11-R17-B21, S16-R04-B17 |
+| Empirical formulas | [Empirical Formula](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/07%3A_Chemical_Nomenclature/7.02%3A_Empirical_Formula) (CK-12 on LibreTexts) | S13-R04-TU13 | S11-R14-B11, S14-R03-B23, S12-R11-B04 |
+| Molar mass | [Molar Mass](https://www.physicsclassroom.com/tutorial/mole/quantitative-analysis-of-compounds/molar-mass) (The Physics Classroom) | S13-R15-TU09 | S12-R06-B17, S12-R14-B02, S14-R10-B01, S16-R01-B08, S13-R11-B16, S15-R08-B07, S13-R01-B06 |
+| Mole ratios from an equation | [Mole Ratios](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/12%3A_Stoichiometry/12.02%3A_Mole_Ratios) (CK-12 on LibreTexts) | S11-R03-TU19 | S12-R08-B12, S12-R14-B17, S14-R13-B17, S15-R01-B06, S15-R05-B05 |
+| Reactants and products | [Reactants and Products](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.17%3A_Reactants_and_Products) (CK-12 on LibreTexts) | S12-R05-TU11, S13-R06-TU03 | S13-R16-B02 |
+| Balancing equations | [Balancing Equations](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/11%3A_Chemical_Reactions/11.03%3A_Balancing_Equations) (CK-12 on LibreTexts) | S14-R17-TU17 | S12-R16-B16, S13-R05-B01, S13-R01-B12, S13-R09-B22 |
+| Oxidation and reduction | [Oxidation and Reduction](https://www.physicsclassroom.com/tutorial/electrochemistry/redox-reactions/oxidation-and-reduction) (The Physics Classroom) | S13-R07-TU15, S16-R06-TU11, S13-R05-TU15 | S13-R12-B09 |
+| Which reactions are redox reactions | [Identifying Reaction Types](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/22%3A_Oxidation-Reduction_Reactions/22.08%3A_Identifying_Reaction_Types) (CK-12 on LibreTexts) | S11-R12-TU17, S12-R17-TU18 | S13-R14-B02, S12-R01-B20 |
+| Cathode, anode and electroplating | [Electrolysis and Its Applications](https://www.physicsclassroom.com/tutorial/electrochemistry/electrolytic-cells/electrolysis-and-its-applications) (The Physics Classroom) | S16-R05-TU10 | S13-R11-B10, S13-R11-B20 |
+| The activity series of metals | [Activity Series](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/11%3A_Chemical_Reactions/11.08%3A_Activity_Series) (CK-12 on LibreTexts) | S11-R10-TU19 | S15-R10-B10, S16-R05-B18 |
+| Activation energy | [The Collision Model of Reactions](https://www.physicsclassroom.com/tutorial/kinetics-and-equilibrium/kinetics-of-reactions/collision-model-of-reactions) (The Physics Classroom) | S12-R10-TU23, S13-R17-TU04, S14-R14-TU15, S12-R16-TU08, S13-R15-TU13 | none |
+| Catalysts | [DOE Explains...Catalysts](https://www.energy.gov/science/doe-explainscatalysts) (U.S. Department of Energy) | S13-R08-TU07, S14-R17-TU09, S13-R16-TU12 | S15-R03-B14 |
+| What changes the speed of a reaction | [Factors Affecting Reaction Rates](https://www.physicsclassroom.com/tutorial/kinetics-and-equilibrium/kinetics-of-reactions/factors-affecting-reaction-rates) (The Physics Classroom) | none | S12-R08-B20, S16-R07-B01, S12-R03-B07, S12-R15-B10 |
+| Exothermic and endothermic | [Exothermic and Endothermic Processes](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/17%3A_Thermochemistry/17.03%3A_Exothermic_and_Endothermic_Processes) (CK-12 on LibreTexts) | S11-R08-TU16, S12-R06-TU14, S14-R03-TU03, S16-R05-TU04 | none |
+| Specific heat | [5.1 Energy Basics](https://openstax.org/books/chemistry-2e/pages/5-1-energy-basics) (OpenStax Chemistry 2e) | none | S14-R04-B13, S13-R14-B07, S15-R06-B09 |
+| Enthalpy and Hess's law | [5.3 Enthalpy](https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy) (OpenStax Chemistry 2e) | S16-R06-TU05 | S16-R07-B07, S11-R14-B17 |
+| Density | [Density](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/03%3A_Measurements/3.11%3A_Density) (CK-12 on LibreTexts) | S14-R02-TU06, S15-R04-TU03, S16-R01-TU02 | S12-R04-B03, S14-R15-B08, S13-R06-B07 |
+| Extensive and intensive properties | [Extensive and Intensive Properties](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.04%3A_Extensive_and_Intensive_Properties) (CK-12 on LibreTexts) | S11-R02-TU20, S14-R09-TU21 | S15-R01-B01 |
+| Physical and chemical changes | [Chemical and Physical Changes](https://www.physicsclassroom.com/tutorial/matter/properties-of-matter/physical-chemical-changes) (The Physics Classroom) | S12-R04-TU13, S13-R08-TU01, S14-R05-TU13 | S11-R06-B11, S13-R15-B04 |
+| Solids, liquids and gases | [States of Matter](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.05%3A_States_of_Matter) (CK-12 on LibreTexts) | S14-R16-TU13, S11-R08-TU08 | S12-R05-B01, S12-R01-B12 |
+| Names of the changes of state | [Boiling and Melting](https://www.physicsclassroom.com/tutorial/solids-liquids-and-intermolecular-forces/properties-of-liquids/boiling-and-melting) (The Physics Classroom) | S11-R13-TU02, S11-R13-TU20, S12-R07-TU05, S14-R13-TU12, S13-R14-TU02, S13-R11-TU05 | none |
+| Heat in changes of state | [Heats of Fusion and Solidification](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/17%3A_Thermochemistry/17.10%3A_Heats_of_Fusion_and_Solidification) (CK-12 on LibreTexts) | S11-R11-TU03, S13-R11-TU20, S13-R03-TU10 | S12-R06-B14, S13-R09-B01 |
+| The triple point | [10.4 Phase Diagrams](https://openstax.org/books/chemistry-2e/pages/10-4-phase-diagrams) (OpenStax Chemistry 2e) | S11-R14-TU17, S13-R14-TU23, S15-R09-TU11 | none |
+| Amorphous solids | [Amorphous Solids](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/13%3A_States_of_Matter/13.17%3A_Amorphous_Solids) (CK-12 on LibreTexts) | S12-R07-TU15, S13-R12-TU22, S14-R17-TU14 | S13-R16-B08 |
+| Homogeneous and heterogeneous mixtures | [Mixture](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.07%3A_Mixture) (CK-12 on LibreTexts) | S16-R02-TU10, S16-R05-TU16 | S13-R08-B01, S12-R06-B03 |
+| Colloids | [Colloids](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/15%3A_Water/15.11%3A_Colloids) (CK-12 on LibreTexts) | S12-R03-TU04, S14-R11-TU02, S16-R09-TU03 | S12-R01-B04, S13-R03-B04 |
+| Separating mixtures | [Separating Mixtures](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.10%3A_Separating_Mixtures) (CK-12 on LibreTexts) | S12-R06-TU17, S12-R09-TU15, S12-R14-TU23 | S13-R02-B11 |
+| Alloys | [Alloys](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/08%3A_Ionic_and_Metallic_Bonding/8.12%3A_Alloys) (CK-12 on LibreTexts) | none | S12-R03-B03, S13-R03-B18, S13-R05-B07 |
+| Boyle's law: pressure and volume | [Boyle's Law](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/14%3A_The_Behavior_of_Gases/14.03%3A_Boyle's_Law) (CK-12 on LibreTexts) | S13-R15-TU04 | S13-R01-B09, S12-R08-B15 |
+| Avogadro's law and molar volume | [Avogadro's Hypothesis and Molar Volume](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/10%3A_The_Mole/10.06%3A_Avogadro's_Hypothesis_and_Molar_Volume) (CK-12 on LibreTexts) | S13-R09-TU22 | S13-R04-B13, S11-R12-B08 |
+| Solutes and solvents | [What is a Solution?](https://www.physicsclassroom.com/tutorial/solutions/model-of-solutions/what-is-a-solution) (The Physics Classroom) | S12-R03-TU13, S13-R05-TU01, S12-R16-TU23, S14-R16-TU20 | S14-R04-B23 |
+| Molarity and dilution | [3.3 Molarity](https://openstax.org/books/chemistry-2e/pages/3-3-molarity) (OpenStax Chemistry 2e) | S14-R14-TU20 | S13-R12-B16, S14-R12-B04 |
+| The pH scale | [The pH Scale](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.09%3A_The_pH_Scale) (CK-12 on LibreTexts) | S12-R06-TU07, S12-R07-TU08, S14-R04-TU17, S13-R10-TU05, S13-R01-TU06, S11-R01-TU16 | S12-R03-B10, S16-R04-B03 |
+| pH goes in steps of ten | [The pH Scale](https://www.physicsclassroom.com/tutorial/acids-and-bases/acids-and-bases-in-aqueous-solutions/ph-scale) (The Physics Classroom) | S14-R10-TU20, S13-R12-TU03, S15-R02-TU10 | S13-R10-B14, S13-R16-B16 |
+| Strong and weak acids | [Strong and Weak Acids and Acid Ionization Constant](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.12%3A_Strong_and_Weak_Acids_and_Acid_Ionization_Constant_(K_texta)) (CK-12 on LibreTexts) | S11-R10-TU06 | S11-R13-B20, S12-R10-B23, S16-R02-B06 |
+| Neutralization | [Neutralization Reaction and Net Ionic Equations for Neutralization Reactions](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.16%3A_Neutralization_Reaction_and_Net_Ionic_Equations_for_Neutralization_Reactions) (CK-12 on LibreTexts) | S12-R15-TU17, S13-R03-TU03, S15-R01-TU06, S16-R01-TU08 | S15-R03-B09 |
+| Acids give H⁺ and bases take it (Brønsted-Lowry) | [Brønsted-Lowry Acid-Base Reactions](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.06%3A_Brnsted-Lowry_Acid-Base_Reactions) (CK-12 on LibreTexts) | S16-R09-TU13, S12-R16-TU05 | S16-R04-B09 |
+| Alkanes: methane, ethane, propane, butane | [Straight-Chain Alkanes](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.02%3A_Straight-Chain_Alkanes) (CK-12 on LibreTexts) | S12-R17-TU23, S14-R15-TU19, S12-R08-TU12 | S13-R06-B14 |
+| Alkenes have a carbon-carbon double bond | [Alkenes and Alkynes](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.04%3A_Alkenes_and_Alkynes) (CK-12 on LibreTexts) | S14-R11-TU03 | S12-R09-B05, S14-R14-B15, S13-R14-B08 |
+| Isomers | [Isomers](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.05%3A_Isomers) (CK-12 on LibreTexts) | S12-R07-TU20, S13-R11-TU16, S15-R08-TU07 | S14-R08-B07 |
+| Alcohols have an -OH group | [Alcohols](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.09%3A_Alcohols) (CK-12 on LibreTexts) | S13-R13-TU10 | S12-R07-B08, S12-R14-B20 |
+| Amines contain nitrogen | [Amines](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.14%3A_Amines) (CK-12 on LibreTexts) | S13-R17-TU23, S15-R06-TU09 | S12-R11-B20 |
+| Carboxylic acids have a -COOH group | [Carboxylic Acids](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.12%3A_Carboxylic_Acids) (CK-12 on LibreTexts) | S12-R10-TU10, S16-R09-TU07, S12-R03-TU21 | S14-R05-B20, S15-R02-B12 |
+| Esters come from an acid and an alcohol | [Condensation Reactions](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.18%3A_Condensation_Reactions) (CK-12 on LibreTexts) | S15-R10-TU10 | S16-R09-B07, S15-R10-B07 |
+| Polymers are long chains of small units | [Polymerization - Addition Polymers](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.19%3A_Polymerization_-_Addition_Polymers) (CK-12 on LibreTexts) | S14-R04-TU07, S14-R12-TU07 | S13-R13-B03 |
 
 ## 1. Newton's second law: force, mass and acceleration
 
@@ -900,10 +977,12 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
+| S13-R03-TU06 | Toss-up | The specific gravity of a solid or a liquid is defined as its density compared to that of what substance? | Water | Matter and Its Properties › Physical and Chemical Properties and Changes | Direct |
 | S13-R03-B06 | Bonus | You want to hide your gold in a bottle that you plan to let sink in a freshwater lake. If the bottle has a mass of 105 grams and a total volume of 1 liter, and the gold comes in nuggets of 10 grams each, what is the minimum number of nuggets you need to put in the bottle before it will sink? | 90 | Fluids and Properties of Matter › Density and Buoyancy | The bottle with gold must weigh more than 1 liter of water. |
 | S14-R07-B16 | Bonus | A piece of styrofoam has a mass of 50 grams and a volume of 200 cubic centimeters. If it is at rest while floating in water, what fraction of its volume will be above the surface of the water? | 3/4 (accept: 0.75, 75%) | Fluids and Properties of Matter › Density and Buoyancy | Asks for the part above the water. |
 | S14-R09-B21 | Bonus | A 500-cubic centimeter object is lowered into water and it displaces 2.94 newtons of water before it stops sinking. To the nearest tenth, what is the specific gravity of this object? | 0.6 | Fluids and Properties of Matter › Density and Buoyancy | Specific gravity from the water pushed aside. |
 | S16-R03-B04 | Bonus | The specific gravity of a substance is most directly related to which of the following properties? W) Density X) Volume Y) Mass Z) Moment of inertia [in-UR-shah] | W) Density | Fluids and Properties of Matter › Density and Buoyancy | The sentence on the card explains specific gravity. The lesson does not name it. |
+| S13-R09-B15 | Bonus | An ice cube has a density of 0.92 grams per milliliter and a volume of 400 cubic centimeters. If the ice cube is floating in water, then, in cubic centimeters, what volume of the cube will be sticking out of the water? | 32 | Matter and Its Properties › Physical and Chemical Properties and Changes | Direct |
 
 ## 57. Pressure is force divided by area
 
@@ -945,6 +1024,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R17-B17 | Bonus | A 10-liter flask containing an ideal gas at 4 atmospheres of pressure is connected with a 6-liter evacuated flask. What will be the final pressure, in atmospheres, in the 10-liter flask at equilibrium? | 2.5 | Fluids and Properties of Matter › Pressure | The gas spreads into both flasks, 16 liters in all, at the same temperature. |
 | S12-R07-B15 | Bonus | A student fills a balloon with air and ties it off. Identify all of the following three changes that would result in the balloon getting larger: 1) Decreasing the temperature of the balloon; 2) Submerging the balloon one meter underwater; 3) Taking the balloon to a higher altitude. | 3 | Fluids and Properties of Matter › Pressure | No numbers: the student reasons about each change. |
 | S16-R07-B05 | Bonus | A fixed amount of an ideal gas originally has a temperature of 300 kelvins, a volume of 20 liters, and a pressure of 1 atmosphere. If its pressure is increased to 3 atmospheres and its volume is decreased to 5 liters, then in kelvins, what will be the new temperature of the gas? | 225 | Fluids and Properties of Matter › Pressure | Direct |
+| S15-R10-B05 | Bonus | A sample of an ideal gas has a volume of 10 liters at 27 degrees Celsius. If all other factors remain constant, at how many degrees Celsius would the gas have a volume of 5 liters? | −123 | Gases › Gas Laws and Kinetic Molecular Theory | Change to kelvin and back. |
 
 ## 60. Adiabatic and isobaric processes
 
@@ -955,6 +1035,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S15-R10-TU15 | Toss-up | What is the adjective for a thermodynamic process that occurs without transferring heat or mass between the system and its surroundings? | Adiabatic | Thermal Physics › Thermodynamics | No heat transfer is what makes it adiabatic. |
+| S14-R06-TU07 | Toss-up | Which of the following quantities is kept constant by a gas undergoing an isobaric [eye-soh-BARE-ik] process? W) Temperature X) Volume Y) Internal energy Z) Pressure | Z) Pressure | Gases › Gas Laws and Kinetic Molecular Theory | Direct |
 | S11-R01-B12 | Bonus | What is the adjective for a process that occurs at constant pressure? | Isobaric | Thermal Physics › Thermodynamics | Direct |
 | S11-R05-B17 | Bonus | What is the adjective for a physical process that results in no heat exchange with the environment? | Adiabatic | Thermal Physics › Thermodynamics | Direct |
 
@@ -981,6 +1062,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S14-R10-TU16 | Toss-up | What is the SI unit for luminous intensity? | Candela | Measurement and Scientific Reasoning › SI Units and Prefixes | Direct |
 | S16-R03-TU10 | Toss-up | What is the SI base unit of temperature? W) Kelvin X) Celsius Y) Fahrenheit Z) Rankine | W) Kelvin | Measurement and Scientific Reasoning › SI Units and Prefixes | Direct |
+| S16-R04-TU15 | Toss-up | What is the SI unit for amount of substance? | Mole | Formulas, Nomenclature and the Mole › The Mole and Stoichiometry | Direct |
 | S11-R03-B17 | Bonus | Which of the following is NOT a base unit of measure in the metric system? W) Meter X) Second Y) Gram Z) Ampere | Y) Gram | Measurement and Scientific Reasoning › SI Units and Prefixes | Direct |
 | S14-R12-B19 | Bonus | Vince measures a cube’s volume in liters, an SI derived unit. If he wants to express the volume in SI base units, what unit should he use? | Meters cubed (accept: cubic meters) | Measurement and Scientific Reasoning › SI Units and Prefixes | Volume uses the meter three times. |
 
@@ -1023,6 +1105,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R04-TU13 | Toss-up | An alpha particle is the nucleus of an atom of what element? | Helium | Modern Physics › Nuclear Physics and Radioactivity | Direct |
 | S11-R06-TU11 | Toss-up | What type of radiation is associated with the release of very high energy photons? | Gamma | Modern Physics › Nuclear Physics and Radioactivity | Direct |
 | S13-R14-B20 | Bonus | Identify all of the following three types of radioactive decay that involve the emission of charged particles: 1) Alpha; 2) Beta; 3) Gamma. | 1, 2 | Modern Physics › Nuclear Physics and Radioactivity | Direct |
+| S13-R02-B07 | Bonus | Jefferson Lab researchers are imaging alpha particles to better understand the nucleus of what element? | Helium (accept: He) | Organic, Biological and Nuclear Chemistry › Nuclear Chemistry | Direct |
 
 ## 66. Alpha decay takes away 2 protons and 2 neutrons
 
@@ -1032,6 +1115,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
+| S14-R05-TU07 | Toss-up | Oak Ridge National Lab produces actinium [ak-TIN-ee-um]-225 for radiation therapy in which it acts as an alpha emitter. An alpha particle is composed of two protons and how many neutrons? | Two | Organic, Biological and Nuclear Chemistry › Nuclear Chemistry | Direct |
 | S11-R05-B14 | Bonus | Lawrencium-260 [lah-REN-see-um two sixty] undergoes alpha decay with a half-life of 2.7 minutes. What is the mass number of the product atom? | 256 | Modern Physics › Nuclear Physics and Radioactivity | Direct |
 | S14-R08-B04 | Bonus | Scientists at Los Alamos National Lab are synthesizing radium-223 for cancer therapy. What type of decay does thorium-227 undergo to become radium-223? | Alpha (accept: alpha decay) | Modern Physics › Nuclear Physics and Radioactivity | Direct |
 | S14-R17-B12 | Bonus | Scientists at Idaho National Lab use the Advanced Test Reactor to produce plutonium-238, which undergoes alpha decay to form what isotope? | Uranium-234 | Modern Physics › Nuclear Physics and Radioactivity | The student must find the element two places back. |
@@ -1204,9 +1288,11 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S12-R08-TU04 | Toss-up | DOE researchers recently demonstrated the creation of a 2D transistor by etching molybdenum [muh-LIB-den-um] selenide [SELL-en-ide] into a pre-existing sheet of a 2D conductor. What is the common name of the conductor they used? | Graphene | Energy Science and Technology › Physics in Research and Technology | Direct |
+| S11-R16-TU17 | Toss-up | What allotrope of carbon is similar to graphite, but consists of only a single layer of atoms? | Graphene | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Direct |
 | S12-R08-B07 | Bonus | DOE scientists have developed a method to visualize electric fields with a camera that uses a one-atom-thick semiconductor as a sensor. This semiconductor is composed of what element? | Carbon | Energy Science and Technology › Physics in Research and Technology | The question calls graphene a semiconductor. |
 | S13-R01-B20 | Bonus | Researchers at Oak Ridge National Lab used chemical vapor deposition to grow large monolayer films of what form of carbon, touted for its unprecedented strength and high electrical conductivity? | Graphene | Energy Science and Technology › Physics in Research and Technology | Direct |
 | S15-R04-B15 | Bonus | Lawrence Berkeley National Lab researchers are working to develop new uses for graphene, an atomically thin 2D material. Identify all of the following four statements that are true of graphene: 1) It is an excellent electrical conductor; 2) It is an excellent heat conductor; 3) It contains silicon atoms; 4) It contains carbon atoms. | 1, 2, 4 | Energy Science and Technology › Physics in Research and Technology | Direct |
+| S13-R06-B10 | Bonus | Researchers at Lawrence Berkeley National Lab are incorporating graphene into fuel cells. Of what element is graphene composed? | Carbon | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Direct |
 
 ## 80. Potential energy: stored energy
 
@@ -1231,6 +1317,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R12-TU04 | Toss-up | In order to indirectly measure the average kinetic energy of atoms in a given location, physicists at Oak Ridge National Lab have developed a device that will produce a nanometer-resolution map of what property of a crystal? | Temperature | Energy Data, Policy and Research › DOE National Laboratory Research | Direct |
 | S13-R02-B04 | Bonus | Scientists at Oak Ridge National Lab have used electron energy gain spectroscopy using a monochromated beam to directly observe the atomic vibration energies. What kind of device did they create? | Thermometer | Energy Data, Policy and Research › DOE National Laboratory Research | Direct |
 | S11-R04-B06 | Bonus | Increasing the amount of thermal energy contained in an object also increases what quantifiable property of the object? | Temperature | Energy Fundamentals › Forms, Units and Conversion of Energy | While something melts or boils, added energy does not raise its temperature. |
+| S15-R09-B01 | Bonus | Identify all of the following three factors that, according to the kinetic molecular theory of gases, increase as a gas’s temperature increases at constant volume: 1) Pressure; 2) Kinetic energy; 3) Speed of the gas particles. | All | Gases › Gas Laws and Kinetic Molecular Theory | Faster particles also raise the pressure. |
 
 ## 82. Energy, power and kilowatt-hours
 
@@ -1256,6 +1343,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R07-TU13 | Toss-up | Which of the following energy sources used in power plants contributes the least to the plants’ carbon dioxide emissions? W) Natural gas X) Oil Y) Biofuel Z) Wind | Z) Wind | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | Wind power burns no fuel. |
 | S14-R10-TU12 | Toss-up | Researchers at Brookhaven National Lab have developed a new catalyst for the combustion of ethanol in fuel cells. Other than high-energy electrons that can be used for power, what are the two primary chemical products of this reaction? | Carbon dioxide and water (accept in any order; accept: CO₂ for carbon dioxide and H₂O for water) | Energy Sources and Power Generation › Renewable Energy | The fuel is ethanol in a fuel cell, but the products are the same. |
 | S11-R05-B02 | Bonus | Burning fossil fuels is the primary source of emissions for which of the following greenhouse gases? W) Carbon dioxide X) Fluorinate [FLOOR-in-ate] gases Y) Methane Z) Nitrous oxide | W) Carbon dioxide | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | Direct |
+| S12-R06-B07 | Bonus | The complete combustion of methane results in the formation of water and what other molecule? | Carbon dioxide (accept: CO₂) | Chemical Reactions › Equations and Reaction Types | Direct |
 
 ## 84. Air pollution from burning fuels
 
@@ -1426,6 +1514,998 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R15-B05 | Bonus | Lawrence Berkeley National Lab is utilizing deep learning techniques to analyze health records. Deep learning is a type of which of the following? W) Machine learning technique X) Study technique Y) Statistical significance test Z) An algorithm for p-hacking | W) Machine learning technique | Energy Data, Policy and Research › DOE National Laboratory Research | Direct |
 | S16-R05-B06 | Bonus | Scientists at Oak Ridge National Lab are developing new methods to train statistical learning systems that are based on a collection of connected units that transmit signals to one another. What is the general term for this system? | Neural network (accept: artificial neural networks) | Energy Data, Policy and Research › DOE National Laboratory Research | Direct |
 
+## 98. How the parts of the atom were found
+
+- **Focus sentence:** Thomson discovered the negative electron, Rutherford discovered the small positive nucleus and identified the proton, and Chadwick discovered the neutron, which has no charge.
+- **Lesson:** [2.2 Evolution of Atomic Theory](https://openstax.org/books/chemistry-2e/pages/2-2-evolution-of-atomic-theory), OpenStax Chemistry 2e. Level: first-year college; only the named part is needed. Type: textbook section.
+- **Where to look:** Thomson's cathode ray tube, Rutherford's gold foil experiment, and the last paragraph, on Chadwick in 1932. Skip the calculations.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R01-TU06 | Toss-up | Rutherford discovered that the nucleus contains what positively- charged particles? | Protons | Atomic Structure › Atomic Models and History | Direct |
+| S12-R09-TU22 | Toss-up | J.J. Thomson was an English scientist who studied cathode ray tubes. In his experiments, the so-called cathode rays were made up of what subatomic particle? | Electron | Atomic Structure › Atomic Models and History | Direct |
+| S13-R14-TU17 | Toss-up | The plum pudding model of the atom was based on which of the following observations? W) When alpha particles are fired at the nucleus, some bounce back X) Light given off by elements in a flame test has discrete wavelengths Y) Alpha particles can knock positive particles from nuclei Z) The atom contains negative particles | Z) The atom contains negative particles | Atomic Structure › Atomic Models and History | Direct |
+| S12-R06-TU23 | Toss-up | James Chadwick proposed that the nucleus contains not only protons, but what other subatomic particles? | Neutrons | Atomic Structure › Atomic Models and History | Direct |
+| S14-R09-B15 | Bonus | In Thomson’s experiments with cathode ray tubes, he noted that the presence of a magnet caused the cathode rays to bend. What did he conclude from this observation? W) Cathode rays are made of charged particles X) Cathode rays are made of electrons Y) Cathode rays are massless Z) Cathode rays are less massive than the hydrogen atom | W) Cathode rays are made of charged particles | Atomic Structure › Atomic Models and History | Direct |
+| S13-R10-B05 | Bonus | After Rutherford's experiments in 1918, scientists were confident that the atom was composed of what two particles? | Protons and electrons (accept in any order) | Atomic Structure › Atomic Models and History | Direct |
+
+## 99. Where protons, neutrons and electrons are
+
+- **Focus sentence:** Protons and neutrons are in the nucleus at the center of an atom, and electrons move in the space around it, in regions called orbitals.
+- **Lesson:** [Lesson 4.1: Protons, Neutrons, and Electrons](https://www.acs.org/middleschoolchemistry/lessonplans/chapter4/lesson1.html), American Chemical Society. Level: middle school. Type: lesson page.
+- **Where to look:** "Key Concepts" at the top. The rest is for teachers.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R03-TU03 | Toss-up | What subatomic particles can be found in a cloud around the nucleus? | Electrons | Atomic Structure › Subatomic Particles and Isotopes | Direct |
+| S14-R06-TU08 | Toss-up | Jefferson Lab scientists are studying the pressure on the subatomic particles in the nucleus. What two composite subatomic particles can be found in the nucleus? | Protons and neutrons | Atomic Structure › Subatomic Particles and Isotopes | Direct |
+| S14-R14-TU10 | Toss-up | Scientists at the National Renewable Energy Laboratory are using computational approximations to predict the behavior of what subatomic particle found in orbitals? | Electrons | Atomic Structure › Subatomic Particles and Isotopes | The focus sentence names the regions: orbitals. |
+| S13-R03-TU04 | Toss-up | Researchers at Oak Ridge National Lab have successfully simulated an atomic nucleus using a quantum computer. From these calculations, they were able to extract the binding energy of a deuteron, the bound state of what two subatomic particles? | Proton and neutron | Atomic Structure › Subatomic Particles and Isotopes | A deuteron is the nucleus of hydrogen-2, with one of each. |
+
+## 100. Atomic number counts protons
+
+- **Focus sentence:** The atomic number is the number of protons, which decides the element, and a neutral atom has the same number of electrons.
+- **Lesson:** [Atomic Number](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/04%3A_Atomic_Structure/4.16%3A_Atomic_Number), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Atomic Number".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R04-TU17 | Toss-up | For any given element, the quantity of what particle is specified by its atomic number? | Protons | Atomic Structure › Subatomic Particles and Isotopes | Direct |
+| S13-R01-TU12 | Toss-up | The atomic number of molybdenum [muh-LIB-den-um] is 42. What does this number indicate? W) Every atom has 42 total protons & neutrons in the nucleus X) Every atom has a mass of 42 a.m.u. Y) Every atom has 42 protons in the nucleus Z) Every atom will form bonds that measure 42 degrees | Y) Every atom has 42 protons in the nucleus | Atomic Structure › Subatomic Particles and Isotopes | Direct |
+| S15-R08-TU02 | Toss-up | How many total electrons does an atom of neutral beryllium possess? | 4 | Atomic Structure › Subatomic Particles and Isotopes | Look up beryllium on the periodic table: number 4. |
+| S14-R10-B08 | Bonus | The atomic number of chlorine is 17. What does this necessarily imply about chlorine atoms? W) They have a mass number of 34 X) They contain 17 protons Y) They contain 17 neutrons Z) They contain 17 electrons | X) They contain 17 protons | Atomic Structure › Subatomic Particles and Isotopes | Direct |
+| S12-R01-B16 | Bonus | Identify all of the following three quantities that can be determined about a particular atomic nucleus with only the name of the element and the periodic table: 1) Mass number; 2) Atomic mass; 3) Atomic number. | 3 | Atomic Structure › Subatomic Particles and Isotopes | Atoms of one element can have different masses, so the name alone does not give the mass. |
+| S14-R11-B07 | Bonus | Scientists supported by the Department of Energy are using computational models to predict the electronic structure of atoms by incorporating all of the electrons in the atom into the model. How many electrons would be contained in the computational model of a neutral neon atom? | 10 | Atomic Structure › Subatomic Particles and Isotopes | Look up neon on the periodic table: number 10. |
+
+## 101. Mass number and counting neutrons
+
+- **Focus sentence:** The mass number is protons plus neutrons, so the number of neutrons is the mass number minus the atomic number.
+- **Lesson:** [Mass Number](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/04%3A_Atomic_Structure/4.17%3A_Mass_Number), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Mass Number" and its example.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R04-TU08 | Toss-up | Scientists at Oak Ridge National Lab are studying the properties of the nuclide nickel-78. If nickel has atomic number 28, how many neutrons does nickel-78 have? | 50 | Atomic Structure › Subatomic Particles and Isotopes | Direct |
+| S13-R05-TU11 | Toss-up | How many neutrons does an atom of carbon-14 contain? | 8 | Atomic Structure › Subatomic Particles and Isotopes | Direct |
+| S14-R13-TU17 | Toss-up | If you subtract an atom’s atomic number from its mass number, you are left with its number of what subatomic particle? | Neutron | Atomic Structure › Subatomic Particles and Isotopes | Direct |
+| S11-R05-TU14 | Toss-up | What isotope has nuclei [NEW-klee-eye] that contain six protons and seven neutrons? | Carbon-13 | Atomic Structure › Subatomic Particles and Isotopes | Direct |
+| S11-R07-TU13 | Toss-up | An atom of what isotope has a nucleus that contains eight protons and ten neutrons? | Oxygen-18 | Atomic Structure › Subatomic Particles and Isotopes | Direct |
+| S13-R11-TU17 | Toss-up | Scientists at Savannah River National Lab are studying new ways of separating and storing tritium [TRIH-tee-um] gas. Which of the following correctly describes the constituent particles in a nucleus of tritium? W) One proton and one neutron X) One proton and two neutrons Y) Two protons and one neutron Z) Two protons and three neutrons | X) One proton and two neutrons | Atomic Structure › Subatomic Particles and Isotopes | Tritium is hydrogen-3. |
+| S11-R07-B13 | Bonus | How many neutrons are in an atom of carbon 14? | 8 | Atomic Structure › Subatomic Particles and Isotopes | Direct |
+| S11-R11-B03 | Bonus | How many neutrons does a single atom of carbon-13 possess? | Seven | Atomic Structure › Subatomic Particles and Isotopes | Direct |
+| S14-R07-B23 | Bonus | What is the name given to the sum of the numbers of protons and neutrons for a given nuclide? | Mass number (accept: nucleon number; do not accept: atomic mass) | Atomic Structure › Subatomic Particles and Isotopes | Direct |
+| S11-R04-B05 | Bonus | Rank the following three isotopes from least to greatest in terms of their numbers of neutrons: 1) Carbon-14; 2) Nitrogen-14; 3) Oxygen-18. | 2, 1, 3 | Atomic Structure › Subatomic Particles and Isotopes | Find the neutrons in all three atoms, then compare. |
+
+## 102. Isotopes
+
+- **Focus sentence:** Isotopes are atoms of the same element, with the same number of protons, that have different numbers of neutrons.
+- **Lesson:** [Isotopes](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/04%3A_Atomic_Structure/4.18%3A_Isotopes), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "What are Isotopes?"
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R09-TU05 | Toss-up | How would you turn carbon-12 into the isotope carbon-13? W) Add a neutron X) Add a proton Y) Take away an electron Z) Add two quarks | W) Add a neutron | Atomic Structure › Subatomic Particles and Isotopes | Direct |
+| S13-R02-TU18 | Toss-up | Isotopes of the same element differ in the number of which of the following particles? W) Protons X) Neutrons Y) Electrons Z) Positrons | X) Neutrons | Atomic Structure › Subatomic Particles and Isotopes | Direct |
+| S14-R02-TU11 | Toss-up | What is the difference between the two stable isotopes boron 10 and boron 11? W) One proton X) One neutron Y) Two quarks Z) One electron | X) One neutron | Atomic Structure › Subatomic Particles and Isotopes | Direct |
+| S15-R04-TU10 | Toss-up | Scientists at Argonne National Lab are using copper-based photocatalysts to reduce carbon dioxide into useful compounds. To trace the movement of carbon atoms, they used carbon dioxide composed of a stable yet uncommon isotope of carbon. What isotope was this? | Carbon-13 (accept: C-13) | Atomic Structure › Subatomic Particles and Isotopes | Carbon-12 is the common one, and carbon-14 is not stable. |
+| S12-R02-B11 | Bonus | Identify all of the following three statements that are true of matter: 1) Atoms contain mostly empty space; 2) All atoms must contain at least one neutron; 3) Two atoms of the same element may contain different numbers of neutrons. | 1 and 3 | Atomic Structure › Subatomic Particles and Isotopes | The other two statements test that atoms are mostly empty space and that hydrogen-1 has no neutron. |
+| S15-R02-B07 | Bonus | Researchers at Fermi National Accelerator Lab are studying the interaction of neutrinos with tritium [TRIH-tee-um]. What element in the periodic table is isotopic to tritium? | Hydrogen | Atomic Structure › Subatomic Particles and Isotopes | Tritium is hydrogen-3. |
+
+## 103. Average atomic mass
+
+- **Focus sentence:** The atomic mass on the periodic table is a weighted average of an element's isotopes, so common isotopes count more than rare ones and no single atom has to have that mass.
+- **Lesson:** [Calculating Average Atomic Mass](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/04%3A_Atomic_Structure/4.20%3A_Calculating_Average_Atomic_Mass), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Percent Natural Abundance": the table and the chlorine paragraph. You can skip the calculation.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R14-TU02 | Toss-up | Chlorine has an atomic mass of 35.45. Given that chlorine has two naturally-occurring isotopes, chlorine-35 and chlorine-37, then, to the nearest whole number, what percentage of chlorine atoms have a mass number of 35.45? | Zero | Atomic Structure › Subatomic Particles and Isotopes | Direct |
+| S14-R17-B17 | Bonus | Chlorine has an atomic mass of 35.45. Rank the following three chlorine isotopes in increasing order of their natural abundance: 1) Chlorine-35; 2) Chlorine-37; 3) Chlorine-38. | 3, 2, 1 | Atomic Structure › Subatomic Particles and Isotopes | Direct |
+| S16-R02-B04 | Bonus | Neon has an atomic mass of 20.19 amu. Which of the following explains why this is? W) Each atom of neon has a mass of 20.19 amu X) Neon likely has a true atomic mass of 20 amu, but mass spectrometry is not precise enough to determine its exact mass Y) Neon can have a variable number of protons and therefore a range of masses Z) Neon has three naturally abundant isotopes, but the most common is neon-20 | Z) Neon has three naturally abundant isotopes, but the most common is neon-20 | Atomic Structure › Subatomic Particles and Isotopes | Direct |
+| S13-R03-B10 | Bonus | Lithium has two stable isotopes and has an atomic mass of 6.941 amu. How many neutrons do most lithium nuclei possess? | Four | Atomic Structure › Subatomic Particles and Isotopes | Then subtract lithium's 3 protons. |
+
+## 104. Ions have gained or lost electrons
+
+- **Focus sentence:** An ion is a charged atom or group of atoms: losing electrons makes it positive, as metals usually do, and gaining electrons makes it negative, as nonmetals often do.
+- **Lesson:** [Metals, Nonmetals, and Ions](https://www.physicsclassroom.com/tutorial/elements-atoms-and-ions/ions/metals-nonmetals-and-ions), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
+- **Where to look:** "Atoms versus Ions", then "Predicted Ion Charges for Main Group Metals and Nonmetals".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R02-TU12 | Toss-up | Lawrence Berkeley National Lab researchers use high-energy charged particles to generate materials with unique properties. What is the term for a particle or molecule that has an electric charge? W) Hydride X) Electrode Y) Enantiomer [en-AN-tee-oh-mur] Z) Ion | Z) Ion | Atomic Structure › Subatomic Particles and Isotopes | Direct |
+| S13-R06-TU05 | Toss-up | Scientists at the National Renewable Energy Lab are studying magnesium batteries as an alternative to current lithium-ion technology. What is the charge on the magnesium ions in these batteries? W) +1 X) +2 Y) +3 Z) –1 | X) +2 | Atomic Structure › Subatomic Particles and Isotopes | Direct |
+| S14-R13-TU03 | Toss-up | Researchers at the National Renewable Energy Lab have analyzed the stability of hundreds of new nitride compounds. What is the formal charge of the nitride ion? | −3 | Atomic Structure › Subatomic Particles and Isotopes | Direct |
+| S14-R03-TU15 | Toss-up | Lead's atomic number is 82. How many electrons does lead (II) [lead-two] have in total? | 80 | Atomic Structure › Subatomic Particles and Isotopes | The (II) in lead (II) means a charge of 2+. |
+| S11-R02-B05 | Bonus | A nucleus of Lithium containing 3 protons and 4 neutrons is surrounded by 4 electrons. Which of the following best describes this? W) Tracer X) Ion Y) Isotope Z) Neutral atom | X) Ion | Atomic Structure › Subatomic Particles and Isotopes | Direct |
+| S16-R02-B12 | Bonus | Brookhaven National Lab scientists are using low-energy ion-scattering spectroscopy to examine the surfaces of bismuth vanadate [VAN-ah-date] electrodes used for the water-splitting reaction. This technique involves bombarding the analyte with atoms that consist of 2 protons, 2 neutrons, and 1 electron. What atomic species does this represent? | Helium plus (accept: singly ionized helium, He⁺; do not accept: helium) | Atomic Structure › Subatomic Particles and Isotopes | Two protons make it helium. |
+
+## 105. How many electrons each energy level holds
+
+- **Focus sentence:** Energy level n has n subshells and holds at most 2n² electrons, which gives 2, 8, 18 and 32 for the first four levels.
+- **Lesson:** [Energy Level](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/05%3A_Electrons_in_Atoms/5.12%3A_Energy_Level), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Energy Levels and Orbitals" and the picture above it.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R02-TU11 | Toss-up | In an atom, what is the maximum number of electrons the first energy level can hold? | 2 | Atomic Structure › Electron Arrangement | Direct |
+| S14-R17-TU08 | Toss-up | How many electrons can be held in the fourth energy level of an atom? | 32 | Atomic Structure › Electron Arrangement | Direct |
+| S12-R10-B14 | Bonus | In an atom, what is the maximum number of electrons the third energy level can hold? | 18 | Atomic Structure › Electron Arrangement | Direct |
+| S15-R10-B15 | Bonus | A certain energy level in an atom can contain up to 32 electrons. How many subshells does this energy level possess? | 4 | Atomic Structure › Electron Arrangement | The focus sentence says level n has n subshells, and 32 electrons means level four. |
+
+## 106. How electrons fill orbitals
+
+- **Focus sentence:** Electrons fill the lowest energy orbitals first, Hund's rule says they take orbitals of equal energy one each before pairing up, and at most two fit in an orbital.
+- **Lesson:** [Electron Configurations](https://www.physicsclassroom.com/tutorial/modern-atomic-model/electrons/electron-configurations), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
+- **Where to look:** "Rules for Electron Configurations", then "Examples of Electron Configurations".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R07-TU13 | Toss-up | What rule states that electrons will half-fill orbitals before pairing up? | Hund's rule | Atomic Structure › Electron Arrangement | Direct |
+| S14-R15-TU09 | Toss-up | Scientists at the National Renewable Energy Laboratory are using computer models to predict the energy levels of molecules. In these models, how many electrons can be contained in each nondegenerate energy level? | Two | Atomic Structure › Electron Arrangement | A level that is not degenerate has just one orbital. |
+| S16-R06-B17 | Bonus | What is the complete electron configuration for neutral boron? | 1s²2s²2p¹ | Atomic Structure › Electron Arrangement | Direct |
+
+## 107. Valence electrons
+
+- **Focus sentence:** Valence electrons are the electrons in the outermost energy level, and across a row of the main groups the number goes up by one each step.
+- **Lesson:** [Valence Electrons](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/05%3A_Electrons_in_Atoms/5.19%3A_Valence_Electrons), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Valence Electrons". The whole page is short.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S15-R02-TU05 | Toss-up | How many valence electrons does neutral sodium possess? | One | Atomic Structure › Electron Arrangement | Direct |
+| S12-R11-B16 | Bonus | Rank the following three atoms in terms of increasing number of valence electrons: 1) Carbon; 2) Beryllium; 3) Fluorine. | 2, 1, 3 | Atomic Structure › Electron Arrangement | Direct |
+| S16-R01-B14 | Bonus | Rank the following three elements in order of increasing valence electron counts: 1) Boron; 2) Sulfur; 3) Silicon. | 1, 3, 2 | Atomic Structure › Electron Arrangement | Direct |
+
+## 108. Full outer levels, like a noble gas
+
+- **Focus sentence:** Atoms often gain, lose or share electrons to get a full outer energy level like a noble gas, which is two electrons for helium and eight for the others.
+- **Lesson:** [Octet Rule](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/08%3A_Ionic_and_Metallic_Bonding/8.02%3A_Octet_Rule), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Octet Rule".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R09-TU05 | Toss-up | In sodium chloride, the sodium ion has the same electron configuration as what neutral element? | Neon | Atomic Structure › Electron Arrangement | Sodium loses one electron, from 11 to 10. |
+| S12-R11-TU09 | Toss-up | What is the only element not in the halogen family that forms a noble-gas electron configuration with the addition of one electron? | Hydrogen | Atomic Structure › Electron Arrangement | Hydrogen needs one more electron to be like helium. |
+| S14-R16-TU23 | Toss-up | How many valence electrons does the sodium plus ion possess? | Eight (do not accept: zero) | Atomic Structure › Electron Arrangement | After sodium loses one electron, the level below is full. |
+| S12-R12-B16 | Bonus | What group of elements possesses a stable outer energy level? | Group 18 (accept: noble gases) | The Periodic Table › Groups, Families and Element Identity | Direct |
+
+## 109. Flame colors
+
+- **Focus sentence:** Heat lifts electrons to higher energy and they give off light as they fall back, with a color that depends on the metal, such as green for barium and green or blue for copper.
+- **Lesson:** [Flame Test](https://chem.libretexts.org/Courses/University_of_California_Davis/UCDemos/Flame_Test), UC Davis on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** The list of colors and the explanation of excited electrons. Do not try this at home.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S15-R01-TU01 | Toss-up | Niels Bohr developed a model of the atom that explained why different elements burn in different colors. In this model, the light emitted by burning is due to changes in what subatomic particle? | Electron | Atomic Structure › Atomic Models and History | Direct |
+| S15-R03-B04 | Bonus | Identify all of the following three compounds that would burn green in a flame test: 1) Barium chloride; 2) Potassium chloride; 3) Lithium chloride. | 1 | Laboratory Methods and Applied Chemistry › Laboratory Equipment, Safety and Analysis | Direct |
+| S12-R02-B18 | Bonus | Which of the following metals appears on flame tests as bright green and is responsible for blue colors in fireworks? W) Calcium X) Barium Y) Copper Z) Sodium | Y) Copper | Atomic Structure › Electron Arrangement | Copper can look green or blue, depending on the compound; blue in fireworks is the clue. |
+
+## 110. Metals, nonmetals and metalloids
+
+- **Focus sentence:** Metals usually conduct heat and electricity well and bend without breaking, nonmetals usually do not, and metalloids, such as silicon and germanium, are in between and sit along the stair-step line.
+- **Lesson:** [2.5 The Periodic Table](https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table), OpenStax Chemistry 2e. Level: first-year college; only the named part is needed. Type: textbook section.
+- **Where to look:** The paragraph that sorts elements into metals, nonmetals and metalloids, and Figure 2.26, where the colors show each class.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R02-TU06 | Toss-up | What group of elements have a shiny luster and are good conductors of heat and electricity? | Metals | The Periodic Table › Groups, Families and Element Identity | Direct |
+| S11-R09-TU14 | Toss-up | Which of the following groups of the periodic table contain nearly all of the metalloid elements? W) Groups 1 and 2 X) Groups 3 through 12 Y) Groups 13 through 16 Z) Groups 17 and 18 | Y) Groups 13 through 16 | The Periodic Table › Groups, Families and Element Identity | Direct |
+| S16-R03-TU18 | Toss-up | Which of the following elements is NOT a metalloid [MET-ah-loid]? W) Silicon X) Germanium [jer-MAYN-ee-um] Y) Carbon Z) Tellurium [te-LOOR-ee-um] | Y) Carbon | The Periodic Table › Groups, Families and Element Identity | Direct |
+| S12-R12-B08 | Bonus | Identify all of the following three properties that are typical of nonmetals: 1) Ductile; 2) Poor electrical conductance; 3) Form basic oxides. | 2 | The Periodic Table › Groups, Families and Element Identity | Metals, not nonmetals, generally form basic oxides. |
+| S13-R06-B03 | Bonus | Identify all of the following three properties that are generally shared by nonmetals: 1) Malleable; 2) Good conductors of electricity; 3) Form anions [AN-eye-ons]. | 3 | The Periodic Table › Groups, Families and Element Identity | Nonmetals gain electrons and form negative ions. |
+
+## 111. Elements in the same column behave alike
+
+- **Focus sentence:** Elements in the same column, or group, of the periodic table have similar outer electrons, so they react in similar ways.
+- **Lesson:** [Modern Periodic Table: Periods and Groups](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/06%3A_The_Periodic_Table/6.04%3A_Modern_Periodic_Table-_Periods_and_Groups), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "The Modern Periodic Table": the parts on groups.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R06-TU14 | Toss-up | An element in the second column of the periodic table will have the most similar chemical reactivity to which of the following? W) The element directly to the left X) The element directly to the right Y) The element directly below Z) The element at the end of the row | Y) The element directly below | The Periodic Table › Periodic Trends | Direct |
+| S16-R03-TU06 | Toss-up | Mendeleev [mendah-LAY-ev] organized the elements according to their reactivity. Which of the following elements would be grouped with lithium? W) Magnesium X) Chlorine Y) Sodium Z) Calcium | Y) Sodium | The Periodic Table › Periodic Trends | Direct |
+| S12-R13-TU23 | Toss-up | Which of the following metals has the most similar valence electron configuration to silver? W) Iridium X) Rhodium Y) Titanium Z) Gold | Z) Gold | Atomic Structure › Electron Arrangement | Direct |
+| S12-R11-TU16 | Toss-up | What group of elements react violently with water and have one electron in their valence shell? | Group 1 (accept: alkali metals) | The Periodic Table › Groups, Families and Element Identity | The column with one outer electron is group 1, the alkali metals. |
+
+## 112. Blocks of the periodic table: s, p, d and f
+
+- **Focus sentence:** The periodic table has blocks named for the orbital being filled: s on the left, p on the right, d for the transition metals and f for the lanthanides and actinides.
+- **Lesson:** [Electrons and the Periodic Table](https://www.physicsclassroom.com/tutorial/modern-atomic-model/electrons/electrons-and-the-periodic-table), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
+- **Where to look:** "The d Block Elements" and "The f Block Elements": the first paragraph of each.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R09-TU03 | Toss-up | Researchers at Idaho National Lab are working to improve nuclear reactor safety by preventing lanthanides [LAN-tha-nides] from causing damage. What atomic orbital generally contains the highest energy electrons for neutral lanthanide atoms? W) P X) S Y) F Z) G | Y) f | Atomic Structure › Electron Arrangement | Direct |
+| S14-R16-TU03 | Toss-up | Oak Ridge National Lab scientists are studying perovskites [purr-OFF-skytes], which are a class of minerals that have the general formula ABO₃, where A is usually an alkaline earth element and B is a d-block transition metal. Which of the following elements could NOT be found as B in this formula? W) Cesium [SEE -zee- um] X) Titanium Y) Zirconium [zur-KOH-nee-um] Z) Vanadium [vah-NAY-dee-um] | W) Cesium | The Periodic Table › Groups, Families and Element Identity | Find the element that is not in the d block. |
+| S12-R17-B09 | Bonus | Transition metals are characterized as elements with partially-filled configurations of what electron subshell? | d | The Periodic Table › Groups, Families and Element Identity | Direct |
+
+## 113. Rare earth elements
+
+- **Focus sentence:** The rare earth elements are 17 metals, the lanthanides plus scandium and yttrium, most are far more common than gold, and neodymium makes strong magnets while gadolinium is used in some MRI scans.
+- **Lesson:** [Rare Earth Elements: Critical Resources for High Technology](https://pubs.usgs.gov/fs/2002/fs087-02/), U.S. Geological Survey. Level: high school and up; only the named parts are needed. Type: fact sheet.
+- **Where to look:** The list of elements, "Rare Earth Element Abundances", which compares them with gold, and the paragraph that starts "Permanent magnet technology".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R17-TU11 | Toss-up | Many of today's electronic devices are made with Rare Earth Elements, or REEs. Because the US lacks a domestic production capability, scientists at Idaho National Laboratory are interested in identifying ways to recapture REEs from discarded high-tech devices. Which of the following is an REE that you would expect to find in a typical cell phone? W) Neodymium [neo-DYE-mee-um] X) Cesium Y) Lithium Z) Promethium [pro-MEE-thee-um] | W) Neodymium | The Periodic Table › Groups, Families and Element Identity | Neodymium is in the tiny strong magnets of a phone speaker; promethium is radioactive. |
+| S15-R06-TU06 | Toss-up | Lawrence Berkeley National Lab scientists are studying the ability of a pill, originally designed to treat radiation poisoning, to remove MRI contrast dyes from the body. Which of the following lanthanide [LAN-tha-nide] elements used in these dyes are they hoping to remove? W) Lead X) Gadolinium [GAD-oh-LIN-ee-um] Y) Plutonium Z) Uranium | X) Gadolinium | The Periodic Table › Groups, Families and Element Identity | Gadolinium is the only lanthanide among the choices. |
+| S15-R04-B10 | Bonus | Ames Lab has been developing a device called the SelectShred, which can recover rare earth elements from discarded disk drives. Identify all of the following three statements that are true of rare earth elements: 1) They are all metals; 2) They are all actinides; 3) Their total abundance in Earth’s crust is lower than gold. | 1 | The Periodic Table › Groups, Families and Element Identity | Direct |
+
+## 114. Electronegativity
+
+- **Focus sentence:** Electronegativity is how strongly an atom pulls on shared electrons in a bond, and it generally goes up toward fluorine, which has the highest value.
+- **Lesson:** [Periodic Trends: Electronegativity](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/06%3A_The_Periodic_Table/6.21%3A_Periodic_Trends-_Electronegativity), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Electronegativity" and "Trends".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R10-TU14 | Toss-up | What term do chemists use to describe the tendency of an atom to attract shared electrons in a covalent bond? | Electronegativity | The Periodic Table › Periodic Trends | Direct |
+| S15-R03-TU04 | Toss-up | Which of the following elements is the most electronegative? W) Sodium X) Boron Y) Carbon Z) Rubidium [roo-BID-ee-um] | Y) Carbon | The Periodic Table › Periodic Trends | Direct |
+| S11-R14-B13 | Bonus | Rank the following three elements from least to greatest in terms of their electronegativity; 1) Oxygen; 2) Boron [BOAR-on]; 3) Nitrogen. | 2, 3, 1 | The Periodic Table › Periodic Trends | Direct |
+
+## 115. The size of atoms
+
+- **Focus sentence:** Atoms generally get smaller from left to right across a row and bigger from top to bottom down a column.
+- **Lesson:** [Periodic Trends: Atomic Radius](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/06%3A_The_Periodic_Table/6.15%3A_Periodic_Trends-_Atomic_Radius), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Periodic Trend" and "Group Trend".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R01-TU14 | Toss-up | Which of the following atoms has the largest atomic radius? W) Potassium X) Carbon Y) Hydrogen Z) Fluorine | W) Potassium | The Periodic Table › Periodic Trends | Direct |
+| S12-R16-B05 | Bonus | In any given row of the periodic table, which of the following families typically has the largest neutral atomic radius? W) Alkali metals X) Alkaline earth metals Y) Halogens Z) Noble gases | W) Alkali metals | The Periodic Table › Periodic Trends | Direct |
+| S16-R04-B15 | Bonus | Rank the following three elements in order of increasing atomic radius: 1) Magnesium; 2) Silicon; 3) Chlorine. | 3, 2, 1 | The Periodic Table › Periodic Trends | Direct |
+
+## 116. Ionization energy
+
+- **Focus sentence:** The first ionization energy is the energy needed to remove one electron from an atom, and it generally goes up from left to right and from bottom to top, so noble gases are high and alkali metals are low.
+- **Lesson:** [Periodic Trends: Ionization Energy](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/06%3A_The_Periodic_Table/6.17%3A_Periodic_Trends_-_Ionization_Energy), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Ionization Energy": the graph and the text around it.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R17-B04 | Bonus | Which of the following elements has the highest first ionization [eye-on-ih-ZAY-shun] energy? W) Calcium X) Phosphorus Y) Oxygen Z) Aluminum | Y) Oxygen | The Periodic Table › Periodic Trends | Direct |
+| S16-R05-B16 | Bonus | Rank the following three elements in order of increasing first ionization energy: 1) Carbon; 2) Neon; 3) Sodium. | 3, 1, 2 | The Periodic Table › Periodic Trends | Direct |
+| S16-R06-B13 | Bonus | Scientists at Brookhaven National Laboratory are colliding fully-ionized gold atoms. Which of the following is true regarding ionization energies on the periodic table? W) They decrease from left to right X) They increase from top to bottom Y) They are greatest for alkali metals Z) They are greatest for noble gases | Z) They are greatest for noble gases | The Periodic Table › Periodic Trends | Direct |
+
+## 117. Ionic bonds
+
+- **Focus sentence:** An ionic bond is the pull between positive and negative ions, and it usually forms between a metal and a nonmetal.
+- **Lesson:** [Ionic Bonding](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/08%3A_Ionic_and_Metallic_Bonding/8.06%3A_Ionic_Bonding), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Ionic Bonds".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R06-TU21 | Toss-up | What type of chemical bond is found in table salt? | Ionic | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Direct |
+| S12-R03-TU10 | Toss-up | What type of bond is formed between sodium and chlorine in table salt? | Ionic | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Direct |
+| S13-R17-TU18 | Toss-up | Which of the following is an example of a compound with an ionic bond? W) Carbon tetrachloride [tetrah-KLOOR-ide] X) Phosphorous trichloride [try-KLOOR-ide] Y) Sodium sulfide Z) Methane | Y) Sodium sulfide | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Direct |
+| S11-R05-B11 | Bonus | Which of the following compounds contains an ionic bond? W) Magnesium bromide [BROH-mide] X) Dihydrogen Y) Fructose Z) Methane | W) Magnesium bromide | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Direct |
+
+## 118. Covalent bonds
+
+- **Focus sentence:** A covalent bond forms when two atoms, usually both nonmetals, share one or more pairs of electrons.
+- **Lesson:** [Covalent Bond](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/09%3A_Covalent_Bonding/9.02%3A_Covalent_Bond), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Sharing Electrons" and "Covalent Compounds and Diatomic Elements".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R09-TU20 | Toss-up | A C-H bond is an example of what type of bonding? W) Covalent [koh-VAY-lent] X) Ionic Y) Hydrogen Z) Metallic | W) Covalent | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Direct |
+| S12-R12-TU16 | Toss-up | Which of the following substances contains a covalent bond? W) Dichlorine X) Argon Y) Sodium chloride Z) Neon | W) Dichlorine | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Direct |
+| S12-R13-TU07 | Toss-up | According to valence bond theory, how many electrons are being shared between two atoms of fluorine in diatomic fluorine gas? | Two | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Direct |
+| S14-R16-B13 | Bonus | Identify all of the following diatomic species that contain covalent bonds: 1) Potassium chloride; 2) Molecular chlorine; 3) Sodium fluoride. | 2 | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Direct |
+
+## 119. Polar bonds
+
+- **Focus sentence:** The bigger the difference in electronegativity between two atoms, the more unevenly they share electrons and the more ionic the bond is.
+- **Lesson:** [Bond Polarity](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/09%3A_Covalent_Bonding/9.16%3A_Bond_Polarity), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Bond Polarity" and "Polar Covalent Bonds".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R09-TU01 | Toss-up | What bi-elemental compound has the most ionic character? | CsF (accept: cesium fluoride) | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | The biggest difference is between cesium and fluorine. |
+| S15-R04-B03 | Bonus | Which of the following diatomic bonds is most polar? W) Br - Br X) C-H Y) C-N Z) Cl-H | Z) Cl–H | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Direct |
+| S13-R12-B03 | Bonus | Identify all of the following three bonds in which the carbon atom will typically be the positive dipole: 1) C-H; 2) C-N; 3) C-O. | 2, 3 | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | The atom with the lower electronegativity is the positive end. |
+
+## 120. Lone pairs in Lewis diagrams
+
+- **Focus sentence:** A lone pair is two outer electrons that are not shared in a bond, and water has two lone pairs, both on the oxygen.
+- **Lesson:** [Lewis Electron Dot Structures](https://www.physicsclassroom.com/tutorial/chemical-bonding-and-molecular-shape/covalent-bonding/lewis-electron-dot-structures), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
+- **Where to look:** "Shared Pairs vs. Unshared Pairs", then "Practice #2: H2O".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R16-TU13 | Toss-up | How many lone pairs does a single molecule of water have? | Two | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Direct |
+| S12-R08-TU15 | Toss-up | How many lone pairs of electrons are present in the Lewis diagram of a water molecule? | 2 | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Direct |
+| S15-R09-TU06 | Toss-up | How many lone pairs are present in the Lewis dot structure of a single water molecule? | Two | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Direct |
+| S11-R14-B06 | Bonus | What is the term for a pair of non-bonding electrons in a molecule? | Lone pair (accept: non-bonding pair) | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Direct |
+| S12-R10-B10 | Bonus | How many lone pairs of electrons are present in the Lewis diagram of carbon dioxide? | 4 | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Draw carbon dioxide: each oxygen has two lone pairs. |
+
+## 121. Shapes of molecules (VSEPR)
+
+- **Focus sentence:** Bonds and lone pairs spread out around the central atom: three bonds lie flat, four make a tetrahedron and five make a trigonal bipyramid, while three bonds and a lone pair make a pyramid and two bonds and two lone pairs make a bent shape.
+- **Lesson:** [Advanced VSEPR](https://www.physicsclassroom.com/tutorial/chemical-bonding-and-molecular-shape/molecular-shape/advanced-vsepr), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
+- **Where to look:** The table in "Complete Summary of the Various Molecular Geometries". Then read about any shape you missed: trigonal planar, tetrahedral or trigonal bipyramidal. You can skip the octahedral section.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R12-TU21 | Toss-up | According to VSEPR theory, what is the molecular geometry of methane? | Tetrahedral | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Direct |
+| S11-R15-TU23 | Toss-up | What is the molecular geometry of phosphorus pentachloride [penta-KLOOR-ide]? | Trigonal bipyramid | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Direct |
+| S15-R05-TU10 | Toss-up | Which of the following molecules has a pyramidal [peer-uh-MIH-dul] geometry? W) Methane X) Water Y) Carbon dioxide Z) Ammonia | Z) Ammonia | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Direct |
+| S15-R04-B13 | Bonus | According to VSEPR [VESS-pur] theory, what is the molecular geometry of water? W) Bent X) Linear Y) Tetrahedral Z) Trigonal [TRIH-gunul] planar | W) Bent | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Direct |
+| S16-R03-B12 | Bonus | Which of the following molecules has a tetrahedral geometry? W) Methane X) Water Y) Carbon dioxide Z) Hydrogen sulfide | W) Methane | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Direct |
+| S13-R12-B22 | Bonus | According to VSEPR [VESS-pur] theory, what is the molecular geometry of a molecule of formaldehyde? | Trigonal planar | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | The double bond in formaldehyde counts as one group, so there are three groups. |
+
+## 122. Polar molecules
+
+- **Focus sentence:** A molecule is polar when its shape keeps the pulls of its bonds from canceling, so one end is slightly positive and the other slightly negative.
+- **Lesson:** [Polar Molecules](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/09%3A_Covalent_Bonding/9.17%3A_Polar_Molecules), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Polar Molecules", above all the picture that compares carbon dioxide with water.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R08-TU15 | Toss-up | What is the adjective for molecules that have a net dipole moment? | Polar | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Direct |
+| S12-R13-B07 | Bonus | Identify all of the following four molecules that are polar: 1) CH₄; 2) NH₃; 3) H₂O; 4) HF. | 2, 3, 4 | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Direct |
+| S13-R13-B23 | Bonus | Identify all of the following three molecules that are polar: 1) Ammonia; 2) Phosphine; 3) Methane. | 1, 2 | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Phosphine is a pyramid like ammonia, so its small pulls do not cancel; methane is even all around, so its pulls do. |
+| S14-R11-B02 | Bonus | Rank the following three molecules by increasing magnitude of their net dipole moment: 1) Carbon monoxide; 2) Carbon dioxide; 3) Hydrogen fluoride. | 2, 1, 3 | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Carbon dioxide cancels to zero; the other two are compared by how unequal the atoms are. |
+| S15-R07-B08 | Bonus | Identify all of the following three molecules that are considered polar: 1) Water; 2) Octane; 3) Methanol. | 1, 3 | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Octane has only carbon and hydrogen, so it is nonpolar. |
+| S12-R12-B22 | Bonus | Identify all of the following three terms that can be used to describe methanol: 1) Covalent; 2) Polar; 3) Ionic. | 1 and 2 | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Also tests that methanol is covalent. |
+
+## 123. Hydrogen bonds
+
+- **Focus sentence:** A hydrogen bond is a pull between molecules, from a hydrogen joined to nitrogen, oxygen or fluorine toward a lone pair on a nearby molecule, and it holds water molecules together.
+- **Lesson:** [Hydrogen Bonding](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/09%3A_Covalent_Bonding/9.19%3A_Hydrogen_Bonding), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Hydrogen Bonding", including the part on ice.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R07-TU09 | Toss-up | Water ice floats because its density is less than liquid water at the same temperature. Which of the following intermolecular forces best explains this effect? W) Covalent [koh-VAY-lent] bonding X) Ionic bonding Y) Hydrogen bonding Z) London forces | Y) Hydrogen bonding | Chemical Bonding and Molecular Structure › Intermolecular Forces | Direct |
+| S13-R02-TU22 | Toss-up | Water has a high specific heat capacity due in part to its strong intermolecular interactions known as what? | Hydrogen bonds (accept: H bonds) | Chemical Bonding and Molecular Structure › Intermolecular Forces | The lesson does not mention heat capacity; the strong pull is why water is hard to heat. |
+| S12-R10-TU14 | Toss-up | For water, rank the following three phases of matter in terms of increasing distance between individual particles: 1) Gas; 2) Liquid; 3) Solid. | 2, 3, 1 | Matter and Its Properties › States of Matter and Phase Changes | Hydrogen bonds hold ice in an open pattern with gaps, so its molecules are farther apart than in liquid water. |
+| S14-R10-B17 | Bonus | Researchers at Lawrence Livermore National Lab recently studied a new phase of water ice in the lab. What type of bond is responsible for holding together adjacent water molecules in normal water ice? W) Hydrogen bond X) Covalent bond Y) Ionic bond Z) Metallic bond | W) Hydrogen bond | Chemical Bonding and Molecular Structure › Intermolecular Forces | Direct |
+| S14-R13-B09 | Bonus | Identify all of the following three substances that can form hydrogen bonds: 1) Ammonia; 2) Argon; 3) Hydrogen bromide. | 1 | Chemical Bonding and Molecular Structure › Intermolecular Forces | Direct |
+
+## 124. Counting atoms in a formula
+
+- **Focus sentence:** A small number after a symbol counts that atom, no small number means one, and a number in front multiplies the whole formula.
+- **Lesson:** [2.4 Chemical Formulas](https://openstax.org/books/chemistry-2e/pages/2-4-chemical-formulas), OpenStax Chemistry 2e. Level: first-year college; only the named part is needed. Type: textbook section.
+- **Where to look:** The paragraph that compares H₂ and 2H, with Figure 2.18.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R16-TU02 | Toss-up | How many moles of hydrogen atoms does one mole of ammonium bicarbonate contain? | 5 | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Ammonium bicarbonate is NH₄HCO₃, so count both places with hydrogen. |
+| S11-R17-TU21 | Toss-up | What is the mole percent of magnesium ions in 10 grams of magnesium oxide? | 50 | Formulas, Nomenclature and the Mole › The Mole and Stoichiometry | MgO has one magnesium ion for each oxide ion, so half of the ions, whatever the mass. |
+| S11-R03-B19 | Bonus | How many atoms of magnesium are present in two molecules of the compound Mg₃N₂? W) 2 X) 3 Y) 6 Z) 8 | Y) 6 | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Mg₃N₂ has 3 magnesium atoms, and there are two of the whole formula. |
+
+## 125. Writing formulas for ionic compounds
+
+- **Focus sentence:** Use the smallest number of each ion that makes the charges add up to zero, with parentheses around a group such as OH⁻ when there is more than one of it.
+- **Lesson:** [Formulas for Binary Ionic Compounds](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/07%3A_Chemical_Nomenclature/7.08%3A_Formulas_for_Binary_Ionic_Compounds), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Writing Formulas for Binary Ionic Compounds".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R02-TU16 | Toss-up | Researchers at Princeton Plasma Physics Lab are using lithium oxide as a coating inside a tokamak to reduce plasma instabilities. What is the chemical formula of lithium oxide? | Li₂O | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Direct |
+| S12-R14-TU17 | Toss-up | What is the chemical formula for ferric oxide? | Fe₂O₃ | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Ferric means iron with a 3+ charge. |
+| S16-R03-B06 | Bonus | What is the empirical formula of the compound formed by aluminum and chlorine? | AlCl₃ | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Direct |
+| S13-R17-B04 | Bonus | What is the chemical formula for copper(I) [copper-one] oxide? | Cu₂O | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | The (I) means copper with a 1+ charge. |
+| S14-R10-B04 | Bonus | Researchers at Pacific Northwest National Lab are studying the chemistry of aluminum production, including the dissolution of aluminum hydroxide. What is the chemical formula for neutral aluminum hydroxide? | Al(OH)₃ | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Hydroxide is a group, OH⁻, so it needs parentheses. |
+| S16-R01-B02 | Bonus | Barium will form an ionic compound in a one-to-one ratio with which of the following elements? W) Titanium X) Arsenic Y) Sulfur Z) Iodine | Y) Sulfur | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Barium is 2+, so its partner must be 2−. |
+
+## 126. Naming compounds
+
+- **Focus sentence:** Name the positive ion first and the negative ion second in an ionic compound, and use prefixes such as di-, tri- and tetra- to count atoms in a compound of two nonmetals.
+- **Lesson:** [2.7 Chemical Nomenclature](https://openstax.org/books/chemistry-2e/pages/2-7-chemical-nomenclature), OpenStax Chemistry 2e. Level: first-year college; only the named part is needed. Type: textbook section.
+- **Where to look:** The first paragraph of "Ionic Compounds" with Tables 2.6 and 2.7, then the prefixes in Table 2.10 and the examples in Table 2.11. Stop before "Binary Acids".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R02-TU05 | Toss-up | How are ionically-bonded compounds generally named? W) After the scientist who first created the compound X) They end in "onium" Y) By using the name of the positive ion followed by the name of the negative ion Z) By using the name and Roman numeral associated with the metal involved | Y) By using the name of the positive ion followed by the name of the negative ion | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Direct |
+| S11-R14-TU11 | Toss-up | What is the IUPAC name of N₂O? | Dinitrogen monoxide | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Direct |
+| S12-R05-TU19 | Toss-up | What is the molecular formula of carbon tetrachloride? | CCl₄ | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Direct |
+| S12-R01-B09 | Bonus | What is the IUPAC name of AgNO₃? | Silver nitrate (accept: silver(I) nitrate) | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | NO₃⁻ is a group with its own name, nitrate. |
+| S11-R13-B02 | Bonus | Give the name of the compound formed by combining oxygen with the iron +2 ion. | Ferrous oxide | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Ferrous is the old name for iron(II). |
+
+## 127. Oxidation numbers
+
+- **Focus sentence:** Oxygen is usually −2 and hydrogen is usually +1, or −1 when joined to a metal, and all the oxidation numbers add up to the total charge, which is zero for a compound.
+- **Lesson:** [Assigning Oxidation Numbers](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/22%3A_Oxidation-Reduction_Reactions/22.06%3A_Assigning_Oxidation_Numbers), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** The list of rules and the two examples in "Assigning Oxidation Numbers".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R07-TU15 | Toss-up | Scientists at Oak Ridge National Lab are fabricating silicon chips doped with vanadium [vah-NAY-dee-um] dioxide. What is the formal oxidation state of vanadium in vanadium dioxide? | +4 (accept: 4) | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Direct |
+| S14-R13-TU07 | Toss-up | Scientists at Pacific Northwest National Lab are studying the processes by which iron rust forms. In rust, what is the formal oxidation state of the iron atoms? | +3 (accept: 3) | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Rust is mostly Fe₂O₃ with water. |
+| S14-R10-TU17 | Toss-up | Scientists at the National Renewable Energy Lab collaborated with counterparts at Lawrence Berkeley National Lab to map electronic relationships between ternary metal nitrides [NYE-trides], such as the compound zinc antimony [AN-tih-moh-nee] nitride. In most of these compounds, what is the oxidation state of the nitrogen atom? | −3 | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Nitrogen joined to metals is the nitride ion, 3−. |
+| S11-R16-B13 | Bonus | What is the oxidation number of sulfur in the sulfate ion, SO₄²⁻? | +6 (must say the +) | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Direct |
+| S12-R07-B20 | Bonus | Alkali metals like sodium give up electrons when forming ionic bonds. In these ionic compounds, what is their typical oxidation number? W) Negative 1 X) Zero Y) Positive 1 Z) Positive 2 | Y) Positive 1 | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Direct |
+| S13-R12-B12 | Bonus | Scientists at Idaho National Lab are developing uranium silicide fuel pellets for next-generation nuclear reactors to replace current uranium dioxide fuel pellets. What is the oxidation state of uranium metal in uranium dioxide? | +4 (accept: 4) | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Direct |
+| S16-R09-B13 | Bonus | What is the oxidation state of chromium in K₂Cr₂O₇? | +6 (accept: 6, 6+) | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Direct |
+| S13-R03-B03 | Bonus | What is the oxidation state of hydrogen atoms in ammonia? | +1 (accept: 1) | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Direct |
+| S16-R08-B14 | Bonus | In which of the following compounds does hydrogen have an oxidation state that is NOT +1? W) NH₃ X) CH₃COOH Y) HF Z) NaH | Z) NaH | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | This is the exception: hydrogen joined to a metal is −1. |
+| S12-R09-B11 | Bonus | What is the oxidation number of iron in ferric oxide? | 3 (accept: +3) | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Ferric oxide is Fe₂O₃. |
+| S13-R04-B12 | Bonus | Scientists at Idaho National Lab have developed a new method to refine biodiesel. The solvent in this method is composed of a high-pressure phase of what molecule in which carbon is in its +4 oxidation state? | Carbon dioxide (accept: CO₂) | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Work backward from +4 to CO₂. |
+| S11-R17-B21 | Bonus | During the complete combustion of methane, the oxidation number of the carbon changes from -4 to what? | 4 | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | The carbon ends up in carbon dioxide. |
+| S16-R04-B17 | Bonus | Scientists at Pacific Northwest National Lab are utilizing nanoparticles with a magnetite core that could be used to extract valuable elements from wastewater. Given that the iron in magnetite has an average oxidation state of +2 and 2/3, what is the empirical formula of magnetite? | Fe₃O₄ | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Four oxygens are −8, which three irons must balance. |
+
+## 128. Empirical formulas
+
+- **Focus sentence:** The empirical formula shows the smallest whole-number ratio of the atoms in a compound.
+- **Lesson:** [Empirical Formula](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/07%3A_Chemical_Nomenclature/7.02%3A_Empirical_Formula), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Empirical Formula". It uses glucose as the example.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R04-TU13 | Toss-up | Given that the chemical formula of glucose is C₆H₁₂O₆, what is its empirical formula? | CH₂O | Formulas, Nomenclature and the Mole › The Mole and Stoichiometry | Direct |
+| S11-R14-B11 | Bonus | What is the empirical formula of glucose? | CH₂O | Formulas, Nomenclature and the Mole › The Mole and Stoichiometry | Direct |
+| S14-R03-B23 | Bonus | What is the empirical [em-PEER-ih-kul] formula for hydrogen peroxide? | HO (accept: OH) | Formulas, Nomenclature and the Mole › The Mole and Stoichiometry | Hydrogen peroxide is H₂O₂. |
+| S12-R11-B04 | Bonus | Scientists at Pacific Northwest National Lab are studying a new generation of catalysts that accelerate the polymerization [pawl-ih-mer-eh-ZAY-shun] of ethylene [ETH-il-een] to form plastic water bottles, windshield glass, and other modern polymers. What is the empirical formula of the polymer product polyethylene? | CH₂ | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Polyethylene is made from ethylene, C₂H₄. |
+
+## 129. Molar mass
+
+- **Focus sentence:** Molar mass is the grams in one mole, found by adding the atomic masses in the formula, and moles times molar mass gives grams.
+- **Lesson:** [Molar Mass](https://www.physicsclassroom.com/tutorial/mole/quantitative-analysis-of-compounds/molar-mass), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
+- **Where to look:** "Molar Mass Concept" and "How to Calculate the Molar Mass of Compounds".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R15-TU09 | Toss-up | To the nearest gram, what is the mass of one mole of helium atoms? | 4 | Formulas, Nomenclature and the Mole › The Mole and Stoichiometry | Direct |
+| S12-R06-B17 | Bonus | Rank the following four molecules in increasing order of molecular weight: 1) Carbon dioxide; 2) Carbon monoxide; 3) Water; 4) Hydrogen peroxide. | 3, 2, 4, 1 | Formulas, Nomenclature and the Mole › The Mole and Stoichiometry | Direct |
+| S12-R14-B02 | Bonus | To the nearest gram, what is the mass of two moles of carbon dioxide? | 88 | Formulas, Nomenclature and the Mole › The Mole and Stoichiometry | Direct |
+| S14-R10-B01 | Bonus | To the nearest gram, what is the mass of two moles of nitrogen atoms? | 28 | Formulas, Nomenclature and the Mole › The Mole and Stoichiometry | Direct |
+| S16-R01-B08 | Bonus | To the nearest gram, what is the mass of one-half mole of sodium chloride? | 29 | Formulas, Nomenclature and the Mole › The Mole and Stoichiometry | Direct |
+| S13-R11-B16 | Bonus | Rank the following three substances in terms of increasing total mass: 1) Twelve moles of hydrogen atoms; 2) One mole of iron atoms; 3) Three moles of carbon atoms. | 1, 3, 2 | Formulas, Nomenclature and the Mole › The Mole and Stoichiometry | Direct |
+| S15-R08-B07 | Bonus | The maximum amount of elemental barium allowed in drinking water by the EPA is 2 milligrams per liter. Barium has an atomic mass of 140 grams per mole. In millimoles and to two significant figures, what is the maximum amount of barium allowed in one liter of drinking water? | 0.014 | Formulas, Nomenclature and the Mole › The Mole and Stoichiometry | Divide grams by molar mass, and keep milli with milli. The question rounds barium to 140 grams per mole. |
+| S13-R01-B06 | Bonus | To one significant figure, what is the mass percent of hydrogen in water? | 10 | Formulas, Nomenclature and the Mole › The Mole and Stoichiometry | Divide the mass of the hydrogen by the mass of the whole molecule. |
+
+## 130. Mole ratios from an equation
+
+- **Focus sentence:** The numbers in front of the formulas in a balanced equation give the ratio of particles, or of moles, used and made.
+- **Lesson:** [Mole Ratios](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/12%3A_Stoichiometry/12.02%3A_Mole_Ratios), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Mole Ratios" and the example.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R03-TU19 | Toss-up | How many moles of hydrogen gas may be obtained from one mole of water? | 1 | Formulas, Nomenclature and the Mole › The Mole and Stoichiometry | Direct |
+| S12-R08-B12 | Bonus | How many molecules of hydrogen gas are generated when 2 molecules of water are decomposed to form hydrogen gas and oxygen gas? | 2 | Formulas, Nomenclature and the Mole › The Mole and Stoichiometry | Direct |
+| S12-R14-B17 | Bonus | How many moles of oxygen gas are required to completely combust a mole of ethane? | 3.5 (accept: 7/2, 3½) | Formulas, Nomenclature and the Mole › The Mole and Stoichiometry | Write and balance the equation first. |
+| S14-R13-B17 | Bonus | Consider the reaction of Fe₃O₄ with carbon monoxide to yield solid iron and carbon dioxide. For each mole of Fe₃O₄ that is consumed, how many moles of carbon dioxide are formed? | Four | Formulas, Nomenclature and the Mole › The Mole and Stoichiometry | Write and balance the equation first. |
+| S15-R01-B06 | Bonus | In the combustion of ethane, how many water molecules are produced for every oxygen molecule used? | 6/7 | Formulas, Nomenclature and the Mole › The Mole and Stoichiometry | Write and balance the equation first. |
+| S15-R05-B05 | Bonus | Consider the reaction of 3 moles of phosphoric acid with 2 moles of sodium hydroxide. To the nearest gram, how much water will be produced by this reaction? | 36 | Formulas, Nomenclature and the Mole › The Mole and Stoichiometry | The sodium hydroxide runs out first; then change moles of water to grams. |
+
+## 131. Reactants and products
+
+- **Focus sentence:** Reactants are what you start with, on the left of the arrow, and products are what is made, on the right.
+- **Lesson:** [Reactants and Products](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.17%3A_Reactants_and_Products), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Chemical Equation".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R05-TU11 | Toss-up | What is the general term for the substances that are used up in a chemical reaction? | Reactants | Chemical Reactions › Equations and Reaction Types | Direct |
+| S13-R06-TU03 | Toss-up | What is the term for the substances that are mixed together at the beginning of a chemical reaction and are consumed? | Reactants | Chemical Reactions › Equations and Reaction Types | Direct |
+| S13-R16-B02 | Bonus | Which of the following chemical formulas best describes the following statement: "Methanol is converted to formaldehyde by reaction with oxygen?" W) NH₂Cl liquid yields NH₂Cl aqueous X) C₁₆H₃₀O₂ plus H₂ yields C₁₆H₃₂O₂ Y) CH₄O plus O₂ yields CH₂O plus H₂O Z) CaO plus H₂O yields Ca(OH)₂ | Y) CH₄O plus O₂ yields CH₂O plus H₂O | Chemical Reactions › Equations and Reaction Types | Match the names to formulas: methanol is CH₄O and formaldehyde is CH₂O. |
+
+## 132. Balancing equations
+
+- **Focus sentence:** Put the smallest whole numbers in front of the formulas that give both sides the same number of each kind of atom, and never change the small numbers inside a formula.
+- **Lesson:** [Balancing Equations](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/11%3A_Chemical_Reactions/11.03%3A_Balancing_Equations), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Balancing Chemical Equations" and the example.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R17-TU17 | Toss-up | Consider the reaction of solid silver with hydrogen sulfide gas to form silver sulfide and hydrogen gas. In the balanced form of this equation, what is the sum of the coefficients? | 5 | Chemical Reactions › Equations and Reaction Types | Silver sulfide is Ag₂S. |
+| S12-R16-B16 | Bonus | Nitrogen dioxide gas reacts with fluorine gas to form nitryl fluoride, FNO₂. What is the sum of the coefficients of this balanced chemical reaction? | Five | Chemical Reactions › Equations and Reaction Types | Direct |
+| S13-R05-B01 | Bonus | Consider the reaction of nitrogen gas with hydrogen gas to form ammonia. In the balanced form of this chemical equation, what is the sum of the coefficients? | 6 | Chemical Reactions › Equations and Reaction Types | Direct |
+| S13-R01-B12 | Bonus | In the balanced equation for the complete combustion of methane, what is the coefficient in front of methane? | 1 | Chemical Reactions › Equations and Reaction Types | Methane is CH₄; burning uses oxygen and makes carbon dioxide and water. |
+| S13-R09-B22 | Bonus | In the balanced equation for the reaction of oxygen and iron to produce ferric oxide, what is the coefficient of the iron? | 4 | Chemical Reactions › Equations and Reaction Types | Ferric oxide is Fe₂O₃. |
+
+## 133. Oxidation and reduction
+
+- **Focus sentence:** Oxidation is losing electrons and reduction is gaining electrons, and a reducing agent gives electrons away.
+- **Lesson:** [Oxidation and Reduction](https://www.physicsclassroom.com/tutorial/electrochemistry/redox-reactions/oxidation-and-reduction), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
+- **Where to look:** "LEO the Lion says GER" and "Oxidizing and Reducing Agents".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R07-TU15 | Toss-up | What is the term for the aspect of a redox reaction that results in a net loss of electrons? | Oxidation | Chemical Reactions › Oxidation-Reduction and Electrochemistry | Direct |
+| S16-R06-TU11 | Toss-up | What is the term for a chemical half-reaction that results in a gain of electrons? | Reduction | Chemical Reactions › Oxidation-Reduction and Electrochemistry | Direct |
+| S13-R05-TU15 | Toss-up | A chemist dips a penny into a hot solution composed of zinc and sodium hydroxide, which causes the penny to turn a silvery color. What aspect of a redox reaction did the zinc undergo when the penny was dipped into the solution? | Reduction | Chemical Reactions › Oxidation-Reduction and Electrochemistry | Zinc in the solution becomes zinc metal on the penny. |
+| S13-R12-B09 | Bonus | Ames National Lab researchers are studying alane, or aluminum hydride. This substance is generally used in synthetic chemistry labs to perform what chemical role? W) Reducing agent X) Oxidizing agent Y) Combustion catalyst Z) Heterogeneous [hetero-JEE-nee-us] catalyst | W) Reducing agent | Chemical Reactions › Oxidation-Reduction and Electrochemistry | The hydrogen in aluminum hydride gives electrons away. |
+
+## 134. Which reactions are redox reactions
+
+- **Focus sentence:** In a redox reaction oxidation numbers change because electrons move, as in burning and single replacement, but not in double replacement or when an acid neutralizes a base.
+- **Lesson:** [Identifying Reaction Types](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/22%3A_Oxidation-Reduction_Reactions/22.08%3A_Identifying_Reaction_Types), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** The whole page is short. The summary lists which types are redox.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R12-TU17 | Toss-up | Silver nitrate reacts with copper metal to form copper nitrate and silver metal. What type of reaction is this? W) Combustion X) Double displacement Y) Redox [REE-dox] Z) Neutralization | Y) Redox | Chemical Reactions › Oxidation-Reduction and Electrochemistry | Direct |
+| S12-R17-TU18 | Toss-up | The removal of silver tarnish by placing it in a bowl containing aluminum foil and a base is an example of which of the following types of reaction? W) Double replacement X) Decomposition Y) Redox Z) Synthesis | Y) Redox | Chemical Reactions › Oxidation-Reduction and Electrochemistry | Silver sulfide turns back into silver metal. |
+| S13-R14-B02 | Bonus | Identify all of the following three reactions that are redox reactions: 1) Acid-base neutralization; 2) Combustion; 3) Ionic precipitation. | 2 | Chemical Reactions › Oxidation-Reduction and Electrochemistry | Direct |
+| S12-R01-B20 | Bonus | Scientists at Brookhaven National Lab are studying catalysts for the conversion of carbon dioxide to methanol. What general type of reaction is this? W) Synthesis X) Redox Y) Single replacement Z) Decomposition | X) Redox | Chemical Reactions › Oxidation-Reduction and Electrochemistry | Carbon gains hydrogen and loses oxygen, so it is reduced. |
+
+## 135. Cathode, anode and electroplating
+
+- **Focus sentence:** Oxidation happens at the anode and reduction at the cathode, so in electroplating the object is the cathode, where metal ions gain electrons and coat it.
+- **Lesson:** [Electrolysis and Its Applications](https://www.physicsclassroom.com/tutorial/electrochemistry/electrolytic-cells/electrolysis-and-its-applications), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
+- **Where to look:** "Galvanic vs. Electrolytic Cells", "Electrolytic Refining of Impure Metals" and "Electroplating".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R05-TU10 | Toss-up | In a galvanic cell, what is the term for the electrode at which reduction occurs? | Cathode | Chemical Reactions › Oxidation-Reduction and Electrochemistry | Direct |
+| S13-R11-B10 | Bonus | Scientists at Idaho National Lab have developed a new method to recycle rare metals present in electronics. Their method involves using an electric current to reduce the precious metals and reform them at the cathode. What is this general process of metal refining called? | Electrolysis | Chemical Reactions › Oxidation-Reduction and Electrochemistry | Direct |
+| S13-R11-B20 | Bonus | A student is performing an electroplating experiment in which he places two nickel electrodes in a solution of copper sulfate and connects the electrodes to a battery. He notes that the electroplating only occurs on one of the electrodes, while the other electrode remains pure nickel. Which of the following would cause the other electrode to participate in the plating instead? W) Changing the nickel to a metal with a higher reduction potential X) Changing the nickel to a metal with a lower reduction potential Y) Waiting until the entirety of the first electrode has been plated Z) Switching the terminals of the battery to which the electrodes are connected | Z) Switching the terminals of the battery to which the electrodes are connected | Chemical Reactions › Oxidation-Reduction and Electrochemistry | Switching the battery terminals switches which electrode is the cathode. |
+
+## 136. The activity series of metals
+
+- **Focus sentence:** Metals higher in the activity series lose electrons more easily, those above hydrogen push hydrogen gas out of acids such as hydrochloric acid, and mercury, platinum and gold are near the bottom.
+- **Lesson:** [Activity Series](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/11%3A_Chemical_Reactions/11.08%3A_Activity_Series), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** The table in "The Activity Series".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R10-TU19 | Toss-up | A piece of zinc is in a beaker of water. As you add hydrochloric acid to the beaker you see small gas bubbles forming around the zinc. What is this gas? W) Chlorine gas X) Water vapor Y) Hydrogen gas Z) Oxygen gas | Y) Hydrogen gas | Chemical Reactions › Equations and Reaction Types | Direct |
+| S15-R10-B10 | Bonus | Rank the following three metals in order of most spontaneous to least spontaneous of oxidization of the metal: 1) Calcium; 2) Mercury; 3) Zinc. | 1, 3, 2 | Chemical Reactions › Oxidation-Reduction and Electrochemistry | Direct |
+| S16-R05-B18 | Bonus | Scientists at Brookhaven National Lab are researching metallic catalysts that accelerate the water-gas shift reaction. What nickel-group metal, which has the lowest reactivity on the reactivity series, is the catalyst they are studying? | Platinum | The Periodic Table › Groups, Families and Element Identity | Nickel, palladium and platinum share a column of the periodic table. |
+
+## 137. Activation energy
+
+- **Focus sentence:** Activation energy is the least energy needed to start a reaction, like a hill to climb, and at the same temperature a higher hill usually means a slower reaction.
+- **Lesson:** [The Collision Model of Reactions](https://www.physicsclassroom.com/tutorial/kinetics-and-equilibrium/kinetics-of-reactions/collision-model-of-reactions), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
+- **Where to look:** "An Effective Collision Requires Sufficient Energy".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R10-TU23 | Toss-up | The rate of a chemical reaction is related to the minimum energy required to get the reaction going. What is the term for this energy? | Activation energy | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | Direct |
+| S13-R17-TU04 | Toss-up | What is the term for the energetic barrier a reaction must overcome in order to get started? | Activation energy | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | Direct |
+| S14-R14-TU15 | Toss-up | What is the term for the energy required to start a chemical reaction and form the transition state? | Activation energy | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | Direct |
+| S12-R16-TU08 | Toss-up | DOE researchers have been studying metastable materials, such as diamond. These materials are not thermodynamically stable but take a long time to be converted to more stable forms. Which of the following best explains why? W) The products have higher delta G values X) The products have lower delta G values Y) The activation energy for conversion is very high Z) The activation energy for conversion is very low | Y) The activation energy for conversion is very high | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | Direct |
+| S13-R15-TU13 | Toss-up | When plotting the energy of the components of a slow reaction, such as the conversion of diamond into graphite, versus the reaction progress, which of the following best represents the shape of the curve? W) Linearly upward X) Linearly downward Y) A trough in the middle Z) A peak in the middle | Z) A peak in the middle | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | Direct |
+
+## 138. Catalysts
+
+- **Focus sentence:** A catalyst speeds up a reaction by lowering the activation energy, and it is not used up.
+- **Lesson:** [DOE Explains...Catalysts](https://www.energy.gov/science/doe-explainscatalysts), U.S. Department of Energy. Level: general readers. Type: short web page.
+- **Where to look:** The first two paragraphs.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R08-TU07 | Toss-up | Researchers at Argonne National Lab are employing iridium as an additive to the water-splitting reaction that results in a faster rate of reaction. What role is iridium playing in this reaction? | Catalyst | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | Direct |
+| S14-R17-TU09 | Toss-up | Scientists at SLAC [slack] National Accelerator Lab are studying substances that accelerate chemical reactions without being consumed. What is the term for such substances? | Catalysts | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | Direct |
+| S13-R16-TU12 | Toss-up | Computational scientists at Oak Ridge National Lab are studying transition states in chemical reactions. What class of substances are thought to exert their main effect by binding and stabilizing transition states of chemical reactions? | Catalysts (accept: enzymes) | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | The transition state is the top of the energy hill. |
+| S15-R03-B14 | Bonus | What is the term for a substance that speeds up a chemical reaction without being consumed? | Catalyst | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | Direct |
+
+## 139. What changes the speed of a reaction
+
+- **Focus sentence:** A reaction usually goes faster with higher temperature, higher concentration, more surface area or a catalyst.
+- **Lesson:** [Factors Affecting Reaction Rates](https://www.physicsclassroom.com/tutorial/kinetics-and-equilibrium/kinetics-of-reactions/factors-affecting-reaction-rates), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
+- **Where to look:** The four sections named "Affects Reaction Rates".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R08-B20 | Bonus | Identify all of the following three actions that can increase the rate of a reaction: 1) Increasing the temperature; 2) Decreasing the concentration of reactants; 3) Increasing the surface area of the reactants. | 1 and 3 | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | Direct |
+| S16-R07-B01 | Bonus | Identify all of the following three factors that can affect the rate of a chemical reaction: 1) Changing the temperature; 2) Changing the concentration of the reactants; 3) Adding a catalyst. | All | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | Direct |
+| S12-R03-B07 | Bonus | Researchers at SLAC [slack] are developing zeolite catalysts for methanol production. Which of the following statements best explains why zeolites are such effective catalysts? W) They are very electron-poor X) They are made from nonmetals Y) They have a lot of pores Z) They are very dense | Y) They have a lot of pores | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | Many pores mean a large surface area. |
+| S12-R15-B10 | Bonus | Researchers at Ames National Lab discovered a zinc-platinum catalytic particle that achieves what desirable pairing of physical properties? W) Low surface area, low volume X) High surface area, low volume Y) Low surface area, high volume Z) High surface area, high volume | X) High surface area, low volume | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | High surface area gives more room to react, and low volume uses less metal. |
+
+## 140. Exothermic and endothermic
+
+- **Focus sentence:** Exothermic changes give off heat to the surroundings, and endothermic changes take heat in.
+- **Lesson:** [Exothermic and Endothermic Processes](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/17%3A_Thermochemistry/17.03%3A_Exothermic_and_Endothermic_Processes), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Exothermic and Endothermic Processes" and Figure 1.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R08-TU16 | Toss-up | A reaction where the system absorbs energy is known as which of the following? W) Exothermic X) Endothermic Y) Nuclear Z) Thermodynamic | X) Endothermic | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | Direct |
+| S12-R06-TU14 | Toss-up | What is the adjective for the class of reactions that release thermal energy into their surroundings? | Exothermic | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | Direct |
+| S14-R03-TU03 | Toss-up | What is the general term for a reaction that releases heat? | Exothermic | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | Direct |
+| S16-R05-TU04 | Toss-up | What is the adjective for a reaction that results in an energy transfer from the surroundings to the system? | Endothermic | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | Direct |
+
+## 141. Specific heat
+
+- **Focus sentence:** Specific heat is the energy needed to warm 1 gram by 1 °C, so energy equals mass times specific heat times temperature change, and for liquid water it is about 4.18 joules, or 1 calorie.
+- **Lesson:** [5.1 Energy Basics](https://openstax.org/books/chemistry-2e/pages/5-1-energy-basics), OpenStax Chemistry 2e. Level: first-year college; only the named part is needed. Type: textbook section.
+- **Where to look:** Table 5.1, to compare copper, ice and liquid water, then Example 5.1, "Measuring Heat".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R04-B13 | Bonus | Rank the following three objects in increasing order of specific heat: 1) 5 milliliters of liquid water; 2) 30 grams of water ice; 3) A kilogram of copper. | 3, 2, 1 | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | Direct |
+| S13-R14-B07 | Bonus | To the nearest kilojoule, how much energy is required to heat 75 milliliters of water from 25 degrees Celsius to 40 degrees Celsius? | 5 | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | 75 milliliters of water is 75 grams. |
+| S15-R06-B09 | Bonus | When making coffee, Rishi heats up 500 grams of water from 25 degrees Celsius to 90 degrees Celsius. In kilocalories, how much energy does this take? | 32.5 (accept: 65/2, 32 1/2) | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | Use 1 calorie for each gram and degree; 1,000 calories are 1 kilocalorie. |
+
+## 142. Enthalpy and Hess's law
+
+- **Focus sentence:** Enthalpy, often called heat content, depends only on the state of a system and not on the path, so by Hess's law the enthalpy changes of the steps add up to the total.
+- **Lesson:** [5.3 Enthalpy](https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy), OpenStax Chemistry 2e. Level: first-year college; only the named part is needed. Type: textbook section.
+- **Where to look:** The paragraphs on a state function and on enthalpy (H), then the first two paragraphs of "Hess's Law". Skip the calculations.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R06-TU05 | Toss-up | What is the term for the heat content of a system? W) Entropy X) Enthalpy Y) Lattice energy Z) Bond dissociation energy | X) Enthalpy | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | The lesson explains enthalpy but does not use the older name, heat content; the focus sentence does. |
+| S16-R07-B07 | Bonus | Born-Haber cycles are an application of what law that states that a series of reactions can be combined to determine the enthalpy change of a reaction in question? | Hess's law | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | Direct |
+| S11-R14-B17 | Bonus | Identify all of the following three statements that are true of enthalpy [EN-thul-pee]: 1) Enthalpy is a state function; 2) Enthalpy is defined by the 2nd law of thermodynamics; 3) Enthalpy always increases. | 1 | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | The 2nd law is about entropy, not enthalpy. |
+
+## 143. Density
+
+- **Focus sentence:** Density is mass divided by volume, so more mass in the same space means more density.
+- **Lesson:** [Density](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/03%3A_Measurements/3.11%3A_Density), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Density" and the table of densities.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R02-TU06 | Toss-up | What physical property of a substance measures the amount of mass per unit volume? | Density | Matter and Its Properties › Physical and Chemical Properties and Changes | Direct |
+| S15-R04-TU03 | Toss-up | A substance is sampled multiple times for some measurements. The mass is recorded on the y-axis and volume on the x-axis. What physical property of that substance will equal to the slope? | Density | Matter and Its Properties › Physical and Chemical Properties and Changes | On a graph of mass against volume, the slope is mass divided by volume. |
+| S16-R01-TU02 | Toss-up | Consider a graph with the mass of a sample on the y-axis and the sample volume on the x-axis. Which of the following substances would have the steepest slope on this graph? W) Snow X) Ice Y) Rain Z) Steam | Y) Rain | Matter and Its Properties › Physical and Chemical Properties and Changes | The steepest slope is the densest; ice, snow and steam are all less dense than liquid water. |
+| S12-R04-B03 | Bonus | A solid composed of an unknown material has a mass of 10 grams and a volume of 4.6 centimeters cubed. To two significant figures and in grams per centimeters cubed, what is the density of this solid? | 2.2 | Matter and Its Properties › Physical and Chemical Properties and Changes | Direct |
+| S14-R15-B08 | Bonus | Identify all of the following three changes that would increase the density of a sample, given that all else is held equal: 1) Increasing its mass; 2) Increasing its volume; 3) Decreasing its volume. | 1, 3 | Matter and Its Properties › Physical and Chemical Properties and Changes | Direct |
+| S13-R06-B07 | Bonus | An aspiring science student has a quantity of an unknown liquid in an unmarked, irregularly-shaped container. If a hydrometer [high-DRAW-meh-tur] reads 1.0 after being placed in the liquid, what other physical property of the liquid could be used to obtain the volume of liquid in the container? W) Temperature X) Mass Y) Color Z) Boiling point | X) Mass | Matter and Its Properties › Physical and Chemical Properties and Changes | The hydrometer gives the density, so mass gives the volume. |
+
+## 144. Extensive and intensive properties
+
+- **Focus sentence:** Extensive properties, such as mass and volume, depend on how much you have, and intensive ones, such as density and boiling point, do not.
+- **Lesson:** [Extensive and Intensive Properties](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.04%3A_Extensive_and_Intensive_Properties), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Extensive Properties" and "Intensive Properties".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R02-TU20 | Toss-up | For two samples of mercury, one with a mass of 10 grams and the other with a mass of 20 grams, which of the following would NOT be the same? W) Boiling point X) Density Y) Melting point Z) Volume | Z) Volume | Matter and Its Properties › Physical and Chemical Properties and Changes | Direct |
+| S14-R09-TU21 | Toss-up | Identify all of the following three properties of a substance that are size-independent: 1) State of matter; 2) Volume; 3) Density. | 1, 3 | Matter and Its Properties › Physical and Chemical Properties and Changes | Direct |
+| S15-R01-B01 | Bonus | Identify all of the following three properties of matter that are extensive: 1) Mass; 2) Volume; 3) Density. | 1, 2 | Matter and Its Properties › Physical and Chemical Properties and Changes | Direct |
+
+## 145. Physical and chemical changes
+
+- **Focus sentence:** A chemical change makes a new substance, as in burning or rusting, and a physical change, such as boiling or cutting, does not.
+- **Lesson:** [Chemical and Physical Changes](https://www.physicsclassroom.com/tutorial/matter/properties-of-matter/physical-chemical-changes), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
+- **Where to look:** "Explanation and Examples of Physical Changes" and "Explanation and Examples of Chemical Changes".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R04-TU13 | Toss-up | Which of the following is an example of a chemical change? W) Cutting a piece of paper X) Boiling water Y) Dissolving table salt in water Z) Burning toast | Z) Burning toast | Matter and Its Properties › Physical and Chemical Properties and Changes | Direct |
+| S13-R08-TU01 | Toss-up | Which of the following is NOT an example of a physical change? W) Water vapor condensing X) Magnetizing an iron nail Y) Filing a piece of iron Z) Iron rusting | Z) Iron rusting | Matter and Its Properties › Physical and Chemical Properties and Changes | Direct |
+| S14-R05-TU13 | Toss-up | What is the general term for a process that results in a chemical change? | Chemical reaction | Matter and Its Properties › Physical and Chemical Properties and Changes | Direct |
+| S11-R06-B11 | Bonus | Identify all of the following three actions that can cause a physical change: 1) Boiling water; 2) Frying an egg; 3) Cutting a banana. | 1 and 3 | Matter and Its Properties › Physical and Chemical Properties and Changes | Direct |
+| S13-R15-B04 | Bonus | Identify all of the following three observations that indicate a chemical change occurred in a reaction: 1) A phase change; 2) A color change; 3) Gas is evolved. | 2, 3 | Matter and Its Properties › Physical and Chemical Properties and Changes | Direct |
+
+## 146. Solids, liquids and gases
+
+- **Focus sentence:** A solid keeps its shape and volume, a liquid keeps only its volume, and a gas keeps neither and is easily squeezed because its particles are far apart.
+- **Lesson:** [States of Matter](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.05%3A_States_of_Matter), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** The lists under "Liquid", "Gas" and "Solid".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R16-TU13 | Toss-up | What phase of matter is most likely to have atoms located at fixed distances away from each other? | Solid | Matter and Its Properties › States of Matter and Phase Changes | Direct |
+| S11-R08-TU08 | Toss-up | Which of the following properties best determines the difference between a liquid and a gas? W) Malleability [mal-ee-ability] X) Density Y) Volume Z) Pressure | X) Density | Matter and Its Properties › States of Matter and Phase Changes | A gas is far less dense because its particles are far apart. |
+| S12-R05-B01 | Bonus | Identify all of the following three properties that correctly describe a solid: 1) Definite shape; 2) Definite volume; 3) Ability to change shape to match its container. | 1 and 2 | Matter and Its Properties › States of Matter and Phase Changes | Direct |
+| S12-R01-B12 | Bonus | Which of the following phases of matter can change shape, but is nearly incompressable? W) Gas X) Liquid Y) Solid Z) Plasma | X) Liquid | Matter and Its Properties › States of Matter and Phase Changes | Direct |
+
+## 147. Names of the changes of state
+
+- **Focus sentence:** Melting and freezing link solid and liquid, boiling and condensation link liquid and gas, and sublimation and deposition link solid and gas directly.
+- **Lesson:** [Boiling and Melting](https://www.physicsclassroom.com/tutorial/solids-liquids-and-intermolecular-forces/properties-of-liquids/boiling-and-melting), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
+- **Where to look:** "Changes of State": the picture that names each change.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R13-TU02 | Toss-up | What is the term that describes the phase change from a gas to a liquid? | Condensation (accept: liquefaction) | Matter and Its Properties › States of Matter and Phase Changes | Direct |
+| S11-R13-TU20 | Toss-up | By what single process does a solid become a gas? | Sublimation | Matter and Its Properties › States of Matter and Phase Changes | Direct |
+| S12-R07-TU05 | Toss-up | What is the term for the process in which matter changes state from a gas to a liquid? | Condensation | Matter and Its Properties › States of Matter and Phase Changes | Direct |
+| S14-R13-TU12 | Toss-up | What is the term for the transition from the solid phase to the liquid phase? | Melting | Matter and Its Properties › States of Matter and Phase Changes | Direct |
+| S13-R14-TU02 | Toss-up | By what process does dry ice turn directly into gaseous carbon dioxide? | Sublimation | Matter and Its Properties › States of Matter and Phase Changes | Direct |
+| S13-R11-TU05 | Toss-up | What is the main component of gas bubbles in boiling water? | Water (accept: water vapor) | Matter and Its Properties › States of Matter and Phase Changes | Boiling water turns into water vapor, which fills the bubbles; see Stage 4 on the page. |
+
+## 148. Heat in changes of state
+
+- **Focus sentence:** Melting, boiling and sublimation take in heat, while freezing, condensation and deposition give off heat, and the heat that melts a solid is its heat of fusion.
+- **Lesson:** [Heats of Fusion and Solidification](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/17%3A_Thermochemistry/17.10%3A_Heats_of_Fusion_and_Solidification), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** The first paragraph and Figure 1, "Heats of Fusion and Solidification".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R11-TU03 | Toss-up | Which of the following phase changes releases heat? W) Melting X) Boiling Y) Sublimation [sub-lihm-AY-shun] Z) Freezing | Z) Freezing | Matter and Its Properties › States of Matter and Phase Changes | Direct |
+| S13-R11-TU20 | Toss-up | Which of the following reactions is endothermic? W) Chlorine gas reacts with hydrogen gas to form hydrogen chloride gas X) Liquid water vaporizes to yield steam Y) Sodium metal reacts with water to yield sodium hydroxide and hydrogen gas Z) Liquid water freezes to yield solid ice | X) Liquid water vaporizes to yield steam | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | Direct |
+| S13-R03-TU10 | Toss-up | What is the term for the heat required to change the phase of a solid to a liquid? | Heat of fusion (accept: enthalpy of fusion) | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | Direct |
+| S12-R06-B14 | Bonus | Identify all of the following three physical processes that involve particles absorbing energy: 1) Freezing; 2) Boiling; 3) Sublimation. | 2 and 3 | Matter and Its Properties › States of Matter and Phase Changes | Direct |
+| S13-R09-B01 | Bonus | Identify all of the following three reactions that are exothermic: 1) Burning gasoline; 2) Water vapor condensing; 3) Melting ice. | 1, 2 | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | Also tests that burning gives off heat. |
+
+## 149. The triple point
+
+- **Focus sentence:** At the triple point, solid, liquid and gas can exist together at one temperature and pressure, which for water is 0.01 °C and a very low pressure.
+- **Lesson:** [10.4 Phase Diagrams](https://openstax.org/books/chemistry-2e/pages/10-4-phase-diagrams), OpenStax Chemistry 2e. Level: first-year college; only the named part is needed. Type: textbook section.
+- **Where to look:** Figure 10.31: point B, where the three lines meet. Follow its dotted line down to 0.01 °C.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R14-TU17 | Toss-up | On a pressure-temperature diagram, what point refers to the conditions under which gas, liquid, and solid coexist? | Triple point | Matter and Its Properties › States of Matter and Phase Changes | Direct |
+| S13-R14-TU23 | Toss-up | What is the name for the temperature and pressure for a substance at which all three phases of matter can coexist? | Triple point | Matter and Its Properties › States of Matter and Phase Changes | Direct |
+| S15-R09-TU11 | Toss-up | To the nearest whole degree Celsius, what temperature corresponds to the triple point of water? | 0 (zero) | Matter and Its Properties › States of Matter and Phase Changes | 0.01 °C rounds to 0 °C. |
+
+## 150. Amorphous solids
+
+- **Focus sentence:** An amorphous solid, such as glass or many plastics, has no long, regular repeating pattern of particles, unlike a crystal.
+- **Lesson:** [Amorphous Solids](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/13%3A_States_of_Matter/13.17%3A_Amorphous_Solids), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Amorphous Solids".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R07-TU15 | Toss-up | Which of the following is an example of an amorphous solid? W) Sugar X) Snow Y) Diamond Z) Glass | Z) Glass | Matter and Its Properties › States of Matter and Phase Changes | Direct |
+| S13-R12-TU22 | Toss-up | What is the name given to a solid, like polyethylene, if it lacks the long-range ordering seen in crystals? | Amorphous | Matter and Its Properties › States of Matter and Phase Changes | Direct |
+| S14-R17-TU14 | Toss-up | What type of solid does not have a crystal structure, such as glass and plastic? | Amorphous | Matter and Its Properties › States of Matter and Phase Changes | Direct |
+| S13-R16-B08 | Bonus | Scientists at SLAC have been using machine learning to predict new metallic compounds that are amorphous. Which of the following materials is amorphous? W) Diamond X) Snowflake Y) Glass Z) Table salt | Y) Glass | Matter and Its Properties › States of Matter and Phase Changes | Direct |
+
+## 151. Homogeneous and heterogeneous mixtures
+
+- **Focus sentence:** A mixture is substances combined without a chemical change, homogeneous if it is the same throughout and heterogeneous if it is not.
+- **Lesson:** [Mixture](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.07%3A_Mixture), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "What Is a Mixture?" and "Homogeneous or Heterogeneous?"
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R02-TU10 | Toss-up | What is the term for mixtures that are not uniform throughout? W) Homogeneous X) Heterogeneous [hetero-JEE-nee-us] Y) Solution Z) Dissolved | X) Heterogeneous | Matter and Its Properties › Mixtures, Pure Substances and Separation | Direct |
+| S16-R05-TU16 | Toss-up | Identify all of the following three mixtures that are considered heterogeneous mixtures: 1) Foam; 2) Alloy; 3) Air. | 1 | Matter and Its Properties › Mixtures, Pure Substances and Separation | Foam has gas bubbles in it; the question counts an alloy and air as the same throughout. |
+| S13-R08-B01 | Bonus | Identify all of the following three substances that are mixtures: 1) Juice; 2) Air; 3) Granite. | All of them | Matter and Its Properties › Mixtures, Pure Substances and Separation | Direct |
+| S12-R06-B03 | Bonus | Identify all of the following three mixtures that are heterogeneous to the naked eye: 1) A watermelon; 2) Mayonnaise; 3) Vinegar. | 1 | Matter and Its Properties › Mixtures, Pure Substances and Separation | To the naked eye, mayonnaise and vinegar look the same throughout. |
+
+## 152. Colloids
+
+- **Focus sentence:** A colloid, such as milk, has medium-sized particles that stay spread out and scatter light (the Tyndall effect), and a colloid of bits in a gas, such as fog, is an aerosol.
+- **Lesson:** [Colloids](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/15%3A_Water/15.11%3A_Colloids), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Colloids", "The Tyndall Effect" and the table of examples.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R03-TU04 | Toss-up | Argonne National Lab scientists are studying a class of mixtures in which one substance is uniformly distributed, but not dissolved, in another substance. What is the name for this general class of mixtures? | Colloid | Matter and Its Properties › Mixtures, Pure Substances and Separation | Direct |
+| S14-R11-TU02 | Toss-up | When light is shined through a mixture made by suspending colloidal [kaw-LOY-dul] nanoparticles in water, the light is scattered. What is the name of this effect? | Tyndall effect | Matter and Its Properties › Mixtures, Pure Substances and Separation | Direct |
+| S16-R09-TU03 | Toss-up | Scientists at Brookhaven National Lab are researching how atmospheric reactions can generate solid particulates, which form a homogeneous mixture with the surrounding air. What is the term for this class of colloids? | Aerosol (accept: solid aerosol) | Matter and Its Properties › Mixtures, Pure Substances and Separation | Bits of solid in air are a solid aerosol; see the table. |
+| S12-R01-B04 | Bonus | Argonne National Lab researchers are studying colloids using high- powered microscopes. Which of the following is an example of a colloid? W) Energy drink X) Salt water Y) Soda Z) Milk | Z) Milk | Matter and Its Properties › Mixtures, Pure Substances and Separation | Direct |
+| S13-R03-B04 | Bonus | Scientists at Savannah River National Lab are researching novel methods to store hydrogen gas. One such method is a physical storage process in which gas is adsorbed onto glass microbeads. This adsorption creates a heterogenous [hetero-JEE-nee-us] mixture of hydrogen and glass that is NOT a solution, but does display the Tyndall effect. What is the general name for this type of mixture? | Colloid | Matter and Its Properties › Mixtures, Pure Substances and Separation | Use the clue that it shows the Tyndall effect. |
+
+## 153. Separating mixtures
+
+- **Focus sentence:** Filtration separates an undissolved solid from a liquid, distillation separates liquids by boiling point, and chromatography separates parts that move at different speeds.
+- **Lesson:** [Separating Mixtures](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.10%3A_Separating_Mixtures), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Chromatography", "Distillation" and "Filtration".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R06-TU17 | Toss-up | Which of the following purification techniques is most appropriate for separating a mixture of sand and water? W) Distillation X) Filtration Y) Extraction Z) Recrystallization | X) Filtration | Matter and Its Properties › Mixtures, Pure Substances and Separation | Direct |
+| S12-R09-TU15 | Toss-up | Which of the following processes can best be used to separate a mixture of miscible liquids? W) Distillation X) Filtration Y) Sedimentation Z) Centrifugation | W) Distillation | Matter and Its Properties › Mixtures, Pure Substances and Separation | Direct |
+| S12-R14-TU23 | Toss-up | Which of the following separation techniques utilizes a moving phase and a stationary phase to separate the components of a mixture? W) Distillation X) Chromatography Y) Reverse osmosis Z) Filtration | X) Chromatography | Matter and Its Properties › Mixtures, Pure Substances and Separation | The solution that flows is the moving phase and the medium is the stationary phase. |
+| S13-R02-B11 | Bonus | A chemist might use filter paper and a funnel when she wants to do which of the following separations? W) Liquid-liquid X) Solid-liquid Y) Solid-solid Z) Liquid-gas | X) Solid-liquid | Matter and Its Properties › Mixtures, Pure Substances and Separation | Direct |
+
+## 154. Alloys
+
+- **Focus sentence:** An alloy is a mixture of a metal with one or more other elements, such as brass, which is copper and zinc.
+- **Lesson:** [Alloys](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/08%3A_Ionic_and_Metallic_Bonding/8.12%3A_Alloys), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Alloys".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R03-B03 | Bonus | The alloy brass is composed of copper and what other metal? | Zinc | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | Direct |
+| S13-R03-B18 | Bonus | Researchers at Lawrence Berkeley National Lab are studying how defects in the mixtures of multiple metals can change the properties of the mixture. Generally, these researchers are studying solutions defined by metallic bonding character, which are given what name in chemistry? | Alloys | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | Direct |
+| S13-R05-B07 | Bonus | Researchers at Oak Ridge National Lab have been studying a mixture of aluminum, cerium , and magnesium due to its high strength. This can best be classified as what type of solid mixture? | Alloy | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | Direct |
+
+## 155. Boyle's law: pressure and volume
+
+- **Focus sentence:** For a fixed amount of gas at one temperature, pressure times volume stays the same, so squeezing it into half the space doubles its pressure.
+- **Lesson:** [Boyle's Law](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/14%3A_The_Behavior_of_Gases/14.03%3A_Boyle's_Law), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Boyle's Law" and the example.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R15-TU04 | Toss-up | A certain gas-filled container has a volume of 15 milliliters and a pressure of 40 pounds per square inch. In pounds per square inch, what would the pressure inside the container be if the volume were increased to 60 milliliters while keeping the temperature constant? | 10 | Gases › Gas Laws and Kinetic Molecular Theory | Direct |
+| S13-R01-B09 | Bonus | The volume of a balloon is expanded from one liter to five liters. The temperature is held constant at 20 degrees Celsius and the initial pressure was 10 atmospheres. In atmospheres, what is the new pressure? | 2 | Gases › Gas Laws and Kinetic Molecular Theory | Direct |
+| S12-R08-B15 | Bonus | Identify all of the following three statements that are true for a gas- containing cylinder as the piston is depressed: 1) The volume decreases; 2) The gas particles collide more often; 3) The pressure decreases. | 1 and 2 | Gases › Gas Laws and Kinetic Molecular Theory | Direct |
+
+## 156. Avogadro's law and molar volume
+
+- **Focus sentence:** Equal volumes of gases at the same temperature and pressure have the same number of particles, and one mole takes up about 22.4 liters at 0 °C and 1 atmosphere.
+- **Lesson:** [Avogadro's Hypothesis and Molar Volume](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/10%3A_The_Mole/10.06%3A_Avogadro's_Hypothesis_and_Molar_Volume), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Avogadro's Hypothesis and Molar Volume".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R09-TU22 | Toss-up | The statement "if two gas samples have the same pressure, temperature, and volume, they contain the same number of particles" is a form of what gas law named for its discoverer? | Avogadro's law | Gases › Gas Laws and Kinetic Molecular Theory | Direct |
+| S13-R04-B13 | Bonus | At STP, how much volume, in liters, does 4 moles of an ideal gas occupy? | 89.6 | Gases › Gas Laws and Kinetic Molecular Theory | Direct |
+| S11-R12-B08 | Bonus | Identify all of the following three statements that are true of atomic theory: 1) Hydrogen gas has a mass of 1 AMU; 2) Compounds can contain any real number of atoms; 3) One liter of argon at STP contains the same number of atoms as one liter of neon at STP. | 3 | Gases › Gas Laws and Kinetic Molecular Theory | The other statements test that hydrogen gas is H₂ and that atoms combine in whole numbers. |
+
+## 157. Solutes and solvents
+
+- **Focus sentence:** The solute is what gets dissolved and the solvent, usually the larger part, does the dissolving, even in a solid solution such as an alloy.
+- **Lesson:** [What is a Solution?](https://www.physicsclassroom.com/tutorial/solutions/model-of-solutions/what-is-a-solution), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
+- **Where to look:** "Solutions Consist of Solutes and a Solvent".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R03-TU13 | Toss-up | What is the term for the substance that is dissolved when forming a solution? | Solute | Solutions, Acids and Bases › Solutions and Solubility | Direct |
+| S13-R05-TU01 | Toss-up | What is the term for a substance that is dissolved in a solvent? | Solute | Solutions, Acids and Bases › Solutions and Solubility | Direct |
+| S12-R16-TU23 | Toss-up | In commercial bronze, which of the following terms best describes the copper? W) Alloy X) Mixture Y) Solute Z) Solvent | Z) Solvent | Solutions, Acids and Bases › Solutions and Solubility | Bronze is mostly copper with some tin. |
+| S14-R16-TU20 | Toss-up | What is the solvent in brass? | Copper (accept: Cu) | Solutions, Acids and Bases › Solutions and Solubility | Brass is mostly copper with some zinc. |
+| S14-R04-B23 | Bonus | What molecule is the solute in vinegar? | Acetic acid (accept: acetate, CH₃COOH, C₂H₄O₂) | Solutions, Acids and Bases › Solutions and Solubility | Direct |
+
+## 158. Molarity and dilution
+
+- **Focus sentence:** Molarity is moles of dissolved substance in each liter of solution, and adding water lowers it but keeps the number of moles the same.
+- **Lesson:** [3.3 Molarity](https://openstax.org/books/chemistry-2e/pages/3-3-molarity), OpenStax Chemistry 2e. Level: first-year college; only the named part is needed. Type: textbook section.
+- **Where to look:** Example 3.16, which goes from grams to molarity, then the start of "Dilution of Solutions" and Example 3.19.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R14-TU20 | Toss-up | What is the pH, to the nearest integer, of a solution that was prepared by adding 1 microliter of a 1 molar hydrochloric acid solution to 10 milliliters of water? | 4 | Solutions, Acids and Bases › Acids, Bases and pH | The acid is diluted about 10,000 times, to 0.0001 molar, which is pH 4. |
+| S13-R12-B16 | Bonus | How many milliliters of a 0.1 molar hydrochloric acid solution contain the same amount of acid as 2 milliliters of a 12-molar hydrochloric acid solution? | 240 | Solutions, Acids and Bases › Solutions and Solubility | Direct |
+| S14-R12-B04 | Bonus | The level of glucose in Rishi’s blood is 90 milligrams per deciliter [DEH-sih-liter]. If the molar mass of glucose is 180 grams per mole, what is the molarity of glucose in Rishi’s blood, to the nearest millimolar? | 5 | Solutions, Acids and Bases › Solutions and Solubility | 90 milligrams per deciliter is 0.9 grams per liter; then divide by the molar mass. |
+
+## 159. The pH scale
+
+- **Focus sentence:** In water at 25 °C, a pH below 7 is acidic, 7 is neutral and above 7 is basic, so lemon juice and vinegar are low and ammonia and bleach are high.
+- **Lesson:** [The pH Scale](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.09%3A_The_pH_Scale), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** The last two paragraphs of "The pH Scale" and Figure 1, which places common liquids on the scale.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R06-TU07 | Toss-up | Rank the following three solutions in terms of increasing acidity: 1) pH 7 solution; 2) pH 13 solution; 3) pH 2 solution. | 2, 1, 3 | Solutions, Acids and Bases › Acids, Bases and pH | Direct |
+| S12-R07-TU08 | Toss-up | Bases, when dissolved in water, have a pH value above what number? | 7 | Solutions, Acids and Bases › Acids, Bases and pH | Direct |
+| S14-R04-TU17 | Toss-up | What is the general term for a substance that, if added to water, would lower the pH of the water? | Acid | Solutions, Acids and Bases › Acids, Bases and pH | Direct |
+| S13-R10-TU05 | Toss-up | The pH scale can be used to quantify which of the following properties of a solution? W) Saturation X) Basicity [bay-SIH-sid-ee] Y) Boiling point Z) Osmolarity [oz-mow-LAIR-it-ee] | X) Basicity | Solutions, Acids and Bases › Acids, Bases and pH | Rule out the choices that have nothing to do with acids and bases. |
+| S13-R01-TU06 | Toss-up | Which of the following substances has a pH value that is less than 7? W) Vinegar X) Sodium bicarbonate Y) Soapy water Z) Ammonia | W) Vinegar | Solutions, Acids and Bases › Acids, Bases and pH | Vinegar is an acid. |
+| S11-R01-TU16 | Toss-up | Which of the following has the highest pH? W) Sea water X) Lemon juice Y) Baking soda Z) Chlorine bleach | Z) Chlorine bleach | Solutions, Acids and Bases › Acids, Bases and pH | Bleach is a stronger base than baking soda. |
+| S12-R03-B10 | Bonus | Rank the following three substances in increasing order of pH: 1) Milk; 2) Vinegar; 3) Ammonia. | 2, 1, 3 | Solutions, Acids and Bases › Acids, Bases and pH | Milk is close to 7, just on the acid side. |
+| S16-R04-B03 | Bonus | Identify all of the following three substances that are more acidic than distilled water: 1) Lemon juice; 2) Milk; 3) Ammonia. | 1, 2 | Solutions, Acids and Bases › Acids, Bases and pH | Milk is close to 7, just on the acid side. |
+
+## 160. pH goes in steps of ten
+
+- **Focus sentence:** Each step down in pH means ten times more hydronium ions, because pH is the negative log of their concentration, and pH plus pOH is 14 at 25 °C.
+- **Lesson:** [The pH Scale](https://www.physicsclassroom.com/tutorial/acids-and-bases/acids-and-bases-in-aqueous-solutions/ph-scale), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
+- **Where to look:** "pH as a Logarithmic Scale", then "How are pH and pOH Related?"
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R10-TU20 | Toss-up | The pH value of a solution is defined as the negative log of the concentration of what ion? | Hydronium (accept: hydrogen, H⁺, H₃O⁺) | Solutions, Acids and Bases › Acids, Bases and pH | Direct |
+| S13-R12-TU03 | Toss-up | A cup of black coffee has a pH of 5, and a solution of ammonia has a pH of 11. How many times as acidic is the coffee compared to the ammonia? | 1,000,000 | Solutions, Acids and Bases › Acids, Bases and pH | Direct |
+| S15-R02-TU10 | Toss-up | In terms of hydronium ion concentration, how many times as concentrated is a solution of pH 4 as a solution of pH 7? | 1000 | Solutions, Acids and Bases › Acids, Bases and pH | Direct |
+| S13-R10-B14 | Bonus | What is the pH of a solution at 25 degrees Celsius if the concentration of hydroxide ions is 10⁻⁴ molar? | 10 | Solutions, Acids and Bases › Acids, Bases and pH | Direct |
+| S13-R16-B16 | Bonus | What is the pH of a 1-millimolar solution of sodium hydroxide? | 11 | Solutions, Acids and Bases › Acids, Bases and pH | Sodium hydroxide breaks apart fully, so 1 millimolar gives a pOH of 3. |
+
+## 161. Strong and weak acids
+
+- **Focus sentence:** A strong acid, such as hydrochloric acid, ionizes completely in water, and a weak acid, such as acetic acid, ionizes only partly.
+- **Lesson:** [Strong and Weak Acids and Acid Ionization Constant](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.12%3A_Strong_and_Weak_Acids_and_Acid_Ionization_Constant_(K_texta)), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Strong and Weak Acids and Acid Ionization Constant". Stop before the section on the acid ionization constant.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R10-TU06 | Toss-up | Which of the following is a characteristic of all strong acids? W) Complete dissociation in water X) High pH number Y) Has a halogen Z) Not an oxidant | W) Complete dissociation in water | Solutions, Acids and Bases › Acids, Bases and pH | Direct |
+| S11-R13-B20 | Bonus | Identify all of the following three chemicals that are strong acids: 1) Sodium hydroxide; 2) Hydrochloric [HIGH-droh-KLOR-ic] acid; 3) Acetic [ah-SEE-tik] acid. | 2 | Solutions, Acids and Bases › Acids, Bases and pH | Direct |
+| S12-R10-B23 | Bonus | Identify all of the following three acids that are considered weak acids: 1) Hydrochloric acid; 2) Acetic acid; 3) Ascorbic acid. | 2 and 3 | Solutions, Acids and Bases › Acids, Bases and pH | Ascorbic acid is vitamin C, and like most acids from living things it is weak. |
+| S16-R02-B06 | Bonus | Researchers at Oak Ridge National Lab are developing microbes that turn waste into the organic acid itaconic [IT-AH-CONIC] acid. Which of the following pH ranges best describes an aqueous solution of one-molar itaconic acid? W) Less than 1 X) Between 1 and 7 Y) Between 7 and 13 Z) Greater than 13 | X) Between 1 and 7 | Solutions, Acids and Bases › Acids, Bases and pH | Itaconic acid is an organic acid, and those are usually weak, so the pH is below 7 but not extremely low. |
+
+## 162. Neutralization
+
+- **Focus sentence:** In neutralization an acid and a base react: H⁺ and OH⁻ join to make water, and the other ions make a salt.
+- **Lesson:** [Neutralization Reaction and Net Ionic Equations for Neutralization Reactions](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.16%3A_Neutralization_Reaction_and_Net_Ionic_Equations_for_Neutralization_Reactions), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Neutralization Reactions", and the first equation in "Strong Acid-Strong Base Reactions".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R15-TU17 | Toss-up | What general type of reaction involves the reaction of an acid with a base to form water and salt? | Neutralization | Solutions, Acids and Bases › Acids, Bases and pH | Direct |
+| S13-R03-TU03 | Toss-up | When nitric acid and sodium hydroxide react, the products are a salt and what other compound? | Water | Solutions, Acids and Bases › Acids, Bases and pH | Direct |
+| S15-R01-TU06 | Toss-up | What is the term for double- replacement reactions between acids and bases? | Neutralization | Solutions, Acids and Bases › Acids, Bases and pH | Direct |
+| S16-R01-TU08 | Toss-up | What type of reaction combines an acid and a base to form a salt and water? W) Decomposition X) Neutralization Y) Single replacement Z) Redox | X) Neutralization | Solutions, Acids and Bases › Acids, Bases and pH | Direct |
+| S15-R03-B09 | Bonus | Magnesium hydroxide can be taken to neutralize the acidity in your stomach. What is the chemical formula of the primary salt this reaction will produce in your stomach? | MgCl₂ | Solutions, Acids and Bases › Acids, Bases and pH | Stomach acid is hydrochloric acid, so the salt is magnesium with chloride. |
+
+## 163. Acids give H⁺ and bases take it (Brønsted-Lowry)
+
+- **Focus sentence:** A Brønsted-Lowry acid gives away an H⁺ and becomes its conjugate base, a base takes an H⁺, and water can do either.
+- **Lesson:** [Brønsted-Lowry Acid-Base Reactions](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.06%3A_Brnsted-Lowry_Acid-Base_Reactions), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Brønsted-Lowry Acid-Base Reactions" and "Conjugate Acids and Bases".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R09-TU13 | Toss-up | What is the chemical formula of the conjugate base of carbonic acid? | HCO₃⁻ | Solutions, Acids and Bases › Acids, Bases and pH | Take one H⁺ away from H₂CO₃. |
+| S12-R16-TU05 | Toss-up | What are the chemical formulas for the products of the autoprotolysis of water? | H₃O⁺ and OH⁻ (in any order; do not accept: H⁺) | Solutions, Acids and Bases › Acids, Bases and pH | One water molecule gives an H⁺ to another. |
+| S16-R04-B09 | Bonus | What is the term for a molecule that can act as both a Bronsted-Lowry acid and base? | Amphiprotic (accept: amphoteric) | Solutions, Acids and Bases › Acids, Bases and pH | Direct |
+
+## 164. Alkanes: methane, ethane, propane, butane
+
+- **Focus sentence:** Alkanes are saturated hydrocarbons, which means carbon and hydrogen with only single bonds, and their names count the carbons: methane 1, ethane 2, propane 3, butane 4.
+- **Lesson:** [Straight-Chain Alkanes](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.02%3A_Straight-Chain_Alkanes), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Hydrocarbons" and "Alkanes", with the table of names.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R17-TU23 | Toss-up | What is the simplest saturated hydrocarbon containing two carbon atoms? | Ethane | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
+| S14-R15-TU19 | Toss-up | Rank the following three hydrocarbons in order of increasing number of carbon atoms: 1) Ethane; 2) Propane; 3) Butane. | 1, 2, 3 | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
+| S12-R08-TU12 | Toss-up | Hydrocarbons are primarily composed of what two elements? | Carbon and hydrogen (in any order) | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
+| S13-R06-B14 | Bonus | Rank the following four hydrocarbons in order of increasing number of carbon atoms: 1) Ethane; 2) Butane; 3) Propane; 4) Methane. | 4, 1, 3, 2 | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
+
+## 165. Alkenes have a carbon-carbon double bond
+
+- **Focus sentence:** An alkene is a hydrocarbon with at least one carbon-carbon double bond, and its name ends in -ene.
+- **Lesson:** [Alkenes and Alkynes](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.04%3A_Alkenes_and_Alkynes), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Alkenes".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R11-TU03 | Toss-up | Scientists at SLAC [slack] National Accelerator Lab are studying the reactions that alkenes can undergo. Which of the following descriptions most accurately describes alkenes? W) Molecules containing a carbon-carbon double bond X) Molecules containing only carbon and hydrogen Y) Molecules that contain an organic acid group Z) Molecules that are saturated with carbon-hydrogen bonds | W) Molecules containing a carbon-carbon double bond | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
+| S12-R09-B05 | Bonus | What is the term for a compound that is composed of only carbon and hydrogen and contains one or more double bonds between carbon atoms? | Alkene (accept: olefin) | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
+| S14-R14-B15 | Bonus | Identify all of the following three molecules that are examples of alkenes: 1) Propene; 2) Cyclopropene; 3) Cyclohexane. | 1, 2 | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Use the ending: -ene has a double bond and -ane does not. |
+| S13-R14-B08 | Bonus | Researchers at Idaho National Laboratory have developed a more efficient, lower-temperature method to crack hydrocarbons that uses 65 percent less energy and reduces the carbon footprint by 98 percent. In this process, natural gas is a source for ethane, which is cracked to produce ethylene. To what general hydrocarbon classes do ethane and ethylene, respectively, belong? | Alkane (ethane) and alkene (ethylene) | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Ethylene is the common name for ethene, and ethane is an alkane. |
+
+## 166. Isomers
+
+- **Focus sentence:** Isomers have the same molecular formula but a different arrangement of atoms.
+- **Lesson:** [Isomers](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.05%3A_Isomers), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** The start of "Isomers" and "Structural Isomers".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R07-TU20 | Toss-up | N-butane and isobutane are different compounds with the same molecular formula. What is the term for compounds with the same molecular formula but different structures? | Isomers | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
+| S13-R11-TU16 | Toss-up | What is the term for molecules with the same molecular formula, but different structural formulas? | Isomers | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
+| S15-R08-TU07 | Toss-up | What is the term used to describe compounds with the same chemical formula but different arrangements of atoms? | Isomers | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
+| S14-R08-B07 | Bonus | Scientists supported by the Department of Energy are developing new methods to synthesize tagatose [TAG-ah-tose], an isomer of glucose that is nearly as sweet as sucrose. What is the chemical formula of tagatose? | C₆H₁₂O₆ | Organic, Biological and Nuclear Chemistry › Biochemistry (Chemical Perspective) | An isomer of glucose has the same formula as glucose, C₆H₁₂O₆. |
+
+## 167. Alcohols have an -OH group
+
+- **Focus sentence:** An alcohol has a hydroxyl group, -OH, on a carbon that has only single bonds, and its name ends in -ol, as in methanol with one carbon and propanol with three.
+- **Lesson:** [Alcohols](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.09%3A_Alcohols), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Alcohols", up to the naming rules.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R13-TU10 | Toss-up | Researchers at Oak Ridge National Lab have recently reported a new catalyst that can convert methane to what single-carbon alcohol? | Methanol (accept: CH₃OH) | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
+| S12-R07-B08 | Bonus | How many carbon atoms are present in one molecule of isopropyl alcohol? | 3 | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Propyl means three carbons. |
+| S12-R14-B20 | Bonus | Identify all of the following three statements that are true of organic chemistry: 1) Only living organisms can produce organic compounds; 2) Monosaccharides are the building blocks of peptides; 3) Alcohols contain hydroxyl groups. | 3 | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | The other statements test other facts, such as that amino acids make peptides. |
+
+## 168. Amines contain nitrogen
+
+- **Focus sentence:** An amine is like ammonia with one or more hydrogens replaced by carbon groups, so it always has a nitrogen, which has a lone pair.
+- **Lesson:** [Amines](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.14%3A_Amines), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Amines" and the first lines of "Properties of Amines".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R17-TU23 | Toss-up | An amine is characterized by what element that usually possesses a lone pair in compounds? | Nitrogen | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
+| S15-R06-TU09 | Toss-up | Organic compounds known as amines are so-named because they possess what element aside from carbon and hydrogen? | Nitrogen | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
+| S12-R11-B20 | Bonus | Identify all of the following three elements that methylamine contains: 1) Carbon; 2) Nitrogen; 3) Oxygen. | 1 and 2 | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
+
+## 169. Carboxylic acids have a -COOH group
+
+- **Focus sentence:** A carboxylic acid has a carboxyl group, -COOH, as in the acetic acid in vinegar and in every amino acid.
+- **Lesson:** [Carboxylic Acids](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.12%3A_Carboxylic_Acids), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Carboxylic Acids", then the part of "Properties of Carboxylic Acids" on vinegar.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R10-TU10 | Toss-up | What two-carbon carboxylic acid is the main solute in vinegar? | Acetic acid (accept: ethanoic acid) | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
+| S16-R09-TU07 | Toss-up | The organic molecule found in vinegar is an example of what class of organic molecule? W) Amine X) Hydrocarbon Y) Carboxylic acid Z) Alcohol | Y) Carboxylic acid | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
+| S12-R03-TU21 | Toss-up | Amino acids all contain an amine group and what other group? W) Hydroxyl X) Ketone Y) Aldehyde Z) Carboxyl | Z) Carboxyl | Organic, Biological and Nuclear Chemistry › Biochemistry (Chemical Perspective) | Every amino acid has an amine group and a carboxyl group. |
+| S14-R05-B20 | Bonus | The carboxyl functional group is MOST associated with which of the following classes of molecules? W) Alcohols X) Amines [ah-MEENS] Y) Ketones Z) Organic acids | Z) Organic acids | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
+| S15-R02-B12 | Bonus | Argonne National Lab researchers are observing how amino acids adhere to copper surfaces. Adhesion occurs because copper atoms bind to what negatively-charged functional group found in all amino acids? | Carboxyl (accept: carboxylate, carboxylic acid) | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | A carboxyl group that has lost its H⁺ is negatively charged and is called carboxylate. |
+
+## 170. Esters come from an acid and an alcohol
+
+- **Focus sentence:** An alcohol and a carboxylic acid join to make an ester, which has a -COO- link, and a water molecule comes off.
+- **Lesson:** [Condensation Reactions](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.18%3A_Condensation_Reactions), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Esterification".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S15-R10-TU10 | Toss-up | Butyric [byoo-TEER-ik] acid can condense with ethanol to produce an ester and what other molecule? | Water (accept: H₂O) | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
+| S16-R09-B07 | Bonus | What functional group can be found in acetyl-salicylic acid that is not found in salicylic acid? W) Carboxyl X) Aryl Y) Carbonyl Z) Ester | Z) Ester | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | The acetyl group joins the -OH of salicylic acid, which makes an ester. |
+| S15-R10-B07 | Bonus | Scientists at the Joint BioEnergy Institute are studying plants that produce poly-hydroxy-butyrate [BYOO-tur-ate]. What type of polymer is this? W) Polyamide [poly-AM-ide] X) Polyethylene Y) Polystyrene [poly-STYE-reen] Z) Polyester | Z) Polyester | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Each unit has an acid end and an -OH, so the units join by ester links. |
+
+## 171. Polymers are long chains of small units
+
+- **Focus sentence:** A polymer is a very long chain of small units called monomers, such as polyethylene, which is made from ethene, C₂H₄.
+- **Lesson:** [Polymerization - Addition Polymers](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.19%3A_Polymerization_-_Addition_Polymers), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** "Polymerization - Addition Polymers" and the first paragraph of "Addition Polymers".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R04-TU07 | Toss-up | What is the term for a molecule that is composed of a very large number of individual monomers bonded together? | Polymer | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
+| S14-R12-TU07 | Toss-up | Scientists at Lawrence Berkeley National Lab are working on methods to increase the recyclability of PET, a common material in plastic. Which of the following terms best describes PET? W) Inorganic material X) Organic polymer Y) Biopolymer Z) Alkane | X) Organic polymer | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | PET is a plastic, and plastics are organic polymers. |
+| S13-R13-B03 | Bonus | In high-density polyethylene, or HDPE, each carbon atom bonds to how many other carbon atoms? | 2 | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | In the middle of the chain each carbon has a carbon on both sides; only the two ends differ. |
+
 ## How the app uses this
 
 - The card appears only for a question that is over and was the player's own miss: an incorrect answer, or a no buzz with no human teammate. The server decides this (`missed` and `studyAfter` in `artifacts/api-server/src/game/attempts.ts`).
@@ -1527,3 +2607,60 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R04-B12 | What lithium-ion batteries are made of | Researchers at Lawrence Berkeley National Lab have been studying dendrite formation, a process that limits rechargeable battery life, in next-generation lithium manganese nickel oxide cathodes. These dendrites are primarily composed of what element? | Lithium | Tests dendrites, which the lesson does not cover. |
 | S12-R17-TU11 | What lithium-ion batteries are made of | DOE scientists are studying nanowires as a potential high-surface area conductor in lithium-ion batteries. The high surface area makes these materials most suitable for what part of the battery? W) Cathode X) Cladding Y) Salt bridge Z) Electrolyte | W) Cathode | Tests surface area, and the bank notes that nanowires are also used for the anode. |
 | S14-R02-TU16 | Machine learning and neural networks | Scientists at Lawrence Berkeley National Lab are using deep learning systems with transfer learning, where a network trained for one purpose is adapted for use in a similar purpose. Suppose we train a network to recognize the handwritten letter S. This network can be most easily transferred to recognize what handwritten number? | 5 | Tests transfer learning, which the lesson does not cover. |
+| S13-R09-TU11 | How the parts of the atom were found | Which of the following is closest to the distance, in meters, between the electron and proton in the neutral hydrogen atom? W) 10⁻¹⁶ X) 10⁻¹³ Y) 10⁻¹⁰ Z) 10⁻⁷ | Y) 10⁻¹⁰ | Asks for the size of a hydrogen atom. |
+| S12-R05-TU22 | How the parts of the atom were found | Democritus [dih-MOCK-ri-tuss] was an early Greek philosopher whose theories about matter gave what particle its name? | Atom | Asks where the word atom comes from, not how its parts were found. |
+| S13-R15-TU10 | Ions have gained or lost electrons | The effect of physiological ions binding to G protein-coupled receptors that transmit information is being studied by researchers at Los Alamos National Laboratory using nuclear magnetic resonance. Which of the following could NOT be an ion they are studying? W) Calcium X) Magnesium Y) Zinc Z) Sulfur | Z) Sulfur | The bank marks it with a caution, because sulfur does form an ion. |
+| S14-R12-TU22 | How electrons fill orbitals | Which of the following triples of quantum numbers n, l, m are NOT allowed? W) 2, 1, –1 X) 2, 0, 0 Y) 1, 0, –1 Z) 3, 2, 0 | Y) 1, 0, −1 | Tests quantum numbers, which the lesson does not cover. |
+| S12-R02-TU18 | The size of atoms | Which of the following explains the size of a chloride ion compared to that of a chlorine atom? W) Chloride is smaller because it has fewer electrons X) Chloride is smaller because it has more electrons Y) Chloride is larger because it has fewer electrons Z) Chloride is larger because it has more electrons | Z) Chloride is larger because it has more electrons | Tests the size of an ion, which the lesson does not cover; only this question fits that idea. |
+| S11-R16-B19 | Hydrogen bonds | The strongest known hydrogen bond occurs between the fluoride ion and what molecule? | HF (accept: hydrogen fluoride) | Asks for one record, the strongest hydrogen bond. |
+| S11-R13-TU16 | Ionic bonds | What is responsible for the luster, conductivity and ductility [duk-TIL-ih-tee] of metals? W) The metallic bond X) The density of the metal Y) The position on the periodic table Z) The number of protons in the metal | W) The metallic bond | Tests the metallic bond; only two questions fit that idea. |
+| S12-R09-B15 | Polar molecules | Identify all of the following three statements that are true: 1) Water molecules are dipoles; 2) All bonds involve the sharing of electrons between two atoms; 3) In conducting metals, certain electrons can move freely throughout the metal. | 1 and 3 | Three statements on three ideas: polar water, shared electrons and metals. |
+| S13-R15-B13 | Covalent bonds | Identify all of the following three statements that are true of the bonding ability of elements with no formal charge: 1) Hydrogen typically makes two bonds; 2) Oxygen typically makes two bonds; 3) Nitrogen typically makes four bonds. | 2 | Tests how many bonds an atom makes; only two questions fit that idea. |
+| S15-R01-B11 | Covalent bonds | In most organic compounds, how many covalent bonds does nitrogen make to other atoms? | Three | Tests how many bonds an atom makes; only two questions fit that idea. |
+| S16-R08-TU08 | Covalent bonds | What type of bond is formed in the reaction of a Lewis acid with a Lewis base? W) Ionic X) Hydrogen Y) Dative Z) Nonpolar covalent | Y) Dative | Tests the name of the bond between a Lewis acid and base. |
+| S14-R01-TU10 | Writing formulas for ionic compounds | DOE-funded researchers are studying the crystalline properties of a potential solar cell material, boron arsenide. What is the chemical formula of boron arsenide? | BAs | Boron arsenide is not made of ions, so the method only gives the answer by luck. |
+| S16-R06-TU17 | Writing formulas for ionic compounds | What is the empirical formula of ammonium sulfate? | (NH₄)SO₄ | The bank marks it with a caution: its official answer has a mistake. |
+| S13-R17-B23 | Empirical formulas | Identify all of the following three types of compounds whose molecular formula is always the same as its empirical formula: 1) Ionic; 2) Molecular covalent; 3) Metallic. | None of them | The lesson does not say which kinds of compounds always match. |
+| S11-R04-TU05 | Empirical formulas | For which of the following molecules would elemental analysis give you the molecular formula? W) C₃H₆O₉ X) SiO₂ Y) C₆H₁₄ Z) H₈O₈ | X) SiO₂ | The bank marks it with a caution. |
+| S11-R07-B20 | Balancing equations | For the redox reaction of tin(II) and iron(III) to produce tin(IV) and iron(II), the sum of the coefficients of the balanced reaction is: W) 0 X) 4 Y) 6 Z) 10 | Y) 6 | Needs the charges to balance too, which the lesson does not cover. |
+| S13-R15-B01 | Oxidation and reduction | Chemists at SLAC National Accelerator Laboratory have developed a copper catalyst that converts carbon dioxide to ethanol in an acidic environment. How many electrons are needed to reduce two molecules of carbon dioxide to ethanol in an acidic solution? | 12 | Needs a full half-reaction for ethanol; too many steps for this card. |
+| S15-R02-B10 | Which reactions are redox reactions | Identify all of the following three reactions that are synthesis reactions: 1) Hydrogen gas plus bromine gas yield hydrobromic acid; 2) Calcium bromide plus chlorine gas yields calcium chloride and bromine; 3) Solid tin plus oxygen gas yields tin oxide. | 1, 3 | Tests synthesis reactions; only two questions fit reaction types. |
+| S16-R02-TU16 | Which reactions are redox reactions | What type of reaction is Na₂S + 2HCl yields 2NaCl + H₂S an example of? W) Double replacement X) Single replacement Y) Decomposition Z) Combustion | W) Double replacement | Tests double replacement; only two questions fit reaction types. |
+| S11-R15-TU12 | Cathode, anode and electroplating | In electrochemistry, what electrode potential is defined as 0 volts? | Hydrogen electrode (accept: standard hydrogen electrode or hydrogen) | Tests the hydrogen electrode, which is zero by definition. |
+| S12-R15-TU09 | Catalysts | What is the term for a substance that slows down a chemical reaction? | Inhibitor | Tests inhibitors, which the lesson does not cover; only two questions fit that idea. |
+| S14-R15-TU23 | Catalysts | What is the term for a substance that, upon addition to a reaction, causes the rate to decrease? | Inhibitor | Tests inhibitors, which the lesson does not cover; only two questions fit that idea. |
+| S12-R12-TU12 | Activation energy | Researchers at Argonne National Lab Chemical Sciences and Engineering Division are studying the decomposition of H₂CO into H₂ and CO. If they are specifically examining the hydrogen-carbon bond stretching and breaking, what type of structure are they examining? W) Product X) Second order Y) Transition state Z) Intermediate | Y) Transition state | Asks for the name of the structure at the top of the hill, the transition state. |
+| S11-R15-B23 | Specific heat | A scientist dissolves 1 mole of a certain acid in 100 grams of water at 25 degrees Celsius and finds that the temperature increases by 7 degrees. In kilojoules [kill-oh-jools] per mole to two significant figures, what is the enthalpy [EN-thul-pee] of dissolution of the acid? | −2.9 | Also needs the heat for each mole and its sign; too many steps for this card. |
+| S12-R17-TU09 | Specific heat | What instrument is used to measure the heat capacity of a material? | Calorimeter | Asks for the name of an instrument. |
+| S12-R05-B19 | Heat in changes of state | Identify all of the following three statements that are true for heating or cooling a substance in a closed system: 1) The freezing point of a liquid is the same temperature as the melting point of the corresponding solid; 2) At the boiling point, a heated liquid will continue to rise in temperature until completely converted into a gas; 3) Condensation only occurs at the boiling point temperature. | 1 | Its three statements are about temperature during a change, not heat in or out. |
+| S14-R10-TU08 | Physical and chemical changes | Which of the following transformations is NOT a chemical change? W) Dissolving a salt in water X) Vaporizing a drop of ethanol Y) Mixing solutions of magnesium sulfate and barium nitrate Z) Heating calcium carbonate until it expels a gas | X) Vaporizing a drop of ethanol | It counts dissolving a salt as a chemical change, but S12-R04-TU13 on this card counts it as physical. |
+| S11-R11-TU18 | Solids, liquids and gases | Which of the following is true about liquids in general? W) Their volume shrinks when becoming a solid X) They form droplets due to viscosity [vis-CAW-sih-tee] Y) They are more densely packed than solids Z) They always efficiently conduct electricity | W) Their volume shrinks when becoming a solid | The answer has a famous exception, water, so the card could confuse. |
+| S12-R01-TU16 | Names of the changes of state | Dry ice is the solid form of what molecule? | Carbon dioxide (accept: CO₂) | Asks what dry ice is made of. |
+| S14-R07-TU11 | Colloids | Pacific Northwest National Lab scientists are studying aerosols. Aerosols are an example of what type of mixture in which the solute and solvent are of different phases? | Suspension (accept: heterogeneous) | Its official answer calls an aerosol a suspension, but the lesson calls it a colloid. |
+| S13-R17-B18 | Boyle's law: pressure and volume | Gay-Lussac's [LOO-saks] Law would be most useful for determining temperature changes of a gas in which of the following situations? W) Within a sealed soda can X) Within a cloud Y) Within a teapot Z) Within a balloon as it is filled | W) Within a sealed soda can | Tests the law for constant volume; too few questions for a card of its own. |
+| S14-R03-B07 | Boyle's law: pressure and volume | Identify all of the following three gas laws that make the assumption that the pressure of a system is kept constant: 1) Boyle's; 2) Charles's; 3) Gay-Lussac's [LOO-sax]. | 2 | Tests the names of three gas laws; too few questions for a card of its own. |
+| S13-R13-B15 | Avogadro's law and molar volume | Given the pressure, volume, and temperature of a gas sample, the ideal gas constant allows you to determine what about that gas sample? W) Chemical identity X) Number of molecules Y) Mass per molecule Z) Root-mean-square velocity | X) Number of molecules | Tests what the ideal gas constant is for, which the lesson does not cover. |
+| S12-R11-TU20 | Solutes and solvents | Which of the following compounds will be most soluble in water at 50 degrees Celsius? W) Sucrose X) Calcium carbonate Y) Vegetable oil Z) Benzene | W) Sucrose | Tests what dissolves in water; the three solubility questions need three different rules. |
+| S14-R10-B16 | Solutes and solvents | Identify all of the following three statements that are true of water solubility: 1) Increasing the temperature increases solubility of sugar; 2) Increasing the temperature increases the rate of dissolving of sugar; 3) Increasing the temperature increases the solubility of calcium carbonate. | 1, 2 | Tests solubility and temperature; the three solubility questions need three different rules. |
+| S15-R04-B08 | Solutes and solvents | Identify all of the following three ionic compounds that are readily soluble in water: 1) Lithium phosphate; 2) Silver nitrate; 3) Calcium hydroxide. | 2 | Tests solubility rules; the three solubility questions need three different rules. |
+| S16-R03-B18 | The pH scale | You dip a piece of pH paper into a one-molar solution of hydrochloric acid. What color does it turn? W) Yellow X) Indigo Y) Red Z) Green | Y) Red | Tests the colors of pH paper, which the lesson does not cover. |
+| S12-R04-TU10 | The pH scale | Kate sips some juice and notices that it is sour. What can she reasonably hypothesize about the juice? W) It likely contains an acid X) It likely contains a base Y) It would likely neutralize with acetic acid Z) It would likely neutralize with muriatic acid | W) It likely contains an acid | Tests that acids taste sour, which the lesson does not cover. |
+| S11-R05-B19 | Strong and weak acids | A chemist is trying to pick a weak base for performing a titration. Which of the following could she choose? W) Potassium hydroxide X) Potassium chloride Y) Potassium acetate Z) Sodium chloride | Y) Potassium acetate | Tests that a salt can be a weak base, which the lesson does not cover. |
+| S12-R13-TU15 | Acids give H⁺ and bases take it (Brønsted-Lowry) | According to the Lewis theory of acids and bases, a base is a species that can donate what? | Electrons (accept: electron pair) | Tests the Lewis definition, which is a different idea; only two questions fit it. |
+| S12-R15-B17 | Alkenes have a carbon-carbon double bond | Identify all of the following three terms that can always be used to describe a compound with a carbon-carbon double bond: 1) Saturated; 2) Alkene; 3) Polymer. | 2 | The bank marks it with a caution. |
+| S11-R14-TU21 | Amines contain nitrogen | Which of the following nitrogen-containing functional groups also contains oxygen? W) Amide [AM-ide] X) Amine [ah-MEEN] Y) Imine [IH-meen] Z) Nitrile [NYE-trial] | W) Amide | Tests amides, which the lesson does not cover. |
+| S16-R06-TU01 | Carboxylic acids have a -COOH group | Scientists at Oak Ridge National Lab are researching methods to program bacteria to convert citric acid into itaconic acid, which involves the loss of a carboxyl group. What gas is produced as a byproduct of this reaction? | Carbon dioxide (accept: CO₂) | Tests which gas comes off when the group is lost, which the lesson does not cover. |
+| S16-R06-B11 | Alcohols have an -OH group | Methoxyethane is an example of what class of organic molecule? W) Alkane X) Alkyne Y) Ketone Z) Ether | Z) Ether | Tests ethers; only this question fits. |
+| S16-R06-B07 | Polymers are long chains of small units | Scientists supported by the Department of Energy are studying biopolymers. Identify all of the following three molecules that are examples of biopolymers: 1) Silk; 2) DNA; 3) Polyethylene. | 1, 2 | Tests natural polymers, which the lesson does not cover. |
+| S16-R08-B02 | Polymers are long chains of small units | Biopolymers are, in general, what type of polymer? W) Polyamide X) Condensation Y) Polyether Z) Thermal | X) Condensation | Tests condensation polymers; the lesson only names them. |
+| S12-R14-B05 | Polymers are long chains of small units | In 2015, scientists at the National Renewable Energy Lab devised a process to derive adipic [ah-DIP-ik] acid from lignin. Adipic acid is used to make what material? W) Nylon X) Plastic Y) Fiberglass Z) Acrylic | W) Nylon | Tests what nylon is made from, which is a condensation polymer. |
+| S14-R02-TU18 | How the parts of the atom were found | After bombarding gold foil with alpha particles, Rutherford noticed that the gold atoms were heavier, but still behaved chemically like gold. What particle did his student, James Chadwick, suggest had been added to the gold? | Neutron | Its story does not match history: Chadwick found the neutron in radiation from beryllium, not in gold that had become heavier. |
+| S13-R07-B15 | Ionization energy | Which of the following species could most easily lose an electron? W) Ar X) Mg²⁺ Y) O²⁻ [Oh two-minus] Z) K | Z) K | It compares atoms with ions, and an oxide ion with a 2− charge also loses an electron easily, so the usual trend does not settle it. |
+| S14-R12-TU12 | Shapes of molecules (VSEPR) | Scientists at Oak Ridge National Lab are using carbon nanotubes to remove salt from water. What is the VSEPR [VESS-pur] hybridization of the carbon atoms in these nanotubes? | sp² | Needs the structure of a nanotube, which the hybrid orbital lesson does not give. |
+| S16-R09-B09 | Shapes of molecules (VSEPR) | Scientists at Brookhaven National Lab are developing new anodes for lithium-ion batteries. The traditional anodes are made of carbon in what VSEPR hybridization state? | sp² | Needs to know that the anodes are graphite and how graphite is built, which the hybrid orbital lesson does not give. |
+| S16-R07-B13 | Shapes of molecules (VSEPR) | Which of the following molecules contains carbon-carbon bonds with the most s-character? W) Ethane X) Ethene Y) Ethyne [ETH-eye-n] Z) Propane | Y) Ethyne | Needs the share of s in each kind of hybrid orbital, which the lesson does not compare. |
+| S12-R16-B23 | Catalysts | What catalyzed process is used to create ammonia from hydrogen and nitrogen gas? | Haber process (accept: Haber-Bosch) | Asks for the name of the Haber process; only this question needs it. |
+| S11-R08-TU15 | What changes the speed of a reaction | Which of the following does not affect the reaction rate of the Haber synthesis of ammonia? W) Physical state of the reactants X) Humidity Y) Temperature Z) Concentration | X) Humidity | Its answer, humidity, is not something the lesson discusses, and the reaction is one special process. |
+| S13-R08-B15 | Density | Rank the following three materials in terms of increasing density: 1) Polystyrene; 2) Glass; 3) Gold. | 1, 2, 3 | Tests remembered densities of three materials, and the lesson does not list two of them. |
+| S12-R03-B13 | Solids, liquids and gases | Identify all of the following three statements that are true of the phases of matter: 1) In solids, atoms vibrate in place; 2) Boiling and evaporation are both types of vaporization; 3) A two-liter glass of ice water has the same thermal energy as a one-liter glass of ice water. | 1 and 2 | Two of its three statements are on other ideas: vaporization and thermal energy. |
+| S11-R14-TU06 | Acids give H⁺ and bases take it (Brønsted-Lowry) | Which of the following is a Bronsted base, but not an Arrhenius [ah-REE-nee-us] base? W) Sodium carbonate X) Triethylamine [try-ethil-ah-MEEN] Y) Lithium hydroxide Z) Potassium oxide | X) Triethylamine | Sodium carbonate can take an H⁺ too, so more than one choice can be right. |

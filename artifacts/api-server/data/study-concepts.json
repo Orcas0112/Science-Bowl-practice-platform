@@ -37,6 +37,18 @@
   {
    "by": "Owner",
    "result": "Chose to add the 18 Energy concepts after these reviews, and 4 Energy questions to cards already in the app."
+  },
+  {
+   "by": "AGY, on Chemistry",
+   "result": "One review of the 73 concepts in the draft: agreed with 60, asked for small changes to 13 and removed none. It could not open the 51 LibreTexts lessons, so for those it judged the questions and the sentences only."
+  },
+  {
+   "by": "GPT, on Chemistry",
+   "result": "One review. It opened every lesson. Asked to remove hybrid orbitals and making ammonia, to replace three lessons, to drop a few questions, to add three concepts, and for clearer focus sentences. All done here, except that molecule shapes keeps its lesson and points to its summary table, as AGY asked. It also suggested new wording or answers for some official questions; those stay as printed, and the doubtful ones have no card."
+  },
+  {
+   "by": "Owner",
+   "result": "Chose to add the 74 Chemistry concepts after these reviews, and 11 Chemistry questions to cards already in the app."
   }
  ],
  "resources": [
@@ -775,6 +787,598 @@
    "url": "https://mitsloan.mit.edu/ideas-made-to-matter/machine-learning-explained",
    "level": "High school and up",
    "type": "web article"
+  },
+  {
+   "id": "openstax-2-2-evolution-of-atomic-theory",
+   "title": "2.2 Evolution of Atomic Theory",
+   "publisher": "OpenStax Chemistry 2e",
+   "url": "https://openstax.org/books/chemistry-2e/pages/2-2-evolution-of-atomic-theory",
+   "level": "First-year college; only the named part is needed",
+   "type": "textbook section"
+  },
+  {
+   "id": "acs-protons-neutrons-electrons",
+   "title": "Lesson 4.1: Protons, Neutrons, and Electrons",
+   "publisher": "American Chemical Society",
+   "url": "https://www.acs.org/middleschoolchemistry/lessonplans/chapter4/lesson1.html",
+   "level": "Middle school",
+   "type": "lesson page"
+  },
+  {
+   "id": "ck12-4-16",
+   "title": "Atomic Number",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/04%3A_Atomic_Structure/4.16%3A_Atomic_Number",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-4-17",
+   "title": "Mass Number",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/04%3A_Atomic_Structure/4.17%3A_Mass_Number",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-4-18",
+   "title": "Isotopes",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/04%3A_Atomic_Structure/4.18%3A_Isotopes",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-4-20",
+   "title": "Calculating Average Atomic Mass",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/04%3A_Atomic_Structure/4.20%3A_Calculating_Average_Atomic_Mass",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "pc-metals-nonmetals-and-ions",
+   "title": "Metals, Nonmetals, and Ions",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/elements-atoms-and-ions/ions/metals-nonmetals-and-ions",
+   "level": "High school, plain language",
+   "type": "web page with practice"
+  },
+  {
+   "id": "ck12-5-12",
+   "title": "Energy Level",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/05%3A_Electrons_in_Atoms/5.12%3A_Energy_Level",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "pc-electron-configurations",
+   "title": "Electron Configurations",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/modern-atomic-model/electrons/electron-configurations",
+   "level": "High school, plain language",
+   "type": "web page with practice"
+  },
+  {
+   "id": "ck12-5-19",
+   "title": "Valence Electrons",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/05%3A_Electrons_in_Atoms/5.19%3A_Valence_Electrons",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-8-02",
+   "title": "Octet Rule",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/08%3A_Ionic_and_Metallic_Bonding/8.02%3A_Octet_Rule",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ucd-flame-test",
+   "title": "Flame Test",
+   "publisher": "UC Davis on LibreTexts",
+   "url": "https://chem.libretexts.org/Courses/University_of_California_Davis/UCDemos/Flame_Test",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "openstax-2-5-the-periodic-table",
+   "title": "2.5 The Periodic Table",
+   "publisher": "OpenStax Chemistry 2e",
+   "url": "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table",
+   "level": "First-year college; only the named part is needed",
+   "type": "textbook section"
+  },
+  {
+   "id": "ck12-6-04",
+   "title": "Modern Periodic Table: Periods and Groups",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/06%3A_The_Periodic_Table/6.04%3A_Modern_Periodic_Table-_Periods_and_Groups",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "pc-electrons-and-the-periodic-table",
+   "title": "Electrons and the Periodic Table",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/modern-atomic-model/electrons/electrons-and-the-periodic-table",
+   "level": "High school, plain language",
+   "type": "web page with practice"
+  },
+  {
+   "id": "usgs-rare-earths",
+   "title": "Rare Earth Elements: Critical Resources for High Technology",
+   "publisher": "U.S. Geological Survey",
+   "url": "https://pubs.usgs.gov/fs/2002/fs087-02/",
+   "level": "High school and up; only the named parts are needed",
+   "type": "fact sheet"
+  },
+  {
+   "id": "ck12-6-21",
+   "title": "Periodic Trends: Electronegativity",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/06%3A_The_Periodic_Table/6.21%3A_Periodic_Trends-_Electronegativity",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-6-15",
+   "title": "Periodic Trends: Atomic Radius",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/06%3A_The_Periodic_Table/6.15%3A_Periodic_Trends-_Atomic_Radius",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-6-17",
+   "title": "Periodic Trends: Ionization Energy",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/06%3A_The_Periodic_Table/6.17%3A_Periodic_Trends_-_Ionization_Energy",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-8-06",
+   "title": "Ionic Bonding",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/08%3A_Ionic_and_Metallic_Bonding/8.06%3A_Ionic_Bonding",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-9-02",
+   "title": "Covalent Bond",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/09%3A_Covalent_Bonding/9.02%3A_Covalent_Bond",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-9-16",
+   "title": "Bond Polarity",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/09%3A_Covalent_Bonding/9.16%3A_Bond_Polarity",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "pc-lewis-electron-dot-structures",
+   "title": "Lewis Electron Dot Structures",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/chemical-bonding-and-molecular-shape/covalent-bonding/lewis-electron-dot-structures",
+   "level": "High school, plain language",
+   "type": "web page with practice"
+  },
+  {
+   "id": "pc-advanced-vsepr",
+   "title": "Advanced VSEPR",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/chemical-bonding-and-molecular-shape/molecular-shape/advanced-vsepr",
+   "level": "High school, plain language",
+   "type": "web page with practice"
+  },
+  {
+   "id": "ck12-9-17",
+   "title": "Polar Molecules",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/09%3A_Covalent_Bonding/9.17%3A_Polar_Molecules",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-9-19",
+   "title": "Hydrogen Bonding",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/09%3A_Covalent_Bonding/9.19%3A_Hydrogen_Bonding",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "openstax-2-4-chemical-formulas",
+   "title": "2.4 Chemical Formulas",
+   "publisher": "OpenStax Chemistry 2e",
+   "url": "https://openstax.org/books/chemistry-2e/pages/2-4-chemical-formulas",
+   "level": "First-year college; only the named part is needed",
+   "type": "textbook section"
+  },
+  {
+   "id": "ck12-7-08",
+   "title": "Formulas for Binary Ionic Compounds",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/07%3A_Chemical_Nomenclature/7.08%3A_Formulas_for_Binary_Ionic_Compounds",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "openstax-2-7-chemical-nomenclature",
+   "title": "2.7 Chemical Nomenclature",
+   "publisher": "OpenStax Chemistry 2e",
+   "url": "https://openstax.org/books/chemistry-2e/pages/2-7-chemical-nomenclature",
+   "level": "First-year college; only the named part is needed",
+   "type": "textbook section"
+  },
+  {
+   "id": "ck12-22-06",
+   "title": "Assigning Oxidation Numbers",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/22%3A_Oxidation-Reduction_Reactions/22.06%3A_Assigning_Oxidation_Numbers",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-7-02",
+   "title": "Empirical Formula",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/07%3A_Chemical_Nomenclature/7.02%3A_Empirical_Formula",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "pc-molar-mass",
+   "title": "Molar Mass",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/mole/quantitative-analysis-of-compounds/molar-mass",
+   "level": "High school, plain language",
+   "type": "web page with practice"
+  },
+  {
+   "id": "ck12-12-02",
+   "title": "Mole Ratios",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/12%3A_Stoichiometry/12.02%3A_Mole_Ratios",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-2-17",
+   "title": "Reactants and Products",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.17%3A_Reactants_and_Products",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-11-03",
+   "title": "Balancing Equations",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/11%3A_Chemical_Reactions/11.03%3A_Balancing_Equations",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "pc-oxidation-and-reduction",
+   "title": "Oxidation and Reduction",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/electrochemistry/redox-reactions/oxidation-and-reduction",
+   "level": "High school, plain language",
+   "type": "web page with practice"
+  },
+  {
+   "id": "ck12-22-08",
+   "title": "Identifying Reaction Types",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/22%3A_Oxidation-Reduction_Reactions/22.08%3A_Identifying_Reaction_Types",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "pc-electrolysis-and-its-applications",
+   "title": "Electrolysis and Its Applications",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/electrochemistry/electrolytic-cells/electrolysis-and-its-applications",
+   "level": "High school, plain language",
+   "type": "web page with practice"
+  },
+  {
+   "id": "ck12-11-08",
+   "title": "Activity Series",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/11%3A_Chemical_Reactions/11.08%3A_Activity_Series",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "pc-collision-model-of-reactions",
+   "title": "The Collision Model of Reactions",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/kinetics-and-equilibrium/kinetics-of-reactions/collision-model-of-reactions",
+   "level": "High school, plain language",
+   "type": "web page with practice"
+  },
+  {
+   "id": "doe-catalysts",
+   "title": "DOE Explains...Catalysts",
+   "publisher": "U.S. Department of Energy",
+   "url": "https://www.energy.gov/science/doe-explainscatalysts",
+   "level": "General readers",
+   "type": "short web page"
+  },
+  {
+   "id": "pc-factors-affecting-reaction-rates",
+   "title": "Factors Affecting Reaction Rates",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/kinetics-and-equilibrium/kinetics-of-reactions/factors-affecting-reaction-rates",
+   "level": "High school, plain language",
+   "type": "web page with practice"
+  },
+  {
+   "id": "ck12-17-03",
+   "title": "Exothermic and Endothermic Processes",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/17%3A_Thermochemistry/17.03%3A_Exothermic_and_Endothermic_Processes",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "openstax-5-1-energy-basics",
+   "title": "5.1 Energy Basics",
+   "publisher": "OpenStax Chemistry 2e",
+   "url": "https://openstax.org/books/chemistry-2e/pages/5-1-energy-basics",
+   "level": "First-year college; only the named part is needed",
+   "type": "textbook section"
+  },
+  {
+   "id": "openstax-5-3-enthalpy",
+   "title": "5.3 Enthalpy",
+   "publisher": "OpenStax Chemistry 2e",
+   "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy",
+   "level": "First-year college; only the named part is needed",
+   "type": "textbook section"
+  },
+  {
+   "id": "ck12-3-11",
+   "title": "Density",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/03%3A_Measurements/3.11%3A_Density",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-2-04",
+   "title": "Extensive and Intensive Properties",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.04%3A_Extensive_and_Intensive_Properties",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "pc-physical-chemical-changes",
+   "title": "Chemical and Physical Changes",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/matter/properties-of-matter/physical-chemical-changes",
+   "level": "High school, plain language",
+   "type": "web page with practice"
+  },
+  {
+   "id": "ck12-2-05",
+   "title": "States of Matter",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.05%3A_States_of_Matter",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "pc-boiling-and-melting",
+   "title": "Boiling and Melting",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/solids-liquids-and-intermolecular-forces/properties-of-liquids/boiling-and-melting",
+   "level": "High school, plain language",
+   "type": "web page with practice"
+  },
+  {
+   "id": "ck12-17-10",
+   "title": "Heats of Fusion and Solidification",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/17%3A_Thermochemistry/17.10%3A_Heats_of_Fusion_and_Solidification",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "openstax-10-4-phase-diagrams",
+   "title": "10.4 Phase Diagrams",
+   "publisher": "OpenStax Chemistry 2e",
+   "url": "https://openstax.org/books/chemistry-2e/pages/10-4-phase-diagrams",
+   "level": "First-year college; only the named part is needed",
+   "type": "textbook section"
+  },
+  {
+   "id": "ck12-13-17",
+   "title": "Amorphous Solids",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/13%3A_States_of_Matter/13.17%3A_Amorphous_Solids",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-2-07",
+   "title": "Mixture",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.07%3A_Mixture",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-15-11",
+   "title": "Colloids",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/15%3A_Water/15.11%3A_Colloids",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-2-10",
+   "title": "Separating Mixtures",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.10%3A_Separating_Mixtures",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-8-12",
+   "title": "Alloys",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/08%3A_Ionic_and_Metallic_Bonding/8.12%3A_Alloys",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-14-03",
+   "title": "Boyle's Law",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/14%3A_The_Behavior_of_Gases/14.03%3A_Boyle's_Law",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-10-06",
+   "title": "Avogadro's Hypothesis and Molar Volume",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/10%3A_The_Mole/10.06%3A_Avogadro's_Hypothesis_and_Molar_Volume",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "pc-what-is-a-solution",
+   "title": "What is a Solution?",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/solutions/model-of-solutions/what-is-a-solution",
+   "level": "High school, plain language",
+   "type": "web page with practice"
+  },
+  {
+   "id": "openstax-3-3-molarity",
+   "title": "3.3 Molarity",
+   "publisher": "OpenStax Chemistry 2e",
+   "url": "https://openstax.org/books/chemistry-2e/pages/3-3-molarity",
+   "level": "First-year college; only the named part is needed",
+   "type": "textbook section"
+  },
+  {
+   "id": "ck12-21-09",
+   "title": "The pH Scale",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.09%3A_The_pH_Scale",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "pc-ph-scale",
+   "title": "The pH Scale",
+   "publisher": "The Physics Classroom",
+   "url": "https://www.physicsclassroom.com/tutorial/acids-and-bases/acids-and-bases-in-aqueous-solutions/ph-scale",
+   "level": "High school, plain language",
+   "type": "web page with practice"
+  },
+  {
+   "id": "ck12-21-12",
+   "title": "Strong and Weak Acids and Acid Ionization Constant",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.12%3A_Strong_and_Weak_Acids_and_Acid_Ionization_Constant_(K_texta)",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-21-16",
+   "title": "Neutralization Reaction and Net Ionic Equations for Neutralization Reactions",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.16%3A_Neutralization_Reaction_and_Net_Ionic_Equations_for_Neutralization_Reactions",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-21-06",
+   "title": "Brønsted-Lowry Acid-Base Reactions",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.06%3A_Brnsted-Lowry_Acid-Base_Reactions",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-25-02",
+   "title": "Straight-Chain Alkanes",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.02%3A_Straight-Chain_Alkanes",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-25-04",
+   "title": "Alkenes and Alkynes",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.04%3A_Alkenes_and_Alkynes",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-25-05",
+   "title": "Isomers",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.05%3A_Isomers",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-25-09",
+   "title": "Alcohols",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.09%3A_Alcohols",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-25-14",
+   "title": "Amines",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.14%3A_Amines",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-25-12",
+   "title": "Carboxylic Acids",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.12%3A_Carboxylic_Acids",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-25-18",
+   "title": "Condensation Reactions",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.18%3A_Condensation_Reactions",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "ck12-25-19",
+   "title": "Polymerization - Addition Polymers",
+   "publisher": "CK-12 on LibreTexts",
+   "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.19%3A_Polymerization_-_Addition_Polymers",
+   "level": "High school, plain language",
+   "type": "short web page"
   }
  ],
  "concepts": [
@@ -2244,7 +2848,11 @@
    "focus": "An object floats if it is less dense than the fluid, and its specific gravity, its density divided by water's, is the part under water when it floats in water.",
    "resourceId": "pc-sinking-floating",
    "whereToLook": "\"What Makes an Object Sink or Float?\" and \"Percent Submerged\".",
-   "tossups": [],
+   "tossups": [
+    {
+     "id": "S13-R03-TU06"
+    }
+   ],
    "bonuses": [
     {
      "id": "S13-R03-B06",
@@ -2261,6 +2869,9 @@
     {
      "id": "S16-R03-B04",
      "extraStep": "The sentence on the card explains specific gravity. The lesson does not name it."
+    },
+    {
+     "id": "S13-R09-B15"
     }
    ]
   },
@@ -2341,6 +2952,10 @@
     },
     {
      "id": "S16-R07-B05"
+    },
+    {
+     "id": "S15-R10-B05",
+     "extraStep": "Change to kelvin and back."
     }
    ]
   },
@@ -2354,6 +2969,9 @@
     {
      "id": "S15-R10-TU15",
      "extraStep": "No heat transfer is what makes it adiabatic."
+    },
+    {
+     "id": "S14-R06-TU07"
     }
    ],
    "bonuses": [
@@ -2400,6 +3018,9 @@
     },
     {
      "id": "S16-R03-TU10"
+    },
+    {
+     "id": "S16-R04-TU15"
     }
    ],
    "bonuses": [
@@ -2483,6 +3104,9 @@
    "bonuses": [
     {
      "id": "S13-R14-B20"
+    },
+    {
+     "id": "S13-R02-B07"
     }
    ]
   },
@@ -2492,7 +3116,11 @@
    "focus": "In alpha decay the mass number goes down by 4 and the atomic number goes down by 2.",
    "resourceId": "pc-nuclear-decay",
    "whereToLook": "\"Alpha Decay\".",
-   "tossups": [],
+   "tossups": [
+    {
+     "id": "S14-R05-TU07"
+    }
+   ],
    "bonuses": [
     {
      "id": "S11-R05-B14"
@@ -2810,6 +3438,9 @@
    "tossups": [
     {
      "id": "S12-R08-TU04"
+    },
+    {
+     "id": "S11-R16-TU17"
     }
    ],
    "bonuses": [
@@ -2822,6 +3453,9 @@
     },
     {
      "id": "S15-R04-B15"
+    },
+    {
+     "id": "S13-R06-B10"
     }
    ]
   },
@@ -2863,6 +3497,10 @@
     {
      "id": "S11-R04-B06",
      "extraStep": "While something melts or boils, added energy does not raise its temperature."
+    },
+    {
+     "id": "S15-R09-B01",
+     "extraStep": "Faster particles also raise the pressure."
     }
    ]
   },
@@ -2909,6 +3547,9 @@
    "bonuses": [
     {
      "id": "S11-R05-B02"
+    },
+    {
+     "id": "S12-R06-B07"
     }
    ]
   },
@@ -3198,6 +3839,1903 @@
     },
     {
      "id": "S16-R05-B06"
+    }
+   ]
+  },
+  {
+   "id": "finding-the-parts-of-the-atom",
+   "name": "How the parts of the atom were found",
+   "focus": "Thomson discovered the negative electron, Rutherford discovered the small positive nucleus and identified the proton, and Chadwick discovered the neutron, which has no charge.",
+   "resourceId": "openstax-2-2-evolution-of-atomic-theory",
+   "whereToLook": "Thomson's cathode ray tube, Rutherford's gold foil experiment, and the last paragraph, on Chadwick in 1932. Skip the calculations.",
+   "tossups": [
+    {
+     "id": "S12-R01-TU06"
+    },
+    {
+     "id": "S12-R09-TU22"
+    },
+    {
+     "id": "S13-R14-TU17"
+    },
+    {
+     "id": "S12-R06-TU23"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R09-B15"
+    },
+    {
+     "id": "S13-R10-B05"
+    }
+   ]
+  },
+  {
+   "id": "where-the-particles-are",
+   "name": "Where protons, neutrons and electrons are",
+   "focus": "Protons and neutrons are in the nucleus at the center of an atom, and electrons move in the space around it, in regions called orbitals.",
+   "resourceId": "acs-protons-neutrons-electrons",
+   "whereToLook": "\"Key Concepts\" at the top. The rest is for teachers.",
+   "tossups": [
+    {
+     "id": "S12-R03-TU03"
+    },
+    {
+     "id": "S14-R06-TU08"
+    },
+    {
+     "id": "S14-R14-TU10",
+     "extraStep": "The focus sentence names the regions: orbitals."
+    },
+    {
+     "id": "S13-R03-TU04",
+     "extraStep": "A deuteron is the nucleus of hydrogen-2, with one of each."
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "atomic-number",
+   "name": "Atomic number counts protons",
+   "focus": "The atomic number is the number of protons, which decides the element, and a neutral atom has the same number of electrons.",
+   "resourceId": "ck12-4-16",
+   "whereToLook": "\"Atomic Number\".",
+   "tossups": [
+    {
+     "id": "S12-R04-TU17"
+    },
+    {
+     "id": "S13-R01-TU12"
+    },
+    {
+     "id": "S15-R08-TU02",
+     "extraStep": "Look up beryllium on the periodic table: number 4."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R10-B08"
+    },
+    {
+     "id": "S12-R01-B16",
+     "extraStep": "Atoms of one element can have different masses, so the name alone does not give the mass."
+    },
+    {
+     "id": "S14-R11-B07",
+     "extraStep": "Look up neon on the periodic table: number 10."
+    }
+   ]
+  },
+  {
+   "id": "mass-number-and-neutrons",
+   "name": "Mass number and counting neutrons",
+   "focus": "The mass number is protons plus neutrons, so the number of neutrons is the mass number minus the atomic number.",
+   "resourceId": "ck12-4-17",
+   "whereToLook": "\"Mass Number\" and its example.",
+   "tossups": [
+    {
+     "id": "S12-R04-TU08"
+    },
+    {
+     "id": "S13-R05-TU11"
+    },
+    {
+     "id": "S14-R13-TU17"
+    },
+    {
+     "id": "S11-R05-TU14"
+    },
+    {
+     "id": "S11-R07-TU13"
+    },
+    {
+     "id": "S13-R11-TU17",
+     "extraStep": "Tritium is hydrogen-3."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R07-B13"
+    },
+    {
+     "id": "S11-R11-B03"
+    },
+    {
+     "id": "S14-R07-B23"
+    },
+    {
+     "id": "S11-R04-B05",
+     "extraStep": "Find the neutrons in all three atoms, then compare."
+    }
+   ]
+  },
+  {
+   "id": "isotopes",
+   "name": "Isotopes",
+   "focus": "Isotopes are atoms of the same element, with the same number of protons, that have different numbers of neutrons.",
+   "resourceId": "ck12-4-18",
+   "whereToLook": "\"What are Isotopes?\"",
+   "tossups": [
+    {
+     "id": "S11-R09-TU05"
+    },
+    {
+     "id": "S13-R02-TU18"
+    },
+    {
+     "id": "S14-R02-TU11"
+    },
+    {
+     "id": "S15-R04-TU10",
+     "extraStep": "Carbon-12 is the common one, and carbon-14 is not stable."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R02-B11",
+     "extraStep": "The other two statements test that atoms are mostly empty space and that hydrogen-1 has no neutron."
+    },
+    {
+     "id": "S15-R02-B07",
+     "extraStep": "Tritium is hydrogen-3."
+    }
+   ]
+  },
+  {
+   "id": "average-atomic-mass",
+   "name": "Average atomic mass",
+   "focus": "The atomic mass on the periodic table is a weighted average of an element's isotopes, so common isotopes count more than rare ones and no single atom has to have that mass.",
+   "resourceId": "ck12-4-20",
+   "whereToLook": "\"Percent Natural Abundance\": the table and the chlorine paragraph. You can skip the calculation.",
+   "tossups": [
+    {
+     "id": "S12-R14-TU02"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R17-B17"
+    },
+    {
+     "id": "S16-R02-B04"
+    },
+    {
+     "id": "S13-R03-B10",
+     "extraStep": "Then subtract lithium's 3 protons."
+    }
+   ]
+  },
+  {
+   "id": "ions",
+   "name": "Ions have gained or lost electrons",
+   "focus": "An ion is a charged atom or group of atoms: losing electrons makes it positive, as metals usually do, and gaining electrons makes it negative, as nonmetals often do.",
+   "resourceId": "pc-metals-nonmetals-and-ions",
+   "whereToLook": "\"Atoms versus Ions\", then \"Predicted Ion Charges for Main Group Metals and Nonmetals\".",
+   "tossups": [
+    {
+     "id": "S16-R02-TU12"
+    },
+    {
+     "id": "S13-R06-TU05"
+    },
+    {
+     "id": "S14-R13-TU03"
+    },
+    {
+     "id": "S14-R03-TU15",
+     "extraStep": "The (II) in lead (II) means a charge of 2+."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R02-B05"
+    },
+    {
+     "id": "S16-R02-B12",
+     "extraStep": "Two protons make it helium."
+    }
+   ]
+  },
+  {
+   "id": "electrons-in-each-energy-level",
+   "name": "How many electrons each energy level holds",
+   "focus": "Energy level n has n subshells and holds at most 2n² electrons, which gives 2, 8, 18 and 32 for the first four levels.",
+   "resourceId": "ck12-5-12",
+   "whereToLook": "\"Energy Levels and Orbitals\" and the picture above it.",
+   "tossups": [
+    {
+     "id": "S12-R02-TU11"
+    },
+    {
+     "id": "S14-R17-TU08"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R10-B14"
+    },
+    {
+     "id": "S15-R10-B15",
+     "extraStep": "The focus sentence says level n has n subshells, and 32 electrons means level four."
+    }
+   ]
+  },
+  {
+   "id": "filling-orbitals",
+   "name": "How electrons fill orbitals",
+   "focus": "Electrons fill the lowest energy orbitals first, Hund's rule says they take orbitals of equal energy one each before pairing up, and at most two fit in an orbital.",
+   "resourceId": "pc-electron-configurations",
+   "whereToLook": "\"Rules for Electron Configurations\", then \"Examples of Electron Configurations\".",
+   "tossups": [
+    {
+     "id": "S16-R07-TU13"
+    },
+    {
+     "id": "S14-R15-TU09",
+     "extraStep": "A level that is not degenerate has just one orbital."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S16-R06-B17"
+    }
+   ]
+  },
+  {
+   "id": "valence-electrons",
+   "name": "Valence electrons",
+   "focus": "Valence electrons are the electrons in the outermost energy level, and across a row of the main groups the number goes up by one each step.",
+   "resourceId": "ck12-5-19",
+   "whereToLook": "\"Valence Electrons\". The whole page is short.",
+   "tossups": [
+    {
+     "id": "S15-R02-TU05"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R11-B16"
+    },
+    {
+     "id": "S16-R01-B14"
+    }
+   ]
+  },
+  {
+   "id": "noble-gas-electrons",
+   "name": "Full outer levels, like a noble gas",
+   "focus": "Atoms often gain, lose or share electrons to get a full outer energy level like a noble gas, which is two electrons for helium and eight for the others.",
+   "resourceId": "ck12-8-02",
+   "whereToLook": "\"Octet Rule\".",
+   "tossups": [
+    {
+     "id": "S12-R09-TU05",
+     "extraStep": "Sodium loses one electron, from 11 to 10."
+    },
+    {
+     "id": "S12-R11-TU09",
+     "extraStep": "Hydrogen needs one more electron to be like helium."
+    },
+    {
+     "id": "S14-R16-TU23",
+     "extraStep": "After sodium loses one electron, the level below is full."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R12-B16"
+    }
+   ]
+  },
+  {
+   "id": "flame-colors",
+   "name": "Flame colors",
+   "focus": "Heat lifts electrons to higher energy and they give off light as they fall back, with a color that depends on the metal, such as green for barium and green or blue for copper.",
+   "resourceId": "ucd-flame-test",
+   "whereToLook": "The list of colors and the explanation of excited electrons. Do not try this at home.",
+   "tossups": [
+    {
+     "id": "S15-R01-TU01"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S15-R03-B04"
+    },
+    {
+     "id": "S12-R02-B18",
+     "extraStep": "Copper can look green or blue, depending on the compound; blue in fireworks is the clue."
+    }
+   ]
+  },
+  {
+   "id": "metals-nonmetals-metalloids",
+   "name": "Metals, nonmetals and metalloids",
+   "focus": "Metals usually conduct heat and electricity well and bend without breaking, nonmetals usually do not, and metalloids, such as silicon and germanium, are in between and sit along the stair-step line.",
+   "resourceId": "openstax-2-5-the-periodic-table",
+   "whereToLook": "The paragraph that sorts elements into metals, nonmetals and metalloids, and Figure 2.26, where the colors show each class.",
+   "tossups": [
+    {
+     "id": "S12-R02-TU06"
+    },
+    {
+     "id": "S11-R09-TU14"
+    },
+    {
+     "id": "S16-R03-TU18"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R12-B08",
+     "extraStep": "Metals, not nonmetals, generally form basic oxides."
+    },
+    {
+     "id": "S13-R06-B03",
+     "extraStep": "Nonmetals gain electrons and form negative ions."
+    }
+   ]
+  },
+  {
+   "id": "groups-behave-alike",
+   "name": "Elements in the same column behave alike",
+   "focus": "Elements in the same column, or group, of the periodic table have similar outer electrons, so they react in similar ways.",
+   "resourceId": "ck12-6-04",
+   "whereToLook": "\"The Modern Periodic Table\": the parts on groups.",
+   "tossups": [
+    {
+     "id": "S13-R06-TU14"
+    },
+    {
+     "id": "S16-R03-TU06"
+    },
+    {
+     "id": "S12-R13-TU23"
+    },
+    {
+     "id": "S12-R11-TU16",
+     "extraStep": "The column with one outer electron is group 1, the alkali metals."
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "orbital-blocks",
+   "name": "Blocks of the periodic table: s, p, d and f",
+   "focus": "The periodic table has blocks named for the orbital being filled: s on the left, p on the right, d for the transition metals and f for the lanthanides and actinides.",
+   "resourceId": "pc-electrons-and-the-periodic-table",
+   "whereToLook": "\"The d Block Elements\" and \"The f Block Elements\": the first paragraph of each.",
+   "tossups": [
+    {
+     "id": "S14-R09-TU03"
+    },
+    {
+     "id": "S14-R16-TU03",
+     "extraStep": "Find the element that is not in the d block."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R17-B09"
+    }
+   ]
+  },
+  {
+   "id": "rare-earth-elements",
+   "name": "Rare earth elements",
+   "focus": "The rare earth elements are 17 metals, the lanthanides plus scandium and yttrium, most are far more common than gold, and neodymium makes strong magnets while gadolinium is used in some MRI scans.",
+   "resourceId": "usgs-rare-earths",
+   "whereToLook": "The list of elements, \"Rare Earth Element Abundances\", which compares them with gold, and the paragraph that starts \"Permanent magnet technology\".",
+   "tossups": [
+    {
+     "id": "S13-R17-TU11",
+     "extraStep": "Neodymium is in the tiny strong magnets of a phone speaker; promethium is radioactive."
+    },
+    {
+     "id": "S15-R06-TU06",
+     "extraStep": "Gadolinium is the only lanthanide among the choices."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S15-R04-B10"
+    }
+   ]
+  },
+  {
+   "id": "electronegativity",
+   "name": "Electronegativity",
+   "focus": "Electronegativity is how strongly an atom pulls on shared electrons in a bond, and it generally goes up toward fluorine, which has the highest value.",
+   "resourceId": "ck12-6-21",
+   "whereToLook": "\"Electronegativity\" and \"Trends\".",
+   "tossups": [
+    {
+     "id": "S13-R10-TU14"
+    },
+    {
+     "id": "S15-R03-TU04"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R14-B13"
+    }
+   ]
+  },
+  {
+   "id": "atomic-radius",
+   "name": "The size of atoms",
+   "focus": "Atoms generally get smaller from left to right across a row and bigger from top to bottom down a column.",
+   "resourceId": "ck12-6-15",
+   "whereToLook": "\"Periodic Trend\" and \"Group Trend\".",
+   "tossups": [
+    {
+     "id": "S16-R01-TU14"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R16-B05"
+    },
+    {
+     "id": "S16-R04-B15"
+    }
+   ]
+  },
+  {
+   "id": "ionization-energy",
+   "name": "Ionization energy",
+   "focus": "The first ionization energy is the energy needed to remove one electron from an atom, and it generally goes up from left to right and from bottom to top, so noble gases are high and alkali metals are low.",
+   "resourceId": "ck12-6-17",
+   "whereToLook": "\"Ionization Energy\": the graph and the text around it.",
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S11-R17-B04"
+    },
+    {
+     "id": "S16-R05-B16"
+    },
+    {
+     "id": "S16-R06-B13"
+    }
+   ]
+  },
+  {
+   "id": "ionic-bonds",
+   "name": "Ionic bonds",
+   "focus": "An ionic bond is the pull between positive and negative ions, and it usually forms between a metal and a nonmetal.",
+   "resourceId": "ck12-8-06",
+   "whereToLook": "\"Ionic Bonds\".",
+   "tossups": [
+    {
+     "id": "S11-R06-TU21"
+    },
+    {
+     "id": "S12-R03-TU10"
+    },
+    {
+     "id": "S13-R17-TU18"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R05-B11"
+    }
+   ]
+  },
+  {
+   "id": "covalent-bonds",
+   "name": "Covalent bonds",
+   "focus": "A covalent bond forms when two atoms, usually both nonmetals, share one or more pairs of electrons.",
+   "resourceId": "ck12-9-02",
+   "whereToLook": "\"Sharing Electrons\" and \"Covalent Compounds and Diatomic Elements\".",
+   "tossups": [
+    {
+     "id": "S11-R09-TU20"
+    },
+    {
+     "id": "S12-R12-TU16"
+    },
+    {
+     "id": "S12-R13-TU07"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R16-B13"
+    }
+   ]
+  },
+  {
+   "id": "bond-polarity",
+   "name": "Polar bonds",
+   "focus": "The bigger the difference in electronegativity between two atoms, the more unevenly they share electrons and the more ionic the bond is.",
+   "resourceId": "ck12-9-16",
+   "whereToLook": "\"Bond Polarity\" and \"Polar Covalent Bonds\".",
+   "tossups": [
+    {
+     "id": "S16-R09-TU01",
+     "extraStep": "The biggest difference is between cesium and fluorine."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S15-R04-B03"
+    },
+    {
+     "id": "S13-R12-B03",
+     "extraStep": "The atom with the lower electronegativity is the positive end."
+    }
+   ]
+  },
+  {
+   "id": "lone-pairs",
+   "name": "Lone pairs in Lewis diagrams",
+   "focus": "A lone pair is two outer electrons that are not shared in a bond, and water has two lone pairs, both on the oxygen.",
+   "resourceId": "pc-lewis-electron-dot-structures",
+   "whereToLook": "\"Shared Pairs vs. Unshared Pairs\", then \"Practice #2: H2O\".",
+   "tossups": [
+    {
+     "id": "S11-R16-TU13"
+    },
+    {
+     "id": "S12-R08-TU15"
+    },
+    {
+     "id": "S15-R09-TU06"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R14-B06"
+    },
+    {
+     "id": "S12-R10-B10",
+     "extraStep": "Draw carbon dioxide: each oxygen has two lone pairs."
+    }
+   ]
+  },
+  {
+   "id": "molecule-shapes",
+   "name": "Shapes of molecules (VSEPR)",
+   "focus": "Bonds and lone pairs spread out around the central atom: three bonds lie flat, four make a tetrahedron and five make a trigonal bipyramid, while three bonds and a lone pair make a pyramid and two bonds and two lone pairs make a bent shape.",
+   "resourceId": "pc-advanced-vsepr",
+   "whereToLook": "The table in \"Complete Summary of the Various Molecular Geometries\". Then read about any shape you missed: trigonal planar, tetrahedral or trigonal bipyramidal. You can skip the octahedral section.",
+   "tossups": [
+    {
+     "id": "S11-R12-TU21"
+    },
+    {
+     "id": "S11-R15-TU23"
+    },
+    {
+     "id": "S15-R05-TU10"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S15-R04-B13"
+    },
+    {
+     "id": "S16-R03-B12"
+    },
+    {
+     "id": "S13-R12-B22",
+     "extraStep": "The double bond in formaldehyde counts as one group, so there are three groups."
+    }
+   ]
+  },
+  {
+   "id": "polar-molecules",
+   "name": "Polar molecules",
+   "focus": "A molecule is polar when its shape keeps the pulls of its bonds from canceling, so one end is slightly positive and the other slightly negative.",
+   "resourceId": "ck12-9-17",
+   "whereToLook": "\"Polar Molecules\", above all the picture that compares carbon dioxide with water.",
+   "tossups": [
+    {
+     "id": "S13-R08-TU15"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R13-B07"
+    },
+    {
+     "id": "S13-R13-B23",
+     "extraStep": "Phosphine is a pyramid like ammonia, so its small pulls do not cancel; methane is even all around, so its pulls do."
+    },
+    {
+     "id": "S14-R11-B02",
+     "extraStep": "Carbon dioxide cancels to zero; the other two are compared by how unequal the atoms are."
+    },
+    {
+     "id": "S15-R07-B08",
+     "extraStep": "Octane has only carbon and hydrogen, so it is nonpolar."
+    },
+    {
+     "id": "S12-R12-B22",
+     "extraStep": "Also tests that methanol is covalent."
+    }
+   ]
+  },
+  {
+   "id": "hydrogen-bonds",
+   "name": "Hydrogen bonds",
+   "focus": "A hydrogen bond is a pull between molecules, from a hydrogen joined to nitrogen, oxygen or fluorine toward a lone pair on a nearby molecule, and it holds water molecules together.",
+   "resourceId": "ck12-9-19",
+   "whereToLook": "\"Hydrogen Bonding\", including the part on ice.",
+   "tossups": [
+    {
+     "id": "S11-R07-TU09"
+    },
+    {
+     "id": "S13-R02-TU22",
+     "extraStep": "The lesson does not mention heat capacity; the strong pull is why water is hard to heat."
+    },
+    {
+     "id": "S12-R10-TU14",
+     "extraStep": "Hydrogen bonds hold ice in an open pattern with gaps, so its molecules are farther apart than in liquid water."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R10-B17"
+    },
+    {
+     "id": "S14-R13-B09"
+    }
+   ]
+  },
+  {
+   "id": "counting-atoms-in-a-formula",
+   "name": "Counting atoms in a formula",
+   "focus": "A small number after a symbol counts that atom, no small number means one, and a number in front multiplies the whole formula.",
+   "resourceId": "openstax-2-4-chemical-formulas",
+   "whereToLook": "The paragraph that compares H₂ and 2H, with Figure 2.18.",
+   "tossups": [
+    {
+     "id": "S13-R16-TU02",
+     "extraStep": "Ammonium bicarbonate is NH₄HCO₃, so count both places with hydrogen."
+    },
+    {
+     "id": "S11-R17-TU21",
+     "extraStep": "MgO has one magnesium ion for each oxide ion, so half of the ions, whatever the mass."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R03-B19",
+     "extraStep": "Mg₃N₂ has 3 magnesium atoms, and there are two of the whole formula."
+    }
+   ]
+  },
+  {
+   "id": "ionic-formulas",
+   "name": "Writing formulas for ionic compounds",
+   "focus": "Use the smallest number of each ion that makes the charges add up to zero, with parentheses around a group such as OH⁻ when there is more than one of it.",
+   "resourceId": "ck12-7-08",
+   "whereToLook": "\"Writing Formulas for Binary Ionic Compounds\".",
+   "tossups": [
+    {
+     "id": "S13-R02-TU16"
+    },
+    {
+     "id": "S12-R14-TU17",
+     "extraStep": "Ferric means iron with a 3+ charge."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S16-R03-B06"
+    },
+    {
+     "id": "S13-R17-B04",
+     "extraStep": "The (I) means copper with a 1+ charge."
+    },
+    {
+     "id": "S14-R10-B04",
+     "extraStep": "Hydroxide is a group, OH⁻, so it needs parentheses."
+    },
+    {
+     "id": "S16-R01-B02",
+     "extraStep": "Barium is 2+, so its partner must be 2−."
+    }
+   ]
+  },
+  {
+   "id": "naming-compounds",
+   "name": "Naming compounds",
+   "focus": "Name the positive ion first and the negative ion second in an ionic compound, and use prefixes such as di-, tri- and tetra- to count atoms in a compound of two nonmetals.",
+   "resourceId": "openstax-2-7-chemical-nomenclature",
+   "whereToLook": "The first paragraph of \"Ionic Compounds\" with Tables 2.6 and 2.7, then the prefixes in Table 2.10 and the examples in Table 2.11. Stop before \"Binary Acids\".",
+   "tossups": [
+    {
+     "id": "S11-R02-TU05"
+    },
+    {
+     "id": "S11-R14-TU11"
+    },
+    {
+     "id": "S12-R05-TU19"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R01-B09",
+     "extraStep": "NO₃⁻ is a group with its own name, nitrate."
+    },
+    {
+     "id": "S11-R13-B02",
+     "extraStep": "Ferrous is the old name for iron(II)."
+    }
+   ]
+  },
+  {
+   "id": "oxidation-numbers",
+   "name": "Oxidation numbers",
+   "focus": "Oxygen is usually −2 and hydrogen is usually +1, or −1 when joined to a metal, and all the oxidation numbers add up to the total charge, which is zero for a compound.",
+   "resourceId": "ck12-22-06",
+   "whereToLook": "The list of rules and the two examples in \"Assigning Oxidation Numbers\".",
+   "tossups": [
+    {
+     "id": "S16-R07-TU15"
+    },
+    {
+     "id": "S14-R13-TU07",
+     "extraStep": "Rust is mostly Fe₂O₃ with water."
+    },
+    {
+     "id": "S14-R10-TU17",
+     "extraStep": "Nitrogen joined to metals is the nitride ion, 3−."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R16-B13"
+    },
+    {
+     "id": "S12-R07-B20"
+    },
+    {
+     "id": "S13-R12-B12"
+    },
+    {
+     "id": "S16-R09-B13"
+    },
+    {
+     "id": "S13-R03-B03"
+    },
+    {
+     "id": "S16-R08-B14",
+     "extraStep": "This is the exception: hydrogen joined to a metal is −1."
+    },
+    {
+     "id": "S12-R09-B11",
+     "extraStep": "Ferric oxide is Fe₂O₃."
+    },
+    {
+     "id": "S13-R04-B12",
+     "extraStep": "Work backward from +4 to CO₂."
+    },
+    {
+     "id": "S11-R17-B21",
+     "extraStep": "The carbon ends up in carbon dioxide."
+    },
+    {
+     "id": "S16-R04-B17",
+     "extraStep": "Four oxygens are −8, which three irons must balance."
+    }
+   ]
+  },
+  {
+   "id": "empirical-formulas",
+   "name": "Empirical formulas",
+   "focus": "The empirical formula shows the smallest whole-number ratio of the atoms in a compound.",
+   "resourceId": "ck12-7-02",
+   "whereToLook": "\"Empirical Formula\". It uses glucose as the example.",
+   "tossups": [
+    {
+     "id": "S13-R04-TU13"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R14-B11"
+    },
+    {
+     "id": "S14-R03-B23",
+     "extraStep": "Hydrogen peroxide is H₂O₂."
+    },
+    {
+     "id": "S12-R11-B04",
+     "extraStep": "Polyethylene is made from ethylene, C₂H₄."
+    }
+   ]
+  },
+  {
+   "id": "molar-mass",
+   "name": "Molar mass",
+   "focus": "Molar mass is the grams in one mole, found by adding the atomic masses in the formula, and moles times molar mass gives grams.",
+   "resourceId": "pc-molar-mass",
+   "whereToLook": "\"Molar Mass Concept\" and \"How to Calculate the Molar Mass of Compounds\".",
+   "tossups": [
+    {
+     "id": "S13-R15-TU09"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R06-B17"
+    },
+    {
+     "id": "S12-R14-B02"
+    },
+    {
+     "id": "S14-R10-B01"
+    },
+    {
+     "id": "S16-R01-B08"
+    },
+    {
+     "id": "S13-R11-B16"
+    },
+    {
+     "id": "S15-R08-B07",
+     "extraStep": "Divide grams by molar mass, and keep milli with milli. The question rounds barium to 140 grams per mole."
+    },
+    {
+     "id": "S13-R01-B06",
+     "extraStep": "Divide the mass of the hydrogen by the mass of the whole molecule."
+    }
+   ]
+  },
+  {
+   "id": "mole-ratios",
+   "name": "Mole ratios from an equation",
+   "focus": "The numbers in front of the formulas in a balanced equation give the ratio of particles, or of moles, used and made.",
+   "resourceId": "ck12-12-02",
+   "whereToLook": "\"Mole Ratios\" and the example.",
+   "tossups": [
+    {
+     "id": "S11-R03-TU19"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R08-B12"
+    },
+    {
+     "id": "S12-R14-B17",
+     "extraStep": "Write and balance the equation first."
+    },
+    {
+     "id": "S14-R13-B17",
+     "extraStep": "Write and balance the equation first."
+    },
+    {
+     "id": "S15-R01-B06",
+     "extraStep": "Write and balance the equation first."
+    },
+    {
+     "id": "S15-R05-B05",
+     "extraStep": "The sodium hydroxide runs out first; then change moles of water to grams."
+    }
+   ]
+  },
+  {
+   "id": "reactants-and-products",
+   "name": "Reactants and products",
+   "focus": "Reactants are what you start with, on the left of the arrow, and products are what is made, on the right.",
+   "resourceId": "ck12-2-17",
+   "whereToLook": "\"Chemical Equation\".",
+   "tossups": [
+    {
+     "id": "S12-R05-TU11"
+    },
+    {
+     "id": "S13-R06-TU03"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R16-B02",
+     "extraStep": "Match the names to formulas: methanol is CH₄O and formaldehyde is CH₂O."
+    }
+   ]
+  },
+  {
+   "id": "balancing-equations",
+   "name": "Balancing equations",
+   "focus": "Put the smallest whole numbers in front of the formulas that give both sides the same number of each kind of atom, and never change the small numbers inside a formula.",
+   "resourceId": "ck12-11-03",
+   "whereToLook": "\"Balancing Chemical Equations\" and the example.",
+   "tossups": [
+    {
+     "id": "S14-R17-TU17",
+     "extraStep": "Silver sulfide is Ag₂S."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R16-B16"
+    },
+    {
+     "id": "S13-R05-B01"
+    },
+    {
+     "id": "S13-R01-B12",
+     "extraStep": "Methane is CH₄; burning uses oxygen and makes carbon dioxide and water."
+    },
+    {
+     "id": "S13-R09-B22",
+     "extraStep": "Ferric oxide is Fe₂O₃."
+    }
+   ]
+  },
+  {
+   "id": "oxidation-and-reduction",
+   "name": "Oxidation and reduction",
+   "focus": "Oxidation is losing electrons and reduction is gaining electrons, and a reducing agent gives electrons away.",
+   "resourceId": "pc-oxidation-and-reduction",
+   "whereToLook": "\"LEO the Lion says GER\" and \"Oxidizing and Reducing Agents\".",
+   "tossups": [
+    {
+     "id": "S13-R07-TU15"
+    },
+    {
+     "id": "S16-R06-TU11"
+    },
+    {
+     "id": "S13-R05-TU15",
+     "extraStep": "Zinc in the solution becomes zinc metal on the penny."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R12-B09",
+     "extraStep": "The hydrogen in aluminum hydride gives electrons away."
+    }
+   ]
+  },
+  {
+   "id": "spotting-redox",
+   "name": "Which reactions are redox reactions",
+   "focus": "In a redox reaction oxidation numbers change because electrons move, as in burning and single replacement, but not in double replacement or when an acid neutralizes a base.",
+   "resourceId": "ck12-22-08",
+   "whereToLook": "The whole page is short. The summary lists which types are redox.",
+   "tossups": [
+    {
+     "id": "S11-R12-TU17"
+    },
+    {
+     "id": "S12-R17-TU18",
+     "extraStep": "Silver sulfide turns back into silver metal."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R14-B02"
+    },
+    {
+     "id": "S12-R01-B20",
+     "extraStep": "Carbon gains hydrogen and loses oxygen, so it is reduced."
+    }
+   ]
+  },
+  {
+   "id": "cathode-and-anode",
+   "name": "Cathode, anode and electroplating",
+   "focus": "Oxidation happens at the anode and reduction at the cathode, so in electroplating the object is the cathode, where metal ions gain electrons and coat it.",
+   "resourceId": "pc-electrolysis-and-its-applications",
+   "whereToLook": "\"Galvanic vs. Electrolytic Cells\", \"Electrolytic Refining of Impure Metals\" and \"Electroplating\".",
+   "tossups": [
+    {
+     "id": "S16-R05-TU10"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R11-B10"
+    },
+    {
+     "id": "S13-R11-B20",
+     "extraStep": "Switching the battery terminals switches which electrode is the cathode."
+    }
+   ]
+  },
+  {
+   "id": "activity-series",
+   "name": "The activity series of metals",
+   "focus": "Metals higher in the activity series lose electrons more easily, those above hydrogen push hydrogen gas out of acids such as hydrochloric acid, and mercury, platinum and gold are near the bottom.",
+   "resourceId": "ck12-11-08",
+   "whereToLook": "The table in \"The Activity Series\".",
+   "tossups": [
+    {
+     "id": "S11-R10-TU19"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S15-R10-B10"
+    },
+    {
+     "id": "S16-R05-B18",
+     "extraStep": "Nickel, palladium and platinum share a column of the periodic table."
+    }
+   ]
+  },
+  {
+   "id": "activation-energy",
+   "name": "Activation energy",
+   "focus": "Activation energy is the least energy needed to start a reaction, like a hill to climb, and at the same temperature a higher hill usually means a slower reaction.",
+   "resourceId": "pc-collision-model-of-reactions",
+   "whereToLook": "\"An Effective Collision Requires Sufficient Energy\".",
+   "tossups": [
+    {
+     "id": "S12-R10-TU23"
+    },
+    {
+     "id": "S13-R17-TU04"
+    },
+    {
+     "id": "S14-R14-TU15"
+    },
+    {
+     "id": "S12-R16-TU08"
+    },
+    {
+     "id": "S13-R15-TU13"
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "catalysts",
+   "name": "Catalysts",
+   "focus": "A catalyst speeds up a reaction by lowering the activation energy, and it is not used up.",
+   "resourceId": "doe-catalysts",
+   "whereToLook": "The first two paragraphs.",
+   "tossups": [
+    {
+     "id": "S13-R08-TU07"
+    },
+    {
+     "id": "S14-R17-TU09"
+    },
+    {
+     "id": "S13-R16-TU12",
+     "extraStep": "The transition state is the top of the energy hill."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S15-R03-B14"
+    }
+   ]
+  },
+  {
+   "id": "reaction-rate-factors",
+   "name": "What changes the speed of a reaction",
+   "focus": "A reaction usually goes faster with higher temperature, higher concentration, more surface area or a catalyst.",
+   "resourceId": "pc-factors-affecting-reaction-rates",
+   "whereToLook": "The four sections named \"Affects Reaction Rates\".",
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S12-R08-B20"
+    },
+    {
+     "id": "S16-R07-B01"
+    },
+    {
+     "id": "S12-R03-B07",
+     "extraStep": "Many pores mean a large surface area."
+    },
+    {
+     "id": "S12-R15-B10",
+     "extraStep": "High surface area gives more room to react, and low volume uses less metal."
+    }
+   ]
+  },
+  {
+   "id": "exothermic-and-endothermic",
+   "name": "Exothermic and endothermic",
+   "focus": "Exothermic changes give off heat to the surroundings, and endothermic changes take heat in.",
+   "resourceId": "ck12-17-03",
+   "whereToLook": "\"Exothermic and Endothermic Processes\" and Figure 1.",
+   "tossups": [
+    {
+     "id": "S11-R08-TU16"
+    },
+    {
+     "id": "S12-R06-TU14"
+    },
+    {
+     "id": "S14-R03-TU03"
+    },
+    {
+     "id": "S16-R05-TU04"
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "specific-heat",
+   "name": "Specific heat",
+   "focus": "Specific heat is the energy needed to warm 1 gram by 1 °C, so energy equals mass times specific heat times temperature change, and for liquid water it is about 4.18 joules, or 1 calorie.",
+   "resourceId": "openstax-5-1-energy-basics",
+   "whereToLook": "Table 5.1, to compare copper, ice and liquid water, then Example 5.1, \"Measuring Heat\".",
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S14-R04-B13"
+    },
+    {
+     "id": "S13-R14-B07",
+     "extraStep": "75 milliliters of water is 75 grams."
+    },
+    {
+     "id": "S15-R06-B09",
+     "extraStep": "Use 1 calorie for each gram and degree; 1,000 calories are 1 kilocalorie."
+    }
+   ]
+  },
+  {
+   "id": "enthalpy",
+   "name": "Enthalpy and Hess's law",
+   "focus": "Enthalpy, often called heat content, depends only on the state of a system and not on the path, so by Hess's law the enthalpy changes of the steps add up to the total.",
+   "resourceId": "openstax-5-3-enthalpy",
+   "whereToLook": "The paragraphs on a state function and on enthalpy (H), then the first two paragraphs of \"Hess's Law\". Skip the calculations.",
+   "tossups": [
+    {
+     "id": "S16-R06-TU05",
+     "extraStep": "The lesson explains enthalpy but does not use the older name, heat content; the focus sentence does."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S16-R07-B07"
+    },
+    {
+     "id": "S11-R14-B17",
+     "extraStep": "The 2nd law is about entropy, not enthalpy."
+    }
+   ]
+  },
+  {
+   "id": "density",
+   "name": "Density",
+   "focus": "Density is mass divided by volume, so more mass in the same space means more density.",
+   "resourceId": "ck12-3-11",
+   "whereToLook": "\"Density\" and the table of densities.",
+   "tossups": [
+    {
+     "id": "S14-R02-TU06"
+    },
+    {
+     "id": "S15-R04-TU03",
+     "extraStep": "On a graph of mass against volume, the slope is mass divided by volume."
+    },
+    {
+     "id": "S16-R01-TU02",
+     "extraStep": "The steepest slope is the densest; ice, snow and steam are all less dense than liquid water."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R04-B03"
+    },
+    {
+     "id": "S14-R15-B08"
+    },
+    {
+     "id": "S13-R06-B07",
+     "extraStep": "The hydrometer gives the density, so mass gives the volume."
+    }
+   ]
+  },
+  {
+   "id": "extensive-and-intensive",
+   "name": "Extensive and intensive properties",
+   "focus": "Extensive properties, such as mass and volume, depend on how much you have, and intensive ones, such as density and boiling point, do not.",
+   "resourceId": "ck12-2-04",
+   "whereToLook": "\"Extensive Properties\" and \"Intensive Properties\".",
+   "tossups": [
+    {
+     "id": "S11-R02-TU20"
+    },
+    {
+     "id": "S14-R09-TU21"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S15-R01-B01"
+    }
+   ]
+  },
+  {
+   "id": "physical-and-chemical-changes",
+   "name": "Physical and chemical changes",
+   "focus": "A chemical change makes a new substance, as in burning or rusting, and a physical change, such as boiling or cutting, does not.",
+   "resourceId": "pc-physical-chemical-changes",
+   "whereToLook": "\"Explanation and Examples of Physical Changes\" and \"Explanation and Examples of Chemical Changes\".",
+   "tossups": [
+    {
+     "id": "S12-R04-TU13"
+    },
+    {
+     "id": "S13-R08-TU01"
+    },
+    {
+     "id": "S14-R05-TU13"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R06-B11"
+    },
+    {
+     "id": "S13-R15-B04"
+    }
+   ]
+  },
+  {
+   "id": "solids-liquids-and-gases",
+   "name": "Solids, liquids and gases",
+   "focus": "A solid keeps its shape and volume, a liquid keeps only its volume, and a gas keeps neither and is easily squeezed because its particles are far apart.",
+   "resourceId": "ck12-2-05",
+   "whereToLook": "The lists under \"Liquid\", \"Gas\" and \"Solid\".",
+   "tossups": [
+    {
+     "id": "S14-R16-TU13"
+    },
+    {
+     "id": "S11-R08-TU08",
+     "extraStep": "A gas is far less dense because its particles are far apart."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R05-B01"
+    },
+    {
+     "id": "S12-R01-B12"
+    }
+   ]
+  },
+  {
+   "id": "names-of-phase-changes",
+   "name": "Names of the changes of state",
+   "focus": "Melting and freezing link solid and liquid, boiling and condensation link liquid and gas, and sublimation and deposition link solid and gas directly.",
+   "resourceId": "pc-boiling-and-melting",
+   "whereToLook": "\"Changes of State\": the picture that names each change.",
+   "tossups": [
+    {
+     "id": "S11-R13-TU02"
+    },
+    {
+     "id": "S11-R13-TU20"
+    },
+    {
+     "id": "S12-R07-TU05"
+    },
+    {
+     "id": "S14-R13-TU12"
+    },
+    {
+     "id": "S13-R14-TU02"
+    },
+    {
+     "id": "S13-R11-TU05",
+     "extraStep": "Boiling water turns into water vapor, which fills the bubbles; see Stage 4 on the page."
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "heat-in-phase-changes",
+   "name": "Heat in changes of state",
+   "focus": "Melting, boiling and sublimation take in heat, while freezing, condensation and deposition give off heat, and the heat that melts a solid is its heat of fusion.",
+   "resourceId": "ck12-17-10",
+   "whereToLook": "The first paragraph and Figure 1, \"Heats of Fusion and Solidification\".",
+   "tossups": [
+    {
+     "id": "S11-R11-TU03"
+    },
+    {
+     "id": "S13-R11-TU20"
+    },
+    {
+     "id": "S13-R03-TU10"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R06-B14"
+    },
+    {
+     "id": "S13-R09-B01",
+     "extraStep": "Also tests that burning gives off heat."
+    }
+   ]
+  },
+  {
+   "id": "triple-point",
+   "name": "The triple point",
+   "focus": "At the triple point, solid, liquid and gas can exist together at one temperature and pressure, which for water is 0.01 °C and a very low pressure.",
+   "resourceId": "openstax-10-4-phase-diagrams",
+   "whereToLook": "Figure 10.31: point B, where the three lines meet. Follow its dotted line down to 0.01 °C.",
+   "tossups": [
+    {
+     "id": "S11-R14-TU17"
+    },
+    {
+     "id": "S13-R14-TU23"
+    },
+    {
+     "id": "S15-R09-TU11",
+     "extraStep": "0.01 °C rounds to 0 °C."
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "amorphous-solids",
+   "name": "Amorphous solids",
+   "focus": "An amorphous solid, such as glass or many plastics, has no long, regular repeating pattern of particles, unlike a crystal.",
+   "resourceId": "ck12-13-17",
+   "whereToLook": "\"Amorphous Solids\".",
+   "tossups": [
+    {
+     "id": "S12-R07-TU15"
+    },
+    {
+     "id": "S13-R12-TU22"
+    },
+    {
+     "id": "S14-R17-TU14"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R16-B08"
+    }
+   ]
+  },
+  {
+   "id": "mixtures",
+   "name": "Homogeneous and heterogeneous mixtures",
+   "focus": "A mixture is substances combined without a chemical change, homogeneous if it is the same throughout and heterogeneous if it is not.",
+   "resourceId": "ck12-2-07",
+   "whereToLook": "\"What Is a Mixture?\" and \"Homogeneous or Heterogeneous?\"",
+   "tossups": [
+    {
+     "id": "S16-R02-TU10"
+    },
+    {
+     "id": "S16-R05-TU16",
+     "extraStep": "Foam has gas bubbles in it; the question counts an alloy and air as the same throughout."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R08-B01"
+    },
+    {
+     "id": "S12-R06-B03",
+     "extraStep": "To the naked eye, mayonnaise and vinegar look the same throughout."
+    }
+   ]
+  },
+  {
+   "id": "colloids",
+   "name": "Colloids",
+   "focus": "A colloid, such as milk, has medium-sized particles that stay spread out and scatter light (the Tyndall effect), and a colloid of bits in a gas, such as fog, is an aerosol.",
+   "resourceId": "ck12-15-11",
+   "whereToLook": "\"Colloids\", \"The Tyndall Effect\" and the table of examples.",
+   "tossups": [
+    {
+     "id": "S12-R03-TU04"
+    },
+    {
+     "id": "S14-R11-TU02"
+    },
+    {
+     "id": "S16-R09-TU03",
+     "extraStep": "Bits of solid in air are a solid aerosol; see the table."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R01-B04"
+    },
+    {
+     "id": "S13-R03-B04",
+     "extraStep": "Use the clue that it shows the Tyndall effect."
+    }
+   ]
+  },
+  {
+   "id": "separating-mixtures",
+   "name": "Separating mixtures",
+   "focus": "Filtration separates an undissolved solid from a liquid, distillation separates liquids by boiling point, and chromatography separates parts that move at different speeds.",
+   "resourceId": "ck12-2-10",
+   "whereToLook": "\"Chromatography\", \"Distillation\" and \"Filtration\".",
+   "tossups": [
+    {
+     "id": "S12-R06-TU17"
+    },
+    {
+     "id": "S12-R09-TU15"
+    },
+    {
+     "id": "S12-R14-TU23",
+     "extraStep": "The solution that flows is the moving phase and the medium is the stationary phase."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R02-B11"
+    }
+   ]
+  },
+  {
+   "id": "alloys",
+   "name": "Alloys",
+   "focus": "An alloy is a mixture of a metal with one or more other elements, such as brass, which is copper and zinc.",
+   "resourceId": "ck12-8-12",
+   "whereToLook": "\"Alloys\".",
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S12-R03-B03"
+    },
+    {
+     "id": "S13-R03-B18"
+    },
+    {
+     "id": "S13-R05-B07"
+    }
+   ]
+  },
+  {
+   "id": "boyles-law",
+   "name": "Boyle's law: pressure and volume",
+   "focus": "For a fixed amount of gas at one temperature, pressure times volume stays the same, so squeezing it into half the space doubles its pressure.",
+   "resourceId": "ck12-14-03",
+   "whereToLook": "\"Boyle's Law\" and the example.",
+   "tossups": [
+    {
+     "id": "S13-R15-TU04"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R01-B09"
+    },
+    {
+     "id": "S12-R08-B15"
+    }
+   ]
+  },
+  {
+   "id": "avogadros-law",
+   "name": "Avogadro's law and molar volume",
+   "focus": "Equal volumes of gases at the same temperature and pressure have the same number of particles, and one mole takes up about 22.4 liters at 0 °C and 1 atmosphere.",
+   "resourceId": "ck12-10-06",
+   "whereToLook": "\"Avogadro's Hypothesis and Molar Volume\".",
+   "tossups": [
+    {
+     "id": "S13-R09-TU22"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R04-B13"
+    },
+    {
+     "id": "S11-R12-B08",
+     "extraStep": "The other statements test that hydrogen gas is H₂ and that atoms combine in whole numbers."
+    }
+   ]
+  },
+  {
+   "id": "solute-and-solvent",
+   "name": "Solutes and solvents",
+   "focus": "The solute is what gets dissolved and the solvent, usually the larger part, does the dissolving, even in a solid solution such as an alloy.",
+   "resourceId": "pc-what-is-a-solution",
+   "whereToLook": "\"Solutions Consist of Solutes and a Solvent\".",
+   "tossups": [
+    {
+     "id": "S12-R03-TU13"
+    },
+    {
+     "id": "S13-R05-TU01"
+    },
+    {
+     "id": "S12-R16-TU23",
+     "extraStep": "Bronze is mostly copper with some tin."
+    },
+    {
+     "id": "S14-R16-TU20",
+     "extraStep": "Brass is mostly copper with some zinc."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R04-B23"
+    }
+   ]
+  },
+  {
+   "id": "molarity-and-dilution",
+   "name": "Molarity and dilution",
+   "focus": "Molarity is moles of dissolved substance in each liter of solution, and adding water lowers it but keeps the number of moles the same.",
+   "resourceId": "openstax-3-3-molarity",
+   "whereToLook": "Example 3.16, which goes from grams to molarity, then the start of \"Dilution of Solutions\" and Example 3.19.",
+   "tossups": [
+    {
+     "id": "S14-R14-TU20",
+     "extraStep": "The acid is diluted about 10,000 times, to 0.0001 molar, which is pH 4."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R12-B16"
+    },
+    {
+     "id": "S14-R12-B04",
+     "extraStep": "90 milligrams per deciliter is 0.9 grams per liter; then divide by the molar mass."
+    }
+   ]
+  },
+  {
+   "id": "ph-scale",
+   "name": "The pH scale",
+   "focus": "In water at 25 °C, a pH below 7 is acidic, 7 is neutral and above 7 is basic, so lemon juice and vinegar are low and ammonia and bleach are high.",
+   "resourceId": "ck12-21-09",
+   "whereToLook": "The last two paragraphs of \"The pH Scale\" and Figure 1, which places common liquids on the scale.",
+   "tossups": [
+    {
+     "id": "S12-R06-TU07"
+    },
+    {
+     "id": "S12-R07-TU08"
+    },
+    {
+     "id": "S14-R04-TU17"
+    },
+    {
+     "id": "S13-R10-TU05",
+     "extraStep": "Rule out the choices that have nothing to do with acids and bases."
+    },
+    {
+     "id": "S13-R01-TU06",
+     "extraStep": "Vinegar is an acid."
+    },
+    {
+     "id": "S11-R01-TU16",
+     "extraStep": "Bleach is a stronger base than baking soda."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R03-B10",
+     "extraStep": "Milk is close to 7, just on the acid side."
+    },
+    {
+     "id": "S16-R04-B03",
+     "extraStep": "Milk is close to 7, just on the acid side."
+    }
+   ]
+  },
+  {
+   "id": "ph-calculations",
+   "name": "pH goes in steps of ten",
+   "focus": "Each step down in pH means ten times more hydronium ions, because pH is the negative log of their concentration, and pH plus pOH is 14 at 25 °C.",
+   "resourceId": "pc-ph-scale",
+   "whereToLook": "\"pH as a Logarithmic Scale\", then \"How are pH and pOH Related?\"",
+   "tossups": [
+    {
+     "id": "S14-R10-TU20"
+    },
+    {
+     "id": "S13-R12-TU03"
+    },
+    {
+     "id": "S15-R02-TU10"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R10-B14"
+    },
+    {
+     "id": "S13-R16-B16",
+     "extraStep": "Sodium hydroxide breaks apart fully, so 1 millimolar gives a pOH of 3."
+    }
+   ]
+  },
+  {
+   "id": "strong-and-weak-acids",
+   "name": "Strong and weak acids",
+   "focus": "A strong acid, such as hydrochloric acid, ionizes completely in water, and a weak acid, such as acetic acid, ionizes only partly.",
+   "resourceId": "ck12-21-12",
+   "whereToLook": "\"Strong and Weak Acids and Acid Ionization Constant\". Stop before the section on the acid ionization constant.",
+   "tossups": [
+    {
+     "id": "S11-R10-TU06"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R13-B20"
+    },
+    {
+     "id": "S12-R10-B23",
+     "extraStep": "Ascorbic acid is vitamin C, and like most acids from living things it is weak."
+    },
+    {
+     "id": "S16-R02-B06",
+     "extraStep": "Itaconic acid is an organic acid, and those are usually weak, so the pH is below 7 but not extremely low."
+    }
+   ]
+  },
+  {
+   "id": "neutralization",
+   "name": "Neutralization",
+   "focus": "In neutralization an acid and a base react: H⁺ and OH⁻ join to make water, and the other ions make a salt.",
+   "resourceId": "ck12-21-16",
+   "whereToLook": "\"Neutralization Reactions\", and the first equation in \"Strong Acid-Strong Base Reactions\".",
+   "tossups": [
+    {
+     "id": "S12-R15-TU17"
+    },
+    {
+     "id": "S13-R03-TU03"
+    },
+    {
+     "id": "S15-R01-TU06"
+    },
+    {
+     "id": "S16-R01-TU08"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S15-R03-B09",
+     "extraStep": "Stomach acid is hydrochloric acid, so the salt is magnesium with chloride."
+    }
+   ]
+  },
+  {
+   "id": "proton-donors-and-acceptors",
+   "name": "Acids give H⁺ and bases take it (Brønsted-Lowry)",
+   "focus": "A Brønsted-Lowry acid gives away an H⁺ and becomes its conjugate base, a base takes an H⁺, and water can do either.",
+   "resourceId": "ck12-21-06",
+   "whereToLook": "\"Brønsted-Lowry Acid-Base Reactions\" and \"Conjugate Acids and Bases\".",
+   "tossups": [
+    {
+     "id": "S16-R09-TU13",
+     "extraStep": "Take one H⁺ away from H₂CO₃."
+    },
+    {
+     "id": "S12-R16-TU05",
+     "extraStep": "One water molecule gives an H⁺ to another."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S16-R04-B09"
+    }
+   ]
+  },
+  {
+   "id": "alkanes",
+   "name": "Alkanes: methane, ethane, propane, butane",
+   "focus": "Alkanes are saturated hydrocarbons, which means carbon and hydrogen with only single bonds, and their names count the carbons: methane 1, ethane 2, propane 3, butane 4.",
+   "resourceId": "ck12-25-02",
+   "whereToLook": "\"Hydrocarbons\" and \"Alkanes\", with the table of names.",
+   "tossups": [
+    {
+     "id": "S12-R17-TU23"
+    },
+    {
+     "id": "S14-R15-TU19"
+    },
+    {
+     "id": "S12-R08-TU12"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R06-B14"
+    }
+   ]
+  },
+  {
+   "id": "alkenes",
+   "name": "Alkenes have a carbon-carbon double bond",
+   "focus": "An alkene is a hydrocarbon with at least one carbon-carbon double bond, and its name ends in -ene.",
+   "resourceId": "ck12-25-04",
+   "whereToLook": "\"Alkenes\".",
+   "tossups": [
+    {
+     "id": "S14-R11-TU03"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R09-B05"
+    },
+    {
+     "id": "S14-R14-B15",
+     "extraStep": "Use the ending: -ene has a double bond and -ane does not."
+    },
+    {
+     "id": "S13-R14-B08",
+     "extraStep": "Ethylene is the common name for ethene, and ethane is an alkane."
+    }
+   ]
+  },
+  {
+   "id": "isomers",
+   "name": "Isomers",
+   "focus": "Isomers have the same molecular formula but a different arrangement of atoms.",
+   "resourceId": "ck12-25-05",
+   "whereToLook": "The start of \"Isomers\" and \"Structural Isomers\".",
+   "tossups": [
+    {
+     "id": "S12-R07-TU20"
+    },
+    {
+     "id": "S13-R11-TU16"
+    },
+    {
+     "id": "S15-R08-TU07"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R08-B07",
+     "extraStep": "An isomer of glucose has the same formula as glucose, C₆H₁₂O₆."
+    }
+   ]
+  },
+  {
+   "id": "alcohols",
+   "name": "Alcohols have an -OH group",
+   "focus": "An alcohol has a hydroxyl group, -OH, on a carbon that has only single bonds, and its name ends in -ol, as in methanol with one carbon and propanol with three.",
+   "resourceId": "ck12-25-09",
+   "whereToLook": "\"Alcohols\", up to the naming rules.",
+   "tossups": [
+    {
+     "id": "S13-R13-TU10"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R07-B08",
+     "extraStep": "Propyl means three carbons."
+    },
+    {
+     "id": "S12-R14-B20",
+     "extraStep": "The other statements test other facts, such as that amino acids make peptides."
+    }
+   ]
+  },
+  {
+   "id": "amines",
+   "name": "Amines contain nitrogen",
+   "focus": "An amine is like ammonia with one or more hydrogens replaced by carbon groups, so it always has a nitrogen, which has a lone pair.",
+   "resourceId": "ck12-25-14",
+   "whereToLook": "\"Amines\" and the first lines of \"Properties of Amines\".",
+   "tossups": [
+    {
+     "id": "S13-R17-TU23"
+    },
+    {
+     "id": "S15-R06-TU09"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R11-B20"
+    }
+   ]
+  },
+  {
+   "id": "carboxylic-acids",
+   "name": "Carboxylic acids have a -COOH group",
+   "focus": "A carboxylic acid has a carboxyl group, -COOH, as in the acetic acid in vinegar and in every amino acid.",
+   "resourceId": "ck12-25-12",
+   "whereToLook": "\"Carboxylic Acids\", then the part of \"Properties of Carboxylic Acids\" on vinegar.",
+   "tossups": [
+    {
+     "id": "S12-R10-TU10"
+    },
+    {
+     "id": "S16-R09-TU07"
+    },
+    {
+     "id": "S12-R03-TU21",
+     "extraStep": "Every amino acid has an amine group and a carboxyl group."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R05-B20"
+    },
+    {
+     "id": "S15-R02-B12",
+     "extraStep": "A carboxyl group that has lost its H⁺ is negatively charged and is called carboxylate."
+    }
+   ]
+  },
+  {
+   "id": "esters",
+   "name": "Esters come from an acid and an alcohol",
+   "focus": "An alcohol and a carboxylic acid join to make an ester, which has a -COO- link, and a water molecule comes off.",
+   "resourceId": "ck12-25-18",
+   "whereToLook": "\"Esterification\".",
+   "tossups": [
+    {
+     "id": "S15-R10-TU10"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S16-R09-B07",
+     "extraStep": "The acetyl group joins the -OH of salicylic acid, which makes an ester."
+    },
+    {
+     "id": "S15-R10-B07",
+     "extraStep": "Each unit has an acid end and an -OH, so the units join by ester links."
+    }
+   ]
+  },
+  {
+   "id": "polymers",
+   "name": "Polymers are long chains of small units",
+   "focus": "A polymer is a very long chain of small units called monomers, such as polyethylene, which is made from ethene, C₂H₄.",
+   "resourceId": "ck12-25-19",
+   "whereToLook": "\"Polymerization - Addition Polymers\" and the first paragraph of \"Addition Polymers\".",
+   "tossups": [
+    {
+     "id": "S14-R04-TU07"
+    },
+    {
+     "id": "S14-R12-TU07",
+     "extraStep": "PET is a plastic, and plastics are organic polymers."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R13-B03",
+     "extraStep": "In the middle of the chain each carbon has a carbon on both sides; only the two ends differ."
     }
    ]
   }
@@ -3657,6 +6195,291 @@
    "questionId": "S14-R02-TU16",
    "nearestConcept": "machine-learning",
    "reason": "Tests transfer learning, which the lesson does not cover."
+  },
+  {
+   "questionId": "S13-R09-TU11",
+   "nearestConcept": "finding-the-parts-of-the-atom",
+   "reason": "Asks for the size of a hydrogen atom."
+  },
+  {
+   "questionId": "S12-R05-TU22",
+   "nearestConcept": "finding-the-parts-of-the-atom",
+   "reason": "Asks where the word atom comes from, not how its parts were found."
+  },
+  {
+   "questionId": "S13-R15-TU10",
+   "nearestConcept": "ions",
+   "reason": "The bank marks it with a caution, because sulfur does form an ion."
+  },
+  {
+   "questionId": "S14-R12-TU22",
+   "nearestConcept": "filling-orbitals",
+   "reason": "Tests quantum numbers, which the lesson does not cover."
+  },
+  {
+   "questionId": "S12-R02-TU18",
+   "nearestConcept": "atomic-radius",
+   "reason": "Tests the size of an ion, which the lesson does not cover; only this question fits that idea."
+  },
+  {
+   "questionId": "S11-R16-B19",
+   "nearestConcept": "hydrogen-bonds",
+   "reason": "Asks for one record, the strongest hydrogen bond."
+  },
+  {
+   "questionId": "S11-R13-TU16",
+   "nearestConcept": "ionic-bonds",
+   "reason": "Tests the metallic bond; only two questions fit that idea."
+  },
+  {
+   "questionId": "S12-R09-B15",
+   "nearestConcept": "polar-molecules",
+   "reason": "Three statements on three ideas: polar water, shared electrons and metals."
+  },
+  {
+   "questionId": "S13-R15-B13",
+   "nearestConcept": "covalent-bonds",
+   "reason": "Tests how many bonds an atom makes; only two questions fit that idea."
+  },
+  {
+   "questionId": "S15-R01-B11",
+   "nearestConcept": "covalent-bonds",
+   "reason": "Tests how many bonds an atom makes; only two questions fit that idea."
+  },
+  {
+   "questionId": "S16-R08-TU08",
+   "nearestConcept": "covalent-bonds",
+   "reason": "Tests the name of the bond between a Lewis acid and base."
+  },
+  {
+   "questionId": "S14-R01-TU10",
+   "nearestConcept": "ionic-formulas",
+   "reason": "Boron arsenide is not made of ions, so the method only gives the answer by luck."
+  },
+  {
+   "questionId": "S16-R06-TU17",
+   "nearestConcept": "ionic-formulas",
+   "reason": "The bank marks it with a caution: its official answer has a mistake."
+  },
+  {
+   "questionId": "S13-R17-B23",
+   "nearestConcept": "empirical-formulas",
+   "reason": "The lesson does not say which kinds of compounds always match."
+  },
+  {
+   "questionId": "S11-R04-TU05",
+   "nearestConcept": "empirical-formulas",
+   "reason": "The bank marks it with a caution."
+  },
+  {
+   "questionId": "S11-R07-B20",
+   "nearestConcept": "balancing-equations",
+   "reason": "Needs the charges to balance too, which the lesson does not cover."
+  },
+  {
+   "questionId": "S13-R15-B01",
+   "nearestConcept": "oxidation-and-reduction",
+   "reason": "Needs a full half-reaction for ethanol; too many steps for this card."
+  },
+  {
+   "questionId": "S15-R02-B10",
+   "nearestConcept": "spotting-redox",
+   "reason": "Tests synthesis reactions; only two questions fit reaction types."
+  },
+  {
+   "questionId": "S16-R02-TU16",
+   "nearestConcept": "spotting-redox",
+   "reason": "Tests double replacement; only two questions fit reaction types."
+  },
+  {
+   "questionId": "S11-R15-TU12",
+   "nearestConcept": "cathode-and-anode",
+   "reason": "Tests the hydrogen electrode, which is zero by definition."
+  },
+  {
+   "questionId": "S12-R15-TU09",
+   "nearestConcept": "catalysts",
+   "reason": "Tests inhibitors, which the lesson does not cover; only two questions fit that idea."
+  },
+  {
+   "questionId": "S14-R15-TU23",
+   "nearestConcept": "catalysts",
+   "reason": "Tests inhibitors, which the lesson does not cover; only two questions fit that idea."
+  },
+  {
+   "questionId": "S12-R12-TU12",
+   "nearestConcept": "activation-energy",
+   "reason": "Asks for the name of the structure at the top of the hill, the transition state."
+  },
+  {
+   "questionId": "S11-R15-B23",
+   "nearestConcept": "specific-heat",
+   "reason": "Also needs the heat for each mole and its sign; too many steps for this card."
+  },
+  {
+   "questionId": "S12-R17-TU09",
+   "nearestConcept": "specific-heat",
+   "reason": "Asks for the name of an instrument."
+  },
+  {
+   "questionId": "S12-R05-B19",
+   "nearestConcept": "heat-in-phase-changes",
+   "reason": "Its three statements are about temperature during a change, not heat in or out."
+  },
+  {
+   "questionId": "S14-R10-TU08",
+   "nearestConcept": "physical-and-chemical-changes",
+   "reason": "It counts dissolving a salt as a chemical change, but S12-R04-TU13 on this card counts it as physical."
+  },
+  {
+   "questionId": "S11-R11-TU18",
+   "nearestConcept": "solids-liquids-and-gases",
+   "reason": "The answer has a famous exception, water, so the card could confuse."
+  },
+  {
+   "questionId": "S12-R01-TU16",
+   "nearestConcept": "names-of-phase-changes",
+   "reason": "Asks what dry ice is made of."
+  },
+  {
+   "questionId": "S14-R07-TU11",
+   "nearestConcept": "colloids",
+   "reason": "Its official answer calls an aerosol a suspension, but the lesson calls it a colloid."
+  },
+  {
+   "questionId": "S13-R17-B18",
+   "nearestConcept": "boyles-law",
+   "reason": "Tests the law for constant volume; too few questions for a card of its own."
+  },
+  {
+   "questionId": "S14-R03-B07",
+   "nearestConcept": "boyles-law",
+   "reason": "Tests the names of three gas laws; too few questions for a card of its own."
+  },
+  {
+   "questionId": "S13-R13-B15",
+   "nearestConcept": "avogadros-law",
+   "reason": "Tests what the ideal gas constant is for, which the lesson does not cover."
+  },
+  {
+   "questionId": "S12-R11-TU20",
+   "nearestConcept": "solute-and-solvent",
+   "reason": "Tests what dissolves in water; the three solubility questions need three different rules."
+  },
+  {
+   "questionId": "S14-R10-B16",
+   "nearestConcept": "solute-and-solvent",
+   "reason": "Tests solubility and temperature; the three solubility questions need three different rules."
+  },
+  {
+   "questionId": "S15-R04-B08",
+   "nearestConcept": "solute-and-solvent",
+   "reason": "Tests solubility rules; the three solubility questions need three different rules."
+  },
+  {
+   "questionId": "S16-R03-B18",
+   "nearestConcept": "ph-scale",
+   "reason": "Tests the colors of pH paper, which the lesson does not cover."
+  },
+  {
+   "questionId": "S12-R04-TU10",
+   "nearestConcept": "ph-scale",
+   "reason": "Tests that acids taste sour, which the lesson does not cover."
+  },
+  {
+   "questionId": "S11-R05-B19",
+   "nearestConcept": "strong-and-weak-acids",
+   "reason": "Tests that a salt can be a weak base, which the lesson does not cover."
+  },
+  {
+   "questionId": "S12-R13-TU15",
+   "nearestConcept": "proton-donors-and-acceptors",
+   "reason": "Tests the Lewis definition, which is a different idea; only two questions fit it."
+  },
+  {
+   "questionId": "S12-R15-B17",
+   "nearestConcept": "alkenes",
+   "reason": "The bank marks it with a caution."
+  },
+  {
+   "questionId": "S11-R14-TU21",
+   "nearestConcept": "amines",
+   "reason": "Tests amides, which the lesson does not cover."
+  },
+  {
+   "questionId": "S16-R06-TU01",
+   "nearestConcept": "carboxylic-acids",
+   "reason": "Tests which gas comes off when the group is lost, which the lesson does not cover."
+  },
+  {
+   "questionId": "S16-R06-B11",
+   "nearestConcept": "alcohols",
+   "reason": "Tests ethers; only this question fits."
+  },
+  {
+   "questionId": "S16-R06-B07",
+   "nearestConcept": "polymers",
+   "reason": "Tests natural polymers, which the lesson does not cover."
+  },
+  {
+   "questionId": "S16-R08-B02",
+   "nearestConcept": "polymers",
+   "reason": "Tests condensation polymers; the lesson only names them."
+  },
+  {
+   "questionId": "S12-R14-B05",
+   "nearestConcept": "polymers",
+   "reason": "Tests what nylon is made from, which is a condensation polymer."
+  },
+  {
+   "questionId": "S14-R02-TU18",
+   "nearestConcept": "finding-the-parts-of-the-atom",
+   "reason": "Its story does not match history: Chadwick found the neutron in radiation from beryllium, not in gold that had become heavier."
+  },
+  {
+   "questionId": "S13-R07-B15",
+   "nearestConcept": "ionization-energy",
+   "reason": "It compares atoms with ions, and an oxide ion with a 2− charge also loses an electron easily, so the usual trend does not settle it."
+  },
+  {
+   "questionId": "S14-R12-TU12",
+   "nearestConcept": "molecule-shapes",
+   "reason": "Needs the structure of a nanotube, which the hybrid orbital lesson does not give."
+  },
+  {
+   "questionId": "S16-R09-B09",
+   "nearestConcept": "molecule-shapes",
+   "reason": "Needs to know that the anodes are graphite and how graphite is built, which the hybrid orbital lesson does not give."
+  },
+  {
+   "questionId": "S16-R07-B13",
+   "nearestConcept": "molecule-shapes",
+   "reason": "Needs the share of s in each kind of hybrid orbital, which the lesson does not compare."
+  },
+  {
+   "questionId": "S12-R16-B23",
+   "nearestConcept": "catalysts",
+   "reason": "Asks for the name of the Haber process; only this question needs it."
+  },
+  {
+   "questionId": "S11-R08-TU15",
+   "nearestConcept": "reaction-rate-factors",
+   "reason": "Its answer, humidity, is not something the lesson discusses, and the reaction is one special process."
+  },
+  {
+   "questionId": "S13-R08-B15",
+   "nearestConcept": "density",
+   "reason": "Tests remembered densities of three materials, and the lesson does not list two of them."
+  },
+  {
+   "questionId": "S12-R03-B13",
+   "nearestConcept": "solids-liquids-and-gases",
+   "reason": "Two of its three statements are on other ideas: vaporization and thermal energy."
+  },
+  {
+   "questionId": "S11-R14-TU06",
+   "nearestConcept": "proton-donors-and-acceptors",
+   "reason": "Sodium carbonate can take an H⁺ too, so more than one choice can be right."
   }
  ]
 }
