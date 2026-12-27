@@ -2056,7 +2056,8 @@ test("no lesson is on a site that hides its pages behind a browser check", () =>
   const card = concepts.concepts.find((c) => c.id === "lithium-ion-materials")!;
   const lesson = concepts.resources.find((r) => r.id === card.resourceId)!;
   assert.match(lesson.url, /^https:\/\/www\.cei\.washington\.edu\//);
-  for (const word of ["graphite", "anode", "cobalt", "cathode", "expensive"]) assert.ok(card.focus.includes(word), word);
+  for (const word of ["graphite", "anode", "cobalt", "cathode", "rare"]) assert.ok(card.focus.includes(word), word);
+  assert.doesNotMatch(JSON.stringify(card), /expensive|cost/); // the lesson does not say so
   assert.deepEqual([...card.tossups, ...card.bonuses].map((x) => x.id), ["S12-R10-TU07", "S15-R08-TU14", "S15-R06-B06"]);
 });
 

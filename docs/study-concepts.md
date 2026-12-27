@@ -1404,7 +1404,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 96. What lithium-ion batteries are made of
 
-- **Focus sentence:** Rechargeable lithium-ion batteries usually have a graphite (carbon) anode, and many have cobalt in the cathode, which scientists want to replace because cobalt is rare and expensive.
+- **Focus sentence:** Rechargeable lithium-ion batteries usually have a graphite (carbon) anode, and many have cobalt in the cathode, a rare material that would be in short supply if far more batteries were made.
 - **Lesson:** [Lithium-Ion Battery](https://www.cei.washington.edu/research/energy-storage/lithium-ion-battery/), University of Washington Clean Energy Institute. Level: high school and up; only the named parts are needed. Type: web page.
 - **Where to look:** Under "What is a lithium-ion battery and how does it work?", find the sentence that begins "The most common combination" and the one after it. Then, under "What are some disadvantages of Li-ion batteries?", find "rare materials".
 
@@ -1412,7 +1412,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R10-TU07 | Toss-up | Researchers at the Pacific Northwest National Laboratory are working to make longer-lasting lithium batteries by using silicon as an electrode. The electrodes of lithium-ion batteries are typically made of what material? | Graphite (accept: carbon) | Storage, Delivery and End Use › Energy Storage | The question means the anode; the cathode uses other materials. |
 | S15-R08-TU14 | Toss-up | Scientists at Argonne National Lab are developing lithium-ion battery cathodes that contain manganese instead of what element found in vitamin B12? | Cobalt | Storage, Delivery and End Use › Energy Storage | Vitamin B12 contains cobalt. |
-| S15-R06-B06 | Bonus | Scientists at Argonne National Lab are developing lithium-ion batteries that do not contain cobalt. Identify all of the following three features that are advantages of these batteries: 1) Higher energy density; 2) Cheaper raw materials; 3) They are primary cells. | 2 | Storage, Delivery and End Use › Energy Storage | The lesson calls cobalt rare, and rare materials usually cost more. Cobalt-free does not mean more energy, and a primary cell is one that cannot be recharged. |
+| S15-R06-B06 | Bonus | Scientists at Argonne National Lab are developing lithium-ion batteries that do not contain cobalt. Identify all of the following three features that are advantages of these batteries: 1) Higher energy density; 2) Cheaper raw materials; 3) They are primary cells. | 2 | Storage, Delivery and End Use › Energy Storage | The lesson says that cobalt is rare, but not what it is priced at. The official answer is that leaving it out makes the raw materials cheaper. Cobalt-free does not mean more energy, and a primary cell is one that cannot be recharged. |
 
 ## 97. Machine learning and neural networks
 

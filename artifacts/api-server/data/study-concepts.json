@@ -3161,7 +3161,7 @@
   {
    "id": "lithium-ion-materials",
    "name": "What lithium-ion batteries are made of",
-   "focus": "Rechargeable lithium-ion batteries usually have a graphite (carbon) anode, and many have cobalt in the cathode, which scientists want to replace because cobalt is rare and expensive.",
+   "focus": "Rechargeable lithium-ion batteries usually have a graphite (carbon) anode, and many have cobalt in the cathode, a rare material that would be in short supply if far more batteries were made.",
    "resourceId": "uw-lithium-ion-battery",
    "whereToLook": "Under \"What is a lithium-ion battery and how does it work?\", find the sentence that begins \"The most common combination\" and the one after it. Then, under \"What are some disadvantages of Li-ion batteries?\", find \"rare materials\".",
    "tossups": [
@@ -3177,7 +3177,7 @@
    "bonuses": [
     {
      "id": "S15-R06-B06",
-     "extraStep": "The lesson calls cobalt rare, and rare materials usually cost more. Cobalt-free does not mean more energy, and a primary cell is one that cannot be recharged."
+     "extraStep": "The lesson says that cobalt is rare, but not what it is priced at. The official answer is that leaving it out makes the raw materials cheaper. Cobalt-free does not mean more energy, and a primary cell is one that cannot be recharged."
     }
    ]
   },
