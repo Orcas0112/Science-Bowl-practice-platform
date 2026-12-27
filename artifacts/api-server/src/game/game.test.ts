@@ -1435,6 +1435,51 @@ test("chemistry formulas and multiple choice keep working with powers", () => {
   assert.notEqual(evaluate(byId.get("S11-R08-B11")!, "CO^2"), "correct");
 });
 
+test("naming the printed items counts the same as giving their numbers", () => {
+  gives([
+    ...["methane, ethane, propane, butane", "Methane > ethane > propane > butane", "methane ethane propane and butane", "4) Methane, 1) Ethane, 3) Propane, 2) Butane"].map((g) => ["S13-R06-B14", g, "correct"] as [string, string, string]),
+    ["S13-R06-B14", "methane, ethane, butane, propane", "incorrect"], ["S13-R06-B14", "butane, propane, ethane, methane", "incorrect"], ["S13-R06-B14", "4, 1, 3, 2", "correct"],
+    ["S13-R06-B14", "methene, ethane, propane, butane", "review"], ["S13-R06-B14", "1) Methane, 4) Ethane, 3) Propane, 2) Butane", "review"],
+    // Order counts only when the question asks for one
+    ["S11-R01-TU17", "real, irrational", "correct"], ["S11-R01-TU17", "rational and real", "incorrect"], ["S11-R01-TU17", "real", "incorrect"],
+    // One name inside another
+    ["S12-R14-B06", "schmidt-cassegrain, newtonian and cassegrain", "correct"], ["S12-R14-B06", "newtonian, schmidt-cassegrain", "incorrect"], ["S15-R04-B10", "all", "incorrect"],
+    ["S12-R12-B05", "prophase I", "correct"], ["S12-R12-B05", "prophase II", "incorrect"], ["S12-R12-B05", "prophase", "review"],
+    ["S14-R16-B17", "A", "correct"], ["S14-R16-B17", "AB", "incorrect"], ["S14-R16-B17", "A and AB", "incorrect"],
+    ["S12-R08-B18", "the Sun, Sirius, Proxima Centauri", "correct"], ["S12-R08-B18", "the Sun, Sirius", "incorrect"], ["S12-R08-B18", "all", "correct"],
+    ["S11-R13-B15", "Cl-, Na+, Mg²⁺", "correct"], ["S11-R13-B15", "Na+, Cl-, Mg²⁺", "incorrect"],
+    // The right order written from the other end, a remark in brackets, a misspelling, wrong numbers, slashes
+    ["S11-R14-B12", "Industrial > Transportation > Residential > Commercial", "review"], ["S11-R14-B12", "Commercial, Residential, Transportation, Industrial", "correct"],
+    ["S11-R14-B12", "Industrial, Transportation, Residential, Commercial", "incorrect"],
+    ["S12-R12-B06", "Gabbo and basalt are chemically equivalent", "review"], ["S13-R07-B01", "1) Mars 2) Neptune 3) Jupiter", "review"], ["S12-R10-TU22", "Vitamin A/Vitamin D", "correct"],
+    ["S12-R04-B16", "738 and 504", "correct"], ["S12-R04-B16", "504 and 469", "incorrect"],
+  ]);
+  assert.equal(evaluate(byId.get("S13-R06-B14")!, "methane ethane propane butane", true), "correct");
+  for (const g of ["[not] Mars", "Mars [no, Jupiter]", "not Mars"]) assert.notEqual(evaluate(byId.get("S12-R03-B09")!, g), "correct", g);
+  assert.equal(evaluate(byId.get("S11-R01-TU17")!, "rational and real", true), "review", "a microphone may have lost the first letters");
+});
+
+test("an item that is itself a number is not taken for an item number", () => {
+  const q = { ...byId.get("S12-R04-B16")!, speech: "Identify all of the following that are prime: 1) 4; 2) 3; 3) 2.", answer: "2, 3", validatedAnswer: null, caution: false };
+  assert.equal(evaluate(q, "2, 3"), "correct");
+  assert.equal(evaluate({ ...q, speech: "Identify all of the following that are odd: 1) 2; 2) 1; 3) 3.", answer: "2, 3" }, "1, 3"), "review");
+});
+
+test("every question with printed items takes the names of the right items", () => {
+  let checked = 0;
+  for (const q of questions) {
+    const a = q.validatedAnswer ?? q.answer, right = a.match(/^\d(?:(?:, | and |, and )\d)*$/) ? a.match(/\d/g)!.map(Number) : null;
+    if (q.format === "mc" || q.skipScoring || !right) continue;
+    const parts = q.speech.replace(/\s*\[[^\]]*\]/g, "").split(/(?:^|[\s:;,])[1-9]\)\s*/).slice(1).map((p) => p.trim().replace(/[;,]?\s+and$/, "").replace(/[;.,?]+$/, ""));
+    if (parts.length < 2 || right.some((n) => n > parts.length)) continue;
+    checked++;
+    assert.equal(evaluate(q, right.map((n) => parts[n - 1]).join(", ")), "correct", q.id);
+    const wrong = parts.map((_, i) => i + 1).filter((n) => !right.includes(n));
+    if (wrong.length) assert.notEqual(evaluate(q, wrong.map((n) => parts[n - 1]).join(", ")), "correct", q.id);
+  }
+  assert.ok(checked > 280, String(checked));
+});
+
 test("on multiple choice, a letter and words must name the same choice", () => {
   const all = questions.filter((q) => q.format === "mc" && !q.skipScoring && !q.validatedAnswer && /^[WXYZ]\)/.test(q.answer));
   assert.ok(all.length > 1000);
