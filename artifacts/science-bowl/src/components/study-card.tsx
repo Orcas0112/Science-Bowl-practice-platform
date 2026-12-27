@@ -21,6 +21,7 @@ export function StudyCard({ study, shelf, children }: { study: StudyConcept; she
       <div id={body} hidden={!open}>
         <div className="px-3 pt-1 pb-3 grid gap-2">
           <p className="leading-relaxed" data-testid="text-study-focus">{study.focus}</p>
+          {study.tip && <p className="leading-relaxed" data-testid="text-study-tip"><span className="font-medium">For this question:</span> {study.tip}</p>}
           <div>
             <a href={study.lesson.url} target="_blank" rel="noopener noreferrer" onClick={release} className="font-medium underline underline-offset-4 inline-flex items-center gap-1.5" data-testid="link-study-lesson">
               {study.lesson.title} <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden />

@@ -16,4 +16,6 @@ export interface StudyConcept {
   focus: string;
   whereToLook: string;
   lesson: StudyConceptLesson;
+  /** What this one question needs besides the card. Only on cards whose reminders were reviewed for players */
+  tip?: string;
 }

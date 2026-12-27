@@ -2481,3 +2481,11 @@ test("every skill has study cards that name no question, and none is built on a 
   for (const id of ["S11-R03-B02", "S11-R09-B16", "S13-R17-B20", "S15-R05-TU01", "S16-R01-B04", "S16-R03-B02"]) assert.equal(studyCard(id), null, id);
   assert.equal(studyCard("S13-R12-TU11")!.id, "control-groups-and-placebos");
 });
+
+test("a reminder comes with its own question on a scientific skill card, and with no other card", () => {
+  const all = concepts.concepts.flatMap((c) => [...c.tossups, ...c.bonuses].map((q) => ({ id: q.id, skill: "skill" in c, step: "extraStep" in q ? q.extraStep : undefined })));
+  for (const { id, skill, step } of all) assert.equal((studyCard(id) as { tip?: string }).tip, skill ? step : undefined, id);
+  assert.equal(all.filter((q) => q.skill && q.step).length, 12);
+  assert.ok(all.filter((q) => !q.skill && q.step).length > 200, "the older ones stay with the reviewers");
+  assert.ok(SKILL_SHELF.every((s) => s.cards.every((c) => !("tip" in c))), "the shelf names no question");
+});
