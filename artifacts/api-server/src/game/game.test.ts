@@ -2059,3 +2059,25 @@ test("no lesson is on a site that hides its pages behind a browser check", () =>
   for (const word of ["graphite", "anode", "cobalt", "cathode", "expensive"]) assert.ok(card.focus.includes(word), word);
   assert.deepEqual([...card.tossups, ...card.bonuses].map((x) => x.id), ["S12-R10-TU07", "S15-R08-TU14", "S15-R06-B06"]);
 });
+
+test("raised and lowered signs in formulas and ions are never mixed up, and keyboard spellings still count", () => {
+  const check = (id: string, verdict: string, given: string[]) => { for (const text of given) assert.equal(evaluate(byId.get(id)!, text), verdict, `${id}: ${text}`); };
+  check("S15-R08-TU15", "correct", ["PO₄³⁻", "PO4^3-", "PO₄^3-", "PO₄3-", "PO4³⁻", "PO43-", "po43-", "phosphate"]);
+  check("S12-R11-B01", "correct", ["Fe³⁺", "Fe^3+", "Fe3+", "fe3+", "ferric iron"]);
+  check("S12-R16-TU05", "correct", ["H₃O⁺ and OH⁻", "H3O+ and OH-", "OH- and H3O+"]);
+  check("S16-R09-TU13", "correct", ["HCO₃⁻", "HCO3-", "HCO3^-", "hco3-"]);
+  check("S16-R06-B17", "correct", ["1s²2s²2p¹", "1s^2 2s^2 2p^1", "1s22s22p1"]);
+  check("S14-R08-B07", "correct", ["C₆H₁₂O₆", "C6H12O6", "c6h12o6"]);
+  const UP = "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻", DOWN = "₀₁₂₃₄₅₆₇₈₉₊₋";
+  const other = (c: string) => (UP.includes(c) ? DOWN[UP.indexOf(c)]! : UP[DOWN.indexOf(c)]!);
+  // every key: any of its signs swapped, alone or together, typed or spoken, in capitals or not
+  let tried = 0;
+  for (const q of questions.filter((q) => q.subject !== "Mathematics" && !q.skipScoring)) for (const key of acceptedAnswers(q.validatedAnswer ?? q.answer).raw.filter((k) => !/differs/.test(k))) {
+    const chars = [...key], at = chars.flatMap((c, i) => ((UP + DOWN).includes(c) ? [i] : [])).slice(0, 7);
+    for (let bits = 1; bits < 1 << at.length; bits++) {
+      const swapped = chars.map((c, i) => (at.includes(i) && (bits >> at.indexOf(i)) & 1 ? other(c) : c)).join("");
+      for (const text of [swapped, swapped.toLowerCase()]) for (const spoken of [false, true]) { tried++; assert.notEqual(evaluate(q, text, spoken), "correct", `${q.id}: ${text}`); }
+    }
+  }
+  assert.ok(tried > 800);
+});

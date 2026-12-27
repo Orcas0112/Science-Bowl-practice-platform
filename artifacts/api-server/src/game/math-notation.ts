@@ -1,6 +1,8 @@
 /** Powers, roots and number bases as people type or say them: "x^8y", "x**8y", "sqrt(110)", "1.3 x 10^7", "1323 base 7". */
 
 const RAISED = "⁰¹²³⁴⁵⁶⁷⁸⁹", LOWERED = "₀₁₂₃₄₅₆₇₈₉";
+const LOWER_SIGNS = `${LOWERED}₊₋`;
+const plain = (s: string) => [...s].map((c) => "0123456789+-"[LOWER_SIGNS.indexOf(c)]).join("");
 const digits = (s: string, from: string) => [...s].map((c) => (c === "⁻" ? "-" : String(from.indexOf(c)))).join("");
 
 const ORDINALS = ["third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth"];
@@ -14,15 +16,19 @@ export const withCarets = (s: string) => s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹
 
 /**
  * Raised and lowered digits that the key does not print, written out: "16⁷" for 167 becomes "16^7", "CO²" for CO₂ becomes "CO^2", "16₇" becomes "16_7".
+ * The same for lowered digits and signs where the key has raised ones: "PO₄₃⁻" for PO₄³⁻ becomes "PO₄_3⁻", "Cl₋" becomes "Cl_-".
  * Without this, making the text plain would turn them into ordinary digits. A lowered digit after a letter stays, because "CO₂" and "CO2" are the same, and so does the mass number in "Carbon-¹³".
  */
 export function keepNotation(given: string, printed: string[]): string {
-  const asPrinted = (from: number, to: number) => { const piece = given.slice(Math.max(0, from - 1), to); return printed.some((k) => k.includes(piece)); };
-  return given.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+|[₀₁₂₃₄₅₆₇₈₉]+/g, (run, at: number) => {
-    if (asPrinted(at, at + run.length) || /[a-z]{2}-$/i.test(given.slice(0, at))) return run;
+  const keys = printed.map((k) => k.toLowerCase());
+  return given.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+|[₀₁₂₃₄₅₆₇₈₉₊₋]+/g, (run, at: number) => {
+    const before = given.slice(Math.max(0, at - 1), at).toLowerCase(), inKey = (piece: string) => keys.some((k) => k.includes(before + piece));
+    if (inKey(run) || /[a-z]{2}-$/i.test(given.slice(0, at))) return run;
     if (RAISED.includes(run[0]!)) return `^${digits(run, RAISED)}`;
-    const raisedInKey = printed.some((k) => k.includes(given.slice(Math.max(0, at - 1), at) + [...run].map((c) => RAISED[LOWERED.indexOf(c)]).join("")));
-    return raisedInKey || /\d/.test(given[at - 1] ?? "") ? `_${digits(run, LOWERED)}` : run;
+    if (/\d/.test(before)) return `_${plain(run)}`;
+    // The part of the run, from some place on, that the key prints raised
+    for (let i = 0; i < run.length; i++) if (inKey(run.slice(0, i) + [...run.slice(i)].map((c) => `${RAISED}⁺⁻`[LOWER_SIGNS.indexOf(c)]).join(""))) return `${run.slice(0, i)}_${plain(run.slice(i))}`;
+    return run;
   });
 }
 
