@@ -10,6 +10,8 @@ const US_POWER = "https://www.eia.gov/energyexplained/electricity/electricity-in
 const ALL_THREE = ["all", "all 3", "all three", "all of them", "all of these", "all of the above", "all three of them", "all three statements", "all of the statements", "1-3", "1 to 3", "1 through 3", "everything"];
 const NONE = ["none are true", "none are", "none is true", "none of them are true", "none are correct", "0", "zero", "nothing", "none of the following", "none apply", "none of those", "none of the three", "none of the statements", "none of these statements", "none of the terms", "none of these terms", "neither", "not any"];
 
+const HALF = ["1/2", "½", "1⁄2", "0.5", ".5", "2/4", "one half", "a half", "half", "half a", "half of a"].flatMap((n) => [n, ...["square unit", "square units", "unit squared", "units squared", "units"].map((unit) => `${n} ${unit}`)]);
+
 export const OTHER_ANSWERS: Record<string, OtherAnswer[]> = {
   "S11-R01-TU14": [{ answer: "X) Hydroelectric", also: ["hydro", "hydropower", "hydro power", "hydroelectricity", "hydroelectric power", "hydroelectric energy"], reason: "This has changed since the question was written. In 2023, hydropower made about 10% of the renewable energy used in the United States and solar about 11%.", source: "https://www.eia.gov/energyexplained/renewable-sources/" }],
   "S11-R02-B18": [{ answer: "3, 4 (accept: shale, quartz sandstone)", also: ["shale and sandstone", "only 3 and 4", "just 3 and 4", "3 and 4 only"], reason: "Arkose is usually poorly to moderately sorted, so it can be left out." }],
@@ -20,7 +22,7 @@ export const OTHER_ANSWERS: Record<string, OtherAnswer[]> = {
   "S11-R07-TU11": [{ answer: "Z) Southwest", also: ["south west", "south-west", "the southwest"], reason: "California and Nevada lead the United States in geothermal power, and they are often counted as the Southwest." }],
   "S11-R11-B05": [{ answer: "Two", also: ["2", "two ATP", "2 ATP", "2 molecules", "two molecules", "two molecules of ATP", "2 molecules of ATP", "2 per glucose", "two per glucose", "2 ATP per glucose"], reason: "One turn of the cycle makes one ATP, but one glucose drives two turns. The question does not say which it means." }],
   "S11-R13-TU09": [{ answer: "W) Agriculture", also: ["irrigation", "farming"], reason: "This has changed since the question was written. In 2015, irrigation took 42% of US fresh water and power plants 34%.", source: "https://pubs.usgs.gov/publication/cir1441" }],
-  "S11-R13-TU14": [{ answer: "1/2", also: ["0.5", "½", "one half", "a half", "half"], reason: "An isosceles triangle with two sides of length 1 also fits in a corner of this rectangle, and its area is 1/2. The question does not say which triangle it means." }],
+  "S11-R13-TU14": [{ answer: "1/2", also: HALF, reason: "An isosceles triangle with two sides of length 1 also fits in a corner of this rectangle, and its area is 1/2. The question does not say which triangle it means." }],
   "S11-R14-TU06": [
     { answer: "W) Sodium carbonate", reason: "Sodium carbonate contains no hydroxide (OH⁻) of its own, which is the same reason the official answer counts." },
     { answer: "Z) Potassium oxide", reason: "Potassium oxide contains no hydroxide (OH⁻) of its own. This is a weaker case, because it turns into potassium hydroxide in water." },
@@ -51,7 +53,9 @@ export const OTHER_ANSWERS: Record<string, OtherAnswer[]> = {
   "S14-R09-B06": [{ answer: "Cosmic rays (accept: cosmic ray, cosmic radiation, galactic cosmic rays)", also: ["galactic cosmic radiation", "galactic cosmic ray", "cosmic rays from space"], reason: "Cosmic rays are the main source of the protons in the inner belt." }],
   "S14-R10-B19": [{ answer: "2, 3", also: ["dikes and cross cutting relationships", "only 2 and 3", "just 2 and 3", "2 and 3 only"], reason: "Strike and dip give the direction and tilt of a layer, not its age." }],
   "S14-R10-TU08": [{ answer: "W) Dissolving a salt in water", also: ["dissolving salt", "dissolving salt in water", "dissolving a salt"], reason: "Dissolving salt is usually taught as a physical change, so it is not a chemical change either." }],
+  "S14-R13-B23": [{ answer: "PO₄³⁻", also: ["PO4 3-", "PO4 (3-)"], reason: "PO₄³⁻ is the formula of the phosphate ion. The official answer leaves out its charge." }],
   "S14-R15-B12": [{ answer: "1, 2, 3", also: ALL_THREE, reason: "A close call. Spindle microtubules are crosslinked during cytokinesis, but cytokinesis is often counted apart from mitosis." }],
+  "S14-R16-TU12": [{ answer: "PO₄³⁻", also: ["PO4 3-", "PO4 (3-)"], reason: "PO₄³⁻ is the usual formula of the phosphate ion, which has a charge of 3−. The official answer prints PO₄⁻." }],
   "S16-R02-B16": [{ answer: "Y) Mercury", also: ["Hg"], reason: "It depends on the unit. Per mole, mercury needs about 59 kJ and water about 41. Per gram, water needs more." }],
   "S16-R08-B16": [{ answer: "1, 2, 3", also: ALL_THREE, reason: "NASA satellites found that magnetic reconnection sets off the substorms that brighten auroras.", source: "https://www.nasa.gov/news-release/nasa-satellites-discover-what-powers-northern-lights" }],
 };

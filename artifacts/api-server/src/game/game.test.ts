@@ -1566,7 +1566,7 @@ test("a unit counts only when it is the one the question asks for", () => {
 });
 
 test("a reviewed answer that may also be right goes to a judge, however it is written, and never counts by itself", () => {
-  assert.equal(Object.keys(OTHER_ANSWERS).length, 37);
+  assert.equal(Object.keys(OTHER_ANSWERS).length, 39);
   for (const [id, others] of Object.entries(OTHER_ANSWERS)) {
     const q = byId.get(id)!;
     assert.equal(evaluate(q, q.answer.replace(/ \((?:accept|do not accept):.*/, "")), "correct", id);
@@ -2081,4 +2081,21 @@ test("raised and lowered signs in formulas and ions are never mixed up, and keyb
     }
   }
   assert.ok(tried > 800);
+});
+
+test("the judge gets the reason for every natural way to say one half, and for the true formula of phosphate", () => {
+  const triangle = byId.get("S11-R13-TU14")!;
+  for (const given of ["1/2", "½", "1⁄2", "0.5", ".5", "2/4", "one half", "one-half", "half", "half a square unit", "half of a square unit", "a half square unit", "1/2 square units", "½ square units", "half a unit squared"]) for (const spoken of [false, true]) {
+    assert.equal(evaluate(triangle, given, spoken), "review", given);
+    assert.match(otherAnswer(triangle, given)?.reason ?? "", /corner of this rectangle/, given);
+  }
+  for (const given of ["2", "two"]) assert.equal(evaluate(triangle, given), "correct", given);
+  for (const id of ["S14-R13-B23", "S14-R16-TU12"]) {
+    for (const given of ["PO₄³⁻", "PO4^3-", "PO43-", "PO4 3-"]) { assert.equal(evaluate(byId.get(id)!, given), "review", `${id} ${given}`); assert.match(otherAnswer(byId.get(id)!, given)?.reason ?? "", /phosphate ion/, given); }
+    for (const given of ["PO₄₃⁻", "PO₃⁴⁻", "SO₄²⁻"]) { assert.notEqual(evaluate(byId.get(id)!, given), "correct", given); assert.equal(otherAnswer(byId.get(id)!, given), null, given); }
+  }
+  assert.equal(evaluate(byId.get("S15-R04-TU10")!, "C-¹³"), "correct");
+  assert.notEqual(evaluate(byId.get("S15-R04-TU10")!, "C-¹²"), "correct");
+  assert.equal(evaluate(byId.get("S11-R07-TU11")!, "Z) Southest"), "incorrect"); // as near to Southeast
+  assert.equal(evaluate(byId.get("S13-R17-TU20")!, "Y) Jawed with soft bodie"), "incorrect");
 });

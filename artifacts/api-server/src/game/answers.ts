@@ -208,10 +208,14 @@ export function otherAnswer(q: Question, given: string): OtherAnswer | null {
   return OTHER_ANSWERS[q.id]?.find((other) => {
     const names = [other.answer.replace(/ \(accept:.*/, ""), ...(other.also ?? [])].map(loose);
     // After the letter a small slip, such as "Z) Forces", still names the same choice. A number has to be the same.
-    const slip = (text: string) => names.map((x) => x.replace(/^[wxyz] /, "")).some((x) => x.length > 3 && !/\d/.test(x + text) && distance(text, x) <= Math.max(1, Math.floor(x.length / 6)));
-    const printed = Object.values(parseChoices(q.speech, loose)); // "Jawed with soft bodies" is another choice, not a slip for "jawless"
+    // It has to be nearer than every other choice: "Jawed with soft bodies" is another choice, not a slip for "jawless".
+    const others = Object.entries(parseChoices(q.speech, loose)).filter(([letter]) => letter !== other.answer[0]!.toLowerCase()).map(([, words]) => words);
+    const slip = (text: string) => names.map((x) => x.replace(/^[wxyz] /, "")).some((x) => {
+      const off = distance(text, x);
+      return x.length > 3 && !/\d/.test(x + text) && off <= Math.max(1, Math.floor(x.length / 6)) && others.every((o) => distance(text, o) > off);
+    });
     const choice = marked?.[1]!.toUpperCase() === other.answer[0] ? loose(marked![2]!) : null;
-    if (names.includes(loose(given)) || (choice !== null && (names.includes(choice) || (!printed.includes(choice) && slip(choice))))) return true;
+    if (names.includes(loose(given)) || (choice !== null && (names.includes(choice) || slip(choice)))) return true;
     return judged({ ...q, id: "", answer: other.answer, validatedAnswer: null }, given, false) === "correct";
   }) ?? null;
 }

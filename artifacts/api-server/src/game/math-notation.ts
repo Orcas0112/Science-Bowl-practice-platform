@@ -23,7 +23,9 @@ export function keepNotation(given: string, printed: string[]): string {
   const keys = printed.map((k) => k.toLowerCase());
   return given.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+|[₀₁₂₃₄₅₆₇₈₉₊₋]+/g, (run, at: number) => {
     const before = given.slice(Math.max(0, at - 1), at).toLowerCase(), inKey = (piece: string) => keys.some((k) => k.includes(before + piece));
-    if (inKey(run) || /[a-z]{2}-$/i.test(given.slice(0, at))) return run;
+    // "Carbon-¹³", and "C-¹³" when the key has "C-13"
+    const isotope = /[a-z]{1,2}-$/i.exec(given.slice(0, at))?.[0].toLowerCase();
+    if (inKey(run) || (isotope && (isotope.length > 2 || keys.some((k) => k.includes(isotope + [...run].map((c) => RAISED.indexOf(c)).join("")))))) return run;
     if (RAISED.includes(run[0]!)) return `^${digits(run, RAISED)}`;
     if (/\d/.test(before)) return `_${plain(run)}`;
     // The part of the run, from some place on, that the key prints raised
