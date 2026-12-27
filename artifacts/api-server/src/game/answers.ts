@@ -1,4 +1,5 @@
 import { FULL_ANSWERS } from "./key-answers";
+import { hasMathNotation, lostNotation, mathForm, withCarets } from "./math-notation";
 import type { Question } from "./types";
 
 export type Verdict = "correct" | "incorrect" | "review";
@@ -26,7 +27,7 @@ function eachAnswer(list: string, main: string): string[] {
  * The main answer plus accepted alternatives printed in the key. Remarks for the judge, such as "(must give both answers)", are left out.
  * `printed` is the text of those brackets as it stands: `evaluate` uses it to send a near miss to a judge.
  */
-export function acceptedAnswers(key: string): { letter: string | null; main: string; all: string[]; printed: string[]; remark: boolean } {
+export function acceptedAnswers(key: string): { letter: string | null; main: string; all: string[]; raw: string[]; printed: string[]; remark: boolean } {
   const alts: string[] = [], printed: string[] = [];
   let anyOrder = false, both = false, one = false, remark = false;
   const stripped = key.replace(GROUP, (whole, body: string) => {
@@ -55,12 +56,12 @@ export function acceptedAnswers(key: string): { letter: string | null; main: str
   if (anyOrder) for (const a of [...all]) if (a.split(" and ").length === 2) all.push(a.split(" and ").reverse().join(" and "));
   all.push(...(FULL_ANSWERS[key] ?? []));
   if (remark) all.push(key.replace(/^[WXYZ]\)\s*/, "")); // the key copied as it stands
-  return { letter: m ? m[1].toLowerCase() : null, main: normalize(main), all: [...new Set(all.map(normalize))].filter(Boolean), printed: printed.map(normalize).filter(Boolean), remark };
+  return { letter: m ? m[1].toLowerCase() : null, main: normalize(main), all: [...new Set(all.map(normalize))].filter(Boolean), raw: all, printed: printed.map(normalize).filter(Boolean), remark };
 }
 
-export function parseChoices(speech: string): Record<string, string> {
+export function parseChoices(speech: string, read = plainWords): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const m of speech.matchAll(/(?:^|\n)\s*([WXYZ])\)\s*([^\n]+(?:\n(?!\s*[WXYZ]\))[^\n]+)*)/g)) out[m[1].toLowerCase()] = plainWords(withoutGuides(m[2]));
+  for (const m of speech.matchAll(/(?:^|\n)\s*([WXYZ])\)\s*([^\n]+(?:\n(?!\s*[WXYZ]\))[^\n]+)*)/g)) out[m[1].toLowerCase()] = read(withoutGuides(m[2]));
   return out;
 }
 
@@ -77,13 +78,13 @@ function plainWords(s: string): string {
  * Multiple choice: a letter, the words of a choice, or both. When both are given they must name the same choice.
  * The whole answer is compared with the choices before a leading W, X, Y or Z is read as a letter, for choices such as "X-ray" or "x + 3".
  */
-function evaluateChoice(q: Question, key: { letter: string; all: string[] }, g: string): Verdict {
-  const choices = parseChoices(q.speech);
+function evaluateChoice(q: Question, key: { letter: string; all: string[] }, g: string, read = plainWords): Verdict {
+  const choices = parseChoices(q.speech, read);
   // Only the guides this question prints: other words in brackets are part of the answer.
   for (const guide of q.speech.match(/\[[^[\]]{2,}\]/g) ?? []) g = g.replaceAll(` ${normalize(guide)}`, "").replaceAll(normalize(guide), "");
   const named = (text: string) => {
-    const t = plainWords(text), hits = Object.keys(choices).filter((l) => choices[l] === t);
-    return key.all.some((k) => plainWords(withoutGuides(k)) === t) ? [key.letter, ...hits] : hits;
+    const t = read(text), hits = Object.keys(choices).filter((l) => choices[l] === t);
+    return key.all.some((k) => read(withoutGuides(k)) === t) ? [key.letter, ...hits] : hits;
   };
   const rule = (ok: boolean): Verdict => (ok ? "correct" : "incorrect");
 
@@ -160,9 +161,19 @@ export function evaluate(q: Question, given: string, spoken = false): Verdict {
     if (printed.all.includes(g) || printed.all.includes(words)) return "review";
   }
 
-  if (q.format === "mc" && key.letter) return evaluateChoice(q, { letter: key.letter, all: key.all }, g);
+  const math = hasMathNotation(q.subject, q.format === "mc" ? [...key.raw, ...Object.values(parseChoices(q.speech, (s) => s))] : key.raw);
+  const xIsTimes = key.raw.some((k) => /[×·]/.test(k));
+  const form = (s: string) => mathForm(s, normalize, xIsTimes);
+  if (q.format === "mc" && key.letter) return math ? evaluateChoice(q, { letter: key.letter, all: key.raw }, given.trim().toLowerCase(), form) : evaluateChoice(q, { letter: key.letter, all: key.all }, g);
   g = g.replace(/^[wxyz]\)\s*/, "");
-  if (key.all.includes(g)) return "correct";
+  if (math) {
+    const typed = form(given), forms = key.raw.map(form);
+    if (forms.includes(typed)) return "correct";
+    // "1015" is another number than 10^15. "x2" may be meant as x^2, and a microphone may have lost the power.
+    const lost = forms.find((k) => lostNotation(typed, k));
+    if (lost) return spoken || /[a-z]/.test(lost) ? "review" : "incorrect";
+  }
+  if (key.all.includes(g) || (g.includes("^") && key.raw.some((k) => normalize(withCarets(k)) === g))) return "correct";
   const ordered = orderMatters(q.speech), items = printedItems(q.speech);
   // The lists the key accepts: "3, 1, 2", "All (accept: 1, 2, 3)", "3, 1, 2, 4 (commercial, ...)".
   const itemKeys = key.all.map((k) => itemList(k.replace(/\s*\([^()]*\)$/, ""), items, ordered)).filter((k) => k?.includes(","));

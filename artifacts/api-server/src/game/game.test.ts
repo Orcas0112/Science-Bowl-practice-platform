@@ -1367,7 +1367,7 @@ test("each accepted answer in the key counts on its own, and remarks for the jud
   assert.ok(checked > 200, String(checked));
   // Every scored question accepts its own printed key, with and without the remarks
   for (const q of questions.filter((q) => q.format !== "mc" && !q.skipScoring && !q.validatedAnswer)) {
-    assert.equal(evaluate(q, acceptedAnswers(q.answer).main), "correct", q.id);
+    assert.equal(evaluate(q, acceptedAnswers(q.answer).raw[0]!), "correct", q.id);
     for (const loose of ["in any order", "in either order", "in that order", "accept", "do not accept"]) assert.notEqual(evaluate(q, loose), "correct", q.id);
   }
 });
@@ -1389,6 +1389,47 @@ test("the answers written out by hand belong to keys that are in the bank", () =
   for (const key of Object.keys(FULL_ANSWERS)) assert.ok(keys.has(key), key);
   // An accepted answer for one part ("... for the mean") always needs a full answer written out
   for (const q of questions) if (/\baccept\b[^;)]*\bfor\b/i.test(q.answer)) assert.ok(FULL_ANSWERS[q.answer], q.id);
+});
+
+test("powers, roots and number bases count as typed on a keyboard or said aloud", () => {
+  gives([
+    ...["a^12", "a**12", "a ^ 12", "a^(12)", "a to the 12th", "a¹²"].map((g) => ["S11-R04-TU07", g, "correct"] as [string, string, string]),
+    ...["a^11", "a**11"].map((g) => ["S13-R03-TU19", g, "correct"] as [string, string, string]),
+    ...["1.3 x 10^7", "1.3*10^7", "1.3*10**7", "1.3×10⁷", "1.3 times 10 to the 7th"].map((g) => ["S11-R03-B10", g, "correct"] as [string, string, string]),
+    ...["sqrt(110)", "sqrt 110", "√(110)", "the square root of 110"].map((g) => ["S12-R01-B11", g, "correct"] as [string, string, string]),
+    ...["10sqrt(3)", "10 sqrt 3", "10*sqrt(3)", "10 x sqrt(3)"].map((g) => ["S13-R03-B21", g, "correct"] as [string, string, string]),
+    ...["1323", "1323 base 7", "1323_7", "1323₇"].map((g) => ["S14-R15-B21", g, "correct"] as [string, string, string]),
+    ["S11-R10-B01", "304", "correct"], ["S11-R02-TU17", "x^8y", "correct"], ["S11-R05-TU07", "x^2-3x-10", "correct"], ["S13-R08-B11", "7.5 x 10^-14", "correct"],
+    ["S11-R07-B19", "2 x 3 x 7^2", "correct"], ["S13-R05-B21", "16pi^2", "correct"], ["S14-R13-B05", "5*sqrt(61)*pi", "correct"], ["S13-R10-B12", "2 cube root of 90", "correct"],
+    // Another number, so wrong
+    ["S12-R08-B04", "1015", "incorrect"], ["S11-R03-B10", "1.3 × 107", "incorrect"], ["S12-R10-B06", "1011", "incorrect"], ["S13-R17-TU06", "10-16", "incorrect"], ["S11-R07-B19", "2 · 3 · 72", "incorrect"],
+    ["S14-R15-B21", "13237", "incorrect"], ["S14-R17-TU15", "426", "incorrect"], ["S11-R10-B01", "3046", "incorrect"],
+    // Could be meant as a power: a judge decides
+    ["S11-R04-TU07", "a12", "review"], ["S11-R02-TU17", "x8y", "review"], ["S11-R05-TU07", "x2 - 3x - 10", "review"], ["S13-R03-TU01", "4x3y4", "review"], ["S13-R15-B20", "2x2 - 6x", "review"], ["S13-R03-TU01", "4x^3y^4", "correct"], ["S13-R05-B21", "16pi2", "review"],
+  ]);
+  assert.equal(evaluate(byId.get("S12-R08-B04")!, "1015", true), "review", "a microphone may write 10 to the 15 this way");
+  // Another meaning is never the same answer
+  for (const [id, given] of [["S11-R02-TU17", "x^(8y)"], ["S11-R16-TU18", "sqrt(4+10)"], ["S12-R09-B07", "∛(36/3)"], ["S14-R13-B05", "5√(61π)"], ["S12-R01-B11", "sqrt(11)0"], ["S13-R03-B21", "√300"], ["S14-R13-B05", "any order of factors"], ["S11-R03-B10", "1.310^7"]])
+    for (const spoken of [false, true]) assert.notEqual(evaluate(byId.get(id!)!, given!, spoken), "correct", `${id}: ${given}`);
+  const root = { ...byId.get("S12-R01-B11")!, answer: "√2/2" };
+  assert.equal(evaluate(root, "sqrt(2)/2"), "correct");
+  assert.notEqual(evaluate(root, "sqrt(2/2)"), "correct");
+});
+
+test("no key accepts itself with its powers run together, outside chemistry", () => {
+  const powers = questions.filter((q) => q.subject === "Mathematics" && !q.skipScoring && q.format !== "mc" && /[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(q.answer));
+  assert.ok(powers.length >= 25, String(powers.length));
+  for (const q of powers) for (const spoken of [false, true]) assert.notEqual(evaluate(q, acceptedAnswers(q.answer).main, spoken), "correct", q.id);
+});
+
+test("chemistry formulas and multiple choice keep working with powers", () => {
+  gives([
+    ["S11-R08-B11", "CO2", "correct"], ["S11-R12-TU09", "H2O", "correct"], ["S14-R12-TU12", "sp2", "correct"], ["S14-R12-TU12", "sp^2", "correct"], ["S12-R11-B01", "Fe^3+", "correct"],
+    ["S16-R06-B17", "1s^2 2s^2 2p^1", "correct"], ["S16-R06-B17", "1s22s22p1", "correct"],
+    ["S13-R09-TU11", "Y) 10^-10", "correct"], ["S13-R09-TU11", "10^-13", "incorrect"], ["S13-R09-TU11", "Y) 10^-13", "incorrect"],
+    ["S12-R12-TU10", "W) 3 x 10^5", "correct"], ["S12-R12-TU10", "W) 3 x 10^6", "incorrect"], ["S13-R03-TU11", "sqrt(9)", "correct"], ["S13-R03-TU11", "W) sqrt(10)", "incorrect"],
+  ]);
+  assert.notEqual(evaluate(byId.get("S11-R08-B11")!, "CO^2"), "correct");
 });
 
 test("on multiple choice, a letter and words must name the same choice", () => {

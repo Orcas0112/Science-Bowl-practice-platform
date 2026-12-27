@@ -18,4 +18,9 @@ export const FULL_ANSWERS: Record<string, string[]> = {
   "Doppler (effect)": ["Doppler", "Doppler effect"],
   "Mycorrhiza (mycorrhizae)": ["mycorrhiza", "mycorrhizae"],
   "0 (zero)": ["0"],
+  "1s²2s²2p¹": ["1s² 2s² 2p¹"],
+  "304₆ (three-zero-four)": ["304₆", "304"],
+  "2 times the cube root of 90 (2∛90)": ["2∛90"],
+  "Cube root of 2 (∛2)": ["∛2"],
+  "5π√61 (accept any order of factors)": ["5√61π", "π5√61", "π√61 × 5", "√61π × 5", "√61 × 5π"],
 };
