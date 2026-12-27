@@ -36,8 +36,15 @@ function numeric(s: string): number | null {
   return Number(m[1]) / (m[2] ? Number(m[2]) : 1);
 }
 
-const numberList = (s: string) =>
-  /^\d+(\s*(,|and|&)\s*(and\s+)?\d+)*$|^\d+( \d+)+$/.test(s) ? (s.match(/\d+/g) ?? []).sort().join(",") : null;
+/** "Rank these three", or values asked for one after the other: the order is the answer. In "Identify all", any order will do. */
+export const orderMatters = (speech: string) =>
+  /\b(rank|order|place|arrange)\s+(the|them|these)\b|\brespectively\b|\bfrom left to right\b/i.test(speech);
+
+function numberList(s: string, ordered: boolean): string | null {
+  if (!/^\d+(\s*(,|and|&)\s*(and\s+)?\d+)*$|^\d+( \d+)+$/.test(s)) return null;
+  const n = s.match(/\d+/g) ?? [];
+  return (ordered ? n : n.sort()).join(",");
+}
 
 function distance(a: string, b: string): number {
   let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
@@ -68,7 +75,7 @@ export function evaluate(q: Question, given: string, spoken = false): Verdict {
   }
   g = g.replace(/^[wxyz]\)\s*/, "");
   if (key.all.includes(g)) return "correct";
-  const gl = numberList(g), kl = numberList(key.main);
+  const ordered = orderMatters(q.speech), gl = numberList(g, ordered), kl = numberList(key.main, ordered);
   const gn = numeric(g), kn = numeric(key.main);
   if (kn !== null && gn !== null) {
     if (Math.abs(kn - gn) > 1e-9) return "incorrect";
