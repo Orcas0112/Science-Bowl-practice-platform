@@ -92,15 +92,19 @@ export function evaluate(q: Question, given: string, spoken = false): Verdict {
   const ordered = orderMatters(q.speech), items = printedItems(q.speech);
   // The lists the key accepts: "3, 1, 2", "All (accept: 1, 2, 3)", "3, 1, 2, 4 (commercial, ...)".
   const itemKeys = key.all.map((k) => itemList(k.replace(/\s*\([^()]*\)$/, ""), items, ordered)).filter((k) => k?.includes(","));
+  // A key that says only "All" means every item. It adds that one right answer; any other answer is checked as before.
+  const onlyAll = !itemKeys.length && items > 1 && /^all( of them)?( \([^()]*\))?$/.test(key.main);
+  if (onlyAll) itemKeys.push(Array.from({ length: items }, (_, i) => i + 1).join(","));
   const picked = itemKeys.length ? itemList(g, items, ordered) : null;
   if (picked) {
     // "1-3" can also mean 1 to 3, unless it is part of a chain such as "1-3-4".
     if (!ordered && g.includes("-") && !/^\d(\s*-\s*\d){2,}$/.test(g)) {
       const spread = g.replace(/(\d)\s*-\s*(\d)/g, (_m, a: string, b: string) => Array.from({ length: Math.max(0, Number(b) - Number(a)) + 1 }, (_, i) => Number(a) + i).join(",") + (b < a ? `,${b}` : ""));
       const range = itemList([...new Set(spread.match(/\d/g))].join(","), items, ordered);
-      if (range !== picked) return itemKeys.includes(picked) || itemKeys.includes(range!) ? "review" : "incorrect";
+      if (range !== picked && (itemKeys.includes(picked) || itemKeys.includes(range!))) return "review";
     }
-    return itemKeys.includes(picked) ? "correct" : "incorrect";
+    if (itemKeys.includes(picked)) return "correct";
+    if (!onlyAll) return "incorrect";
   }
   const gl = numberList(g, ordered), kl = numberList(key.main, ordered);
   const gn = numeric(g), kn = numeric(key.main);

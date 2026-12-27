@@ -1344,6 +1344,23 @@ test("item numbers count in any common form, and only when the question numbers 
   for (const a of ["235", "2-3-5", "2 > 3 > 5"]) assert.notEqual(evaluate(byId.get("S13-R16-TU09")!, a), "correct", a);
 });
 
+test("every item number counts as All when the key says only All, and nothing else changes", () => {
+  const plain = questions.filter((q) => q.format !== "mc" && /^All( of them)?( \(1, 2, 3, 4\))?$/.test(q.answer));
+  assert.equal(plain.length, 35);
+  for (const q of plain) {
+    const n = q.speech.includes("4)") ? [1, 2, 3, 4] : [1, 2, 3];
+    for (const spoken of [false, true]) {
+      for (const right of [q.answer, n.join(", "), n.join(""), n.join(" "), [...n].reverse().join(", "), n.join("-"), `${n.slice(0, -1).join(", ")}, and ${n.at(-1)}`]) assert.equal(evaluate(q, right, spoken), "correct", `${q.id}: ${right}`);
+      for (const wrong of ["1", "1, 2", "23", "1, 1, 2", "none"]) assert.notEqual(evaluate(q, wrong, spoken), "correct", `${q.id}: ${wrong}`);
+    }
+    assert.equal(evaluate(q, "1, 2"), q.caution || q.answer.includes("(") ? "review" : "incorrect", q.id);
+  }
+  // "1-3" can mean 1 and 3 or 1 to 3, so a judge decides
+  assert.equal(evaluate(byId.get("S12-R01-B02")!, "1-3"), "review");
+  // Not every item: the key only mentions "all but 2"
+  assert.equal(evaluate(byId.get("S13-R05-B09")!, "1, 2, 3, 4"), "incorrect");
+});
+
 test("the order counts when a question asks for one, and only then", () => {
   const stars = byId.get("S12-R02-B23")!;
   assert.match(stars.speech, /^Rank the following three spectral types/);
