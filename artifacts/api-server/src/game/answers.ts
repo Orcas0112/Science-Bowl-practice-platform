@@ -1,9 +1,9 @@
 import { itemNames, namedItems } from "./item-names";
 import { FULL_ANSWERS } from "./key-answers";
-import { hasMathNotation, lostNotation, mathForm, spellOut, withCarets } from "./math-notation";
+import { hasMathNotation, keepNotation, lostNotation, mathForm, spellOut, withCarets } from "./math-notation";
 import { numberValue, readNumber } from "./numbers";
 import { allOrNone } from "./all-or-none";
-import { OTHER_ANSWERS, type OtherAnswer } from "./other-answers";
+import { ALSO_RIGHT, OTHER_ANSWERS, type OtherAnswer } from "./other-answers";
 import { partAnswer } from "./part-answers";
 import type { Question } from "./types";
 import { askedUnits, withoutUnit } from "./units";
@@ -20,6 +20,9 @@ export function normalize(s: string): string {
   return t.replace(/\s+/g, " ").trim();
 }
 
+/** For comparing with "do not accept: Type I supernova": "Type 1 supernova" is the same answer. */
+const asBanned = (s: string) => normalize(s).replace(/\bii?\b/g, (n) => String(n.length));
+
 const GROUP = /\(\s*((?:[^()]|\([^()]*\))*)\)/g; // brackets, with one more pair inside
 const REMARK = /^(must (give|say)\b|differs from the official key|(accept )?in (any|either) order|note:)/i;
 
@@ -31,10 +34,10 @@ function eachAnswer(list: string, main: string): string[] {
 
 /**
  * The main answer plus accepted alternatives printed in the key. Remarks for the judge, such as "(must give both answers)", are left out.
- * `printed` is the text of those brackets as it stands: `evaluate` uses it to send a near miss to a judge.
+ * `banned` holds the answers after "do not accept". `printed` is the text of those brackets as it stands: `evaluate` uses it to send a near miss to a judge.
  */
-export function acceptedAnswers(key: string): { letter: string | null; main: string; all: string[]; raw: string[]; printed: string[]; remark: boolean } {
-  const alts: string[] = [], printed: string[] = [];
+export function acceptedAnswers(key: string): { letter: string | null; main: string; all: string[]; raw: string[]; printed: string[]; banned: string[]; remark: boolean } {
+  const alts: string[] = [], printed: string[] = [], banned: string[] = [];
   let anyOrder = false, both = false, one = false, remark = false;
   const stripped = key.replace(GROUP, (whole, body: string) => {
     const isRemark = REMARK.test(body);
@@ -45,6 +48,8 @@ export function acceptedAnswers(key: string): { letter: string | null; main: str
     one ||= /must give at least one/i.test(body);
     let accepting = false; // "accept: −6; x = −6 and y = 0" accepts both
     for (const part of body.split(";").map((x) => x.trim())) {
+      const not = part.match(/^do not accept\s*:?\s*(.*)$/i);
+      if (not) banned.push(...not[1]!.split(/,\s*|\s+or\s+/));
       anyOrder ||= /\bin (any|either) order\b/i.test(part);
       const m = part.match(/^(?:also\s+)?accept\s*:?\s*(.*)$/i);
       accepting = m ? true : accepting && !/^do not accept\b/i.test(part);
@@ -62,7 +67,7 @@ export function acceptedAnswers(key: string): { letter: string | null; main: str
   if (anyOrder) for (const a of [...all]) if (a.split(" and ").length === 2) all.push(a.split(" and ").reverse().join(" and "));
   all.push(...(FULL_ANSWERS[key] ?? []));
   if (remark) all.push(key.replace(/^[WXYZ]\)\s*/, "")); // the key copied as it stands
-  return { letter: m ? m[1].toLowerCase() : null, main: normalize(main), all: [...new Set(all.map(normalize))].filter(Boolean), raw: all, printed: printed.map(normalize).filter(Boolean), remark };
+  return { letter: m ? m[1].toLowerCase() : null, main: normalize(main), all: [...new Set(all.map(normalize))].filter(Boolean), raw: all, printed: printed.map(normalize).filter(Boolean), banned: banned.map(asBanned).filter(Boolean), remark };
 }
 
 export function parseChoices(speech: string, read = plainWords): Record<string, string> {
@@ -191,38 +196,65 @@ function numberAnswer(q: Question, given: string, keys: string[], spoken: boolea
   return bare !== given && judged(q, bare, spoken) === "correct" ? "correct" : null;
 }
 
-/** Wording without capitals, punctuation or a leading "the"; numbers by their value. */
+/** Wording without capitals, punctuation or a leading "the"; numbers by their value. A minus sign becomes "~", so that it is not taken for a hyphen; "1 - 3" has no minus sign. */
 const loose = (x: string) => {
-  const t = x.toLowerCase().replace(/[’']/g, "").replace(/[\s_()\[\],;:!?–-]+|\.(?!\d)/g, " ").trim().replace(/^(?:the|an?) /, "");
+  const t = x.toLowerCase().replace(/[’']/g, "").replace(/(?<!\d\s*)(^|\s)[-−–]\s?(?=\.?\d)/g, "$1~").replace(/[\s_()\[\],;:!?–-]+|\.(?!\d)/g, " ").trim().replace(/^(?:the|an?) /, "");
   return /^\d+(?:\.\d+)?$/.test(t) ? String(Number(t)) : t;
 };
 
+const HALVES: Record<string, string> = { "½": "1/2", "¼": "1/4", "¾": "3/4", "⅓": "1/3", "⅔": "2/3" };
+/** The amount after the minus sign of one negative number, however it is written: "(-1/2)", "−(1500) g", "minus .5", "[-½]". Null for anything else. */
+export function negativeAmount(given: string): string | null {
+  const m = given.replace(/⁄/g, "/").match(/^[\s([{]*(?:[-−–﹣－]|(?:minus|negative)\s)[\s([{]*(\$?(?:\d[\d,]*(?:\.\d+)?|\.\d+)(?:\s?\/\s?\d+)?|[½¼¾⅓⅔])[)\]}\s]*?(\s?[a-z°%$][^\d()[\]{}]*)?[)\]}\s]*$/i);
+  return m && `${HALVES[m[1]!] ?? m[1]!}${m[2] ?? ""}`.trim();
+}
+
 /** The reviewed answer, other than the official one, that the player gave. Null for any other answer. */
-export function otherAnswer(q: Question, given: string): OtherAnswer | null {
-  const letter = q.format === "mc" ? /^\s*[([]?([wxyz])(?![a-z])/i.exec(given)?.[1]?.toUpperCase() : undefined;
+export function otherAnswer(q: Question, text: string): OtherAnswer | null {
+  const amount = negativeAmount(text), given = amount === null ? text : `-${amount}`;
+  const marked = q.format === "mc" ? /^\s*[([]?([wxyz])(?![a-z])[)\].:,-]*\s*(.+)$/is.exec(given) : null; // "Y) wind"
   return OTHER_ANSWERS[q.id]?.find((other) => {
-    if ([other.answer.replace(/ \(accept:.*/, ""), ...(other.also ?? [])].some((x) => loose(x) === loose(given))) return true;
-    const verdict = judged({ ...q, id: "", answer: other.answer, validatedAnswer: null }, given, false);
-    // Or its own letter with words that name no choice, such as "Y) wind".
-    return verdict === "correct" || (verdict === "review" && letter === other.answer[0]);
+    const names = [other.answer.replace(/ \(accept:.*/, ""), ...(other.also ?? [])].map(loose);
+    // After the letter a small slip, such as "Z) Forces", still names the same choice. A number has to be the same.
+    // It has to be nearer than every other choice: "Jawed with soft bodies" is another choice, not a slip for "jawless".
+    const others = Object.entries(parseChoices(q.speech, loose)).filter(([letter]) => letter !== other.answer[0]!.toLowerCase()).map(([, words]) => words);
+    const slip = (text: string) => names.map((x) => x.replace(/^[wxyz] /, "")).some((x) => {
+      const off = distance(text, x);
+      return x.length > 3 && !/\d/.test(x + text) && off <= Math.max(1, Math.floor(x.length / 6)) && others.every((o) => distance(text, o) > off);
+    });
+    const choice = marked?.[1]!.toUpperCase() === other.answer[0] ? loose(marked![2]!) : null;
+    if (names.includes(loose(given)) || (choice !== null && (names.includes(choice) || slip(choice)))) return true;
+    return judged({ ...q, id: "", answer: other.answer, validatedAnswer: null }, given, false) === "correct";
   }) ?? null;
 }
 
 /** Deterministic evaluation. "review" means a human must rule. */
 export function evaluate(q: Question, given: string, spoken = false): Verdict {
-  const verdict = judged(q, given, spoken);
+  const amount = negativeAmount(given);
+  let verdict = judged(q, amount === null || /^\s*[-−–]\s?[^\s(]+(\s[^()]*)?$/.test(given) ? given : `-${amount}`, spoken); // "(-3)" as "-3"
+  if (verdict !== "correct" && ALSO_RIGHT[q.id]?.some((x) => loose(x) === loose(given))) return "correct";
+  // "₁67" and "₁₆₇" are not how anyone writes 167. A lowered number belongs after a letter, as in "CO₂".
+  if (verdict === "correct" && /(?:^|[^\p{L}\p{N})\]])[₀-₉]/u.test(given) && !(q.validatedAnswer ?? q.answer).includes(given.trim())) verdict = "review";
+  // The opposite of a reviewed amount is not that amount, whatever the unit.
+  if (verdict === "review" && !spoken && amount !== null && otherAnswer(q, amount)) verdict = "incorrect";
+  // "15!" may be a factorial, which is another number than 15, or only an exclamation mark.
+  if (verdict === "correct" && !spoken && q.subject === "Mathematics" && printedItems(q.speech) < 2 && /(?:\d|\)|\bn)\s*!/i.test(given) && !(q.validatedAnswer ?? q.answer).includes("!")) verdict = "review";
   return verdict === "incorrect" && otherAnswer(q, given) ? "review" : verdict;
 }
 
-function judged(q: Question, given: string, spoken: boolean): Verdict {
+function judged(q: Question, answer: string, spoken: boolean): Verdict {
   const disputed = Boolean(q.validatedAnswer);
   const key = acceptedAnswers(q.validatedAnswer ?? q.answer);
+  // The key says "do not accept" this answer. A microphone can mishear one word for the other, as in "fluoride" and "fluorine", so a spoken one is checked as before.
+  if (!spoken && !key.all.includes(normalize(answer)) && key.banned.includes(asBanned(answer))) return "incorrect";
+  const given = keepNotation(answer, [...key.raw, ...(q.format === "mc" ? Object.values(parseChoices(q.speech, (s) => s)) : []), ...(printedItems(q.speech) > 1 ? [q.speech] : [])]);
   let g = normalize(given);
   if (!g) return "incorrect";
   // The printed official answer to a corrected question: its words, with or without its letter.
   if (disputed) {
     const printed = acceptedAnswers(q.answer), words = printed.letter ? g.replace(new RegExp(`^\\(?${printed.letter}(?:\\)\\s*|\\s+)`), "") : g;
-    if (printed.all.includes(g) || printed.all.includes(words)) return "review";
+    // "Carbon dioxide" is right when both keys say it and only the printed letter is wrong. "W) Carbon dioxide" still goes to a judge.
+    if (!key.all.includes(g) && (printed.all.includes(g) || printed.all.includes(words))) return "review";
   }
 
   const math = hasMathNotation(q.subject, q.format === "mc" ? [...key.raw, ...Object.values(parseChoices(q.speech, (s) => s))] : key.raw);
@@ -285,6 +317,11 @@ function judged(q: Question, given: string, spoken: boolean): Verdict {
   }
   // With a remark such as "(must give both answers)", other numbers or another order go to a judge.
   if (gl && kl && !key.remark) return gl === kl ? "correct" : "incorrect";
+  // "16^7" for 167, or "16_7", is another number. "2^5" for 32 is the same one, not worked out.
+  const power = kn !== null && !spoken && !q.caution && !disputed ? g.match(/^(-?\d+)([\^_])(-?\d+)$/) : null;
+  if (power && (power[2] === "_" || Math.abs(Number(power[1]) ** Number(power[3]) - kn!) > 1e-9)) return "incorrect";
+  // "-1.5 kg" for 1800: a negative amount is never a positive one, whatever the unit.
+  if (kn !== null && kn > 0 && !spoken && !q.caution && !disputed && /^-\s?[\d.,]+\s*[a-z°%$/ ]*$/.test(g)) return "incorrect";
   if (kn !== null) return /\d/.test(g) ? "review" : "incorrect";
   if (spoken || q.caution) return "review";
   const close = [...key.all, ...key.printed].some((k) => k.length > 3 && (distance(k, g) <= Math.max(1, Math.floor(k.length / 6)) || k.includes(g) || g.includes(k)));

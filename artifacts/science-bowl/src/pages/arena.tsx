@@ -769,25 +769,26 @@ export default function ArenaPage() {
                 <div className="label-caps mb-3">Ruling required</div>
                 <div className="grid sm:grid-cols-2 gap-4 mb-4 text-sm">
                   <div>
-                    <div className="label-caps">Given</div>
+                    <div className="label-caps">{humans === 1 ? "Your answer" : "Given"}</div>
                     <div className="text-lg font-medium" data-testid="text-pending-answer">
                       {s.pendingAnswer}
                     </div>
                   </div>
                   <div>
-                    <div className="label-caps">Official</div>
+                    <div className="label-caps">Official answer</div>
                     <div className="text-lg font-medium" data-testid="text-official-answer">
                       {s.officialAnswer}
                     </div>
                   </div>
                 </div>
                 {s.judgeNote && <div className="mb-4"><JudgeReason note={s.judgeNote} /></div>}
-                <div className="flex gap-2">
-                  <Btn data-testid="button-rule-correct" className="h-11 flex-1 bg-ok text-background" onClick={() => void send({ type: "judge", correct: true })}>
-                    <Check className="w-4 h-4" /> Accept
+                {humans === 1 && s.question?.id && <div className="mb-4"><QuestionReplay key={`ruling-${s.question.id}`} questionId={s.question.id} print={!imageVisible} /></div>}
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <Btn data-testid="button-rule-correct" className="min-h-11 sm:flex-1 bg-ok text-background" onClick={() => void send({ type: "judge", correct: true })}>
+                    <Check className="w-4 h-4" /> {humans === 1 ? "Count my answer as correct" : "Accept"}
                   </Btn>
-                  <Btn data-testid="button-rule-incorrect" variant="danger" className="h-11 flex-1" onClick={() => void send({ type: "judge", correct: false })}>
-                    <X className="w-4 h-4" /> Reject
+                  <Btn data-testid="button-rule-incorrect" variant="danger" className="min-h-11 sm:flex-1" onClick={() => void send({ type: "judge", correct: false })}>
+                    <X className="w-4 h-4" /> {humans === 1 ? "Mark my answer incorrect" : "Reject"}
                   </Btn>
                 </div>
               </div>

@@ -26,6 +26,8 @@ export function allOrNone(answer: string, speech: string, items: number): { mean
   const known = new Set([...GENERAL, ...itemWords(speech)].map(singular));
   const filler = /^(?:of|the|them|these|those|above|following|apply)$/;
   const rest = words.slice(1);
+  // "all one planet" gives another number of items. "one" only names the items in "the above ones".
+  if (first === "all" && rest.includes("one")) return null;
   if ((first === "all" || first === "none") && rest.every((w) => filler.test(w) || w === String(items) || w === COUNTS[items] || known.has(singular(w)))) return { means: first, sure: true };
   // Another number, as in "all are true, 2", says something more than all or none.
   if (rest.some((w) => /^\d$/.test(w) && w !== String(items)) || rest.some((w) => COUNTS.includes(w) && w !== "one" && w !== COUNTS[items])) return null;

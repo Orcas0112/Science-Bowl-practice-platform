@@ -761,12 +761,12 @@
    "type": "short web page"
   },
   {
-   "id": "argonne-next-generation-batteries",
-   "title": "Exploring next-generation battery technologies: Q&A with Eungje Lee",
-   "publisher": "Argonne National Laboratory",
-   "url": "https://www.anl.gov/access/article/exploring-nextgeneration-battery-technologies-qa-with-eungje-lee",
-   "level": "High school and up",
-   "type": "interview"
+   "id": "uw-lithium-ion-battery",
+   "title": "Lithium-Ion Battery",
+   "publisher": "University of Washington Clean Energy Institute",
+   "url": "https://www.cei.washington.edu/research/energy-storage/lithium-ion-battery/",
+   "level": "High school and up; only the named parts are needed",
+   "type": "web page"
   },
   {
    "id": "mit-sloan-machine-learning",
@@ -3161,9 +3161,9 @@
   {
    "id": "lithium-ion-materials",
    "name": "What lithium-ion batteries are made of",
-   "focus": "Rechargeable lithium-ion batteries usually have a graphite (carbon) anode, and many have cobalt in the cathode, which scientists want to replace because cobalt is expensive.",
-   "resourceId": "argonne-next-generation-batteries",
-   "whereToLook": "In the first answer, find \"graphite anodes\" and the sentence on the cost of key materials. Then, in the answer about sodium-ion batteries, find \"expensive cobalt and nickel\".",
+   "focus": "Rechargeable lithium-ion batteries usually have a graphite (carbon) anode, and many have cobalt in the cathode, a rare material that would be in short supply if far more batteries were made.",
+   "resourceId": "uw-lithium-ion-battery",
+   "whereToLook": "Under \"What is a lithium-ion battery and how does it work?\", find the sentence that begins \"The most common combination\" and the one after it. Then, under \"What are some disadvantages of Li-ion batteries?\", find \"rare materials\".",
    "tossups": [
     {
      "id": "S12-R10-TU07",
@@ -3177,7 +3177,7 @@
    "bonuses": [
     {
      "id": "S15-R06-B06",
-     "extraStep": "Cobalt-free does not mean more energy, and a primary cell is one that cannot be recharged."
+     "extraStep": "The lesson says that cobalt is rare, but not what it is priced at. The official answer is that leaving it out makes the raw materials cheaper. Cobalt-free does not mean more energy, and a primary cell is one that cannot be recharged."
     }
    ]
   },
