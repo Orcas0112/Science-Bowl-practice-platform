@@ -1355,6 +1355,8 @@ test("every item number counts as All when the key says only All, and nothing el
     }
     assert.equal(evaluate(q, "1, 2"), q.caution || q.answer.includes("(") ? "review" : "incorrect", q.id);
   }
+  // "1-3" can mean 1 and 3 or 1 to 3, so a judge decides
+  assert.equal(evaluate(byId.get("S12-R01-B02")!, "1-3"), "review");
   // Not every item: the key only mentions "all but 2"
   assert.equal(evaluate(byId.get("S13-R05-B09")!, "1, 2, 3, 4"), "incorrect");
 });
