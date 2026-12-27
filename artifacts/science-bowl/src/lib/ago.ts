@@ -1,3 +1,7 @@
+/** When a team last met a topic. */
+export const lastPracticed = (days: number | null) =>
+  days === null ? "Not practiced yet" : days < 1 ? "Last practiced today" : `Last practiced ${days} ${days === 1 ? "day" : "days"} ago`;
+
 /** "just now", "20 seconds ago", "3 minutes ago" */
 export function ago(ms: number) {
   const s = Math.floor(Math.max(0, ms) / 1000);

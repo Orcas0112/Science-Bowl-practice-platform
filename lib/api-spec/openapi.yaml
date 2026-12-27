@@ -4760,11 +4760,19 @@
      },
      "topic": {
       "type": "string"
+     },
+     "lastDays": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Whole days since anybody in the team met it, or null when nobody has"
      }
     },
     "required": [
      "subject",
-     "topic"
+     "topic",
+     "lastDays"
     ]
    },
    "SharedWeakTopic": {
@@ -4805,6 +4813,13 @@
        "weak",
        "quiet"
       ]
+     },
+     "lastDays": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Only for a quiet topic: whole days since anybody in the team met it, or null when nobody has"
      }
     },
     "required": [

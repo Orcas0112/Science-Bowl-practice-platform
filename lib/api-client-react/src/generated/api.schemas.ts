@@ -1333,6 +1333,11 @@ export interface RemoveTeammateInput {
 export interface TeamTopic {
   subject: string;
   topic: string;
+  /**
+     * Whole days since anybody in the team met it, or null when nobody has
+     * @nullable
+     */
+  lastDays: number | null;
 }
 
 export interface SharedWeakTopic {
@@ -1355,6 +1360,11 @@ export interface TeamSuggestion {
   topic: string;
   players: number;
   reason: TeamSuggestionReason;
+  /**
+     * Only for a quiet topic: whole days since anybody in the team met it, or null when nobody has
+     * @nullable
+     */
+  lastDays?: number | null;
 }
 
 export interface TeamSubjectCount {

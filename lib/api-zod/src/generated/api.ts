@@ -2440,7 +2440,8 @@ export const GetTeamSummaryResponse = zod.object({
   "subject": zod.string(),
   "topic": zod.string(),
   "players": zod.int(),
-  "reason": zod.enum(['weak', 'quiet'])
+  "reason": zod.enum(['weak', 'quiet']),
+  "lastDays": zod.int().nullish().describe('Only for a quiet topic: whole days since anybody in the team met it, or null when nobody has')
 })),
   "weak": zod.array(zod.object({
   "subject": zod.string(),
@@ -2449,7 +2450,8 @@ export const GetTeamSummaryResponse = zod.object({
 })),
   "quiet": zod.array(zod.object({
   "subject": zod.string(),
-  "topic": zod.string()
+  "topic": zod.string(),
+  "lastDays": zod.int().nullable().describe('Whole days since anybody in the team met it, or null when nobody has')
 })),
   "subjects": zod.array(zod.string()),
   "members": zod.array(zod.object({

@@ -1137,7 +1137,7 @@ test("a team summary counts like My Progress and finds what two or more players 
   const two = summaryOf([mate("a", weak), mate("b", weak), mate("c", good), mate("d", few), mate("e", [])], now);
   assert.deepEqual(two.weak, [{ subject: "Physics", topic: "Mechanics", players: 2 }], "four questions are too few to judge");
   assert.deepEqual(two.members.map((m) => [m.id, m.you]), [["a", true], ["b", false], ["c", false], ["d", false], ["e", false]]);
-  assert.deepEqual(two.next[0], { subject: "Physics", topic: "Mechanics", players: 2, reason: "weak" });
+  assert.deepEqual(two.next[0], { subject: "Physics", topic: "Mechanics", players: 2, reason: "weak" }, "how lately a weak topic was practiced is not told");
   const own = stats(weak).subjects[0]!;
   assert.deepEqual(two.members[0]!.subjects.find((s) => s.subject === "Physics"), { subject: "Physics", tried: own.tried, right: own.right });
   assert.deepEqual([own.tried, own.right], [5, 2]);
@@ -1151,6 +1151,12 @@ test("a topic is quiet when nobody in the team met it for 14 days", () => {
   const quiet = (now: number) => summaryOf([mate("a", []), mate("b", [s])], now);
   assert.equal(quiet(at + QUIET_DAYS * day).quiet.some((t) => t.topic === "Mechanics"), false);
   assert.equal(quiet(at + QUIET_DAYS * day + 1).quiet.some((t) => t.topic === "Mechanics"), true);
+  const days = (now: number) => quiet(now).quiet.find((t) => t.topic === "Mechanics")!.lastDays;
+  assert.deepEqual([days(at + 14 * day + 1), days(at + 18 * day), days(at + 19 * day - 1), days(at + 19 * day)], [14, 18, 18, 19]);
+  const newer = structuredClone(s);
+  for (const e of newer.events) e.at = new Date(at + 3 * day).toISOString();
+  assert.equal(summaryOf([mate("a", [newer]), mate("b", [s])], at + 20 * day).quiet.find((t) => t.topic === "Mechanics")!.lastDays, 17, "the latest of any member");
+  assert.ok(quiet(at + 18 * day).quiet.filter((t) => t.topic !== "Mechanics").every((t) => t.lastDays === null), "not practiced yet");
   const r = quiet(at);
   assert.equal(r.quiet.length, new Set(questions.map((q) => q.topic)).size - 1);
   assert.equal(new Set(r.next.map((t) => t.subject)).size, 3, "three suggestions from three subjects");
@@ -1163,7 +1169,7 @@ test("a team summary names no question, answer, reason, player id or weak player
   assert.deepEqual(Object.keys(r.members[1]!).sort(), ["id", "nickname", "subjects", "you"]);
   assert.deepEqual(Object.keys(r.members[1]!.subjects[0]!).sort(), ["right", "subject", "tried"]);
   assert.deepEqual(Object.keys(r.weak[0]!).sort(), ["players", "subject", "topic"]);
-  for (const n of r.next) assert.deepEqual(Object.keys(n).sort(), ["players", "reason", "subject", "topic"]);
+  for (const n of r.next) assert.deepEqual(Object.keys(n).sort(), [...(n.reason === "quiet" ? ["lastDays"] : []), "players", "reason", "subject", "topic"]);
   assert.deepEqual(r.next.map((n) => n.reason), ["weak", "quiet", "quiet"]);
   assert.doesNotMatch(JSON.stringify(r), /secret/);
   const alone = summaryOf([mate("a", weak)], Date.now());

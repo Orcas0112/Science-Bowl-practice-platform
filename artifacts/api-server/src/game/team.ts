@@ -96,7 +96,12 @@ export function teamSummary(rows: MemberRow[], counted: Map<string, Numbers>, pl
   const since = new Date(now - QUIET_DAYS * 86_400_000).toISOString();
   const weak = !together ? [] : TOPICS.map(({ subject, topic }) => ({ subject, topic, players: members.filter((m) => m.numbers.weak.includes(topic)).length }))
     .filter((t) => t.players >= 2).sort((a, b) => b.players - a.players);
-  const quiet = !together ? [] : TOPICS.filter((t) => !members.some((m) => (m.numbers.last[t.topic] ?? "") >= since)).map(({ subject, topic }) => ({ subject, topic }));
+  /** Days since anybody met a topic; null when nobody has. */
+  const lastDays = (topic: string) => {
+    const at = members.reduce((a, m) => (m.numbers.last[topic] ?? "") > a ? m.numbers.last[topic]! : a, "");
+    return at ? Math.floor((now - Date.parse(at)) / 86_400_000) : null;
+  };
+  const quiet = !together ? [] : TOPICS.filter((t) => !members.some((m) => (m.numbers.last[t.topic] ?? "") >= since)).map(({ subject, topic }) => ({ subject, topic, lastDays: lastDays(topic) }));
   // Shared weak topics first; then quiet ones, from different subjects while there are any.
   const firstOfSubject = quiet.filter((t, i) => quiet.findIndex((x) => x.subject === t.subject) === i);
   const isWeak = new Set(weak.map((t) => t.topic));

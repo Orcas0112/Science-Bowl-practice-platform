@@ -9,4 +9,9 @@
 export interface TeamTopic {
   subject: string;
   topic: string;
+  /**
+     * Whole days since anybody in the team met it, or null when nobody has
+     * @nullable
+     */
+  lastDays: number | null;
 }

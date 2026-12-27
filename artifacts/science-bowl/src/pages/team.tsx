@@ -14,7 +14,7 @@ import { usePlayer } from "@/lib/player";
 import { useToast } from "@/hooks/use-toast";
 import { apiErrorMessage } from "./multiplayer";
 
-const SHARED = "Your teammates will see your nickname and badge, how much you practiced, and your first-chance results, including practice and rooms from before you joined. The page also shows how many players find a topic weak and which topics nobody has practiced lately, and on which topics nobody buzzed when you played rooms together, all without names. They never see which questions you missed.";
+const SHARED = "Your teammates will see your nickname and badge, how much you practiced, and your first-chance results, including practice and rooms from before you joined. The page also shows how many players find a topic weak, which topics nobody has practiced lately, how long ago someone last did, and on which topics nobody buzzed when you played rooms together, all without names. They never see which questions you missed.";
 const INPUT = "h-11 w-full min-w-0 px-3 bg-background border border-input rounded-sm text-base focus:outline-none focus:ring-2 focus:ring-ring";
 const Wrong = ({ error }: { error: unknown }) => (error ? <p role="alert" className="text-sm text-destructive">{apiErrorMessage(error)}</p> : null);
 
