@@ -17,7 +17,7 @@ import { momentsFor, stats } from "./stats";
 import { buildQueue, candidates, rng, seenIn, similarPlan } from "./select";
 import { newOnConcept, setWithNew, studyCard } from "./study";
 import concepts from "../../data/study-concepts.json";
-import { view } from "./view";
+import { view, withChoice } from "./view";
 import { perspective } from "./perspective";
 import { applyAction, clipsNeeded, createRoom, openingSettings, joinRoom, roomView, advance, type RoomState } from "../rooms/room";
 import { joinClips, keyOf, readClip, saveClip } from "../speech/clip";
@@ -1629,7 +1629,7 @@ test("the reason is shown with the ruling only, and in a room only to the judge"
   assert.equal(view(given("S11-R02-B18", "2 and 4")).judgeNote, null);
   const heard = view(given("S11-R01-TU14", "X", "voice"));
   assert.ok(heard.judgeNote);
-  assert.deepEqual([heard.question!.id, heard.question!.speechText, heard.question!.imageUrl], [null, null, null]);
+  assert.deepEqual([heard.question!.speechText, heard.question!.imageUrl], [null, null]);
   const room = createRoom("ABCDEF", person("host"), undefined, "m-host");
   joinRoom(room, person("guest"), "m-guest");
   assert.ok(roomView(room, given("S11-R01-TU14", "X"), "host", 0).match!.judgeNote);
@@ -1999,4 +1999,53 @@ test("the words of a corrected answer count, and a wrong number of items does no
     assert.equal(evaluate(q, now.raw[0]!), "correct", q.id);
     if (before.letter && before.letter !== now.letter) assert.notEqual(evaluate(q, before.letter), "correct", q.id);
   }
+});
+
+test("the ruling screen gives the words of the chosen letter, and nobody else sees them", () => {
+  const start = (id: string, presentation: MatchConfig["presentation"] = "voice") => {
+    const s = match("custom");
+    Object.assign(s, { seats: s.seats.filter((x) => x.code === "A-C"), queue: [[id, null]] });
+    s.config.answerMethod = "typed"; s.config.presentation = presentation;
+    return s;
+  };
+  const s = start("S11-R01-TU14"), scores = { ...s.scores };
+  // reading and answering: nothing about the question
+  for (const a of [...read, buzz("A-C")]) { act(s, a); assert.deepEqual([view(s).question!.id, view(s).question!.speechText, view(s).question!.imageUrl, view(s).pendingAnswer], [null, null, null, null]); }
+  act(s, answer("x"));
+  assert.equal(s.phase, "judging");
+  assert.equal(view(s).pendingAnswer, "X) Hydroelectric");
+  assert.doesNotMatch(JSON.stringify(view(s)), /Biomass|smallest annual/); // not the other choices, not the question
+  assert.equal(s.pending!.answer, "x"); // kept as given
+  // practicing alone, the question can be asked for now, and the answer is locked
+  assert.equal(view(s).question!.id, "S11-R01-TU14");
+  assert.deepEqual([view(s).question!.speechText, view(s).question!.imageUrl], [null, null]);
+  assert.throws(() => act(s, answer("W")));
+  assert.throws(() => act(s, buzz("A-C")));
+  assert.deepEqual([s.pending!.answer, s.scores, s.events.length, view(s).lastResult], ["x", scores, 0, null]); // nothing counts yet
+  act(s, { type: "judge", correct: true });
+  assert.deepEqual([s.phase, s.events.length, s.events[0]!.correct, view(s).lastResult!.answerGiven], ["result", 1, true, "x"]);
+
+  // another person at the same screen could still answer, so the question stays hidden
+  const two = start("S11-R01-TU14");
+  two.seats.push({ code: "B-C", team: "B", type: "human", name: "Other" });
+  for (const a of [...read, buzz("A-C"), answer("X")]) act(two, a);
+  assert.deepEqual([two.phase, view(two).question!.id], ["judging", null]);
+
+  // in a room only the judge gets the words, and nobody the question
+  const room = createRoom("ABCDEF", person("host"), undefined, "m-host");
+  joinRoom(room, person("guest"), "m-guest");
+  const seen = (who: string) => roomView(room, s2, who, 0);
+  const s2 = start("S11-R01-TU14");
+  for (const a of [...read, buzz("A-C"), answer("X")]) act(s2, a);
+  assert.equal(seen("host").match!.pendingAnswer, "X) Hydroelectric");
+  assert.equal(seen("host").match!.question!.id, null);
+  for (const who of ["guest", "stranger"]) {
+    assert.deepEqual([seen(who).match!.pendingAnswer, seen(who).match!.officialAnswer, seen(who).match!.judgeNote, seen(who).match!.question!.id], [null, null, null, null]);
+    assert.doesNotMatch(JSON.stringify(seen(who)), /Hydroelectric|S11-R01-TU14/);
+  }
+
+  const mc = byId.get("S11-R01-TU14")!;
+  for (const [given, shown] of [["X", "X) Hydroelectric"], ["(x)", "X) Hydroelectric"], ["x.", "X) Hydroelectric"], ["X) hydro", "X) hydro"], ["W or X", "W or X"], ["hydro", "hydro"], ["", ""]] as const) assert.equal(withChoice(mc, given), shown);
+  assert.equal(withChoice(byId.get("S13-R03-B13")!, "x"), "x");
+  for (const q of questions.filter((q) => q.format === "mc")) for (const letter of "WXYZ") assert.match(withChoice(q, letter), new RegExp(`^${letter}\\) [^\\n[\\]]+$`), q.id);
 });
