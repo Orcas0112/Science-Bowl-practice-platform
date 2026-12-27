@@ -36,17 +36,25 @@ async function soundsOf(tts, word, voice) {
   }
   return heard.get(key);
 }
+// The library stresses the first half of 13 to 19, which makes "fifteen" sound like "fifty". Stress the end, as a
+// moderator does. The first half of a year ("nineteen thirty-three") cannot be misheard that way and stays as it is.
+// pronounce.ts finds the same numbers in the text.
+const STEM = "θˈɜː|fˈoːɹ|fˈɔː|fˈɪf|sˈɪks|sˈɛvən|(?<![\\p{L}ˈˌ])ˈeɪ|nˈaɪn";
+const SECOND = `(?:ˈoʊ|ˈəʊ|tˈɛnz?)(?!\\p{L})|hˈʌndɹɪd|[ᵻɪ]lˈɛvən|twˈɛlv|(?:twˈɛn|${STEM})[tɾd]i|(?:${STEM})[tɾ]ˌ?iːn`;
+const TEEN = new RegExp(`(${STEM})[tɾ]ˌ?iː(?=[nŋ])(?! ?[nŋ] (?:${SECOND}))`, "gu");
+const teens = (sounds) => sounds.replace(TEEN, (_, stem) => `${stem.replace("ˈ", "ˌ")}tˈiː`);
+
 async function say(tts, text, voice) {
   const fixes = [];
   for (const word of text.toLowerCase().match(/[a-z]+/g) ?? []) if (Object.hasOwn(WORDS, word)) fixes.push([word, await soundsOf(tts, word, voice)]);
-  step = (sounds) => fixes.reduce((all, [word, wrong]) => {
+  step = (sounds) => teens(fixes.reduce((all, [word, wrong]) => {
     // the whole word if it is there, then the start of one ("faraday's"), then part of a joined one ("beta-galactosidase")
     let at = ` ${all}`.indexOf(` ${wrong}`);
     for (let i = at; i >= 0; i = ` ${all}`.indexOf(` ${wrong}`, i + 1)) if (!/\p{L}/u.test(all[i + wrong.length] ?? "")) { at = i; break; }
     if (at < 0) at = all.indexOf(wrong);
     if (at < 0) { if (!all.includes(WORDS[word])) console.warn(`Not corrected: ${word} in ${JSON.stringify(text)}`); return all; }
     return all.slice(0, at) + WORDS[word] + all.slice(at + wrong.length);
-  }, sounds);
+  }, sounds));
   return tts.generate(text, { voice });
 }
 
