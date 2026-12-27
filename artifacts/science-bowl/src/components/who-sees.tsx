@@ -22,6 +22,7 @@ export function WhoSees() {
             <li>Your nickname, initials, marker color and badge, and who leads the team.</li>
             <li>For each subject, how many questions you had a first chance at and how many you got right. Practice from before you joined counts too.</li>
             <li>How many players find a topic weak, and which topics nobody has practiced in the last 14 days. No names are shown, but in a small team someone can sometimes work out who it is.</li>
+            <li>For rooms that at least 2 of you played, on how many toss-ups of each topic your side did not buzz. Not who, and not which questions. Rooms from before you joined count too.</li>
           </Part>
           <Part title="Players in the same match room">
             <li>Your nickname, initials, badge, name frame and buzzer sound.</li>

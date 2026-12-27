@@ -7,6 +7,7 @@
  */
 import type { SharedWeakTopic } from './sharedWeakTopic';
 import type { TeammateNumbers } from './teammateNumbers';
+import type { TeamNoBuzz } from './teamNoBuzz';
 import type { TeamSuggestion } from './teamSuggestion';
 import type { TeamTopic } from './teamTopic';
 
@@ -17,4 +18,5 @@ export interface TeamSummary {
   quiet: TeamTopic[];
   subjects: string[];
   members: TeammateNumbers[];
+  noBuzz: TeamNoBuzz[];
 }

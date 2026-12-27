@@ -134,6 +134,22 @@ eq("summary: gone right after leaving", (await summary(P[0]))[1].members.some((m
 await c("/teams/join", { playerId: inn[13], code: (await team(P[0])).code });
 eq("room on a subject", (await c("/rooms", { playerId: out[2], subject: "Physics" }))[1].settings.subjects, ["Physics"]);
 eq("room on an unknown subject", (await c("/rooms", { playerId: out[2], subject: "Nonsense" }))[0] >= 400, true);
+eq("room on a topic", (({ settings: s, topicTossups: k }) => [s.subjects, s.topic, k > 0])((await c("/rooms", { playerId: out[2], subject: "Physics", topic: "Mechanics" }))[1]), [["Physics"], "Mechanics", true]);
+eq("room on a topic of another subject", (await c("/rooms", { playerId: out[2], subject: "Chemistry", topic: "Mechanics" }))[0] >= 400, true);
+// Two teammates let the first toss-up of a topic room run out.
+const room = (await c("/rooms", { playerId: P[0], subject: "Physics", topic: "Mechanics" }))[1].code;
+await c(`/rooms/${room}/join`, { playerId: P[1] });
+await c(`/rooms/${room}/actions`, { playerId: P[1], type: "ready", ready: true });
+eq("nothing counted before", (await summary(P[0]))[1].noBuzz, []);
+eq("topic room starts", (await c(`/rooms/${room}/actions`, { playerId: P[0], type: "start" }))[0], 200);
+for (let i = 0; i < 90; i++) {
+  await new Promise((r) => setTimeout(r, 1000));
+  const m = (await c(`/rooms/${room}/sync`, { playerId: P[0] }))[1].match;
+  if (m.phase === "result" || m.questionNumber > 1) break;
+}
+for (let i = 0; i < 20 && !(await summary(P[0]))[1].noBuzz.length; i++) await new Promise((r) => setTimeout(r, 1000)); // counts are kept for a moment
+r = (await summary(P[1]))[1].noBuzz;
+eq("no buzz counted for the team", r.map((t) => [t.subject, t.topic, t.noBuzz === t.tossups, t.tossups <= 2]), [["Physics", "Mechanics", true, true]]);
 const own = await c(`/players/${inn[14]}`, undefined, "GET");
 eq("own record stays", own[0], 200);
 r = await Promise.all([c("/teams/leave", { playerId: P[0] }), c("/teams/leave", { playerId: P[1] }), c("/teams/code", { playerId: P[0] })]);

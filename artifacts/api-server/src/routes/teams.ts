@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { Router, type IRouter } from "express";
-import { eq } from "drizzle-orm";
-import { db, playersTable, teamMembersTable, teamsTable } from "@workspace/db";
+import { asc, eq, sql } from "drizzle-orm";
+import { db, matchesTable, playersTable, teamMembersTable, teamsTable } from "@workspace/db";
 import { CreateTeamBody, JoinTeamBody, LeaveTeamBody, LookUpTeamBody, RemoveTeammateBody, ReplaceTeamCodeBody } from "@workspace/api-zod";
 import { joinCode } from "../lib/codes";
-import { leaderOf, numbersOf, TEAM_MAX, teamSummary, teamView, type MemberRow, type Numbers } from "../game/team";
+import { leaderOf, numbersOf, TEAM_MAX, teamNoBuzz, teamSummary, teamView, type MemberRow, type NoBuzz, type Numbers, type SharedMatch } from "../game/team";
 import { attempts } from "../game/attempts";
 import { findPlayer, HttpError, states, type Tx } from "../game/store";
 
@@ -70,16 +70,31 @@ router.get("/players/:playerId/team", async (req, res) => {
  * kept for a moment. Pages ask every 30 seconds. Who is in the team is read every time.
  */
 const KEPT_MS = 15_000;
-const counted = new Map<string, { until: number; numbers: Promise<Numbers> }>();
-function numbersFor(playerId: string, fresh: boolean) {
-  const now = Date.now(), known = counted.get(playerId);
-  if (!fresh && known && known.until > now) return known.numbers;
-  for (const [id, c] of counted) if (c.until <= now) counted.delete(id);
-  const numbers = states(playerId).then((all) => numbersOf(attempts(all)));
-  counted.set(playerId, { until: now + KEPT_MS, numbers });
-  numbers.catch(() => { if (counted.get(playerId)?.numbers === numbers) counted.delete(playerId); });
-  return numbers;
+function kept<T>(count: (key: string) => Promise<T>) {
+  const known = new Map<string, { until: number; value: Promise<T> }>();
+  return (key: string, fresh = false) => {
+    const now = Date.now(), old = known.get(key);
+    if (!fresh && old && old.until > now) return old.value;
+    for (const [k, c] of known) if (c.until <= now) known.delete(k);
+    const value = count(key);
+    known.set(key, { until: now + KEPT_MS, value });
+    value.catch(() => { if (known.get(key)?.value === value) known.delete(key); });
+    return value;
+  };
 }
+const numbersFor = kept<Numbers>(async (playerId) => numbersOf(attempts(await states(playerId))));
+
+/** The rooms at least two of these players sat in, oldest first, without what the count does not need. */
+const noBuzzFor = kept<NoBuzz>(async (key) => {
+  const ids = key.split(" "), s = matchesTable.state, p = matchesTable.participants;
+  const rows = await db.select({
+    participants: p,
+    state: sql<SharedMatch["state"]>`jsonb_build_object('events', ${s}->'events', 'seats', ${s}->'seats', 'index', ${s}->'index', 'current', ${s}->'current', 'phase', ${s}->'phase')`,
+  }).from(matchesTable)
+    .where(sql`${p} is not null and (select count(*) from jsonb_object_keys(${p}) k where k in (${sql.join(ids.map((id) => sql`${id}`), sql`, `)})) >= 2`)
+    .orderBy(asc(matchesTable.createdAt), asc(matchesTable.id));
+  return teamNoBuzz(rows.map((r) => ({ state: r.state, participants: r.participants! })), ids);
+});
 
 router.get("/players/:playerId/team/summary", async (req, res) => {
   const p = await findPlayer(req.params.playerId);
@@ -91,7 +106,7 @@ router.get("/players/:playerId/team/summary", async (req, res) => {
   // Someone may have left meanwhile, or this player may have.
   const members = await membersOf(db, mine.teamId);
   if (!members.some((m) => m.playerId === p.id)) throw new HttpError(404, "You are not in a team.");
-  res.set("Cache-Control", "no-store").json(teamSummary(members, numbers, p.id, Date.now()));
+  res.set("Cache-Control", "no-store").json(teamSummary(members, numbers, p.id, Date.now(), members.length > 1 ? await noBuzzFor(members.map((m) => m.playerId).sort().join(" ")) : []));
 });
 
 router.post("/teams", async (req, res) => {

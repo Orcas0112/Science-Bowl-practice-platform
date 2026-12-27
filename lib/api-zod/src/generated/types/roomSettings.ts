@@ -35,4 +35,9 @@ export interface RoomSettings {
      * @maximum 1.4
      */
   speed: number;
+  /**
+     * Limits the match to one topic of its one subject. Missing: the whole subject, as in every older room
+     * @maxLength 80
+     */
+  topic?: string;
 }

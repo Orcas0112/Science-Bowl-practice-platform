@@ -22,7 +22,7 @@ export interface Attempt {
 }
 
 /** Whether the question an event belongs to is still being played, so nothing about it may be shown yet. */
-const open = (s: MatchState, e: GameEvent) =>
+export const open = (s: Pick<MatchState, "index" | "current" | "phase">, e: GameEvent) =>
   e.tossIndex === s.index && e.kind === s.current && !["result", "halftime", "finished"].includes(s.phase);
 
 /** One entry for each question played, in the order they were answered, seen from the player's own seat ("A-C"). */

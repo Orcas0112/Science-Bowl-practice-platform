@@ -19,7 +19,7 @@ function Next({ t, size, days }: { t: TeamSuggestion; size: number; days: number
   const create = useCreateRoom();
   const open = () => {
     unlockAudio();
-    create.mutate({ data: { playerId, subject: t.subject } }, {
+    create.mutate({ data: { playerId, subject: t.subject, topic: t.topic } }, {
       onSuccess: (room) => navigate(`/multiplayer/${room.code}`),
       onError: (e) => toast({ title: "Could not create room", description: apiErrorMessage(e), variant: "destructive" }),
     });
@@ -32,7 +32,7 @@ function Next({ t, size, days }: { t: TeamSuggestion; size: number; days: number
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <MoreQuestions topics={[t.topic]} name={t.topic} label="Practice this topic" testid={`button-practice-${t.topic}`}>
-          <Btn variant="line" disabled={create.isPending} onClick={open} data-testid={`button-room-${t.topic}`}>Open a room: {t.subject}</Btn>
+          <Btn variant="line" disabled={create.isPending} onClick={open} data-testid={`button-room-${t.topic}`}>Open a room on this topic</Btn>
         </MoreQuestions>
       </div>
     </li>
@@ -115,6 +115,24 @@ function Shared({ s }: { s: TeamSummary }) {
   );
 }
 
+/** Counted for the team as a whole, so it names nobody. */
+function NoBuzz({ s }: { s: TeamSummary }) {
+  return (
+    <Panel title="No buzz in rooms">
+      {s.noBuzz.length ? (
+        <ul>
+          {s.noBuzz.map((t) => (
+            <li key={t.topic} className="px-4 py-2.5 border-b text-sm" data-testid={`nobuzz-${t.topic}`}>
+              <span className="font-medium">{t.topic}:</span> no buzz on {t.noBuzz} of {t.tossups} {t.tossups === 1 ? "toss-up" : "toss-ups"} <span className="block text-xs text-muted-foreground">{t.subject}</span>
+            </li>
+          ))}
+        </ul>
+      ) : <Empty title="None so far.">A topic shows here when time runs out in a room and nobody on your side buzzed.</Empty>}
+      <p className="px-4 py-3 text-xs text-muted-foreground">Only toss-ups from rooms where at least 2 of you played. Each question counts once, the first time. Toss-ups the other side took are left out.</p>
+    </Panel>
+  );
+}
+
 export const InviteFirst = () => (
   <Panel title="Practice together next">
     <Empty title="Invite your teammates first.">When a second player joins with the team code, this page shows what to practice together.</Empty>
@@ -154,12 +172,13 @@ export function TeamNumbers({ members, onGone }: { members: string; onGone: () =
         {s.next.length ? (
           <>
             <ul>{s.next.map((t) => <Next key={t.topic} t={t} size={s.members.length} days={s.days} />)}</ul>
-            <p className="px-4 py-3 border-t text-xs text-muted-foreground">A room covers the whole subject, not only the topic. Send your teammates the room code to play together.</p>
+            <p className="px-4 py-3 border-t text-xs text-muted-foreground">Send your teammates the room code to play together. In the room, the host can change to the whole subject.</p>
           </>
         ) : <Empty title="Nothing stands out.">Your team has no shared weak topics and has practiced every topic lately.</Empty>}
       </Panel>
-      <WhoPracticed s={s} />
+      <NoBuzz s={s} />
       <Shared s={s} />
+      <WhoPracticed s={s} />
     </>
   );
 }

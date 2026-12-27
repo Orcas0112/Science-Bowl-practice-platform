@@ -1,7 +1,8 @@
 import type { Facts } from "./achievements";
-import { subjectProgress, topicProgress, type Attempt } from "./attempts";
-import { questions, SUBJECTS } from "./bank";
+import { open, subjectProgress, topicProgress, type Attempt } from "./attempts";
+import { byId, questions, SUBJECTS } from "./bank";
 import { flairView } from "./stats";
+import type { GameEvent, MatchState } from "./types";
 
 export const TEAM_MAX = 15;
 export interface MemberRow { id: string; playerId: string; joinedAt: Date; nickname: string; initials: string; color: string; facts: unknown }
@@ -49,11 +50,44 @@ export function numbersOf(list: Attempt[]) {
 }
 export type Numbers = ReturnType<typeof numbersOf>;
 
+/** A match played in a room, and who sat where. */
+export interface SharedMatch { state: Pick<MatchState, "events" | "seats" | "index" | "current" | "phase">; participants: Record<string, string> }
+/**
+ * The toss-ups at least two members played in the same room, and those left to run out of time. The people on one side
+ * of a room are a team here; with members on both sides, neither may have buzzed. A question counts once, the first time.
+ * One that the other side took, or only a computer teammate, says nothing about the team and is left out.
+ */
+export function teamNoBuzz(matches: SharedMatch[], playerIds: string[]) {
+  const topics = new Map<string, { subject: string; topic: string; tossups: number; noBuzz: number }>(), counted = new Set<string>();
+  for (const { state: s, participants } of matches) {
+    const seats = playerIds.flatMap((id) => (Object.hasOwn(participants, id) ? [participants[id]!] : []));
+    if (seats.length < 2) continue;
+    const sides = new Set(seats.map((code) => code[0]));
+    const people = new Set(s.seats.filter((x) => x.type === "human").map((x) => x.code));
+    const played = new Map<number, GameEvent[]>();
+    for (const e of s.events) if (e.kind === "tossup" && !open(s, e)) played.set(e.tossIndex, [...(played.get(e.tossIndex) ?? []), e]);
+    for (const list of played.values()) {
+      const q = byId.get(list[0]!.qid);
+      if (!q || counted.has(q.id)) continue;
+      const ours = list.filter((e) => e.seat && sides.has(e.seat[0]!));
+      const buzzed = ours.some((e) => people.has(e.seat!)), ranOut = !ours.length && list.some((e) => e.seat === null);
+      if (!buzzed && !ranOut) continue;
+      counted.add(q.id);
+      const t = topics.get(q.topic) ?? { subject: q.subject, topic: q.topic, tossups: 0, noBuzz: 0 };
+      t.tossups++;
+      if (ranOut) t.noBuzz++;
+      topics.set(q.topic, t);
+    }
+  }
+  return [...topics.values()].filter((t) => t.noBuzz).sort((a, b) => b.noBuzz - a.noBuzz || a.tossups - b.tossups || a.topic.localeCompare(b.topic));
+}
+export type NoBuzz = ReturnType<typeof teamNoBuzz>;
+
 /**
  * What the team could practice together next, as one member sees it. No player id leaves here, and no name is put
  * beside a weak topic. A member without numbers joined while they were being counted, and shows the next time.
  */
-export function teamSummary(rows: MemberRow[], counted: Map<string, Numbers>, playerId: string, now: number) {
+export function teamSummary(rows: MemberRow[], counted: Map<string, Numbers>, playerId: string, now: number, noBuzz: NoBuzz = []) {
   const members = [...rows].sort(byName).flatMap((m) => {
     const numbers = counted.get(m.playerId);
     return numbers ? [{ id: m.id, nickname: m.nickname, you: m.playerId === playerId, numbers }] : [];
@@ -71,7 +105,7 @@ export function teamSummary(rows: MemberRow[], counted: Map<string, Numbers>, pl
     ...[...new Set([...firstOfSubject, ...quiet])].filter((t) => !isWeak.has(t.topic)).map((t) => ({ ...t, players: 0, reason: "quiet" as const })),
   ].slice(0, 3);
   return {
-    days: QUIET_DAYS, next, weak, quiet, subjects: SUBJECTS,
+    days: QUIET_DAYS, next, weak, quiet, noBuzz: together ? noBuzz : [], subjects: SUBJECTS,
     members: members.map((m) => ({
       id: m.id, nickname: m.nickname, you: m.you,
       subjects: SUBJECTS.map((subject) => m.numbers.subjects.find((s) => s.subject === subject) ?? { subject, tried: 0, right: 0 }),

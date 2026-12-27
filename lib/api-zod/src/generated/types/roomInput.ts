@@ -15,4 +15,9 @@ export interface RoomInput {
      * @maxLength 60
      */
   subject?: string;
+  /**
+     * With a subject: opens the room on this topic of it
+     * @maxLength 80
+     */
+  topic?: string;
 }

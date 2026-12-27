@@ -944,6 +944,11 @@ export interface RoomSettings {
      * @maximum 1.4
      */
   speed: number;
+  /**
+     * Limits the match to one topic of its one subject. Missing: the whole subject, as in every older room
+     * @maxLength 80
+     */
+  topic?: string;
 }
 
 export interface RoomInput {
@@ -954,6 +959,11 @@ export interface RoomInput {
      * @maxLength 60
      */
   subject?: string;
+  /**
+     * With a subject: opens the room on this topic of it
+     * @maxLength 80
+     */
+  topic?: string;
 }
 
 export interface RoomJoin {
@@ -1086,6 +1096,11 @@ export interface Room {
   privateQuestion: PrivateQuestion | null;
   /** @nullable */
   startBlocker: string | null;
+  /**
+     * How many toss-ups there are on the room's topic, or null without one
+     * @nullable
+     */
+  topicTossups: number | null;
 }
 
 export type AttemptKind = typeof AttemptKind[keyof typeof AttemptKind];
@@ -1356,6 +1371,15 @@ export interface TeammateNumbers {
   subjects: TeamSubjectCount[];
 }
 
+export interface TeamNoBuzz {
+  subject: string;
+  topic: string;
+  /** Different toss-ups the team had a chance at in rooms */
+  tossups: number;
+  /** Of those, the ones on which time ran out before anybody on the team's side buzzed */
+  noBuzz: number;
+}
+
 export interface TeamSummary {
   days: number;
   next: TeamSuggestion[];
@@ -1363,6 +1387,7 @@ export interface TeamSummary {
   quiet: TeamTopic[];
   subjects: string[];
   members: TeammateNumbers[];
+  noBuzz: TeamNoBuzz[];
 }
 
 export type ListQuestionsParams = {
