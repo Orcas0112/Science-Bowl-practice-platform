@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import test from "node:test";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import assert from "node:assert/strict";
@@ -341,6 +341,15 @@ test("powers, formulas and charges are said as a moderator would, and no scannin
   assert.equal(corrections("Meiosis, not mitosis, in chitin."), "maɪˈoʊsɪs kˈaɪtɪn");
   assert.equal(keyOf("x", ["Correct."]), createHash("sha1").update("4|x|Correct.").digest("hex"));
   assert.notEqual(keyOf("x", ["Meiosis."]), createHash("sha1").update("4|x|Meiosis.").digest("hex"));
+  // 13 to 19 are stressed at the end, so "fifteen" is not heard as "fifty"; the voice itself needs this, whether written 15 or fifteen
+  for (const t of ["is 15 and", "W. 13", "negative 17", "115 cents", "18,000", "13,332", "15.5 meters", "19%", "2019", "carbon-14", "the 15th", "Fifteen", "15000", "$1.15"]) assert.equal(corrections(t), "tˈiːn", t);
+  for (const t of ["is 50 and", "5", "0.15", "1.15", "in 1933", "in 1905", "in 1911", "1500", "150", "canteen", "protein"]) assert.equal(corrections(t), "", t);
+  // the same rule on the sounds themselves, in the voice process
+  const worker = readFileSync("tts-worker.cjs", "utf8");
+  const teens = new Function(`${worker.slice(worker.indexOf("const STEM"), worker.indexOf("async function say"))}; return teens;`)() as (s: string) => string;
+  for (const [was, is] of [["fˈɪftiːn", "fˌɪftˈiːn"], ["sˈɛvəntˌiːn", "sˌɛvəntˈiːn"], ["ˈeɪtiːn θˈaʊzənd", "ˌeɪtˈiːn θˈaʊzənd"], ["fˈɪftiːnθ", "fˌɪftˈiːnθ"], ["fˈɔːtiːn", "fˌɔːtˈiːn"], ["fˈɪftiːn ˈoʊmz", "fˌɪftˈiːn ˈoʊmz"], ["fˈɪftiːn ˈeɪtθs", "fˌɪftˈiːn ˈeɪtθs"]]) assert.equal(teens(was!), is);
+  // fifty, protein, and the years 1933, 1905 (both accents), 1911, 1918 and 1500 stay as they are
+  for (const s of ["fˈɪfti", "pɹˈoʊtiːn", "nˈaɪntiːn θˈɜːɾiθɹˈiː", "nˈaɪntiːn ˈoʊ fˈaɪv", "nˈaɪntiːn ˈəʊ fˈaɪv", "nˈaɪntiːn ɪlˈɛvən", "fˈɪftiːn hˈʌndɹɪd"]) assert.equal(teens(s), s);
   assert.equal(speechify("If Mr. Malone buys two.").length, 1);
   assert.ok(speechify("word ".repeat(37).trim() + ".").length === 1, "no stray last words");
   // The wording was checked against the DOE originals on 2026-12-25. After an intended correction, check the question again and update this.
