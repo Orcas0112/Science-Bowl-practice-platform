@@ -1,3 +1,4 @@
+import { FULL_ANSWERS } from "./key-answers";
 import type { Question } from "./types";
 
 export type Verdict = "correct" | "incorrect" | "review";
@@ -12,16 +13,47 @@ export function normalize(s: string): string {
   return t.replace(/\s+/g, " ").trim();
 }
 
-/** The main answer plus accepted alternatives printed in the key. */
-export function acceptedAnswers(key: string): { letter: string | null; main: string; all: string[] } {
-  const alts: string[] = [];
-  const stripped = key.replace(/\(\s*((?:also\s+)?accept|do not accept)\s*:?\s*((?:[^()]|\([^()]*\))*)\)/gi, (_m, verb: string, body: string) => {
-    if (!/not/i.test(verb)) alts.push(...body.split(/;|\bor\b/i));
+const GROUP = /\(\s*((?:[^()]|\([^()]*\))*)\)/g; // brackets, with one more pair inside
+const REMARK = /^(must (give|say)\b|differs from the official key|(accept )?in (any|either) order|note:)/i;
+
+/** "citric acid cycle, tricarboxylic acid cycle" is two answers. "x = 8, y = -3", "1, 2, 3" and "arkose, shale, quartz sandstone" for "2, 3, 4" are one. */
+function eachAnswer(list: string, main: string): string[] {
+  if (/=/.test(list) || /^[\d\s,]+(and\s+\d+)?$/.test(list) || /^\d(, \d)+$/.test(main)) return [list];
+  return list.split(/,(?!\d{3}\b)(?![^()]*\))/); // not in "10,000" or "(0, 8/3)"
+}
+
+/**
+ * The main answer plus accepted alternatives printed in the key. Remarks for the judge, such as "(must give both answers)", are left out.
+ * `printed` is the text of those brackets as it stands: `evaluate` uses it to send a near miss to a judge.
+ */
+export function acceptedAnswers(key: string): { letter: string | null; main: string; all: string[]; printed: string[]; remark: boolean } {
+  const alts: string[] = [], printed: string[] = [];
+  let anyOrder = false, both = false, one = false, remark = false;
+  const stripped = key.replace(GROUP, (whole, body: string) => {
+    const isRemark = REMARK.test(body);
+    if (!isRemark && !/^(also\s+)?accept\b|^do not accept\b/i.test(body)) return whole;
+    if (isRemark && !/^accept/i.test(body)) { remark = true; printed.push(key); }
+    else if (!/^do/i.test(body)) printed.push(...body.replace(/^(also\s+)?accept\s*:?/i, "").split(/;|\bor\b/i));
+    both ||= /must give both/i.test(body);
+    one ||= /must give at least one/i.test(body);
+    for (const part of body.split(";").map((x) => x.trim())) {
+      anyOrder ||= /\bin (any|either) order\b/i.test(part);
+      const m = part.match(/^(?:also\s+)?accept\s*:?\s*(.*)$/i);
+      const list = m?.[1].replace(/,?\s*\bin (any|either|that) order\b/i, "").replace(/["“”]/g, "").trim();
+      if (list && !/\bfor\b/i.test(list)) alts.push(list); // "for" names one part: see key-answers.ts
+    }
     return "";
   }).trim();
-  const m = stripped.match(/^([WXYZ])\)\s*(.*)$/);
-  const main = normalize(m ? m[2] : stripped);
-  return { letter: m ? m[1].toLowerCase() : null, main, all: [main, ...alts.map(normalize)].filter(Boolean) };
+  const m = stripped.match(/^([WXYZ])\)\s*(.*)$/), main = m ? m[2] : stripped;
+  const all = [main];
+  const parts = main.split(/,\s+|\s+(?:and|or)\s+/);
+  if (one) all.push(...parts);
+  if (both && parts.length === 2) all.push(parts.join(" and "), parts.join(", "));
+  if (!Object.hasOwn(FULL_ANSWERS, key)) for (const a of alts) for (const b of a.split(/\bor\b/i)) all.push(...eachAnswer(b.trim(), main));
+  if (anyOrder) for (const a of [...all]) if (a.split(" and ").length === 2) all.push(a.split(" and ").reverse().join(" and "));
+  all.push(...(FULL_ANSWERS[key] ?? []));
+  if (remark) all.push(key.replace(/^[WXYZ]\)\s*/, "")); // the key copied as it stands
+  return { letter: m ? m[1].toLowerCase() : null, main: normalize(main), all: [...new Set(all.map(normalize))].filter(Boolean), printed: printed.map(normalize).filter(Boolean), remark };
 }
 
 export function parseChoices(speech: string): Record<string, string> {
@@ -152,10 +184,11 @@ export function evaluate(q: Question, given: string, spoken = false): Verdict {
     if (Math.abs(kn - gn) > 1e-9) return "incorrect";
     return "review"; // equal value in a different form (e.g. unsimplified fraction)
   }
-  if (gl && kl) return gl === kl ? "correct" : "incorrect";
+  // With a remark such as "(must give both answers)", other numbers or another order go to a judge.
+  if (gl && kl && !key.remark) return gl === kl ? "correct" : "incorrect";
   if (kn !== null) return /\d/.test(g) ? "review" : "incorrect";
   if (spoken || q.caution) return "review";
-  const close = key.all.some((k) => k.length > 3 && (distance(k, g) <= Math.max(1, Math.floor(k.length / 6)) || k.includes(g) || g.includes(k)));
-  if (close || /[=^/()]/.test(key.main)) return "review";
+  const close = [...key.all, ...key.printed].some((k) => k.length > 3 && (distance(k, g) <= Math.max(1, Math.floor(k.length / 6)) || k.includes(g) || g.includes(k)));
+  if (close || key.remark || /[=^/()]/.test(key.main)) return "review";
   return "incorrect";
 }
