@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import assert from "node:assert/strict";
 import { byId, inSubject, questions, SUBJECTS } from "./bank";
-import { evaluate, orderMatters } from "./answers";
+import { evaluate, orderMatters, type Verdict } from "./answers";
 import { apply, loadQuestion, RuleError, type Action } from "./engine";
 import { attempts, history, repeated, topicProgress } from "./attempts";
 import { momentsFor, stats } from "./stats";
@@ -1308,6 +1308,35 @@ test("every mapped question is a scored middle school Physics or Energy question
     assert.ok(card.name && card.focus && card.whereToLook && card.lesson.title && card.lesson.url.startsWith("https://"), id);
   }
   for (const h of concepts.heldOut) assert.equal(studyCard(h.questionId), null, `${h.questionId} was left out on purpose`);
+});
+
+test("item numbers count in any common form, and only when the question numbers its items", () => {
+  const check = (id: string, want: Verdict, given: string[]) => {
+    for (const a of given) for (const spoken of [false, true]) assert.equal(evaluate(byId.get(id)!, a, spoken), want, `${id}: ${a}`);
+  };
+  // A ranking, key "1, 3, 2"
+  check("S13-R07-B01", "correct", ["132", "1-3-2", "1 > 3 > 2", "1>3>2", "1 then 3 then 2", "1; 3; 2", "1, 3, 2", "1 3 2", "one, three, two"]);
+  check("S13-R07-B01", "incorrect", ["123", "231", "1-2-3", "2 > 3 > 1", "1 then 2 then 3", "13", "1322", "135"]);
+  // The key adds the names in parentheses
+  check("S11-R14-B12", "correct", ["3, 1, 2, 4", "3124", "3 > 1 > 2 > 4"]);
+  check("S11-R14-B12", "incorrect", ["1, 2, 3, 4", "4213", "3, 1, 2"]);
+  // Identify all, key "1 and 3": any order, but "1-3" could mean 1 to 3
+  check("S12-R14-B11", "correct", ["13", "31", "3-1", "3 then 1", "1; 3", "3, 1"]);
+  check("S12-R14-B11", "incorrect", ["12", "123", "1", "3", "1, 2, 3"]);
+  check("S12-R14-B11", "review", ["1-3"]);
+  check("S12-R14-B07", "incorrect", ["1-3"]); // key "1 and 2": wrong either way
+  // "All (accept: 1, 2, 3)"
+  for (const id of ["S11-R12-B22", "S11-R03-TU22"]) {
+    check(id, "correct", ["All", "1, 2, 3", "3, 2, 1", "1 2 3", "123", "3-2-1"]);
+    check(id, "incorrect", ["1, 2", "13", "1, 2, 2"]);
+  }
+  // Not item numbers: an ordinary number, and a list of values
+  const whole = questions.find((q) => q.answer === "132" && q.format !== "mc")!;
+  check(whole.id, "correct", ["132"]);
+  check(whole.id, "incorrect", ["123", "312"]);
+  for (const a of ["1-3-2", "1 > 3 > 2", "1, 3, 2"]) assert.notEqual(evaluate(whole, a), "correct", a);
+  check("S13-R16-TU09", "correct", ["2, 3, and 5", "5, 3, 2"]);
+  for (const a of ["235", "2-3-5", "2 > 3 > 5"]) assert.notEqual(evaluate(byId.get("S13-R16-TU09")!, a), "correct", a);
 });
 
 test("the order counts when a question asks for one, and only then", () => {

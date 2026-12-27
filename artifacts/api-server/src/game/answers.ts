@@ -46,6 +46,20 @@ function numberList(s: string, ordered: boolean): string | null {
   return (ordered ? n : n.sort()).join(",");
 }
 
+/** The item numbers in an answer to a question that prints 1) 2) 3), with any separator or none ("132", "1-3-2", "1 > 3 > 2"). Null when it is anything else. */
+function itemList(s: string, items: number, ordered: boolean): string | null {
+  if (!/^\d(?:(?:[\s,;&>→-]|\band\b|\bthen\b)*\d)*$/.test(s)) return null;
+  const n = s.match(/\d/g)!;
+  if (n.some((d) => Number(d) < 1 || Number(d) > items)) return null;
+  return (ordered ? n : n.sort()).join(",");
+}
+
+function printedItems(speech: string): number {
+  let n = 0;
+  while (new RegExp(`\\b${n + 1}\\)`).test(speech)) n++;
+  return n;
+}
+
 function distance(a: string, b: string): number {
   let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {
@@ -75,7 +89,19 @@ export function evaluate(q: Question, given: string, spoken = false): Verdict {
   }
   g = g.replace(/^[wxyz]\)\s*/, "");
   if (key.all.includes(g)) return "correct";
-  const ordered = orderMatters(q.speech), gl = numberList(g, ordered), kl = numberList(key.main, ordered);
+  const ordered = orderMatters(q.speech), items = printedItems(q.speech);
+  // Every list the key prints: "3, 1, 2", "All (accept: 1, 2, 3)", "3, 1, 2, 4 (commercial, ...)".
+  const itemKeys = key.all.map((k) => itemList(k.replace(/\s*\([^()]*\)$/, ""), items, ordered)).filter((k) => k?.includes(","));
+  const picked = itemKeys.length ? itemList(g, items, ordered) : null;
+  if (picked) {
+    const range = !ordered && g.match(/^(\d)\s*-\s*(\d)$/); // "1-3" can also mean 1 to 3
+    if (range && Number(range[2]) - Number(range[1]) > 1) {
+      const between = Array.from({ length: Number(range[2]) - Number(range[1]) + 1 }, (_, i) => Number(range[1]) + i).join(",");
+      return itemKeys.includes(picked) || itemKeys.includes(between) ? "review" : "incorrect";
+    }
+    return itemKeys.includes(picked) ? "correct" : "incorrect";
+  }
+  const gl = numberList(g, ordered), kl = numberList(key.main, ordered);
   const gn = numeric(g), kn = numeric(key.main);
   if (kn !== null && gn !== null) {
     if (Math.abs(kn - gn) > 1e-9) return "incorrect";
