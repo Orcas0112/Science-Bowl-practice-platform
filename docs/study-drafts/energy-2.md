@@ -13,9 +13,9 @@ Draft for review. The app does not use it. Lessons read on 2026-12-27. Made from
 
 Please answer per concept: agree, change (say what), or remove. Please report only, and do not edit the files.
 
-## 12. Inside a nuclear reactor
+## 11. Inside a nuclear reactor
 
-- **Focus sentence:** Splitting uranium in the fuel rods heats water, which also cools the reactor, the heat makes steam that turns a turbine, and pushing in control rods slows the reaction.
+- **Focus sentence:** In a nuclear reactor, splitting uranium in the fuel rods gives off heat, water carries that heat away and makes steam that turns a turbine, and pushing in control rods slows the reaction.
 - **Lesson:** [NUCLEAR 101: How Does a Nuclear Reactor Work?](https://www.energy.gov/ne/articles/nuclear-101-how-does-nuclear-reactor-work), U.S. Department of Energy. Level: general readers. Type: short web page.
 - **Where to look:** "Nuclear Fission Creates Heat" covers fuel rods, water and control rods. "Types of Light-Water Reactors in the United States" and the two sections after it cover cooling and steam.
 
@@ -25,7 +25,7 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S12-R05-B07 | Bonus | What is the coolant used in most nuclear reactors in the United States? | Water (accept: light water, H₂O) | Direct |
 | S14-R14-B12 | Bonus | Which of the following methods of electricity generation use the kinetic energy of steam to turn a turbine? W) Nuclear power X) Hydroelectric power Y) Photovoltaics [photo-vawl-TAY-ix] Z) Tidal power | W) Nuclear power | Direct |
 
-## 13. Concentrating solar power
+## 12. Concentrating solar power
 
 - **Focus sentence:** Curved mirrors, such as parabolic troughs, focus sunlight to heat a fluid, and that heat can be stored or used to boil water into steam for a turbine.
 - **Lesson:** [Solar thermal power plants](https://www.eia.gov/energyexplained/solar/solar-thermal-power-plants.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
@@ -37,7 +37,7 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S11-R07-B11 | Bonus | Mirrors are molded into what shape to capture and concentrate solar energy in trough-type solar thermal installations? | Parabola (accept: parabolic) | Direct |
 | S13-R11-B04 | Bonus | Scientists at the National Renewable Energy Laboratory are trying to prevent corrosion in the next generation of instruments concentrating solar power, which require the use of high temperature fluids like molten salts. Which of the following is the purpose of these high temperature fluids? W) Heat thermoelectric materials X) Cool down the solar cells Y) Boil water to steam Z) Heat residential buildings | Y) Boil water to steam | Direct |
 
-## 14. Solar cells are made of silicon
+## 13. Solar cells are made of silicon
 
 - **Focus sentence:** Most solar cells are made of silicon, a semiconductor and one of the most common elements on Earth.
 - **Lesson:** [Solar Photovoltaic Cell Basics](https://www.energy.gov/cmei/systems/solar-photovoltaic-cell-basics), U.S. Department of Energy. Level: general readers. Type: short web page.
@@ -49,9 +49,9 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S14-R07-TU04 | Toss-up | Researchers at the National Renewable Energy Lab are developing solar cells composed of a single element often obtained from sand. Of what element are these solar cells composed? | Silicon (accept: Si) | Sand is mostly silicon dioxide. |
 | S16-R07-TU03 | Toss-up | Scientists at Argonne National Lab are developing solar cells made from perovskite [purr-OFF-skite] materials. Currently, most commercial solar cells are made from what material? W) Gallium [GAL-ee-um] arsenide X) Silicon Y) Cadmium telluride Z) Calcium titanate [TIE-ten-ate] | X) Silicon | Direct |
 
-## 15. Baseload and intermittent power
+## 14. Baseload and intermittent power
 
-- **Focus sentence:** Baseload power plants, such as nuclear plants, run almost all the time, while wind and solar power are intermittent because they depend on the weather.
+- **Focus sentence:** Baseload power plants, such as nuclear plants, run almost all the time to meet the lowest level of demand, while wind and solar power are intermittent because they depend on the weather.
 - **Lesson:** [Electricity generation, capacity, and sales in the United States](https://www.eia.gov/energyexplained/electricity/electricity-in-the-us-generation-capacity-and-sales.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
 - **Where to look:** "Electricity generation capacity": read the paragraphs on base-load generators and on intermittent renewable generators.
 

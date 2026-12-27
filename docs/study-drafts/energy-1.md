@@ -2,7 +2,7 @@
 
 Draft for review. The app does not use it. Lessons read on 2026-12-27. Made from `energy.json` by `node scripts/study-draft-review.mjs energy`.
 
-11 concepts, 36 questions.
+10 concepts, 31 questions.
 
 ## What to check
 
@@ -15,7 +15,7 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 
 ## 1. Potential energy: stored energy
 
-- **Focus sentence:** Potential energy is stored energy, as in a squeezed spring or water held high behind a dam, and it turns into kinetic energy when things move.
+- **Focus sentence:** Potential energy is stored energy, as in a squeezed spring or water held high behind a dam, and it can change into kinetic energy as an object moves.
 - **Lesson:** [Forms of energy](https://www.eia.gov/energyexplained/what-is-energy/forms-of-energy.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
 - **Where to look:** "Potential energy": read the parts on mechanical energy (springs) and gravitational energy (height). Then read "Kinetic energy".
 
@@ -39,7 +39,7 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 
 ## 3. Energy, power and kilowatt-hours
 
-- **Focus sentence:** Energy is power multiplied by time, so 1 kilowatt used for 1 hour is 1 kilowatt-hour of energy.
+- **Focus sentence:** Energy is power multiplied by time, so 1 kilowatt used for 1 hour is 1 kilowatt-hour; joules and British thermal units also measure energy, while watts and horsepower measure power.
 - **Lesson:** [Measuring electricity](https://www.eia.gov/energyexplained/electricity/measuring-electricity.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
 - **Where to look:** "Electricity is measured in Watts and kilowatts" covers power. "Electricity use over time is measured in Watthours" covers energy and works through a light bulb example.
 
@@ -47,11 +47,11 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 |---|---|---|---|---|
 | S11-R08-B16 | Bonus | What quantity is equal to the product of power and time? | Energy | Direct |
 | S11-R17-B01 | Bonus | What would be the cost, in cents, if you use a 2000-watt heater for two hours and electricity costs 10 cents per kilowatt-hour? | 40 | Multiply the kilowatt-hours by the price. |
-| S11-R06-B02 | Bonus | Identify all of the following four units that are commonly used for energy: 1) Kilowatt-hour; 2) British thermal unit; 3) Joule [jool]; 4) Horsepower. | 1, 2, 3 | You also need to know that joules and British thermal units measure energy, and horsepower measures power. |
+| S11-R06-B02 | Bonus | Identify all of the following four units that are commonly used for energy: 1) Kilowatt-hour; 2) British thermal unit; 3) Joule [jool]; 4) Horsepower. | 1, 2, 3 | The lesson covers watts and kilowatt-hours; the sentence above gives the other units. |
 
 ## 4. What burning a fuel makes
 
-- **Focus sentence:** When a fuel made of carbon and hydrogen burns completely, it makes carbon dioxide, which is a greenhouse gas, and water.
+- **Focus sentence:** When a fuel containing carbon and hydrogen burns completely, it makes carbon dioxide, which is a greenhouse gas, and water.
 - **Lesson:** [Where greenhouse gases come from](https://www.eia.gov/energyexplained/energy-and-the-environment/where-greenhouse-gases-come-from.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
 - **Where to look:** "The energy connection" says what forms when fossil fuels burn. "Carbon dioxide" says how much of our carbon dioxide comes from them.
 
@@ -70,7 +70,7 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 
 | Question | Kind | Text | Answer | Match |
 |---|---|---|---|---|
-| S11-R14-TU10 | Toss-up | Oxides of what two elements that can cause acid rain are emitted by coal-fired power plants and vehicles? | Sulfur and nitrogen | Direct |
+| S11-R14-TU10 | Toss-up | Oxides of what two elements that can cause acid rain are emitted by coal-fired power plants and vehicles? | Sulfur and nitrogen | The lesson links sulfur dioxide to acid rain and nitrogen oxides to smog; nitrogen oxides also cause acid rain. |
 | S12-R05-TU12 | Toss-up | Most megacities are surrounded by a brown haze. Researchers working with the Pacific Northwest National Laboratory investigated chemicals found in pollution that could be causing the brown haze. What chemicals found in most pollution caused by cars is responsible for the brown haze? | Nitrogen oxides (accept: NOₓ, NO and NO₂) | The pollution comes from cars; the lesson lists nitrogen oxides as a cause of smog. |
 | S11-R05-B18 | Bonus | Which of the following energy sources emits the greatest amount of mercury into the atmosphere when it is combusted? W) Oil X) Natural gas Y) Coal Z) Kerosene | Y) Coal | Direct |
 
@@ -85,7 +85,6 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S11-R09-TU02 | Toss-up | It is estimated that up to 350 billion tons of carbon dioxide could be stored around the world in un-mineable coal beds. What is the term for processes that secure carbon dioxide and prevent its emission into the atmosphere? W) Carbon corralling X) Carbon isolation Y) Carbon sequestration Z) Carbon seclusion | Y) Carbon sequestration | Direct |
 | S13-R02-TU04 | Toss-up | Scientists at the National Energy Technology Lab are studying the use of anhydrous, nonvolatile solvents for carbon capture. What specific compound is being captured? | Carbon dioxide (accept: CO₂) | Direct |
 | S12-R16-TU01 | Toss-up | Researchers at Oak Ridge National Lab found that exposing a solution of guanidine [GWAH-nih-deen] to air resulted in the formation of carbonate crystals, indicating absorption of what atmospheric compound? | Carbon dioxide (accept: CO₂) | The crystals contain carbonate, which forms from carbon dioxide. |
-| S11-R14-B10 | Bonus | Humans introduce 30 billion tons of carbon dioxide into the atmosphere each year. DOE National Lab scientists have found that plants and oceans can absorb carbon dioxide and convert it to which of the following types of rock? W) Limestone X) Granite Y) Igneous [IG-nee-us] Z) Quartz | W) Limestone | Limestone is a carbonate rock; the lesson mentions carbonate sediments on the seafloor. |
 
 ## 7. Natural gas is mostly methane
 
@@ -96,7 +95,6 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | Question | Kind | Text | Answer | Match |
 |---|---|---|---|---|
 | S11-R17-TU01 | Toss-up | What hydrocarbon is the primary constituent of natural gas? | Methane | Direct |
-| S13-R16-TU01 | Toss-up | Scientists at the National Energy Technology Lab recovered cores from the ocean floor that contain exotic ices. Under the high pressure of the ocean floor, these ices are composed of a molecular cage that traps what combustible gas? | Methane (accept: natural gas, CH₄) | The methane is trapped in ice under the ocean floor. |
 | S15-R03-TU01 | Toss-up | Researchers at Brookhaven National Lab are working with Cu-H mordenite catalysts to oxidize what molecule that is present in natural gas into methyl alcohol? | Methane | Methyl alcohol, like methane, has one carbon atom. |
 | S14-R05-B07 | Bonus | Scientists at Savannah River National Lab are using the multi-component potential theory of adsorption to model the purification of a raw, gaseous mixture normally composed of ethane and methane. What is the common name for this mixture when it is retrieved from underground sources? | Natural gas | Direct |
 
@@ -114,7 +112,7 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 
 ## 9. How coal forms and its types
 
-- **Focus sentence:** Coal forms from plants buried for millions of years, and anthracite is the type with the most energy but the least mined in the United States.
+- **Focus sentence:** Coal forms from plants buried for millions of years, and anthracite generally gives the most heat per pound but is the least mined type in the United States.
 - **Lesson:** [Coal explained](https://www.eia.gov/energyexplained/coal/), U.S. Energy Information Administration. Level: general readers. Type: short web page.
 - **Where to look:** "Coal takes millions of years to form", then the four ranks in "Types of coal".
 
@@ -124,19 +122,7 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S11-R08-B02 | Bonus | Which of the following types of coal is produced in the smallest amount in the U.S.? W) Anthracite [AN-thrah-site] X) Bituminous [bih-TOOM-in-us] Y) Lignite Z) Subbituminous [sub-bih-TOOM-in-us] | W) Anthracite | Direct |
 | S11-R13-B09 | Bonus | What grade of coal has the highest energy density? | Anthracite (accept: bituminous) | Direct |
 
-## 10. Refining crude oil
-
-- **Focus sentence:** Distillation separates crude oil by boiling point into many products, from light ones with small molecules, such as propane and gasoline, to heavy ones such as asphalt.
-- **Lesson:** [Refining crude oil: the refining process](https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
-- **Where to look:** "Separation" explains the distillation tower.
-
-| Question | Kind | Text | Answer | Match |
-|---|---|---|---|---|
-| S11-R03-TU18 | Toss-up | Which industrial process is used to separate the many components of crude oil into useful petroleum products? W) Absorption X) Membrane diffusion Y) Refrigeration Z) Distillation | Z) Distillation | Direct |
-| S11-R04-B16 | Bonus | Identify all of the following four products that can be produced from the processing and refinement of petroleum: 1) Asphalt; 2) Paraffin; 3) Kerosene; 4) Propane. | All (1, 2, 3, 4) | The lesson names kerosene but not the other three products. |
-| S11-R12-B10 | Bonus | Typically, gasoline contains hydrocarbons that contain a number of carbon atoms per molecule in which of the following ranges? W) From 4 to 12 inclusive X) From 13 to 18 inclusive Y) From 19 to 26 inclusive Z) From 27 to 32 inclusive | W) From 4 to 12 inclusive | You also need to know the number of carbon atoms, about 4 to 12. |
-
-## 11. Ethanol fuel
+## 10. Ethanol fuel
 
 - **Focus sentence:** Ethanol is an alcohol fuel made by fermenting sugars, mostly from corn in the United States and from sugar cane in Brazil.
 - **Lesson:** [Ethanol](https://www.eia.gov/energyexplained/biofuels/ethanol.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
