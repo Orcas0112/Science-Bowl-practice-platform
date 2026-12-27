@@ -94,7 +94,7 @@ export default function BankPage() {
         </NativeSelect>
       </div>
 
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6">
+      <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6">
         <Panel
           title={list.data ? `${list.data.total} results` : "Results"}
           action={

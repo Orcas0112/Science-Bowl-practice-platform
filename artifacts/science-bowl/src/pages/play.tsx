@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, ChevronDown, RotateCcw, Save, Trash2, Users, Zap } from "lucide-react";
+import { ArrowRight, CalendarDays, ChevronDown, RotateCcw, Save, Trash2, Users, Zap } from "lucide-react";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { getGetPlayerStatsQueryKey, previewMatch, useGetBankSummary, useGetPlayerStats, type MatchConfig, type MatchConfigMode, type SubjectInfo } from "@workspace/api-client-react";
@@ -206,7 +206,7 @@ export default function PlayPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
       <PageHeader title="Play" meta={`${player.nickname} · Level ${player.level} · ${player.xp} XP`} />
-      <div className="grid md:grid-cols-3 gap-3 mb-8">
+      <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-3 mb-8">
         <BigChoice
           data-testid="button-quick-practice"
           icon={<Zap className="w-6 h-6 shrink-0" />}
@@ -223,6 +223,13 @@ export default function PlayPage() {
           disabled={pending || mistakes === 0}
           onClick={() => launch(plain("review"))}
         />
+        <Link href="/daily" data-testid="link-play-daily" className={BIG}>
+          <CalendarDays className="w-6 h-6 shrink-0" />
+          <span className="min-w-0">
+            <span className="block font-display text-xl font-semibold">Daily Challenge</span>
+            <span className="block text-sm text-muted-foreground">A new set of questions every day</span>
+          </span>
+        </Link>
         <Link href="/multiplayer" data-testid="link-play-multiplayer" className={cn(BIG, "border-l-4 border-l-team-a")}>
           <Users className="w-6 h-6 shrink-0 text-team-a" />
           <span className="min-w-0">

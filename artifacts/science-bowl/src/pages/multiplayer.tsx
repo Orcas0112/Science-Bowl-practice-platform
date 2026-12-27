@@ -47,9 +47,9 @@ export default function MultiplayerPage() {
   return (
     <div className="max-w-5xl mx-auto px-4 py-8">
       <PageHeader title="Multiplayer" meta={`Live rooms · playing as ${player.nickname}`} />
-      <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 gap-6">
         <Panel title="Join a room">
-          <div className="p-5 grid gap-4">
+          <div className="p-5 grid grid-cols-[minmax(0,1fr)] gap-4">
             <p className="text-sm text-muted-foreground">Enter the 6-character code your host shared.</p>
             <input
               data-testid="input-room-code"
@@ -59,7 +59,7 @@ export default function MultiplayerPage() {
               onKeyDown={(e) => e.key === "Enter" && onJoin()}
               placeholder="ABC123"
               maxLength={6}
-              className="h-16 px-4 bg-background border border-input rounded-sm font-mono text-3xl tracking-[0.35em] uppercase text-center focus:outline-none focus:ring-2 focus:ring-ring"
+              className="h-16 w-full min-w-0 px-4 bg-background border border-input rounded-sm font-mono text-3xl tracking-[0.35em] uppercase text-center focus:outline-none focus:ring-2 focus:ring-ring"
             />
             <Btn data-testid="button-join-room" disabled={!valid || join.isPending} onClick={onJoin} className="h-11">
               {join.isPending ? "Joining…" : "Join room"} <ArrowRight className="w-4 h-4" />
@@ -67,7 +67,7 @@ export default function MultiplayerPage() {
           </div>
         </Panel>
         <Panel title="Host a room">
-          <div className="p-5 grid gap-4">
+          <div className="p-5 grid grid-cols-[minmax(0,1fr)] gap-4">
             <p className="text-sm text-muted-foreground">
               Open a lobby, invite friends, assign seats on two teams of up to four, and run a server-moderated match. Computer players can fill
               empty seats.
