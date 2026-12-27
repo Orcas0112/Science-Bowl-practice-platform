@@ -1,7 +1,7 @@
 import { byId } from "./bank";
 import { localDay } from "./achievements";
 import { seenIn } from "./select";
-import { newOnConcept, studyCard } from "./study";
+import { newOnConcept, setWithNew, studyCard } from "./study";
 import type { GameEvent, MatchState, Question } from "./types";
 
 export const MISS_TAGS = ["unknown", "slip", "early", "misheard"] as const;
@@ -150,6 +150,7 @@ export function history(all: MatchState[], f: HistoryFilter, tags: MissTags = {}
         given: answered(a) ? (e.given ?? null) : null,
         correctAnswer: keyText(q), explanation: q.explanation, note: q.note, scorable: !q.skipScoring, tag: missed(a) ? (tags[tagKey(a)] ?? null) : null,
         study: missed(a) ? studyCard(q.id) : null, sets: sets.get(a.matchId)!, newOnConcept: missed(a) ? newOnConcept(q.id, seen, sets.get(a.matchId)).length : 0,
+        newInSet: missed(a) ? setWithNew(q.id, seen, sets.get(a.matchId)) : null,
       };
     }),
   };

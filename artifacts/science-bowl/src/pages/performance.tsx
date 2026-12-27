@@ -21,6 +21,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { usePlayer } from "@/lib/player";
 import { usePractice } from "@/lib/practice";
 import { historyTitle, outOf } from "@/lib/result";
+import { studyNextLine, weakest } from "@/lib/study-next";
 import { liveTopics } from "@/lib/topics";
 import { MODE_LABEL } from "@/lib/match-config";
 import { cn } from "@/lib/utils";
@@ -119,7 +120,7 @@ function Advice({ t, onOpen }: { t: TopicProgress; onOpen: Open }) {
 
 /** Closed until the player asks for it. The row already says which topics it is about. */
 function StudyNext({ topics, onOpen }: { topics: TopicProgress[]; onOpen: Open }) {
-  const weak = topics.filter((t) => t.status === "weak").sort((a, b) => a.right / a.tried - b.right / b.tried || b.tried - a.tried).slice(0, 2);
+  const weak = weakest(topics), { line, verdict } = studyNextLine(topics);
   const judged = topics.filter((t) => t.status !== "unknown").length;
   const waiting = topics.filter((t) => t.toReview > 0 && !weak.includes(t)).sort((a, b) => b.toReview - a.toReview).slice(0, weak.length ? 2 : 4);
   const closest = topics.find((t) => t.status === "unknown");
@@ -132,7 +133,7 @@ function StudyNext({ topics, onOpen }: { topics: TopicProgress[]; onOpen: Open }
           <span className="flex-1 min-w-0">
             <span className="block label-caps !text-foreground">What to study next</span>
             <span className="block font-sans text-sm font-normal text-muted-foreground" data-testid="text-study-next">
-              {weak.length ? weak.map((t) => t.topic).join(" and ") : judged ? "No weak topics so far" : "Not enough data yet"}
+              {line}
             </span>
           </span>
           <ChevronDown className={cn("w-4 h-4 shrink-0 text-muted-foreground transition-transform", shown && "rotate-180")} aria-hidden />
@@ -142,9 +143,9 @@ function StudyNext({ topics, onOpen }: { topics: TopicProgress[]; onOpen: Open }
         {shown && (weak.length > 0 ? (
           <ul>{weak.map((t) => <Advice key={t.topic} t={t} onOpen={onOpen} />)}</ul>
         ) : judged > 0 ? (
-          <Empty title="No weak topics so far.">You got at least 60% right on the first chance in {judged === 1 ? "the one topic" : `all ${judged} topics`} with enough questions to judge.</Empty>
+          <Empty title={verdict ? undefined : "No weak topics so far."}>You got at least 60% right on the first chance in {judged === 1 ? "the one topic" : `all ${judged} topics`} with enough questions to judge.</Empty>
         ) : (
-          <Empty title="Not enough data yet.">
+          <Empty title={verdict ? undefined : "Not enough data yet."}>
             A topic needs a first chance at 5 different questions before it is worth giving advice.
             {closest && closest.tried > 0 && ` The closest is ${closest.topic}, with ${closest.tried} of 5.`}
           </Empty>

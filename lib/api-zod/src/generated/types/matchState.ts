@@ -54,4 +54,6 @@ export interface MatchState {
   log: LogEntry[];
   audioKey: string;
   tally: Tally;
+  /** This question is a bonus without a toss-up before it */
+  bonusAlone: boolean;
 }

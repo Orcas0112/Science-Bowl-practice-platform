@@ -25,7 +25,7 @@ export function view(s: MatchState, now = Date.now()) {
     // The chosen questions would tell which one is being read.
     config: s.phase === "finished" ? s.config : { ...s.config, questionIds: undefined }, phase: s.phase, teamNames: s.teamNames, scores: s.scores, tally: tally(s),
     seats: s.seats.map((x) => ({ ...x, ...seatTotals(s, x.code) })),
-    questionNumber: s.index + 1, totalQuestions: s.queue.length, half: s.half, clockMs: clockMs(s, now),
+    questionNumber: s.index + 1, bonusAlone: !!s.queue[s.index] && s.queue[s.index]![0] === null, totalQuestions: s.queue.length, half: s.half, clockMs: clockMs(s, now),
     tiebreaker: s.tiebreakStart !== null,
     question: q ? { id: peek ? q.id : null, kind: q.kind, format: q.format, subject: announcedSubject(q), speechText: written ? q.speech : null, imageUrl: peek ? `/api/question-images/${q.id}.png` : null } : null,
     audioKey: `${s.index}-${s.current}-${s.version}`,

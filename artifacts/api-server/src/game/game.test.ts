@@ -11,7 +11,7 @@ import { apply, loadQuestion, RuleError, type Action } from "./engine";
 import { attempts, history, repeated, topicProgress } from "./attempts";
 import { momentsFor, stats } from "./stats";
 import { buildQueue, candidates, rng, seenIn, similarPlan } from "./select";
-import { newOnConcept, studyCard } from "./study";
+import { newOnConcept, setWithNew, studyCard } from "./study";
 import concepts from "../../data/study-concepts.json";
 import { view } from "./view";
 import { perspective } from "./perspective";
@@ -1417,4 +1417,35 @@ test("a similar question leaves the first try and the review list of the missed 
   const pick = (all: MatchState[]) => { const { study, newOnConcept: _, ...rest } = history(all, { matchId: miss.id }).items[0]!; return { ...rest, study: study!.id }; };
   assert.deepEqual(pick([miss, next]), pick([miss]));
   assert.deepEqual([count([miss, next], { result: "toreview" }), count([miss, next], { result: "firstmissed" }), count([miss, next], { result: "firstright" })], [1, 1, 1]);
+});
+
+test("when the chosen sets have no new question on the concept, one from another set is offered and named", () => {
+  const s = solo(missedWave, "wrong"), others = waves.ids.filter((id) => id !== missedWave.id);
+  s.config.sets = [14];
+  const later = (...ids: string[]) => ({ ...match("custom"), id: "later", heard: Object.fromEntries(ids.map((id) => [id, "2027-01-01T00:00:00.000Z"])) });
+  const row = (...heard: string[]) => { const { newOnConcept: here, newInSet, sets } = history([s, later(...heard)], { matchId: s.id }).items[0]!; return { here, newInSet, sets }; };
+  const inSet = others.filter((id) => byId.get(id)!.set === 14);
+  assert.deepEqual(row(...inSet.slice(1)), { here: 1, newInSet: null, sets: [14] }, "the chosen sets come first");
+  // One left at a time: what is named is what is played.
+  for (const last of others.filter((id) => !inSet.includes(id))) {
+    const heard = others.filter((id) => id !== last), set = byId.get(last)!.set;
+    assert.deepEqual(row(...heard), { here: 0, newInSet: set, sets: [14] });
+    const queue = buildQueue({ ...config, mode: "custom", sets: [set], similarTo: { questionId: missedWave.id, concept: true } }, { ...none(), seen: new Set([missedWave.id, ...heard]) }, "x", 1);
+    assert.deepEqual(queue.flat().filter(Boolean), [last]);
+  }
+  const named = row(...inSet).newInSet!;
+  assert.ok(others.some((id) => byId.get(id)!.set === named && byId.get(id)!.kind === "tossup"), "a toss-up first, like the one missed");
+  assert.deepEqual(row(...others), { here: 0, newInSet: null, sets: [14] }, "nothing new in any set");
+  s.config.sets = undefined;
+  assert.equal(row(...inSet).newInSet, null, "all sets were chosen already");
+  assert.equal(setWithNew(unmapped.id, new Set()), null);
+  assert.equal(history([solo(missedWave, "right")], {}).items[0]!.newInSet, null, "not after a correct answer");
+});
+
+test("only a bonus with no toss-up before it is counted as a bonus of its own", () => {
+  const s = match();
+  assert.equal(view(s).bonusAlone, false);
+  act(s, ...read, buzz("A-C"), answer(letter), { type: "next" });
+  assert.deepEqual([view(s).question!.kind, view(s).bonusAlone], ["bonus", false], "a bonus after its toss-up");
+  assert.equal(view(bonusAlone(byId.get("S11-R08-B21")!, false)).bonusAlone, true);
 });

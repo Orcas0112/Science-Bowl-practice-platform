@@ -707,7 +707,8 @@ export const CreateMatchResponse = zod.object({
   "right": zod.int(),
   "done": zod.int(),
   "team": zod.boolean().describe('More than one player answered for the team')
-}).describe('Questions that are over, and how many were answered correctly')
+}).describe('Questions that are over, and how many were answered correctly'),
+  "bonusAlone": zod.boolean().describe('This question is a bonus without a toss-up before it')
 })
 
 
@@ -862,7 +863,8 @@ export const GetMatchResponse = zod.object({
   "right": zod.int(),
   "done": zod.int(),
   "team": zod.boolean().describe('More than one player answered for the team')
-}).describe('Questions that are over, and how many were answered correctly')
+}).describe('Questions that are over, and how many were answered correctly'),
+  "bonusAlone": zod.boolean().describe('This question is a bonus without a toss-up before it')
 })
 
 
@@ -1029,7 +1031,8 @@ export const MatchActionResponse = zod.object({
   "right": zod.int(),
   "done": zod.int(),
   "team": zod.boolean().describe('More than one player answered for the team')
-}).describe('Questions that are over, and how many were answered correctly')
+}).describe('Questions that are over, and how many were answered correctly'),
+  "bonusAlone": zod.boolean().describe('This question is a bonus without a toss-up before it')
 })
 
 
@@ -1293,7 +1296,8 @@ export const CreateRoomResponse = zod.object({
   "right": zod.int(),
   "done": zod.int(),
   "team": zod.boolean().describe('More than one player answered for the team')
-}).describe('Questions that are over, and how many were answered correctly')
+}).describe('Questions that are over, and how many were answered correctly'),
+  "bonusAlone": zod.boolean().describe('This question is a bonus without a toss-up before it')
 }),zod.null()]),
   "clip": zod.union([zod.object({
   "url": zod.string(),
@@ -1532,7 +1536,8 @@ export const JoinRoomResponse = zod.object({
   "right": zod.int(),
   "done": zod.int(),
   "team": zod.boolean().describe('More than one player answered for the team')
-}).describe('Questions that are over, and how many were answered correctly')
+}).describe('Questions that are over, and how many were answered correctly'),
+  "bonusAlone": zod.boolean().describe('This question is a bonus without a toss-up before it')
 }),zod.null()]),
   "clip": zod.union([zod.object({
   "url": zod.string(),
@@ -1807,7 +1812,8 @@ export const RoomActionResponse = zod.object({
   "right": zod.int(),
   "done": zod.int(),
   "team": zod.boolean().describe('More than one player answered for the team')
-}).describe('Questions that are over, and how many were answered correctly')
+}).describe('Questions that are over, and how many were answered correctly'),
+  "bonusAlone": zod.boolean().describe('This question is a bonus without a toss-up before it')
 }),zod.null()]),
   "clip": zod.union([zod.object({
   "url": zod.string(),
@@ -2046,7 +2052,8 @@ export const SyncRoomResponse = zod.object({
   "right": zod.int(),
   "done": zod.int(),
   "team": zod.boolean().describe('More than one player answered for the team')
-}).describe('Questions that are over, and how many were answered correctly')
+}).describe('Questions that are over, and how many were answered correctly'),
+  "bonusAlone": zod.boolean().describe('This question is a bonus without a toss-up before it')
 }),zod.null()]),
   "clip": zod.union([zod.object({
   "url": zod.string(),
@@ -2209,7 +2216,8 @@ export const ListAttemptsResponse = zod.object({
 })
 }).describe('What to read about the one concept a missed question tests'),zod.null()]),
   "sets": zod.array(zod.int()).describe('The sets chosen for that session; empty means all'),
-  "newOnConcept": zod.int().describe('Questions on the same concept, from those sets, that the player has not heard')
+  "newOnConcept": zod.int().describe('Questions on the same concept, from those sets, that the player has not heard'),
+  "newInSet": zod.int().nullable().describe('Once those sets have none left: another set with a new question on the same concept')
 })),
   "different": zod.int().describe('Different questions among all the attempts found')
 })
