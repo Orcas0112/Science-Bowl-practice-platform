@@ -8,14 +8,15 @@ if (!/^[a-z-]+$/.test(name ?? "")) throw new Error("Name a draft, such as physic
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const draft = read(`docs/study-drafts/${name}.json`), live = read("artifacts/api-server/data/study-concepts.json");
 const bank = new Map(read("artifacts/api-server/data/questions.json").map((q) => [q.id, q]));
+let byHand = 0;
 const problems = [], want = (ok, text) => ok || problems.push(text);
 const once = (ids, what) => ids.forEach((id, i) => want(ids.indexOf(id) === i, `${what} ${id} appears twice`));
 
-const asked = (c) => [...c.tossups, ...c.bonuses];
+const additions = draft.additions ?? [], asked = (c) => [...c.tossups, ...c.bonuses];
 const resources = new Map(draft.resources.map((r) => [r.id, r])), mapped = draft.concepts.flatMap(asked).map((q) => q.id);
 const liveIds = new Set(live.concepts.flatMap(asked).map((q) => q.id)), liveOut = new Set(live.heldOut.map((h) => h.questionId));
 once([...live.resources, ...draft.resources].map((r) => r.id), "resource"); once([...live.resources, ...draft.resources].map((r) => r.url), "address");
-once([...live.concepts, ...draft.concepts].map((c) => c.id), "concept"); once([...mapped, ...draft.heldOut.map((h) => h.questionId)], "question");
+once([...live.concepts, ...draft.concepts].map((c) => c.id), "concept"); once([...mapped, ...additions.map((a) => a.questionId), ...draft.heldOut.map((h) => h.questionId)], "question");
 for (const r of draft.resources) {
   want(r.url.startsWith("https://"), `${r.id} has no https address`);
   want(draft.concepts.some((c) => c.resourceId === r.id), `${r.id} is not used`);
@@ -39,12 +40,19 @@ for (const h of draft.heldOut) {
   want(bank.has(h.questionId), `${h.questionId} is not in the bank`);
   want(draft.concepts.some((c) => c.id === h.nearestConcept), `${h.questionId} names an unknown concept`);
 }
+for (const a of additions) {
+  const q = bank.get(a.questionId);
+  want(q && q.subject === draft.subject && !q.skipScoring, `${a.questionId} cannot be added`);
+  want(!liveIds.has(a.questionId), `${a.questionId} already has a concept in the app`);
+  want(live.concepts.some((c) => c.id === a.conceptId), `${a.questionId} names a concept that is not in the app`);
+}
 if (links) {
   const tried = await Promise.all(draft.resources.map(async (r) => {
     const res = await fetch(r.url, { headers: { "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(40_000) }).catch((e) => ({ status: e.name }));
     return [r, res.status];
   }));
-  for (const [r, status] of tried) want(status === 200, `${r.url} answers ${status}`);
+  // Some government sites refuse scripts with 403 but open in a browser, so those are listed to open by hand.
+  for (const [r, status] of tried) if (status === 403) { byHand++; console.log(`Open by hand: ${r.url}`); } else want(status === 200, `${r.url} answers ${status}`);
 }
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
 
@@ -86,7 +94,15 @@ ${asked(c).map((q) => row(q.id, q.extraStep ?? "Direct")).join("\n")}`; }).join(
 ${out.map((h) => row(h.questionId, h.reason)).join("\n")}
 `);
 });
-const named = new Set([...mapped, ...liveIds, ...liveOut, ...draft.heldOut.map((h) => h.questionId)]);
+if (additions.length) writeFileSync(new URL(`../docs/study-drafts/${name}-additions.md`, import.meta.url), `# ${draft.subject} questions for cards already in the app
+
+Draft for review. These questions fit a card that is already live, so they need no new card. The card itself does not change.
+
+| Question | Kind | Text | Answer | Card | Its focus sentence | Its lesson | Why it fits |
+|---|---|---|---|---|---|---|---|
+${additions.map((a) => { const c = live.concepts.find((x) => x.id === a.conceptId), r = live.resources.find((x) => x.id === c.resourceId); return row(a.questionId, c.name, c.focus, `[${r.title}](${r.url})`, a.why); }).join("\n")}
+`);
+const named = new Set([...mapped, ...additions.map((a) => a.questionId), ...liveIds, ...liveOut, ...draft.heldOut.map((h) => h.questionId)]);
 const rest = [...bank.values()].filter((q) => q.subject === draft.subject && !q.skipScoring && !named.has(q.id));
 writeFileSync(new URL(`../docs/study-drafts/${name}-no-card.md`, import.meta.url), `# ${draft.subject} questions with no card
 
@@ -97,6 +113,6 @@ Most ask for one fact or name. The others share an idea with fewer than 3 questi
 ${rest.sort((a, b) => `${a.topic}${a.subtopic}`.localeCompare(`${b.topic}${b.subtopic}`)).map((q) => row(q.id, q.subtopic)).join("\n")}
 `);
 const moved = mapped.filter((id) => liveOut.has(id));
-console.log(`${draft.concepts.length} concepts, ${draft.resources.length} lessons, ${mapped.length} questions, ${draft.heldOut.length} near misses, ${rest.length} with no card: all checks passed${links ? ", every lesson opens" : ""}`);
+console.log(`${draft.concepts.length} concepts, ${draft.resources.length} lessons, ${mapped.length} questions, ${draft.heldOut.length} near misses, ${rest.length} with no card: all checks passed${links ? `, ${draft.resources.length - byHand} lessons open, ${byHand} to open by hand` : ""}`);
 console.log(parts.map((p, i) => `${file(i)}: ${p}, ${draft.concepts.filter((c) => c.part === p).length} concepts`).join("\n"));
 console.log(`Left out of the first batch, now in: ${moved.join(", ") || "none"}`);

@@ -3,7 +3,7 @@
 Status: approved. The app reads the same file. Lessons opened and read on 2026-12-27.
 This page is made from `artifacts/api-server/data/study-concepts.json` by `node scripts/study-concepts-review.mjs`. Change the JSON file, not this page.
 
-79 concepts, 74 lessons, 355 questions (168 toss-ups and 187 bonuses).
+97 concepts, 92 lessons, 415 questions (199 toss-ups and 216 bonuses).
 
 ## Reviews so far
 
@@ -13,6 +13,9 @@ This page is made from `artifacts/api-server/data/study-concepts.json` by `node 
 - **AGY, on the rest of Physics:** Two reviews. Asked for clearer focus sentences and better pointers, and for removing concepts left with 2 questions. In the second review it could not open the Physics Classroom lessons.
 - **GPT, on the rest of Physics:** One review of all the concepts. It could not open the Physics Classroom lessons, so for those it judged the questions and the sentences only.
 - **Owner:** Chose to add the 69 Physics concepts after both reviews, and to replace the NOAA heat transfer lesson, which no longer opened.
+- **GPT, on Energy:** One review. It could not open the Physics Classroom lesson, which was checked separately. Asked to remove crude oil refining and sodium-ion batteries, to drop two loose questions, and for clearer focus sentences and pointers. All done here.
+- **AGY, on Energy:** Two reviews. In the first it could not open the lessons; in the second it opened all but the Argonne interview, which showed it a browser check. The first asked to remove sodium-ion batteries and the second to keep them. That card is out, because its lesson does not teach what two of its three questions ask.
+- **Owner:** Chose to add the 18 Energy concepts after these reviews, and 4 Energy questions to cards already in the app.
 
 ## Rules agreed for this and later batches
 
@@ -44,7 +47,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Wave speed equals frequency times wavelength | [The Wave Equation](https://www.physicsclassroom.com/tutorial/vibrations-and-waves/properties-of-a-wave/wave-equation) (The Physics Classroom) | S11-R17-TU10, S13-R13-TU19, S14-R04-TU23, S14-R13-TU06 | S11-R08-B21, S11-R11-B12, S12-R02-B06, S14-R14-B13, S16-R05-B02, S16-R08-B12 |
 | Ohm's law: voltage, current and resistance | [Ohm's Law](https://www.physicsclassroom.com/tutorial/Electric-Circuits/electrical-resistance-delta-vir-relationship/ohms-law) (The Physics Classroom) | S13-R01-TU16, S13-R11-TU09, S13-R13-TU07, S14-R02-TU13 | S14-R08-B18, S16-R02-B02 |
 | Equivalent resistance of resistors in parallel | [Parallel Circuits](https://www.physicsclassroom.com/tutorial/Electric-Circuits/circuit-connections/parallel-circuits#Equivalent-Resistance) (The Physics Classroom) | S14-R07-TU20 | S14-R15-B01, S15-R08-B02 |
-| Nuclear fission splits atoms and nuclear fusion joins them | [Fission and Fusion: What is the Difference?](https://www.energy.gov/ne/articles/fission-and-fusion-what-difference) (U.S. Department of Energy) | S11-R02-TU01, S12-R04-TU04, S13-R03-TU07 | S11-R02-B11, S16-R03-B10 |
+| Nuclear fission splits atoms and nuclear fusion joins them | [Fission and Fusion: What is the Difference?](https://www.energy.gov/ne/articles/fission-and-fusion-what-difference) (U.S. Department of Energy) | S11-R02-TU01, S12-R04-TU04, S13-R03-TU07, S11-R10-TU10 | S11-R02-B11, S16-R03-B10 |
 | Photovoltaic cells turn light directly into electricity | [Photovoltaics and electricity](https://www.eia.gov/energyexplained/solar/photovoltaics-and-electricity.php) (U.S. Energy Information Administration) | S12-R11-TU23, S14-R05-TU23 | S16-R02-B14 |
 | Hydrogen fuel cells make electricity and water | [Use of hydrogen](https://www.eia.gov/energyexplained/hydrogen/use-of-hydrogen.php) (U.S. Energy Information Administration) | S12-R02-TU16 | S11-R11-B01 |
 | Displacement is the straight line from start to finish | [Distance and Displacement](https://www.physicsclassroom.com/tutorial/1d-kinematics/language-of-kinematics/distance-and-displacement) (The Physics Classroom) | S11-R08-TU21, S14-R15-TU15 | S11-R01-B05, S12-R05-B22 |
@@ -87,7 +90,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Moving charges make magnetic fields | [Magnetic Field of a Current-Carrying Wire](https://www.physicsclassroom.com/tutorial/magnetic-fields-and-electromagnetism/electromagnetism/magnetic-field-of-a-current-carrying-wire) (The Physics Classroom) | S14-R14-TU06 | S12-R16-B20, S14-R02-B22 |
 | Magnetic fields bend the path of moving charges only | [Force on a Moving Charge](https://www.physicsclassroom.com/tutorial/magnetic-fields-and-electromagnetism/magnetism-and-moving-charges/force-on-a-moving-charge) (The Physics Classroom) | none | S11-R06-B21, S11-R09-B10, S11-R09-B11 |
 | Coulomb's law: electric force, charge and distance | [Inverse Square Law](https://www.physicsclassroom.com/tutorial/static-electricity/electric-force/inverse-square-law) (The Physics Classroom) | S13-R11-TU23, S16-R07-TU11 | S12-R13-B03, S13-R11-B23 |
-| Capacitors store charge and energy between two plates | [18.5 Capacitors and Dielectrics](https://openstax.org/books/physics/pages/18-5-capacitors-and-dielectrics) (OpenStax Physics) | S12-R16-TU02, S13-R10-TU10 | S12-R17-B04 |
+| Capacitors store charge and energy between two plates | [18.5 Capacitors and Dielectrics](https://openstax.org/books/physics/pages/18-5-capacitors-and-dielectrics) (OpenStax Physics) | S12-R16-TU02, S13-R10-TU10 | S12-R17-B04, S11-R08-B09 |
 | Conductors let electrons move, insulators do not | [Conductors and Insulators](https://www.physicsclassroom.com/tutorial/static-electricity/charge-and-charge-interactions/conductors-and-insulators) (The Physics Classroom) | S13-R06-TU07, S15-R09-TU03, S16-R01-TU18 | S12-R03-B04 |
 | Electric power is current times voltage | [Electric Power Revisited](https://www.physicsclassroom.com/tutorial/electric-circuits/electrical-resistance-delta-vir-relationship/power-revisited) (The Physics Classroom) | S14-R08-TU21 | S13-R04-B20, S14-R01-B09, S14-R01-B23, S14-R05-B09 |
 | Transformers change voltage with the number of turns | [Transformers](https://www.physicsclassroom.com/tutorial/electromagnetic-induction/generators-and-power-transmission/transformers) (The Physics Classroom) | S14-R09-TU12, S15-R07-TU13 | S14-R17-B14 |
@@ -99,14 +102,14 @@ Please answer per concept: agree, change (say what), or remove.
 | Adiabatic and isobaric processes | [15.2 The First Law of Thermodynamics and Some Simple Processes](https://openstax.org/books/college-physics-2e/pages/15-2-the-first-law-of-thermodynamics-and-some-simple-processes) (OpenStax College Physics 2e) | S15-R10-TU15 | S11-R01-B12, S11-R05-B17 |
 | Change between Celsius and Fahrenheit | [11.1 Temperature and Thermal Energy](https://openstax.org/books/physics/pages/11-1-temperature-and-thermal-energy) (OpenStax Physics) | none | S12-R09-B22, S13-R05-B15, S14-R08-B15, S14-R16-B23 |
 | The seven SI base units | [SI Units](https://www.nist.gov/pml/owm/metric-si/si-units) (National Institute of Standards and Technology) | S14-R10-TU16, S16-R03-TU10 | S11-R03-B17, S14-R12-B19 |
-| Derived SI units with their own names | [NIST Guide to the SI, Chapter 4](https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes) (National Institute of Standards and Technology) | S11-R02-TU13, S13-R08-TU12, S13-R09-TU01, S16-R04-TU13 | S14-R01-B06, S14-R16-B20 |
+| Derived SI units with their own names | [NIST Guide to the SI, Chapter 4](https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes) (National Institute of Standards and Technology) | S11-R02-TU13, S13-R08-TU12, S13-R09-TU01, S16-R04-TU13 | S14-R01-B06, S14-R16-B20, S11-R03-B01 |
 | Accuracy and precision | [1.3 The Language of Physics: Physical Quantities and Units](https://openstax.org/books/physics/pages/1-3-the-language-of-physics-physical-quantities-and-units) (OpenStax Physics) | S14-R09-TU08 | S13-R04-B10, S14-R02-B11 |
 | Alpha, beta and gamma radiation | [Nuclear Decay Processes](https://www.physicsclassroom.com/tutorial/nuclear-chemistry-and-radiation/nuclear-radiation/radioactive-decay) (The Physics Classroom) | S11-R04-TU13, S11-R06-TU11 | S13-R14-B20 |
 | Alpha decay takes away 2 protons and 2 neutrons | [Nuclear Decay Processes](https://www.physicsclassroom.com/tutorial/nuclear-chemistry-and-radiation/nuclear-radiation/radioactive-decay) (The Physics Classroom) | none | S11-R05-B14, S14-R08-B04, S14-R17-B12 |
 | Beta-minus decay turns a neutron into a proton | [Nuclear Decay Processes](https://www.physicsclassroom.com/tutorial/nuclear-chemistry-and-radiation/nuclear-radiation/radioactive-decay) (The Physics Classroom) | none | S11-R01-B16, S13-R02-B06, S14-R08-B09, S14-R15-B09, S16-R02-B08 |
 | Protons and neutrons are made of quarks | [DOE Explains...Protons](https://www.energy.gov/science/doe-explainsprotons) (U.S. Department of Energy) | S11-R03-TU17, S14-R05-TU01 | S12-R03-B06 |
 | The strong force holds quarks and nuclei together | [DOE Explains...The Strong Force](https://www.energy.gov/science/doe-explainsthe-strong-force) (U.S. Department of Energy) | S11-R15-TU14, S16-R08-TU10 | S11-R02-B20, S12-R06-B05, S13-R07-B13, S14-R04-B11, S14-R17-B04 |
-| Neutrinos: tiny, neutral and hard to stop | [DOE Explains...Neutrinos](https://www.energy.gov/science/doe-explainsneutrinos) (U.S. Department of Energy) | S12-R05-TU07, S12-R06-TU15, S14-R14-TU03, S14-R15-TU13, S16-R07-TU09 | none |
+| Neutrinos: tiny, neutral and hard to stop | [DOE Explains...Neutrinos](https://www.energy.gov/science/doe-explainsneutrinos) (U.S. Department of Energy) | S12-R05-TU07, S12-R06-TU15, S14-R14-TU03, S14-R15-TU13, S16-R07-TU09, S12-R08-TU07 | none |
 | Antimatter: each particle has an opposite twin | [23.2 Quarks](https://openstax.org/books/physics/pages/23-2-quarks) (OpenStax Physics) | S14-R13-TU09 | S11-R07-B12, S13-R02-B16, S13-R16-B01, S16-R05-B12 |
 | Mesons are a quark and an antiquark | [23.2 Quarks](https://openstax.org/books/physics/pages/23-2-quarks) (OpenStax Physics) | S14-R07-TU01 | S14-R14-B10, S16-R07-B03 |
 | Bosons and fermions, the two kinds of particles | [DOE Explains...Bosons and Fermions](https://www.energy.gov/science/doe-explainsbosons-and-fermions) (U.S. Department of Energy) | S15-R08-TU09 | S15-R06-B01, S15-R09-B13 |
@@ -116,6 +119,24 @@ Please answer per concept: agree, change (say what), or remove.
 | X-rays show where atoms are in crystals and proteins | [DOE Explains...Light Sources](https://www.energy.gov/science/doe-explainslight-sources) (U.S. Department of Energy) | S12-R10-TU01, S13-R04-TU08, S14-R05-TU10, S16-R09-TU17 | S12-R13-B05, S12-R15-B07, S13-R06-B15 |
 | Superconductors have no resistance when very cold | [DOE Explains...Superconductivity](https://www.energy.gov/science/doe-explainssuperconductivity) (U.S. Department of Energy) | S13-R10-TU07, S13-R13-TU14 | S11-R08-B18 |
 | Graphene is a sheet of carbon one atom thick | [The Nobel Prize in Physics 2010: Popular Information](https://www.nobelprize.org/prizes/physics/2010/popular-information/) (The Nobel Prize) | S12-R08-TU04 | S12-R08-B07, S13-R01-B20, S15-R04-B15 |
+| Potential energy: stored energy | [Forms of energy](https://www.eia.gov/energyexplained/what-is-energy/forms-of-energy.php) (U.S. Energy Information Administration) | S11-R05-TU18 | S11-R01-B13, S11-R06-B14 |
+| Temperature and moving particles | [Thermometers as Speedometers](https://www.physicsclassroom.com/tutorial/Thermal-Physics/heat-and-temperature/thermometers-as-speedometers) (The Physics Classroom) | S13-R12-TU04 | S13-R02-B04, S11-R04-B06 |
+| Energy, power and kilowatt-hours | [Measuring electricity](https://www.eia.gov/energyexplained/electricity/measuring-electricity.php) (U.S. Energy Information Administration) | none | S11-R08-B16, S11-R17-B01, S11-R06-B02 |
+| What burning a fuel makes | [Where greenhouse gases come from](https://www.eia.gov/energyexplained/energy-and-the-environment/where-greenhouse-gases-come-from.php) (U.S. Energy Information Administration) | S13-R01-TU10, S12-R07-TU13, S14-R10-TU12 | S11-R05-B02 |
+| Air pollution from burning fuels | [Coal and the environment](https://www.eia.gov/energyexplained/coal/coal-and-the-environment.php) (U.S. Energy Information Administration) | S11-R14-TU10, S12-R05-TU12 | S11-R05-B18 |
+| Carbon capture and sequestration | [DOE Explains...Carbon Sequestration](https://www.energy.gov/science/doe-explainscarbon-sequestration) (U.S. Department of Energy) | S11-R09-TU02, S13-R02-TU04, S12-R16-TU01 | none |
+| Natural gas is mostly methane | [Natural gas explained](https://www.eia.gov/energyexplained/natural-gas/) (U.S. Energy Information Administration) | S11-R17-TU01, S15-R03-TU01 | S14-R05-B07 |
+| Hydraulic fracturing and shale | [Where our natural gas comes from](https://www.eia.gov/energyexplained/natural-gas/where-our-natural-gas-comes-from.php) (U.S. Energy Information Administration) | S11-R12-TU10, S12-R02-TU07, S12-R04-TU12 | none |
+| How coal forms and its types | [Coal explained](https://www.eia.gov/energyexplained/coal/) (U.S. Energy Information Administration) | S11-R06-TU02 | S11-R08-B02, S11-R13-B09 |
+| Ethanol fuel | [Ethanol](https://www.eia.gov/energyexplained/biofuels/ethanol.php) (U.S. Energy Information Administration) | S11-R08-TU02, S12-R01-TU20, S13-R07-TU04 | none |
+| Inside a nuclear reactor | [NUCLEAR 101: How Does a Nuclear Reactor Work?](https://www.energy.gov/ne/articles/nuclear-101-how-does-nuclear-reactor-work) (U.S. Department of Energy) | none | S11-R10-B03, S12-R05-B07, S14-R14-B12 |
+| Concentrating solar power | [Solar thermal power plants](https://www.eia.gov/energyexplained/solar/solar-thermal-power-plants.php) (U.S. Energy Information Administration) | S12-R02-TU04 | S11-R07-B11, S13-R11-B04 |
+| Solar cells are made of silicon | [Solar Photovoltaic Cell Basics](https://www.energy.gov/cmei/systems/solar-photovoltaic-cell-basics) (U.S. Department of Energy) | S11-R03-TU11, S14-R07-TU04, S16-R07-TU03 | none |
+| Baseload and intermittent power | [Electricity generation, capacity, and sales in the United States](https://www.eia.gov/energyexplained/electricity/electricity-in-the-us-generation-capacity-and-sales.php) (U.S. Energy Information Administration) | S11-R04-TU06, S11-R12-TU07, S13-R10-TU18 | none |
+| Dry cells and rechargeable batteries | [17.5 Batteries and Fuel Cells](https://openstax.org/books/chemistry-2e/pages/17-5-batteries-and-fuel-cells) (OpenStax Chemistry 2e) | none | S11-R10-B10, S12-R09-B17, S12-R16-B12, S12-R09-B12 |
+| Lithium-ion batteries in cars and electronics | [Batteries for Electric Vehicles](https://afdc.energy.gov/vehicles/electric-batteries) (U.S. Department of Energy) | none | S11-R02-B01, S13-R09-B03, S16-R01-B10 |
+| What lithium-ion batteries are made of | [Exploring next-generation battery technologies: Q&A with Eungje Lee](https://www.anl.gov/access/article/exploring-nextgeneration-battery-technologies-qa-with-eungje-lee) (Argonne National Laboratory) | S12-R10-TU07, S15-R08-TU14 | S15-R06-B06 |
+| Machine learning and neural networks | [Machine learning, explained](https://mitsloan.mit.edu/ideas-made-to-matter/machine-learning-explained) (MIT Sloan) | S15-R10-TU07 | S14-R15-B05, S16-R05-B06 |
 
 ## 1. Newton's second law: force, mass and acceleration
 
@@ -233,6 +254,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R02-TU01 | Toss-up | Nuclear power plants generate energy by which of the following processes? W) Fission X) Fusion Y) Formation Z) Fracture | W) Fission | Energy Sources and Power Generation › Nuclear Energy | Direct |
 | S12-R04-TU04 | Toss-up | What type of nuclear-energy-producing reaction uses hydrogen isotopes like deuterium [doo-TEER-ee-um] and tritium [TRIH-tee-um]? | Fusion (accept: nuclear fusion) | Energy Sources and Power Generation › Nuclear Energy | Direct |
 | S13-R03-TU07 | Toss-up | Researchers at Princeton Plasma Physics Lab are studying a nuclear reaction that involves deuterium [doo-TEER-ee-um] and tritium as reactants. What general type of nuclear reaction is this? | Fusion (accept: nuclear fusion) | Energy Sources and Power Generation › Nuclear Energy | The student must know that deuterium and tritium are forms of hydrogen; the focus sentence says so, the lesson does not. |
+| S11-R10-TU10 | Toss-up | Which of the following types of energy production yields the most energy per gram of fuel? W) Combustion of coal X) Fission of uranium Y) Fusion of deuterium [doo-TEER-ee-um] and tritium [TRIH-tee-um] Z) Hydrogen fuel cell | Y) Fusion of deuterium and tritium | Energy Sources and Power Generation › Nuclear Energy | The lesson, not the sentence, says that fusion gives several times more energy than fission. |
 | S11-R02-B11 | Bonus | Scientists from two DOE labs, Pacific Northwest and Oak Ridge National Labs, have developed new methods for extracting uranium from seawater. Which of the following would this be used to fuel? W) Fission reactors X) Fusion reactors Y) Chemical reactors Z) Hybrid reactors | W) Fission reactors | Energy Sources and Power Generation › Nuclear Energy | Direct |
 | S16-R03-B10 | Bonus | What is the term for a process in which two or more atomic nuclei are combined to form a single atomic nucleus? | Nuclear fusion (accept: fusion) | Modern Physics › Nuclear Physics and Radioactivity | Direct |
 
@@ -812,6 +834,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R16-TU02 | Toss-up | Capacitance describes the ratio of the electric charge stored in a capacitor to what quantity? | Voltage (accept: electric potential) | Electricity and Magnetism › Electrostatics | Direct |
 | S13-R10-TU10 | Toss-up | What type of electrical device stores electrical energy in the form of an electric field, such as between two conducting plates? | Capacitor | Electricity and Magnetism › Electrostatics | Direct |
 | S12-R17-B04 | Bonus | What is the term for the non-conducting material that is typically found between the plates of a capacitor? | Dielectric | Electricity and Magnetism › Electrostatics | Direct |
+| S11-R08-B09 | Bonus | Lawrence Livermore Lab researchers have developed 3D-printed graphene aerogel electrodes for supercapacitors. What do supercapacitors store? | Electricity (accept: electrical energy, electrical charge) | Storage, Delivery and End Use › Energy Storage | Direct |
 
 ## 52. Conductors let electrons move, insulators do not
 
@@ -975,6 +998,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R04-TU13 | Toss-up | What derived SI unit is used to measure force? | Newton (accept: kilogram-meters per second squared) | Measurement and Scientific Reasoning › SI Units and Prefixes | Direct |
 | S14-R01-B06 | Bonus | What is the SI derived unit, equal to one joule per coulomb, that is used to quantify electric potential? | Volt | Measurement and Scientific Reasoning › SI Units and Prefixes | Direct |
 | S14-R16-B20 | Bonus | A unit of voltage multiplied by a unit of charge results in a unit that measures which of the following quantities? W) Energy X) Force Y) Power Z) Current | W) Energy | Measurement and Scientific Reasoning › Scientific Method, Graphs and Dimensional Analysis | A volt is a joule per coulomb, so volts times coulombs gives joules. |
+| S11-R03-B01 | Bonus | What derived SI unit is used to measure electric potential? | Volt | Energy Fundamentals › Forms, Units and Conversion of Energy | Direct |
 
 ## 64. Accuracy and precision
 
@@ -1067,6 +1091,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R14-TU03 | Toss-up | Researchers at Argonne National Lab are exploring the possibility of using neutrino detectors to search for dark matter. What is the electric charge of a neutrino? | 0 | Modern Physics › Particle Physics and Fundamental Forces | Direct |
 | S14-R15-TU13 | Toss-up | Researchers at Fermi National Accelerator Facility are constructing DUNE, the Deep Underground Neutrino Experiment. In this experiment, neutrinos will travel 800 miles before being detected. How will the neutrinos travel the 800 miles? W) Neutrinos will travel through underground electrical wiring X) Neutrinos will be routed over land by a series of superconducting magnets Y) Neutrinos will be fired through an 800 mile linear accelerator Z) Neutrinos will be fired underground and pass through Earth | Z) Neutrinos will be fired underground and pass through Earth | Modern Physics › Particle Physics and Fundamental Forces | Direct |
 | S16-R07-TU09 | Toss-up | Scientists at the Thomas Jefferson National Accelerator Facility are studying a particle decay process that involves neutrino oscillations [OSS-ih-LAY-shuns]. Which of the following could physicists infer when they discovered neutrino oscillations? W) Neutrinos are sterile X) Neutrinos have mass Y) Neutrinos are baryons Z) Neutrinos are tachyons [TAK-ee-ons] | X) Neutrinos have mass | Modern Physics › Particle Physics and Fundamental Forces | Changing type is only possible with mass. |
+| S12-R08-TU07 | Toss-up | Researchers at Brookhaven National Lab, through the Daya [DIE-ah] Bay collaboration, are studying the particles that carry away about 5 percent of the energy released when uranium atoms in a fission reactor split. What particles are they studying? | Neutrinos (accept: antineutrinos) | Energy Sources and Power Generation › Nuclear Energy | The lesson, not the sentence, says that fission reactors make neutrinos. |
 
 ## 71. Antimatter: each particle has an opposite twin
 
@@ -1183,6 +1208,224 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R01-B20 | Bonus | Researchers at Oak Ridge National Lab used chemical vapor deposition to grow large monolayer films of what form of carbon, touted for its unprecedented strength and high electrical conductivity? | Graphene | Energy Science and Technology › Physics in Research and Technology | Direct |
 | S15-R04-B15 | Bonus | Lawrence Berkeley National Lab researchers are working to develop new uses for graphene, an atomically thin 2D material. Identify all of the following four statements that are true of graphene: 1) It is an excellent electrical conductor; 2) It is an excellent heat conductor; 3) It contains silicon atoms; 4) It contains carbon atoms. | 1, 2, 4 | Energy Science and Technology › Physics in Research and Technology | Direct |
 
+## 80. Potential energy: stored energy
+
+- **Focus sentence:** Potential energy is stored energy, as in a squeezed spring or water held high behind a dam, and it can change into kinetic energy as an object moves.
+- **Lesson:** [Forms of energy](https://www.eia.gov/energyexplained/what-is-energy/forms-of-energy.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
+- **Where to look:** "Potential energy": read the parts on mechanical energy (springs) and gravitational energy (height). Then read "Kinetic energy".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R05-TU18 | Toss-up | When a ball rolls downhill, the gravitational potential energy of the ball is transformed into what type of energy? W) Kinetic X) Thermal Y) Chemical Z) Atomic | W) Kinetic | Energy Fundamentals › Forms, Units and Conversion of Energy | Direct |
+| S11-R01-B13 | Bonus | As a spring is compressed, which of the following best describes what happens to the amount of elastic potential energy stored in the spring? W) It increases X) It decreases Y) It is unchanged Z) It decreases, then increases | W) It increases | Energy Fundamentals › Forms, Units and Conversion of Energy | Direct |
+| S11-R06-B14 | Bonus | Which of the following types of energy is associated with the reservoir behind a dam? W) Kinetic X) Chemical Y) Electrical Z) Potential | Z) Potential | Energy Fundamentals › Forms, Units and Conversion of Energy | Direct |
+
+## 81. Temperature and moving particles
+
+- **Focus sentence:** Temperature, which a thermometer measures, tells the average kinetic energy of the particles in something, so adding thermal energy usually raises the temperature.
+- **Lesson:** [Thermometers as Speedometers](https://www.physicsclassroom.com/tutorial/Thermal-Physics/heat-and-temperature/thermometers-as-speedometers), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
+- **Where to look:** "Temperature as a Measure of Kinetic Energy". You can skip the graphs after it.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R12-TU04 | Toss-up | In order to indirectly measure the average kinetic energy of atoms in a given location, physicists at Oak Ridge National Lab have developed a device that will produce a nanometer-resolution map of what property of a crystal? | Temperature | Energy Data, Policy and Research › DOE National Laboratory Research | Direct |
+| S13-R02-B04 | Bonus | Scientists at Oak Ridge National Lab have used electron energy gain spectroscopy using a monochromated beam to directly observe the atomic vibration energies. What kind of device did they create? | Thermometer | Energy Data, Policy and Research › DOE National Laboratory Research | Direct |
+| S11-R04-B06 | Bonus | Increasing the amount of thermal energy contained in an object also increases what quantifiable property of the object? | Temperature | Energy Fundamentals › Forms, Units and Conversion of Energy | While something melts or boils, added energy does not raise its temperature. |
+
+## 82. Energy, power and kilowatt-hours
+
+- **Focus sentence:** Energy is power multiplied by time, so 1 kilowatt used for 1 hour is 1 kilowatt-hour; joules and British thermal units also measure energy, while watts and horsepower measure power.
+- **Lesson:** [Measuring electricity](https://www.eia.gov/energyexplained/electricity/measuring-electricity.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
+- **Where to look:** "Electricity is measured in Watts and kilowatts" covers power. "Electricity use over time is measured in Watthours" covers energy and works through a light bulb example.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R08-B16 | Bonus | What quantity is equal to the product of power and time? | Energy | Energy Fundamentals › Forms, Units and Conversion of Energy | Direct |
+| S11-R17-B01 | Bonus | What would be the cost, in cents, if you use a 2000-watt heater for two hours and electricity costs 10 cents per kilowatt-hour? | 40 | Energy Fundamentals › Forms, Units and Conversion of Energy | Multiply the kilowatt-hours by the price. |
+| S11-R06-B02 | Bonus | Identify all of the following four units that are commonly used for energy: 1) Kilowatt-hour; 2) British thermal unit; 3) Joule [jool]; 4) Horsepower. | 1, 2, 3 | Energy Fundamentals › Forms, Units and Conversion of Energy | The lesson covers watts and kilowatt-hours; the sentence above gives the other units. |
+
+## 83. What burning a fuel makes
+
+- **Focus sentence:** When a fuel containing carbon and hydrogen burns completely, it makes carbon dioxide, which is a greenhouse gas, and water.
+- **Lesson:** [Where greenhouse gases come from](https://www.eia.gov/energyexplained/energy-and-the-environment/where-greenhouse-gases-come-from.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
+- **Where to look:** "The energy connection" says what forms when fossil fuels burn. "Carbon dioxide" says how much of our carbon dioxide comes from them.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R01-TU10 | Toss-up | Researchers at the National Energy Technology Lab have recovered pressurized ocean cores from the Gulf of Mexico that contain methane hydrates. When the methane that is extracted from these cores is fully combusted in oxygen to drive a heat engine, what are the two end products? | Carbon dioxide and water (accept: carbon dioxide and steam, CO₂ and H₂O) | Energy Sources and Power Generation › Fossil Fuels | Direct |
+| S12-R07-TU13 | Toss-up | Which of the following energy sources used in power plants contributes the least to the plants’ carbon dioxide emissions? W) Natural gas X) Oil Y) Biofuel Z) Wind | Z) Wind | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | Wind power burns no fuel. |
+| S14-R10-TU12 | Toss-up | Researchers at Brookhaven National Lab have developed a new catalyst for the combustion of ethanol in fuel cells. Other than high-energy electrons that can be used for power, what are the two primary chemical products of this reaction? | Carbon dioxide and water (accept in any order; accept: CO₂ for carbon dioxide and H₂O for water) | Energy Sources and Power Generation › Renewable Energy | The fuel is ethanol in a fuel cell, but the products are the same. |
+| S11-R05-B02 | Bonus | Burning fossil fuels is the primary source of emissions for which of the following greenhouse gases? W) Carbon dioxide X) Fluorinate [FLOOR-in-ate] gases Y) Methane Z) Nitrous oxide | W) Carbon dioxide | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | Direct |
+
+## 84. Air pollution from burning fuels
+
+- **Focus sentence:** Burning coal gives off mercury, sulfur dioxide and nitrogen oxides; the last two cause acid rain, and nitrogen oxides, which also come from cars, help make brown haze.
+- **Lesson:** [Coal and the environment](https://www.eia.gov/energyexplained/coal/coal-and-the-environment.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
+- **Where to look:** The list in "Emissions from burning coal". It names each pollutant and what it does.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R14-TU10 | Toss-up | Oxides of what two elements that can cause acid rain are emitted by coal-fired power plants and vehicles? | Sulfur and nitrogen | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | The lesson links sulfur dioxide to acid rain and nitrogen oxides to smog; nitrogen oxides also cause acid rain. |
+| S12-R05-TU12 | Toss-up | Most megacities are surrounded by a brown haze. Researchers working with the Pacific Northwest National Laboratory investigated chemicals found in pollution that could be causing the brown haze. What chemicals found in most pollution caused by cars is responsible for the brown haze? | Nitrogen oxides (accept: NOₓ, NO and NO₂) | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | The pollution comes from cars; the lesson lists nitrogen oxides as a cause of smog. |
+| S11-R05-B18 | Bonus | Which of the following energy sources emits the greatest amount of mercury into the atmosphere when it is combusted? W) Oil X) Natural gas Y) Coal Z) Kerosene | Y) Coal | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | Direct |
+
+## 85. Carbon capture and sequestration
+
+- **Focus sentence:** Carbon capture takes carbon dioxide out of the air or out of power plant gases, and storing it so that it stays out of the air is called carbon sequestration.
+- **Lesson:** [DOE Explains...Carbon Sequestration](https://www.energy.gov/science/doe-explainscarbon-sequestration), U.S. Department of Energy. Level: general readers. Type: short web page.
+- **Where to look:** The paragraphs at the top: storing captured carbon dioxide in rock underground, then how plants, soil and oceans store it.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R09-TU02 | Toss-up | It is estimated that up to 350 billion tons of carbon dioxide could be stored around the world in un-mineable coal beds. What is the term for processes that secure carbon dioxide and prevent its emission into the atmosphere? W) Carbon corralling X) Carbon isolation Y) Carbon sequestration Z) Carbon seclusion | Y) Carbon sequestration | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | Direct |
+| S13-R02-TU04 | Toss-up | Scientists at the National Energy Technology Lab are studying the use of anhydrous, nonvolatile solvents for carbon capture. What specific compound is being captured? | Carbon dioxide (accept: CO₂) | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | Direct |
+| S12-R16-TU01 | Toss-up | Researchers at Oak Ridge National Lab found that exposing a solution of guanidine [GWAH-nih-deen] to air resulted in the formation of carbonate crystals, indicating absorption of what atmospheric compound? | Carbon dioxide (accept: CO₂) | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | The crystals contain carbonate, which forms from carbon dioxide. |
+
+## 86. Natural gas is mostly methane
+
+- **Focus sentence:** Natural gas is a fossil fuel made mostly of methane, CH₄, with smaller amounts of other gases such as ethane.
+- **Lesson:** [Natural gas explained](https://www.eia.gov/energyexplained/natural-gas/), U.S. Energy Information Administration. Level: general readers. Type: short web page.
+- **Where to look:** "What is natural gas?" names its main part. "How is natural gas processed for sale and consumption?" names the other gases in it.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R17-TU01 | Toss-up | What hydrocarbon is the primary constituent of natural gas? | Methane | Energy Sources and Power Generation › Fossil Fuels | Direct |
+| S15-R03-TU01 | Toss-up | Researchers at Brookhaven National Lab are working with Cu-H mordenite catalysts to oxidize what molecule that is present in natural gas into methyl alcohol? | Methane | Energy Sources and Power Generation › Fossil Fuels | Methyl alcohol, like methane, has one carbon atom. |
+| S14-R05-B07 | Bonus | Scientists at Savannah River National Lab are using the multi-component potential theory of adsorption to model the purification of a raw, gaseous mixture normally composed of ethane and methane. What is the common name for this mixture when it is retrieved from underground sources? | Natural gas | Energy Sources and Power Generation › Fossil Fuels | Direct |
+
+## 87. Hydraulic fracturing and shale
+
+- **Focus sentence:** Hydraulic fracturing, or fracking, cracks a sedimentary rock such as shale to release the oil and natural gas trapped inside.
+- **Lesson:** [Where our natural gas comes from](https://www.eia.gov/energyexplained/natural-gas/where-our-natural-gas-comes-from.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
+- **Where to look:** "What is shale?" says what is trapped in the rock. The start of "Shale natural gas" tells how fracturing made it possible to get the gas out.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R12-TU10 | Toss-up | Hydraulic fracturing is used to release natural gas and oil from what type of geological formation? W) Limestone X) Shale Y) Granite Z) Peat | X) Shale | Energy Sources and Power Generation › Fossil Fuels | Direct |
+| S12-R02-TU07 | Toss-up | What two fossil fuels are produced via hydraulic fracturing of sedimentary rock? | Oil and natural gas (accept: petroleum for oil, methane for natural gas) | Energy Sources and Power Generation › Fossil Fuels | Direct |
+| S12-R04-TU12 | Toss-up | Scientists at Lawrence Berkeley National Laboratory have built an observatory to study how rocks fracture, a process that influences greenhouse gas emissions, impacts groundwater, and induces seismicity[size-MIH-sih-tee]. In particular, this research is most relevant to the harvesting of what energy resource? W) Shale gas X) Crude oil Y) Geothermal energy Z) Cellulosic [sell-yoo-LOW-sik] ethanol | W) Shale gas | Energy Sources and Power Generation › Fossil Fuels | Direct |
+
+## 88. How coal forms and its types
+
+- **Focus sentence:** Coal forms from plants buried for millions of years, and anthracite generally gives the most heat per pound but is the least mined type in the United States.
+- **Lesson:** [Coal explained](https://www.eia.gov/energyexplained/coal/), U.S. Energy Information Administration. Level: general readers. Type: short web page.
+- **Where to look:** "Coal takes millions of years to form", then the four ranks in "Types of coal".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R06-TU02 | Toss-up | Which of the following types of fossil fuels is created primarily from the remains of vegetation? W) Oil X) Coal Y) Natural Gas Z) Heavy Oil | X) Coal | Energy Sources and Power Generation › Fossil Fuels | Direct |
+| S11-R08-B02 | Bonus | Which of the following types of coal is produced in the smallest amount in the U.S.? W) Anthracite [AN-thrah-site] X) Bituminous [bih-TOOM-in-us] Y) Lignite Z) Subbituminous [sub-bih-TOOM-in-us] | W) Anthracite | Energy Sources and Power Generation › Fossil Fuels | Direct |
+| S11-R13-B09 | Bonus | What grade of coal has the highest energy density? | Anthracite (accept: bituminous) | Energy Sources and Power Generation › Fossil Fuels | Direct |
+
+## 89. Ethanol fuel
+
+- **Focus sentence:** Ethanol is an alcohol fuel made by fermenting sugars, mostly from corn in the United States and from sugar cane in Brazil.
+- **Lesson:** [Ethanol](https://www.eia.gov/energyexplained/biofuels/ethanol.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
+- **Where to look:** "Fermentation is the most common method for producing ethanol".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R08-TU02 | Toss-up | Most ethanol in the U.S. is produced from what crop? | Corn | Energy Sources and Power Generation › Renewable Energy | Direct |
+| S12-R01-TU20 | Toss-up | Researchers at the Joint BioEnergy Institute are improving the efficiency of the biofuel cycle. What is the name of the step of this cycle during which bacteria are used to convert monosaccharides to ethanol? | Fermentation | Energy Sources and Power Generation › Renewable Energy | Direct |
+| S13-R07-TU04 | Toss-up | Scientists at Pacific Northwest National Lab are researching the production of biofuel from marine kelp biomass. What specific biofuel, which today is made from corn and sugar cane, are they seeking to produce? | Ethanol (accept: bioethanol) | Energy Sources and Power Generation › Renewable Energy | Direct |
+
+## 90. Inside a nuclear reactor
+
+- **Focus sentence:** In a nuclear reactor, splitting uranium in the fuel rods gives off heat, water carries that heat away and makes steam that turns a turbine, and pushing in control rods slows the reaction.
+- **Lesson:** [NUCLEAR 101: How Does a Nuclear Reactor Work?](https://www.energy.gov/ne/articles/nuclear-101-how-does-nuclear-reactor-work), U.S. Department of Energy. Level: general readers. Type: short web page.
+- **Where to look:** "Nuclear Fission Creates Heat" covers fuel rods, water and control rods. "Types of Light-Water Reactors in the United States" and the two sections after it cover cooling and steam.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R10-B03 | Bonus | What is the primary method used by a reactor operator to reduce the power level in a boiling water nuclear reactor? W) Insertion of control rods X) Removal of control rods Y) Addition of water to the reactor vessel Z) Removal of water from the reactor vessel | W) Insertion of control rods | Energy Sources and Power Generation › Nuclear Energy | In a boiling water reactor, operators also make routine power changes with the flow of cooling water. |
+| S12-R05-B07 | Bonus | What is the coolant used in most nuclear reactors in the United States? | Water (accept: light water, H₂O) | Energy Sources and Power Generation › Nuclear Energy | Direct |
+| S14-R14-B12 | Bonus | Which of the following methods of electricity generation use the kinetic energy of steam to turn a turbine? W) Nuclear power X) Hydroelectric power Y) Photovoltaics [photo-vawl-TAY-ix] Z) Tidal power | W) Nuclear power | Storage, Delivery and End Use › Electricity Grid and Transmission | Direct |
+
+## 91. Concentrating solar power
+
+- **Focus sentence:** Curved mirrors, such as parabolic troughs, focus sunlight to heat a fluid, and that heat can be stored or used to boil water into steam for a turbine.
+- **Lesson:** [Solar thermal power plants](https://www.eia.gov/energyexplained/solar/solar-thermal-power-plants.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
+- **Where to look:** The paragraphs at the top, then "Linear concentrating systems" and "Parabolic troughs". "Solar power towers" covers molten salt.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R02-TU04 | Toss-up | Concentrated solar power stores the sun's radiation in what form of energy? W) Thermal X) Chemical Y) Kinetic Z) Acoustic | W) Thermal | Energy Sources and Power Generation › Renewable Energy | Direct |
+| S11-R07-B11 | Bonus | Mirrors are molded into what shape to capture and concentrate solar energy in trough-type solar thermal installations? | Parabola (accept: parabolic) | Energy Sources and Power Generation › Renewable Energy | Direct |
+| S13-R11-B04 | Bonus | Scientists at the National Renewable Energy Laboratory are trying to prevent corrosion in the next generation of instruments concentrating solar power, which require the use of high temperature fluids like molten salts. Which of the following is the purpose of these high temperature fluids? W) Heat thermoelectric materials X) Cool down the solar cells Y) Boil water to steam Z) Heat residential buildings | Y) Boil water to steam | Energy Sources and Power Generation › Renewable Energy | Direct |
+
+## 92. Solar cells are made of silicon
+
+- **Focus sentence:** Most solar cells are made of silicon, a semiconductor and one of the most common elements on Earth.
+- **Lesson:** [Solar Photovoltaic Cell Basics](https://www.energy.gov/cmei/systems/solar-photovoltaic-cell-basics), U.S. Department of Energy. Level: general readers. Type: short web page.
+- **Where to look:** "Silicon". "Thin-Film Photovoltaics" covers other materials, including perovskites.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R03-TU11 | Toss-up | Commercially available photovoltaic [photo-vawl-TAY-ik] cells are primarily made of what element? W) Germanium [jer-MAYN-ee-um] X) Arsenic Y) Carbon Z) Silicon | Z) Silicon | Energy Sources and Power Generation › Renewable Energy | Direct |
+| S14-R07-TU04 | Toss-up | Researchers at the National Renewable Energy Lab are developing solar cells composed of a single element often obtained from sand. Of what element are these solar cells composed? | Silicon (accept: Si) | Energy Sources and Power Generation › Renewable Energy | Sand is mostly silicon dioxide. |
+| S16-R07-TU03 | Toss-up | Scientists at Argonne National Lab are developing solar cells made from perovskite [purr-OFF-skite] materials. Currently, most commercial solar cells are made from what material? W) Gallium [GAL-ee-um] arsenide X) Silicon Y) Cadmium telluride Z) Calcium titanate [TIE-ten-ate] | X) Silicon | Energy Sources and Power Generation › Renewable Energy | Direct |
+
+## 93. Baseload and intermittent power
+
+- **Focus sentence:** Baseload power plants, such as nuclear plants, run almost all the time to meet the lowest level of demand, while wind and solar power are intermittent because they depend on the weather.
+- **Lesson:** [Electricity generation, capacity, and sales in the United States](https://www.eia.gov/energyexplained/electricity/electricity-in-the-us-generation-capacity-and-sales.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
+- **Where to look:** "Electricity generation capacity": read the paragraphs on base-load generators and on intermittent renewable generators.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R04-TU06 | Toss-up | What role is fission-based nuclear power used for in the energy production and distribution grid? W) Baseload X) Peak Y) Arbitrage Z) Peak shaving | W) Baseload | Storage, Delivery and End Use › Electricity Grid and Transmission | Direct |
+| S11-R12-TU07 | Toss-up | Which of the following types of electricity generation would be WORST for providing baseload power? W) Wind X) Hydroelectric Y) Biomass Z) Coal | W) Wind | Storage, Delivery and End Use › Electricity Grid and Transmission | Direct |
+| S13-R10-TU18 | Toss-up | Nuclear power plants in the United States typically either generate power at their full rated capacity, or not at all, even though they have the capability to vary power output. Researchers at Argonne National Lab recently conducted a study that demonstrated the benefits of varying power output to help grid operators rebalance supply and demand in response to unexpected power events. Which of the following alternative energy sources, if attached to the grid, would be most likely to result in unplanned surpluses or shortfalls? W) Biofuel X) Geothermal Y) Wind Z) Biomass | Y) Wind | Storage, Delivery and End Use › Electricity Grid and Transmission | Direct |
+
+## 94. Dry cells and rechargeable batteries
+
+- **Focus sentence:** Zinc-carbon (Leclanché) and alkaline dry cells are primary batteries, which cannot normally be recharged, with a zinc anode and manganese oxide at the cathode, while nickel-cadmium, nickel-metal hydride and lithium-ion batteries are secondary, or rechargeable.
+- **Lesson:** [17.5 Batteries and Fuel Cells](https://openstax.org/books/chemistry-2e/pages/17-5-batteries-and-fuel-cells), OpenStax Chemistry 2e. Level: first-year college, some equations. Type: textbook section.
+- **Where to look:** Look at Figures 17.9 and 17.10 and find zinc (Zn) and manganese dioxide (MnO₂). Then read the first nickel-cadmium paragraph under "Rechargeable (Secondary) Batteries". You can skip the equations.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R10-B10 | Bonus | What are the chemical compounds used as the anode [ANN-ode] and cathode [CATH-ode], respectively, of a standard alkaline AA battery? | Anode: zinc; cathode: manganese oxide (accept: zinc and manganese oxide, in that order) | Storage, Delivery and End Use › Energy Storage | Figure 17.10 shows zinc and manganese dioxide (MnO₂), which is a manganese oxide. |
+| S12-R09-B17 | Bonus | In a Leclanche [lah-KLAN-shay] zinc-carbon battery, an oxide of what transition metal reacts at the positive electrode? | Manganese | Storage, Delivery and End Use › Energy Storage | A Leclanché cell is a zinc-carbon dry cell. |
+| S12-R16-B12 | Bonus | Identify all of the following three terms that apply to a Leclanche [lah- KLAN-shay] zinc-carbon battery: 1) Secondary cell; 2) Dry cell; 3) Rechargeable. | 2 | Storage, Delivery and End Use › Energy Storage | A cell that cannot be recharged is a primary cell, not a secondary cell. |
+| S12-R09-B12 | Bonus | Identify all of the following three types of batteries that are rechargeable: 1) Alkaline; 2) Nickel-cadmium; 3) Nickel-hydride. | 2 and 3 | Storage, Delivery and End Use › Energy Storage | The lesson covers nickel-cadmium but not nickel-metal hydride. |
+
+## 95. Lithium-ion batteries in cars and electronics
+
+- **Focus sentence:** Most electric cars, phones and laptops use lithium-ion batteries, which use the lightweight metal lithium, because they store a lot of energy for their weight.
+- **Lesson:** [Batteries for Electric Vehicles](https://afdc.energy.gov/vehicles/electric-batteries), U.S. Department of Energy. Level: general readers. Type: short web page.
+- **Where to look:** "Lithium-Ion Batteries".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R02-B01 | Bonus | Most of today's plug-in hybrid and all-electric vehicles incorporate a common battery. This battery is also onboard the Boeing 787 Dreamliner. What type is this battery? W) Lithium-ion X) Lead-acid Y) Nickel-metal hydride Z) Nickel cadmium | W) Lithium-ion | Storage, Delivery and End Use › Energy Storage | Direct |
+| S13-R09-B03 | Bonus | Scientists at Idaho National Lab are developing new methods to quickly charge electric vehicles. What type of battery, the most common used in modern electric vehicles, is being charged? | Lithium-ion (accept: Li-ion, LIB) | Storage, Delivery and End Use › Energy Storage | Direct |
+| S16-R01-B10 | Bonus | Pacific Northwest National Lab scientists are utilizing magnetic nanoparticles to extract a metal from brine water. What is this valuable, lightweight metal, known for its use in modern battery technology? | Lithium | Storage, Delivery and End Use › Energy Storage | The question asks for the lightweight metal in the battery, lithium. |
+
+## 96. What lithium-ion batteries are made of
+
+- **Focus sentence:** Rechargeable lithium-ion batteries usually have a graphite (carbon) anode, and many have cobalt in the cathode, which scientists want to replace because cobalt is expensive.
+- **Lesson:** [Exploring next-generation battery technologies: Q&A with Eungje Lee](https://www.anl.gov/access/article/exploring-nextgeneration-battery-technologies-qa-with-eungje-lee), Argonne National Laboratory. Level: high school and up. Type: interview.
+- **Where to look:** In the first answer, find "graphite anodes" and the sentence on the cost of key materials. Then, in the answer about sodium-ion batteries, find "expensive cobalt and nickel".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R10-TU07 | Toss-up | Researchers at the Pacific Northwest National Laboratory are working to make longer-lasting lithium batteries by using silicon as an electrode. The electrodes of lithium-ion batteries are typically made of what material? | Graphite (accept: carbon) | Storage, Delivery and End Use › Energy Storage | The question means the anode; the cathode uses other materials. |
+| S15-R08-TU14 | Toss-up | Scientists at Argonne National Lab are developing lithium-ion battery cathodes that contain manganese instead of what element found in vitamin B12? | Cobalt | Storage, Delivery and End Use › Energy Storage | Vitamin B12 contains cobalt. |
+| S15-R06-B06 | Bonus | Scientists at Argonne National Lab are developing lithium-ion batteries that do not contain cobalt. Identify all of the following three features that are advantages of these batteries: 1) Higher energy density; 2) Cheaper raw materials; 3) They are primary cells. | 2 | Storage, Delivery and End Use › Energy Storage | Cobalt-free does not mean more energy, and a primary cell is one that cannot be recharged. |
+
+## 97. Machine learning and neural networks
+
+- **Focus sentence:** In supervised machine learning a computer learns from examples that people have labeled, and deep learning is machine learning that uses a neural network, many connected units in layers.
+- **Lesson:** [Machine learning, explained](https://mitsloan.mit.edu/ideas-made-to-matter/machine-learning-explained), MIT Sloan. Level: high school and up. Type: web article.
+- **Where to look:** The paragraph that starts "Supervised machine learning", with the pictures of dogs. Then read "Neural networks" and "Deep learning".
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S15-R10-TU07 | Toss-up | Scientists supported by the Department of Energy are using supervised learning to classify genetic data. “Supervised learning,” in this case, means which of the following? W) A researcher must classify the training data, which the model then learns X) A researcher must watch the model as it is classifying the data Y) There is no distinction between training and hold-out data Z) The hold-out data is gathered under supervision | W) A researcher must classify the training data, which the model then learns | Energy Data, Policy and Research › DOE National Laboratory Research | Direct |
+| S14-R15-B05 | Bonus | Lawrence Berkeley National Lab is utilizing deep learning techniques to analyze health records. Deep learning is a type of which of the following? W) Machine learning technique X) Study technique Y) Statistical significance test Z) An algorithm for p-hacking | W) Machine learning technique | Energy Data, Policy and Research › DOE National Laboratory Research | Direct |
+| S16-R05-B06 | Bonus | Scientists at Oak Ridge National Lab are developing new methods to train statistical learning systems that are based on a collection of connected units that transmit signals to one another. What is the general term for this system? | Neural network (accept: artificial neural networks) | Energy Data, Policy and Research › DOE National Laboratory Research | Direct |
+
 ## How the app uses this
 
 - The card appears only for a question that is over and was the player's own miss: an incorrect answer, or a no buzz with no human teammate. The server decides this (`missed` and `studyAfter` in `artifacts/api-server/src/game/attempts.ts`).
@@ -1199,7 +1442,6 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R02-B13 | Wave speed equals frequency times wavelength | Which of the following is most closely related to the frequency of a wave? W) Amplitude X) Wavelength Y) Crest Z) Trough | X) Wavelength | Only asks what frequency is related to; no calculation or equation is tested. |
 | S16-R08-TU06 | Ohm's law: voltage, current and resistance | Which of the following best describes the difference between resistance and resistivity? W) They are synonymous X) Resistivity is intrinsic, while resistance is extrinsic Y) Resistivity is used for fluids, and resistance is used for solids Z) Superconductors have zero resistance but nonzero resistivity | X) Resistivity is intrinsic, while resistance is extrinsic | Tests resistance against resistivity. |
 | S14-R10-B12 | Nuclear fission splits atoms and nuclear fusion joins them | Researchers at Oak Ridge National Lab are developing methods to prevent damage to tokamaks [TOH-kah-maks] during operation. For what application are tokamaks designed? W) Containment of antimatter X) Generation of high-pressure environments Y) Creation of high-intensity ion beams Z) Sustained nuclear fusion | Z) Sustained nuclear fusion | Tests what a tokamak is; the lesson does not mention it. |
-| S11-R03-TU11 | Photovoltaic cells turn light directly into electricity | Commercially available photovoltaic [photo-vawl-TAY-ik] cells are primarily made of what element? W) Germanium [jer-MAYN-ee-um] X) Arsenic Y) Carbon Z) Silicon | Z) Silicon | Tests the material, silicon, which the lesson does not name. |
 | S11-R15-B02 | Hydrogen fuel cells make electricity and water | Which of the following CANNOT be readily used as a source of energy in a fuel cell? W) Methane X) Oxygen Y) Methanol Z) Hydrogen | X) Oxygen | Covers several fuels, not only hydrogen. |
 | S16-R02-TU05 | Nuclear fission splits atoms and nuclear fusion joins them | Which of the following nuclear reactions is the dominant source of energy in the Sun? W) Fission X) Fusion Y) Alpha decay Z) Beta decay | X) Fusion | Good match, but its subject is Earth and Space Science, outside this first draft. |
 | S12-R01-TU08 | Nuclear fission splits atoms and nuclear fusion joins them | What process occurs within the core of the Sun to produce heavy elements and energy from light elements? | Fusion | Good match, but its subject is Earth and Space Science, outside this first draft. |
@@ -1265,3 +1507,23 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R08-B11 | The strong force holds quarks and nuclei together | At the Fermilab Tevatron [TEHV-ah-trawn], one of the most common types of collisions resulting in the creation of top quarks resulted in the creation of a top-quark-anti-top-quark pair. What fundamental force mediates the creation of this quark-anti-quark pair? | Strong (accept: strong nuclear) | About making a pair of top quarks, which the lesson does not teach. |
 | S13-R15-B07 | Neutrinos: tiny, neutral and hard to stop | The ICARUS [IH-kah-rus] detector is moving to Fermilab from its previous home in CERN. The detector is filled with 760 tonnes of liquid argon to detect what class of particles? | Neutrinos (accept: sterile neutrinos) | Asks what the ICARUS detector looks for, which is a fact about the detector. |
 | S14-R17-TU12 | X-rays show where atoms are in crystals and proteins | Scientists at Lawrence Berkeley National Lab have made inorganic crystals of germanium sulfide that are arranged in a helical stack of thin sheets. How did they determine the structure of these crystals? W) By shooting a beam of neutrons at the crystals X) By accelerating charged particles and beaming the emitted radiation toward the crystals Y) By using an electron microscope with ultra-relativistic electron beams Z) By using a tiny probe to visualize the surface of the crystals | X) By accelerating charged particles and beaming the emitted radiation toward the crystals | About how the X-rays are made, not what they show. |
+| S13-R17-B01 | Inside a nuclear reactor | Scientists at Oak Ridge National Lab have designed a fuel rod cladding alloy made of iron, chromium, and aluminum to replace current zirconium alloys. Which of the following is the best description of the functionality of the fuel rod cladding? W) Maximal absorption of neutrons X) Minimal absorption of neutrons Y) Low thermal conductivity Z) Low melting temperature | X) Minimal absorption of neutrons | Tests why the metal tube around the fuel should absorb few neutrons, which the lesson does not cover. |
+| S12-R01-TU12 | Potential energy: stored energy | Which of the following energy transformations occurs in your muscles when you jump into the air? W) Thermal to kinetic X) Chemical to kinetic Y) Kinetic to chemical Z) Thermal to potential | X) Chemical to kinetic | Tests chemical energy in muscles, not stored energy of position. |
+| S11-R04-TU16 | Potential energy: stored energy | Which of the following is not a form of energy? W) Petroleum X) Nuclear Y) Chemical Z) Thermal | W) Petroleum | Asks which item in a list is not a form of energy. |
+| S12-R10-TU18 | What burning a fuel makes | At the Environmental Molecular Sciences Laboratory, part of the Pacific Northwest National Laboratory, scientists are examining the formation of soot using jet fuel. How is soot formed? W) Complete combustion of hydrocarbon fuels X) Partial combustion of hydrocarbon fuels Y) Wildfires Z) Release of methane by livestock | X) Partial combustion of hydrocarbon fuels | Tests incomplete burning, which makes soot; the lesson covers complete burning only. |
+| S12-R13-TU05 | What burning a fuel makes | Rice paddies are flooded fields. Due to microscopic organisms in this swampy environment, rice paddies contribute nearly 20% of all global emissions of what greenhouse gas? | Methane (accept: CH₄) | The methane comes from living things in flooded fields, not from burning. |
+| S11-R12-B07 | Carbon capture and sequestration | One benefit to storing carbon dioxide in a deep coal seam is the potential capture of what valuable resource, produced when the carbon dioxide displaces it? W) Methanol X) Propane Y) Octane Z) Methane | Z) Methane | Tests that carbon dioxide pushes methane out of coal; the lesson does not cover it. |
+| S12-R02-B04 | Carbon capture and sequestration | Researchers at Lawrence Berkeley National Lab are examining organic carbon in soil as a potential source of greenhouse gases. Which of the following best describes their finding? W) Soil carbon cannot be converted to carbon dioxide X) Organisms release more carbon dioxide in cold soil than in warm soil Y) Organisms release more carbon dioxide in warm soil than in cold soil Z) Soil is a relatively static carbon sink | Y) Organisms release more carbon dioxide in warm soil than in cold soil | Tests how warm soil changes carbon release. |
+| S15-R04-TU15 | Carbon capture and sequestration | Brookhaven National Lab researchers are working on a reactor that can reduce a notable greenhouse gas into compounds such as formic acid, ethanol, and acetic acid. Which greenhouse gas are they attempting to reduce? | Carbon dioxide (accept: CO₂) | Turns carbon dioxide into other chemicals and does not store it. |
+| S12-R06-TU10 | Natural gas is mostly methane | Steam reforming is a process used to produce hydrogen gas. What molecule is used as a fuel for steam reforming? | Methane | Tests how hydrogen is made; only two questions fit that idea. |
+| S12-R08-TU11 | Hydraulic fracturing and shale | Analysts at Los Alamos National Laboratory have shown how to minimize environmental impacts by refracturing shale gas wells. Which of the following is not an environmental benefit of refracturing? W) Fewer wells need to be drilled X) Natural gas is more efficiently removed from each well Y) Carbon dioxide is deposited in a form of carbon sequestration Z) Natural gas does not release harmful byproducts | Z) Natural gas does not release harmful byproducts | Asks for a false statement about refracturing, which the lesson does not cover. |
+| S11-R10-B08 | How coal forms and its types | Which product of coal gasification can be used for power production? W) Hydrogen sulfide X) Oxygen Y) Carbon dioxide Z) Hydrogen | Z) Hydrogen | Tests coal gasification, which the lesson does not cover. |
+| S11-R05-TU08 | Ethanol fuel | Which of the following crops is NOT used widely in the western hemisphere as a biofuel feedstock? W) Sugarcane X) Corn Y) Wheat Z) Soybeans | Y) Wheat | Covers all biofuel crops, including soybeans for biodiesel. |
+| S12-R10-B07 | Ethanol fuel | Bioethanol is often treated with molecular [moh-LEK-yoo-lur] sieves [sivs] or zeolites before it is mixed with gasoline to make E10. What substance is being removed from the ethanol during this treatment? | Water (accept: H₂O) | Tests drying the ethanol, which the lesson does not cover. |
+| S12-R10-B18 | Inside a nuclear reactor | When uranium is inside a nuclear fuel rod, it is a compound in the form of black pellets. What is its chemical formula? | UO₂ | Asks for a chemical formula, UO₂, which the lesson does not give. |
+| S11-R01-B14 | Concentrating solar power | Which of the following is not a potential environmental concern related to concentrating solar plants? W) Generation of high temperatures X) Wildlife strikes with turbines Y) Use of large land areas Z) Use of water for cooling | X) Wildlife strikes with turbines | Tests environmental effects, and the answer is about wind turbines. |
+| S12-R07-TU04 | Solar cells are made of silicon | Scientists at the National Renewable Energy Laboratory will test small, energy dense inverters for the Little Box Challenge. These devices convert direct current power produced by solar panels to what type of current that can be used in homes and business? | Alternating current (accept: AC) | Tests what an inverter does. |
+| S12-R09-TU12 | Lithium-ion batteries in cars and electronics | Scientists at Oak Ridge National Lab are developing the next generation of lithium ion batteries. Identify all of the following three statements that are TRUE of these batteries: 1) They are rechargeable; 2) They use intercalation reactions; 3) The lithium ions are the charge carriers. | All (accept: 1, 2, and 3) | One statement is about intercalation, which the lesson does not cover. |
+| S12-R04-B12 | What lithium-ion batteries are made of | Researchers at Lawrence Berkeley National Lab have been studying dendrite formation, a process that limits rechargeable battery life, in next-generation lithium manganese nickel oxide cathodes. These dendrites are primarily composed of what element? | Lithium | Tests dendrites, which the lesson does not cover. |
+| S12-R17-TU11 | What lithium-ion batteries are made of | DOE scientists are studying nanowires as a potential high-surface area conductor in lithium-ion batteries. The high surface area makes these materials most suitable for what part of the battery? W) Cathode X) Cladding Y) Salt bridge Z) Electrolyte | W) Cathode | Tests surface area, and the bank notes that nanowires are also used for the anode. |
+| S14-R02-TU16 | Machine learning and neural networks | Scientists at Lawrence Berkeley National Lab are using deep learning systems with transfer learning, where a network trained for one purpose is adapted for use in a similar purpose. Suppose we train a network to recognize the handwritten letter S. This network can be most easily transferred to recognize what handwritten number? | 5 | Tests transfer learning, which the lesson does not cover. |

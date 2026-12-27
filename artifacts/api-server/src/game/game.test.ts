@@ -1301,7 +1301,7 @@ const bonusAlone = (q: Question, right: boolean) => {
 
 test("every mapped question is a scored middle school Physics or Energy question with one concept and a lesson", () => {
   const ids = mapped.flatMap((c) => c.ids);
-  assert.deepEqual([mapped.length, ids.length, new Set(ids).size], [79, 355, 355]);
+  assert.deepEqual([mapped.length, ids.length, new Set(ids).size], [97, 415, 415]);
   for (const id of ids) {
     const q = byId.get(id)!, card = studyCard(id)!;
     assert.ok(q && !q.skipScoring && ["Physics", "Energy"].includes(q.subject), id);
@@ -1360,6 +1360,12 @@ test("the order counts when a question asks for one, and only then", () => {
     assert.equal(evaluate(q, q.answer), "correct", q.id);
     assert.equal(evaluate(q, swapped(q)), inOrder ? "incorrect" : "correct", q.id);
   }
+});
+
+test("Energy questions show their own card, and the ones the reviews took out show none", () => {
+  for (const [id, concept] of [["S11-R12-TU10", "fracking-and-shale"], ["S15-R10-TU07", "machine-learning"], ["S11-R03-TU11", "silicon-solar-cells"], ["S11-R10-TU10", "fission-and-fusion"], ["S11-R08-B09", "capacitors"]])
+    assert.equal(studyCard(id!)?.id, concept, id);
+  for (const id of ["S11-R14-B10", "S13-R16-TU01", "S11-R03-TU18", "S12-R13-TU14"]) assert.equal(studyCard(id), null, id);
 });
 
 test("each concept has one sentence, a lesson of its own list, and at least 2 questions", () => {
