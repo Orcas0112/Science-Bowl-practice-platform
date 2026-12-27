@@ -231,7 +231,8 @@ function judged(q: Question, answer: string, spoken: boolean): Verdict {
   // The printed official answer to a corrected question: its words, with or without its letter.
   if (disputed) {
     const printed = acceptedAnswers(q.answer), words = printed.letter ? g.replace(new RegExp(`^\\(?${printed.letter}(?:\\)\\s*|\\s+)`), "") : g;
-    if (printed.all.includes(g) || printed.all.includes(words)) return "review";
+    // "Carbon dioxide" is right when both keys say it and only the printed letter is wrong. "W) Carbon dioxide" still goes to a judge.
+    if (!key.all.includes(g) && (printed.all.includes(g) || printed.all.includes(words))) return "review";
   }
 
   const math = hasMathNotation(q.subject, q.format === "mc" ? [...key.raw, ...Object.values(parseChoices(q.speech, (s) => s))] : key.raw);

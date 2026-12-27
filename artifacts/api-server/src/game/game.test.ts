@@ -1924,7 +1924,7 @@ test("small raised or lowered digits are never read as ordinary digits", () => {
   for (const q of questions.filter((q) => !q.skipScoring)) {
     const key = acceptedAnswers(q.validatedAnswer ?? q.answer);
     for (const k of key.raw) {
-      if (!q.validatedAnswer) assert.equal(evaluate(q, k), "correct", `${q.id}: ${k}`);
+      assert.equal(evaluate(q, k), "correct", `${q.id}: ${k}`);
       if (!/^\d*\d{2}$/.test(k)) continue;
       numbers++;
       for (const signs of [RAISED, LOWERED]) for (const spoken of [false, true])
@@ -1984,4 +1984,19 @@ test("an answer the official key says not to accept is wrong", () => {
   assert.deepEqual([keys, answers], [65, 75]);
   // a microphone can hear "fluoride" for "fluorine"
   assert.equal(evaluate(byId.get("S14-R04-B04")!, "fluoride", true), "review");
+});
+
+test("the words of a corrected answer count, and a wrong number of items does not", () => {
+  gives([
+    ["S16-R02-B17", "X", "correct"], ["S16-R02-B17", "Carbon dioxide", "correct"], ["S16-R02-B17", "X) Carbon dioxide", "correct"], ["S16-R02-B17", "W) Carbon dioxide", "review"], ["S16-R02-B17", "W", "incorrect"], ["S16-R02-B17", "Carbon monoxide", "incorrect"],
+    ["S11-R03-TU22", "All", "correct"], ["S11-R03-TU22", "All three", "correct"], ["S11-R03-TU22", "All of the above", "correct"], ["S11-R03-TU22", "all of them", "correct"], ["S11-R03-TU22", "all three planets", "correct"], ["S11-R03-TU22", "all of the above ones", "correct"],
+  ]);
+  for (const q of questions.filter((q) => !q.skipScoring && q.format === "short" && /1\).*2\)/s.test(q.speech) && !orderMatters(q.speech)))
+    for (const given of ["all one", "All one planet", "all of the one", "all two of the four", "all 1", "all six"]) assert.notEqual(evaluate(q, given), "correct", `${q.id}: ${given}`);
+  // every corrected question: its new words are right, and the letter printed by mistake is never right
+  for (const q of questions.filter((q) => q.validatedAnswer && !q.skipScoring)) {
+    const now = acceptedAnswers(q.validatedAnswer!), before = acceptedAnswers(q.answer);
+    assert.equal(evaluate(q, now.raw[0]!), "correct", q.id);
+    if (before.letter && before.letter !== now.letter) assert.notEqual(evaluate(q, before.letter), "correct", q.id);
+  }
 });
