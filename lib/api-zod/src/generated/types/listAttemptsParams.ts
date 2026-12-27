@@ -7,6 +7,7 @@
  */
 import type { ListAttemptsKind } from './listAttemptsKind';
 import type { ListAttemptsResult } from './listAttemptsResult';
+import type { ListAttemptsTag } from './listAttemptsTag';
 
 export type ListAttemptsParams = {
   playerId: string;
@@ -17,5 +18,6 @@ export type ListAttemptsParams = {
   kind?: ListAttemptsKind;
   day?: string;
   result?: ListAttemptsResult;
+  tag?: ListAttemptsTag;
   page?: number;
 };

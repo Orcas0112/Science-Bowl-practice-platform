@@ -1,11 +1,13 @@
 import { ACHIEVEMENTS, derive, localDay, type Context } from "./achievements";
-import { answered, attempts, recovered, RESULTS, toReview, topicProgress } from "./attempts";
+import { answered, attempts, firstChances, recovered, RESULTS, subjectProgress, toReview, topicProgress } from "./attempts";
 import { artFor } from "./art";
+import { tally, unopposed } from "./engine";
 import { cardOf, plateOf } from "./elements";
 import { rewardOf } from "./rewards";
 import type { GameEvent, MatchState } from "./types";
 
-export const summary = (s: MatchState) => ({
+export const summary = (s: MatchState, online = false) => ({
+  online, versus: !unopposed(s), tally: tally(s),
   id: s.id, date: localDay(s.createdAt), mode: s.config.mode, scoreA: s.scores.A, scoreB: s.scores.B,
   finished: s.phase === "finished",
   result: s.phase !== "finished" ? "In progress" : !s.seats.some((x) => x.team === "B") ? "Practice" : s.winner === "A" ? "Win" : s.winner === "B" ? "Loss" : "Tie",
@@ -14,7 +16,11 @@ export const summary = (s: MatchState) => ({
 const accuracy = (name: string, e: GameEvent[]) => ({ name, attempts: e.length, correct: e.filter((x) => x.correct).length });
 function grouped(events: GameEvent[], key: (e: GameEvent) => string) {
   const m = new Map<string, GameEvent[]>();
-  for (const e of events) m.set(key(e), [...(m.get(key(e)) ?? []), e]);
+  for (const e of events) {
+    const k = key(e), group = m.get(k);
+    if (group) group.push(e);
+    else m.set(k, [e]);
+  }
   return [...m].map(([name, list]) => accuracy(name, list));
 }
 
@@ -35,18 +41,22 @@ export function momentsFor(s: MatchState) {
   return out;
 }
 
-export function stats(all: MatchState[]) {
+/** `online`: the matches played in a room, which are resumed there and not in the arena. */
+export function stats(all: MatchState[], online = new Set<string>()) {
   const list = attempts(all);
   const events = list.filter(answered).map((a) => a.event);
   const timed = events.filter((e) => e.msAfterRead !== null);
   const subtopics = grouped(events, (e) => e.subtopic);
+  const played = new Set(list.map((a) => a.matchId)), newest = all.at(-1);
+  const firsts = firstChances(list);
   const contested = all.filter((s) => s.phase === "finished" && s.seats.some((x) => x.team === "B"));
   return {
     attempts: events.length, correct: events.filter((e) => e.correct).length,
     mastered: new Set(events.filter((e) => e.correct).map((e) => e.qid)).size,
     missedCount: toReview(list).length,
     noBuzz: list.filter(RESULTS.nobuzz).length,
-    firstTry: { name: "First try", attempts: list.filter(RESULTS.first).length, correct: list.filter(RESULTS.firstright).length },
+    firstTry: { name: "First try", attempts: firsts.tried, correct: firsts.right },
+    firstChances: firsts, subjects: subjectProgress(list),
     recovered: recovered(list).length,
     topics: topicProgress(list), byTopic: grouped(events, (e) => e.topic),
     tossup: accuracy("Toss-ups", events.filter((e) => e.kind === "tossup")),
@@ -58,7 +68,9 @@ export function stats(all: MatchState[]) {
     // Needs at least five attempts before a subtopic is called weak.
     weakSubtopics: subtopics.filter((x) => x.attempts >= 5 && x.correct / x.attempts < 0.6).sort((a, b) => a.correct / a.attempts - b.correct / b.attempts).slice(0, 5),
     wins: contested.filter((s) => s.winner === "A").length, losses: contested.filter((s) => s.winner === "B").length,
-    recentMatches: [...all].reverse().filter((s) => s.events.length).slice(0, 15).map(summary),
+    recentMatches: [...all].reverse().filter((s) => played.has(s.id)).slice(0, 15).map((s) => summary(s, online.has(s.id))),
+    // The newest session, if it was left before its first question was over.
+    unfinished: newest && newest.phase !== "finished" && !played.has(newest.id) ? summary(newest, online.has(newest.id)) : null,
     moments: [...all].reverse().flatMap((s) => s.moments).slice(0, 20),
   };
 }

@@ -22,6 +22,7 @@ import { playClip, stopSpeech, unlockAudio, withVoice } from "@/lib/speech";
 import { playBuzzer } from "@/lib/buzzers";
 import { Unlocks } from "@/components/rewards";
 import { MatchReview, QuestionReplay } from "@/components/question-review";
+import { resultTitle } from "@/lib/result";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { apiErrorMessage } from "@/pages/multiplayer";
@@ -969,7 +970,7 @@ function ResultCard({ room, act }: { room: Room; act: Act }) {
   return (
     <section className={cn("border bg-card border-l-4", r?.correct ? "border-l-team-a" : "border-l-destructive")} data-testid="panel-result">
       <div className="p-4 grid gap-2">
-        <div className="font-display text-xl font-semibold">{r?.message ?? "Question complete"}</div>
+        <div className="font-display text-xl font-semibold">{r ? resultTitle(r) : "Question complete"}</div>
         {r?.answerGiven && <div className="text-sm"><span className="label-caps mr-2">{r.seat && r.seat === room.you.seat ? "My answer" : "Given"}</span>{r.answerGiven}</div>}
         {r?.correctAnswer && <div className="text-sm"><span className="label-caps mr-2">Answer</span><span className="font-semibold">{r.correctAnswer}</span></div>}
         {r?.explanation && <p className="text-sm text-muted-foreground leading-relaxed">{r.explanation}</p>}

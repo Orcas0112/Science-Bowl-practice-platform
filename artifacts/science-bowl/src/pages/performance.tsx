@@ -9,17 +9,18 @@ import {
   useGetBankSummary,
   useGetPlayerStats,
   useListAttempts,
-  type Accuracy,
   type ListAttemptsParams,
   type ListAttemptsResult,
+  type SubjectProgress,
   type TopicProgress,
 } from "@workspace/api-client-react";
 import { PageHeader } from "@/components/shell";
 import { Btn, Empty, ErrorRow, Meter, NativeSelect, Panel, pct } from "@/components/kit";
-import { AttemptList, MatchReview } from "@/components/question-review";
+import { AttemptList, MatchReview, TAGS } from "@/components/question-review";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePlayer } from "@/lib/player";
 import { usePractice } from "@/lib/practice";
+import { outOf } from "@/lib/result";
 import { MODE_LABEL } from "@/lib/match-config";
 import { cn } from "@/lib/utils";
 
@@ -35,27 +36,54 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? o
 type Filter = Omit<ListAttemptsParams, "playerId">;
 type Open = (f: Filter) => void;
 
-function AccTable({ rows, empty, onOpen }: { rows: Accuracy[]; empty: string; onOpen: (name: string) => void }) {
-  if (!rows.length) return <Empty title={empty} />;
+const STATUS = { weak: "Weak", fine: "Fine", unknown: "Not enough data" } as const;
+
+/** First chances in one subject or topic. Each number opens exactly the questions it counts. */
+function Chances({ name, p, where, onOpen }: { name: string; p: Omit<SubjectProgress, "subject">; where: Filter; onOpen: Open }) {
+  const count = (n: number, label: string, result: ListAttemptsResult) =>
+    n > 0 ? (
+      <button type="button" className="underline underline-offset-4 py-1 hover:text-foreground" data-testid={`count-${result}-${name}`} onClick={() => onOpen({ ...where, result })}>{n} {label}</button>
+    ) : (
+      <span className="py-1">0 {label}</span>
+    );
   return (
-    <ul>
-      {rows.map((r) => (
-        <li key={r.name} className="border-b last:border-b-0">
-          <button type="button" onClick={() => onOpen(r.name)} className="w-full flex items-center gap-3 px-4 py-2 text-sm text-left hover:bg-muted">
-            <span className="flex-1 min-w-0 truncate">{r.name}</span>
-            <span className="w-[24%]"><Meter value={r.attempts ? r.correct / r.attempts : 0} /></span>
-            <span className="font-mono text-xs w-12 text-right">{pct(r.correct, r.attempts)}</span>
-            <span className="font-mono text-[11px] text-muted-foreground w-14 text-right">{r.correct}/{r.attempts}</span>
-          </button>
-        </li>
+    <li className="border-b last:border-b-0 px-4 py-2.5 text-sm" data-testid={`chances-${name}`}>
+      <div className="flex items-baseline gap-3">
+        <span className="flex-1 min-w-0 font-medium">{name}</span>
+        <span className={cn("text-xs shrink-0", p.status === "weak" ? "text-destructive font-medium" : "text-muted-foreground")}>{STATUS[p.status]}</span>
+      </div>
+      <div className="flex items-center gap-3 mt-1">
+        <span className="flex-1"><Meter value={p.tried ? p.right / p.tried : 0} /></span>
+        <button type="button" className="font-mono text-xs underline underline-offset-4 py-1" data-testid={`count-first-${name}`} aria-label={`${p.right} of ${p.tried} correct on the first chance`} onClick={() => onOpen({ ...where, result: "first" })}>{p.right}/{p.tried}</button>
+      </div>
+      <div className="flex flex-wrap gap-x-4 text-xs text-muted-foreground">
+        {count(p.right, "correct", "firstright")}
+        {count(p.wrong, "incorrect", "firstmissed")}
+        {count(p.noBuzz, "no buzz", "firstnobuzz")}
+      </div>
+    </li>
+  );
+}
+
+function ByTopic({ topics, onOpen }: { topics: TopicProgress[]; onOpen: Open }) {
+  const groups = new Map<string, TopicProgress[]>();
+  for (const t of topics) if (t.tried) groups.set(t.subject, [...(groups.get(t.subject) ?? []), t]);
+  if (!groups.size) return <Empty title="No topic data." />;
+  return (
+    <>
+      {[...groups].map(([subject, list]) => (
+        <section key={subject} aria-label={subject}>
+          <h3 className="px-4 py-2 text-sm font-semibold bg-muted border-b">{subject}</h3>
+          <ul className="border-b">{list.map((t) => <Chances key={t.topic} name={t.topic} p={t} where={{ subject, topic: t.topic }} onOpen={onOpen} />)}</ul>
+        </section>
       ))}
-    </ul>
+    </>
   );
 }
 
 function Stat({ label, value, sub, onOpen }: { label: string; value: string; sub: string; onOpen: () => void }) {
   return (
-    <button type="button" onClick={onOpen} className="p-4 border-r border-b text-left hover:bg-muted" data-testid={`stat-${label.toLowerCase().replace(/\W+/g, "-")}`}>
+    <button type="button" onClick={onOpen} className="p-4 border-r border-b text-left flex flex-col justify-start hover:bg-muted" data-testid={`stat-${label.toLowerCase().replace(/\W+/g, "-")}`}>
       <span className="block text-sm text-muted-foreground">{label}</span>
       <span className="block font-display text-3xl font-semibold tabular-nums mt-1">{value}</span>
       <span className="block text-xs text-muted-foreground">{sub}</span>
@@ -67,21 +95,22 @@ function Stat({ label, value, sub, onOpen }: { label: string; value: string; sub
 
 function Advice({ t, onOpen }: { t: TopicProgress; onOpen: Open }) {
   const { similar, pending } = usePractice();
-  const misses = t.tried - t.right;
+  const misses = t.tried - t.right, answered = t.right + t.wrong;
   return (
     <li className="p-4 border-b last:border-b-0 grid gap-3" data-testid={`advice-${t.topic}`}>
       <div>
         <div className="text-sm text-muted-foreground">{t.subject}</div>
         <h3 className="font-display text-xl font-semibold">{t.topic}</h3>
         <p className="text-sm mt-1 max-w-[70ch]">
-          You tried {t.tried} different questions and got {t.right} right on the first try.
-          {t.early > 0 && ` On ${t.early} of your ${plural(misses, "miss", "misses")}, you buzzed before the question was finished.`}
-          {t.noBuzz > 0 && ` ${plural(t.noBuzz, "more question")} ran out with no buzz from your team.`}
-          {" "}Read {misses === 1 ? "that explanation" : `those ${misses} explanations`}, then try 5 new questions.
+          You had a first chance at {t.tried} different questions and got {t.right} right.
+          {answered > 0 && ` You answered ${answered} of them, ${t.wrong} incorrectly.`}
+          {t.early > 0 && ` On ${t.early} of those ${t.early === 1 ? "you" : "answers you"} buzzed before the question was finished.`}
+          {t.noBuzz > 0 && ` ${t.noBuzz} ended with no buzz.`}
+          {" "}Read {misses === 1 ? "the explanation" : `the ${misses} explanations`}, then try 5 new questions.
         </p>
       </div>
       <div className="flex flex-wrap gap-2">
-        <Btn data-testid="button-read-misses" onClick={() => onOpen({ topic: t.topic, result: "firstmissed" })}>Read my misses</Btn>
+        <Btn data-testid="button-read-misses" onClick={() => onOpen({ topic: t.topic, result: "firstnotright" })}>{t.noBuzz === 0 ? `Read the ${misses} incorrect` : t.wrong === 0 ? `Read the ${misses} with no buzz` : `Read the ${misses} incorrect or no buzz`}</Btn>
         <Btn variant="line" disabled={pending} data-testid="button-new-on-topic" onClick={() => void similar([t.topic])}>Try 5 new questions</Btn>
       </div>
     </li>
@@ -98,10 +127,10 @@ function StudyNext({ topics, onOpen }: { topics: TopicProgress[]; onOpen: Open }
       {weak.length > 0 ? (
         <ul>{weak.map((t) => <Advice key={t.topic} t={t} onOpen={onOpen} />)}</ul>
       ) : judged > 0 ? (
-        <Empty title="No weak topics so far.">You got at least 60% right on the first try in {judged === 1 ? "the one topic" : `all ${judged} topics`} with enough questions to judge.</Empty>
+        <Empty title="No weak topics so far.">You got at least 60% right on the first chance in {judged === 1 ? "the one topic" : `all ${judged} topics`} with enough questions to judge.</Empty>
       ) : (
         <Empty title="Not enough data yet.">
-          A topic needs 5 different questions before it is worth giving advice.
+          A topic needs a first chance at 5 different questions before it is worth giving advice.
           {closest && closest.tried > 0 && ` The closest is ${closest.topic}, with ${closest.tried} of 5.`}
         </Empty>
       )}
@@ -128,12 +157,15 @@ function StudyNext({ topics, onOpen }: { topics: TopicProgress[]; onOpen: Open }
 const RESULTS: { value: ListAttemptsResult; label: string }[] = [
   { value: "answered", label: "I answered" },
   { value: "correct", label: "Correct" },
-  { value: "missed", label: "Missed" },
+  { value: "missed", label: "Incorrect" },
   { value: "nobuzz", label: "No buzz" },
   { value: "toreview", label: "Still to review" },
-  { value: "first", label: "First tries" },
-  { value: "firstright", label: "Right on the first try" },
-  { value: "firstmissed", label: "Missed on the first try" },
+  { value: "first", label: "First chances" },
+  { value: "firstanswered", label: "First chance: answered" },
+  { value: "firstright", label: "First chance: correct" },
+  { value: "firstmissed", label: "First chance: incorrect" },
+  { value: "firstnobuzz", label: "First chance: no buzz" },
+  { value: "firstnotright", label: "First chance: incorrect or no buzz" },
   { value: "recovered", label: "Right after review" },
   { value: "interrupts", label: "Buzzed before the end" },
   { value: "timed", label: "Buzzed after the end" },
@@ -143,7 +175,7 @@ function History({ filter, setFilter }: { filter: Filter; setFilter: (f: Filter)
   const { playerId } = usePlayer();
   const summary = useGetBankSummary();
   const params = { playerId, ...filter };
-  const q = useListAttempts(params, { query: { queryKey: getListAttemptsQueryKey(params), placeholderData: keepPreviousData } });
+  const q = useListAttempts(params, { query: { queryKey: getListAttemptsQueryKey(params), placeholderData: keepPreviousData, refetchOnMount: "always" } });
   const { review, pending } = usePractice();
   const set = (patch: Filter) => setFilter(Object.fromEntries(Object.entries({ ...filter, page: undefined, ...patch }).filter(([, v]) => v !== undefined && v !== "")));
   const subjects = summary.data?.subjects ?? [];
@@ -186,6 +218,11 @@ function History({ filter, setFilter }: { filter: Filter; setFilter: (f: Filter)
             <option value="">Any result</option>
             {RESULTS.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
           </NativeSelect>
+          <NativeSelect aria-label="Miss reason" data-testid="history-tag" value={filter.tag ?? ""} onChange={(e) => set({ tag: (e.target.value || undefined) as Filter["tag"] })}>
+            <option value="">Any miss reason</option>
+            {TAGS.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
+            <option value="none">Missed, no reason saved</option>
+          </NativeSelect>
           {filter.day && <Btn variant="line" className="h-8 px-2.5" onClick={() => set({ day: undefined })}>{d(filter.day)} <X className="w-3 h-3" aria-label="Remove day" /></Btn>}
           {filter.matchId && <Btn variant="line" className="h-8 px-2.5" onClick={() => set({ matchId: undefined })}>One session <X className="w-3 h-3" aria-label="Remove session" /></Btn>}
         </div>
@@ -227,7 +264,7 @@ const Frame = ({ children }: { children: ReactNode }) => <div className="max-w-7
 
 export default function ProgressPage() {
   const { playerId } = usePlayer();
-  const stats = useGetPlayerStats(playerId, { query: { queryKey: getGetPlayerStatsQueryKey(playerId) } });
+  const stats = useGetPlayerStats(playerId, { query: { queryKey: getGetPlayerStatsQueryKey(playerId), refetchOnMount: "always" } });
   const [filter, setFilter] = useState<Filter>({});
   const historyRef = useRef<HTMLDivElement>(null);
   /** Every number on this page opens the questions behind it. */
@@ -236,11 +273,14 @@ export default function ProgressPage() {
     requestAnimationFrame(() => historyRef.current?.scrollIntoView({ block: "start" }));
   };
   const s = stats.data;
+  const last = s?.recentMatches[0], left = s?.unfinished && !s.unfinished.online ? s.unfinished : null;
 
-  if (stats.isLoading)
+  // An empty answer from before the last session is no proof that there is nothing, so wait for the new one.
+  if (stats.isLoading || (stats.isFetching && !last))
     return (
       <Frame>
-        <div className="space-y-4">
+        <div className="space-y-4" role="status" data-testid="progress-loading">
+          <p className="text-sm text-muted-foreground">Loading your results…</p>
           <Skeleton className="h-10 w-60" />
           <Skeleton className="h-24" />
           <Skeleton className="h-72" />
@@ -249,7 +289,13 @@ export default function ProgressPage() {
     );
   if (stats.isError || !s) return <Frame><Panel><ErrorRow onRetry={() => stats.refetch()} what="your progress" /></Panel></Frame>;
 
-  const last = s.recentMatches[0];
+  const resume = left && (
+    <div className="border bg-card p-4 mb-6 flex flex-wrap items-center gap-x-4 gap-y-3" data-testid="panel-resume">
+      <p className="flex-1 min-w-[220px] text-sm">Your newest session ({MODE_LABEL[left.mode] ?? left.mode}, {d(left.date)}) stopped before its first question was over.</p>
+      <Link href={`/arena/${left.id}`} className="inline-flex h-9 px-3.5 items-center bg-primary text-primary-foreground rounded-sm text-sm" data-testid="link-resume-newest">Resume</Link>
+    </div>
+  );
+  if (!last && resume) return <Frame><PageHeader title="My Progress" />{resume}<p className="text-sm text-muted-foreground">Your results will show here after the first question.</p></Frame>;
   if (!last)
     return (
       <Frame>
@@ -269,10 +315,12 @@ export default function ProgressPage() {
   return (
     <Frame>
       <PageHeader title="My Progress" meta={s.wins + s.losses ? `${plural(s.wins, "win")}, ${plural(s.losses, "loss", "losses")} against other teams` : undefined} />
+      <p role="status" className="text-sm text-muted-foreground h-5 -mt-4 mb-2" data-testid="progress-updating">{stats.isFetching ? "Updating your results…" : ""}</p>
+      {resume}
       <div className="grid grid-cols-1 gap-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
           <div className="max-h-[560px] overflow-y-auto">
-            <MatchReview matchId={last.id} title="Last practice" note={`${MODE_LABEL[last.mode] ?? last.mode}, ${d(last.date)}${last.finished ? "" : ". Not finished yet."}`} />
+            <MatchReview matchId={last.id} title={resume ? "Last session with results" : "Last session"} note={`${MODE_LABEL[last.mode] ?? last.mode}, ${d(last.date)}${last.finished ? "" : ". Not finished yet."}`} />
           </div>
           <StudyNext topics={s.topics} onOpen={open} />
         </div>
@@ -281,15 +329,17 @@ export default function ProgressPage() {
 
         <div>
           <h2 className="font-display text-lg font-semibold mb-3">Your numbers</h2>
-          <div className="border-l border-t bg-card grid grid-cols-2 md:grid-cols-4">
-            <Stat label="First try" value={pct(s.firstTry.correct, s.firstTry.attempts)} sub={`${s.firstTry.correct} of ${s.firstTry.attempts} different questions`} onOpen={() => open({ result: "first" })} />
-            <Stat label="Right after review" value={`${s.recovered}`} sub="missed or heard before, correct later" onOpen={() => open({ result: "recovered" })} />
-            <Stat label="Still to review" value={`${s.missedCount}`} sub="missed or no buzz last time" onOpen={() => open({ result: "toreview" })} />
-            <Stat label="No buzz" value={`${s.noBuzz}`} sub="time ran out, nobody on your team buzzed" onOpen={() => open({ result: "nobuzz" })} />
+          <div className="border-l border-t bg-card grid grid-cols-2 md:grid-cols-5">
+            <Stat label="First chances" value={`${s.firstChances.right}/${s.firstChances.tried}`} sub={`${pct(s.firstChances.right, s.firstChances.tried)} correct, no buzz counted`} onOpen={() => open({ result: "first" })} />
+            <Stat label="When answering" value={`${s.firstChances.right}/${s.firstChances.right + s.firstChances.wrong}`} sub={`${pct(s.firstChances.right, s.firstChances.right + s.firstChances.wrong)} correct on first chances you answered`} onOpen={() => open({ result: "firstanswered" })} />
+            <Stat label="No buzz" value={`${s.firstChances.noBuzz}`} sub="first chances where time ran out" onOpen={() => open({ result: "firstnobuzz" })} />
+            <Stat label="Right after review" value={`${s.recovered}`} sub="incorrect or no buzz the first time, correct later" onOpen={() => open({ result: "recovered" })} />
+            <Stat label="Still to review" value={`${s.missedCount}`} sub="incorrect or no buzz last time" onOpen={() => open({ result: "toreview" })} />
+            <Stat label="All no buzzes" value={`${s.noBuzz}`} sub="repeats and team timeouts included" onOpen={() => open({ result: "nobuzz" })} />
             <Stat label="Toss-ups" value={pct(s.tossup.correct, s.tossup.attempts)} sub={`${s.tossup.correct} of ${s.tossup.attempts}, repeats included`} onOpen={() => open({ kind: "tossup", result: "answered" })} />
             <Stat label="Bonuses" value={pct(s.bonus.correct, s.bonus.attempts)} sub={`${s.bonus.correct} of ${s.bonus.attempts}, repeats included`} onOpen={() => open({ kind: "bonus", result: "answered" })} />
-            <Stat label="Early buzzes" value={pct(s.interrupts.correct, s.interrupts.attempts)} sub={`${s.interrupts.correct} of ${s.interrupts.attempts} correct`} onOpen={() => open({ result: "interrupts" })} />
-            <Stat label="Average buzz" value={s.avgBuzzMs != null ? `${(s.avgBuzzMs / 1000).toFixed(2)}s` : "—"} sub="after the reading ends" onOpen={() => open({ result: "timed" })} />
+            <Stat label="Early buzzes" value={pct(s.interrupts.correct, s.interrupts.attempts)} sub={`${s.interrupts.correct} of ${s.interrupts.attempts} correct, repeats included`} onOpen={() => open({ result: "interrupts" })} />
+            <Stat label="Average buzz" value={s.avgBuzzMs != null ? `${(s.avgBuzzMs / 1000).toFixed(2)}s` : "—"} sub="after the reading ends, repeats included" onOpen={() => open({ result: "timed" })} />
           </div>
         </div>
 
@@ -317,18 +367,22 @@ export default function ProgressPage() {
                 </div>
                 <div className="flex justify-between gap-3 text-xs text-muted-foreground mt-2">
                   <span>{d(s.byDay[0].name)}</span>
-                  <span className="text-center">Bar: questions answered. Filled part: correct.</span>
+                  <span className="text-center">Bar: questions answered, repeats included. Filled part: correct.</span>
                   <span>{d(s.byDay[s.byDay.length - 1].name)}</span>
                 </div>
               </div>
             )}
           </Panel>
-          <Panel title="By subject">
-            <AccTable rows={s.bySubject} empty="No subject data." onOpen={(subject) => open({ subject, result: "answered" })} />
+          <Panel title="By subject, first chances">
+            {s.subjects.some((x) => x.tried) ? (
+              <ul>{s.subjects.filter((x) => x.tried).map((x) => <Chances key={x.subject} name={x.subject} p={x} where={{ subject: x.subject }} onOpen={open} />)}</ul>
+            ) : (
+              <Empty title="No subject data." />
+            )}
           </Panel>
-          <Panel title="By topic">
-            <div className="max-h-[360px] overflow-y-auto">
-              <AccTable rows={s.byTopic} empty="No topic data." onOpen={(topic) => open({ topic, result: "answered" })} />
+          <Panel title="By topic, first chances">
+            <div className="max-h-[520px] overflow-y-auto">
+              <ByTopic topics={s.topics} onOpen={open} />
             </div>
           </Panel>
           <Panel title="Recent sessions">
@@ -337,9 +391,11 @@ export default function ProgressPage() {
                 <li key={m.id} className="border-b last:border-b-0 flex items-center gap-3 px-4 py-2 text-sm">
                   <span className="font-mono text-xs w-14">{d(m.date)}</span>
                   <span className="flex-1 min-w-0 truncate">{MODE_LABEL[m.mode] ?? m.mode}</span>
-                  <span className="font-mono text-xs">{m.scoreA}–{m.scoreB}</span>
+                  <span className="font-mono text-xs">{m.versus ? `${m.scoreA}–${m.scoreB}` : outOf(m.tally)}</span>
                   {m.finished ? (
                     <span className="text-xs w-16 text-right">{m.result}</span>
+                  ) : m.online ? (
+                    <span className="text-xs w-16 text-right">Not finished</span>
                   ) : (
                     <Link href={`/arena/${m.id}`} className="text-xs underline w-16 text-right" data-testid={`link-resume-${m.id}`}>Resume</Link>
                   )}

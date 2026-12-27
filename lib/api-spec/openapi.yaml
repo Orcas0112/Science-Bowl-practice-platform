@@ -1129,7 +1129,25 @@
         "interrupts",
         "timed",
         "toreview",
-        "recovered"
+        "recovered",
+        "firstanswered",
+        "firstnobuzz",
+        "firstnotright"
+       ]
+      }
+     },
+     {
+      "name": "tag",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "unknown",
+        "slip",
+        "early",
+        "misheard",
+        "none"
        ]
       }
      },
@@ -1226,6 +1244,12 @@
       "items": {
        "$ref": "#/components/schemas/TopicInfo"
       }
+     },
+     "alsoTopics": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/TopicInfo"
+      }
      }
     },
     "required": [
@@ -1233,7 +1257,8 @@
      "count",
      "tossups",
      "bonuses",
-     "topics"
+     "topics",
+     "alsoTopics"
     ]
    },
    "BankSummary": {
@@ -1440,6 +1465,9 @@
        "string",
        "null"
       ]
+     },
+     "printedCategory": {
+      "type": "string"
      }
     },
     "required": [
@@ -1461,7 +1489,8 @@
      "note",
      "status",
      "source",
-     "pairId"
+     "pairId",
+     "printedCategory"
     ]
    },
    "PlayerInput": {
@@ -1883,6 +1912,21 @@
       },
       "maxItems": 200,
       "description": "Review mode only: exactly these questions, each on its own"
+     },
+     "similarTo": {
+      "type": "object",
+      "description": "Custom mode only: questions like this one, new ones unless heard is set",
+      "properties": {
+       "questionId": {
+        "type": "string"
+       },
+       "heard": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "questionId"
+      ]
      }
     },
     "required": [
@@ -2075,6 +2119,10 @@
        "string",
        "null"
       ]
+     },
+     "tried": {
+      "type": "boolean",
+      "description": "Someone answered this question"
      }
     },
     "required": [
@@ -2088,7 +2136,8 @@
      "answerGiven",
      "correctAnswer",
      "explanation",
-     "note"
+     "note",
+     "tried"
     ]
    },
    "UnlockNotice": {
@@ -2355,6 +2404,9 @@
      },
      "audioKey": {
       "type": "string"
+     },
+     "tally": {
+      "$ref": "#/components/schemas/Tally"
      }
     },
     "required": [
@@ -2385,7 +2437,8 @@
      "newAchievements",
      "moments",
      "log",
-     "audioKey"
+     "audioKey",
+     "tally"
     ]
    },
    "MatchAction": {
@@ -2621,6 +2674,16 @@
      },
      "finished": {
       "type": "boolean"
+     },
+     "online": {
+      "type": "boolean"
+     },
+     "tally": {
+      "$ref": "#/components/schemas/Tally"
+     },
+     "versus": {
+      "type": "boolean",
+      "description": "There was another team"
      }
     },
     "required": [
@@ -2630,7 +2693,10 @@
      "scoreA",
      "scoreB",
      "result",
-     "finished"
+     "finished",
+     "online",
+     "tally",
+     "versus"
     ]
    },
    "Stats": {
@@ -2725,6 +2791,25 @@
       "items": {
        "$ref": "#/components/schemas/Accuracy"
       }
+     },
+     "firstChances": {
+      "$ref": "#/components/schemas/FirstChances"
+     },
+     "subjects": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/SubjectProgress"
+      }
+     },
+     "unfinished": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/MatchSummary"
+       },
+       {
+        "type": "null"
+       }
+      ]
      }
     },
     "required": [
@@ -2748,7 +2833,10 @@
      "firstTry",
      "recovered",
      "topics",
-     "byTopic"
+     "byTopic",
+     "firstChances",
+     "subjects",
+     "unfinished"
     ]
    },
    "DailyInfo": {
@@ -3448,6 +3536,15 @@
        "misheard",
        null
       ]
+     },
+     "own": {
+      "type": "boolean"
+     },
+     "firstAnswer": {
+      "type": "boolean"
+     },
+     "heardBefore": {
+      "type": "boolean"
      }
     },
     "required": [
@@ -3471,7 +3568,10 @@
      "explanation",
      "note",
      "scorable",
-     "tag"
+     "tag",
+     "own",
+     "firstAnswer",
+     "heardBefore"
     ]
    },
    "AttemptPage": {
@@ -3557,12 +3657,23 @@
       "items": {
        "$ref": "#/components/schemas/CountItem"
       }
+     },
+     "similar": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/SimilarPlan"
+       },
+       {
+        "type": "null"
+       }
+      ]
      }
     },
     "required": [
      "available",
      "selected",
-     "subjects"
+     "subjects",
+     "similar"
     ]
    },
    "TopicProgress": {
@@ -3596,6 +3707,9 @@
        "weak",
        "fine"
       ]
+     },
+     "wrong": {
+      "type": "integer"
      }
     },
     "required": [
@@ -3606,7 +3720,142 @@
      "early",
      "noBuzz",
      "toReview",
+     "status",
+     "wrong"
+    ]
+   },
+   "FirstChances": {
+    "type": "object",
+    "description": "First chances only: the player answered, or time ran out while they had no teammates",
+    "properties": {
+     "tried": {
+      "type": "integer"
+     },
+     "right": {
+      "type": "integer"
+     },
+     "wrong": {
+      "type": "integer"
+     },
+     "noBuzz": {
+      "type": "integer"
+     },
+     "early": {
+      "type": "integer"
+     },
+     "toReview": {
+      "type": "integer"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "unknown",
+       "weak",
+       "fine"
+      ]
+     }
+    },
+    "required": [
+     "tried",
+     "right",
+     "wrong",
+     "noBuzz",
+     "early",
+     "toReview",
      "status"
+    ]
+   },
+   "SubjectProgress": {
+    "type": "object",
+    "description": "First chances only: the player answered, or time ran out while they had no teammates",
+    "properties": {
+     "subject": {
+      "type": "string"
+     },
+     "tried": {
+      "type": "integer"
+     },
+     "right": {
+      "type": "integer"
+     },
+     "wrong": {
+      "type": "integer"
+     },
+     "noBuzz": {
+      "type": "integer"
+     },
+     "early": {
+      "type": "integer"
+     },
+     "toReview": {
+      "type": "integer"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "unknown",
+       "weak",
+       "fine"
+      ]
+     }
+    },
+    "required": [
+     "subject",
+     "tried",
+     "right",
+     "wrong",
+     "noBuzz",
+     "early",
+     "toReview",
+     "status"
+    ]
+   },
+   "SimilarPlan": {
+    "type": "object",
+    "properties": {
+     "subtopic": {
+      "type": "string"
+     },
+     "topic": {
+      "type": "string"
+     },
+     "onSubtopic": {
+      "type": "integer"
+     },
+     "onTopic": {
+      "type": "integer"
+     },
+     "heard": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "subtopic",
+     "topic",
+     "onSubtopic",
+     "onTopic",
+     "heard"
+    ]
+   },
+   "Tally": {
+    "type": "object",
+    "description": "Questions that are over, and how many were answered correctly",
+    "properties": {
+     "right": {
+      "type": "integer"
+     },
+     "done": {
+      "type": "integer"
+     },
+     "team": {
+      "type": "boolean",
+      "description": "More than one player answered for the team"
+     }
+    },
+    "required": [
+     "right",
+     "done",
+     "team"
     ]
    }
   }

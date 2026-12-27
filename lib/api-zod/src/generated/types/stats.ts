@@ -6,8 +6,10 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { Accuracy } from './accuracy';
+import type { FirstChances } from './firstChances';
 import type { MatchSummary } from './matchSummary';
 import type { Moment } from './moment';
+import type { SubjectProgress } from './subjectProgress';
 import type { TopicProgress } from './topicProgress';
 
 export interface Stats {
@@ -33,4 +35,7 @@ export interface Stats {
   recovered: number;
   topics: TopicProgress[];
   byTopic: Accuracy[];
+  firstChances: FirstChances;
+  subjects: SubjectProgress[];
+  unfinished: MatchSummary | null;
 }

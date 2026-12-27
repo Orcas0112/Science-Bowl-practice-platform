@@ -1,4 +1,4 @@
-import { captain, clockMs, currentQuestion, eligibleTeams } from "./engine";
+import { captain, clockMs, currentQuestion, eligibleTeams, tally } from "./engine";
 import type { MatchState } from "./types";
 
 /** What the browser may see. Answer keys stay here until a question is resolved. */
@@ -21,7 +21,7 @@ export function view(s: MatchState, now = Date.now()) {
   return {
     id: s.id, version: s.version,
     // The chosen questions would tell which one is being read.
-    config: s.phase === "finished" ? s.config : { ...s.config, questionIds: undefined }, phase: s.phase, teamNames: s.teamNames, scores: s.scores,
+    config: s.phase === "finished" ? s.config : { ...s.config, questionIds: undefined }, phase: s.phase, teamNames: s.teamNames, scores: s.scores, tally: tally(s),
     seats: s.seats.map((x) => ({ ...x, ...seatTotals(s, x.code) })),
     questionNumber: s.index + 1, totalQuestions: s.queue.length, half: s.half, clockMs: clockMs(s, now),
     tiebreaker: s.tiebreakStart !== null,
@@ -32,7 +32,7 @@ export function view(s: MatchState, now = Date.now()) {
     botWillAnswer: responder?.type === "computer" && (s.phase === "recognized" || s.phase === "bonus"),
     announcement: s.announcement, pendingAnswer: s.phase === "judging" ? s.pending!.answer : null,
     officialAnswer: s.phase === "judging" && q ? (q.validatedAnswer ?? q.answer) : null,
-    lastResult: s.phase === "result" ? s.lastResult : null, winner: s.winner,
+    lastResult: s.phase === "result" && s.lastResult ? { ...s.lastResult, tried: s.events.some((e) => e.qid === s.lastResult!.questionId && e.seat !== null) } : null, winner: s.winner,
     newAchievements: s.newAchievements, moments: s.moments, log: s.log.slice(-60),
   };
 }

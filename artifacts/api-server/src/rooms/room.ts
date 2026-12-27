@@ -1,6 +1,6 @@
 import { byId, SUBJECTS } from "../game/bank";
 import { apply, currentQuestion, loadQuestion, RuleError } from "../game/engine";
-import { buildQueue, type History } from "../game/select";
+import { buildQueue, seenIn, type History } from "../game/select";
 import { view } from "../game/view";
 import { artFor } from "../game/art";
 import type { Facts } from "../game/achievements";
@@ -181,7 +181,7 @@ export async function applyAction(
       return match;
     case "start": {
       need(host && room.status === "lobby", "Only the host can start the match.");
-      const seen = new Set((await io.past()).flatMap((s) => s.events.map((e) => e.qid)));
+      const seen = seenIn(await io.past());
       return start(room, now, io.random, { seen, missed: new Set(), answered: new Set() }, io.id());
     }
     case "lobby":

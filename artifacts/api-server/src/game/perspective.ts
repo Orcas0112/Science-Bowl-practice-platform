@@ -30,7 +30,7 @@ export function perspective(s: MatchState, participants: Record<string, string> 
   const record: MatchRecord = {
     id: s.id, config: s.config, date: localDay(s.createdAt), finished: s.phase === "finished", scores: state.scores,
     winner: state.winner, events: state.events, seats: state.seats, violations: s.violations, corrections: s.corrections,
-    people, order: ["C", "1", "2", "3"].map((n) => seat(`${flip ? "B" : "A"}-${n}`)),
+    people, heard: s.heard, order: ["C", "1", "2", "3"].map((n) => seat(`${flip ? "B" : "A"}-${n}`)),
   };
   return { state, record };
 }

@@ -16,4 +16,5 @@ export interface TopicProgress {
   noBuzz: number;
   toReview: number;
   status: TopicProgressStatus;
+  wrong: number;
 }

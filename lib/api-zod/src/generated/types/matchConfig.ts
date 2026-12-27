@@ -10,6 +10,7 @@ import type { MatchConfigDifficulty } from './matchConfigDifficulty';
 import type { MatchConfigFormatsItem } from './matchConfigFormatsItem';
 import type { MatchConfigMode } from './matchConfigMode';
 import type { MatchConfigPresentation } from './matchConfigPresentation';
+import type { MatchConfigSimilarTo } from './matchConfigSimilarTo';
 import type { MatchConfigStatus } from './matchConfigStatus';
 import type { SeatInput } from './seatInput';
 import type { SubjectWeight } from './subjectWeight';
@@ -42,4 +43,6 @@ export interface MatchConfig {
      * @maxItems 200
      */
   questionIds?: string[];
+  /** Custom mode only: questions like this one, new ones unless heard is set */
+  similarTo?: MatchConfigSimilarTo;
 }

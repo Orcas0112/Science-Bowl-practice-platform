@@ -11,8 +11,14 @@ export interface Attempt {
   matchId: string; event: GameEvent; question: Question;
   /** "other": someone else settled it, so it says nothing about this player. */
   result: "correct" | "missed" | "nobuzz" | "other";
-  /** The question had not come up for this player before. */
+  /** The question was this player's own to take: they answered, or time ran out and they had no teammates. */
+  own: boolean;
+  /** Their first chance of their own at this question. An earlier hearing, answered by someone else, was not one. */
   first: boolean;
+  /** The first answer they gave to it, on whichever chance that was. */
+  firstAnswer: boolean;
+  /** It had been read to them before, in another session or by the same one's earlier question. */
+  heardBefore: boolean;
 }
 
 /** Whether the question an event belongs to is still being played, so nothing about it may be shown yet. */
@@ -22,6 +28,9 @@ const open = (s: MatchState, e: GameEvent) =>
 /** One entry for each question played, in the order they were answered, seen from the player's own seat ("A-C"). */
 export function attempts(all: MatchState[]): Attempt[] {
   const out: Attempt[] = [];
+  const heard = new Map<string, string>();
+  const hear = (id: string, at: string) => { if (!heard.has(id) || at < heard.get(id)!) heard.set(id, at); };
+  const begun = new Map<Attempt, string>();
   for (const s of all) {
     // One question can leave several records: a wrong answer, then the other team's answer or a timeout.
     const played = new Map<string, GameEvent[]>();
@@ -30,21 +39,35 @@ export function attempts(all: MatchState[]): Attempt[] {
       const key = `${e.tossIndex} ${e.kind}`;
       played.set(key, [...(played.get(key) ?? []), e]);
     }
+    const alone = s.seats.filter((x) => x.team === "A").length < 2;
+    for (const [id, at] of Object.entries(s.heard ?? {})) hear(id, at);
     for (const list of played.values()) {
       const question = byId.get(list[0]!.qid);
       if (!question) continue;
       const mine = list.find((e) => e.seat === "A-C");
       const timeout = list.find((e) => e.kind === "tossup" && e.seat === null);
       const result = mine ? (mine.correct ? "correct" : "missed") : timeout && !list.some((e) => e.team === "A") ? "nobuzz" : "other";
-      out.push({ matchId: s.id, event: mine ?? timeout ?? list.at(-1)!, question, result, first: false });
+      const a: Attempt = {
+        matchId: s.id, event: mine ?? timeout ?? list.at(-1)!, question, result,
+        own: !!mine || (result === "nobuzz" && alone), first: false, firstAnswer: false, heardBefore: false,
+      };
+      const at = s.heard?.[question.id] ?? list[0]!.at;
+      hear(question.id, at);
+      begun.set(a, at);
+      out.push(a);
     }
   }
   // A session can be left and finished after a newer one, so the order comes from the answers.
   out.sort((a, b) => a.event.at.localeCompare(b.event.at));
-  const seen = new Set<string>();
+  const played = new Set<string>(), chance = new Set<string>(), said = new Set<string>();
   for (const a of out) {
-    a.first = !seen.has(a.question.id);
-    seen.add(a.question.id);
+    const id = a.question.id;
+    a.heardBefore = played.has(id) || heard.get(id)! < begun.get(a)!;
+    a.first = a.own && !chance.has(id);
+    a.firstAnswer = answered(a) && !said.has(id);
+    played.add(id);
+    if (a.own) chance.add(id);
+    if (answered(a)) said.add(id);
   }
   return out;
 }
@@ -59,13 +82,12 @@ export function latest(list: Attempt[]) {
   return [...m.values()];
 }
 export const toReview = (list: Attempt[]) => latest(list).filter((a) => missed(a) && !a.question.skipScoring);
-/** Questions not right the first time they came up, and answered correctly later. */
+/** Questions this player missed or left without a buzz on their first chance, and answered correctly later. */
 export function recovered(list: Attempt[]) {
-  const right = new Map<string, Attempt>(), atFirst = new Set<string>();
+  const right = new Map<string, Attempt>(), failed = new Set<string>();
   for (const a of list) {
-    if (a.result !== "correct") continue;
-    if (a.first) atFirst.add(a.question.id);
-    else if (!atFirst.has(a.question.id) && !right.has(a.question.id)) right.set(a.question.id, a);
+    if (a.first && a.result !== "correct") failed.add(a.question.id);
+    else if (a.result === "correct" && failed.has(a.question.id) && !right.has(a.question.id)) right.set(a.question.id, a);
   }
   return [...right.values()];
 }
@@ -74,12 +96,13 @@ export const tagKey = (a: Attempt) => `${a.matchId.slice(0, 8)}-${a.event.n}`;
 
 export const RESULTS = {
   answered, correct: (a: Attempt) => a.result === "correct", missed: (a: Attempt) => a.result === "missed", nobuzz: (a: Attempt) => a.result === "nobuzz",
-  first: (a: Attempt) => a.first && answered(a), firstright: (a: Attempt) => a.first && a.result === "correct",
-  firstmissed: (a: Attempt) => a.first && a.result === "missed",
+  first: (a: Attempt) => a.first, firstanswered: (a: Attempt) => a.first && answered(a), firstright: (a: Attempt) => a.first && a.result === "correct",
+  firstmissed: (a: Attempt) => a.first && a.result === "missed", firstnobuzz: (a: Attempt) => a.first && a.result === "nobuzz",
+  firstnotright: (a: Attempt) => a.first && a.result !== "correct",
   interrupts: (a: Attempt) => answered(a) && a.event.interrupted, timed: (a: Attempt) => answered(a) && a.event.msAfterRead !== null,
 };
 export interface HistoryFilter {
-  matchId?: string; subject?: string; topic?: string; set?: number; kind?: string; day?: string; page?: number;
+  matchId?: string; subject?: string; topic?: string; set?: number; kind?: string; day?: string; page?: number; tag?: MissTag | "none";
   result?: keyof typeof RESULTS | "toreview" | "recovered";
 }
 
@@ -89,7 +112,8 @@ export function history(all: MatchState[], f: HistoryFilter, tags: MissTags = {}
   const base = f.result === "toreview" ? toReview(list) : f.result === "recovered" ? recovered(list) : f.result ? list.filter(RESULTS[f.result]) : list;
   const found = base.filter((a) =>
     (!f.matchId || a.matchId === f.matchId) && (!f.subject || a.question.subject === f.subject) && (!f.topic || a.question.topic === f.topic) &&
-    (!f.set || a.question.set === f.set) && (!f.kind || a.question.kind === f.kind) && (!f.day || localDay(a.event.at) === f.day));
+    (!f.set || a.question.set === f.set) && (!f.kind || a.question.kind === f.kind) && (!f.day || localDay(a.event.at) === f.day) &&
+    (!f.tag || (missed(a) && (tags[tagKey(a)] ?? "none") === f.tag)));
   if (!f.matchId) found.sort((a, b) => b.event.at.localeCompare(a.event.at));
   const page = Math.max(1, Math.floor(f.page ?? 1)), pageSize = f.matchId ? 200 : 25;
   return {
@@ -98,7 +122,7 @@ export function history(all: MatchState[], f: HistoryFilter, tags: MissTags = {}
       const { question: q, event: e } = a;
       return {
         matchId: a.matchId, event: e.n, at: e.at, questionId: q.id, kind: q.kind, format: q.format, subject: q.subject, topic: q.topic, subtopic: q.subtopic,
-        set: q.set, round: q.round, number: q.number, result: a.result, first: a.first, interrupted: answered(a) && e.interrupted,
+        set: q.set, round: q.round, number: q.number, result: a.result, own: a.own, first: a.first, firstAnswer: a.firstAnswer, heardBefore: a.heardBefore, interrupted: answered(a) && e.interrupted,
         // null: the answer was not kept (older records and questions judged by a host); "": time ran out first.
         given: answered(a) ? (e.given ?? null) : null,
         correctAnswer: keyText(q), explanation: q.explanation, note: q.note, scorable: !q.skipScoring, tag: tags[tagKey(a)] ?? null,
@@ -110,15 +134,28 @@ export const keyText = (q: Question) => (q.validatedAnswer ? `${q.validatedAnswe
 
 /** Five different questions are needed before a topic is judged at all. */
 export const ENOUGH = 5;
-export function topicProgress(list: Attempt[]) {
-  const m = new Map<string, Attempt[]>();
-  for (const a of list) if (a.result !== "other") m.set(a.question.topic, [...(m.get(a.question.topic) ?? []), a]);
-  return [...m].map(([topic, own]) => {
-    const firsts = own.filter(RESULTS.first), right = firsts.filter((a) => a.result === "correct").length;
-    const status = firsts.length < ENOUGH ? ("unknown" as const) : right / firsts.length < 0.6 ? ("weak" as const) : ("fine" as const);
-    return {
-      subject: own[0]!.question.subject, topic, tried: firsts.length, right, early: firsts.filter((a) => a.result === "missed" && a.event.interrupted).length,
-      noBuzz: own.filter((a) => a.result === "nobuzz").length, toReview: toReview(own).length, status,
-    };
-  }).sort((a, b) => b.tried - a.tried || a.topic.localeCompare(b.topic));
+/** What a player did with their first chance at each question. Every part of My Progress counts it this way. */
+export function firstChances(list: Attempt[]) {
+  const n = (f: (a: Attempt) => boolean) => list.filter(f).length;
+  const tried = n(RESULTS.first), right = n(RESULTS.firstright);
+  const status = tried < ENOUGH ? ("unknown" as const) : right / tried < 0.6 ? ("weak" as const) : ("fine" as const);
+  return {
+    tried, right, wrong: n(RESULTS.firstmissed), noBuzz: n(RESULTS.firstnobuzz),
+    early: n((a) => RESULTS.firstmissed(a) && a.event.interrupted), toReview: toReview(list).length, status,
+  };
 }
+function grouped(list: Attempt[], key: (a: Attempt) => string) {
+  const m = new Map<string, Attempt[]>();
+  for (const a of list) if (a.result !== "other") {
+    const k = key(a), group = m.get(k);
+    if (group) group.push(a);
+    else m.set(k, [a]);
+  }
+  return [...m];
+}
+export const topicProgress = (list: Attempt[]) =>
+  grouped(list, (a) => a.question.topic).map(([topic, own]) => ({ subject: own[0]!.question.subject, topic, ...firstChances(own) }))
+    .sort((a, b) => b.tried - a.tried || a.topic.localeCompare(b.topic));
+export const subjectProgress = (list: Attempt[]) =>
+  grouped(list, (a) => a.question.subject).map(([subject, own]) => ({ subject, ...firstChances(own) }))
+    .sort((a, b) => b.tried - a.tried || a.subject.localeCompare(b.subject));

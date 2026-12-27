@@ -27,6 +27,7 @@ import { playBuzzer, unlockBuzzers } from "@/lib/buzzers";
 import { DailyResult } from "@/components/daily-result";
 import { Unlocks } from "@/components/rewards";
 import { MatchReview, QuestionReplay } from "@/components/question-review";
+import { outOf, resultTitle } from "@/lib/result";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
@@ -41,6 +42,9 @@ const fmtClock = (ms: number) => {
   const s = Math.max(0, Math.ceil(ms / 1000));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 };
+
+/** Whether there is another team. Without one there is no score to keep. */
+const opposed = (s: MatchState) => s.seats.some((x) => x.team === "B");
 
 function useNow(active: boolean, every = 100) {
   const [now, setNow] = useState(Date.now());
@@ -405,7 +409,7 @@ export default function ArenaPage() {
       }
       case "finished":
         // Only when the match ended here, not when an old result is opened.
-        if (played.current === s.id && speakOn()) await voice(clipUrl("announce"), g);
+        if (played.current === s.id && speakOn() && opposed(s)) await voice(clipUrl("announce"), g);
         return;
       default:
         return;
@@ -536,6 +540,7 @@ export default function ArenaPage() {
 
   if (s.phase === "finished") return <Finished s={s} />;
   const owner = s.seats.find((x) => x.code === "A-C" && x.type === "human");
+  const versus = opposed(s), teams = versus ? (["A", "B"] as const) : (["A"] as const);
   const humans = s.seats.filter((x) => x.type === "human").length;
   const mayBuzz = !!owner && buzzOpen && s.eligibleTeams.includes(owner.team);
 
@@ -549,7 +554,7 @@ export default function ArenaPage() {
             <span className="hidden sm:inline">Leave</span>
           </Link>
           <span className="font-mono text-xs text-muted-foreground truncate">
-            {cfg.mode.toUpperCase()} · {s.tiebreaker ? "TIEBREAKER" : `HALF ${s.half}`}
+            {cfg.mode.toUpperCase()}{versus && ` · ${s.tiebreaker ? "TIEBREAKER" : `HALF ${s.half}`}`}
           </span>
           <span className="ml-auto font-mono text-xs" data-testid="text-question-number">
             TU {s.questionNumber}/{s.totalQuestions}
@@ -570,13 +575,17 @@ export default function ArenaPage() {
       </div>
 
       {/* scoreboard */}
-      <div className="grid grid-cols-[1fr_auto_1fr] border-b">
-        <TeamScore team="A" name={s.teamNames.A} score={s.scores.A} highlight={s.bonusTeam === "A" || recognized?.team === "A"} />
-        <div className="px-3 sm:px-6 flex flex-col items-center justify-center border-x min-w-[90px]">
+      <div className={cn("grid border-b", versus ? "grid-cols-[1fr_auto_1fr]" : "grid-cols-[1fr_auto]")}>
+        {versus ? (
+          <TeamScore team="A" name={s.teamNames.A} score={s.scores.A} highlight={s.bonusTeam === "A" || recognized?.team === "A"} />
+        ) : (
+          <div className="px-3 sm:px-6 py-3 border-t-4 border-t-team-a font-display text-2xl sm:text-4xl font-bold tabular-nums" data-testid="text-tally">{outOf(s.tally)}</div>
+        )}
+        <div className={cn("px-3 sm:px-6 flex flex-col items-center justify-center min-w-[90px]", versus ? "border-x" : "border-l")}>
           <div className="label-caps">{q ? (q.kind === "bonus" ? "Bonus" : "Toss-up") : s.phase}</div>
           <div className="font-mono text-[11px] text-muted-foreground mt-0.5 text-center">{q?.subject ?? ""}</div>
         </div>
-        <TeamScore team="B" name={s.teamNames.B} score={s.scores.B} highlight={s.bonusTeam === "B" || recognized?.team === "B"} right />
+        {versus && <TeamScore team="B" name={s.teamNames.B} score={s.scores.B} highlight={s.bonusTeam === "B" || recognized?.team === "B"} right />}
       </div>
 
       <div className="flex-1 grid lg:grid-cols-[1fr_300px]">
@@ -586,7 +595,8 @@ export default function ArenaPage() {
             <div className="flex items-start gap-4 mb-4 min-h-[44px]">
               <div className="flex-1">
                 <div className="text-[13px] font-mono text-muted-foreground" data-testid="text-announcement">
-                  {s.announcement}
+                  {/* The result panel already says it. */}
+                  {s.phase === "result" && s.announcement === s.lastResult?.message ? "" : s.announcement}
                 </div>
                 {isReading && <div className="label-caps mt-1 sb-pulse">Reading</div>}
                 {s.phase === "recognized" && recognized && (
@@ -776,8 +786,8 @@ export default function ArenaPage() {
               <div className="sb-in border bg-card" data-testid="panel-result">
                 <div className={cn("px-4 py-3 border-b border-l-4", s.lastResult.correct ? "border-l-ok" : "border-l-signal")}>
                   <div className="flex items-baseline gap-3">
-                    <div className="text-lg font-display font-semibold flex-1">{s.lastResult.message}</div>
-                    {s.lastResult.points !== 0 && (
+                    <div className="text-lg font-display font-semibold flex-1" data-testid="text-result">{resultTitle(s.lastResult)}</div>
+                    {versus && s.lastResult.points !== 0 && (
                       <div className="font-mono text-sm">
                         {s.lastResult.points > 0 ? "+" : ""}
                         {s.lastResult.points} {s.lastResult.pointsTeam ? s.teamNames[s.lastResult.pointsTeam as "A" | "B"] : ""}
@@ -824,15 +834,16 @@ export default function ArenaPage() {
           </div>
 
           {/* seats */}
-          <div className="border-t grid md:grid-cols-2">
-            {(["A", "B"] as const).map((team) => (
-              <div key={team} className={cn("p-2 sm:p-3 grid grid-cols-2 sm:grid-cols-4 gap-2", team === "A" ? "md:border-r" : "border-t md:border-t-0")}>
+          <div className={cn("border-t grid", versus && "md:grid-cols-2")}>
+            {teams.map((team) => (
+              <div key={team} className={cn("p-2 sm:p-3 grid grid-cols-2 sm:grid-cols-4 gap-2", team === "A" ? versus && "md:border-r" : "border-t md:border-t-0")}>
                 {s.seats
                   .filter((x) => x.team === team)
                   .map((seat) => (
                     <SeatCard
                       key={seat.code}
                       seat={seat}
+                      points={versus}
                       flair={seat.code === "A-C" ? player.flair : null}
                       frame={seat.code === "A-C" ? player.frame : null}
                       nameStyle={seat.code === "A-C" ? player.nameStyle : null}
@@ -872,10 +883,10 @@ export default function ArenaPage() {
                 <Volume2 className="w-3.5 h-3.5" /> Replay
               </Btn>
             </div>
-            {(["A", "B"] as const).map((team) => (
+            {teams.map((team) => (
               <div key={team}>
                 <div className="label-caps mb-1.5">{s.teamNames[team]}</div>
-                <div className="flex gap-1.5 mb-2">
+                <div className={cn("flex gap-1.5 mb-2", !versus && "hidden")}>
                   <Btn variant="line" className="h-8 px-2.5" data-testid={`button-score-plus-${team}`} onClick={() => void send({ type: "correct_score", team, points: 4 })}>
                     +4
                   </Btn>
@@ -980,7 +991,7 @@ function TeamScore({ team, name, score, highlight, right }: { team: "A" | "B"; n
   );
 }
 
-function SeatCard({ seat, flair, frame, nameStyle, keyName, active, canBuzz, onBuzz }: { seat: Seat; flair?: Flair | null; frame?: FrameData | null; nameStyle?: string | null; keyName?: string; active: boolean; canBuzz: boolean; onBuzz: () => void }) {
+function SeatCard({ seat, points, flair, frame, nameStyle, keyName, active, canBuzz, onBuzz }: { seat: Seat; points: boolean; flair?: Flair | null; frame?: FrameData | null; nameStyle?: string | null; keyName?: string; active: boolean; canBuzz: boolean; onBuzz: () => void }) {
   const human = seat.type === "human";
   return (
     <button
@@ -1025,7 +1036,7 @@ function SeatCard({ seat, flair, frame, nameStyle, keyName, active, canBuzz, onB
       )}
       <div className="mt-auto font-mono text-[11px] text-muted-foreground flex gap-2">
         <span>TU {seat.tossupsCorrect}</span>
-        <span>{seat.points} pts</span>
+        {points && <span>{seat.points} pts</span>}
       </div>
     </button>
   );
@@ -1071,13 +1082,14 @@ function Finished({ s }: { s: MatchState }) {
   const [, navigate] = useLocation();
   const winnerName = s.winner === "A" || s.winner === "B" ? s.teamNames[s.winner] : null;
   const daily = s.config.mode === "daily";
-  const alone = !s.seats.some((x) => x.team === "B");
+  const alone = !opposed(s);
   return (
     <div className="min-h-[100dvh] max-w-4xl mx-auto px-4 py-10">
       {!daily && !alone && <div className="label-caps">Final</div>}
-      <h1 className={cn("text-3xl font-semibold", daily ? "sr-only" : "mb-6")} data-testid="text-winner">
+      <h1 className={cn("text-3xl font-semibold", daily ? "sr-only" : alone ? "mb-1" : "mb-6")} data-testid="text-winner">
         {alone ? "Practice complete" : winnerName ? `${winnerName} wins` : s.winner === "tie" || !s.winner ? "Match complete" : s.winner}
       </h1>
+      {alone && !daily && <p className="font-display text-5xl font-bold tabular-nums mb-6" data-testid="text-final-tally">{outOf(s.tally)}</p>}
       {daily && <div className="mb-8"><DailyResult matchId={s.id} /></div>}
       {s.newAchievements.length > 0 && (
         <section className="border-2 border-team-a bg-card p-4 mb-8" data-testid="panel-new-awards">
@@ -1096,7 +1108,7 @@ function Finished({ s }: { s: MatchState }) {
         ))}
       </div>
       <div className={cn("grid md:grid-cols-2 gap-6 mb-8", (daily || (alone && !s.moments.length)) && "hidden")}>
-        <div className="border">
+        <div className={cn("border", alone && "hidden")}>
           <div className="label-caps px-4 h-9 flex items-center border-b">Players</div>
           <table className="w-full text-sm">
             <tbody>

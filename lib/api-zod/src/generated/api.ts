@@ -33,6 +33,14 @@ export const GetBankSummaryResponse = zod.object({
   "name": zod.string(),
   "count": zod.int()
 }))
+})),
+  "alsoTopics": zod.array(zod.object({
+  "name": zod.string(),
+  "count": zod.int(),
+  "subtopics": zod.array(zod.object({
+  "name": zod.string(),
+  "count": zod.int()
+}))
 }))
 })),
   "sets": zod.array(zod.int()),
@@ -105,7 +113,8 @@ export const GetQuestionResponse = zod.object({
   "note": zod.string().nullable(),
   "status": zod.string(),
   "source": zod.string(),
-  "pairId": zod.string().nullable()
+  "pairId": zod.string().nullable(),
+  "printedCategory": zod.string()
 })
 
 
@@ -308,7 +317,14 @@ export const GetPlayerStatsResponse = zod.object({
   "scoreA": zod.int(),
   "scoreB": zod.int(),
   "result": zod.string(),
-  "finished": zod.boolean()
+  "finished": zod.boolean(),
+  "online": zod.boolean(),
+  "tally": zod.object({
+  "right": zod.int(),
+  "done": zod.int(),
+  "team": zod.boolean().describe('More than one player answered for the team')
+}).describe('Questions that are over, and how many were answered correctly'),
+  "versus": zod.boolean().describe('There was another team')
 })),
   "moments": zod.array(zod.object({
   "title": zod.string(),
@@ -330,13 +346,49 @@ export const GetPlayerStatsResponse = zod.object({
   "early": zod.int(),
   "noBuzz": zod.int(),
   "toReview": zod.int(),
-  "status": zod.enum(['unknown', 'weak', 'fine'])
+  "status": zod.enum(['unknown', 'weak', 'fine']),
+  "wrong": zod.int()
 })),
   "byTopic": zod.array(zod.object({
   "name": zod.string(),
   "attempts": zod.int(),
   "correct": zod.int()
-}))
+})),
+  "firstChances": zod.object({
+  "tried": zod.int(),
+  "right": zod.int(),
+  "wrong": zod.int(),
+  "noBuzz": zod.int(),
+  "early": zod.int(),
+  "toReview": zod.int(),
+  "status": zod.enum(['unknown', 'weak', 'fine'])
+}).describe('First chances only: the player answered, or time ran out while they had no teammates'),
+  "subjects": zod.array(zod.object({
+  "subject": zod.string(),
+  "tried": zod.int(),
+  "right": zod.int(),
+  "wrong": zod.int(),
+  "noBuzz": zod.int(),
+  "early": zod.int(),
+  "toReview": zod.int(),
+  "status": zod.enum(['unknown', 'weak', 'fine'])
+}).describe('First chances only: the player answered, or time ran out while they had no teammates')),
+  "unfinished": zod.union([zod.object({
+  "id": zod.string(),
+  "date": zod.string(),
+  "mode": zod.string(),
+  "scoreA": zod.int(),
+  "scoreB": zod.int(),
+  "result": zod.string(),
+  "finished": zod.boolean(),
+  "online": zod.boolean(),
+  "tally": zod.object({
+  "right": zod.int(),
+  "done": zod.int(),
+  "team": zod.boolean().describe('More than one player answered for the team')
+}).describe('Questions that are over, and how many were answered correctly'),
+  "versus": zod.boolean().describe('There was another team')
+}),zod.null()])
 })
 
 
@@ -433,7 +485,14 @@ export const GetDailyResponse = zod.object({
   "scoreA": zod.int(),
   "scoreB": zod.int(),
   "result": zod.string(),
-  "finished": zod.boolean()
+  "finished": zod.boolean(),
+  "online": zod.boolean(),
+  "tally": zod.object({
+  "right": zod.int(),
+  "done": zod.int(),
+  "team": zod.boolean().describe('More than one player answered for the team')
+}).describe('Questions that are over, and how many were answered correctly'),
+  "versus": zod.boolean().describe('There was another team')
 })),
   "results": zod.array(zod.boolean()).nullable().describe('Right or wrong for each question, once finished'),
   "streak": zod.int(),
@@ -483,7 +542,11 @@ export const CreateMatchBody = zod.object({
   "audioEnabled": zod.boolean().optional(),
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
-  "questionIds": zod.array(zod.string()).max(createMatchBodyConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
+  "questionIds": zod.array(zod.string()).max(createMatchBodyConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "similarTo": zod.object({
+  "questionId": zod.string(),
+  "heard": zod.boolean().optional()
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 })
 })
 
@@ -523,7 +586,11 @@ export const CreateMatchResponse = zod.object({
   "audioEnabled": zod.boolean().optional(),
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
-  "questionIds": zod.array(zod.string()).max(createMatchResponseConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
+  "questionIds": zod.array(zod.string()).max(createMatchResponseConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "similarTo": zod.object({
+  "questionId": zod.string(),
+  "heard": zod.boolean().optional()
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -579,7 +646,8 @@ export const CreateMatchResponse = zod.object({
   "answerGiven": zod.string().nullable(),
   "correctAnswer": zod.string().nullable(),
   "explanation": zod.string().nullable(),
-  "note": zod.string().nullable()
+  "note": zod.string().nullable(),
+  "tried": zod.boolean().describe('Someone answered this question')
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -609,7 +677,12 @@ export const CreateMatchResponse = zod.object({
   "at": zod.string(),
   "text": zod.string()
 })),
-  "audioKey": zod.string()
+  "audioKey": zod.string(),
+  "tally": zod.object({
+  "right": zod.int(),
+  "done": zod.int(),
+  "team": zod.boolean().describe('More than one player answered for the team')
+}).describe('Questions that are over, and how many were answered correctly')
 })
 
 
@@ -656,7 +729,11 @@ export const GetMatchResponse = zod.object({
   "audioEnabled": zod.boolean().optional(),
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
-  "questionIds": zod.array(zod.string()).max(getMatchResponseConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
+  "questionIds": zod.array(zod.string()).max(getMatchResponseConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "similarTo": zod.object({
+  "questionId": zod.string(),
+  "heard": zod.boolean().optional()
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -712,7 +789,8 @@ export const GetMatchResponse = zod.object({
   "answerGiven": zod.string().nullable(),
   "correctAnswer": zod.string().nullable(),
   "explanation": zod.string().nullable(),
-  "note": zod.string().nullable()
+  "note": zod.string().nullable(),
+  "tried": zod.boolean().describe('Someone answered this question')
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -742,7 +820,12 @@ export const GetMatchResponse = zod.object({
   "at": zod.string(),
   "text": zod.string()
 })),
-  "audioKey": zod.string()
+  "audioKey": zod.string(),
+  "tally": zod.object({
+  "right": zod.int(),
+  "done": zod.int(),
+  "team": zod.boolean().describe('More than one player answered for the team')
+}).describe('Questions that are over, and how many were answered correctly')
 })
 
 
@@ -801,7 +884,11 @@ export const MatchActionResponse = zod.object({
   "audioEnabled": zod.boolean().optional(),
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
-  "questionIds": zod.array(zod.string()).max(matchActionResponseConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
+  "questionIds": zod.array(zod.string()).max(matchActionResponseConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "similarTo": zod.object({
+  "questionId": zod.string(),
+  "heard": zod.boolean().optional()
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -857,7 +944,8 @@ export const MatchActionResponse = zod.object({
   "answerGiven": zod.string().nullable(),
   "correctAnswer": zod.string().nullable(),
   "explanation": zod.string().nullable(),
-  "note": zod.string().nullable()
+  "note": zod.string().nullable(),
+  "tried": zod.boolean().describe('Someone answered this question')
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -887,7 +975,12 @@ export const MatchActionResponse = zod.object({
   "at": zod.string(),
   "text": zod.string()
 })),
-  "audioKey": zod.string()
+  "audioKey": zod.string(),
+  "tally": zod.object({
+  "right": zod.int(),
+  "done": zod.int(),
+  "team": zod.boolean().describe('More than one player answered for the team')
+}).describe('Questions that are over, and how many were answered correctly')
 })
 
 
@@ -1031,7 +1124,11 @@ export const CreateRoomResponse = zod.object({
   "audioEnabled": zod.boolean().optional(),
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
-  "questionIds": zod.array(zod.string()).max(createRoomResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
+  "questionIds": zod.array(zod.string()).max(createRoomResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "similarTo": zod.object({
+  "questionId": zod.string(),
+  "heard": zod.boolean().optional()
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -1087,7 +1184,8 @@ export const CreateRoomResponse = zod.object({
   "answerGiven": zod.string().nullable(),
   "correctAnswer": zod.string().nullable(),
   "explanation": zod.string().nullable(),
-  "note": zod.string().nullable()
+  "note": zod.string().nullable(),
+  "tried": zod.boolean().describe('Someone answered this question')
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -1117,7 +1215,12 @@ export const CreateRoomResponse = zod.object({
   "at": zod.string(),
   "text": zod.string()
 })),
-  "audioKey": zod.string()
+  "audioKey": zod.string(),
+  "tally": zod.object({
+  "right": zod.int(),
+  "done": zod.int(),
+  "team": zod.boolean().describe('More than one player answered for the team')
+}).describe('Questions that are over, and how many were answered correctly')
 }),zod.null()]),
   "clip": zod.union([zod.object({
   "url": zod.string(),
@@ -1244,7 +1347,11 @@ export const JoinRoomResponse = zod.object({
   "audioEnabled": zod.boolean().optional(),
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
-  "questionIds": zod.array(zod.string()).max(joinRoomResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
+  "questionIds": zod.array(zod.string()).max(joinRoomResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "similarTo": zod.object({
+  "questionId": zod.string(),
+  "heard": zod.boolean().optional()
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -1300,7 +1407,8 @@ export const JoinRoomResponse = zod.object({
   "answerGiven": zod.string().nullable(),
   "correctAnswer": zod.string().nullable(),
   "explanation": zod.string().nullable(),
-  "note": zod.string().nullable()
+  "note": zod.string().nullable(),
+  "tried": zod.boolean().describe('Someone answered this question')
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -1330,7 +1438,12 @@ export const JoinRoomResponse = zod.object({
   "at": zod.string(),
   "text": zod.string()
 })),
-  "audioKey": zod.string()
+  "audioKey": zod.string(),
+  "tally": zod.object({
+  "right": zod.int(),
+  "done": zod.int(),
+  "team": zod.boolean().describe('More than one player answered for the team')
+}).describe('Questions that are over, and how many were answered correctly')
 }),zod.null()]),
   "clip": zod.union([zod.object({
   "url": zod.string(),
@@ -1490,7 +1603,11 @@ export const RoomActionResponse = zod.object({
   "audioEnabled": zod.boolean().optional(),
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
-  "questionIds": zod.array(zod.string()).max(roomActionResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
+  "questionIds": zod.array(zod.string()).max(roomActionResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "similarTo": zod.object({
+  "questionId": zod.string(),
+  "heard": zod.boolean().optional()
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -1546,7 +1663,8 @@ export const RoomActionResponse = zod.object({
   "answerGiven": zod.string().nullable(),
   "correctAnswer": zod.string().nullable(),
   "explanation": zod.string().nullable(),
-  "note": zod.string().nullable()
+  "note": zod.string().nullable(),
+  "tried": zod.boolean().describe('Someone answered this question')
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -1576,7 +1694,12 @@ export const RoomActionResponse = zod.object({
   "at": zod.string(),
   "text": zod.string()
 })),
-  "audioKey": zod.string()
+  "audioKey": zod.string(),
+  "tally": zod.object({
+  "right": zod.int(),
+  "done": zod.int(),
+  "team": zod.boolean().describe('More than one player answered for the team')
+}).describe('Questions that are over, and how many were answered correctly')
 }),zod.null()]),
   "clip": zod.union([zod.object({
   "url": zod.string(),
@@ -1703,7 +1826,11 @@ export const SyncRoomResponse = zod.object({
   "audioEnabled": zod.boolean().optional(),
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
-  "questionIds": zod.array(zod.string()).max(syncRoomResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
+  "questionIds": zod.array(zod.string()).max(syncRoomResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "similarTo": zod.object({
+  "questionId": zod.string(),
+  "heard": zod.boolean().optional()
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 }),
   "phase": zod.enum(['ready', 'tossup', 'recognized', 'judging', 'bonus', 'result', 'halftime', 'finished']),
   "teamNames": zod.object({
@@ -1759,7 +1886,8 @@ export const SyncRoomResponse = zod.object({
   "answerGiven": zod.string().nullable(),
   "correctAnswer": zod.string().nullable(),
   "explanation": zod.string().nullable(),
-  "note": zod.string().nullable()
+  "note": zod.string().nullable(),
+  "tried": zod.boolean().describe('Someone answered this question')
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -1789,7 +1917,12 @@ export const SyncRoomResponse = zod.object({
   "at": zod.string(),
   "text": zod.string()
 })),
-  "audioKey": zod.string()
+  "audioKey": zod.string(),
+  "tally": zod.object({
+  "right": zod.int(),
+  "done": zod.int(),
+  "team": zod.boolean().describe('More than one player answered for the team')
+}).describe('Questions that are over, and how many were answered correctly')
 }),zod.null()]),
   "clip": zod.union([zod.object({
   "url": zod.string(),
@@ -1866,7 +1999,11 @@ export const PreviewMatchBody = zod.object({
   "audioEnabled": zod.boolean().optional(),
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
-  "questionIds": zod.array(zod.string()).max(previewMatchBodyConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own')
+  "questionIds": zod.array(zod.string()).max(previewMatchBodyConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "similarTo": zod.object({
+  "questionId": zod.string(),
+  "heard": zod.boolean().optional()
+}).optional().describe('Custom mode only: questions like this one, new ones unless heard is set')
 })
 })
 
@@ -1876,7 +2013,14 @@ export const PreviewMatchResponse = zod.object({
   "subjects": zod.array(zod.object({
   "name": zod.string(),
   "count": zod.int()
-}))
+})),
+  "similar": zod.union([zod.object({
+  "subtopic": zod.string(),
+  "topic": zod.string(),
+  "onSubtopic": zod.int(),
+  "onTopic": zod.int(),
+  "heard": zod.int()
+}),zod.null()])
 })
 
 
@@ -1891,7 +2035,8 @@ export const ListAttemptsQueryParams = zod.object({
   "set": zod.coerce.number().int().optional(),
   "kind": zod.enum(['tossup', 'bonus']).optional(),
   "day": zod.coerce.string().optional(),
-  "result": zod.enum(['answered', 'correct', 'missed', 'nobuzz', 'first', 'firstright', 'firstmissed', 'interrupts', 'timed', 'toreview', 'recovered']).optional(),
+  "result": zod.enum(['answered', 'correct', 'missed', 'nobuzz', 'first', 'firstright', 'firstmissed', 'interrupts', 'timed', 'toreview', 'recovered', 'firstanswered', 'firstnobuzz', 'firstnotright']).optional(),
+  "tag": zod.enum(['unknown', 'slip', 'early', 'misheard', 'none']).optional(),
   "page": zod.coerce.number().int().optional()
 })
 
@@ -1920,7 +2065,10 @@ export const ListAttemptsResponse = zod.object({
   "explanation": zod.string(),
   "note": zod.string().nullable(),
   "scorable": zod.boolean(),
-  "tag": zod.union([zod.literal('unknown'),zod.literal('slip'),zod.literal('early'),zod.literal('misheard'),zod.literal(null)]).nullable()
+  "tag": zod.union([zod.literal('unknown'),zod.literal('slip'),zod.literal('early'),zod.literal('misheard'),zod.literal(null)]).nullable(),
+  "own": zod.boolean(),
+  "firstAnswer": zod.boolean(),
+  "heardBefore": zod.boolean()
 }))
 })
 

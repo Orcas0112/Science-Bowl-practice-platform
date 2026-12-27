@@ -38,4 +38,7 @@ export interface Attempt {
   scorable: boolean;
   /** @nullable */
   tag: AttemptTag;
+  own: boolean;
+  firstAnswer: boolean;
+  heardBefore: boolean;
 }

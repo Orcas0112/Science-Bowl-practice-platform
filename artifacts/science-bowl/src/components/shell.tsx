@@ -1,24 +1,86 @@
 import { useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { Moon, Sun, Users } from "lucide-react";
+import { Award, ChevronDown, LayoutGrid, Moon, Settings, Sun, Users, type LucideIcon } from "lucide-react";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Mark } from "./mark";
 import { FlairBadge } from "./flair";
 import { usePlayer } from "@/lib/player";
+import { isHere, MAIN, PROFILE } from "@/lib/nav";
 import { applyTheme, setPrefs, usePrefs } from "@/lib/prefs";
 import { cn } from "@/lib/utils";
 
 export const APP_VERSION = "0.9.3";
 
-const NAV = [
-  { href: "/", label: "Play" },
-  { href: "/multiplayer", label: "Multiplayer" },
-  { href: "/daily", label: "Daily" },
-  { href: "/bank", label: "Question Bank" },
-  { href: "/performance", label: "My Progress" },
-  { href: "/achievements", label: "Awards" },
-  { href: "/collection", label: "Collection" },
-  { href: "/settings", label: "Settings" },
-];
+/** On a phone this is a row of its own, so that every place fits without sliding it sideways. */
+function MainNav({ className, tight }: { className?: string; tight?: boolean }) {
+  const [loc] = useLocation();
+  return (
+    <nav aria-label="Main" className={className}>
+      <ul className={cn("flex text-sm", tight ? "justify-between" : "gap-0.5")}>
+        {MAIN.map((n) => {
+          const active = isHere(n.href, loc), online = n.href === "/multiplayer";
+          return (
+            <li key={n.href}>
+              <Link
+                href={n.href}
+                aria-current={active ? "page" : undefined}
+                data-testid={`link-nav-${n.label.toLowerCase().replace(/\s/g, "-")}${tight ? "-phone" : ""}`}
+                className={cn(
+                  "flex items-center gap-1.5 whitespace-nowrap border-b-2 border-transparent text-muted-foreground hover:text-foreground",
+                  tight ? "h-11 px-1 text-[13px] min-[360px]:text-sm" : "h-12 px-2.5",
+                  active && "border-foreground text-foreground",
+                  online && "font-semibold text-team-a hover:text-team-a",
+                  online && active && "border-team-a",
+                )}
+              >
+                {online && !tight && <Users className="w-3.5 h-3.5" />}
+                {n.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
+const PROFILE_ICONS: Record<string, LucideIcon> = { "/achievements": Award, "/collection": LayoutGrid, "/settings": Settings };
+function ProfileMenu() {
+  const [loc] = useLocation();
+  const { player } = usePlayer();
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        data-testid="button-profile"
+        aria-label={`${player.nickname}: awards, collection and settings`}
+        className="flex items-center gap-1.5 h-11 px-1 -mr-1 rounded-sm hover:bg-muted data-[state=open]:bg-muted"
+      >
+        <span
+          className="w-8 h-8 grid place-items-center font-display font-semibold text-sm text-background"
+          style={{ background: player.color || "hsl(var(--primary))" }}
+        >
+          {player.initials}
+        </span>
+        <FlairBadge flair={player.flair} className="w-8 h-8" />
+        <ChevronDown className="w-4 h-4 text-muted-foreground" aria-hidden />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-52" data-testid="menu-profile">
+        <DropdownMenuLabel className="truncate">{player.nickname}</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        {PROFILE.map((n) => {
+          const Icon = PROFILE_ICONS[n.href]!;
+          return (
+            <DropdownMenuItem key={n.href} asChild className="h-11 cursor-pointer">
+              <Link href={n.href} aria-current={isHere(n.href, loc) ? "page" : undefined} data-testid={`link-profile-${n.label.toLowerCase()}`} className={cn(isHere(n.href, loc) && "font-semibold")}>
+                <Icon /> {n.label}
+              </Link>
+            </DropdownMenuItem>
+          );
+        })}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
 
 export function useToggleTheme() {
   const prefs = usePrefs();
@@ -32,7 +94,6 @@ export function useToggleTheme() {
 }
 
 export function Shell({ children }: { children: ReactNode }) {
-  const [loc] = useLocation();
   const { player, recordEvent } = usePlayer();
   const prefs = usePrefs();
   const toggle = useToggleTheme();
@@ -61,51 +122,21 @@ export function Shell({ children }: { children: ReactNode }) {
           >
             <Mark className={cn("w-6 h-6 transition-transform duration-700", spun && "rotate-180")} />
           </button>
-          <Link href="/" className="font-display font-semibold text-[17px] whitespace-nowrap hidden sm:block">
+          <Link href="/" className={cn("font-display font-semibold text-[17px] whitespace-nowrap", player.flair && "hidden min-[400px]:block")}>
             Science Bowl Arena
           </Link>
-          <nav className="flex-1 overflow-x-auto">
-            <ul className="flex gap-0.5 text-sm">
-              {NAV.map((n) => {
-                const active = n.href === "/" ? loc === "/" : loc.startsWith(n.href);
-                return (
-                  <li key={n.href}>
-                    <Link
-                      href={n.href}
-                      data-testid={`link-nav-${n.label.toLowerCase().replace(/\s/g, "-")}`}
-                      className={cn(
-                        "block px-2.5 h-12 leading-[48px] whitespace-nowrap border-b-2 border-transparent text-muted-foreground hover:text-foreground",
-                        active && "border-foreground text-foreground",
-                        n.href === "/multiplayer" && "inline-flex items-center gap-1.5 font-semibold text-team-a hover:text-team-a",
-                        n.href === "/multiplayer" && active && "border-team-a",
-                      )}
-                    >
-                      {n.href === "/multiplayer" && <Users className="w-3.5 h-3.5" />}
-                      {n.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
+          <MainNav className="hidden md:block" />
           <button
             data-testid="button-toggle-theme"
             onClick={toggle}
-            className="w-8 h-8 grid place-items-center text-muted-foreground hover:text-foreground"
+            className="ml-auto w-8 h-8 grid place-items-center text-muted-foreground hover:text-foreground"
             aria-label="Toggle dark mode"
           >
             {prefs.theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
-          <Link href="/settings" className="flex items-center gap-2" data-testid="link-profile">
-            <span
-              className="w-8 h-8 grid place-items-center font-display font-semibold text-sm text-background"
-              style={{ background: player.color || "hsl(var(--primary))" }}
-            >
-              {player.initials}
-            </span>
-            <FlairBadge flair={player.flair} className="w-8 h-8" />
-          </Link>
+          <ProfileMenu />
         </div>
+        <MainNav tight className="md:hidden border-t px-3" />
       </header>
       <main className="flex-1">{children}</main>
       <Footer />

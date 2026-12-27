@@ -30,6 +30,7 @@ export interface SubjectInfo {
   tossups: number;
   bonuses: number;
   topics: TopicInfo[];
+  alsoTopics: TopicInfo[];
 }
 
 export interface BankSummary {
@@ -117,6 +118,7 @@ export interface QuestionDetail {
   source: string;
   /** @nullable */
   pairId: string | null;
+  printedCategory: string;
 }
 
 export interface PlayerInput {
@@ -323,6 +325,14 @@ export const MatchConfigDifficulty = {
   champion: 'champion',
 } as const;
 
+/**
+ * Custom mode only: questions like this one, new ones unless heard is set
+ */
+export type MatchConfigSimilarTo = {
+  questionId: string;
+  heard?: boolean;
+};
+
 export interface MatchConfig {
   mode: MatchConfigMode;
   subjects?: SubjectWeight[];
@@ -351,6 +361,8 @@ export interface MatchConfig {
      * @maxItems 200
      */
   questionIds?: string[];
+  /** Custom mode only: questions like this one, new ones unless heard is set */
+  similarTo?: MatchConfigSimilarTo;
 }
 
 export interface MatchInput {
@@ -445,6 +457,8 @@ export interface Result {
   explanation: string | null;
   /** @nullable */
   note: string | null;
+  /** Someone answered this question */
+  tried: boolean;
 }
 
 export type RewardKind = typeof RewardKind[keyof typeof RewardKind];
@@ -516,6 +530,16 @@ export type MatchStateScores = {
   B: number;
 };
 
+/**
+ * Questions that are over, and how many were answered correctly
+ */
+export interface Tally {
+  right: number;
+  done: number;
+  /** More than one player answered for the team */
+  team: boolean;
+}
+
 export interface MatchState {
   id: string;
   version: number;
@@ -551,6 +575,7 @@ export interface MatchState {
   moments: Moment[];
   log: LogEntry[];
   audioKey: string;
+  tally: Tally;
 }
 
 export type MatchActionType = typeof MatchActionType[keyof typeof MatchActionType];
@@ -654,6 +679,10 @@ export interface MatchSummary {
   scoreB: number;
   result: string;
   finished: boolean;
+  online: boolean;
+  tally: Tally;
+  /** There was another team */
+  versus: boolean;
 }
 
 export type TopicProgressStatus = typeof TopicProgressStatus[keyof typeof TopicProgressStatus];
@@ -674,6 +703,52 @@ export interface TopicProgress {
   noBuzz: number;
   toReview: number;
   status: TopicProgressStatus;
+  wrong: number;
+}
+
+export type FirstChancesStatus = typeof FirstChancesStatus[keyof typeof FirstChancesStatus];
+
+
+export const FirstChancesStatus = {
+  unknown: 'unknown',
+  weak: 'weak',
+  fine: 'fine',
+} as const;
+
+/**
+ * First chances only: the player answered, or time ran out while they had no teammates
+ */
+export interface FirstChances {
+  tried: number;
+  right: number;
+  wrong: number;
+  noBuzz: number;
+  early: number;
+  toReview: number;
+  status: FirstChancesStatus;
+}
+
+export type SubjectProgressStatus = typeof SubjectProgressStatus[keyof typeof SubjectProgressStatus];
+
+
+export const SubjectProgressStatus = {
+  unknown: 'unknown',
+  weak: 'weak',
+  fine: 'fine',
+} as const;
+
+/**
+ * First chances only: the player answered, or time ran out while they had no teammates
+ */
+export interface SubjectProgress {
+  subject: string;
+  tried: number;
+  right: number;
+  wrong: number;
+  noBuzz: number;
+  early: number;
+  toReview: number;
+  status: SubjectProgressStatus;
 }
 
 export interface Stats {
@@ -699,6 +774,9 @@ export interface Stats {
   recovered: number;
   topics: TopicProgress[];
   byTopic: Accuracy[];
+  firstChances: FirstChances;
+  subjects: SubjectProgress[];
+  unfinished: MatchSummary | null;
 }
 
 export interface DailyFriend {
@@ -1024,6 +1102,9 @@ export interface Attempt {
   scorable: boolean;
   /** @nullable */
   tag: AttemptTag;
+  own: boolean;
+  firstAnswer: boolean;
+  heardBefore: boolean;
 }
 
 export interface AttemptPage {
@@ -1058,10 +1139,19 @@ export interface MissTag {
   tag: string | null;
 }
 
+export interface SimilarPlan {
+  subtopic: string;
+  topic: string;
+  onSubtopic: number;
+  onTopic: number;
+  heard: number;
+}
+
 export interface MatchPreview {
   available: number;
   selected: number;
   subjects: CountItem[];
+  similar: SimilarPlan | null;
 }
 
 export type ListQuestionsParams = {
@@ -1100,6 +1190,7 @@ export type ListAttemptsParams = {
   kind?: ListAttemptsKind;
   day?: string;
   result?: ListAttemptsResult;
+  tag?: ListAttemptsTag;
   page?: number;
 };
 
@@ -1126,5 +1217,19 @@ export const ListAttemptsResult = {
   timed: 'timed',
   toreview: 'toreview',
   recovered: 'recovered',
+  firstanswered: 'firstanswered',
+  firstnobuzz: 'firstnobuzz',
+  firstnotright: 'firstnotright',
+} as const;
+
+export type ListAttemptsTag = typeof ListAttemptsTag[keyof typeof ListAttemptsTag];
+
+
+export const ListAttemptsTag = {
+  unknown: 'unknown',
+  slip: 'slip',
+  early: 'early',
+  misheard: 'misheard',
+  none: 'none',
 } as const;
 

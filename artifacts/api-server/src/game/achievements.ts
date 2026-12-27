@@ -12,6 +12,8 @@ export interface MatchRecord {
   winner: Team | "tie" | null; events: GameEvent[]; seats: Seat[]; violations: number; corrections: number;
   /** Online matches only: identified people by seat, seen from the owner's side. */
   people?: Record<string, string>;
+  /** When each question was first read in this match. Matches from before this was kept have none. */
+  heard?: Record<string, string>;
   /** The owner's team seats in true captain, 1, 2, 3 order. */
   order?: string[];
 }
@@ -42,6 +44,8 @@ export interface Achievement {
 interface Ev extends GameEvent { m: MatchRecord; day: string; isNew: boolean; missedOn: string | null }
 export interface Derived extends Context {
   all: Ev[]; mine: Ev[]; finished: MatchRecord[]; clean: MatchRecord[]; qualifying: MatchRecord[]; team: MatchRecord[];
+  /** Speed and early buzzes count only the first time a question is ever read to the player. */
+  fresh: (m: MatchRecord, e: GameEvent) => boolean;
 }
 
 const opponents = (m: MatchRecord) => m.seats.some((s) => s.team === "B");
@@ -54,7 +58,12 @@ export const localDay = (at: string | number | Date) => DAY.format(new Date(at))
 
 export function derive(c: Context): Derived {
   const seen = new Set<string>(), missed = new Map<string, string>();
-  const all: Ev[] = [];
+  const all: Ev[] = [], firstHeard = new Map<string, { at: string; m: MatchRecord }>();
+  const hear = (qid: string, at: string, m: MatchRecord) => { if (!firstHeard.has(qid) || at < firstHeard.get(qid)!.at) firstHeard.set(qid, { at, m }); };
+  for (const m of c.matches) {
+    for (const [qid, at] of Object.entries(m.heard ?? {})) hear(qid, at, m);
+    for (const e of m.events) if (!m.heard?.[e.qid]) hear(e.qid, e.at, m);
+  }
   for (const m of c.matches)
     for (const e of m.events) {
       const day = localDay(e.at);
@@ -66,6 +75,8 @@ export function derive(c: Context): Derived {
   const clean = finished.filter((m) => m.corrections === 0 && tossups(m) >= 5);
   const competitive = clean.filter((m) => opponents(m) && tossups(m) >= 10 && m.config.difficulty !== "rookie");
   return {
+    // Old matches cannot say when a question was first read, so what they earned stands under the old rule.
+    fresh: (m, e) => !m.heard?.[e.qid] || firstHeard.get(e.qid)!.m === m,
     ...c, all, mine: all.filter((e) => e.seat === OWNER), finished, clean,
     qualifying: competitive.filter((m) => m.config.answerMethod !== "judge"),
     team: competitive.filter(fourHumans),
@@ -189,16 +200,16 @@ add(24, "The 18-Point Turn", "Receive four points from an opposing interruption 
   (c) => any(c.matches.some((m) => pairs(m).some((t) => m.events.some((e) => e.tossIndex === t.tossIndex && e.penaltyTo === "A")))));
 
 // 25-36 timing
-const buzzed = (c: Derived, lo: number, hi: number) => right(c).filter((e) => e.kind === "tossup" && e.msAfterRead !== null && e.msAfterRead >= lo && e.msAfterRead <= hi);
-add(25, "Right on the Dot", "Correctly buzz approximately one second after complete question reading.", "Uncommon", "clock", (c) => any(buzzed(c, 900, 1100).length > 0));
-add(26, "Not Even Close, Actually", "Buzz during the final 0.2 seconds of the toss-up window and answer correctly.", "Rare", "clock", (c) => any(buzzed(c, 4800, 5200).length > 0));
-add(27, "Apparently I Knew That", "Correctly interrupt within the first 15% of question content.", "Epic", "bolt", (c) => any(right(c).some((e) => e.interrupted && e.fraction !== null && e.fraction <= 0.15)));
+const buzzed = (c: Derived, lo: number, hi: number) => right(c).filter((e) => c.fresh(e.m, e) && e.kind === "tossup" && e.msAfterRead !== null && e.msAfterRead >= lo && e.msAfterRead <= hi);
+add(25, "Right on the Dot", "Correctly buzz approximately one second after complete question reading. Only the first time you hear a question.", "Uncommon", "clock", (c) => any(buzzed(c, 900, 1100).length > 0));
+add(26, "Not Even Close, Actually", "Buzz during the final 0.2 seconds of the toss-up window and answer correctly. Only the first time you hear a question.", "Rare", "clock", (c) => any(buzzed(c, 4800, 5200).length > 0));
+add(27, "Apparently I Knew That", "Correctly interrupt within the first 15% of question content. Only the first time you hear a question.", "Epic", "bolt", (c) => any(right(c).some((e) => c.fresh(e.m, e) && e.interrupted && e.fraction !== null && e.fraction <= 0.15)));
 const lastSecond = (c: Derived, ms: number) => any(right(c).some((e) => e.kind === "bonus" && e.remainingMs !== null && e.remainingMs > 0 && e.remainingMs <= ms));
 add(28, "I Was Still Thinking", "Begin a correct bonus response during its final second.", "Rare", "clock", (c) => lastSecond(c, 1000));
 add(29, "Time Traveler", "Correctly answer a toss-up before the half expires and complete its associated bonus after the clock reaches zero.", "Rare", "clock",
   (c) => any(c.matches.some((m) => pairs(m).some((t) => !t.expired && m.events.some((b) => b.kind === "bonus" && b.tossIndex === t.tossIndex && b.expired && b.correct)))));
-add(30, "Clockwork", "Record three correct buzzes in one match with reaction times that round to the same tenth of a second.", "Epic", "gear",
-  (c) => perMatch(c.matches, (_m, me) => { const n: Record<number, number> = {}; for (const e of me) if (e.correct && e.msAfterRead !== null) { const k = Math.round(e.msAfterRead / 100); n[k] = (n[k] ?? 0) + 1; } return max(Object.values(n)); }), { target: 3 });
+add(30, "Clockwork", "Record three correct buzzes in one match with reaction times that round to the same tenth of a second. Only the first time you hear a question.", "Epic", "gear",
+  (c) => perMatch(c.matches, (m, me) => { const n: Record<number, number> = {}; for (const e of me) if (c.fresh(m, e) && e.correct && e.msAfterRead !== null) { const k = Math.round(e.msAfterRead / 100); n[k] = (n[k] ?? 0) + 1; } return max(Object.values(n)); }), { target: 3 });
 add(31, "Hello?", "Correctly answer three toss-ups in one match in which the opposing team never buzzes.", "Uncommon", "wave",
   (c) => perMatch(c.matches.filter(opponents), (_m, me) => me.filter((e) => e.kind === "tossup" && e.correct && !e.otherTeamBuzzed).length), { target: 3 });
 add(32, "Last Orders", "Secure a victory by correctly answering an earned bonus after the match clock expires.", "Epic", "flag",
@@ -273,12 +284,12 @@ add(60, "The Sequel Was Better", "Beat your previous score on a historical set w
   any(c.clean.some((m, i) => m.config.sets?.length === 1 && c.clean.slice(0, i).some((p) => String(p.config.sets) === String(m.config.sets) && String(p.config.rounds) === String(m.config.rounds) && m.scores.A > p.scores.A) && c.mine.filter((e) => e.m === m && e.isNew).length >= 10)));
 
 // 61-85 skill
-add(61, "Lightning Reflexes", "Win ten valid buzzes within 0.5 seconds after complete reading and answer correctly.", "Epic", "bolt", (c) => distinct(buzzed(c, 0, 500)), { target: 10 });
-add(62, "Faster Than Light", "Record a correct buzz within 0.2 seconds after complete question reading.", "Epic", "bolt", (c) => any(buzzed(c, 0, 200).length > 0));
-const interrupts = (c: Derived) => c.mine.filter((e) => e.kind === "tossup" && e.interrupted);
-add(63, "Laser Precision", "Correctly answer ten consecutive interrupted toss-ups.", "Legendary", "target", (c) => run(interrupts(c), (e) => e.correct, (e) => e.qid), { target: 10 });
-add(64, "Worth the Risk", "Correctly interrupt five distinct toss-ups in one match.", "Epic", "bolt", (c) => perMatch(c.matches, (_m, me) => me.filter((e) => e.kind === "tossup" && e.interrupted && e.correct).length), { target: 5 });
-add(65, "Calculated Risk", "Maintain at least 90% accuracy across twenty distinct interruptions.", "Epic", "target",
+add(61, "Lightning Reflexes", "Win ten valid buzzes within 0.5 seconds after complete reading and answer correctly. Only the first time you hear a question.", "Epic", "bolt", (c) => distinct(buzzed(c, 0, 500)), { target: 10 });
+add(62, "Faster Than Light", "Record a correct buzz within 0.2 seconds after complete question reading. Only the first time you hear a question.", "Epic", "bolt", (c) => any(buzzed(c, 0, 200).length > 0));
+const interrupts = (c: Derived) => c.mine.filter((e) => c.fresh(e.m, e) && e.kind === "tossup" && e.interrupted);
+add(63, "Laser Precision", "Correctly answer ten consecutive interrupted toss-ups. Only the first time you hear a question.", "Legendary", "target", (c) => run(interrupts(c), (e) => e.correct, (e) => e.qid), { target: 10 });
+add(64, "Worth the Risk", "Correctly interrupt five distinct toss-ups in one match. Only the first time you hear a question.", "Epic", "bolt", (c) => perMatch(c.matches, (m, me) => me.filter((e) => c.fresh(m, e) && e.kind === "tossup" && e.interrupted && e.correct).length), { target: 5 });
+add(65, "Calculated Risk", "Maintain at least 90% accuracy across twenty distinct interruptions. Only the first time you hear a question.", "Epic", "target",
   (c) => { const x = interrupts(c), n = distinct(x); return x.filter((e) => e.correct).length >= 0.9 * x.length ? n : Math.min(n, 19); }, { target: 20 });
 const violationFree = (m: MatchRecord) => m.violations === 0 && !m.events.some((e) => e.seat === OWNER && (e.blurt || (e.interrupted && !e.correct)));
 add(66, "Ice in Your Veins", "Complete a qualifying match without an incorrect interruption, blurt, or invalid buzz.", "Common", "snow",
@@ -438,7 +449,7 @@ const countOf = (ok: (a: Achievement) => boolean) => registry.filter((a) => !a.u
 const isMastery = (a: Achievement) => a.category === "mastery";
 add(141, "The Grand Unified Theory", "Unlock every available subject-mastery achievement.", "Legendary", "atom", (c) => unlockedShare(c, isMastery), { target: countOf(isMastery) });
 add(142, "Maximum Entropy", "Correctly answer 100 consecutive distinct randomly selected questions spanning all six subjects.", "Legendary", "dice", (c) => {
-  const x = c.mine.filter((e) => e.m.config.mode !== "review" && !e.m.config.sets?.length && !e.m.config.subtopics?.length && !e.m.config.topics?.length);
+  const x = c.mine.filter((e) => e.m.config.mode !== "review" && !e.m.config.sets?.length && !e.m.config.subtopics?.length && !e.m.config.topics?.length && !e.m.config.similarTo);
   const n = run(x, (e) => e.correct, (e) => e.qid);
   return window(x, 100, (w) => w.every((e) => e.correct) && distinct(w) === 100 && new Set(w.map((e) => e.subject)).size === 6) ? 100 : Math.min(n, 99);
 }, { target: 100 });
@@ -512,7 +523,7 @@ add(187, "Room Regular", "Finish 10 multiplayer matches.", "Rare", "team", (c) =
 const bonuses = (c: Derived) => right(c).filter((e) => e.kind === "bonus");
 add(188, "Bonus Time", "Answer a bonus correctly.", "Common", "star", (c) => any(bonuses(c).length > 0));
 add(189, "Bonus Hunter", "Answer 25 different bonuses correctly.", "Uncommon", "star", (c) => distinct(bonuses(c)), { target: 25 });
-add(190, "Quick on the Buzzer", "Buzz in before the question ends and get it right.", "Uncommon", "bolt", (c) => any(right(c).some((e) => e.kind === "tossup" && e.interrupted)));
+add(190, "Quick on the Buzzer", "Buzz in before the question ends and get it right. Only the first time you hear a question.", "Uncommon", "bolt", (c) => any(right(c).some((e) => c.fresh(e.m, e) && e.kind === "tossup" && e.interrupted)));
 add(191, "Learned It", "Get a question right that you missed before.", "Common", "loop", (c) => any(right(c).some((e) => e.missedOn !== null)));
 add(192, "Good Sport", "Finish a match to the end, even though the other team wins.", "Common", "balance", (c) => any(played(c).some((m) => opponents(m) && m.winner === "B")));
 

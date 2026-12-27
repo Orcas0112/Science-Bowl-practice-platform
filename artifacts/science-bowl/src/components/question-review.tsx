@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Eye, EyeOff, Minus, Volume2, VolumeX, X } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { getListAttemptsQueryKey, useListAttempts, useTagMiss, type Attempt, type MissTagInputTag } from "@workspace/api-client-react";
+import { getListAttemptsQueryKey, useListAttempts, useTagMiss, type Attempt, type MissTagInputTag, type SimilarPlan } from "@workspace/api-client-react";
 import { Btn, Chip, ErrorRow } from "@/components/kit";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePlayer } from "@/lib/player";
@@ -57,11 +57,11 @@ export function QuestionReplay({ questionId, shown = false, listen: canListen = 
 
 const RESULT = {
   correct: { label: "Correct", icon: Check, tone: "text-ok" },
-  missed: { label: "Missed", icon: X, tone: "text-destructive" },
+  missed: { label: "Incorrect", icon: X, tone: "text-destructive" },
   nobuzz: { label: "No buzz", icon: Minus, tone: "text-foreground" },
   other: { label: "Someone else answered", icon: Minus, tone: "text-muted-foreground" },
 };
-const TAGS: { value: NonNullable<MissTagInputTag>; label: string }[] = [
+export const TAGS: { value: NonNullable<MissTagInputTag>; label: string }[] = [
   { value: "unknown", label: "Didn't know it" },
   { value: "slip", label: "Calculation slip" },
   { value: "early", label: "Buzzed too early" },
@@ -70,15 +70,45 @@ const TAGS: { value: NonNullable<MissTagInputTag>; label: string }[] = [
 export const isMiss = (a: Attempt) => a.result === "missed" || a.result === "nobuzz";
 export const refOf = (a: Attempt) => `Set ${a.set} · Round ${a.round} · ${a.kind === "tossup" ? "Toss-up" : "Bonus"} ${a.number}`;
 
+/** "2 on this subtopic + 3 more on Mechanics" */
+export function planText(p: SimilarPlan) {
+  return [p.onSubtopic && `${p.onSubtopic} on this subtopic`, p.onTopic && `${p.onTopic} ${p.onSubtopic ? "more " : ""}on ${p.topic}`].filter(Boolean).join(" + ");
+}
+
+/** New questions like this one. The player sees what was found before starting. */
+function Similar({ questionId, topic }: { questionId: string; topic: string }) {
+  const { planLike, like, pending } = usePractice();
+  const [plan, setPlan] = useState<SimilarPlan | "looking" | "failed" | null>(null);
+  const look = async () => {
+    setPlan("looking");
+    setPlan((await planLike(questionId).catch(() => null)) ?? "failed");
+  };
+  if (plan === null || plan === "looking")
+    return <Btn variant="line" disabled={pending || plan === "looking"} data-testid="button-similar-one" onClick={() => void look()}>{plan ? "Looking…" : "Practice similar questions"}</Btn>;
+  if (plan === "failed")
+    return <span role="alert" className="text-sm">Could not look for similar questions. <button type="button" className="underline underline-offset-4" onClick={() => void look()}>Try again</button></span>;
+  const fresh = plan.onSubtopic + plan.onTopic, again = Math.min(5, plan.heard);
+  return (
+    <div role="status" className="basis-full border p-3 grid gap-3" data-testid="panel-similar">
+      <p>{fresh ? <><span className="font-medium">{fresh} new {fresh === 1 ? "question" : "questions"}:</span> {planText(plan)}.</> : `You have heard every question on ${topic}.`}</p>
+      <div className="flex flex-wrap gap-2">
+        {fresh > 0 && <Btn disabled={pending} data-testid="button-start-similar" onClick={() => like(questionId, false, fresh)}>Start</Btn>}
+        {fresh < 5 && again > 0 && <Btn variant="line" disabled={pending} data-testid="button-similar-heard" onClick={() => like(questionId, true, again)}>{again === 1 ? "Practice 1 you have heard before" : `Practice ${again} you have heard before`}</Btn>}
+      </div>
+    </div>
+  );
+}
+
 function AttemptRow({ a, n }: { a: Attempt; n?: number }) {
   const [open, setOpen] = useState(false);
   const { playerId } = usePlayer();
-  const { review, similar, pending } = usePractice();
+  const { review, pending } = usePractice();
   const qc = useQueryClient();
   const tagMiss = useTagMiss();
   const [tag, setTag] = useState(a.tag);
   useEffect(() => setTag(a.tag), [a.tag]);
-  const r = RESULT[a.result];
+  const r = RESULT[a.result], label = a.result === "nobuzz" && !a.own ? "Team no buzz" : a.result === "missed" && a.given === "" ? "Time ran out" : r.label;
+  const reason = TAGS.find((t) => t.value === tag)?.label;
   const mark = (value: NonNullable<MissTagInputTag>) => {
     const next = tag === value ? null : value;
     setTag(next);
@@ -96,7 +126,10 @@ function AttemptRow({ a, n }: { a: Attempt; n?: number }) {
           <span className="block text-sm font-medium truncate">{a.topic}</span>
           <span className="block text-xs text-muted-foreground truncate">{a.subject} · {refOf(a)}</span>
         </span>
-        <span className={cn("text-xs shrink-0 text-right max-w-[90px] sm:max-w-none", r.tone)}>{r.label}</span>
+        <span className={cn("text-xs shrink-0 text-right max-w-[90px] sm:max-w-none", r.tone)}>
+          {label}
+          {reason && <span className="block text-muted-foreground" data-testid="text-miss-reason">{reason}</span>}
+        </span>
         <ChevronDown className={cn("w-4 h-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-180")} aria-hidden />
       </button>
       {open && (
@@ -115,6 +148,11 @@ function AttemptRow({ a, n }: { a: Attempt; n?: number }) {
               <dd className="text-base font-medium break-words" data-testid="text-correct-answer">{a.correctAnswer}</dd>
             </div>
           </dl>
+          {(a.first ? a.heardBefore : a.firstAnswer) && (
+            <p className="text-xs text-muted-foreground" data-testid="text-first-note">
+              {a.first ? "Your first chance at this question, but it had been read to you before." : "Your first answer to this question. You did not buzz on your first chance."}
+            </p>
+          )}
           {a.interrupted && <p className="text-xs text-muted-foreground">You buzzed before the question was finished.</p>}
           {a.explanation && <p className="text-muted-foreground leading-relaxed max-w-[75ch]">{a.explanation}</p>}
           {a.note && <p className="text-xs border-l-2 pl-2 text-muted-foreground">{a.note}</p>}
@@ -131,7 +169,7 @@ function AttemptRow({ a, n }: { a: Attempt; n?: number }) {
           )}
           <div className="flex flex-wrap gap-2">
             {a.scorable && <Btn variant="line" disabled={pending} data-testid="button-retry-question" onClick={() => review([a.questionId])}>Try this one again</Btn>}
-            <Btn variant="line" disabled={pending} data-testid="button-similar-one" onClick={() => void similar([a.topic])}>Practice similar questions</Btn>
+            <Similar questionId={a.questionId} topic={a.topic} />
           </div>
         </div>
       )}
@@ -147,7 +185,7 @@ export function AttemptList({ items, numbered }: { items: Attempt[]; numbered?: 
 export function MatchReview({ matchId, title = "Your questions", note }: { matchId: string; title?: string; note?: string }) {
   const { playerId } = usePlayer();
   const params = { playerId, matchId };
-  const q = useListAttempts(params, { query: { queryKey: getListAttemptsQueryKey(params) } });
+  const q = useListAttempts(params, { query: { queryKey: getListAttemptsQueryKey(params), refetchOnMount: "always" } });
   const { review, similar, pending } = usePractice();
   if (q.isLoading) return <Skeleton className="h-40" />;
   if (q.isError || !q.data) return <div className="border bg-card"><ErrorRow onRetry={() => q.refetch()} what="your questions" /></div>;
@@ -155,13 +193,13 @@ export function MatchReview({ matchId, title = "Your questions", note }: { match
   if (!items.length) return null;
   const misses = items.filter(isMiss), again = misses.filter((a) => a.scorable);
   const count = (r: Attempt["result"]) => items.filter((a) => a.result === r).length;
-  const parts = [`${count("correct")} correct`, `${count("missed")} missed`, ...(count("nobuzz") ? [`${count("nobuzz")} no buzz`] : [])];
+  const parts = [`${count("correct")} correct`, `${count("missed")} incorrect`, ...(count("nobuzz") ? [`${count("nobuzz")} no buzz`] : [])];
   return (
     <section className="border bg-card" data-testid="panel-match-review">
       <div className="px-4 py-3 border-b flex flex-wrap items-center gap-x-4 gap-y-3">
         <div className="flex-1 min-w-[180px]">
           <h2 className="font-display text-lg font-semibold">{title}</h2>
-          <div className="text-sm text-muted-foreground">{parts.join(" · ")}</div>
+          <div className="text-sm text-muted-foreground">{parts.join(" · ")}{q.isFetching && <span role="status"> · Updating…</span>}</div>
         </div>
         <div className="flex flex-wrap gap-2">
           {again.length > 0 && <Btn disabled={pending} data-testid="button-review-misses" onClick={() => review(again.map((a) => a.questionId))}>Review my misses</Btn>}

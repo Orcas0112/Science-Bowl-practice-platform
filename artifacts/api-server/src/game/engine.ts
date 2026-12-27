@@ -24,6 +24,10 @@ export function currentQuestion(s: MatchState): Question | null {
 export const teamSeats = (s: MatchState, t: Team) => s.seats.filter((x) => x.team === t);
 export const captain = (s: MatchState, t: Team): Seat | undefined =>
   teamSeats(s, t).find((x) => x.code.endsWith("C")) ?? teamSeats(s, t)[0];
+/** Practice with nobody on the other side: no points to win from anyone, only questions to get right. */
+export const unopposed = (s: MatchState) => !teamSeats(s, "A").length || !teamSeats(s, "B").length;
+/** Questions that are over, and how many of them were answered correctly. `team`: not by one player alone. */
+export const tally = (s: MatchState) => ({ team: teamSeats(s, "A").length > 1, right: s.events.filter((e) => e.correct).length, done: new Set(s.events.map((e) => e.qid)).size });
 export const eligibleTeams = (s: MatchState): Team[] =>
   (["A", "B"] as Team[]).filter((t) => !s.locked.includes(t) && teamSeats(s, t).length > 0);
 
@@ -118,7 +122,7 @@ function rule(s: MatchState, correct: boolean, given: string | null, now: number
     resolved(s, q, true, seat.code, 4, team, "Correct.", given, now);
     return;
   }
-  const penalty = interrupted ? other(team) : null;
+  const penalty = interrupted && teamSeats(s, other(team)).length ? other(team) : null;
   if (penalty) s.scores[penalty] += 4;
   s.locked.push(team);
   record(s, q, now, { ...base, penaltyTo: penalty });
@@ -136,6 +140,8 @@ function finish(s: MatchState, now: number) {
   s.phase = "finished";
   s.finishedAt = new Date(now).toISOString();
   s.winner = s.scores.A === s.scores.B ? "tie" : s.scores.A > s.scores.B ? "A" : "B";
+  const { right, done } = tally(s);
+  if (unopposed(s)) return say(s, `${right} of ${done} correct.`, now);
   say(s, s.winner === "tie" ? `Final score: tied at ${s.scores.A}.` : `Final score: ${s.teamNames.A} ${s.scores.A}. ${s.teamNames.B} ${s.scores.B}.`, now);
 }
 
@@ -155,7 +161,8 @@ function advance(s: MatchState, now: number, random: () => number, moreTiebreake
       s.bonusTeam = "A"; s.recognized = captain(s, "A")!.code;
     } else loadQuestion(s, "tossup", now, random);
   };
-  const tied = s.scores.A === s.scores.B;
+  // With nobody on the other side there is no tie to break.
+  const tied = s.scores.A === s.scores.B && !unopposed(s);
   const startTiebreak = () => {
     const extra = moreTiebreakers();
     if (!extra.length) return finish(s, now);
@@ -191,6 +198,7 @@ export function apply(s: MatchState, a: Action, now: number, random: () => numbe
       need(s.phase === "ready", "No question is waiting to be read.");
       s.phase = s.current === "tossup" ? "tossup" : "bonus";
       s.readingStarted = true;
+      if (!s.heard?.[q.id]) s.heard = { ...s.heard, [q.id]: new Date(now).toISOString() };
       if (s.halfMs !== null && s.clockStartedAt === null) s.clockStartedAt = now;
       return;
     case "reading_finished":
