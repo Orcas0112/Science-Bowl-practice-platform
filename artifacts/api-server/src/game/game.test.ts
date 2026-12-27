@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import assert from "node:assert/strict";
 import { byId, inSubject, questions, SUBJECTS } from "./bank";
-import { evaluate } from "./answers";
+import { evaluate, orderMatters } from "./answers";
 import { apply, loadQuestion, RuleError, type Action } from "./engine";
 import { attempts, history, repeated, topicProgress } from "./attempts";
 import { momentsFor, stats } from "./stats";
@@ -1308,6 +1308,24 @@ test("every mapped question is a scored middle school Physics or Energy question
     assert.ok(card.name && card.focus && card.whereToLook && card.lesson.title && card.lesson.url.startsWith("https://"), id);
   }
   for (const h of concepts.heldOut) assert.equal(studyCard(h.questionId), null, `${h.questionId} was left out on purpose`);
+});
+
+test("the order counts when a question asks for one, and only then", () => {
+  const stars = byId.get("S12-R02-B23")!;
+  assert.match(stars.speech, /^Rank the following three spectral types/);
+  for (const right of ["1, 2, 3", "1 2 3", "1,2 ,3", "one, two, and three"]) assert.equal(evaluate(stars, right), "correct", right);
+  for (const wrong of ["2, 1 ,3", "3, 2, 1", "1, 3, 2", "1, 2"]) for (const spoken of [false, true]) assert.equal(evaluate(stars, wrong, spoken), "incorrect", wrong);
+
+  const lists = questions.filter((q) => q.format !== "mc" && !q.skipScoring && /^\d+(, \d+| and \d+|, and \d+)+$/.test(q.answer));
+  const swapped = (q: Question) => q.answer.match(/\d+/g)!.reverse().join(", ");
+  const asked = lists.filter((q) => /\b(rank|order|place|arrange) /i.test(q.speech) && !/identify all/i.test(q.speech));
+  assert.ok(asked.length > 80 && lists.length - asked.length > 100);
+  for (const q of lists) {
+    const inOrder = asked.includes(q) || ["S14-R13-B07", "S14-R13-TU21"].includes(q.id);
+    assert.equal(orderMatters(q.speech), inOrder, q.id);
+    assert.equal(evaluate(q, q.answer), "correct", q.id);
+    assert.equal(evaluate(q, swapped(q)), inOrder ? "incorrect" : "correct", q.id);
+  }
 });
 
 test("each concept has one sentence, a lesson of its own list, and at least 2 questions", () => {
