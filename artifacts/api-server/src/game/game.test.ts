@@ -1429,7 +1429,7 @@ test("answers written with the symbol buttons mean what they show", () => {
     "S12-R01-B11": ["√(110)", "√110", "sqrt(110)"], "S11-R01-B19": ["5√(2)", "5×√(2)", "(5)√(2)", "5sqrt(2)"], "S11-R15-B12": ["∛(4)", "cbrt(4)"], "S11-R03-B23": ["−2+√(3)", "√(3)−2"], "S11-R09-B12": ["24√(π)"],
     "S11-R03-TU03": ["49π", "49×π", "(49)π", "49pi"], "S13-R05-B21": ["16π²", "16π^(2)"], "S13-R17-TU06": ["10^(−16)", "10^-16"], "S13-R08-B11": ["7.5×10^(−14)"], "S11-R07-B19": ["2×3×7²"],
     "S11-R03-B03": ["(3)/(10)", "3÷10", "3/10"], "S11-R04-B18": ["−(7)/(9)", "(−7)/(9)", "−(7/9)"], "S11-R12-TU18": ["(1)/(x)", "1÷x"], "S16-R09-B05": ["(v)/(4)", "v÷4"], "S11-R02-B04": ["((2)/(3), (−26)/(3))", "((2)/(3), −8 (2)/(3))"],
-    "S14-R12-TU12": ["sp²", "sp^(2)"], "S16-R06-B17": ["1s^(2)2s^(2)2p^(1)", "1s²2s²2p^(1)"], "S12-R11-B01": ["Fe³⁺", "Fe^(3+)"], "S11-R08-B11": ["CO2"], "S12-R05-TU21": ["−8, ±1"], "S11-R05-B16": ["−64", "(−64)"], "S11-R11-TU16": ["(8, −3)"],
+    "S14-R12-TU12": ["sp²", "sp^(2)"], "S16-R06-B17": ["1s^(2)2s^(2)2p^(1)", "1s²2s²2p^(1)", "1s^(2) 2s^(2) 2p^(1)", "1s² 2s² 2p^(1)", "1s^2 2s^2 2p^(1)", "1s^2 2s^2 2p^1", "1s^22s^22p^1"], "S12-R11-B01": ["Fe³⁺", "Fe^(3+)"], "S11-R08-B11": ["CO2"], "S12-R05-TU21": ["−8, ±1"], "S11-R05-B16": ["−64", "(−64)"], "S11-R11-TU16": ["(8, −3)"],
   };
   for (const [id, all] of Object.entries(right)) for (const given of all) assert.equal(evaluate(byId.get(id)!, given), "correct", `${id}: ${given}`);
   const wrong: Record<string, string[]> = {
@@ -1437,7 +1437,7 @@ test("answers written with the symbol buttons mean what they show", () => {
     "S11-R15-B12": ["√(4)", "3√(4)", "4³"], "S11-R03-B23": ["2+√(3)", "−2−√(3)", "√(3−2)", "−2±√(3)"], "S11-R16-TU18": ["4±√(10)", "√(4+10)"], "S11-R09-B12": ["√(24π)", "24π"],
     "S11-R03-TU03": ["49π²", "49", "π", "4(9)π", "−49π"], "S13-R05-B21": ["(16π)²", "16π³"], "S13-R17-TU06": ["10^(16)", "−10^(16)", "(−10)^(16)"], "S13-R08-B11": ["7.5×10^(14)", "7.5÷10^(−14)"],
     "S11-R03-B03": ["(10)/(3)", "(3)(10)", "2 (3)/(10)", "2(3)/(10)", "−(3)/(10)", "(3)/()"], "S11-R04-B18": ["(7)/(9)", "−(9)/(7)", "(−7)/(−9)", "3−(7)/(9)"], "S11-R12-TU18": ["(x)/(1)", "(1)/(x²)", "−(1)/(x)"], "S16-R09-B05": ["(4)/(v)", "(v)/(2)"],
-    "S14-R12-TU12": ["sp³", "sp^(3)"], "S16-R06-B17": ["1s^(2)2s^(2)2p^(2)", "1s^(2)2s^(1)2p^(2)"], "S12-R11-B01": ["Fe^(2+)", "Fe^(3−)"], "S11-R08-B11": ["CO²", "CO^(2)"], "S11-R05-B16": ["64", "±64"], "S11-R11-TU16": ["(−3, 8)", "(8, 3)"],
+    "S14-R12-TU12": ["sp³", "sp^(3)"], "S16-R06-B17": ["1s^(2)2s^(2)2p^(2)", "1s^(2)2s^(1)2p^(2)", "1s^(2) 2s^(2) 2p^(2)", "1s^(2) 2s^(1) 2p^(2)", "1s^(2) 2s^(2)", "1s^(2) 2s^(2) 3p^(1)", "1s^(2) 2s^(2) 2p^(11)"], "S12-R11-B01": ["Fe^(2+)", "Fe^(3−)"], "S11-R08-B11": ["CO²", "CO^(2)"], "S11-R05-B16": ["64", "±64"], "S11-R11-TU16": ["(−3, 8)", "(8, 3)"],
   };
   for (const [id, all] of Object.entries(wrong)) for (const given of all) assert.notEqual(evaluate(byId.get(id)!, given), "correct", `${id}: ${given}`);
   assert.equal(evaluate(byId.get("S11-R03-B03")!, "(3)/(10)", true), "correct", "typed while the spoken way is on");
@@ -1454,7 +1454,7 @@ test("answers written with the symbol buttons mean what they show", () => {
   for (const given of ["√(x)+1", "√x+1", "√(x−1)", "∛(x+1)"]) assert.notEqual(evaluate(root, given), "correct", given);
   // An answer nobody would type must not hold the server up
   const t = performance.now();
-  for (const c of ["(", "1", " ", "(1)/", "√(", "(1 ", "a "]) plainBrackets(c.repeat(2000));
+  for (const c of ["(", "1", " ", "1s^(2) ", "(1)/", "√(", "(1 ", "a "]) plainBrackets(c.repeat(2000));
   assert.ok(performance.now() - t < 1500, String(performance.now() - t));
 });
 

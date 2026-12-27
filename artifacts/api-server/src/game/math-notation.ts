@@ -81,12 +81,12 @@ const BOTTOM = new RegExp(String.raw`(/\s*)\((${ONE})\)(?=\s*(?:$|[)\],;=+×·*�
 const FACTOR = new RegExp(String.raw`(?<=${START})\((${NUM})\)(?=\s*(?:π|pi\b|√|∛|sqrt|cbrt))`, "gi");
 const POWER = /(\^|\*\*)\(([-−–]?\d+|\d*[+−–-]|[a-z])\)(?![\d.^*²³]|\s*\^)/gi;
 
-/** "1s^(2)2s^(2)": raised digits keep the power apart from the number after it. */
-const SHELL = /(?<=\d[spdf])(?:\^|\*\*)\((\d+)\)(?=\d[spdf]|\s*$)/g;
+/** "1s^(2)2s^(2)", "1s^(2) 2s^2": raised digits keep the power apart from the number after it. */
+const SHELL = /(?<=\d[spdf])(?:\^|\*\*)(?:\((\d+)\)|(\d+))(?=\s*(?:\d[spdf]|$))/g;
 
 /**
  * Drops brackets that change nothing, as the symbol buttons write them: "(3)/(10)" is "3/10", "(5)√(2)" is "5√(2)", "sp^(2)" is "sp^2".
  * "(x+1)/(2)" keeps the first pair, "(1)/(2π)" the second. "÷" is a fraction bar.
  */
 export const plainBrackets = (s: string) =>
-  s.replace(/\s*÷\s*/g, "/").replace(SHELL, (_m, n: string) => [...n].map((c) => RAISED[Number(c)]).join("")).replace(POWER, "$1$2").replace(TOP, "$1").replace(NEGATIVE_TOP, "$1").replace(BOTTOM, "$1$2").replace(FACTOR, "$1");
+  s.replace(/\s*÷\s*/g, "/").replace(SHELL, (_m, n: string | undefined, bare: string) => [...(n ?? bare)].map((c) => RAISED[Number(c)]).join("")).replace(POWER, "$1$2").replace(TOP, "$1").replace(NEGATIVE_TOP, "$1").replace(BOTTOM, "$1$2").replace(FACTOR, "$1");
