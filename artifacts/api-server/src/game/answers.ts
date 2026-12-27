@@ -26,8 +26,45 @@ export function acceptedAnswers(key: string): { letter: string | null; main: str
 
 export function parseChoices(speech: string): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const m of speech.matchAll(/(?:^|\n)\s*([WXYZ])\)\s*([^\n]+)/g)) out[m[1].toLowerCase()] = normalize(m[2]);
+  for (const m of speech.matchAll(/(?:^|\n)\s*([WXYZ])\)\s*([^\n]+(?:\n(?!\s*[WXYZ]\))[^\n]+)*)/g)) out[m[1].toLowerCase()] = plainWords(m[2]);
   return out;
+}
+
+/** A choice without its sound guide "[SOH-lar]". Without digits, commas and hyphens between letters do not matter either. */
+function plainWords(s: string): string {
+  const t = normalize(s.replace(/\s*\[[^\]]*\]/g, ""));
+  return /\d/.test(t) ? t : normalize(t.replace(/[,;:"“”()]/g, " ").replace(/(?<=[a-z])-(?=[a-z])/g, " "));
+}
+
+/**
+ * Multiple choice: a letter, the words of a choice, or both. When both are given they must name the same choice.
+ * The whole answer is compared with the choices before a leading W, X, Y or Z is read as a letter, for choices such as "X-ray" or "x + 3".
+ */
+function evaluateChoice(q: Question, key: { letter: string; all: string[] }, g: string): Verdict {
+  const choices = parseChoices(q.speech);
+  const named = (text: string) => {
+    const t = plainWords(text), hits = Object.keys(choices).filter((l) => choices[l] === t);
+    return key.all.some((k) => plainWords(k) === t) ? [key.letter, ...hits] : hits;
+  };
+  const rule = (ok: boolean): Verdict => (ok ? "correct" : "incorrect");
+
+  const marked = g.match(/^\(?([wxyz])\)\s*(.*)$/); // "W) ..." or "(W) ..."
+  if (!marked) {
+    const whole = named(g);
+    if (whole.length) return rule(whole.includes(key.letter));
+    if (/^[wxyz]-\.?\d/.test(g)) return "review"; // "x-5": a dash or a minus sign
+  }
+  // Without a parenthesis, the letter must stand alone: "W solar", "W: solar", but not "water".
+  const m = marked ?? g.match(/^([wxyz])(?:$|[.:,]\s*|\s+(?:-\s+)?|-(?=[a-z]))(.*)$/);
+  if (!m) return "review";
+  const [, letter, rest] = m, right = letter === key.letter;
+  if (!rest) return rule(right);
+  const other = rest.match(/^(?:(?:or|and)\s+|[/&,]\s*)?\(?([wxyz])\)?$/); // "W or X"
+  const words = named(rest);
+  if (!words.length && other) return rule(right && other[1] === letter);
+  if (words.length) return rule(right && words.includes(letter));
+  // Words that match no choice, such as a part of one: a person rules, unless the marked letter is already wrong.
+  return marked && !right ? "incorrect" : "review";
 }
 
 function numeric(s: string): number | null {
@@ -79,14 +116,7 @@ export function evaluate(q: Question, given: string, spoken = false): Verdict {
   if (!g) return "incorrect";
   if (disputed && acceptedAnswers(q.answer).all.includes(g)) return "review";
 
-  if (q.format === "mc" && key.letter) {
-    const lm = g.match(/^([wxyz])(?:\)\s*(.*))?$/);
-    if (lm) return lm[1] === key.letter ? "correct" : "incorrect";
-    if (key.all.includes(g)) return "correct";
-    const choices = parseChoices(q.speech);
-    if (Object.entries(choices).some(([l, v]) => l !== key.letter && v === g)) return "incorrect";
-    return "review";
-  }
+  if (q.format === "mc" && key.letter) return evaluateChoice(q, { letter: key.letter, all: key.all }, g);
   g = g.replace(/^[wxyz]\)\s*/, "");
   if (key.all.includes(g)) return "correct";
   const ordered = orderMatters(q.speech), items = printedItems(q.speech);

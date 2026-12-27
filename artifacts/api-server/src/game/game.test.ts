@@ -1344,6 +1344,48 @@ test("item numbers count in any common form, and only when the question numbers 
   for (const a of ["235", "2-3-5", "2 > 3 > 5"]) assert.notEqual(evaluate(byId.get("S13-R16-TU09")!, a), "correct", a);
 });
 
+test("on multiple choice, a letter and words must name the same choice", () => {
+  const all = questions.filter((q) => q.format === "mc" && !q.skipScoring && !q.validatedAnswer && /^[WXYZ]\)/.test(q.answer));
+  assert.ok(all.length > 1000);
+  for (const q of all) {
+    const text = Object.fromEntries([...q.speech.matchAll(/(?:^|\n)([WXYZ])\) ([^\n]+(?:\n(?![WXYZ]\))[^\n]+)*)/g)].map((c) => [c[1]!, c[2]!]));
+    const right = q.answer[0]!, plain = (l: string) => text[l]!.replace(/\s*\[[^\]]*\]/g, "");
+    for (const spoken of [false, true]) {
+      const is = (given: string, want: string) => assert.equal(evaluate(q, given, spoken), want, `${q.id}: ${given}`);
+      for (const given of [right, right.toLowerCase(), `${right})`, `(${right})`, `${right}.`, q.answer, plain(right), `${right}) ${text[right]}`, `${right}) ${plain(right)}`, `(${right}) ${plain(right)}`, `${right} ${plain(right)}`]) is(given, "correct");
+      for (const l of ["W", "X", "Y", "Z"].filter((l) => l !== right)) {
+        for (const given of [l, `(${l})`, plain(l), `${right}) ${plain(l)}`, `(${right}) ${text[l]}`, `${right} ${plain(l)}`, `${l}) ${plain(right)}`, `${l} ${plain(right)}`, `${l}) ${plain(l)}`, `${right} or ${l}`, `${l}, ${right}`]) is(given, "incorrect");
+      }
+      is(`${right}) something else entirely`, "review");
+    }
+  }
+});
+
+test("a leading W, X, Y or Z that belongs to the words is not read as a letter", () => {
+  const mc = (answer: string, ...c: string[]) => ({ ...tossup, answer, validatedAnswer: undefined, speech: `Which one?\nW) ${c[0]}\nX) ${c[1]}\nY) ${c[2]}\nZ) ${c[3]}` }) as unknown as Question;
+  const cases: [Question, string, string][] = [
+    [mc("W) X-ray", "X-ray", "Gamma ray", "Radio", "Visible"), "X-ray", "correct"],
+    [mc("W) X-ray", "X-ray", "Gamma ray", "Radio", "Visible"), "x ray", "correct"],
+    [mc("X) Gamma ray", "X-ray", "Gamma ray", "Radio", "Visible"), "X-ray", "incorrect"],
+    [mc("Z) W boson", "Photon", "Gluon", "Z boson", "W boson"), "W boson", "correct"],
+    [mc("Z) W boson", "Photon", "Gluon", "Z boson", "W boson"), "Z boson", "incorrect"],
+    [mc("Y) x + 4", "x - 6", "x + 3", "x + 4", "x + 5"), "x + 4", "correct"],
+    [mc("Y) x + 4", "x - 6", "x + 3", "x + 4", "x + 5"), "x + 3", "incorrect"],
+    [mc("Y) 5", "-12", "-5", "5", "12"), "x = 5", "review"],
+    [mc("X) -5", "-12", "-5", "5", "12"), "x-5", "review"],
+    [mc("X) -5", "-12", "-5", "5", "12"), "X) -5", "correct"],
+    [mc("X) -5", "-12", "-5", "5", "12"), "X) 5", "incorrect"],
+    [mc("W) Water", "Water", "Wood", "Yeast", "Zinc"), "water", "correct"],
+    [mc("W) Water", "Water", "Wood", "Yeast", "Zinc"), "wood", "incorrect"],
+    [mc("W) Water", "Water", "Wood", "Yeast", "Zinc"), "wat", "review"],
+    [mc("W) Terminal velocity", "Terminal velocity", "Velocity", "Mass", "Force"), "W) velocity", "incorrect"],
+    [mc("X) Velocity", "Terminal velocity", "Velocity", "Mass", "Force"), "X) terminal velocity", "incorrect"],
+    [mc("W) Centripetal force", "Centripetal force", "Friction", "Mass", "Drag"), "W centripetal", "review"],
+    [mc("W) Centripetal force", "Centripetal force", "Friction", "Mass", "Drag"), "X) centripetal", "incorrect"],
+  ];
+  for (const [q, given, want] of cases) assert.equal(evaluate(q, given), want, `${q.answer}: ${given}`);
+});
+
 test("every item number counts as All when the key says only All, and nothing else changes", () => {
   const plain = questions.filter((q) => q.format !== "mc" && /^All( of them)?( \(1, 2, 3, 4\))?$/.test(q.answer));
   assert.equal(plain.length, 35);
