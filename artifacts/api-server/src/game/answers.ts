@@ -26,8 +26,51 @@ export function acceptedAnswers(key: string): { letter: string | null; main: str
 
 export function parseChoices(speech: string): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const m of speech.matchAll(/(?:^|\n)\s*([WXYZ])\)\s*([^\n]+)/g)) out[m[1].toLowerCase()] = normalize(m[2]);
+  for (const m of speech.matchAll(/(?:^|\n)\s*([WXYZ])\)\s*([^\n]+(?:\n(?!\s*[WXYZ]\))[^\n]+)*)/g)) out[m[1].toLowerCase()] = plainWords(withoutGuides(m[2]));
   return out;
+}
+
+/** The key and the choices print sound guides, such as "Solar [SOH-lar]". */
+const withoutGuides = (s: string) => s.replace(/\s*\[[^\]]*\]/g, "");
+
+/** Spaces around = and + never matter. Without digits, commas and hyphens between letters do not matter either. */
+function plainWords(s: string): string {
+  const t = normalize(s).replace(/\s*([=+])\s*/g, "$1");
+  return /\d/.test(t) ? t : normalize(t.replace(/[,;:"“”()]/g, " ").replace(/(?<=[a-z])-(?=[a-z])/g, " "));
+}
+
+/**
+ * Multiple choice: a letter, the words of a choice, or both. When both are given they must name the same choice.
+ * The whole answer is compared with the choices before a leading W, X, Y or Z is read as a letter, for choices such as "X-ray" or "x + 3".
+ */
+function evaluateChoice(q: Question, key: { letter: string; all: string[] }, g: string): Verdict {
+  const choices = parseChoices(q.speech);
+  // Only the guides this question prints: other words in brackets are part of the answer.
+  for (const guide of q.speech.match(/\[[^[\]]{2,}\]/g) ?? []) g = g.replaceAll(` ${normalize(guide)}`, "").replaceAll(normalize(guide), "");
+  const named = (text: string) => {
+    const t = plainWords(text), hits = Object.keys(choices).filter((l) => choices[l] === t);
+    return key.all.some((k) => plainWords(withoutGuides(k)) === t) ? [key.letter, ...hits] : hits;
+  };
+  const rule = (ok: boolean): Verdict => (ok ? "correct" : "incorrect");
+
+  const marked = g.match(/^[([]?([wxyz])[)\]]\s*(.*)$/); // "W) ...", "(W) ..." or "[W] ..."
+  if (!marked) {
+    const whole = named(g);
+    if (whole.length) return rule(whole.includes(key.letter));
+    // "x-5" or "x - 5": a dash, or a minus sign that belongs to the number
+    if (/^[wxyz](?:-|\s+-\s+)\.?\d/.test(g) || (/^[wxyz]\s*-/.test(g) && Object.values(choices).some((c) => c.startsWith("-")) && !named(g.slice(1)).length)) return "review";
+  }
+  // Without a parenthesis, the letter must stand alone: "W solar", "W: solar", but not "water".
+  const m = marked ?? g.match(/^([wxyz])(?:$|[.:,]\s*|\s+(?:-\s+)?|-(?=[a-z]))(.*)$/);
+  if (!m) return "review";
+  const [, letter, rest] = m, right = letter === key.letter;
+  if (!rest) return rule(right);
+  const other = rest.match(/^(?:(?:or|and)\s+|[/&,]\s*)?\(?([wxyz])\)?$/); // "W or X"
+  const words = named(rest);
+  if (!words.length && other) return rule(right && other[1] === letter);
+  if (words.length) return rule(right && words.includes(letter));
+  // Words that match no choice, such as a part of one: a person rules, unless the marked letter is already wrong.
+  return marked && !right ? "incorrect" : "review";
 }
 
 function numeric(s: string): number | null {
@@ -77,16 +120,13 @@ export function evaluate(q: Question, given: string, spoken = false): Verdict {
   const key = acceptedAnswers(q.validatedAnswer ?? q.answer);
   let g = normalize(given);
   if (!g) return "incorrect";
-  if (disputed && acceptedAnswers(q.answer).all.includes(g)) return "review";
-
-  if (q.format === "mc" && key.letter) {
-    const lm = g.match(/^([wxyz])(?:\)\s*(.*))?$/);
-    if (lm) return lm[1] === key.letter ? "correct" : "incorrect";
-    if (key.all.includes(g)) return "correct";
-    const choices = parseChoices(q.speech);
-    if (Object.entries(choices).some(([l, v]) => l !== key.letter && v === g)) return "incorrect";
-    return "review";
+  // The printed official answer to a corrected question: its words, with or without its letter.
+  if (disputed) {
+    const printed = acceptedAnswers(q.answer), words = printed.letter ? g.replace(new RegExp(`^\\(?${printed.letter}(?:\\)\\s*|\\s+)`), "") : g;
+    if (printed.all.includes(g) || printed.all.includes(words)) return "review";
   }
+
+  if (q.format === "mc" && key.letter) return evaluateChoice(q, { letter: key.letter, all: key.all }, g);
   g = g.replace(/^[wxyz]\)\s*/, "");
   if (key.all.includes(g)) return "correct";
   const ordered = orderMatters(q.speech), items = printedItems(q.speech);
