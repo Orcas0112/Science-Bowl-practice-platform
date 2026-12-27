@@ -1303,12 +1303,12 @@ const bonusAlone = (q: Question, right: boolean) => {
   return s;
 };
 
-test("every mapped question is a scored middle school Physics or Energy question with one concept and a lesson", () => {
+test("every mapped question is a scored middle school Physics, Energy or Chemistry question with one concept and a lesson", () => {
   const ids = mapped.flatMap((c) => c.ids);
-  assert.deepEqual([mapped.length, ids.length, new Set(ids).size], [97, 415, 415]);
+  assert.deepEqual([mapped.length, ids.length, new Set(ids).size], [171, 752, 752]);
   for (const id of ids) {
     const q = byId.get(id)!, card = studyCard(id)!;
-    assert.ok(q && !q.skipScoring && ["Physics", "Energy"].includes(q.subject), id);
+    assert.ok(q && !q.skipScoring && ["Physics", "Energy", "Chemistry"].includes(q.subject), id);
     assert.ok(card.name && card.focus && card.whereToLook && card.lesson.title && card.lesson.url.startsWith("https://"), id);
   }
   for (const h of concepts.heldOut) assert.equal(studyCard(h.questionId), null, `${h.questionId} was left out on purpose`);
@@ -1761,6 +1761,12 @@ test("Energy questions show their own card, and the ones the reviews took out sh
   for (const [id, concept] of [["S11-R12-TU10", "fracking-and-shale"], ["S15-R10-TU07", "machine-learning"], ["S11-R03-TU11", "silicon-solar-cells"], ["S11-R10-TU10", "fission-and-fusion"], ["S11-R08-B09", "capacitors"]])
     assert.equal(studyCard(id!)?.id, concept, id);
   for (const id of ["S11-R14-B10", "S13-R16-TU01", "S11-R03-TU18", "S12-R13-TU14"]) assert.equal(studyCard(id), null, id);
+});
+
+test("Chemistry questions show their own card, and the ones the reviews took out show none", () => {
+  for (const [id, concept] of [["S12-R06-TU23", "finding-the-parts-of-the-atom"], ["S12-R03-TU03", "where-the-particles-are"], ["S11-R03-B19", "counting-atoms-in-a-formula"], ["S14-R14-TU20", "molarity-and-dilution"], ["S14-R04-B13", "specific-heat"], ["S15-R09-TU11", "triple-point"], ["S11-R16-TU17", "graphene"], ["S15-R10-B05", "combined-gas-law"]])
+    assert.equal(studyCard(id!)?.id, concept, id);
+  for (const id of ["S14-R02-TU18", "S13-R07-B15", "S11-R14-TU06", "S16-R07-B13", "S12-R16-B23", "S14-R10-TU08", "S16-R06-TU17"]) assert.equal(studyCard(id), null, id);
 });
 
 test("each concept has one sentence, a lesson of its own list, and at least 2 questions", () => {

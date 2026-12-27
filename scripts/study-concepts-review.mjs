@@ -27,7 +27,7 @@ for (const c of draft.concepts) {
       if (!q) continue;
       want(q.kind === kind, `${id} is a ${q.kind}`);
       want(q.level === "Middle School" && q.set >= 11 && q.set <= 16, `${id} is not from middle school sets 11 to 16`);
-      want(["Physics", "Energy"].includes(q.subject), `${id} is from ${q.subject}`);
+      want(["Physics", "Energy", "Chemistry"].includes(q.subject), `${id} is from ${q.subject}`);
       want(!q.skipScoring, `${id} is not scored`);
     }
 }
