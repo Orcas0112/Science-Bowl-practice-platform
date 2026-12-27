@@ -22,7 +22,8 @@ import { ownsReward, REWARDS } from "./rewards";
 import { speechify } from "../speech/normalize";
 import { corrections } from "../speech/pronounce";
 import { CARDS, frameView, ownsFrame, PLATES, rowComplete } from "./elements";
-import { counter, LIMITS, network } from "../lib/limits";
+import { counter, LIMITS, limitsFor, network } from "../lib/limits";
+import { GUESSES, hashCode, nameKey, newCode, readCode, current, newDay, waitFor, waitText, wrongGuess } from "./recovery";
 import { ACHIEVEMENTS, newlyUnlocked, type MatchRecord } from "./achievements";
 import type { GameEvent, MatchConfig, MatchState, Question } from "./types";
 
@@ -1052,4 +1053,49 @@ test("the history counts attempts and the different questions among them, over a
   assert.deepEqual([h.total, h.different], [4, 2]);
   const many = history(Array.from({ length: 30 }, () => solo(tossup, "right")), { page: 2 });
   assert.deepEqual([many.items.length, many.total, many.different], [5, 30, 1]);
+});
+
+test("recovery codes: six digits, spaced as you like, kept only as a hash that belongs to the nickname", async () => {
+  for (let i = 0; i < 200; i++) assert.match(newCode(), /^\d{6}$/);
+  assert.deepEqual(["012345", "012 345", " 012-345 ", "12345", "1234567", "12345a", "", "１２３４５６"].map(readCode), ["012345", "012345", "012345", null, null, null, null, null]);
+  assert.equal(nameKey("  MAYA  Lee "), nameKey("maya lee"));
+  assert.notEqual(nameKey("mayalee"), nameKey("maya lee"));
+  const a = await hashCode(nameKey("Maya"), "012345");
+  assert.ok(!a.includes("012345"));
+  assert.equal(a, await hashCode(nameKey("maya "), "012345"));
+  assert.notEqual(a, await hashCode(nameKey("Noah"), "012345"), "the same digits under another nickname look different");
+});
+
+test("recovery guesses: five wrong ones pause a nickname, twenty in a day stop it until the day is over", () => {
+  let now = 1_000_000, g = { ...newDay(1_000_000), made: 7 }, tried = 0;
+  const day = now + GUESSES.day;
+  for (let round = 1; round <= 4; round++) {
+    for (let i = 1; i <= GUESSES.recent; i++) {
+      assert.equal(waitFor(g, now), 0, `guess ${tried + 1} is allowed`);
+      g = wrongGuess(g, now);
+      tried++;
+    }
+    const wait = waitFor(g, now);
+    assert.equal(wait, round < 4 ? GUESSES.pause : day - now);
+    assert.ok(waitFor(g, now + wait - 1) > 0);
+    now += wait;
+  }
+  assert.equal(tried, GUESSES.today);
+  assert.equal(waitFor(g, day), 0);
+  assert.equal(g.made, 7, "guessing does not touch the count of codes made");
+  assert.equal(current(g, day - 1), g);
+  const next = current(g, day);
+  assert.deepEqual([next.today, next.made, next.recent, waitFor(next, day)], [0, 0, 0, 0], "a new day starts again");
+  // Five wrong just before the day ends: the pause runs on into the next one.
+  let late = { ...newDay(0), today: 3 };
+  for (let i = 0; i < 5; i++) late = wrongGuess(late, GUESSES.day - 1000) as typeof late;
+  assert.equal(waitFor(current(late, GUESSES.day), GUESSES.day), GUESSES.pause - 1000);
+  assert.deepEqual([60_000, 61_000, 15 * 60_000, 23.2 * 3_600_000].map(waitText), ["1 minute", "2 minutes", "15 minutes", "24 hours"]);
+});
+
+test("recovery has its own allowance for each network", () => {
+  assert.deepEqual(limitsFor("POST", "/recovery"), ["recoveries", "recoveriesToday"]);
+  assert.deepEqual(limitsFor("POST", "/players/abc/recovery-code"), ["newCodes"]);
+  assert.deepEqual(limitsFor("GET", "/players/abc/recovery-code"), []);
+  assert.deepEqual([limitsFor("POST", "/players"), limitsFor("POST", "/matches/x/actions")], [["newPlayers"], []]);
 });

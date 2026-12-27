@@ -1161,6 +1161,137 @@
      }
     ]
    }
+  },
+  "/players/{playerId}/recovery-code": {
+   "get": {
+    "operationId": "getRecoveryCode",
+    "tags": [
+     "players"
+    ],
+    "summary": "Which nickname the player's recovery code goes with",
+    "parameters": [
+     {
+      "name": "playerId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RecoveryCodeInfo"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "operationId": "makeRecoveryCode",
+    "tags": [
+     "players"
+    ],
+    "summary": "Makes a recovery code, replacing the one before",
+    "parameters": [
+     {
+      "name": "playerId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "201": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RecoveryCode"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/recovery": {
+   "post": {
+    "operationId": "recoverPlayer",
+    "tags": [
+     "players"
+    ],
+    "summary": "Gets a profile back with a nickname and recovery code",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RecoverPlayerInput"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Player"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
   }
  },
  "components": {
@@ -3935,6 +4066,63 @@
      "tossups",
      "bonuses",
      "official"
+    ]
+   },
+   "RecoveryCodeInfo": {
+    "type": "object",
+    "properties": {
+     "nickname": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Null when there is no code"
+     },
+     "createdAt": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "nickname",
+     "createdAt"
+    ]
+   },
+   "RecoveryCode": {
+    "type": "object",
+    "properties": {
+     "nickname": {
+      "type": "string"
+     },
+     "code": {
+      "type": "string",
+      "description": "Shown this once"
+     }
+    },
+    "required": [
+     "nickname",
+     "code"
+    ]
+   },
+   "RecoverPlayerInput": {
+    "type": "object",
+    "properties": {
+     "nickname": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+     },
+     "code": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20
+     }
+    },
+    "required": [
+     "nickname",
+     "code"
     ]
    }
   }

@@ -6,6 +6,11 @@ export const LIMITS = {
   newPlayers: { max: 90, seconds: 600 },
   newRooms: { max: 60, seconds: 600 },
   newMatches: { max: 200, seconds: 600 },
+  newCodes: { max: 90, seconds: 600 },
+  // Every try counts here, right or wrong, whatever the nickname. These are only a brake: like all counts here they start
+  // again with the server. The limits that protect a profile are kept in the database, see game/recovery.ts.
+  recoveries: { max: 60, seconds: 600 },
+  recoveriesToday: { max: 200, seconds: 86_400 },
 };
 export const MAX_STREAMS = 60;
 type Limit = keyof typeof LIMITS;
@@ -37,7 +42,9 @@ export function counter() {
   };
 }
 
-const NEW: Record<string, Limit> = { "/players": "newPlayers", "/rooms": "newRooms", "/matches": "newMatches" };
+const NEW: Record<string, Limit[]> = { "/players": ["newPlayers"], "/rooms": ["newRooms"], "/matches": ["newMatches"], "/recovery": ["recoveries", "recoveriesToday"] };
+export const limitsFor = (method: string, path: string): Limit[] =>
+  method !== "POST" ? [] : /^\/players\/[^/]+\/recovery-code$/.test(path) ? ["newCodes"] : (NEW[path] ?? []);
 
 /** Refuses floods from one address before they reach the database or the voice. */
 export function limits(): RequestHandler {
@@ -45,8 +52,7 @@ export function limits(): RequestHandler {
   const streams = new Map<string, number>();
   return (req, res, next) => {
     const who = network(req.ip), now = Date.now(), path = req.path.toLowerCase().replace(/\/+$/, "");
-    const made = req.method === "POST" ? NEW[path] : undefined;
-    const wait = count("all", who, now) || (made ? count(made, who, now) : 0);
+    const wait = count("all", who, now) || limitsFor(req.method, path).reduce((w, limit) => w || count(limit, who, now), 0);
     const refuse = (seconds: number) =>
       void res.status(429).set("Retry-After", String(seconds)).json({ error: "Too many requests from this network. Wait a little and try again." });
     if (wait) return refuse(wait);

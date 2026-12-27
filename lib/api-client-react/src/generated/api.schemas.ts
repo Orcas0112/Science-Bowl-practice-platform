@@ -1208,6 +1208,35 @@ export interface MatchPreview {
   heard: number;
 }
 
+export interface RecoveryCodeInfo {
+  /**
+     * Null when there is no code
+     * @nullable
+     */
+  nickname: string | null;
+  /** @nullable */
+  createdAt: string | null;
+}
+
+export interface RecoveryCode {
+  nickname: string;
+  /** Shown this once */
+  code: string;
+}
+
+export interface RecoverPlayerInput {
+  /**
+     * @minLength 1
+     * @maxLength 60
+     */
+  nickname: string;
+  /**
+     * @minLength 1
+     * @maxLength 20
+     */
+  code: string;
+}
+
 export type ListQuestionsParams = {
   subject?: string;
   subtopic?: string;

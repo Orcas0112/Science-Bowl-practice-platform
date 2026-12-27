@@ -10,15 +10,15 @@ import { buildQueue, candidates, isOfficial, rng, seenIn, similarPlan, type Hist
 import { apply, currentQuestion, EARLY_BUZZ, loadQuestion, RuleError, unopposed } from "../game/engine";
 import { view } from "../game/view";
 import { ACHIEVEMENTS, type Facts } from "../game/achievements";
-import { award, findPlayer, HttpError, localDay, notice, records, states, type Player } from "../game/store";
+import { award, findPlayer, HttpError, localDay, notice, playerView, records, states, type Player } from "../game/store";
 import { artFor } from "../game/art";
-import { cardOf, frameView, ownsFrame } from "../game/elements";
+import { cardOf, ownsFrame } from "../game/elements";
 import { DAILY_POINTS, dailyResults, dailyScore, streaks } from "../game/daily";
 import { ownsReward } from "../game/rewards";
 import { speechify } from "../speech/normalize";
 import { prefetchParts, Rank, synth, synthPart, type Clip } from "../speech/tts";
 import { DEFAULT_VOICE, PHRASES, VOICES, voiceId } from "../speech/voices";
-import { achievementList, flairView, stats, summary, momentsFor } from "../game/stats";
+import { achievementList, stats, summary, momentsFor } from "../game/stats";
 import type { MatchConfig, MatchState, Question, Seat } from "../game/types";
 
 const router: IRouter = Router();
@@ -46,12 +46,6 @@ function rehearse(s: MatchState) {
   if (unopposed(s)) prefetchParts(voice, EARLY_BUZZ);
   // Only team names the players chose are not recorded.
   for (const team of Object.values(s.teamNames)) prefetchParts(voice, `Four points to ${team}.`);
-}
-
-async function playerView(p: Player) {
-  const correct = new Set((await states(p.id)).flatMap((s) => s.events.filter((e) => e.seat === "A-C" && e.correct).map((e) => e.qid)));
-  const xp = correct.size * 10;
-  return { id: p.id, nickname: p.nickname, initials: p.initials, color: p.color, pinnedAchievements: p.pinned, flair: flairView((p.facts as Facts).flair), frame: frameView((p.facts as Facts).frame), buzzer: (p.facts as Facts).buzzer ?? null, nameStyle: (p.facts as Facts).nameStyle ?? null, xp, level: 1 + Math.floor(Math.sqrt(xp / 100)) };
 }
 
 // ---------------------------------------------------------------- moderator voice

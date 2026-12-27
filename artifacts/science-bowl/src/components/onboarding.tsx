@@ -1,11 +1,51 @@
 import { useState } from "react";
+import { useRecoverPlayer, type Player } from "@workspace/api-client-react";
 import { Mark } from "./mark";
+
+const INPUT = "mt-1 w-full h-11 px-3 bg-card border border-input rounded-sm text-base focus:outline-none focus:ring-2 focus:ring-ring";
+
+/** For a player who has a profile on another device. */
+function Recover({ onRecovered, onBack }: { onRecovered: (p: Player) => void; onBack: () => void }) {
+  const recover = useRecoverPlayer();
+  const [nickname, setNickname] = useState("");
+  const [code, setCode] = useState("");
+  const ready = !!nickname.trim() && code.replace(/\D/g, "").length === 6;
+  const why = (recover.error as { data?: { error?: string } } | null)?.data?.error ?? "The server did not answer. Try again.";
+  return (
+    <form
+      className="w-full max-w-sm"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (ready && !recover.isPending) recover.mutate({ data: { nickname: nickname.trim(), code } }, { onSuccess: onRecovered });
+      }}
+    >
+      <h1 className="text-3xl font-semibold mb-2">Get your profile back</h1>
+      <p className="text-sm text-muted-foreground mb-8">Use the nickname and the 6-digit code you wrote down together.</p>
+      <label className="block mb-5">
+        <span className="text-sm font-medium">Nickname</span>
+        <input data-testid="input-recover-nickname" autoFocus autoComplete="off" maxLength={24} value={nickname} onChange={(e) => setNickname(e.target.value)} className={INPUT} />
+      </label>
+      <label className="block mb-8">
+        <span className="text-sm font-medium">Recovery code</span>
+        <input data-testid="input-recover-code" inputMode="numeric" autoComplete="off" maxLength={9} value={code} onChange={(e) => setCode(e.target.value)} className={`${INPUT} font-mono text-lg tracking-widest`} />
+      </label>
+      {recover.isError && <p role="alert" className="text-sm text-destructive mb-3" data-testid="text-recover-error">{why}</p>}
+      <button data-testid="button-recover" disabled={!ready || recover.isPending} className="w-full h-11 bg-primary text-primary-foreground rounded-sm font-medium disabled:opacity-50">
+        {recover.isPending ? "Looking…" : "Get my profile back"}
+      </button>
+      <button type="button" className="mt-6 text-sm underline underline-offset-4 py-1" onClick={onBack} data-testid="button-recover-back">I am new here</button>
+      <p className="mt-4 text-xs text-muted-foreground">Results, badges and frames come back. Saved practice choices and buzzer keys stay on the old device.</p>
+    </form>
+  );
+}
 
 export function Onboarding({
   onSubmit,
+  onRecovered,
   pending,
   error,
 }: {
+  onRecovered: (p: Player) => void;
   onSubmit: (nickname: string, initials: string) => void;
   pending: boolean;
   error: string | null;
@@ -13,6 +53,7 @@ export function Onboarding({
   const [nickname, setNickname] = useState("");
   const [initials, setInitials] = useState("");
   const [touched, setTouched] = useState(false);
+  const [back, setBack] = useState(false);
   const auto = nickname
     .split(/\s+/)
     .filter(Boolean)
@@ -37,6 +78,7 @@ export function Onboarding({
         </div>
       </div>
       <div className="flex items-center justify-center p-6">
+        {back ? <Recover onRecovered={onRecovered} onBack={() => setBack(false)} /> : (
         <form
           className="w-full max-w-sm"
           onSubmit={(e) => {
@@ -87,8 +129,10 @@ export function Onboarding({
           >
             {pending ? "Registering…" : "Enter the arena"}
           </button>
-          <p className="mt-6 text-xs text-muted-foreground">Stored on this device only. No account.</p>
+          <button type="button" className="mt-6 text-sm underline underline-offset-4 py-1" onClick={() => setBack(true)} data-testid="button-have-profile">I already have a profile</button>
+          <p className="mt-4 text-xs text-muted-foreground">No account or email needed.</p>
         </form>
+        )}
       </div>
     </div>
   );

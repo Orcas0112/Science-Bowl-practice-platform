@@ -3,7 +3,7 @@ import { Router, type IRouter, type Response } from "express";
 import { eq, inArray } from "drizzle-orm";
 import { db, matchesTable, roomsTable } from "@workspace/db";
 import { CreateRoomBody, JoinRoomBody, RoomActionBody } from "@workspace/api-zod";
-import { logger } from "../lib/logger";
+import { forLog, logger } from "../lib/logger";
 import { rng } from "../game/select";
 import { award, findPlayer, HttpError, states, type Tx } from "../game/store";
 import { advance, applyAction, clipsNeeded, createRoom, joinRoom, roomView, type RoomState } from "../rooms/room";
@@ -83,7 +83,7 @@ function schedule(code: string, room: RoomState) {
   const at = room.flow && (room.status === "playing" || closing(room.status, room.flow)) ? nextAt(room.flow) : null;
   if (at === null || !listeners.get(code)?.size) return;
   // The timetable is stored in the database; this timer only wakes the server while somebody is watching.
-  timers.set(code, setTimeout(() => void change(code).catch((err) => logger.error({ err }, "Room tick failed")), Math.max(20, at - Date.now())));
+  timers.set(code, setTimeout(() => void change(code).catch((err) => logger.error({ problem: forLog(err) }, "Room tick failed")), Math.max(20, at - Date.now())));
 }
 
 async function broadcast(code: string) {
@@ -98,7 +98,7 @@ async function broadcast(code: string) {
     }
     schedule(code, room);
   } catch (err) {
-    logger.error({ err }, "Room broadcast failed");
+    logger.error({ problem: forLog(err) }, "Room broadcast failed");
   }
 }
 
@@ -120,7 +120,7 @@ function watch() {
         else if (room.flow && (room.status === "playing" || closing(room.status, room.flow)) && (nextAt(room.flow) ?? Infinity) < Date.now() - 250) await change(row.code);
       }
     } catch (err) {
-      logger.error({ err }, "Room watch failed");
+      logger.error({ problem: forLog(err) }, "Room watch failed");
     }
   }, 300);
 }

@@ -2088,3 +2088,72 @@ export const ListAttemptsResponse = zod.object({
 })
 
 
+/**
+ * @summary Which nickname the player's recovery code goes with
+ */
+export const GetRecoveryCodeParams = zod.object({
+  "playerId": zod.coerce.string()
+})
+
+export const GetRecoveryCodeResponse = zod.object({
+  "nickname": zod.string().nullable().describe('Null when there is no code'),
+  "createdAt": zod.string().nullable()
+})
+
+
+/**
+ * @summary Makes a recovery code, replacing the one before
+ */
+export const MakeRecoveryCodeParams = zod.object({
+  "playerId": zod.coerce.string()
+})
+
+export const MakeRecoveryCodeResponse = zod.object({
+  "nickname": zod.string(),
+  "code": zod.string().describe('Shown this once')
+})
+
+
+/**
+ * @summary Gets a profile back with a nickname and recovery code
+ */
+export const recoverPlayerBodyNicknameMin = 1;
+export const recoverPlayerBodyNicknameMax = 60;
+
+export const recoverPlayerBodyCodeMin = 1;
+export const recoverPlayerBodyCodeMax = 20;
+
+
+
+export const RecoverPlayerBody = zod.object({
+  "nickname": zod.string().min(recoverPlayerBodyNicknameMin).max(recoverPlayerBodyNicknameMax),
+  "code": zod.string().min(recoverPlayerBodyCodeMin).max(recoverPlayerBodyCodeMax)
+})
+
+export const RecoverPlayerResponse = zod.object({
+  "id": zod.string(),
+  "nickname": zod.string(),
+  "initials": zod.string(),
+  "color": zod.string(),
+  "pinnedAchievements": zod.array(zod.string()),
+  "frame": zod.union([zod.object({
+  "id": zod.string(),
+  "tier": zod.string(),
+  "element": zod.int().nullable(),
+  "row": zod.int().nullable(),
+  "plate": zod.string().nullable().describe('A picture frame')
+}).describe('The frame around a player\'s name. One of element, row or plate is set'),zod.null()]),
+  "flair": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "tier": zod.string(),
+  "category": zod.string(),
+  "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
+  "level": zod.int(),
+  "xp": zod.int(),
+  "buzzer": zod.string().nullable(),
+  "nameStyle": zod.string().nullable()
+})
+
+
