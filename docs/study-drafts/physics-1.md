@@ -2,7 +2,7 @@
 
 Draft for review. The app does not use it. Lessons read on 2026-12-27. Made from `physics.json` by `node scripts/study-draft-review.mjs physics`.
 
-19 concepts, 90 questions.
+18 concepts, 90 questions.
 
 ## What to check
 
@@ -28,7 +28,7 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 
 ## 2. Velocity is speed with a direction
 
-- **Focus sentence:** Speed is distance over time with no direction, while velocity is displacement over time with a direction.
+- **Focus sentence:** Velocity is speed with a direction, and over a whole trip average velocity is displacement divided by time while average speed is distance divided by time.
 - **Lesson:** [Speed and Velocity](https://www.physicsclassroom.com/tutorial/1d-kinematics/language-of-kinematics/speed-and-velocity), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Velocity as a Vector Quantity", then the teacher's round trip in "Calculating Average Speed and Average Velocity", where the average velocity is 0.
 
@@ -39,6 +39,7 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S12-R11-TU05 | Toss-up | Brian drives from his home to work, and then back home in a total of 3 hours. In miles per hour, what is the average velocity of his round trip, if his home and work are separated by 60 miles? | 0 | Direct |
 | S14-R08-TU09 | Toss-up | What vector quantity includes both the speed of an object and its direction of motion? | Velocity | Direct |
 | S12-R04-B17 | Bonus | Identify all of the following three statements that are true of speed and velocity: 1) The average speed always equals the average velocity; 2) The average speed always equals the magnitude of the average velocity; 3) If a particle's position-versus-time graph is a horizontal line, then both its speed and velocity are zero. | 3 | One statement needs a position-time graph. |
+| S13-R08-B23 | Bonus | Identify all of the following three quantities that are vectors: 1) Velocity; 2) Speed; 3) Mass. | 1 | The student must know that mass has no direction. |
 | S14-R03-B19 | Bonus | A bird takes 4 seconds to fly 8 meters horizontally and 6 meters vertically. In meters per second, what is the magnitude of the bird's average velocity? | 2.5 (accept: 2½, 5/2) | The displacement needs the Pythagorean theorem first. |
 
 ## 3. Average speed is distance divided by time
@@ -49,6 +50,7 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 
 | Question | Kind | Text | Answer | Match |
 |---|---|---|---|---|
+| S12-R06-TU03 | Toss-up | Feet per minute is a unit for which of the following quantities? W) Speed X) Acceleration Y) Position Z) Energy | W) Speed | Direct |
 | S14-R07-TU16 | Toss-up | Jan travels a distance 135 meters in 4.5 seconds. In SI base units, what is her average speed during this interval? | 30 (accept: 30 meters per second) | Direct |
 | S16-R08-TU18 | Toss-up | Van travels a distance of 360 kilometers in 240 minutes. In kilometers per hour, what was his average speed? | 90 | Minutes must be changed to hours. |
 | S16-R09-TU11 | Toss-up | Jan travels at 40 kilometers per hour for 45 minutes. In kilometers, what distance does she cover in this time? | 30 | Minutes must be changed to hours. |
@@ -57,7 +59,7 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 
 ## 4. Acceleration is the change in velocity divided by time
 
-- **Focus sentence:** Any change in speed or direction is an acceleration, and its size is the change in velocity divided by the time.
+- **Focus sentence:** Acceleration is the change in velocity divided by the time, so speeding up, slowing down and turning all count, and constant velocity means zero acceleration.
 - **Lesson:** [Acceleration](https://www.physicsclassroom.com/tutorial/1d-kinematics/language-of-kinematics/acceleration), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The first part on what acceleration means, then "Calculating the Average Acceleration".
 
@@ -71,12 +73,13 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S13-R02-B13 | Bonus | A ball starts rolling down a hill at a velocity of 4 centimeters per second. After 15 seconds, the ball is now rolling at 49 centimeters per second. In centimeters per second squared, what is the average acceleration of the ball over this interval? | 3 | Direct |
 | S14-R03-B03 | Bonus | If you are driving along a straight road at 20 meters per second, and then accelerate at 5 meters per second squared for 8 seconds, your final speed will be how many times your original speed? | 3 | The final speed is then compared with the first. |
 | S16-R01-B18 | Bonus | A car is traveling forwards at 20 meters per second when it begins accelerating forwards at 2.5 meters per second squared. In meters per second, what will its speed be after 15 seconds? | 57.5 (accept: 57½, 115/2) | Direct |
+| S16-R06-B09 | Bonus | A 1000-kilogram plane is cruising at constant velocity. Its engines are exerting a constant thrust of 90,000 newtons. In meters per second squared, what is the acceleration of the plane? | 0 | Constant velocity means no acceleration, so the mass and the thrust are not needed. |
 
 ## 5. Distance traveled with constant acceleration
 
 - **Focus sentence:** Distance is the starting speed times the time, plus half the acceleration times the time squared.
 - **Lesson:** [Kinematic Equations](https://www.physicsclassroom.com/tutorial/1d-kinematics/kinematic-equations/kinematic-equations), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
-- **Where to look:** "The BIG 4": the equation d = v·t + ½·a·t².
+- **Where to look:** "The BIG 4": the equation d = vi·t + ½·a·t², where vi is the starting velocity.
 
 | Question | Kind | Text | Answer | Match |
 |---|---|---|---|---|
@@ -86,7 +89,7 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S14-R14-B20 | Bonus | Starting from rest, a bike accelerates at 5 meters per second squared for 3 seconds. In meters, what distance did it travel over this interval? | 22.5 (accept: 45/2, 22 1/2) | Direct |
 | S16-R08-B06 | Bonus | Liam is test driving a new car. Starting from rest, he presses the gas pedal for 5 seconds, causing the car to move with a constant acceleration of 8 meters per second squared. In meters, how far does Liam travel over these 5 seconds? | 100 | Direct |
 
-## 6. Free fall: gravity speeds things up at 9.8 meters per second squared
+## 6. Free fall: gravity accelerates everything downward at 9.8 meters per second squared
 
 - **Focus sentence:** Without air resistance, everything near the Earth accelerates downward at 9.8 meters per second squared, on the way up and on the way down.
 - **Lesson:** [Kinematic Equations and Free Fall](https://www.physicsclassroom.com/tutorial/1d-kinematics/kinematic-equations/kinematic-equations-and-free-fall), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
@@ -98,14 +101,14 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S14-R12-TU04 | Toss-up | If a projectile is dropped from a height of one kilometer with no initial speed, how many meters will it fall in 10 seconds? | 490 | Direct |
 | S12-R11-B05 | Bonus | An object has fallen 30 meters in the past 2 seconds. To the nearest meter per second, what is its current vertical speed? | 25 | Average speed gives the speed at the middle of the 2 seconds. |
 | S13-R01-B16 | Bonus | Suppose that a projectile was thrown vertically downwards from a height of 10 meters. If its speed at the ground was 20 meters per second, then to the nearest meter per second, what was its initial velocity? | 14 | Works backward from the final speed. |
-| S13-R11-B09 | Bonus | Identify all of the following three quantities that are always constant for an object as it undergoes free-fall near the Earth’s surface: 1) Velocity; 2) Acceleration; 3) Force. | 2, 3 | Direct |
+| S13-R11-B09 | Bonus | Identify all of the following three quantities that are always constant for an object as it undergoes free-fall near the Earth’s surface: 1) Velocity; 2) Acceleration; 3) Force. | 2, 3 | Gravity is the only force, so the force is constant too. |
 | S14-R02-B06 | Bonus | A student stands on the roof of a 320-meter building and drops a ball. In seconds to the nearest integer, how long does it take for the ball to reach the ground? | 8 | Direct |
 | S14-R03-B15 | Bonus | You throw a pencil directly upwards and measure that it reached a height of 2.5 meters above the point of release. In meters per second, what was the initial speed of the pencil? | 7 | The speed at the top is 0. |
 | S14-R12-B10 | Bonus | Suppose that a projectile is thrown vertically upwards with a speed of 20 meters per second from the top of a building. The projectile takes 6 seconds to reach the ground. How high was the building in meters, given to one significant figure? | 60 | The object goes up first. |
 
 ## 7. Terminal velocity: air resistance balances weight
 
-- **Focus sentence:** A falling object stops speeding up when air resistance equals its weight, so the net force is zero and the speed stays the same.
+- **Focus sentence:** Air resistance grows as an object falls faster, until it equals the weight, the net force is zero and the speed stays the same.
 - **Lesson:** [Free Fall and Air Resistance](https://www.physicsclassroom.com/tutorial/newtons-laws/newtons-second-law/free-fall-and-air-resistance), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The two skydivers of different mass, in the part about falling with air resistance.
 
@@ -113,7 +116,7 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 |---|---|---|---|---|
 | S12-R12-TU03 | Toss-up | For an object falling in the presence of air resistance, which of the following quantities will asymptotically approach a non-zero constant? W) Position X) Velocity Y) Acceleration Z) Force | X) Velocity | Direct |
 | S13-R17-TU21 | Toss-up | Which of the following quantities is zero for a falling object that has reached terminal velocity? W) Velocity X) Speed Y) Net displacement Z) Net force | Z) Net force | Direct |
-| S15-R03-TU09 | Toss-up | Which of the following changes would be most likely to increase the terminal velocity of a falling object? W) Increasing the size of the object without changing its mass X) Decreasing the acceleration of gravity Y) Adding mass to the object without changing its size Z) Increasing the viscosity of the atmosphere | Y) Adding mass to the object without changing its size | Direct |
+| S15-R03-TU09 | Toss-up | Which of the following changes would be most likely to increase the terminal velocity of a falling object? W) Increasing the size of the object without changing its mass X) Decreasing the acceleration of gravity Y) Adding mass to the object without changing its size Z) Increasing the viscosity of the atmosphere | Y) Adding mass to the object without changing its size | More weight at the same size needs more air resistance to balance it, so a higher speed. |
 
 ## 8. Projectiles: sideways speed stays the same, up and down speed changes
 
@@ -130,9 +133,9 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S13-R05-B22 | Bonus | A ball is thrown horizontally off the top of a 320-meter cliff with an initial velocity of 1 meter per second. Assuming the ground below the cliff is flat, then to the nearest whole meter, how far away from the base of the cliff will the ball land? | 8 | The falling time must be found first. |
 | S13-R10-B19 | Bonus | You toss a baseball. Neglecting air resistance, identify all of the following three quantities that stay constant as the baseball travels: 1) Total speed; 2) Vertical speed; 3) Horizontal speed. | 3 | Direct |
 
-## 9. Combine sideways and vertical velocity with the Pythagorean theorem
+## 9. Combine two perpendicular velocities with the Pythagorean theorem
 
-- **Focus sentence:** The speed is the square root of the horizontal velocity squared plus the vertical velocity squared.
+- **Focus sentence:** When two parts of a velocity are at right angles, the speed is the square root of one part squared plus the other part squared.
 - **Lesson:** [5.2 Vector Addition and Subtraction: Analytical Methods](https://openstax.org/books/physics/pages/5-2-vector-addition-and-subtraction-analytical-methods), OpenStax Physics. Level: high school. Type: textbook section.
 - **Where to look:** "Components of Vectors" and the part where the Pythagorean theorem gives the size of the resultant.
 
@@ -184,7 +187,7 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 
 ## 13. Friction depends on the normal force
 
-- **Focus sentence:** Friction is the coefficient of friction times the normal force, and static friction acts before an object starts to slide.
+- **Focus sentence:** Sliding friction is the coefficient of friction times the normal force, and static friction, which acts before an object slides, can grow larger than that.
 - **Lesson:** [Types of Forces](https://www.physicsclassroom.com/tutorial/newtons-laws/forces-and-its-representation/types-of-forces), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Sliding versus Static Friction", with both formulas.
 
@@ -194,25 +197,13 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S14-R11-TU15 | Toss-up | It is typically more difficult to start moving a heavy object sitting on the ground than it is to keep it moving. This is because of what type of friction? | Static | Direct |
 | S11-R06-B16 | Bonus | What type of frictional force only acts upon a body that isn’t moving relative to the surface on which it sits? | Static friction (accept: Static) | Direct |
 | S12-R15-B04 | Bonus | A stationary spring with spring constant of 10 kilograms per second squared pushes horizontally against a 2-kilogram brick on the floor. The spring is able to be compressed up to 40 centimeters without the brick moving. To the nearest tenth, what is the coefficient of static friction between the brick and the floor? | 0.2 | The spring force must be found first with Hooke's law. |
-| S14-R02-B18 | Bonus | Jessica exerts 240 joules of work on a 30-kilogram box to slide it across the floor. The coefficient of friction between the box and the floor is 0.5. To two significant figures and in meters, how far will the box slide? | 1.6 | Work = force × distance comes after it. Was left out of the first batch, because friction had no concept yet. |
+| S14-R02-B18 | Bonus | Jessica exerts 240 joules of work on a 30-kilogram box to slide it across the floor. The coefficient of friction between the box and the floor is 0.5. To two significant figures and in meters, how far will the box slide? | 1.6 | The normal force equals the weight. Then use work = force × distance. |
 | S14-R04-B20 | Bonus | The frictional force acting on a moving object is most directly proportional to which of the following quantities? W) Weight X) Normal force Y) Applied force Z) Coefficient of static friction | X) Normal force | Direct |
-| S14-R10-B05 | Bonus | Suppose that a 10-kilogram object is moving initially with a velocity of 10 meters per second across a surface, and experiences a frictional force that stops it in 2 seconds. What is the coefficient of kinetic friction, to one decimal place? | 0.5 | The slowing down must be found first. |
+| S14-R10-B05 | Bonus | Suppose that a 10-kilogram object is moving initially with a velocity of 10 meters per second across a surface, and experiences a frictional force that stops it in 2 seconds. What is the coefficient of kinetic friction, to one decimal place? | 0.5 | The slowing down must be found first, then force = mass × acceleration. |
 
-## 14. Net force: add forces with their directions
+## 14. Centripetal force points to the center of the circle
 
-- **Focus sentence:** Forces in the same direction add and opposite forces subtract, and a net force of zero means no acceleration.
-- **Lesson:** [Determining the Net Force](https://www.physicsclassroom.com/tutorial/newtons-laws/forces-and-its-representation/determining-the-net-force), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
-- **Where to look:** The first part on adding force arrows, then "A Net Force Causes an Acceleration".
-
-| Question | Kind | Text | Answer | Match |
-|---|---|---|---|---|
-| S11-R14-TU13 | Toss-up | In a game of tug of war, the left team pulls with 200 newtons of force while the right team pulls with 183 newtons of force. What is the magnitude, in newtons, of the resultant pull on the rope exerted by both teams? | 17 | Direct |
-| S13-R08-B12 | Bonus | Andrew is standing in the middle of a scaffolding hanging from a cable at each end such that the tension in each cable is 500 newtons. Andrew takes a step to the left such that the right cable now has a tension of 330 newtons and the scaffolding remains at mechanical equilibrium. In newtons, what is the new tension in the left cable? | 670 | The two cables together always hold up the same weight. |
-| S16-R06-B09 | Bonus | A 1000-kilogram plane is cruising at constant velocity. Its engines are exerting a constant thrust of 90,000 newtons. In meters per second squared, what is the acceleration of the plane? | 0 | The student must see that constant velocity means zero acceleration. Was left out of the first batch, because it did not fit the second law. |
-
-## 15. Centripetal force points to the center of the circle
-
-- **Focus sentence:** An object moving in a circle needs a force, and has an acceleration, that points toward the center.
+- **Focus sentence:** An object moving in a circle at a steady speed is pulled toward the center by a centripetal force, and its acceleration points to the center too.
 - **Lesson:** [The Centripetal Force Requirement](https://www.physicsclassroom.com/tutorial/circular-and-satellite-motion/circular-motion/centripetal-force-requirement), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The first part, which says that any object moving in a circle has a force toward the center.
 
@@ -222,11 +213,11 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S13-R06-TU17 | Toss-up | What is the adjective for a force that acts on a circularly- traveling object and is directed towards the center of rotation? | Centripetal (do not accept: centrifugal) | Direct |
 | S14-R03-TU07 | Toss-up | What is the term for the force that is necessary for keeping an object in uniform circular motion? | Centripetal (do not accept: centrifugal) | Direct |
 | S16-R06-TU03 | Toss-up | A particle is moving along a circular path with a constant speed. What is the term for the force that pulls the particle inwards towards the center of the circle? W) Centripetal force X) Centrifugal force Y) Tensional force Z) Torque | W) Centripetal force | Direct |
-| S11-R12-B21 | Bonus | A student is spinning a yo-yo in a vertical loop. When the yo-yo is at the top of the loop, in what direction is the acceleration vector of the yo-yo pointing? | Down | Direct |
+| S11-R12-B21 | Bonus | A student is spinning a yo-yo in a vertical loop. When the yo-yo is at the top of the loop, in what direction is the acceleration vector of the yo-yo pointing? | Down | At the top of the loop, the center is below. |
 
-## 16. Objects in orbit still feel gravity and are always falling
+## 15. Objects in orbit still feel gravity and are always falling
 
-- **Focus sentence:** Gravity pulls on everything in orbit and keeps it moving in a circle, and astronauts float only because they are falling.
+- **Focus sentence:** Gravity keeps pulling on everything in orbit and keeps changing its velocity, and astronauts float only because they and their spacecraft fall together.
 - **Lesson:** [Weightlessness in Orbit](https://www.physicsclassroom.com/tutorial/circular-and-satellite-motion/satellite-motion/weightlessness-in-orbit), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Weightlessness in Orbit", the paragraph on Earth-orbiting astronauts.
 
@@ -236,9 +227,9 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S13-R09-B05 | Bonus | Identify all of the following three statements that are true of the astronauts aboard the International Space Station: 1) They are massless; 2) They are in free-fall; 3) They experience Earth's gravity. | 2 and 3 | Direct |
 | S14-R11-B10 | Bonus | Consider a spaceship that is orbiting the Earth. Identify all of the following three statements that are TRUE: 1) The spaceship experiences no net gravitational force; 2) The spaceship experiences no net acceleration; 3) The spaceship’s velocity is changing. | 3 | Direct |
 
-## 17. Gravity depends on both masses and on the distance squared
+## 16. Gravity depends on both masses and on the distance squared
 
-- **Focus sentence:** Gravity grows with each mass, and when the distance is multiplied by a number, the force is divided by that number squared.
+- **Focus sentence:** Multiply either mass by a number and the force is multiplied by that number, but multiply the distance by a number and the force is divided by that number squared.
 - **Lesson:** [Newton's Law of Universal Gravitation](https://www.physicsclassroom.com/tutorial/circular-and-satellite-motion/universal-gravitation/newtons-law-of-universal-gravitation), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Thinking Proportionally About Newton's Equation".
 
@@ -249,9 +240,9 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S15-R10-TU05 | Toss-up | By what factor is the gravitational force between two objects multiplied if the distance between them is tripled? | 1/9 | Direct |
 | S16-R07-TU17 | Toss-up | If the distance between two gravitationally-bound bodies is tripled, by what factor is the gravitational force between them multiplied? | 1/9 | Direct |
 
-## 18. Kepler's laws of planetary motion
+## 17. Kepler's laws of planetary motion
 
-- **Focus sentence:** Kepler used the data of Brahe to describe orbits, and his third law says the period squared goes with the distance cubed.
+- **Focus sentence:** Kepler used Brahe's data to describe orbits, and his third law says the period squared goes with the cube of the average distance from the Sun.
 - **Lesson:** [Kepler's Three Laws](https://www.physicsclassroom.com/tutorial/circular-and-satellite-motion/satellite-motion/keplers-three-laws), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The first part for Kepler and Brahe, then "The Law of Harmonies" for the period and distance.
 
@@ -262,9 +253,9 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S11-R15-B12 | Bonus | A star has two planets, one with an orbital period of 500 days, and the second with an orbital period of 1000 days. If the first is located 1 AU from the star, what is the distance, in AU, of the second planet? | ∛4 | Needs a cube root. |
 | S14-R14-B06 | Bonus | While observing exoplanets, an astronomer notes that planet A orbits a star with a semimajor axis of 4 AU, and has an orbital period of 5 years. If planet B orbits the same star at a semimajor axis of 16 AU, then, in years, what is its orbital period? | 40 | Direct |
 
-## 19. Hooke's law: spring force equals spring constant times stretch
+## 18. Hooke's law: spring force equals spring constant times stretch
 
-- **Focus sentence:** A spring pulls back with a force equal to its spring constant times how far it is stretched or squeezed.
+- **Focus sentence:** A spring pushes or pulls back toward its rest position with a force equal to its spring constant times how far it is stretched or squeezed.
 - **Lesson:** [Motion of a Mass on a Spring](https://www.physicsclassroom.com/tutorial/vibrations-and-waves/vibrations/motion-of-a-mass-on-a-spring), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Hooke's Law".
 

@@ -2,7 +2,7 @@
 
 Draft for review. The app does not use it. Lessons read on 2026-12-27. Made from `physics.json` by `node scripts/study-draft-review.mjs physics`.
 
-16 concepts, 69 questions.
+16 concepts, 68 questions.
 
 ## What to check
 
@@ -13,7 +13,7 @@ Draft for review. The app does not use it. Lessons read on 2026-12-27. Made from
 
 Please answer per concept: agree, change (say what), or remove. Please report only, and do not edit the files.
 
-## 30. Sound is faster in warm air, and faster in solids than in liquids and gases
+## 29. Sound is faster in warm air, and faster in solids than in liquids and gases
 
 - **Focus sentence:** Sound is fastest in solids, slower in liquids and slowest in gases, and it speeds up when air gets warmer.
 - **Lesson:** [The Speed of Sound](https://www.physicsclassroom.com/tutorial/sound-waves/properties-of-sound/speed-of-sound), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
@@ -26,7 +26,7 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S12-R11-B23 | Bonus | Identify all of the following three statements that are true regarding sound waves: 1) They travel faster in warm air than in cold air; 2) They travel faster in gases than in solids; 3) They travel faster in liquids than in gases. | 1 and 3 | Direct |
 | S16-R07-B11 | Bonus | Rank the following three substances in order of increasing speed of sound in that substance at STP: 1) Iron; 2) Sea water; 3) Air. | 3, 2, 1 | Direct |
 
-## 31. Every 10 decibels means 10 times the intensity
+## 30. Every 10 decibels means 10 times the intensity
 
 - **Focus sentence:** Sound level is measured in decibels, and each step of 10 decibels multiplies the intensity by 10.
 - **Lesson:** [Intensity and the Decibel Scale](https://www.physicsclassroom.com/tutorial/sound-waves/properties-of-sound/intensity-and-the-decibel-scale), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
@@ -38,19 +38,19 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S12-R15-TU21 | Toss-up | What is the ratio of the intensity of an 80-decibel sound to that of a 40-decibel sound? | 10,000 (accept: 10,000 to 1) | Direct |
 | S16-R04-B13 | Bonus | If sound A is 1000 times as intense as sound B, then, in decibels, how much louder is sound A than sound B? | 30 | Direct |
 
-## 32. Harmonics of a string are whole-number multiples of the lowest frequency
+## 31. Harmonics of a string are whole-number multiples of the lowest frequency
 
-- **Focus sentence:** The second harmonic is 2 times the fundamental frequency, the third is 3 times, and so on.
+- **Focus sentence:** The second harmonic, also called the first overtone, is 2 times the fundamental frequency, the third harmonic is 3 times, and so on.
 - **Lesson:** [Fundamental Frequency and Harmonics](https://www.physicsclassroom.com/tutorial/sound-waves/resonance-and-standing-waves/fundamental-frequency-and-harmonics), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Determining the Harmonic Frequencies", with the 80-centimeter guitar string.
 
 | Question | Kind | Text | Answer | Match |
 |---|---|---|---|---|
-| S16-R05-TU02 | Toss-up | Given that middle C is 261.63 hertz, then, in hertz, what is the frequency of the next overtone of C? W) 130.31 X) 523.26 Y) 1046.5 Z) 2093.0 | X) 523.26 | Direct |
+| S16-R05-TU02 | Toss-up | Given that middle C is 261.63 hertz, then, in hertz, what is the frequency of the next overtone of C? W) 130.31 X) 523.26 Y) 1046.5 Z) 2093.0 | X) 523.26 | The next overtone is the second harmonic, twice the fundamental. |
 | S12-R08-B01 | Bonus | If the fundamental frequency of a guitar string is 260 hertz, what is the frequency, in hertz, of the second harmonic? | 520 | Direct |
 | S12-R15-B21 | Bonus | The speed of waves on a 6-meter string fixed at both ends is 5 meters per second. In hertz, what is the frequency of the third harmonic? | 5/4 (accept: 1.25) | The fundamental must be found first: its wave is twice as long as the string. |
 
-## 33. Amplitude tells how much energy a wave carries
+## 32. Amplitude tells how much energy a wave carries
 
 - **Focus sentence:** Amplitude is the distance from the rest position to a crest, and a bigger amplitude means more energy and a louder sound.
 - **Lesson:** [Energy Transport and the Amplitude of a Wave](https://www.physicsclassroom.com/tutorial/vibrations-and-waves/properties-of-a-wave/energy-transport-and-the-amplitude-of-a-wave), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
@@ -62,9 +62,9 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S14-R06-TU02 | Toss-up | The energy carried by a sound wave most directly depends on what physical property of that wave? | Amplitude | Direct |
 | S14-R06-B16 | Bonus | In a transverse wave, what physical quantity is defined as one-half the distance between a crest and a trough? | Amplitude | Direct |
 
-## 34. Frequency is one divided by the period
+## 33. Frequency counts waves per second, in hertz
 
-- **Focus sentence:** Frequency counts waves per second in hertz, and it is 1 divided by the period in seconds.
+- **Focus sentence:** A frequency of 1 hertz means one wave each second, and frequency is 1 divided by the period in seconds.
 - **Lesson:** [Frequency and Period of a Wave](https://www.physicsclassroom.com/tutorial/vibrations-and-waves/properties-of-a-wave/frequency-and-period-of-a-wave), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The part that calls frequency and period reciprocals, then the practice questions.
 
@@ -74,23 +74,23 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S13-R01-TU09 | Toss-up | What is the SI derived unit for frequency? | Hertz | Direct |
 | S11-R10-B21 | Bonus | If a wave has a period of 0.125 seconds, what is the frequency in hertz? | Eight | Direct |
 
-## 35. Transverse and longitudinal waves
+## 34. Transverse and longitudinal waves
 
-- **Focus sentence:** In a transverse wave such as light the movement is across the direction of travel, and in a longitudinal wave such as sound it is along it.
+- **Focus sentence:** In a transverse wave such as light the movement is across the direction of travel, in a longitudinal wave such as sound it is along it, and water waves mix both.
 - **Lesson:** [Categories of Waves](https://www.physicsclassroom.com/tutorial/vibrations-and-waves/nature-of-a-wave/categories-of-waves), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
-- **Where to look:** The definitions of transverse and longitudinal, with sound as the example. The page does not say that light is transverse, so the sentence on the card does.
+- **Where to look:** The definitions of transverse and longitudinal waves, with sound as the example.
 
 | Question | Kind | Text | Answer | Match |
 |---|---|---|---|---|
 | S15-R04-TU13 | Toss-up | A wave is generated by moving one end of a rope up and down, so that the displacement of the rope is perpendicular to the direction of travel of the wave. What is the term for this type of wave? | Transverse (do not accept: sinusoidal) | Direct |
 | S16-R06-TU15 | Toss-up | Which of the following is an example of a longitudinal wave? W) Pressure wave X) Radio wave Y) Light Z) Shear wave | W) Pressure wave | Direct |
-| S12-R14-B07 | Bonus | Identify all of the following three waves that contain transverse modes of oscillation: 1) Water; 2) Light; 3) Sound. | 1 and 2 | Water waves are a mix of both. |
-| S14-R09-B12 | Bonus | Identify all of the following three waves that are purely transverse waves: 1) Water waves; 2) Light waves; 3) Pressure waves. | 2 | Water waves are a mix of both. |
+| S12-R14-B07 | Bonus | Identify all of the following three waves that contain transverse modes of oscillation: 1) Water; 2) Light; 3) Sound. | 1 and 2 | Water waves are a mix of both, as the sentence on the card says. |
+| S14-R09-B12 | Bonus | Identify all of the following three waves that are purely transverse waves: 1) Water waves; 2) Light waves; 3) Pressure waves. | 2 | Water waves are a mix of both, as the sentence on the card says. |
 | S15-R06-B14 | Bonus | Identify all of the following three waves that are transverse waves: 1) Light; 2) P waves generated by earthquakes; 3) Sound. | 1 | The student must know that P waves are longitudinal. |
 
-## 36. Interference: overlapping waves add together
+## 35. Interference: overlapping waves add together
 
-- **Focus sentence:** Where waves meet, their displacements add, so they can build each other up or cancel each other out.
+- **Focus sentence:** Waves that meet interfere, which means their displacements add (superposition), so they build each other up (constructive) or cancel out (destructive).
 - **Lesson:** [Interference of Waves](https://www.physicsclassroom.com/tutorial/vibrations-and-waves/behaviors-of-waves/interference-of-waves), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Constructive Interference", "Destructive Interference" and "The Principle of Superposition".
 
@@ -100,23 +100,23 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S14-R05-TU09 | Toss-up | When two different waves end up in the same location, they undergo what phenomenon that can either be constructive or destructive? | Interference | Direct |
 | S16-R06-B15 | Bonus | What principle states that if two waves overlap, their displacements are added? | Superposition | Direct |
 
-## 37. Refraction: waves bend when their speed changes
+## 36. Refraction: waves bend when their speed changes
 
 - **Focus sentence:** A wave bends when it enters a new medium at an angle because its speed changes, while its frequency stays the same.
 - **Lesson:** [The Cause of Refraction](https://www.physicsclassroom.com/tutorial/refraction-and-lenses/refraction/cause-of-refraction), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
-- **Where to look:** "The Marching Soldiers" and "Conditions of Refraction". The page does not mention frequency, so the sentence on the card does.
+- **Where to look:** "The Marching Soldiers" and "Conditions of Refraction".
 
 | Question | Kind | Text | Answer | Match |
 |---|---|---|---|---|
-| S11-R10-TU21 | Toss-up | What happens to a light wave that passes from air into water? W) Its speed increases and its frequency remains constant X) Its wavelength increases and its speed decreases Y) Its frequency increases and its wavelength remains constant Z) Its speed decreases and its frequency remains constant | Z) Its speed decreases and its frequency remains constant | The student must know that the frequency stays the same. |
-| S11-R11-TU12 | Toss-up | The formation of a mirage in the desert is an example of? W) Reflection X) Refraction Y) Polarization Z) Absorption | X) Refraction | Hot air near the ground is the second medium. |
+| S11-R10-TU21 | Toss-up | What happens to a light wave that passes from air into water? W) Its speed increases and its frequency remains constant X) Its wavelength increases and its speed decreases Y) Its frequency increases and its wavelength remains constant Z) Its speed decreases and its frequency remains constant | Z) Its speed decreases and its frequency remains constant | Light slows down in water, and its frequency stays the same. |
+| S11-R11-TU12 | Toss-up | The formation of a mirage in the desert is an example of? W) Reflection X) Refraction Y) Polarization Z) Absorption | X) Refraction | Light speeds up in the hot air near the ground, so its path bends. |
 | S13-R05-TU19 | Toss-up | Which of the following phenomena describes a beam of light entering a glass of water and bending from its original path? W) Diffraction X) Refraction Y) Dispersion Z) Reflection | X) Refraction | Direct |
 | S16-R04-TU01 | Toss-up | What phenomenon results in sound waves bending away from the hot ground on a warm day? | Refraction | The same idea with sound and hot air. |
 | S14-R12-B22 | Bonus | What is the term for the bending of a wave as it moves from one medium to another? | Refraction (do not accept: diffraction) | Direct |
 
-## 38. Order of the electromagnetic spectrum
+## 37. Order of the electromagnetic spectrum
 
-- **Focus sentence:** From radio, microwave, infrared, visible and ultraviolet to X-rays and gamma rays, the wavelength gets shorter while frequency and energy go up.
+- **Focus sentence:** From radio, microwave, infrared, visible (red to violet) and ultraviolet to X-rays and gamma rays, the wavelength gets shorter while frequency and energy go up.
 - **Lesson:** [The Electromagnetic Spectrum: Introduction](https://imagine.gsfc.nasa.gov/science/toolbox/emspectrum1.html), NASA's Imagine the Universe!. Level: middle and high school. Type: short web page.
 - **Where to look:** The picture of the spectrum, from longest wavelength to shortest, and the chart that compares wavelength, frequency and energy.
 
@@ -129,7 +129,7 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S12-R12-TU19 | Toss-up | Which of the following quantities related to a light wave increases with increasing energy carried by each photon? W) Amplitude X) Speed Y) Wavelength Z) Frequency | Z) Frequency | Direct |
 | S14-R01-TU12 | Toss-up | Which of the following has the lowest energy wavelength? W) Radio waves X) Blue light Y) Infrared light Z) Gamma rays | W) Radio waves | Direct |
 | S14-R01-TU16 | Toss-up | Laser A has a wavelength of 400 nanometers, and laser B has a wavelength of 800 nanometers. Which of the following is NOT true? W) Light from laser A is blue, and light from laser B is near infrared X) Photons from laser A have half the energy of those from laser B Y) Light from laser A has twice the frequency of laser B Z) Light from lasers A and B travel at the same speed in vacuum | X) Photons from laser A have half the energy of those from laser B | Half the wavelength means twice the frequency and energy. |
-| S14-R02-TU04 | Toss-up | Researchers at Los Alamos National Lab are building long-range radio networks for real-time sensors. Which of the following could be the wavelength of a radio wave? W) 10 nanometers X) 1 micron Y) 100 microns Z) 10 meters | Z) 10 meters | Needs the size of a radio wave. |
+| S14-R02-TU04 | Toss-up | Researchers at Los Alamos National Lab are building long-range radio networks for real-time sensors. Which of the following could be the wavelength of a radio wave? W) 10 nanometers X) 1 micron Y) 100 microns Z) 10 meters | Z) 10 meters | Radio waves are the longest, so pick the longest choice. |
 | S12-R10-B05 | Bonus | Rank the following four electromagnetic waves in decreasing order of wavelength: 1) X-rays; 2) Visible light; 3) Radio; 4) Infrared. | 3, 4, 2, 1 | Direct |
 | S13-R07-B08 | Bonus | Which of the following types of light has the longest wavelength? W) Infrared X) X-rays Y) Orange light Z) Blue light | W) Infrared | Direct |
 | S14-R04-B05 | Bonus | Savannah River National Lab is investigating the effects of radiation on piezoelectric [PEE-zoh-electric] sensors. To do so, they are using radiation from the highest-energy part of the electromagnetic spectrum. What is the name of this type of radiation? | Gamma (accept: gamma rays) | Direct |
@@ -137,19 +137,19 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S15-R05-B10 | Bonus | Rank the following three regions of the electromagnetic spectrum in terms of increasing frequency: 1) Infrared; 2) Radio; 3) Gamma. | 2, 1, 3 | Direct |
 | S16-R06-B03 | Bonus | Rank the following three regions of the electromagnetic spectrum in order of increasing energy: 1) Infrared; 2) Gamma; 3) Ultraviolet. | 1, 3, 2 | Direct |
 
-## 39. Moving charges make magnetic fields
+## 38. Moving charges make magnetic fields
 
-- **Focus sentence:** An electric current makes a magnetic field that goes in circles around the wire.
+- **Focus sentence:** Moving charges, such as electrons in a magnet or a current in a wire, make magnetic fields, and the field of a wire goes in circles around it.
 - **Lesson:** [Magnetic Field of a Current-Carrying Wire](https://www.physicsclassroom.com/tutorial/magnetic-fields-and-electromagnetism/electromagnetism/magnetic-field-of-a-current-carrying-wire), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Magnetic Field Produced by a Current-Carrying Wire", with the circles of iron filings.
 
 | Question | Kind | Text | Answer | Match |
 |---|---|---|---|---|
-| S14-R14-TU06 | Toss-up | Magnetic fields such as those exhibited by permanent magnets, are created via the motion of what subatomic particle? | Electron | The same idea inside a permanent magnet, where electrons move. |
-| S12-R16-B20 | Bonus | Identify all of the following three statements that are true of magnetism: 1) Magnetic fields are produced by stationary and moving charges; 2) Magnetic fields cannot exert forces on moving charges; 3) A wire with a current traveling through it generates a magnetic field. | 3 | Direct |
+| S14-R14-TU06 | Toss-up | Magnetic fields such as those exhibited by permanent magnets, are created via the motion of what subatomic particle? | Electron | The lesson shows a wire, not a magnet. The sentence on the card names the electrons. |
+| S12-R16-B20 | Bonus | Identify all of the following three statements that are true of magnetism: 1) Magnetic fields are produced by stationary and moving charges; 2) Magnetic fields cannot exert forces on moving charges; 3) A wire with a current traveling through it generates a magnetic field. | 3 | One statement is about the force of a magnetic field on moving charges. |
 | S14-R02-B22 | Bonus | Which of the following best describes the magnetic field lines around a current-carrying wire? W) Rings encircling about the core of the wire X) Radial lines pointing outward from the wire Y) Radial lines pointing inward toward the wire Z) Loops connecting the top of the wire to the bottom of the wire | W) Rings encircling about the core of the wire | Direct |
 
-## 40. Magnetic fields bend the path of moving charges only
+## 39. Magnetic fields bend the path of moving charges only
 
 - **Focus sentence:** A magnetic field pushes sideways on a moving charged particle, and does nothing to a particle with no charge.
 - **Lesson:** [Force on a Moving Charge](https://www.physicsclassroom.com/tutorial/magnetic-fields-and-electromagnetism/magnetism-and-moving-charges/force-on-a-moving-charge), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
@@ -161,9 +161,9 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S11-R09-B10 | Bonus | Identify all of the following three particles that would be deflected by a magnetic field: 1) Electron; 2) Neutron; 3) Proton. | 1 and 3 | Direct |
 | S11-R09-B11 | Bonus | A team of physicists and engineers at DOE’s Brookhaven National Laboratory has tested a 20-ton cylindrical magnet that could form the heart of an upgraded particle detector at the Relativistic Heavy Ion Collider. Which of the following would the magnet do? W) Bend the trajectories of charged particles emerging from proton and ion collisions X) Form new ions in the collider Y) Heat charged particles in the collider Z) Cool charged particles in the collider | W) Bend the trajectories of charged particles emerging from proton and ion collisions | Direct |
 
-## 41. Coulomb's law: electric force, charge and distance
+## 40. Coulomb's law: electric force, charge and distance
 
-- **Focus sentence:** The force grows with each charge, and when the distance is multiplied by a number, the force is divided by that number squared.
+- **Focus sentence:** The force grows with the product of the two charges, whatever their signs, and when the distance is multiplied by a number, the force is divided by that number squared.
 - **Lesson:** [Inverse Square Law](https://www.physicsclassroom.com/tutorial/static-electricity/electric-force/inverse-square-law), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The table that doubles and triples the distance, then practice questions 3 to 8.
 
@@ -174,7 +174,7 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S12-R13-B03 | Bonus | Identify all of the following three changes that would change the magnitude of the force between two point charges: 1) Reversing the sign of one of the charges; 2) Increasing the distance between the charges; 3) Doubling the first charge and halving the second charge. | 2 | Direct |
 | S13-R11-B23 | Bonus | Two charges each have their magnitudes tripled, and the distance separating them is doubled. By what factor is the magnitude of the electric force between them multiplied? | 9/4 (accept: 2¼, 2.25) | Direct |
 
-## 42. Capacitors store charge and energy between two plates
+## 41. Capacitors store charge and energy between two plates
 
 - **Focus sentence:** A capacitor stores energy in the electric field between two plates with an insulator called a dielectric, and capacitance is charge divided by voltage.
 - **Lesson:** [18.5 Capacitors and Dielectrics](https://openstax.org/books/physics/pages/18-5-capacitors-and-dielectrics), OpenStax Physics. Level: high school. Type: textbook section.
@@ -184,10 +184,9 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 |---|---|---|---|---|
 | S12-R16-TU02 | Toss-up | Capacitance describes the ratio of the electric charge stored in a capacitor to what quantity? | Voltage (accept: electric potential) | Direct |
 | S13-R10-TU10 | Toss-up | What type of electrical device stores electrical energy in the form of an electric field, such as between two conducting plates? | Capacitor | Direct |
-| S14-R06-TU16 | Toss-up | In a circuit diagram, two parallel lines of equal length with a gap in between represents which of the following circuit components? W) Battery X) Inductor Y) Capacitor Z) Resistor | Y) Capacitor | Asks for the symbol in a circuit diagram. |
 | S12-R17-B04 | Bonus | What is the term for the non-conducting material that is typically found between the plates of a capacitor? | Dielectric | Direct |
 
-## 43. Conductors let electrons move, insulators do not
+## 42. Conductors let electrons move, insulators do not
 
 - **Focus sentence:** Metals conduct because their electrons move freely, while rubber, glass and plastic are insulators.
 - **Lesson:** [Conductors and Insulators](https://www.physicsclassroom.com/tutorial/static-electricity/charge-and-charge-interactions/conductors-and-insulators), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
@@ -200,9 +199,9 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S16-R01-TU18 | Toss-up | Which of the following materials is an electric conductor? W) Ceramic X) Quartz Y) Plastic Z) Steel | Z) Steel | Direct |
 | S12-R03-B04 | Bonus | DOE scientists have been studying vanadium dioxide, a material that can conduct electricity without conducting heat. This material is also well-known for acting as a metallic conductor ONLY above 67 degrees Celsius. Below that temperature, it behaves as what type of electric material? | Insulator | About a material that changes with temperature. |
 
-## 44. Electric power is current times voltage
+## 43. Electric power is current times voltage
 
-- **Focus sentence:** Multiply current by voltage to get watts, or use voltage squared divided by resistance.
+- **Focus sentence:** Electric power in watts is current times voltage, which is the same as voltage squared divided by resistance.
 - **Lesson:** [Electric Power Revisited](https://www.physicsclassroom.com/tutorial/electric-circuits/electrical-resistance-delta-vir-relationship/power-revisited), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "New Equations for Power", with all three equations.
 
@@ -210,13 +209,13 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 |---|---|---|---|---|
 | S14-R08-TU21 | Toss-up | What physical quantity regarding an electric circuit is defined as the product of the current through the circuit and the voltage drop across the circuit? | Power | Direct |
 | S13-R04-B20 | Bonus | To two significant figures and in amperes, how much current will a 100-watt light bulb draw from a 120-volt power supply? | 0.83 | Direct |
-| S14-R01-B09 | Bonus | A circuit consists of an 18-volt battery wired in series with a 4-ohm resistor. In watts, how much power is dissipated by the resistor? | 81 | Uses voltage squared divided by resistance. Was left out of the first batch, because power had no concept yet. |
+| S14-R01-B09 | Bonus | A circuit consists of an 18-volt battery wired in series with a 4-ohm resistor. In watts, how much power is dissipated by the resistor? | 81 | Uses voltage squared divided by resistance. |
 | S14-R01-B23 | Bonus | How much power, in watts, is used by a laptop computer with a 12-volt battery and a current draw of 5 amps? | 60 | Direct |
 | S14-R05-B09 | Bonus | A 3-volt battery is connected to a resistor with resistance of six ohms. In watts, what is the power dissipated by the resistor? | 1.5 (accept: 3/2, 1½) | Uses voltage squared divided by resistance. |
 
-## 45. Transformers change voltage with the number of turns
+## 44. Transformers change voltage with the number of turns
 
-- **Focus sentence:** The voltage goes up or down by the same factor as the number of turns, and the current changes the opposite way.
+- **Focus sentence:** The voltage goes up or down by the same factor as the number of turns, and in an ideal transformer the current changes by the opposite factor.
 - **Lesson:** [Transformers](https://www.physicsclassroom.com/tutorial/electromagnetic-induction/generators-and-power-transmission/transformers), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Step Up, Step Down" and Examples 2 to 4. Example 4 shows the current.
 
@@ -253,3 +252,4 @@ Please answer per concept: agree, change (say what), or remove. Please report on
 | S13-R07-B20 | Bonus | Identify all of the following three statements that are true of BOTH gravitational forces and electromagnetic forces: 1) They decrease with distance squared; 2) They can be shielded by oppositely-charged bodies; 3) They are always attractive forces. | 1 | Compares gravity with electric forces. |
 | S14-R12-B16 | Bonus | What type of current is produced by a generator that produces electricity by spinning a loop of wire in a magnetic field? | Alternating current (accept: AC) | About generators and alternating current. |
 | S12-R12-B19 | Bonus | Identify all of the following three statements that are true of electrical devices: 1) Transformers convert alternating current to direct current; 2) Household electrical outlets provide alternating current; 3) Batteries produce direct current. | 2 and 3 | Three different ideas about electrical devices. |
+| S14-R06-TU16 | Toss-up | In a circuit diagram, two parallel lines of equal length with a gap in between represents which of the following circuit components? W) Battery X) Inductor Y) Capacitor Z) Resistor | Y) Capacitor | Only asks for the symbol in a circuit diagram. |

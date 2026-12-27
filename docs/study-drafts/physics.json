@@ -92,14 +92,6 @@
       "type": "web page with practice"
     },
     {
-      "id": "pc-net-force",
-      "title": "Determining the Net Force",
-      "publisher": "The Physics Classroom",
-      "url": "https://www.physicsclassroom.com/tutorial/newtons-laws/forces-and-its-representation/determining-the-net-force",
-      "level": "High school, plain language",
-      "type": "web page with practice"
-    },
-    {
       "id": "pc-centripetal",
       "title": "The Centripetal Force Requirement",
       "publisher": "The Physics Classroom",
@@ -396,14 +388,6 @@
       "type": "textbook section"
     },
     {
-      "id": "openstax-entropy",
-      "title": "12.3 Second Law of Thermodynamics: Entropy",
-      "publisher": "OpenStax Physics",
-      "url": "https://openstax.org/books/physics/pages/12-3-second-law-of-thermodynamics-entropy",
-      "level": "High school",
-      "type": "textbook section"
-    },
-    {
       "id": "openstax-temperature",
       "title": "11.1 Temperature and Thermal Energy",
       "publisher": "OpenStax Physics",
@@ -434,14 +418,6 @@
       "url": "https://openstax.org/books/physics/pages/1-3-the-language-of-physics-physical-quantities-and-units",
       "level": "High school",
       "type": "textbook section"
-    },
-    {
-      "id": "epa-radiation",
-      "title": "Radiation Basics",
-      "publisher": "U.S. Environmental Protection Agency",
-      "url": "https://www.epa.gov/radiation/radiation-basics",
-      "level": "General readers",
-      "type": "web page"
     },
     {
       "id": "pc-nuclear-decay",
@@ -480,14 +456,6 @@
       "title": "DOE Explains...Bosons and Fermions",
       "publisher": "U.S. Department of Energy",
       "url": "https://www.energy.gov/science/doe-explainsbosons-and-fermions",
-      "level": "General readers",
-      "type": "short web page"
-    },
-    {
-      "id": "doe-gravity",
-      "title": "DOE Explains...Gravity",
-      "publisher": "U.S. Department of Energy",
-      "url": "https://www.energy.gov/science/doe-explainsgravity",
       "level": "General readers",
       "type": "short web page"
     },
@@ -578,7 +546,7 @@
       "id": "speed-and-velocity",
       "part": "Motion and forces",
       "name": "Velocity is speed with a direction",
-      "focus": "Speed is distance over time with no direction, while velocity is displacement over time with a direction.",
+      "focus": "Velocity is speed with a direction, and over a whole trip average velocity is displacement divided by time while average speed is distance divided by time.",
       "resourceId": "pc-speed-velocity",
       "whereToLook": "\"Velocity as a Vector Quantity\", then the teacher's round trip in \"Calculating Average Speed and Average Velocity\", where the average velocity is 0.",
       "tossups": [
@@ -601,6 +569,10 @@
           "extraStep": "One statement needs a position-time graph."
         },
         {
+          "id": "S13-R08-B23",
+          "extraStep": "The student must know that mass has no direction."
+        },
+        {
           "id": "S14-R03-B19",
           "extraStep": "The displacement needs the Pythagorean theorem first."
         }
@@ -614,6 +586,9 @@
       "resourceId": "pc-speed-velocity",
       "whereToLook": "\"Calculating Average Speed and Average Velocity\".",
       "tossups": [
+        {
+          "id": "S12-R06-TU03"
+        },
         {
           "id": "S14-R07-TU16"
         },
@@ -641,7 +616,7 @@
       "id": "acceleration",
       "part": "Motion and forces",
       "name": "Acceleration is the change in velocity divided by time",
-      "focus": "Any change in speed or direction is an acceleration, and its size is the change in velocity divided by the time.",
+      "focus": "Acceleration is the change in velocity divided by the time, so speeding up, slowing down and turning all count, and constant velocity means zero acceleration.",
       "resourceId": "pc-acceleration",
       "whereToLook": "The first part on what acceleration means, then \"Calculating the Average Acceleration\".",
       "tossups": [
@@ -673,6 +648,10 @@
         },
         {
           "id": "S16-R01-B18"
+        },
+        {
+          "id": "S16-R06-B09",
+          "extraStep": "Constant velocity means no acceleration, so the mass and the thrust are not needed."
         }
       ]
     },
@@ -682,7 +661,7 @@
       "name": "Distance traveled with constant acceleration",
       "focus": "Distance is the starting speed times the time, plus half the acceleration times the time squared.",
       "resourceId": "pc-kinematic-equations",
-      "whereToLook": "\"The BIG 4\": the equation d = v·t + ½·a·t².",
+      "whereToLook": "\"The BIG 4\": the equation d = vi·t + ½·a·t², where vi is the starting velocity.",
       "tossups": [
         {
           "id": "S12-R04-TU20",
@@ -709,7 +688,7 @@
     {
       "id": "free-fall",
       "part": "Motion and forces",
-      "name": "Free fall: gravity speeds things up at 9.8 meters per second squared",
+      "name": "Free fall: gravity accelerates everything downward at 9.8 meters per second squared",
       "focus": "Without air resistance, everything near the Earth accelerates downward at 9.8 meters per second squared, on the way up and on the way down.",
       "resourceId": "pc-free-fall",
       "whereToLook": "\"Applying Free Fall Concepts to Problem-Solving\", then Example Problems A (dropped) and B (thrown up).",
@@ -731,7 +710,8 @@
           "extraStep": "Works backward from the final speed."
         },
         {
-          "id": "S13-R11-B09"
+          "id": "S13-R11-B09",
+          "extraStep": "Gravity is the only force, so the force is constant too."
         },
         {
           "id": "S14-R02-B06"
@@ -750,7 +730,7 @@
       "id": "terminal-velocity",
       "part": "Motion and forces",
       "name": "Terminal velocity: air resistance balances weight",
-      "focus": "A falling object stops speeding up when air resistance equals its weight, so the net force is zero and the speed stays the same.",
+      "focus": "Air resistance grows as an object falls faster, until it equals the weight, the net force is zero and the speed stays the same.",
       "resourceId": "pc-air-resistance",
       "whereToLook": "The two skydivers of different mass, in the part about falling with air resistance.",
       "tossups": [
@@ -761,7 +741,8 @@
           "id": "S13-R17-TU21"
         },
         {
-          "id": "S15-R03-TU09"
+          "id": "S15-R03-TU09",
+          "extraStep": "More weight at the same size needs more air resistance to balance it, so a higher speed."
         }
       ],
       "bonuses": []
@@ -802,8 +783,8 @@
     {
       "id": "velocity-components",
       "part": "Motion and forces",
-      "name": "Combine sideways and vertical velocity with the Pythagorean theorem",
-      "focus": "The speed is the square root of the horizontal velocity squared plus the vertical velocity squared.",
+      "name": "Combine two perpendicular velocities with the Pythagorean theorem",
+      "focus": "When two parts of a velocity are at right angles, the speed is the square root of one part squared plus the other part squared.",
       "resourceId": "openstax-components",
       "whereToLook": "\"Components of Vectors\" and the part where the Pythagorean theorem gives the size of the resultant.",
       "tossups": [
@@ -900,7 +881,7 @@
       "id": "friction",
       "part": "Motion and forces",
       "name": "Friction depends on the normal force",
-      "focus": "Friction is the coefficient of friction times the normal force, and static friction acts before an object starts to slide.",
+      "focus": "Sliding friction is the coefficient of friction times the normal force, and static friction, which acts before an object slides, can grow larger than that.",
       "resourceId": "pc-types-of-forces",
       "whereToLook": "\"Sliding versus Static Friction\", with both formulas.",
       "tossups": [
@@ -921,37 +902,14 @@
         },
         {
           "id": "S14-R02-B18",
-          "extraStep": "Work = force × distance comes after it. Was left out of the first batch, because friction had no concept yet."
+          "extraStep": "The normal force equals the weight. Then use work = force × distance."
         },
         {
           "id": "S14-R04-B20"
         },
         {
           "id": "S14-R10-B05",
-          "extraStep": "The slowing down must be found first."
-        }
-      ]
-    },
-    {
-      "id": "net-force",
-      "part": "Motion and forces",
-      "name": "Net force: add forces with their directions",
-      "focus": "Forces in the same direction add and opposite forces subtract, and a net force of zero means no acceleration.",
-      "resourceId": "pc-net-force",
-      "whereToLook": "The first part on adding force arrows, then \"A Net Force Causes an Acceleration\".",
-      "tossups": [
-        {
-          "id": "S11-R14-TU13"
-        }
-      ],
-      "bonuses": [
-        {
-          "id": "S13-R08-B12",
-          "extraStep": "The two cables together always hold up the same weight."
-        },
-        {
-          "id": "S16-R06-B09",
-          "extraStep": "The student must see that constant velocity means zero acceleration. Was left out of the first batch, because it did not fit the second law."
+          "extraStep": "The slowing down must be found first, then force = mass × acceleration."
         }
       ]
     },
@@ -959,7 +917,7 @@
       "id": "centripetal-force",
       "part": "Motion and forces",
       "name": "Centripetal force points to the center of the circle",
-      "focus": "An object moving in a circle needs a force, and has an acceleration, that points toward the center.",
+      "focus": "An object moving in a circle at a steady speed is pulled toward the center by a centripetal force, and its acceleration points to the center too.",
       "resourceId": "pc-centripetal",
       "whereToLook": "The first part, which says that any object moving in a circle has a force toward the center.",
       "tossups": [
@@ -978,7 +936,8 @@
       ],
       "bonuses": [
         {
-          "id": "S11-R12-B21"
+          "id": "S11-R12-B21",
+          "extraStep": "At the top of the loop, the center is below."
         }
       ]
     },
@@ -986,7 +945,7 @@
       "id": "orbits-and-weightlessness",
       "part": "Motion and forces",
       "name": "Objects in orbit still feel gravity and are always falling",
-      "focus": "Gravity pulls on everything in orbit and keeps it moving in a circle, and astronauts float only because they are falling.",
+      "focus": "Gravity keeps pulling on everything in orbit and keeps changing its velocity, and astronauts float only because they and their spacecraft fall together.",
       "resourceId": "pc-weightlessness",
       "whereToLook": "\"Weightlessness in Orbit\", the paragraph on Earth-orbiting astronauts.",
       "tossups": [
@@ -1007,7 +966,7 @@
       "id": "universal-gravitation",
       "part": "Motion and forces",
       "name": "Gravity depends on both masses and on the distance squared",
-      "focus": "Gravity grows with each mass, and when the distance is multiplied by a number, the force is divided by that number squared.",
+      "focus": "Multiply either mass by a number and the force is multiplied by that number, but multiply the distance by a number and the force is divided by that number squared.",
       "resourceId": "pc-gravitation",
       "whereToLook": "\"Thinking Proportionally About Newton's Equation\".",
       "tossups": [
@@ -1031,7 +990,7 @@
       "id": "keplers-laws",
       "part": "Motion and forces",
       "name": "Kepler's laws of planetary motion",
-      "focus": "Kepler used the data of Brahe to describe orbits, and his third law says the period squared goes with the distance cubed.",
+      "focus": "Kepler used Brahe's data to describe orbits, and his third law says the period squared goes with the cube of the average distance from the Sun.",
       "resourceId": "pc-kepler",
       "whereToLook": "The first part for Kepler and Brahe, then \"The Law of Harmonies\" for the period and distance.",
       "tossups": [
@@ -1056,7 +1015,7 @@
       "id": "hookes-law",
       "part": "Motion and forces",
       "name": "Hooke's law: spring force equals spring constant times stretch",
-      "focus": "A spring pulls back with a force equal to its spring constant times how far it is stretched or squeezed.",
+      "focus": "A spring pushes or pulls back toward its rest position with a force equal to its spring constant times how far it is stretched or squeezed.",
       "resourceId": "pc-spring",
       "whereToLook": "\"Hooke's Law\".",
       "tossups": [
@@ -1078,7 +1037,7 @@
       "id": "momentum",
       "part": "Momentum, energy and rotation",
       "name": "Momentum is mass times velocity",
-      "focus": "Multiply the mass in kilograms by the velocity in meters per second.",
+      "focus": "Multiply the mass in kilograms by the velocity in meters per second, which gives kilogram-meters per second, the same as newton-seconds.",
       "resourceId": "pc-momentum",
       "whereToLook": "The first part with p = m × v, then \"The Momentum Equation as a Guide to Thinking\".",
       "tossups": [
@@ -1107,7 +1066,7 @@
       "id": "impulse",
       "part": "Momentum, energy and rotation",
       "name": "Impulse is force times time and equals the change in momentum",
-      "focus": "Impulse is force multiplied by time, and it equals the change in momentum, so force is the rate at which momentum changes.",
+      "focus": "Impulse is force times time, or the area under a force-time graph, and it equals the change in momentum, so force is how fast momentum changes.",
       "resourceId": "pc-impulse",
       "whereToLook": "\"Impulse\", where F × t = m × Δv is explained in words.",
       "tossups": [
@@ -1132,7 +1091,7 @@
       "id": "recoil",
       "part": "Momentum, energy and rotation",
       "name": "Recoil: two objects pushed apart get equal and opposite momentum",
-      "focus": "When things push apart, total momentum stays the same, so the heavier object moves back more slowly.",
+      "focus": "When two objects at rest push apart, they get equal and opposite momentum, so the heavier one moves more slowly.",
       "resourceId": "pc-explosions",
       "whereToLook": "The cannon and tennis ball at the start of the page.",
       "tossups": [
@@ -1152,7 +1111,7 @@
       "id": "collision-momentum",
       "part": "Momentum, energy and rotation",
       "name": "Total momentum is the same before and after a collision",
-      "focus": "Add mass times velocity for everything before the crash, and set it equal to the total afterward.",
+      "focus": "Add mass times velocity for everything before the crash, with a minus sign for the opposite direction, and set it equal to the total afterward.",
       "resourceId": "pc-collision-problems",
       "whereToLook": "Examples 1 and 2 (objects that move on together) and Example 3 (objects that do not).",
       "tossups": [],
@@ -1162,7 +1121,7 @@
         },
         {
           "id": "S13-R05-B19",
-          "extraStep": "The objects do not stick together."
+          "extraStep": "The objects do not stick together, and grams must be changed to kilograms."
         },
         {
           "id": "S13-R12-B08",
@@ -1177,7 +1136,7 @@
       "id": "elastic-and-inelastic",
       "part": "Momentum, energy and rotation",
       "name": "Elastic collisions keep kinetic energy, inelastic ones do not",
-      "focus": "Every collision keeps momentum, but only an elastic one keeps kinetic energy, and objects that stick together are perfectly inelastic.",
+      "focus": "Every collision keeps momentum and total energy, but only an elastic one keeps kinetic energy, and objects that stick together are perfectly inelastic.",
       "resourceId": "openstax-collisions",
       "whereToLook": "\"Elastic and Inelastic Collisions\", the two definitions.",
       "tossups": [
@@ -1203,7 +1162,7 @@
       "id": "mechanical-advantage",
       "part": "Momentum, energy and rotation",
       "name": "Mechanical advantage of simple machines",
-      "focus": "Mechanical advantage is the output force divided by the input force, and for a pulley system it is the number of ropes holding the load.",
+      "focus": "Mechanical advantage is output force divided by input force, wheel radius divided by axle radius, or the number of rope sections holding a pulley's load.",
       "resourceId": "openstax-simple-machines",
       "whereToLook": "The lever, wheel and axle, and pulley paragraphs, with a formula for each.",
       "tossups": [
@@ -1230,9 +1189,9 @@
       "id": "balancing-levers",
       "part": "Momentum, energy and rotation",
       "name": "A lever balances when force times distance is equal on both sides",
-      "focus": "Multiply each weight by its distance from the balance point, and the two sides must be equal.",
+      "focus": "Multiply each weight by its distance from the balance point, and set the two sides equal, with an even stick's own weight acting at its middle.",
       "resourceId": "pc-equilibrium",
-      "whereToLook": "\"Conditions for Equilibrium\", then \"Example 2: Where's my Center?\" with the meterstick.",
+      "whereToLook": "\"Conditions for Equilibrium\", then questions 1 (a balanced meterstick) and 3 under \"Check Your Understanding\".",
       "tossups": [],
       "bonuses": [
         {
@@ -1251,7 +1210,7 @@
       "id": "gravitational-potential-energy",
       "part": "Momentum, energy and rotation",
       "name": "Gravitational potential energy: mass × 9.8 × height",
-      "focus": "The higher and heavier an object is, the more gravitational potential energy it has.",
+      "focus": "Gravitational potential energy in joules is mass in kilograms times 9.8 times height in meters, so twice the mass or twice the height gives twice the energy.",
       "resourceId": "pc-potential-energy",
       "whereToLook": "\"Gravitational Potential Energy\", with PE = m × g × h.",
       "tossups": [
@@ -1298,16 +1257,12 @@
       "id": "angular-momentum",
       "part": "Momentum, energy and rotation",
       "name": "Torque changes angular momentum",
-      "focus": "A spinning object keeps its angular momentum unless an outside torque acts on it.",
+      "focus": "Torque tells how fast angular momentum changes, so a spinning object keeps its angular momentum unless an outside torque acts on it.",
       "resourceId": "pc-angular-momentum",
-      "whereToLook": "\"Angular Impulse\": torque times time equals the change in angular momentum. The unit is in Example 2.",
+      "whereToLook": "\"Angular Impulse\": torque times time equals the change in angular momentum. Skip the examples.",
       "tossups": [
         {
           "id": "S13-R16-TU05"
-        },
-        {
-          "id": "S14-R11-TU18",
-          "extraStep": "Asks for the unit."
         },
         {
           "id": "S15-R01-TU11"
@@ -1373,12 +1328,13 @@
       "id": "string-harmonics",
       "part": "Waves, electricity and magnetism",
       "name": "Harmonics of a string are whole-number multiples of the lowest frequency",
-      "focus": "The second harmonic is 2 times the fundamental frequency, the third is 3 times, and so on.",
+      "focus": "The second harmonic, also called the first overtone, is 2 times the fundamental frequency, the third harmonic is 3 times, and so on.",
       "resourceId": "pc-harmonics",
       "whereToLook": "\"Determining the Harmonic Frequencies\", with the 80-centimeter guitar string.",
       "tossups": [
         {
-          "id": "S16-R05-TU02"
+          "id": "S16-R05-TU02",
+          "extraStep": "The next overtone is the second harmonic, twice the fundamental."
         }
       ],
       "bonuses": [
@@ -1416,8 +1372,8 @@
     {
       "id": "frequency-and-period",
       "part": "Waves, electricity and magnetism",
-      "name": "Frequency is one divided by the period",
-      "focus": "Frequency counts waves per second in hertz, and it is 1 divided by the period in seconds.",
+      "name": "Frequency counts waves per second, in hertz",
+      "focus": "A frequency of 1 hertz means one wave each second, and frequency is 1 divided by the period in seconds.",
       "resourceId": "pc-frequency-period",
       "whereToLook": "The part that calls frequency and period reciprocals, then the practice questions.",
       "tossups": [
@@ -1438,9 +1394,9 @@
       "id": "transverse-and-longitudinal",
       "part": "Waves, electricity and magnetism",
       "name": "Transverse and longitudinal waves",
-      "focus": "In a transverse wave such as light the movement is across the direction of travel, and in a longitudinal wave such as sound it is along it.",
+      "focus": "In a transverse wave such as light the movement is across the direction of travel, in a longitudinal wave such as sound it is along it, and water waves mix both.",
       "resourceId": "pc-wave-categories",
-      "whereToLook": "The definitions of transverse and longitudinal, with sound as the example. The page does not say that light is transverse, so the sentence on the card does.",
+      "whereToLook": "The definitions of transverse and longitudinal waves, with sound as the example.",
       "tossups": [
         {
           "id": "S15-R04-TU13"
@@ -1452,11 +1408,11 @@
       "bonuses": [
         {
           "id": "S12-R14-B07",
-          "extraStep": "Water waves are a mix of both."
+          "extraStep": "Water waves are a mix of both, as the sentence on the card says."
         },
         {
           "id": "S14-R09-B12",
-          "extraStep": "Water waves are a mix of both."
+          "extraStep": "Water waves are a mix of both, as the sentence on the card says."
         },
         {
           "id": "S15-R06-B14",
@@ -1468,7 +1424,7 @@
       "id": "wave-interference",
       "part": "Waves, electricity and magnetism",
       "name": "Interference: overlapping waves add together",
-      "focus": "Where waves meet, their displacements add, so they can build each other up or cancel each other out.",
+      "focus": "Waves that meet interfere, which means their displacements add (superposition), so they build each other up (constructive) or cancel out (destructive).",
       "resourceId": "pc-interference",
       "whereToLook": "\"Constructive Interference\", \"Destructive Interference\" and \"The Principle of Superposition\".",
       "tossups": [
@@ -1491,15 +1447,15 @@
       "name": "Refraction: waves bend when their speed changes",
       "focus": "A wave bends when it enters a new medium at an angle because its speed changes, while its frequency stays the same.",
       "resourceId": "pc-refraction",
-      "whereToLook": "\"The Marching Soldiers\" and \"Conditions of Refraction\". The page does not mention frequency, so the sentence on the card does.",
+      "whereToLook": "\"The Marching Soldiers\" and \"Conditions of Refraction\".",
       "tossups": [
         {
           "id": "S11-R10-TU21",
-          "extraStep": "The student must know that the frequency stays the same."
+          "extraStep": "Light slows down in water, and its frequency stays the same."
         },
         {
           "id": "S11-R11-TU12",
-          "extraStep": "Hot air near the ground is the second medium."
+          "extraStep": "Light speeds up in the hot air near the ground, so its path bends."
         },
         {
           "id": "S13-R05-TU19"
@@ -1519,7 +1475,7 @@
       "id": "electromagnetic-spectrum",
       "part": "Waves, electricity and magnetism",
       "name": "Order of the electromagnetic spectrum",
-      "focus": "From radio, microwave, infrared, visible and ultraviolet to X-rays and gamma rays, the wavelength gets shorter while frequency and energy go up.",
+      "focus": "From radio, microwave, infrared, visible (red to violet) and ultraviolet to X-rays and gamma rays, the wavelength gets shorter while frequency and energy go up.",
       "resourceId": "nasa-em-spectrum",
       "whereToLook": "The picture of the spectrum, from longest wavelength to shortest, and the chart that compares wavelength, frequency and energy.",
       "tossups": [
@@ -1547,7 +1503,7 @@
         },
         {
           "id": "S14-R02-TU04",
-          "extraStep": "Needs the size of a radio wave."
+          "extraStep": "Radio waves are the longest, so pick the longest choice."
         }
       ],
       "bonuses": [
@@ -1575,18 +1531,19 @@
       "id": "magnetic-field-of-current",
       "part": "Waves, electricity and magnetism",
       "name": "Moving charges make magnetic fields",
-      "focus": "An electric current makes a magnetic field that goes in circles around the wire.",
+      "focus": "Moving charges, such as electrons in a magnet or a current in a wire, make magnetic fields, and the field of a wire goes in circles around it.",
       "resourceId": "pc-wire-field",
       "whereToLook": "\"Magnetic Field Produced by a Current-Carrying Wire\", with the circles of iron filings.",
       "tossups": [
         {
           "id": "S14-R14-TU06",
-          "extraStep": "The same idea inside a permanent magnet, where electrons move."
+          "extraStep": "The lesson shows a wire, not a magnet. The sentence on the card names the electrons."
         }
       ],
       "bonuses": [
         {
-          "id": "S12-R16-B20"
+          "id": "S12-R16-B20",
+          "extraStep": "One statement is about the force of a magnetic field on moving charges."
         },
         {
           "id": "S14-R02-B22"
@@ -1618,7 +1575,7 @@
       "id": "coulombs-law",
       "part": "Waves, electricity and magnetism",
       "name": "Coulomb's law: electric force, charge and distance",
-      "focus": "The force grows with each charge, and when the distance is multiplied by a number, the force is divided by that number squared.",
+      "focus": "The force grows with the product of the two charges, whatever their signs, and when the distance is multiplied by a number, the force is divided by that number squared.",
       "resourceId": "pc-inverse-square",
       "whereToLook": "The table that doubles and triples the distance, then practice questions 3 to 8.",
       "tossups": [
@@ -1652,10 +1609,6 @@
         },
         {
           "id": "S13-R10-TU10"
-        },
-        {
-          "id": "S14-R06-TU16",
-          "extraStep": "Asks for the symbol in a circuit diagram."
         }
       ],
       "bonuses": [
@@ -1693,7 +1646,7 @@
       "id": "electric-power",
       "part": "Waves, electricity and magnetism",
       "name": "Electric power is current times voltage",
-      "focus": "Multiply current by voltage to get watts, or use voltage squared divided by resistance.",
+      "focus": "Electric power in watts is current times voltage, which is the same as voltage squared divided by resistance.",
       "resourceId": "pc-electric-power",
       "whereToLook": "\"New Equations for Power\", with all three equations.",
       "tossups": [
@@ -1707,7 +1660,7 @@
         },
         {
           "id": "S14-R01-B09",
-          "extraStep": "Uses voltage squared divided by resistance. Was left out of the first batch, because power had no concept yet."
+          "extraStep": "Uses voltage squared divided by resistance."
         },
         {
           "id": "S14-R01-B23"
@@ -1722,7 +1675,7 @@
       "id": "transformers",
       "part": "Waves, electricity and magnetism",
       "name": "Transformers change voltage with the number of turns",
-      "focus": "The voltage goes up or down by the same factor as the number of turns, and the current changes the opposite way.",
+      "focus": "The voltage goes up or down by the same factor as the number of turns, and in an ideal transformer the current changes by the opposite factor.",
       "resourceId": "pc-transformers",
       "whereToLook": "\"Step Up, Step Down\" and Examples 2 to 4. Example 4 shows the current.",
       "tossups": [
@@ -1765,11 +1718,16 @@
           "id": "S11-R03-B04"
         },
         {
+          "id": "S12-R17-B21",
+          "extraStep": "The lost weight is the weight of the water pushed aside. Specific gravity is the full weight divided by that."
+        },
+        {
           "id": "S14-R13-B12",
           "extraStep": "The weight of 1000 cubic centimeters of water must be found."
         },
         {
-          "id": "S16-R04-B01"
+          "id": "S16-R04-B01",
+          "extraStep": "The wood floats, so the water that spills weighs the same 8 pounds as the wood."
         }
       ]
     },
@@ -1777,15 +1735,11 @@
       "id": "density-and-floating",
       "part": "Matter, heat, measurement and modern physics",
       "name": "Floating depends on density compared with water",
-      "focus": "An object floats if it is less dense than the fluid, and the part under water is its density divided by the fluid's density.",
+      "focus": "An object floats if it is less dense than the fluid, and its specific gravity, its density divided by water's, is the part under water when it floats in water.",
       "resourceId": "pc-sinking-floating",
-      "whereToLook": "\"What Makes an Object Sink or Float?\" and \"Percent Submerged\". Specific gravity, which the page does not name, is density compared with water.",
+      "whereToLook": "\"What Makes an Object Sink or Float?\" and \"Percent Submerged\".",
       "tossups": [],
       "bonuses": [
-        {
-          "id": "S12-R17-B21",
-          "extraStep": "Uses the buoyant force as a share of the weight."
-        },
         {
           "id": "S13-R03-B06",
           "extraStep": "The bottle with gold must weigh more than 1 liter of water."
@@ -1799,7 +1753,8 @@
           "extraStep": "Specific gravity from the water pushed aside."
         },
         {
-          "id": "S16-R03-B04"
+          "id": "S16-R03-B04",
+          "extraStep": "The sentence on the card explains specific gravity. The lesson does not name it."
         }
       ]
     },
@@ -1859,7 +1814,8 @@
       ],
       "bonuses": [
         {
-          "id": "S15-R08-B12"
+          "id": "S15-R08-B12",
+          "extraStep": "Mercury is about 13.6 times as dense as water, so the water column is that many times taller."
         }
       ]
     },
@@ -1869,12 +1825,12 @@
       "name": "Pressure, volume and temperature of a gas",
       "focus": "For a fixed amount of gas, pressure times volume divided by the kelvin temperature stays the same.",
       "resourceId": "pc-combined-gas-law",
-      "whereToLook": "\"The Combined Gas Law\" and Example 1.",
+      "whereToLook": "\"Derivation of the Combined Gas Law\", then \"Example 1\".",
       "tossups": [],
       "bonuses": [
         {
           "id": "S11-R17-B17",
-          "extraStep": "The gas spreads into both flasks, 16 liters in all."
+          "extraStep": "The gas spreads into both flasks, 16 liters in all, at the same temperature."
         },
         {
           "id": "S12-R07-B15",
@@ -1888,13 +1844,14 @@
     {
       "id": "thermodynamic-processes",
       "part": "Matter, heat, measurement and modern physics",
-      "name": "Adiabatic, isobaric and other processes",
+      "name": "Adiabatic and isobaric processes",
       "focus": "Adiabatic means no heat goes in or out, and isobaric means the pressure stays the same.",
       "resourceId": "openstax-processes",
-      "whereToLook": "The paragraphs that define isobaric and adiabatic processes, near Figure 15.13. Skip the rest of the page.",
+      "whereToLook": "Near the end, \"Summary of Simple Thermodynamic Processes\": read only the isobaric and adiabatic rows. Skip the rest of the page.",
       "tossups": [
         {
-          "id": "S15-R10-TU15"
+          "id": "S15-R10-TU15",
+          "extraStep": "No heat transfer is what makes it adiabatic."
         }
       ],
       "bonuses": [
@@ -1903,28 +1860,6 @@
         },
         {
           "id": "S11-R05-B17"
-        }
-      ]
-    },
-    {
-      "id": "second-law-entropy",
-      "part": "Matter, heat, measurement and modern physics",
-      "name": "Second law of thermodynamics: entropy increases",
-      "focus": "On its own, heat flows only from hot to cold, and the total disorder, called entropy, never goes down.",
-      "resourceId": "openstax-entropy",
-      "whereToLook": "\"Entropy\" and \"Second Law of Thermodynamics\".",
-      "tossups": [
-        {
-          "id": "S11-R16-TU19"
-        },
-        {
-          "id": "S16-R04-TU17"
-        }
-      ],
-      "bonuses": [
-        {
-          "id": "S11-R04-B19",
-          "extraStep": "The question speaks of microstates, which the lesson does not name."
         }
       ]
     },
@@ -1981,9 +1916,9 @@
       "id": "si-derived-units",
       "part": "Matter, heat, measurement and modern physics",
       "name": "Derived SI units with their own names",
-      "focus": "Energy is in joules, force in newtons, charge in coulombs and electric potential in volts.",
+      "focus": "Energy is in joules, force in newtons, charge in coulombs and electric potential in volts, and one volt is one joule per coulomb.",
       "resourceId": "nist-derived-units",
-      "whereToLook": "Table 3, the units with special names. Skip the rest of the page.",
+      "whereToLook": "Table 3: read only the name and symbol for force, energy, electric charge and electric potential difference. Skip the rest of the page.",
       "tossups": [
         {
           "id": "S11-R02-TU13"
@@ -2001,6 +1936,10 @@
       "bonuses": [
         {
           "id": "S14-R01-B06"
+        },
+        {
+          "id": "S14-R16-B20",
+          "extraStep": "A volt is a joule per coulomb, so volts times coulombs gives joules."
         }
       ]
     },
@@ -2010,7 +1949,7 @@
       "name": "Accuracy and precision",
       "focus": "Accurate measurements are close to the true value, and precise measurements are close to each other.",
       "resourceId": "openstax-accuracy",
-      "whereToLook": "The part on accuracy and precision, with the printer paper and the GPS pictures (Figures 1.19 and 1.20).",
+      "whereToLook": "\"Accuracy, Precision and Significant Figures\": the printer paper, then the GPS pictures (Figures 1.21 to 1.23).",
       "tossups": [
         {
           "id": "S14-R09-TU08"
@@ -2031,8 +1970,8 @@
       "part": "Matter, heat, measurement and modern physics",
       "name": "Alpha, beta and gamma radiation",
       "focus": "Alpha particles are helium nuclei with positive charge, beta particles are fast electrons, and gamma rays are high-energy photons with no charge.",
-      "resourceId": "epa-radiation",
-      "whereToLook": "\"Types of Ionizing Radiation\": alpha particles, beta particles and gamma rays.",
+      "resourceId": "pc-nuclear-decay",
+      "whereToLook": "The first paragraph of \"Alpha Decay\", \"Beta Decay\" and \"Gamma Decay\". It gives what each one is and its charge.",
       "tossups": [
         {
           "id": "S11-R04-TU13"
@@ -2071,7 +2010,7 @@
     {
       "id": "beta-decay",
       "part": "Matter, heat, measurement and modern physics",
-      "name": "Beta decay turns a neutron into a proton",
+      "name": "Beta-minus decay turns a neutron into a proton",
       "focus": "In beta minus decay a neutron becomes a proton and an electron flies out, so the atomic number goes up by 1 and the mass number stays the same.",
       "resourceId": "pc-nuclear-decay",
       "whereToLook": "\"Beta Decay\", with carbon-14 as the example.",
@@ -2120,16 +2059,12 @@
       "id": "strong-force",
       "part": "Matter, heat, measurement and modern physics",
       "name": "The strong force holds quarks and nuclei together",
-      "focus": "The strong force, carried by gluons, holds quarks together inside protons and neutrons, and holds protons and neutrons together in the nucleus.",
+      "focus": "The strong force, carried by gluons, holds quarks together so tightly that they are never found alone, and it holds protons and neutrons together in the nucleus.",
       "resourceId": "doe-strong-force",
-      "whereToLook": "The first paragraphs, then \"Strong Force Facts\" on why quarks are never found alone.",
+      "whereToLook": "The first paragraphs, then \"Strong Force Facts\", which says why quarks are never found in isolation.",
       "tossups": [
         {
           "id": "S11-R15-TU14"
-        },
-        {
-          "id": "S13-R14-TU13",
-          "extraStep": "Quantum chromodynamics is the theory of this force."
         },
         {
           "id": "S16-R08-TU10"
@@ -2143,11 +2078,8 @@
           "id": "S12-R06-B05"
         },
         {
-          "id": "S12-R08-B11",
-          "extraStep": "About making a pair of top quarks."
-        },
-        {
-          "id": "S13-R07-B13"
+          "id": "S13-R07-B13",
+          "extraStep": "Mesons are made of quarks."
         },
         {
           "id": "S14-R04-B11"
@@ -2183,17 +2115,13 @@
           "extraStep": "Changing type is only possible with mass."
         }
       ],
-      "bonuses": [
-        {
-          "id": "S13-R15-B07"
-        }
-      ]
+      "bonuses": []
     },
     {
       "id": "antimatter",
       "part": "Matter, heat, measurement and modern physics",
       "name": "Antimatter: each particle has an opposite twin",
-      "focus": "A particle and its antiparticle have opposite charge, are made in pairs, and destroy each other when they meet.",
+      "focus": "A particle and its antiparticle, such as the electron and the positron, have opposite charge, are made in pairs, and destroy each other when they meet, which is called annihilation.",
       "resourceId": "openstax-quarks",
       "whereToLook": "\"Matter and Antimatter\". The electron's antiparticle is the positron.",
       "tossups": [
@@ -2242,7 +2170,7 @@
     {
       "id": "bosons-and-fermions",
       "part": "Matter, heat, measurement and modern physics",
-      "name": "Bosons carry forces, fermions make up matter",
+      "name": "Bosons and fermions, the two kinds of particles",
       "focus": "Photons and gluons are bosons, while quarks, electrons, protons and neutrons are fermions.",
       "resourceId": "doe-bosons-fermions",
       "whereToLook": "The paragraph \"What distinguishes bosons and fermions?\", which lists both kinds.",
@@ -2286,7 +2214,7 @@
       "id": "blackbody-radiation",
       "part": "Matter, heat, measurement and modern physics",
       "name": "Planck and the light from hot objects",
-      "focus": "Max Planck explained blackbody radiation by saying that energy comes in fixed amounts called quanta.",
+      "focus": "Max Planck explained blackbody radiation, the light from hot objects, by saying that energy comes in packets called quanta, which are bigger at higher frequency.",
       "resourceId": "openstax-blackbody",
       "whereToLook": "\"Blackbodies\" and \"Planck's Revolution\", with the ultraviolet catastrophe.",
       "tossups": [
@@ -2307,7 +2235,7 @@
       "id": "electron-spin",
       "part": "Matter, heat, measurement and modern physics",
       "name": "Electron spin is plus or minus one half",
-      "focus": "An electron has spin ½, so its spin quantum number is +½ or −½, and two electrons in one orbital must have opposite spins.",
+      "focus": "An electron has spin ½, so its spin quantum number is +½ or −½, and the Pauli exclusion principle says two electrons in one orbital must have opposite spins.",
       "resourceId": "openstax-electron-spin",
       "whereToLook": "The part on electron spin at Figure 6.23, then \"The Pauli Exclusion Principle\". Skip the rest of the page.",
       "tossups": [
@@ -2320,30 +2248,7 @@
           "id": "S16-R01-B16"
         },
         {
-          "id": "S16-R07-B17",
-          "extraStep": "Asks for the name of the rule."
-        }
-      ]
-    },
-    {
-      "id": "general-relativity",
-      "part": "Matter, heat, measurement and modern physics",
-      "name": "General relativity: mass bends space and time",
-      "focus": "Einstein's general theory of relativity says that gravity is the bending of space and time by mass.",
-      "resourceId": "doe-gravity",
-      "whereToLook": "The paragraph on Einstein's theory of gravity. \"Gravity Facts\" names LIGO.",
-      "tossups": [
-        {
-          "id": "S11-R17-TU17"
-        },
-        {
-          "id": "S15-R07-TU03"
-        }
-      ],
-      "bonuses": [
-        {
-          "id": "S12-R12-B04",
-          "extraStep": "About the detector that proved it, LIGO."
+          "id": "S16-R07-B17"
         }
       ]
     },
@@ -2351,22 +2256,20 @@
       "id": "x-ray-imaging",
       "part": "Matter, heat, measurement and modern physics",
       "name": "X-rays show where atoms are in crystals and proteins",
-      "focus": "X-rays have such short wavelengths that light sources can use them to find the positions of atoms in crystals and molecules.",
+      "focus": "X-rays have such short wavelengths that they can show where the atoms are in solid crystals and in proteins, and one method is called X-ray crystallography.",
       "resourceId": "doe-light-sources",
       "whereToLook": "The paragraph on wavelengths and hard X-rays, then \"Fast Facts\" for the Linac Coherent Light Source.",
       "tossups": [
         {
-          "id": "S12-R10-TU01"
+          "id": "S12-R10-TU01",
+          "extraStep": "X-rays are made of photons."
         },
         {
           "id": "S13-R04-TU08",
-          "extraStep": "Asks for the name of the method."
+          "extraStep": "The sentence on the card names the method. The lesson does not."
         },
         {
           "id": "S14-R05-TU10"
-        },
-        {
-          "id": "S14-R17-TU12"
         },
         {
           "id": "S16-R09-TU17"
@@ -2388,12 +2291,13 @@
       "id": "superconductors",
       "part": "Matter, heat, measurement and modern physics",
       "name": "Superconductors have no resistance when very cold",
-      "focus": "Below a very low temperature, electrons in a superconductor form pairs, resistance disappears and magnetic fields are pushed out.",
+      "focus": "Below a very low temperature, electrons in a superconductor form Cooper pairs, resistance disappears and magnetic fields are pushed out, which is called the Meissner effect.",
       "resourceId": "doe-superconductivity",
-      "whereToLook": "The first two paragraphs: no energy loss below the critical temperature, magnetic fields expelled, and electrons in pairs.",
+      "whereToLook": "The first three paragraphs. The lesson describes the electron pairs and the pushed-out magnetic field without naming them.",
       "tossups": [
         {
-          "id": "S13-R10-TU07"
+          "id": "S13-R10-TU07",
+          "extraStep": "The sentence on the card names Cooper pairs. The lesson does not."
         },
         {
           "id": "S13-R13-TU14"
@@ -2402,7 +2306,7 @@
       "bonuses": [
         {
           "id": "S11-R08-B18",
-          "extraStep": "The lesson describes the Meissner effect but does not name it."
+          "extraStep": "The sentence on the card names the effect. The lesson does not."
         }
       ]
     },
@@ -2420,7 +2324,8 @@
       ],
       "bonuses": [
         {
-          "id": "S12-R08-B07"
+          "id": "S12-R08-B07",
+          "extraStep": "The question calls graphene a semiconductor."
         },
         {
           "id": "S13-R01-B20"
@@ -2716,6 +2621,36 @@
       "questionId": "S16-R04-B11",
       "nearestConcept": "electron-spin",
       "reason": "About spintronics. Only 2 questions share that idea."
+    },
+    {
+      "questionId": "S14-R11-TU18",
+      "nearestConcept": "angular-momentum",
+      "reason": "Only asks for the unit of angular momentum."
+    },
+    {
+      "questionId": "S14-R06-TU16",
+      "nearestConcept": "capacitors",
+      "reason": "Only asks for the symbol in a circuit diagram."
+    },
+    {
+      "questionId": "S13-R14-TU13",
+      "nearestConcept": "strong-force",
+      "reason": "Asks which force the theory called quantum chromodynamics is about, not what the force does."
+    },
+    {
+      "questionId": "S12-R08-B11",
+      "nearestConcept": "strong-force",
+      "reason": "About making a pair of top quarks, which the lesson does not teach."
+    },
+    {
+      "questionId": "S13-R15-B07",
+      "nearestConcept": "neutrinos",
+      "reason": "Asks what the ICARUS detector looks for, which is a fact about the detector."
+    },
+    {
+      "questionId": "S14-R17-TU12",
+      "nearestConcept": "x-ray-imaging",
+      "reason": "About how the X-rays are made, not what they show."
     }
   ]
 }
