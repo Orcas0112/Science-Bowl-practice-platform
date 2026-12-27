@@ -1,6 +1,6 @@
 # Study this concept: concepts and lessons
 
-Status: approved, except the cards for scientific skills, which wait for review (see the last line of the reviews). The app reads the same file. Lessons opened and read on 2026-12-27.
+Status: approved. The app reads the same file. Lessons opened and read on 2026-12-27.
 This page is made from `artifacts/api-server/data/study-concepts.json` by `node scripts/study-concepts-review.mjs`. Change the JSON file, not this page.
 
 188 concepts, 183 lessons, 820 questions (419 toss-ups and 401 bonuses).
@@ -19,7 +19,9 @@ This page is made from `artifacts/api-server/data/study-concepts.json` by `node 
 - **AGY, on Chemistry:** One review of the 73 concepts in the draft: agreed with 60, asked for small changes to 13 and removed none. It could not open the 51 LibreTexts lessons, so for those it judged the questions and the sentences only.
 - **GPT, on Chemistry:** One review. It opened every lesson. Asked to remove hybrid orbitals and making ammonia, to replace three lessons, to drop a few questions, to add three concepts, and for clearer focus sentences. All done here, except that molecule shapes keeps its lesson and points to its summary table, as AGY asked. It also suggested new wording or answers for some official questions; those stay as printed, and the doubtful ones have no card.
 - **Owner:** Chose to add the 74 Chemistry concepts after these reviews, and 11 Chemistry questions to cards already in the app.
-- **General Science cards:** Not reviewed yet. 17 new concepts, each with the number of its skill, and 3 more questions on cards already in the app. They wait for AGY, GPT and the owner before this change goes live.
+- **AGY, on General Science:** One review of the 17 cards for scientific skills. It opened every lesson, kept every card and asked for changes to 6. Done here, except that Ptolemy stays out of the astronomers sentence because the lesson does not name him, and the end of smallpox is a reminder on its question because the lesson does not cover it.
+- **GPT, on General Science:** Sent four reminders for the questions on evidence and conclusions. All added.
+- **Owner:** Chose to add the 17 General Science cards after these reviews, and 3 questions to cards already in the app.
 
 ## Rules agreed for this and later batches
 
@@ -2530,7 +2532,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 172. Planning a fair test
 
-- **Scientific skill:** Scientific method and experimental design. Not reviewed yet.
+- **Scientific skill:** Scientific method and experimental design.
 - **Focus sentence:** In a fair test you change one thing, keep everything else the same, and compare the results.
 - **Lesson:** [Fair tests: A do-it-yourself guide](https://undsci.berkeley.edu/fair-tests-a-do-it-yourself-guide/), Understanding Science, UC Berkeley. Level: middle school and up. Type: web page.
 - **Where to look:** The opening example, then the parts on controlling variables, avoiding bias and chance differences.
@@ -2541,7 +2543,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 173. Independent, dependent and controlled variables
 
-- **Scientific skill:** Independent, dependent and controlled variables. Not reviewed yet.
+- **Scientific skill:** Independent, dependent and controlled variables.
 - **Focus sentence:** The independent variable is what you change, the dependent variable is what you measure, and controlled variables are what you keep the same.
 - **Lesson:** [Variables](https://www.thenational.academy/teachers/programmes/science-secondary-ks3/units/solutions/lessons/variables), Oak National Academy. Level: middle school. Type: lesson with practice.
 - **Where to look:** "Key learning points", then "Keywords" for the definitions.
@@ -2552,7 +2554,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 174. Control groups and placebos
 
-- **Scientific skill:** Scientific method and experimental design. Not reviewed yet.
+- **Scientific skill:** Scientific method and experimental design.
 - **Focus sentence:** A control group does not get the real treatment, and a placebo looks like the treatment but has no active effect, so the two groups can be compared.
 - **Lesson:** [1.4 Experimental Design and Ethics](https://openstax.org/books/introductory-statistics-2e/pages/1-4-experimental-design-and-ethics), OpenStax Introductory Statistics 2e. Level: high school. Type: open textbook.
 - **Where to look:** The paragraph on the control group and placebo, then the aspirin example.
@@ -2564,8 +2566,8 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 175. Metric prefixes
 
-- **Scientific skill:** Measurement, SI units and conversions. Not reviewed yet.
-- **Focus sentence:** Learn the powers of 10: kilo is 10³, peta 10¹⁵, centi 10⁻², milli 10⁻³, micro 10⁻⁶, nano 10⁻⁹, pico 10⁻¹², femto 10⁻¹⁵ and atto 10⁻¹⁸.
+- **Scientific skill:** Measurement, SI units and conversions.
+- **Focus sentence:** Learn the powers of 10: peta is 10¹⁵, kilo 10³, centi 10⁻², milli 10⁻³, micro 10⁻⁶, nano 10⁻⁹, pico 10⁻¹², femto 10⁻¹⁵ and atto 10⁻¹⁸.
 - **Lesson:** [Metric (SI) Prefixes](https://www.nist.gov/pml/owm/metric-si-prefixes), NIST. Level: all levels. Type: web page with a table.
 - **Where to look:** The table under "Prefixes": read the name, symbol and factor.
 
@@ -2574,7 +2576,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R07-TU14 | Toss-up | How many centimeters is 35 millimeters? | 3.5 (accept: 3 ½) | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
 | S11-R09-TU06 | Toss-up | 4,800 meters is how many kilometers? W) 4.8 X) 48 Y) 480,000 Z) 4,800,000 | W) 4.8 | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
 | S14-R01-TU23 | Toss-up | Which of the following is the shortest amount of time? W) 5 microseconds X) 1 nanosecond Y) 2000 picoseconds [PEE-coh-seconds] Z) 15 milliseconds | X) 1 nanosecond | Measurement and Scientific Reasoning › SI Units and Prefixes | Direct |
-| S14-R03-TU14 | Toss-up | DOE researchers at the Lawrence Berkeley National Laboratory used the Advanced Light Source to perform X-ray diffraction on a mineral grain that was 10 microns in diameter, to determine its chemical makeup. This mineral grain’s size is closest to which of the following? W) 10 thousand picometers X) 10 million picometers Y) 10 billion picometers Z) 10 trillion picometers | X) 10 million picometers | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
+| S14-R03-TU14 | Toss-up | DOE researchers at the Lawrence Berkeley National Laboratory used the Advanced Light Source to perform X-ray diffraction on a mineral grain that was 10 microns in diameter, to determine its chemical makeup. This mineral grain’s size is closest to which of the following? W) 10 thousand picometers X) 10 million picometers Y) 10 billion picometers Z) 10 trillion picometers | X) 10 million picometers | Number Sense and Arithmetic › Units and Measurement Conversion | A micron is one micrometer (10⁻⁶ meters). |
 | S14-R09-TU17 | Toss-up | Scientists at Oak Ridge National Lab are using the Summit supercomputer, which has 200 petaflops of computational power. Which of the following correctly represents the number of floating-point operations per second of which this computer is capable? W) 2 times 10 to the 9 X) 2 times 10 to the 11 Y) 2 times 10 to the 14 Z) 2 times 10 to the 17 | Z) 2 × 10¹⁷ | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
 | S13-R17-TU06 | Toss-up | Researchers at SLAC National Accelerator Lab are using ultrashort pulses of an X-ray laser to make videos of molecular reactions in real time. The pulses of photons produced by the laser last 100 attoseconds. Expressing your answer in seconds as 10 raised to the nearest integer power, what is the duration of these pulses? | 10⁻¹⁶ | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
 | S12-R08-B04 | Bonus | SLAC [slack] scientists shined high-energy X-ray laser pulses into various solid samples, resulting in the ejection of high-energy electrons. These ultra-high intensity pulses last for only 1 femtosecond. Expressing your answer as 10 raised to a power, how many femtoseconds are in one second? | 10¹⁵ | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
@@ -2582,7 +2584,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 176. Changing units step by step
 
-- **Scientific skill:** Measurement, SI units and conversions. Not reviewed yet.
+- **Scientific skill:** Measurement, SI units and conversions.
 - **Focus sentence:** Multiply by a fraction equal to 1, such as 1000 meters over 1 kilometer, so the unit you do not want cancels.
 - **Lesson:** [1.2 Physical Quantities and Units](https://openstax.org/books/college-physics-2e/pages/1-2-physical-quantities-and-units), OpenStax College Physics 2e. Level: high school. Type: open textbook.
 - **Where to look:** "Unit Conversion and Dimensional Analysis", then the example "Unit Conversions: A Short Drive Home".
@@ -2591,7 +2593,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R08-TU05 | Toss-up | A map has a scale of 2 cm to 9 kilometers. What is the distance, in kilometers, between 2 cities that are 12 cm apart on the map? | 54 | Number Sense and Arithmetic › Ratios, Rates and Proportions | Direct |
 | S11-R10-TU16 | Toss-up | How many feet are in two miles? | 10,560 | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
-| S12-R09-TU07 | Toss-up | Which of the following is closest to the number of cubic inches in a cubic yard? W) 400 X) 4,000 Y) 40,000 Z) 400,000 | Y) 40,000 | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
+| S12-R09-TU07 | Toss-up | Which of the following is closest to the number of cubic inches in a cubic yard? W) 400 X) 4,000 Y) 40,000 Z) 400,000 | Y) 40,000 | Number Sense and Arithmetic › Units and Measurement Conversion | For cubic units, cube the conversion number: 36³. |
 | S14-R02-TU23 | Toss-up | Rachel is 5 feet 3 inches tall. Her friend Andy is 70 inches tall. In inches, how much taller is Andy than Rachel? | 7 | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
 | S14-R07-TU05 | Toss-up | What is the number of inches in 3.5 yards? | 126 | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
 | S16-R05-TU13 | Toss-up | A plane has a groundspeed of 453 miles per hour. To the nearest second, how long does it take for the plane to travel one mile? | 8 | Number Sense and Arithmetic › Units and Measurement Conversion | Direct |
@@ -2605,7 +2607,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 177. Units of distance in space
 
-- **Scientific skill:** Measurement, SI units and conversions. Not reviewed yet.
+- **Scientific skill:** Measurement, SI units and conversions.
 - **Focus sentence:** An astronomical unit is the average distance from Earth to the Sun, a light-year is about 63,000 of those, and a parsec is 3.26 light-years.
 - **Lesson:** [Cosmic Distances](https://science.nasa.gov/solar-system/cosmic-distances/), NASA. Level: middle school and up. Type: web page.
 - **Where to look:** The paragraphs on astronomical units, light years and parsecs. The Sun is about 8 light minutes away.
@@ -2621,10 +2623,10 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 178. Counting and keeping significant figures
 
-- **Scientific skill:** Significant figures and scientific notation. Not reviewed yet.
+- **Scientific skill:** Significant figures and scientific notation.
 - **Focus sentence:** When you add, keep as many decimal places as the least precise number, and when you multiply, keep as many significant figures as the number with the fewest.
 - **Lesson:** [1.3 Accuracy, Precision, and Significant Figures](https://openstax.org/books/college-physics-2e/pages/1-3-accuracy-precision-and-significant-figures), OpenStax College Physics 2e. Level: high school. Type: open textbook.
-- **Where to look:** "Zeros" for counting, then the two rules in "Significant Figures in Calculations".
+- **Where to look:** "Precision of Measuring Tools and Significant Figures": read "Zeros" for counting, then the two rules in "Significant Figures in Calculations".
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
@@ -2634,8 +2636,8 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 179. Scientific notation
 
-- **Scientific skill:** Significant figures and scientific notation. Not reviewed yet.
-- **Focus sentence:** Write a number from 1 up to 10 times a power of 10, and when you divide, subtract the exponents.
+- **Scientific skill:** Significant figures and scientific notation.
+- **Focus sentence:** Write a number that is at least 1 and less than 10, times a power of 10, and when you divide, subtract the exponents.
 - **Lesson:** [10.5 Integer Exponents and Scientific Notation](https://openstax.org/books/prealgebra-2e/pages/10-5-integer-exponents-and-scientific-notation), OpenStax Prealgebra 2e. Level: middle school. Type: open textbook with practice.
 - **Where to look:** "Convert from Decimal Notation to Scientific Notation", then "Multiply and Divide Using Scientific Notation".
 
@@ -2650,7 +2652,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 180. Measuring liquids in glassware
 
-- **Scientific skill:** Scientific tools and techniques. Not reviewed yet.
+- **Scientific skill:** Scientific tools and techniques.
 - **Focus sentence:** Read the bottom of the curved surface, called the meniscus, at eye level, and use a volumetric flask, buret or pipet when you need the most exact volume.
 - **Lesson:** [Measuring the Volume of Liquids](https://dept.harpercollege.edu/chemistry/chm/100/dgodambe/thedisk/labtech/volume.htm), Harper College. Level: high school, plain language. Type: short web page.
 - **Where to look:** "The Meniscus" and "Accuracy".
@@ -2664,7 +2666,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 181. Choosing a microscope
 
-- **Scientific skill:** Scientific tools and techniques. Not reviewed yet.
+- **Scientific skill:** Scientific tools and techniques.
 - **Focus sentence:** A light microscope uses visible light and shows cells and bacteria, while an electron microscope uses electrons and shows much smaller things such as viruses.
 - **Lesson:** [3.1 How Cells Are Studied](https://openstax.org/books/concepts-biology/pages/3-1-how-cells-are-studied), OpenStax Concepts of Biology. Level: high school. Type: open textbook.
 - **Where to look:** "Light Microscopes" and "Electron Microscopes".
@@ -2679,8 +2681,8 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 182. Staying safe in the lab
 
-- **Scientific skill:** Laboratory safety. Not reviewed yet.
-- **Focus sentence:** Wear goggles, read the hazard information on the label, add acid to water and never the other way, and treat strong acids as dangerous to people.
+- **Scientific skill:** Laboratory safety.
+- **Focus sentence:** Wear goggles, read the hazard information on the label, add acid to water and never the other way, and treat every acid, weak or strong, as dangerous.
 - **Lesson:** [General Lab and Safety Instructions](https://www.harpercollege.edu/academics/science/chemistry/docs/general-lab-and-safety-instructions.php), Harper College. Level: high school, plain language. Type: web page.
 - **Where to look:** "Pre Lab" for clothing and goggles, then "In the Lab" for labels and acids.
 
@@ -2690,8 +2692,8 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 183. Slope and area on a graph
 
-- **Scientific skill:** Graphs and data interpretation. Not reviewed yet.
-- **Focus sentence:** The slope tells how fast the up-and-down quantity changes, and the area under the line is the two axis quantities multiplied, so velocity and time give displacement.
+- **Scientific skill:** Graphs and data interpretation.
+- **Focus sentence:** The slope tells how much the up-and-down quantity changes for each step across, and the area under a velocity-time line is the displacement.
 - **Lesson:** [2.4 Velocity vs. Time Graphs](https://openstax.org/books/physics/pages/2-4-velocity-vs-time-graphs), OpenStax Physics. Level: high school. Type: open textbook with practice.
 - **Where to look:** "Graphing Velocity as a Function of Time": what the slope and the area under the line stand for.
 
@@ -2701,7 +2703,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 184. Random and systematic error
 
-- **Scientific skill:** Accuracy, precision and experimental error. Not reviewed yet.
+- **Scientific skill:** Accuracy, precision and experimental error.
 - **Focus sentence:** Random errors go both ways and shrink when you average many measurements, while a systematic error pushes every measurement the same way.
 - **Lesson:** [Measurements and Error Analysis](https://www.webassign.net/question_assets/unccolphysmechl1/measurements/manual.html), University of North Carolina, on WebAssign. Level: high school. Type: lab manual page.
 - **Where to look:** "Types of Errors": the two definitions at the start.
@@ -2713,24 +2715,24 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 185. Observation, evidence and conclusion
 
-- **Scientific skill:** Scientific reasoning and evidence. Not reviewed yet.
+- **Scientific skill:** Scientific reasoning and evidence.
 - **Focus sentence:** Ask what you would expect to see if each idea were true, and choose the one that fits what was really observed.
 - **Lesson:** [The logic of scientific arguments](https://undsci.berkeley.edu/understanding-science-101/how-science-works/the-logic-of-scientific-arguments/), Understanding Science, UC Berkeley. Level: middle school and up. Type: web page.
 - **Where to look:** The opening part on ideas, expectations and observations, with the example of doctors' dirty hands.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S12-R02-TU01 | Toss-up | As you are swimming in a river, you find two cobbles made of the same rock, but one is angular and one is rounded. Which of the following best explains this observation? W) The angular cobble was transported further X) The rounded cobble was transported further Y) The rounded cobble was formed in shallower water than the angular cobble Z) The angular cobble was formed in shallower water than the rounded cobble | X) The rounded cobble was transported further | Geology and Solid Earth › Weathering, Erosion and Landforms | Direct |
-| S12-R06-TU09 | Toss-up | The skull of a new mammalian species is found and all of the teeth are sharp and angled. Based on this data, which of the following is the most reasonable conclusion? W) It was a carnivore X) It was an herbivore Y) It was an omnivore Z) It was a parasite | W) It was a carnivore | Animal Biology › Vertebrates | Direct |
-| S15-R03-TU07 | Toss-up | Pepper the cat that likes to hunt. He brings home the skull of an unidentified animal with very sharp and robust canines. What did this unknown animal most likely eat? W) Meat X) Detritus [deh-TRY-tus] Y) Grasses Z) Berries | W) Meat | Animal Biology › Vertebrates | Direct |
-| S16-R06-B12 | Bonus | You find an igneous rock that has large, coarse crystals in its structure. Identify all of the following three statements that are reasonable conclusions about this rock: 1) It is felsic; 2) It is mafic; 3) It cooled in Earth’s interior. | 3 | Geology and Solid Earth › Minerals and Rocks | Direct |
+| S12-R02-TU01 | Toss-up | As you are swimming in a river, you find two cobbles made of the same rock, but one is angular and one is rounded. Which of the following best explains this observation? W) The angular cobble was transported further X) The rounded cobble was transported further Y) The rounded cobble was formed in shallower water than the angular cobble Z) The angular cobble was formed in shallower water than the rounded cobble | X) The rounded cobble was transported further | Geology and Solid Earth › Weathering, Erosion and Landforms | Abrasion during transport can round rocks. |
+| S12-R06-TU09 | Toss-up | The skull of a new mammalian species is found and all of the teeth are sharp and angled. Based on this data, which of the following is the most reasonable conclusion? W) It was a carnivore X) It was an herbivore Y) It was an omnivore Z) It was a parasite | W) It was a carnivore | Animal Biology › Vertebrates | Tooth shape provides evidence about diet. |
+| S15-R03-TU07 | Toss-up | Pepper the cat that likes to hunt. He brings home the skull of an unidentified animal with very sharp and robust canines. What did this unknown animal most likely eat? W) Meat X) Detritus [deh-TRY-tus] Y) Grasses Z) Berries | W) Meat | Animal Biology › Vertebrates | Sharp canines can help animals tear meat. |
+| S16-R06-B12 | Bonus | You find an igneous rock that has large, coarse crystals in its structure. Identify all of the following three statements that are reasonable conclusions about this rock: 1) It is felsic; 2) It is mafic; 3) It cooled in Earth’s interior. | 3 | Geology and Solid Earth › Minerals and Rocks | Large crystals generally indicate slow cooling underground. |
 
 ## 186. Astronomers who changed our picture of space
 
-- **Scientific skill:** History of science and discoveries. Not reviewed yet.
+- **Scientific skill:** History of science and discoveries.
 - **Focus sentence:** Brahe put Earth at the center, Copernicus put the Sun there, Galileo saw moons around Jupiter, and Kepler used Brahe's data to show that orbits are ellipses.
 - **Lesson:** [Planetary Motion: The History of an Idea That Launched the Scientific Revolution](https://science.nasa.gov/earth/earth-observatory/planetary-motion/), NASA Earth Observatory. Level: middle school and up. Type: web page.
-- **Where to look:** The parts on Copernicus, Galileo, Brahe and Kepler. Stop at Newton.
+- **Where to look:** "Evolution of an Idea" and "Kepler's Laws of Planetary Motion". Stop at "Newton's Laws of Motion".
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
@@ -2743,7 +2745,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 187. Darwin and natural selection
 
-- **Scientific skill:** History of science and discoveries. Not reviewed yet.
+- **Scientific skill:** History of science and discoveries.
 - **Focus sentence:** Charles Darwin explained evolution by natural selection, in which the individuals best suited to their environment leave the most offspring.
 - **Lesson:** [11.1 Discovering How Populations Change](https://openstax.org/books/concepts-biology/pages/11-1-discovering-how-populations-change), OpenStax Concepts of Biology. Level: high school. Type: open textbook.
 - **Where to look:** "Charles Darwin and Natural Selection".
@@ -2756,7 +2758,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 188. Jenner and the smallpox vaccine
 
-- **Scientific skill:** History of science and discoveries. Not reviewed yet.
+- **Scientific skill:** History of science and discoveries.
 - **Focus sentence:** Edward Jenner showed that a mild cowpox infection protects people from smallpox, a far more deadly disease.
 - **Lesson:** [Smallpox: Vaccination](https://www.nlm.nih.gov/exhibition/smallpox/sp_vaccination.html), National Library of Medicine. Level: middle school and up. Type: short web page.
 - **Where to look:** The first paragraph, on Edward Jenner and James Phipps in 1796.
@@ -2764,7 +2766,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S14-R03-TU12 | Toss-up | Edward Jenner found that inoculating patients with cowpox virus would cause a mild illness but would grant immunity to a much more deadly disease. What was this disease, which is now eradicated? | Smallpox (accept: variola) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
-| S16-R09-TU06 | Toss-up | In 1979, the World Health Organization declared which infectious disease eradicated? | Smallpox (accept: variola) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | It also needs the date when smallpox was wiped out. |
+| S16-R09-TU06 | Toss-up | In 1979, the World Health Organization declared which infectious disease eradicated? | Smallpox (accept: variola) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Smallpox is the only human disease ever wiped out. |
 
 ## How the app uses this
 

@@ -46,7 +46,7 @@ const rows = (c) => [["Toss-up", c.tossups], ["Bonus", c.bonuses]].flatMap(([kin
 const ids = (list) => list.map((q) => q.id).join(", ") || "none";
 const page = `# Study this concept: concepts and lessons
 
-Status: ${draft.status}, except the cards for scientific skills, which wait for review (see the last line of the reviews). The app reads the same file. Lessons opened and read on ${draft.checkedOn}.
+Status: ${draft.status}. The app reads the same file. Lessons opened and read on ${draft.checkedOn}.
 This page is made from \`artifacts/api-server/data/study-concepts.json\` by \`node scripts/study-concepts-review.mjs\`. Change the JSON file, not this page.
 
 ${draft.concepts.length} concepts, ${draft.resources.length} lessons, ${mapped.length} questions (${draft.concepts.reduce((n, c) => n + c.tossups.length, 0)} toss-ups and ${draft.concepts.reduce((n, c) => n + c.bonuses.length, 0)} bonuses).
@@ -83,7 +83,7 @@ ${draft.concepts.map((c) => { const r = resources.get(c.resourceId); return `| $
 
 ${draft.concepts.map((c, i) => { const r = resources.get(c.resourceId); return `## ${i + 1}. ${c.name}
 
-${c.skill ? `- **Scientific skill:** ${skills.skills.find((s) => s.id === c.skill).name}. Not reviewed yet.\n` : ""}- **Focus sentence:** ${c.focus}
+${c.skill ? `- **Scientific skill:** ${skills.skills.find((s) => s.id === c.skill).name}.\n` : ""}- **Focus sentence:** ${c.focus}
 - **Lesson:** [${r.title}](${r.url}), ${r.publisher}. Level: ${r.level.toLowerCase()}. Type: ${r.type}.
 - **Where to look:** ${c.whereToLook}
 

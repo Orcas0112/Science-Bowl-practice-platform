@@ -51,8 +51,16 @@
    "result": "Chose to add the 74 Chemistry concepts after these reviews, and 11 Chemistry questions to cards already in the app."
   },
   {
-   "by": "General Science cards",
-   "result": "Not reviewed yet. 17 new concepts, each with the number of its skill, and 3 more questions on cards already in the app. They wait for AGY, GPT and the owner before this change goes live."
+   "by": "AGY, on General Science",
+   "result": "One review of the 17 cards for scientific skills. It opened every lesson, kept every card and asked for changes to 6. Done here, except that Ptolemy stays out of the astronomers sentence because the lesson does not name him, and the end of smallpox is a reminder on its question because the lesson does not cover it."
+  },
+  {
+   "by": "GPT, on General Science",
+   "result": "Sent four reminders for the questions on evidence and conclusions. All added."
+  },
+  {
+   "by": "Owner",
+   "result": "Chose to add the 17 General Science cards after these reviews, and 3 questions to cards already in the app."
   }
  ],
  "resources": [
@@ -5929,7 +5937,7 @@
    "id": "metric-prefixes",
    "name": "Metric prefixes",
    "skill": 3,
-   "focus": "Learn the powers of 10: kilo is 10³, peta 10¹⁵, centi 10⁻², milli 10⁻³, micro 10⁻⁶, nano 10⁻⁹, pico 10⁻¹², femto 10⁻¹⁵ and atto 10⁻¹⁸.",
+   "focus": "Learn the powers of 10: peta is 10¹⁵, kilo 10³, centi 10⁻², milli 10⁻³, micro 10⁻⁶, nano 10⁻⁹, pico 10⁻¹², femto 10⁻¹⁵ and atto 10⁻¹⁸.",
    "resourceId": "nist-prefixes",
    "whereToLook": "The table under \"Prefixes\": read the name, symbol and factor.",
    "tossups": [
@@ -5943,7 +5951,8 @@
      "id": "S14-R01-TU23"
     },
     {
-     "id": "S14-R03-TU14"
+     "id": "S14-R03-TU14",
+     "extraStep": "A micron is one micrometer (10⁻⁶ meters)."
     },
     {
      "id": "S14-R09-TU17"
@@ -5976,7 +5985,8 @@
      "id": "S11-R10-TU16"
     },
     {
-     "id": "S12-R09-TU07"
+     "id": "S12-R09-TU07",
+     "extraStep": "For cubic units, cube the conversion number: 36³."
     },
     {
      "id": "S14-R02-TU23"
@@ -6049,7 +6059,7 @@
    "skill": 4,
    "focus": "When you add, keep as many decimal places as the least precise number, and when you multiply, keep as many significant figures as the number with the fewest.",
    "resourceId": "os-significant-figures",
-   "whereToLook": "\"Zeros\" for counting, then the two rules in \"Significant Figures in Calculations\".",
+   "whereToLook": "\"Precision of Measuring Tools and Significant Figures\": read \"Zeros\" for counting, then the two rules in \"Significant Figures in Calculations\".",
    "tossups": [
     {
      "id": "S14-R07-TU09"
@@ -6068,7 +6078,7 @@
    "id": "scientific-notation",
    "name": "Scientific notation",
    "skill": 4,
-   "focus": "Write a number from 1 up to 10 times a power of 10, and when you divide, subtract the exponents.",
+   "focus": "Write a number that is at least 1 and less than 10, times a power of 10, and when you divide, subtract the exponents.",
    "resourceId": "os-scientific-notation",
    "whereToLook": "\"Convert from Decimal Notation to Scientific Notation\", then \"Multiply and Divide Using Scientific Notation\".",
    "tossups": [
@@ -6151,7 +6161,7 @@
    "id": "staying-safe-in-the-lab",
    "name": "Staying safe in the lab",
    "skill": 6,
-   "focus": "Wear goggles, read the hazard information on the label, add acid to water and never the other way, and treat strong acids as dangerous to people.",
+   "focus": "Wear goggles, read the hazard information on the label, add acid to water and never the other way, and treat every acid, weak or strong, as dangerous.",
    "resourceId": "harper-lab-safety",
    "whereToLook": "\"Pre Lab\" for clothing and goggles, then \"In the Lab\" for labels and acids.",
    "tossups": [],
@@ -6165,7 +6175,7 @@
    "id": "slope-and-area",
    "name": "Slope and area on a graph",
    "skill": 7,
-   "focus": "The slope tells how fast the up-and-down quantity changes, and the area under the line is the two axis quantities multiplied, so velocity and time give displacement.",
+   "focus": "The slope tells how much the up-and-down quantity changes for each step across, and the area under a velocity-time line is the displacement.",
    "resourceId": "os-velocity-graphs",
    "whereToLook": "\"Graphing Velocity as a Function of Time\": what the slope and the area under the line stand for.",
    "tossups": [],
@@ -6198,18 +6208,22 @@
    "whereToLook": "The opening part on ideas, expectations and observations, with the example of doctors' dirty hands.",
    "tossups": [
     {
-     "id": "S12-R02-TU01"
+     "id": "S12-R02-TU01",
+     "extraStep": "Abrasion during transport can round rocks."
     },
     {
-     "id": "S12-R06-TU09"
+     "id": "S12-R06-TU09",
+     "extraStep": "Tooth shape provides evidence about diet."
     },
     {
-     "id": "S15-R03-TU07"
+     "id": "S15-R03-TU07",
+     "extraStep": "Sharp canines can help animals tear meat."
     }
    ],
    "bonuses": [
     {
-     "id": "S16-R06-B12"
+     "id": "S16-R06-B12",
+     "extraStep": "Large crystals generally indicate slow cooling underground."
     }
    ]
   },
@@ -6219,7 +6233,7 @@
    "skill": 10,
    "focus": "Brahe put Earth at the center, Copernicus put the Sun there, Galileo saw moons around Jupiter, and Kepler used Brahe's data to show that orbits are ellipses.",
    "resourceId": "nasa-planetary-motion",
-   "whereToLook": "The parts on Copernicus, Galileo, Brahe and Kepler. Stop at Newton.",
+   "whereToLook": "\"Evolution of an Idea\" and \"Kepler's Laws of Planetary Motion\". Stop at \"Newton's Laws of Motion\".",
    "tossups": [
     {
      "id": "S13-R04-TU01"
@@ -6278,7 +6292,7 @@
     },
     {
      "id": "S16-R09-TU06",
-     "extraStep": "It also needs the date when smallpox was wiped out."
+     "extraStep": "Smallpox is the only human disease ever wiped out."
     }
    ],
    "bonuses": []
