@@ -29,5 +29,11 @@ export function usePractice() {
   const like = (questionId: string, heard: boolean, count: number) => launch(likeConfig(questionId, heard, count));
   /** One new question on the same concept, from these sets. */
   const onConcept = (questionId: string, sets: number[]) => launch({ ...base, mode: "custom", similarTo: { questionId, concept: true }, sets, questionCount: 1 });
-  return { review, countOn, practiceOn, planLike, like, onConcept, pending };
+  const onSkill = (skill: number, status: MatchConfig["status"], questionCount: number): MatchConfig => ({ ...base, mode: "custom", skills: [skill], status, questionCount });
+  const countSkill = async (skill: number) => {
+    const { available, heard } = await previewMatch({ playerId, config: onSkill(skill, "any", 5) });
+    return { left: available - heard, total: available };
+  };
+  const practiceSkill = (skill: number, heard: boolean, count: number) => launch(onSkill(skill, heard ? "heard" : "unseen", count));
+  return { countSkill, practiceSkill, review, countOn, practiceOn, planLike, like, onConcept, pending };
 }

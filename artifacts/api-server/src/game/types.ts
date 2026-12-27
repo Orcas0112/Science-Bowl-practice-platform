@@ -9,6 +9,8 @@ export interface Question {
   speech: string; ocrConfidence: number; caution: boolean; skipScoring: boolean;
   answer: string; validatedAnswer: string | null; explanation: string; note: string | null;
   status: string; source: string; pairId: string | null;
+  /** Scientific skills it needs, for cross-subject practice: the main one first. Most questions have none. */
+  skills?: number[];
 }
 
 export interface MatchConfig {
@@ -24,6 +26,8 @@ export interface MatchConfig {
     /** Only new questions on the very same concept, from the sets of this session. */
     concept?: boolean;
   };
+  /** Custom, toss-up and bonus practice: only questions whose main scientific skill is one of these, from every subject. */
+  skills?: number[];
   questionCount?: number;
   presentation: "voice" | "text" | "both";
   answerMethod: "typed" | "spoken" | "judge";

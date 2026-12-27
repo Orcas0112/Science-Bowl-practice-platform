@@ -9,8 +9,10 @@ import {
   useGetBankSummary,
   useGetPlayerStats,
   useListAttempts,
+  useListSkills,
   type ListAttemptsParams,
   type ListAttemptsResult,
+  type SkillProgress,
   type SubjectProgress,
   type TopicProgress,
 } from "@workspace/api-client-react";
@@ -18,6 +20,8 @@ import { PageHeader } from "@/components/shell";
 import { Btn, Empty, ErrorRow, Meter, NativeSelect, Panel, pct } from "@/components/kit";
 import { AttemptList, isMiss, MatchReview, MoreQuestions, TAGS } from "@/components/question-review";
 import { Skeleton } from "@/components/ui/skeleton";
+import { SkillPractice } from "@/components/skill-practice";
+import { ENOUGH, nextSkill } from "@/lib/skills";
 import { usePlayer } from "@/lib/player";
 import { usePractice } from "@/lib/practice";
 import { historyTitle, outOf } from "@/lib/result";
@@ -41,7 +45,7 @@ type Open = (f: Filter) => void;
 const STATUS = { weak: "Weak", fine: "Fine", unknown: "Not enough data" } as const;
 
 /** First chances in one subject or topic. Each number opens exactly the questions it counts. */
-function Chances({ name, p, where, onOpen }: { name: string; p: Omit<SubjectProgress, "subject">; where: Filter; onOpen: Open }) {
+function Chances({ name, p, where, onOpen, unknown, children }: { name: string; p: Omit<SubjectProgress, "subject">; where: Filter; onOpen: Open; unknown?: string; children?: ReactNode }) {
   const count = (n: number, label: string, result: ListAttemptsResult) =>
     n > 0 ? (
       <button type="button" className="underline underline-offset-4 py-1 hover:text-foreground" data-testid={`count-${result}-${name}`} onClick={() => onOpen({ ...where, result })}>{n} {label}</button>
@@ -52,7 +56,7 @@ function Chances({ name, p, where, onOpen }: { name: string; p: Omit<SubjectProg
     <li className="border-b last:border-b-0 px-4 py-2.5 text-sm" data-testid={`chances-${name}`}>
       <div className="flex items-baseline gap-3">
         <span className="flex-1 min-w-0 font-medium">{name}</span>
-        <span className={cn("text-xs shrink-0", p.status === "weak" ? "text-destructive font-medium" : "text-muted-foreground")}>{STATUS[p.status]}</span>
+        <span className={cn("text-xs shrink-0", p.status === "weak" ? "text-destructive font-medium" : "text-muted-foreground")}>{(p.status === "unknown" && unknown) || STATUS[p.status]}</span>
       </div>
       <div className="flex items-center gap-3 mt-1">
         <span className="flex-1"><Meter value={p.tried ? p.right / p.tried : 0} /></span>
@@ -62,6 +66,7 @@ function Chances({ name, p, where, onOpen }: { name: string; p: Omit<SubjectProg
         {count(p.right, "correct", "firstright")}
         {count(p.wrong, "incorrect", "firstmissed")}
         {count(p.noBuzz, "no buzz", "firstnobuzz")}
+        {children}
       </div>
     </li>
   );
@@ -80,6 +85,43 @@ function ByTopic({ topics, onOpen }: { topics: TopicProgress[]; onOpen: Open }) 
         </section>
       ))}
     </>
+  );
+}
+
+/** The same first chances, by the skill each question needs. A table of its own, so nothing is added to the subjects. */
+function Skills({ skills, onOpen }: { skills: SkillProgress[]; onOpen: Open }) {
+  const list = skills.filter((s) => s.total), next = nextSkill(list);
+  return (
+    <Panel title="Scientific skills" action={<Link href="/skills" className="text-sm underline underline-offset-4" data-testid="link-skill-cards">Study cards</Link>}>
+      <div data-testid="panel-skills">
+        <p className="px-4 pt-3 text-sm text-muted-foreground max-w-[75ch]">Some questions, whatever their subject, need a general science skill. Here they are counted again by skill, each one once. This table is not added to your subject numbers.</p>
+        <div className="px-4 py-3 border-b flex flex-wrap items-center gap-3 text-sm" data-testid="skill-next">
+          <p className="flex-1 min-w-[220px]">
+            {next ? <><span className="font-medium">Practice next: {next.skill.name}.</span> {next.why === "weak" ? `${next.skill.right} of ${next.skill.tried} correct on the first chance.` : `${plural(next.skill.toReview, "question")} to review.`}</> : list.some((s) => s.tried) ? "No weak skill so far." : "No question on these skills yet. Choose General Science & Scientific Skills on the Play page to start."}
+          </p>
+          {next && <SkillPractice skill={next.skill.skill} name={next.skill.name} known={next.skill} />}
+        </div>
+        <ul className="grid lg:grid-cols-2">
+          {list.map((s) => {
+            const where = { skill: s.skill };
+            // With so few questions a percentage would mean nothing.
+            if (s.total < ENOUGH)
+              return (
+                <li key={s.skill} className="border-b px-4 py-2.5 text-sm" data-testid={`skill-row-${s.skill}`}>
+                  <span className="font-medium block">{s.name}</span>
+                  {s.tried ? <button type="button" className="text-xs underline underline-offset-4 py-1" onClick={() => onOpen({ ...where, result: "first" })}>{s.tried} of {s.total} tried</button> : <span className="text-xs text-muted-foreground">0 of {s.total} tried</span>}
+                </li>
+              );
+            return (
+              <Chances key={s.skill} name={s.name} p={s} where={where} onOpen={onOpen} unknown="Not enough yet">
+                {s.toReview > 0 && <button type="button" className="underline underline-offset-4 py-1 hover:text-foreground" onClick={() => onOpen({ ...where, result: "toreview" })} data-testid={`skill-review-${s.skill}`}>{s.toReview} to review</button>}
+                <span className="py-1" data-testid={`skill-left-${s.skill}`}>{s.left} of {s.total} not practiced yet</span>
+              </Chances>
+            );
+          })}
+        </ul>
+      </div>
+    </Panel>
   );
 }
 
@@ -191,6 +233,7 @@ const RESULTS: { value: ListAttemptsResult; label: string }[] = [
 function History({ filter, setFilter }: { filter: Filter; setFilter: (f: Filter) => void }) {
   const { playerId } = usePlayer();
   const summary = useGetBankSummary();
+  const skills = useListSkills();
   const params = { playerId, ...filter };
   const q = useListAttempts(params, { query: { queryKey: getListAttemptsQueryKey(params), placeholderData: keepPreviousData, refetchOnMount: "always" } });
   const { review, pending } = usePractice();
@@ -223,6 +266,10 @@ function History({ filter, setFilter }: { filter: Filter; setFilter: (f: Filter)
           <NativeSelect aria-label="Topic" data-testid="history-topic" className="max-w-[210px]" value={filter.topic ?? ""} onChange={(e) => set({ topic: e.target.value })}>
             <option value="">All topics</option>
             {topics.map((t) => <option key={t}>{t}</option>)}
+          </NativeSelect>
+          <NativeSelect aria-label="Scientific skill" data-testid="history-skill" className="max-w-[210px]" value={filter.skill ?? ""} onChange={(e) => set({ skill: e.target.value ? Number(e.target.value) : undefined })}>
+            <option value="">Any scientific skill</option>
+            {(skills.data ?? []).filter((s) => Object.keys(s.tossups).length + Object.keys(s.bonuses).length).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </NativeSelect>
           <NativeSelect aria-label="Set" data-testid="history-set" value={filter.set ?? ""} onChange={(e) => {
             const next = e.target.value ? Number(e.target.value) : undefined;
@@ -362,6 +409,8 @@ export default function ProgressPage() {
             <Stat label="Average buzz" value={s.avgBuzzMs != null ? `${(s.avgBuzzMs / 1000).toFixed(2)}s` : "—"} sub="after the reading ends, repeats included" onOpen={() => open({ result: "timed" })} />
           </div>
         </div>
+
+        <Skills skills={s.skills} onOpen={open} />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
           <Panel title="Daily trend">

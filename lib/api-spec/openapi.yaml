@@ -74,6 +74,40 @@
     }
    }
   },
+  "/skills": {
+   "get": {
+    "operationId": "listSkills",
+    "tags": [
+     "bank"
+    ],
+    "summary": "listSkills",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/SkillInfo"
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/questions": {
    "get": {
     "operationId": "listQuestions",
@@ -170,6 +204,14 @@
      },
      {
       "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "skill",
       "in": "query",
       "required": false,
       "schema": {
@@ -1198,6 +1240,14 @@
       "schema": {
        "type": "integer"
       }
+     },
+     {
+      "name": "skill",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      }
      }
     ]
    }
@@ -2051,6 +2101,13 @@
      },
      "printedCategory": {
       "type": "string"
+     },
+     "skills": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "Scientific skills it needs, the main one first. Most questions have none."
      }
     },
     "required": [
@@ -2515,6 +2572,16 @@
       "required": [
        "questionId"
       ]
+     },
+     "skills": {
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 99
+      },
+      "maxItems": 20,
+      "description": "Custom, toss-up and bonus practice only: questions whose main scientific skill is one of these, from every subject. Takes the place of subjects and topics."
      }
     },
     "required": [
@@ -3444,6 +3511,12 @@
         "type": "null"
        }
       ]
+     },
+     "skills": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/SkillProgress"
+      }
      }
     },
     "required": [
@@ -3470,7 +3543,8 @@
      "byTopic",
      "firstChances",
      "subjects",
-     "unfinished"
+     "unfinished",
+     "skills"
     ]
    },
    "DailyInfo": {
@@ -4433,6 +4507,12 @@
      "heard": {
       "type": "integer",
       "description": "How many of the available questions the player has heard before"
+     },
+     "skills": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/SkillPlan"
+      }
      }
     },
     "required": [
@@ -4440,7 +4520,8 @@
      "selected",
      "subjects",
      "similar",
-     "heard"
+     "heard",
+     "skills"
     ]
    },
    "TopicProgress": {
@@ -5061,6 +5142,12 @@
       "items": {
        "$ref": "#/components/schemas/TeamNoBuzz"
       }
+     },
+     "skills": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/TeamSkill"
+      }
      }
     },
     "required": [
@@ -5070,7 +5157,8 @@
      "quiet",
      "subjects",
      "members",
-     "noBuzz"
+     "noBuzz",
+     "skills"
     ]
    },
    "TeamNoBuzz": {
@@ -5140,6 +5228,166 @@
      "focus",
      "whereToLook",
      "lesson"
+    ]
+   },
+   "SkillInfo": {
+    "type": "object",
+    "description": "A scientific skill that questions from several subjects need",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "name": {
+      "type": "string"
+     },
+     "about": {
+      "type": "string"
+     },
+     "tossups": {
+      "type": "object",
+      "description": "Questions with this main skill, by set",
+      "additionalProperties": {
+       "type": "integer"
+      }
+     },
+     "bonuses": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "integer"
+      }
+     },
+     "found": {
+      "type": "integer",
+      "description": "Questions the Question Bank lists for it, those with it as a second skill included"
+     },
+     "cards": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/StudyConcept"
+      }
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "about",
+     "tossups",
+     "bonuses",
+     "found",
+     "cards"
+    ]
+   },
+   "SkillPlan": {
+    "type": "object",
+    "description": "What a session on chosen skills would hold of one skill",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "name": {
+      "type": "string"
+     },
+     "tossups": {
+      "type": "integer"
+     },
+     "bonuses": {
+      "type": "integer"
+     },
+     "selected": {
+      "type": "integer",
+      "description": "How many of the session it fills"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "tossups",
+     "bonuses",
+     "selected"
+    ]
+   },
+   "SkillProgress": {
+    "type": "object",
+    "description": "First chances only, by the main skill of each question. Never added to the subjects.",
+    "properties": {
+     "skill": {
+      "type": "integer"
+     },
+     "name": {
+      "type": "string"
+     },
+     "total": {
+      "type": "integer",
+      "description": "Questions with this main skill"
+     },
+     "left": {
+      "type": "integer",
+      "description": "Of those, not read to the player yet"
+     },
+     "tried": {
+      "type": "integer"
+     },
+     "right": {
+      "type": "integer"
+     },
+     "wrong": {
+      "type": "integer"
+     },
+     "noBuzz": {
+      "type": "integer"
+     },
+     "early": {
+      "type": "integer"
+     },
+     "toReview": {
+      "type": "integer"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "unknown",
+       "weak",
+       "fine"
+      ]
+     }
+    },
+    "required": [
+     "skill",
+     "name",
+     "total",
+     "left",
+     "tried",
+     "right",
+     "wrong",
+     "noBuzz",
+     "early",
+     "toReview",
+     "status"
+    ]
+   },
+   "TeamSkill": {
+    "type": "object",
+    "properties": {
+     "skill": {
+      "type": "integer"
+     },
+     "name": {
+      "type": "string"
+     },
+     "players": {
+      "type": "integer",
+      "description": "How many find it weak, or 0 when fewer than 2 do; never who"
+     },
+     "tried": {
+      "type": "boolean",
+      "description": "Whether anybody in the team has practiced it"
+     }
+    },
+    "required": [
+     "skill",
+     "name",
+     "players",
+     "tried"
     ]
    }
   }

@@ -49,6 +49,10 @@
   {
    "by": "Owner",
    "result": "Chose to add the 74 Chemistry concepts after these reviews, and 11 Chemistry questions to cards already in the app."
+  },
+  {
+   "by": "General Science cards",
+   "result": "Not reviewed yet. 17 new concepts, each with the number of its skill, and 3 more questions on cards already in the app. They wait for AGY, GPT and the owner before this change goes live."
   }
  ],
  "resources": [
@@ -1378,6 +1382,142 @@
    "publisher": "CK-12 on LibreTexts",
    "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.19%3A_Polymerization_-_Addition_Polymers",
    "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "us-fair-tests",
+   "title": "Fair tests: A do-it-yourself guide",
+   "publisher": "Understanding Science, UC Berkeley",
+   "url": "https://undsci.berkeley.edu/fair-tests-a-do-it-yourself-guide/",
+   "level": "Middle school and up",
+   "type": "web page"
+  },
+  {
+   "id": "oak-variables",
+   "title": "Variables",
+   "publisher": "Oak National Academy",
+   "url": "https://www.thenational.academy/teachers/programmes/science-secondary-ks3/units/solutions/lessons/variables",
+   "level": "Middle school",
+   "type": "lesson with practice"
+  },
+  {
+   "id": "os-control-placebo",
+   "title": "1.4 Experimental Design and Ethics",
+   "publisher": "OpenStax Introductory Statistics 2e",
+   "url": "https://openstax.org/books/introductory-statistics-2e/pages/1-4-experimental-design-and-ethics",
+   "level": "High school",
+   "type": "open textbook"
+  },
+  {
+   "id": "nist-prefixes",
+   "title": "Metric (SI) Prefixes",
+   "publisher": "NIST",
+   "url": "https://www.nist.gov/pml/owm/metric-si-prefixes",
+   "level": "All levels",
+   "type": "web page with a table"
+  },
+  {
+   "id": "os-unit-conversion",
+   "title": "1.2 Physical Quantities and Units",
+   "publisher": "OpenStax College Physics 2e",
+   "url": "https://openstax.org/books/college-physics-2e/pages/1-2-physical-quantities-and-units",
+   "level": "High school",
+   "type": "open textbook"
+  },
+  {
+   "id": "nasa-cosmic-distances",
+   "title": "Cosmic Distances",
+   "publisher": "NASA",
+   "url": "https://science.nasa.gov/solar-system/cosmic-distances/",
+   "level": "Middle school and up",
+   "type": "web page"
+  },
+  {
+   "id": "os-significant-figures",
+   "title": "1.3 Accuracy, Precision, and Significant Figures",
+   "publisher": "OpenStax College Physics 2e",
+   "url": "https://openstax.org/books/college-physics-2e/pages/1-3-accuracy-precision-and-significant-figures",
+   "level": "High school",
+   "type": "open textbook"
+  },
+  {
+   "id": "os-scientific-notation",
+   "title": "10.5 Integer Exponents and Scientific Notation",
+   "publisher": "OpenStax Prealgebra 2e",
+   "url": "https://openstax.org/books/prealgebra-2e/pages/10-5-integer-exponents-and-scientific-notation",
+   "level": "Middle school",
+   "type": "open textbook with practice"
+  },
+  {
+   "id": "harper-measuring-volume",
+   "title": "Measuring the Volume of Liquids",
+   "publisher": "Harper College",
+   "url": "https://dept.harpercollege.edu/chemistry/chm/100/dgodambe/thedisk/labtech/volume.htm",
+   "level": "High school, plain language",
+   "type": "short web page"
+  },
+  {
+   "id": "os-microscopes",
+   "title": "3.1 How Cells Are Studied",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/3-1-how-cells-are-studied",
+   "level": "High school",
+   "type": "open textbook"
+  },
+  {
+   "id": "harper-lab-safety",
+   "title": "General Lab and Safety Instructions",
+   "publisher": "Harper College",
+   "url": "https://www.harpercollege.edu/academics/science/chemistry/docs/general-lab-and-safety-instructions.php",
+   "level": "High school, plain language",
+   "type": "web page"
+  },
+  {
+   "id": "os-velocity-graphs",
+   "title": "2.4 Velocity vs. Time Graphs",
+   "publisher": "OpenStax Physics",
+   "url": "https://openstax.org/books/physics/pages/2-4-velocity-vs-time-graphs",
+   "level": "High school",
+   "type": "open textbook with practice"
+  },
+  {
+   "id": "unc-types-of-errors",
+   "title": "Measurements and Error Analysis",
+   "publisher": "University of North Carolina, on WebAssign",
+   "url": "https://www.webassign.net/question_assets/unccolphysmechl1/measurements/manual.html",
+   "level": "High school",
+   "type": "lab manual page"
+  },
+  {
+   "id": "us-scientific-arguments",
+   "title": "The logic of scientific arguments",
+   "publisher": "Understanding Science, UC Berkeley",
+   "url": "https://undsci.berkeley.edu/understanding-science-101/how-science-works/the-logic-of-scientific-arguments/",
+   "level": "Middle school and up",
+   "type": "web page"
+  },
+  {
+   "id": "nasa-planetary-motion",
+   "title": "Planetary Motion: The History of an Idea That Launched the Scientific Revolution",
+   "publisher": "NASA Earth Observatory",
+   "url": "https://science.nasa.gov/earth/earth-observatory/planetary-motion/",
+   "level": "Middle school and up",
+   "type": "web page"
+  },
+  {
+   "id": "os-darwin",
+   "title": "11.1 Discovering How Populations Change",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/11-1-discovering-how-populations-change",
+   "level": "High school",
+   "type": "open textbook"
+  },
+  {
+   "id": "nlm-smallpox",
+   "title": "Smallpox: Vaccination",
+   "publisher": "National Library of Medicine",
+   "url": "https://www.nlm.nih.gov/exhibition/smallpox/sp_vaccination.html",
+   "level": "Middle school and up",
    "type": "short web page"
   }
  ],
@@ -3003,6 +3143,12 @@
     },
     {
      "id": "S14-R16-B23"
+    },
+    {
+     "id": "S12-R08-B08"
+    },
+    {
+     "id": "S14-R04-B03"
     }
    ]
   },
@@ -3393,6 +3539,9 @@
     },
     {
      "id": "S16-R09-TU17"
+    },
+    {
+     "id": "S12-R15-TU23"
     }
    ],
    "bonuses": [
@@ -5738,6 +5887,401 @@
      "extraStep": "In the middle of the chain each carbon has a carbon on both sides; only the two ends differ."
     }
    ]
+  },
+  {
+   "id": "planning-a-fair-test",
+   "name": "Planning a fair test",
+   "skill": 1,
+   "focus": "In a fair test you change one thing, keep everything else the same, and compare the results.",
+   "resourceId": "us-fair-tests",
+   "whereToLook": "The opening example, then the parts on controlling variables, avoiding bias and chance differences.",
+   "tossups": [],
+   "bonuses": []
+  },
+  {
+   "id": "kinds-of-variables",
+   "name": "Independent, dependent and controlled variables",
+   "skill": 2,
+   "focus": "The independent variable is what you change, the dependent variable is what you measure, and controlled variables are what you keep the same.",
+   "resourceId": "oak-variables",
+   "whereToLook": "\"Key learning points\", then \"Keywords\" for the definitions.",
+   "tossups": [],
+   "bonuses": []
+  },
+  {
+   "id": "control-groups-and-placebos",
+   "name": "Control groups and placebos",
+   "skill": 1,
+   "focus": "A control group does not get the real treatment, and a placebo looks like the treatment but has no active effect, so the two groups can be compared.",
+   "resourceId": "os-control-placebo",
+   "whereToLook": "The paragraph on the control group and placebo, then the aspirin example.",
+   "tossups": [
+    {
+     "id": "S13-R12-TU11"
+    },
+    {
+     "id": "S16-R06-TU04"
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "metric-prefixes",
+   "name": "Metric prefixes",
+   "skill": 3,
+   "focus": "Learn the powers of 10: kilo is 10³, peta 10¹⁵, centi 10⁻², milli 10⁻³, micro 10⁻⁶, nano 10⁻⁹, pico 10⁻¹², femto 10⁻¹⁵ and atto 10⁻¹⁸.",
+   "resourceId": "nist-prefixes",
+   "whereToLook": "The table under \"Prefixes\": read the name, symbol and factor.",
+   "tossups": [
+    {
+     "id": "S11-R07-TU14"
+    },
+    {
+     "id": "S11-R09-TU06"
+    },
+    {
+     "id": "S14-R01-TU23"
+    },
+    {
+     "id": "S14-R03-TU14"
+    },
+    {
+     "id": "S14-R09-TU17"
+    },
+    {
+     "id": "S13-R17-TU06"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R08-B04"
+    },
+    {
+     "id": "S13-R08-B11"
+    }
+   ]
+  },
+  {
+   "id": "changing-units",
+   "name": "Changing units step by step",
+   "skill": 3,
+   "focus": "Multiply by a fraction equal to 1, such as 1000 meters over 1 kilometer, so the unit you do not want cancels.",
+   "resourceId": "os-unit-conversion",
+   "whereToLook": "\"Unit Conversion and Dimensional Analysis\", then the example \"Unit Conversions: A Short Drive Home\".",
+   "tossups": [
+    {
+     "id": "S11-R08-TU05"
+    },
+    {
+     "id": "S11-R10-TU16"
+    },
+    {
+     "id": "S12-R09-TU07"
+    },
+    {
+     "id": "S14-R02-TU23"
+    },
+    {
+     "id": "S14-R07-TU05"
+    },
+    {
+     "id": "S16-R05-TU13"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R05-B14"
+    },
+    {
+     "id": "S12-R10-B04"
+    },
+    {
+     "id": "S12-R11-B14"
+    },
+    {
+     "id": "S13-R04-B18"
+    },
+    {
+     "id": "S13-R12-B17"
+    },
+    {
+     "id": "S14-R02-B12"
+    },
+    {
+     "id": "S14-R12-B05"
+    }
+   ]
+  },
+  {
+   "id": "distances-in-space",
+   "name": "Units of distance in space",
+   "skill": 3,
+   "focus": "An astronomical unit is the average distance from Earth to the Sun, a light-year is about 63,000 of those, and a parsec is 3.26 light-years.",
+   "resourceId": "nasa-cosmic-distances",
+   "whereToLook": "The paragraphs on astronomical units, light years and parsecs. The Sun is about 8 light minutes away.",
+   "tossups": [
+    {
+     "id": "S12-R04-TU15"
+    },
+    {
+     "id": "S12-R12-TU10"
+    },
+    {
+     "id": "S12-R13-TU02"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R11-B23"
+    },
+    {
+     "id": "S12-R10-B06",
+     "extraStep": "Multiply the speed of light by 8 minutes, in seconds."
+    },
+    {
+     "id": "S13-R02-B01"
+    }
+   ]
+  },
+  {
+   "id": "significant-figures",
+   "name": "Counting and keeping significant figures",
+   "skill": 4,
+   "focus": "When you add, keep as many decimal places as the least precise number, and when you multiply, keep as many significant figures as the number with the fewest.",
+   "resourceId": "os-significant-figures",
+   "whereToLook": "\"Zeros\" for counting, then the two rules in \"Significant Figures in Calculations\".",
+   "tossups": [
+    {
+     "id": "S14-R07-TU09"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R10-B06"
+    },
+    {
+     "id": "S12-R07-B03"
+    }
+   ]
+  },
+  {
+   "id": "scientific-notation",
+   "name": "Scientific notation",
+   "skill": 4,
+   "focus": "Write a number from 1 up to 10 times a power of 10, and when you divide, subtract the exponents.",
+   "resourceId": "os-scientific-notation",
+   "whereToLook": "\"Convert from Decimal Notation to Scientific Notation\", then \"Multiply and Divide Using Scientific Notation\".",
+   "tossups": [
+    {
+     "id": "S11-R06-TU20"
+    },
+    {
+     "id": "S14-R12-TU17"
+    },
+    {
+     "id": "S15-R05-TU04",
+     "extraStep": "It also asks for a square root."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R03-B10"
+    },
+    {
+     "id": "S13-R05-B17"
+    },
+    {
+     "id": "S15-R01-B10"
+    }
+   ]
+  },
+  {
+   "id": "measuring-liquids",
+   "name": "Measuring liquids in glassware",
+   "skill": 5,
+   "focus": "Read the bottom of the curved surface, called the meniscus, at eye level, and use a volumetric flask, buret or pipet when you need the most exact volume.",
+   "resourceId": "harper-measuring-volume",
+   "whereToLook": "\"The Meniscus\" and \"Accuracy\".",
+   "tossups": [
+    {
+     "id": "S12-R16-TU16"
+    },
+    {
+     "id": "S13-R09-TU15"
+    },
+    {
+     "id": "S13-R13-TU23"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R15-B13",
+     "extraStep": "It also asks for the name of the eye-level error, parallax."
+    }
+   ]
+  },
+  {
+   "id": "choosing-a-microscope",
+   "name": "Choosing a microscope",
+   "skill": 5,
+   "focus": "A light microscope uses visible light and shows cells and bacteria, while an electron microscope uses electrons and shows much smaller things such as viruses.",
+   "resourceId": "os-microscopes",
+   "whereToLook": "\"Light Microscopes\" and \"Electron Microscopes\".",
+   "tossups": [
+    {
+     "id": "S11-R02-TU19"
+    },
+    {
+     "id": "S11-R03-TU05"
+    },
+    {
+     "id": "S14-R01-TU07"
+    },
+    {
+     "id": "S14-R11-TU04"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R09-B17"
+    }
+   ]
+  },
+  {
+   "id": "staying-safe-in-the-lab",
+   "name": "Staying safe in the lab",
+   "skill": 6,
+   "focus": "Wear goggles, read the hazard information on the label, add acid to water and never the other way, and treat strong acids as dangerous to people.",
+   "resourceId": "harper-lab-safety",
+   "whereToLook": "\"Pre Lab\" for clothing and goggles, then \"In the Lab\" for labels and acids.",
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S14-R02-B09"
+    }
+   ]
+  },
+  {
+   "id": "slope-and-area",
+   "name": "Slope and area on a graph",
+   "skill": 7,
+   "focus": "The slope tells how fast the up-and-down quantity changes, and the area under the line is the two axis quantities multiplied, so velocity and time give displacement.",
+   "resourceId": "os-velocity-graphs",
+   "whereToLook": "\"Graphing Velocity as a Function of Time\": what the slope and the area under the line stand for.",
+   "tossups": [],
+   "bonuses": []
+  },
+  {
+   "id": "random-and-systematic-error",
+   "name": "Random and systematic error",
+   "skill": 8,
+   "focus": "Random errors go both ways and shrink when you average many measurements, while a systematic error pushes every measurement the same way.",
+   "resourceId": "unc-types-of-errors",
+   "whereToLook": "\"Types of Errors\": the two definitions at the start.",
+   "tossups": [
+    {
+     "id": "S16-R08-TU02"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S16-R05-B10"
+    }
+   ]
+  },
+  {
+   "id": "evidence-and-conclusions",
+   "name": "Observation, evidence and conclusion",
+   "skill": 9,
+   "focus": "Ask what you would expect to see if each idea were true, and choose the one that fits what was really observed.",
+   "resourceId": "us-scientific-arguments",
+   "whereToLook": "The opening part on ideas, expectations and observations, with the example of doctors' dirty hands.",
+   "tossups": [
+    {
+     "id": "S12-R02-TU01"
+    },
+    {
+     "id": "S12-R06-TU09"
+    },
+    {
+     "id": "S15-R03-TU07"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S16-R06-B12"
+    }
+   ]
+  },
+  {
+   "id": "picture-of-space",
+   "name": "Astronomers who changed our picture of space",
+   "skill": 10,
+   "focus": "Brahe put Earth at the center, Copernicus put the Sun there, Galileo saw moons around Jupiter, and Kepler used Brahe's data to show that orbits are ellipses.",
+   "resourceId": "nasa-planetary-motion",
+   "whereToLook": "The parts on Copernicus, Galileo, Brahe and Kepler. Stop at Newton.",
+   "tossups": [
+    {
+     "id": "S13-R04-TU01"
+    },
+    {
+     "id": "S13-R07-TU21",
+     "extraStep": "It is Kepler's second law: equal areas in equal times."
+    },
+    {
+     "id": "S14-R05-TU05"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R08-B02",
+     "extraStep": "It also needs Ptolemy, whose model had Earth at the center."
+    },
+    {
+     "id": "S13-R01-B02"
+    },
+    {
+     "id": "S14-R01-B19"
+    }
+   ]
+  },
+  {
+   "id": "darwin-natural-selection",
+   "name": "Darwin and natural selection",
+   "skill": 10,
+   "focus": "Charles Darwin explained evolution by natural selection, in which the individuals best suited to their environment leave the most offspring.",
+   "resourceId": "os-darwin",
+   "whereToLook": "\"Charles Darwin and Natural Selection\".",
+   "tossups": [
+    {
+     "id": "S11-R08-TU04"
+    },
+    {
+     "id": "S14-R08-TU08"
+    },
+    {
+     "id": "S15-R02-TU08"
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "jenner-smallpox-vaccine",
+   "name": "Jenner and the smallpox vaccine",
+   "skill": 10,
+   "focus": "Edward Jenner showed that a mild cowpox infection protects people from smallpox, a far more deadly disease.",
+   "resourceId": "nlm-smallpox",
+   "whereToLook": "The first paragraph, on Edward Jenner and James Phipps in 1796.",
+   "tossups": [
+    {
+     "id": "S14-R03-TU12"
+    },
+    {
+     "id": "S16-R09-TU06",
+     "extraStep": "It also needs the date when smallpox was wiped out."
+    }
+   ],
+   "bonuses": []
   }
  ],
  "heldOut": [

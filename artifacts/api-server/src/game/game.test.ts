@@ -13,10 +13,12 @@ import { ANY_ORDER, SET_ORDER } from "./part-answers";
 import { FULL_ANSWERS } from "./key-answers";
 import { OTHER_ANSWERS } from "./other-answers";
 import { apply, loadQuestion, RuleError, type Action } from "./engine";
-import { attempts, history, repeated, studyAfter, topicProgress } from "./attempts";
+import { attempts, history, repeated, skillProgress, studyAfter, subjectProgress, topicProgress } from "./attempts";
 import { momentsFor, stats } from "./stats";
 import { buildQueue, candidates, rng, seenIn, similarPlan } from "./select";
 import { newOnConcept, setWithNew, studyCard } from "./study";
+import { mainSkill, SKILL_SHELF, skillPlan, SKILLS } from "./skills";
+import skillTags from "../../data/skills.json";
 import concepts from "../../data/study-concepts.json";
 import { view, withChoice } from "./view";
 import { perspective } from "./perspective";
@@ -1181,7 +1183,7 @@ test("a topic is quiet when nobody in the team met it for 14 days", () => {
 test("a team summary names no question, answer, reason, player id or weak player, and nothing for a team of one", () => {
   const weak = onTopic("Mechanics", 5).map((q) => solo(q, "wrong"));
   const r = summaryOf([mate("a", weak), mate("b", weak)], Date.now());
-  assert.deepEqual(Object.keys(r).sort(), ["days", "members", "next", "noBuzz", "quiet", "subjects", "weak"]);
+  assert.deepEqual(Object.keys(r).sort(), ["days", "members", "next", "noBuzz", "quiet", "skills", "subjects", "weak"]);
   assert.deepEqual(Object.keys(r.members[1]!).sort(), ["id", "nickname", "subjects", "you"]);
   assert.deepEqual(Object.keys(r.members[1]!.subjects[0]!).sort(), ["right", "subject", "tried"]);
   assert.deepEqual(Object.keys(r.weak[0]!).sort(), ["players", "subject", "topic"]);
@@ -1313,12 +1315,12 @@ const bonusAlone = (q: Question, right: boolean) => {
   return s;
 };
 
-test("every mapped question is a scored middle school Physics, Energy or Chemistry question with one concept and a lesson", () => {
+test("every mapped question is a scored middle school question with one concept and a lesson, and only skill cards leave Physics, Energy and Chemistry", () => {
   const ids = mapped.flatMap((c) => c.ids);
-  assert.deepEqual([mapped.length, ids.length, new Set(ids).size], [171, 752, 752]);
+  assert.deepEqual([mapped.length, ids.length, new Set(ids).size], [188, 820, 820]);
   for (const id of ids) {
     const q = byId.get(id)!, card = studyCard(id)!;
-    assert.ok(q && !q.skipScoring && ["Physics", "Energy", "Chemistry"].includes(q.subject), id);
+    assert.ok(q && !q.skipScoring && (["Physics", "Energy", "Chemistry"].includes(q.subject) || q.skills), id);
     assert.ok(card.name && card.focus && card.whereToLook && card.lesson.title && card.lesson.url.startsWith("https://"), id);
   }
   for (const h of concepts.heldOut) assert.equal(studyCard(h.questionId), null, `${h.questionId} was left out on purpose`);
@@ -1814,12 +1816,12 @@ test("Chemistry questions show their own card, and the ones the reviews took out
   for (const id of ["S14-R02-TU18", "S13-R07-B15", "S11-R14-TU06", "S16-R07-B13", "S12-R16-B23", "S14-R10-TU08", "S16-R06-TU17"]) assert.equal(studyCard(id), null, id);
 });
 
-test("each concept has one sentence, a lesson of its own list, and at least 2 questions", () => {
+test("each concept has one sentence, a lesson of its own list, and at least 2 questions unless it is a skill card", () => {
   const lessons = concepts.resources.map((r) => r.id);
   assert.equal(new Set(concepts.resources.map((r) => r.url)).size, lessons.length);
   for (const c of concepts.concepts) {
     assert.match(c.focus, /^(?:[^.!?]|\d\.\d)+\.$/, c.id);
-    assert.ok(lessons.includes(c.resourceId) && c.tossups.length + c.bonuses.length >= 2, c.id);
+    assert.ok(lessons.includes(c.resourceId) && (c.skill || c.tossups.length + c.bonuses.length >= 2), c.id);
   }
   assert.ok(!concepts.resources.some((r) => r.url.includes("noaa.gov")), "that lesson stopped opening");
 });
@@ -2369,4 +2371,113 @@ test("skipping the question, or ending the match, ends the block as well", async
   assert.equal(r.m.recognized, "A-C");
   await r.act("host", "end");
   assert.deepEqual([r.shown("host").reviewer, r.shown("host").rulings], [null, []]);
+});
+
+const BALANCED = [3, 4, 5, 7, 8, 9];
+const bySkill = (skills: number[], more: Partial<MatchConfig> = {}): MatchConfig => ({ ...config, mode: "custom", skills, ...more });
+const queued = (c: MatchConfig, past = none(), n = 10, seed = "x") => buildQueue(c, past, seed, n).map(([t, b]) => { assert.ok(!t !== !b, "one question at a time"); return byId.get((t ?? b)!)!; });
+const withSkill = (id: number) => questions.filter((q) => mainSkill(q) === id);
+
+test("239 questions carry skills, each once under a main skill, and keep their subject and printed category", () => {
+  const ids = Object.keys(skillTags.questions), known = SKILLS.map((s) => s.id);
+  assert.equal(ids.length, 239);
+  assert.deepEqual(known.map((id) => withSkill(id).length), [4, 0, 76, 9, 61, 1, 15, 8, 21, 44]);
+  assert.equal(questions.filter((q) => q.skills).length, 239, "every tag is on a question in the bank");
+  for (const q of questions.filter((x) => x.skills)) {
+    assert.ok(!q.skipScoring && q.skills!.every((id) => known.includes(id)) && new Set(q.skills).size === q.skills!.length, q.id);
+    assert.ok(SUBJECTS.includes(q.subject) && q.printedCategory, q.id);
+  }
+  assert.equal(SUBJECTS.length, 6);
+});
+test("skill practice holds only questions with that main skill, toss-ups and bonuses by themselves, from several subjects", () => {
+  for (const id of [1, 3, 5, 10]) {
+    const all = queued(bySkill([id]), none(), 100);
+    assert.deepEqual(new Set(all.map((q) => q.id)), new Set(withSkill(id).map((q) => q.id)), String(id));
+    assert.equal(all.length, withSkill(id).length, "no question twice");
+  }
+  const units = queued(bySkill([3]), none(), 100);
+  assert.ok(new Set(units.map((q) => q.subject)).size >= 3 && new Set(units.map((q) => q.kind)).size === 2);
+  assert.ok(queued(bySkill([3], { mode: "tossups" }), none(), 100).every((q) => q.kind === "tossup"));
+  assert.ok(queued(bySkill([3], { mode: "bonuses" }), none(), 100).every((q) => q.kind === "bonus"));
+  // A bonus by itself goes to Team A, so with a Team B there are none.
+  const seat = (code: string) => ({ code, type: "computer" as const, name: code });
+  assert.ok(queued(bySkill([3], { seats: [seat("A-C"), seat("B-C")] }), none(), 100).every((q) => q.kind === "tossup"));
+  assert.ok(queued(bySkill([3], { seats: [seat("A-C"), seat("A-1")] }), none(), 100).some((q) => q.kind === "bonus"));
+  // Subjects and topics left over in a request do not narrow it.
+  assert.equal(queued(bySkill([3], { subjects: [{ name: "Energy", percent: 1 }], topics: ["Mechanics"] }), none(), 100).length, units.length);
+});
+test("balanced practice takes turns between the skills, and the others fill in for a short one", () => {
+  const per = (list: Question[]) => BALANCED.map((id) => list.filter((q) => mainSkill(q) === id).length);
+  assert.deepEqual(per(queued(bySkill(BALANCED), none(), 12)), [2, 2, 2, 2, 2, 2]);
+  const many = queued(bySkill(BALANCED), none(), 60);
+  assert.deepEqual([many.length, per(many)], [60, [11, 9, 11, 11, 8, 10]]);
+  assert.ok(many.every((q) => mainSkill(q) !== 10), "history only when chosen");
+  const plan = skillPlan(bySkill(BALANCED), candidates(bySkill(BALANCED), none()).pool, 60);
+  assert.deepEqual(plan.map((p) => p.selected), per(many), "the player is told what the session will hold");
+  assert.equal(plan.reduce((n, p) => n + p.selected, 0), 60);
+  assert.deepEqual([plan[1]!.tossups + plan[1]!.bonuses, plan[1]!.selected], [9, 9]);
+  assert.equal(queued(bySkill([...BALANCED, 10]), none(), 14).filter((q) => mainSkill(q) === 10).length, 2);
+  assert.equal(queued(bySkill([3, 3, 3]), none(), 100).length, withSkill(3).length, "a skill repeated in a request counts once");
+});
+test("skill practice follows sets, rounds, formats, unseen and missed, and asks new questions first", () => {
+  const some = queued(bySkill([3, 5], { sets: [12, 14], formats: ["mc"] }), none(), 200);
+  assert.ok(some.length > 5 && some.every((q) => [12, 14].includes(q.set) && q.format === "mc"));
+  assert.ok(queued(bySkill([3], { rounds: [12] }), none(), 200).every((q) => q.round === 12));
+  const own = withSkill(4), seen = new Set(own.slice(0, 6).map((q) => q.id)), past = { ...none(), seen, missed: new Set([own[0]!.id, tossup.id]) };
+  assert.deepEqual(queued(bySkill([4], { status: "unseen" }), past, 20).length, 3);
+  assert.deepEqual(queued(bySkill([4], { status: "heard" }), past, 20).length, 6);
+  assert.deepEqual(queued(bySkill([4], { status: "missed" }), past, 20).map((q) => q.id), [own[0]!.id]);
+  assert.ok(queued(bySkill([4]), past, 3).every((q) => !seen.has(q.id)));
+  assert.deepEqual(buildQueue(bySkill([99]), none(), "x", 5), []);
+  const s = solo(own[0]!, "wrong");
+  assert.deepEqual(candidates(bySkill([4], { status: "missed" }), { ...none(), missed: new Set(attempts([s]).map((a) => a.question.id)) }).pool.map((q) => q.id), [own[0]!.id]);
+});
+test("matches and older choices never look at skills", () => {
+  for (const mode of ["regional", "national", "solo", "computer", "quick", "daily", "review"] as const) {
+    const past = { ...none(), missed: new Set(questions.slice(0, 50).map((q) => q.id)) };
+    assert.deepEqual(buildQueue({ ...config, mode, skills: [3] }, past, "x", 20), buildQueue({ ...config, mode }, past, "x", 20), mode);
+  }
+  assert.deepEqual(buildQueue({ ...config, mode: "custom", skills: [] }, none(), "x", 20), buildQueue({ ...config, mode: "custom" }, none(), "x", 20));
+  assert.deepEqual(skillPlan({ ...config, mode: "regional", skills: [3] }, [], 20), []);
+});
+test("the skills table counts each question once, from past answers too, and changes no subject", () => {
+  const list = withSkill(3).filter((q) => q.kind === "tossup"), two = list.find((q) => q.skills!.length === 2)!, units = [two, ...list.filter((q) => q !== two).slice(0, 4)];
+  const all = [...units.map((q, i) => solo(q, i < 2 ? "right" : i < 4 ? "wrong" : "silent")), solo(units[2]!, "right"), solo(tossup, "right")];
+  const rows = skillProgress(all), row = rows.find((r) => r.skill === 3)!;
+  assert.deepEqual([row.tried, row.right, row.wrong, row.noBuzz, row.toReview, row.status], [5, 2, 2, 1, 2, "weak"]);
+  assert.deepEqual([row.total, row.left], [76, 71]);
+  assert.equal(rows.find((r) => r.skill === two.skills![1])!.tried, 0, "the second skill is only for finding it");
+  assert.equal(rows.reduce((n, r) => n + r.tried, 0), 5);
+  const s = stats(all);
+  assert.deepEqual([s.firstChances.tried, s.subjects.reduce((n, x) => n + x.tried, 0)], [6, 6]);
+  assert.deepEqual(s.subjects, subjectProgress(attempts(all)));
+  for (const [n, result] of [[row.tried, "first"], [row.wrong, "firstmissed"], [row.noBuzz, "firstnobuzz"], [row.toReview, "toreview"]] as const)
+    assert.equal(history(all, { skill: 3, result }).total, n, "a number opens its own questions");
+  assert.deepEqual(skillProgress([]).map((r) => r.tried + r.right), SKILLS.map(() => 0));
+});
+test("the question being played does not change what is left of its skill", () => {
+  const q = withSkill(4).find((x) => x.kind === "tossup")!, s = match("custom"), now = Date.now();
+  Object.assign(s, { queue: [[q.id, null]], heard: { [q.id]: new Date(now).toISOString() }, events: [], phase: "tossup" });
+  assert.equal(skillProgress([s], attempts([s]), now).find((r) => r.skill === 4)!.left, 9);
+});
+test("the team sees a skill two players are weak in, and one weak player is told to nobody", () => {
+  const weak = withSkill(5).slice(0, 5).map((q) => solo(q, "wrong")), now = Date.now();
+  const row = (mates: ReturnType<typeof mate>[]) => summaryOf(mates, now).skills.find((s) => s.skill === 5)!;
+  assert.deepEqual(row([mate("a", weak), mate("b", weak), mate("c", [])]), { skill: 5, name: "Scientific tools and techniques", players: 2, tried: true });
+  assert.equal(row([mate("a", weak), mate("b", [])]).players, 0);
+  const r = summaryOf([mate("a", weak), mate("b", weak)], now);
+  assert.deepEqual(r.skills.map((s) => s.skill), [3, 4, 5, 7, 8, 9, 10], "skills with too few questions are left out");
+  assert.doesNotMatch(JSON.stringify(r.skills), /secret|"[AB]"|S1\d-R/);
+  assert.deepEqual(summaryOf([mate("a", weak)], now).skills, []);
+});
+test("every skill has study cards that name no question, and none is built on a question under caution", () => {
+  for (const s of SKILL_SHELF) assert.ok(s.cards.length && s.cards.every((c) => c?.lesson.url.startsWith("https://")), s.name);
+  assert.doesNotMatch(JSON.stringify(SKILL_SHELF), /S1\d-R\d\d/);
+  const cards = new Set(SKILL_SHELF.flatMap((s) => s.cards.map((c) => c.id)));
+  for (const c of concepts.concepts) if (c.skill) {
+    assert.ok(cards.has(c.id), c.id);
+    for (const q of [...c.tossups, ...c.bonuses]) assert.ok(mainSkill(byId.get(q.id)!) && !byId.get(q.id)!.caution, q.id);
+  }
+  for (const id of ["S11-R03-B02", "S11-R09-B16", "S13-R17-B20", "S15-R05-TU01", "S16-R01-B04", "S16-R03-B02"]) assert.equal(studyCard(id), null, id);
+  assert.equal(studyCard("S13-R12-TU11")!.id, "control-groups-and-placebos");
 });

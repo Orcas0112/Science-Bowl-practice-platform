@@ -1,6 +1,7 @@
 import { byId } from "./bank";
 import { localDay } from "./achievements";
 import { seenIn } from "./select";
+import { mainSkill, SKILLS, skillQuestions } from "./skills";
 import { newOnConcept, setWithNew, studyCard } from "./study";
 import type { GameEvent, MatchState, Question } from "./types";
 
@@ -114,6 +115,8 @@ export const RESULTS = {
 };
 export interface HistoryFilter {
   matchId?: string; subject?: string; topic?: string; set?: number; kind?: string; day?: string; page?: number; tag?: MissTag | "none";
+  /** The main scientific skill of the question. */
+  skill?: number;
   result?: keyof typeof RESULTS | "toreview" | "recovered";
 }
 
@@ -133,7 +136,7 @@ export function history(all: MatchState[], f: HistoryFilter, tags: MissTags = {}
   const list = attempts(all);
   const base = f.result === "toreview" ? toReview(list) : f.result === "recovered" ? recovered(list) : f.result ? list.filter(RESULTS[f.result]) : list;
   const found = base.filter((a) =>
-    (!f.matchId || a.matchId === f.matchId) && (!f.subject || a.question.subject === f.subject) && (!f.topic || a.question.topic === f.topic) &&
+    (!f.matchId || a.matchId === f.matchId) && (!f.subject || a.question.subject === f.subject) && (!f.topic || a.question.topic === f.topic) && (!f.skill || mainSkill(a.question) === f.skill) &&
     (!f.set || a.question.set === f.set) && (!f.kind || a.question.kind === f.kind) && (!f.day || localDay(a.event.at) === f.day) &&
     (!f.tag || (missed(a) && (tags[tagKey(a)] ?? "none") === f.tag)));
   if (!f.matchId) found.sort((a, b) => b.event.at.localeCompare(a.event.at));
@@ -184,3 +187,11 @@ export const topicProgress = (list: Attempt[]) =>
 export const subjectProgress = (list: Attempt[]) =>
   grouped(list, (a) => a.question.subject).map(([subject, own]) => ({ subject, ...firstChances(own) }))
     .sort((a, b) => b.tried - a.tried || a.subject.localeCompare(b.subject));
+/** First chances by scientific skill, in the order of the skills. Each question counts once, under its main skill, and these are never added to the subjects. `left`: not read to the player yet. */
+export function skillProgress(all: MatchState[], list = attempts(all), now = Date.now()) {
+  const own = new Map(grouped(list.filter((a) => mainSkill(a.question)), (a) => String(mainSkill(a.question)))), seen = seenBeforeNow(all, now);
+  return SKILLS.map(({ id, name }) => {
+    const questions = skillQuestions.get(id)!;
+    return { skill: id, name, total: questions.length, left: questions.filter((q) => !seen.has(q.id)).length, ...firstChances(own.get(String(id)) ?? []) };
+  });
+}

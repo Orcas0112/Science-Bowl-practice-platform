@@ -3,6 +3,7 @@ import { AlertTriangle, ChevronLeft, ChevronRight, Search, X } from "lucide-reac
 import {
   useGetBankSummary,
   useListQuestions,
+  useListSkills,
   useGetQuestion,
   getGetQuestionQueryKey,
   type ListQuestionsParams,
@@ -17,7 +18,9 @@ import { cn } from "@/lib/utils";
 
 export default function BankPage() {
   const summary = useGetBankSummary();
-  const [params, setParams] = useState<ListQuestionsParams>({ page: 1 });
+  const skills = useListSkills();
+  // The Scientific skills page opens the bank on one skill.
+  const [params, setParams] = useState<ListQuestionsParams>(() => ({ page: 1, skill: Number(new URLSearchParams(window.location.search).get("skill")) || undefined }));
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<string | null>(null);
 
@@ -55,6 +58,14 @@ export default function BankPage() {
           {subjects.map((s) => (
             <option key={s.name} value={s.name}>
               {s.name} ({s.count})
+            </option>
+          ))}
+        </NativeSelect>
+        <NativeSelect aria-label="Scientific skill" data-testid="select-skill" value={params.skill ?? ""} onChange={(e) => set({ skill: e.target.value ? Number(e.target.value) : undefined })} className="max-w-[240px]">
+          <option value="">Any scientific skill</option>
+          {(skills.data ?? []).filter((s) => s.found).map((s) => (
+            <option key={s.id} value={s.id}>
+              {s.name} ({s.found})
             </option>
           ))}
         </NativeSelect>
@@ -172,6 +183,7 @@ export default function BankPage() {
 function Detail({ id, onClose }: { id: string; onClose: () => void }) {
   const q = useGetQuestion(id, { query: { queryKey: getGetQuestionQueryKey(id), enabled: !!id } });
   const { recordEvent } = usePlayer();
+  const skills = useListSkills();
   const [reveal, setReveal] = useState(false);
   const explored = useRef<Set<string>>(new Set());
   const recordRef = useRef(recordEvent);
@@ -207,6 +219,11 @@ function Detail({ id, onClose }: { id: string; onClose: () => void }) {
           <div className="font-mono text-[11px] text-muted-foreground">
             {q.data.subject} / {q.data.topic} / {q.data.subtopic} · {q.data.format === "mc" ? "Multiple choice" : "Short answer"}
           </div>
+          {!!q.data.skills?.length && skills.data && (
+            <div className="text-xs text-muted-foreground" data-testid="text-question-skills">
+              {q.data.skills.length > 1 ? "Scientific skills" : "Scientific skill"}: {q.data.skills.map((id) => skills.data.find((s) => s.id === id)?.name).filter(Boolean).join("; ")}
+            </div>
+          )}
           {q.data.caution && (
             <div className="flex gap-2 text-xs border-l-2 border-signal pl-2">
               <AlertTriangle className="w-3.5 h-3.5 text-signal shrink-0" /> Flagged during import ({q.data.status}). Check against the printed original.

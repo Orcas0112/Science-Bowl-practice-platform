@@ -1,6 +1,7 @@
 import type { Facts } from "./achievements";
-import { open, subjectProgress, topicProgress, type Attempt } from "./attempts";
+import { ENOUGH, firstChances, open, subjectProgress, topicProgress, type Attempt } from "./attempts";
 import { byId, questions, SUBJECTS } from "./bank";
+import { mainSkill, SKILLS, skillQuestions } from "./skills";
 import { flairView } from "./stats";
 import type { GameEvent, MatchState } from "./types";
 
@@ -46,6 +47,7 @@ export function numbersOf(list: Attempt[]) {
     subjects: subjectProgress(list).map(({ subject, tried, right }) => ({ subject, tried, right })),
     weak: topicProgress(list).filter((t) => t.status === "weak").map((t) => t.topic),
     last,
+    skills: SKILLS.map(({ id }) => { const { tried, status } = firstChances(list.filter((a) => mainSkill(a.question) === id)); return { id, tried, weak: status === "weak" }; }),
   };
 }
 export type Numbers = ReturnType<typeof numbersOf>;
@@ -109,7 +111,14 @@ export function teamSummary(rows: MemberRow[], counted: Map<string, Numbers>, pl
     ...weak.map((t) => ({ ...t, reason: "weak" as const })),
     ...[...new Set([...firstOfSubject, ...quiet])].filter((t) => !isWeak.has(t.topic)).map((t) => ({ ...t, players: 0, reason: "quiet" as const })),
   ].slice(0, 3);
+  // Only skills with enough questions to judge anybody by. Like the topics: at least two players, and never who.
+  const skills = SKILLS.filter((s) => skillQuestions.get(s.id)!.length >= ENOUGH).map(({ id, name }) => {
+    const of = (m: (typeof members)[number]) => m.numbers.skills.find((x) => x.id === id);
+    const players = members.filter((m) => of(m)?.weak).length;
+    return { skill: id, name, players: players >= 2 ? players : 0, tried: members.some((m) => of(m)?.tried) };
+  });
   return {
+    skills: together ? skills : [],
     days: QUIET_DAYS, next, weak, quiet, noBuzz: together ? noBuzz : [], subjects: SUBJECTS,
     members: members.map((m) => ({
       id: m.id, nickname: m.nickname, you: m.you,

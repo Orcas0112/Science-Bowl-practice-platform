@@ -1,5 +1,5 @@
 import { ACHIEVEMENTS, derive, localDay, type Context } from "./achievements";
-import { answered, attempts, firstChances, recovered, repeated, RESULTS, subjectProgress, toReview, topicProgress } from "./attempts";
+import { answered, attempts, firstChances, recovered, repeated, RESULTS, skillProgress, subjectProgress, toReview, topicProgress } from "./attempts";
 import { artFor } from "./art";
 import { tally, unopposed } from "./engine";
 import { cardOf, plateOf } from "./elements";
@@ -59,7 +59,7 @@ export function stats(all: MatchState[], online = new Set<string>()) {
     missedCount: toReview(list).length,
     noBuzz: list.filter(RESULTS.nobuzz).length,
     firstTry: { name: "First try", attempts: firsts.tried, correct: firsts.right },
-    firstChances: firsts, subjects: subjectProgress(list),
+    firstChances: firsts, subjects: subjectProgress(list), skills: skillProgress(all, list),
     recovered: recovered(list).length,
     topics: topicProgress(list), byTopic: grouped(events, (e) => e.topic),
     tossup: accuracy("Toss-ups", events.filter((e) => e.kind === "tossup")),

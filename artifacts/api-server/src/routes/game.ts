@@ -16,6 +16,7 @@ import { artFor } from "../game/art";
 import { cardOf, ownsFrame } from "../game/elements";
 import { DAILY_POINTS, dailyResults, dailyScore, streaks } from "../game/daily";
 import { ownsReward } from "../game/rewards";
+import { hasSkill, SKILL_SHELF, skillPlan } from "../game/skills";
 import { speechify } from "../speech/normalize";
 import { prefetchParts, Rank, synth, synthPart, type Clip } from "../speech/tts";
 import { DEFAULT_VOICE, PHRASES, VOICES, voiceId } from "../speech/voices";
@@ -114,12 +115,17 @@ router.get("/bank/summary", (_req, res) => {
   });
 });
 
+/** Every scientific skill, how many questions it has, and its study cards, which can be read without missing a question first. */
+router.get("/skills", (_req, res) => {
+  res.json(SKILL_SHELF);
+});
+
 router.get("/questions", (req, res) => {
   const f = req.query as Record<string, string | undefined>;
   const search = f.search?.toLowerCase();
   const found = questions.filter((q) =>
     (!f.subject || q.subject === f.subject) && (!f.subtopic || q.subtopic === f.subtopic) && (!f.set || q.set === Number(f.set)) &&
-    (!f.round || q.round === Number(f.round)) && (!f.kind || q.kind === f.kind) && (!f.format || q.format === f.format) &&
+    (!f.round || q.round === Number(f.round)) && (!f.kind || q.kind === f.kind) && (!f.format || q.format === f.format) && (!f.skill || hasSkill(q, Number(f.skill))) &&
     (!search || q.id.toLowerCase().includes(search) || q.speech.toLowerCase().includes(search) ||
       q.answer.toLowerCase().includes(search) || !!q.validatedAnswer?.toLowerCase().includes(search)));
   const page = Math.max(1, Math.floor(Number(f.page)) || 1), pageSize = 40;
@@ -329,7 +335,7 @@ router.post("/matches/preview", async (req, res) => {
   const { pool } = candidates(config, past);
   const names = config.subjects?.length ? [...new Set(config.subjects.filter((s) => s.percent > 0).map((s) => s.name))] : SUBJECTS;
   res.json({
-    available: pool.length, heard: pool.filter((q) => past.seen.has(q.id)).length, selected: Math.min(pool.length, wanted), similar: similarPlan(config, past, wanted),
+    available: pool.length, heard: pool.filter((q) => past.seen.has(q.id)).length, selected: Math.min(pool.length, wanted), similar: similarPlan(config, past, wanted), skills: skillPlan(config, pool, wanted),
     subjects: names.map((name) => ({ name, count: pool.filter((q) => (config.subjects?.length ? inSubject(q, name) : q.subject === name)).length })).filter((s) => s.count),
   });
 });
