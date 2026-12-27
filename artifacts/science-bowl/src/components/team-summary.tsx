@@ -1,23 +1,25 @@
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
-import { getGetTeamSummaryQueryKey, useCreateRoom, useGetTeamSummary, type TeammateNumbers, type TeamSubjectCount, type TeamSuggestion, type TeamSummary } from "@workspace/api-client-react";
+import { getGetTeamSummaryQueryKey, useCreateRoom, useGetTeamSummary, isRefusal, type TeammateNumbers, type TeamSubjectCount, type TeamSuggestion, type TeamSummary } from "@workspace/api-client-react";
 import { Btn, Empty, ErrorRow, Panel } from "@/components/kit";
 import { MoreQuestions } from "@/components/question-review";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePlayer } from "@/lib/player";
+import { ago, lastPracticed } from "@/lib/ago";
 import { unlockAudio } from "@/lib/speech";
 import { useToast } from "@/hooks/use-toast";
 import { apiErrorMessage } from "@/pages/multiplayer";
 
 const count = (s: TeamSubjectCount) => (s.tried ? `${s.right} of ${s.tried}` : "None yet");
 
-function Next({ t, size, days }: { t: TeamSuggestion; size: number; days: number }) {
+function Next({ t, size }: { t: TeamSuggestion; size: number }) {
   const { playerId } = usePlayer();
   const [, navigate] = useLocation();
   const { toast } = useToast();
   const create = useCreateRoom();
   const open = () => {
     unlockAudio();
-    create.mutate({ data: { playerId, subject: t.subject } }, {
+    create.mutate({ data: { playerId, subject: t.subject, topic: t.topic } }, {
       onSuccess: (room) => navigate(`/multiplayer/${room.code}`),
       onError: (e) => toast({ title: "Could not create room", description: apiErrorMessage(e), variant: "destructive" }),
     });
@@ -26,11 +28,11 @@ function Next({ t, size, days }: { t: TeamSuggestion; size: number; days: number
     <li className="px-4 py-4 border-b last:border-b-0 grid gap-3" data-testid={`next-${t.topic}`}>
       <div>
         <h3 className="font-display text-xl font-semibold">{t.topic}</h3>
-        <p className="text-sm">{t.reason === "weak" ? `Weak for ${t.players} of ${size} players.` : `Nobody has practiced this in the last ${days} days.`} <span className="text-muted-foreground">{t.subject}</span></p>
+        <p className="text-sm">{t.reason === "weak" ? `Weak for ${t.players} of ${size} players.` : `${lastPracticed(t.lastDays ?? null)}.`} <span className="text-muted-foreground">{t.subject}</span></p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <MoreQuestions topics={[t.topic]} name={t.topic} label="Practice this topic" testid={`button-practice-${t.topic}`}>
-          <Btn variant="line" disabled={create.isPending} onClick={open} data-testid={`button-room-${t.topic}`}>Open a room: {t.subject}</Btn>
+          <Btn variant="line" disabled={create.isPending} onClick={open} data-testid={`button-room-${t.topic}`}>Open a room on this topic</Btn>
         </MoreQuestions>
       </div>
     </li>
@@ -79,7 +81,9 @@ function WhoPracticed({ s }: { s: TeamSummary }) {
 
 function Shared({ s }: { s: TeamSummary }) {
   const size = s.members.length;
-  const quiet = s.subjects.map((subject) => ({ subject, topics: s.quiet.filter((t) => t.subject === subject).map((t) => t.topic) })).filter((g) => g.topics.length);
+  // Longest ago first. Topics nobody has met are a list of their own.
+  const before = s.quiet.filter((t) => t.lastDays !== null).sort((x, y) => y.lastDays! - x.lastDays!);
+  const never = s.subjects.map((subject) => ({ subject, topics: s.quiet.filter((t) => t.subject === subject && t.lastDays === null).map((t) => t.topic) })).filter((g) => g.topics.length);
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 gap-6 items-start">
       <Panel title="Shared weak topics">
@@ -98,18 +102,44 @@ function Shared({ s }: { s: TeamSummary }) {
         </p>
       </Panel>
       <Panel title={`Not practiced in ${s.days} days`}>
-        {quiet.length ? (
-          <ul>
-            {quiet.map((g) => (
-              <li key={g.subject} className="px-4 py-2.5 border-b last:border-b-0 text-sm" data-testid={`quiet-${g.subject}`}>
-                <h3 className="font-medium">{g.subject}</h3>
-                <p className="text-muted-foreground">{g.topics.join(", ")}</p>
+        {before.length > 0 && (
+          <ul data-testid="list-long-ago">
+            {before.map((t) => (
+              <li key={t.topic} className="px-4 py-2.5 border-b last:border-b-0 text-sm" data-testid={`quiet-${t.topic}`}>
+                <span className="font-medium">{t.topic}</span> <span className="block text-muted-foreground">{lastPracticed(t.lastDays)}</span>
               </li>
             ))}
           </ul>
-        ) : <Empty title="Your team has practiced every topic lately." />}
+        )}
+        {never.length > 0 && (
+          <div className={before.length ? "border-t" : ""} data-testid="list-never">
+            <h3 className="px-4 pt-3 font-medium">Not practiced yet</h3>
+            <dl className="px-4 pt-1 pb-3 grid gap-2 text-sm">
+              {never.map((g) => <div key={g.subject}><dt>{g.subject}</dt><dd className="text-muted-foreground">{g.topics.join(", ")}</dd></div>)}
+            </dl>
+          </div>
+        )}
+        {!s.quiet.length && <Empty title="Your team has practiced every topic lately." />}
       </Panel>
     </div>
+  );
+}
+
+/** Counted for the team as a whole, so it names nobody. */
+function NoBuzz({ s }: { s: TeamSummary }) {
+  return (
+    <Panel title="No buzz in rooms">
+      {s.noBuzz.length ? (
+        <ul>
+          {s.noBuzz.map((t) => (
+            <li key={t.topic} className="px-4 py-2.5 border-b text-sm" data-testid={`nobuzz-${t.topic}`}>
+              <span className="font-medium">{t.topic}:</span> no buzz on {t.noBuzz} of {t.tossups} {t.tossups === 1 ? "toss-up" : "toss-ups"} <span className="block text-xs text-muted-foreground">{t.subject}</span>
+            </li>
+          ))}
+        </ul>
+      ) : <Empty title="None so far.">A topic shows here when time runs out in a room and nobody on your side buzzed.</Empty>}
+      <p className="px-4 py-3 text-xs text-muted-foreground">Only toss-ups from rooms where at least 2 of you played. Each question counts once, the first time. Toss-ups the other side took are left out.</p>
+    </Panel>
   );
 }
 
@@ -119,26 +149,46 @@ export const InviteFirst = () => (
   </Panel>
 );
 
+/** `failed`: the last try did not work, so these are the numbers from before. */
+function Updated({ at, failed }: { at: number; failed: boolean }) {
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 5000);
+    return () => clearInterval(t);
+  }, []);
+  return <span className="text-xs text-muted-foreground text-right" data-testid="text-updated">{failed && "Could not refresh. "}Updated {ago(Math.max(now, at) - at)}</span>;
+}
+
 /** What the team should practice next, and the numbers behind it. `members` changes with who is in the team, so the numbers do too. */
-export function TeamNumbers({ members }: { members: string }) {
+export function TeamNumbers({ members, onGone }: { members: string; onGone: () => void }) {
   const { playerId } = usePlayer();
-  const q = useGetTeamSummary(playerId, { query: { queryKey: [...getGetTeamSummaryQueryKey(playerId), members], refetchOnMount: "always", staleTime: 30_000 } });
+  const q = useGetTeamSummary(playerId, { query: { queryKey: [...getGetTeamSummaryQueryKey(playerId), members], refetchOnMount: "always", staleTime: 25_000,
+    // Only while the page can be seen, and at once when the player comes back to it.
+    refetchInterval: 30_000, refetchOnWindowFocus: true,
+    retry: (n, e) => (e as { status?: number }).status !== 404 && !isRefusal(e) && n < 3,
+  } });
+  // The player was removed, or left in another tab.
+  const gone = (q.error as { status?: number } | null)?.status === 404;
+  const tell = useRef(onGone);
+  tell.current = onGone;
+  useEffect(() => { if (gone) tell.current(); }, [gone, q.errorUpdatedAt]);
   const s = q.data;
-  if (q.isLoading) return <Skeleton className="h-64" />;
-  if (!s) return <Panel title="Practice together next"><ErrorRow onRetry={() => void q.refetch()} what="your team's practice" /></Panel>;
+  if (q.isLoading || gone) return <Skeleton className="h-64" />;
+  if (!s) return <Panel title="Practice together next"><ErrorRow onRetry={() => void q.refetch()} what="your team's practice" error={q.error} /></Panel>;
   if (s.members.length < 2) return <InviteFirst />;
   return (
     <>
-      <Panel title="Practice together next">
+      <Panel title="Practice together next" action={<Updated at={q.dataUpdatedAt} failed={q.isError} />}>
         {s.next.length ? (
           <>
-            <ul>{s.next.map((t) => <Next key={t.topic} t={t} size={s.members.length} days={s.days} />)}</ul>
-            <p className="px-4 py-3 border-t text-xs text-muted-foreground">A room covers the whole subject, not only the topic. Send your teammates the room code to play together.</p>
+            <ul>{s.next.map((t) => <Next key={t.topic} t={t} size={s.members.length} />)}</ul>
+            <p className="px-4 py-3 border-t text-xs text-muted-foreground">Send your teammates the room code to play together. In the room, the host can change to the whole subject.</p>
           </>
         ) : <Empty title="Nothing stands out.">Your team has no shared weak topics and has practiced every topic lately.</Empty>}
       </Panel>
-      <WhoPracticed s={s} />
+      <NoBuzz s={s} />
       <Shared s={s} />
+      <WhoPracticed s={s} />
     </>
   );
 }

@@ -1021,7 +1021,11 @@ export const createRoomBodySettingsAnswerSecondsMax = 30;
 export const createRoomBodySettingsSpeedMin = 0.7;
 export const createRoomBodySettingsSpeedMax = 1.4;
 
+export const createRoomBodySettingsTopicMax = 80;
+
 export const createRoomBodySubjectMax = 60;
+
+export const createRoomBodyTopicMax = 80;
 
 
 
@@ -1039,9 +1043,11 @@ export const CreateRoomBody = zod.object({
   "teamAName": zod.string(),
   "teamBName": zod.string(),
   "voice": zod.string(),
-  "speed": zod.number().min(createRoomBodySettingsSpeedMin).max(createRoomBodySettingsSpeedMax)
+  "speed": zod.number().min(createRoomBodySettingsSpeedMin).max(createRoomBodySettingsSpeedMax),
+  "topic": zod.string().max(createRoomBodySettingsTopicMax).optional().describe('Limits the match to one topic of its one subject. Missing: the whole subject, as in every older room')
 }).optional(),
-  "subject": zod.string().max(createRoomBodySubjectMax).optional().describe('Opens the room on this subject, with the usual settings')
+  "subject": zod.string().max(createRoomBodySubjectMax).optional().describe('Opens the room on this subject, with the usual settings'),
+  "topic": zod.string().max(createRoomBodyTopicMax).optional().describe('With a subject: opens the room on this topic of it')
 })
 
 export const createRoomResponseSettingsQuestionCountMin = 1;
@@ -1052,6 +1058,8 @@ export const createRoomResponseSettingsAnswerSecondsMax = 30;
 
 export const createRoomResponseSettingsSpeedMin = 0.7;
 export const createRoomResponseSettingsSpeedMax = 1.4;
+
+export const createRoomResponseSettingsTopicMax = 80;
 
 export const createRoomResponseMatchOneConfigQuestionCountMin = 1;
 export const createRoomResponseMatchOneConfigQuestionCountMax = 100;
@@ -1076,7 +1084,8 @@ export const CreateRoomResponse = zod.object({
   "teamAName": zod.string(),
   "teamBName": zod.string(),
   "voice": zod.string(),
-  "speed": zod.number().min(createRoomResponseSettingsSpeedMin).max(createRoomResponseSettingsSpeedMax)
+  "speed": zod.number().min(createRoomResponseSettingsSpeedMin).max(createRoomResponseSettingsSpeedMax),
+  "topic": zod.string().max(createRoomResponseSettingsTopicMax).optional().describe('Limits the match to one topic of its one subject. Missing: the whole subject, as in every older room')
 }),
   "you": zod.object({
   "memberId": zod.string(),
@@ -1252,7 +1261,8 @@ export const CreateRoomResponse = zod.object({
   "text": zod.string(),
   "answer": zod.string()
 }),zod.null()]),
-  "startBlocker": zod.string().nullable()
+  "startBlocker": zod.string().nullable(),
+  "topicTossups": zod.int().nullable().describe('How many toss-ups there are on the room\'s topic, or null without one')
 })
 
 
@@ -1275,6 +1285,8 @@ export const joinRoomResponseSettingsAnswerSecondsMax = 30;
 
 export const joinRoomResponseSettingsSpeedMin = 0.7;
 export const joinRoomResponseSettingsSpeedMax = 1.4;
+
+export const joinRoomResponseSettingsTopicMax = 80;
 
 export const joinRoomResponseMatchOneConfigQuestionCountMin = 1;
 export const joinRoomResponseMatchOneConfigQuestionCountMax = 100;
@@ -1299,7 +1311,8 @@ export const JoinRoomResponse = zod.object({
   "teamAName": zod.string(),
   "teamBName": zod.string(),
   "voice": zod.string(),
-  "speed": zod.number().min(joinRoomResponseSettingsSpeedMin).max(joinRoomResponseSettingsSpeedMax)
+  "speed": zod.number().min(joinRoomResponseSettingsSpeedMin).max(joinRoomResponseSettingsSpeedMax),
+  "topic": zod.string().max(joinRoomResponseSettingsTopicMax).optional().describe('Limits the match to one topic of its one subject. Missing: the whole subject, as in every older room')
 }),
   "you": zod.object({
   "memberId": zod.string(),
@@ -1475,7 +1488,8 @@ export const JoinRoomResponse = zod.object({
   "text": zod.string(),
   "answer": zod.string()
 }),zod.null()]),
-  "startBlocker": zod.string().nullable()
+  "startBlocker": zod.string().nullable(),
+  "topicTossups": zod.int().nullable().describe('How many toss-ups there are on the room\'s topic, or null without one')
 })
 
 
@@ -1494,6 +1508,8 @@ export const roomActionBodySettingsAnswerSecondsMax = 30;
 
 export const roomActionBodySettingsSpeedMin = 0.7;
 export const roomActionBodySettingsSpeedMax = 1.4;
+
+export const roomActionBodySettingsTopicMax = 80;
 
 
 
@@ -1517,7 +1533,8 @@ export const RoomActionBody = zod.object({
   "teamAName": zod.string(),
   "teamBName": zod.string(),
   "voice": zod.string(),
-  "speed": zod.number().min(roomActionBodySettingsSpeedMin).max(roomActionBodySettingsSpeedMax)
+  "speed": zod.number().min(roomActionBodySettingsSpeedMin).max(roomActionBodySettingsSpeedMax),
+  "topic": zod.string().max(roomActionBodySettingsTopicMax).optional().describe('Limits the match to one topic of its one subject. Missing: the whole subject, as in every older room')
 }).optional(),
   "team": zod.enum(['A', 'B']).optional(),
   "points": zod.int().optional()
@@ -1531,6 +1548,8 @@ export const roomActionResponseSettingsAnswerSecondsMax = 30;
 
 export const roomActionResponseSettingsSpeedMin = 0.7;
 export const roomActionResponseSettingsSpeedMax = 1.4;
+
+export const roomActionResponseSettingsTopicMax = 80;
 
 export const roomActionResponseMatchOneConfigQuestionCountMin = 1;
 export const roomActionResponseMatchOneConfigQuestionCountMax = 100;
@@ -1555,7 +1574,8 @@ export const RoomActionResponse = zod.object({
   "teamAName": zod.string(),
   "teamBName": zod.string(),
   "voice": zod.string(),
-  "speed": zod.number().min(roomActionResponseSettingsSpeedMin).max(roomActionResponseSettingsSpeedMax)
+  "speed": zod.number().min(roomActionResponseSettingsSpeedMin).max(roomActionResponseSettingsSpeedMax),
+  "topic": zod.string().max(roomActionResponseSettingsTopicMax).optional().describe('Limits the match to one topic of its one subject. Missing: the whole subject, as in every older room')
 }),
   "you": zod.object({
   "memberId": zod.string(),
@@ -1731,7 +1751,8 @@ export const RoomActionResponse = zod.object({
   "text": zod.string(),
   "answer": zod.string()
 }),zod.null()]),
-  "startBlocker": zod.string().nullable()
+  "startBlocker": zod.string().nullable(),
+  "topicTossups": zod.int().nullable().describe('How many toss-ups there are on the room\'s topic, or null without one')
 })
 
 
@@ -1754,6 +1775,8 @@ export const syncRoomResponseSettingsAnswerSecondsMax = 30;
 
 export const syncRoomResponseSettingsSpeedMin = 0.7;
 export const syncRoomResponseSettingsSpeedMax = 1.4;
+
+export const syncRoomResponseSettingsTopicMax = 80;
 
 export const syncRoomResponseMatchOneConfigQuestionCountMin = 1;
 export const syncRoomResponseMatchOneConfigQuestionCountMax = 100;
@@ -1778,7 +1801,8 @@ export const SyncRoomResponse = zod.object({
   "teamAName": zod.string(),
   "teamBName": zod.string(),
   "voice": zod.string(),
-  "speed": zod.number().min(syncRoomResponseSettingsSpeedMin).max(syncRoomResponseSettingsSpeedMax)
+  "speed": zod.number().min(syncRoomResponseSettingsSpeedMin).max(syncRoomResponseSettingsSpeedMax),
+  "topic": zod.string().max(syncRoomResponseSettingsTopicMax).optional().describe('Limits the match to one topic of its one subject. Missing: the whole subject, as in every older room')
 }),
   "you": zod.object({
   "memberId": zod.string(),
@@ -1954,7 +1978,8 @@ export const SyncRoomResponse = zod.object({
   "text": zod.string(),
   "answer": zod.string()
 }),zod.null()]),
-  "startBlocker": zod.string().nullable()
+  "startBlocker": zod.string().nullable(),
+  "topicTossups": zod.int().nullable().describe('How many toss-ups there are on the room\'s topic, or null without one')
 })
 
 
@@ -2415,7 +2440,8 @@ export const GetTeamSummaryResponse = zod.object({
   "subject": zod.string(),
   "topic": zod.string(),
   "players": zod.int(),
-  "reason": zod.enum(['weak', 'quiet'])
+  "reason": zod.enum(['weak', 'quiet']),
+  "lastDays": zod.int().nullish().describe('Only for a quiet topic: whole days since anybody in the team met it, or null when nobody has')
 })),
   "weak": zod.array(zod.object({
   "subject": zod.string(),
@@ -2424,7 +2450,8 @@ export const GetTeamSummaryResponse = zod.object({
 })),
   "quiet": zod.array(zod.object({
   "subject": zod.string(),
-  "topic": zod.string()
+  "topic": zod.string(),
+  "lastDays": zod.int().nullable().describe('Whole days since anybody in the team met it, or null when nobody has')
 })),
   "subjects": zod.array(zod.string()),
   "members": zod.array(zod.object({
@@ -2436,6 +2463,12 @@ export const GetTeamSummaryResponse = zod.object({
   "tried": zod.int().describe('Different questions they had a first chance at'),
   "right": zod.int()
 }))
+})),
+  "noBuzz": zod.array(zod.object({
+  "subject": zod.string(),
+  "topic": zod.string(),
+  "tossups": zod.int().describe('Different toss-ups the team had a chance at in rooms'),
+  "noBuzz": zod.int().describe('Of those, the ones on which time ran out before anybody on the team\'s side buzzed')
 }))
 })
 

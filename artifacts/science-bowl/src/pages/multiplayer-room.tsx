@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { Link, useLocation, useParams } from "wouter";
 import { ArrowLeft, Copy, Crown, Mic, Share2, Volume2, VolumeX, WifiOff } from "lucide-react";
 import {
+  isRefusal,
   useGetBankSummary,
   useJoinRoom,
   useListVoices,
@@ -118,8 +119,15 @@ export default function MultiplayerRoomPage() {
 
   useEffect(() => {
     if (!streamDown) return;
+    let pausedUntil = 0;
     const t = window.setInterval(() => {
-      syncRef.current({ code, data: { playerId } }).then(apply).catch((e: { status?: number }) => {
+      if (Date.now() < pausedUntil) return;
+      syncRef.current({ code, data: { playerId } }).then(apply).catch((e: { status?: number; headers?: Headers }) => {
+        // Our server asked for a pause: say so, and wait as long as it said.
+        if (isRefusal(e)) {
+          pausedUntil = Date.now() + 1000 * (Number(e.headers?.get("retry-after")) || 30);
+          return void toast({ title: "Not connected", description: apiErrorMessage(e) });
+        }
         if (e.status !== 403) return;
         // Left in another tab. Joining again is up to the player.
         setRoom(null);
@@ -128,7 +136,7 @@ export default function MultiplayerRoomPage() {
       });
     }, 2000);
     return () => clearInterval(t);
-  }, [streamDown, code, playerId, apply]);
+  }, [streamDown, code, playerId, apply, toast]);
 
   useEffect(() => () => stopSpeech(), []);
 
@@ -383,6 +391,13 @@ function Members({ room, act }: { room: Room; act: Act }) {
   );
 }
 
+/** Whether the topic has enough toss-ups for this match. */
+function topicNote(n: number, s: RoomSettings) {
+  const all = `It has ${n} ${n === 1 ? "toss-up" : "toss-ups"}`;
+  if (s.format !== "friendly") return n < 60 ? `${all}, so the match can end before the clock does.` : `${all}.`;
+  return n < s.questionCount ? `${all}, fewer than the ${s.questionCount} you asked for, so the match ends after ${n}.` : `${all}.`;
+}
+
 function SettingsPanel({ room, act }: { room: Room; act: Act }) {
   const s = room.settings;
   const host = room.you.isHost;
@@ -399,6 +414,7 @@ function SettingsPanel({ room, act }: { room: Room; act: Act }) {
     const rows: [string, string][] = [
       ["Format", s.format + (s.format === "friendly" ? ` · ${s.questionCount} toss-ups` : "")],
       ["Subjects", s.subjects.length ? s.subjects.join(", ") : "All six"],
+      ...(s.topic ? [["Topic", s.topic] as [string, string]] : []),
       ["Answers", `${s.answerMethod} · ${s.answerSeconds}s`],
       ["Computer players", s.fillBots ? `fill empty seats · ${s.difficulty}` : "off"],
       ["Moderator", s.moderator === "human" ? "Host moderates" : "Automatic"],
@@ -452,6 +468,17 @@ function SettingsPanel({ room, act }: { room: Room; act: Act }) {
             </Field>
           )}
         </div>
+        {s.topic && (
+          <div className="border p-4 grid gap-3 justify-items-start" data-testid="panel-room-topic">
+            <div>
+              <h3 className="font-medium">Topic: {s.topic}</h3>
+              <p className="text-sm text-muted-foreground">
+                {topicNote(room.topicTossups ?? 0, s)} Bonuses stay on the topic too, so some toss-ups have none.
+              </p>
+            </div>
+            <Btn variant="line" onClick={() => update({ topic: undefined })} data-testid="button-widen-room">Use all of {s.subjects[0]}</Btn>
+          </div>
+        )}
         <Field label={`Subjects · ${s.subjects.length ? s.subjects.length + " selected" : "all six"}`}>
           <div className="flex flex-wrap gap-1.5">
             {subjects.map((n) => (

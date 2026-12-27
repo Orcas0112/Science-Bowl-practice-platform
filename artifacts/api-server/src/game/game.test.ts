@@ -25,7 +25,7 @@ import { CARDS, frameView, ownsFrame, PLATES, rowComplete } from "./elements";
 import { counter, LIMITS, limitsFor, network } from "../lib/limits";
 import { whoAsks } from "../lib/owner";
 import { joinCode } from "../lib/codes";
-import { leaderOf, numbersOf, QUIET_DAYS, teamSummary, teamView, type MemberRow } from "./team";
+import { leaderOf, numbersOf, QUIET_DAYS, teamNoBuzz, teamSummary, teamView, type MemberRow, type SharedMatch } from "./team";
 import { GUESSES, hashCode, nameKey, newCode, readCode, current, newDay, waitFor, waitText, wrongGuess } from "./recovery";
 import { ACHIEVEMENTS, newlyUnlocked, type MatchRecord } from "./achievements";
 import type { GameEvent, MatchConfig, MatchState, Question } from "./types";
@@ -1137,7 +1137,7 @@ test("a team summary counts like My Progress and finds what two or more players 
   const two = summaryOf([mate("a", weak), mate("b", weak), mate("c", good), mate("d", few), mate("e", [])], now);
   assert.deepEqual(two.weak, [{ subject: "Physics", topic: "Mechanics", players: 2 }], "four questions are too few to judge");
   assert.deepEqual(two.members.map((m) => [m.id, m.you]), [["a", true], ["b", false], ["c", false], ["d", false], ["e", false]]);
-  assert.deepEqual(two.next[0], { subject: "Physics", topic: "Mechanics", players: 2, reason: "weak" });
+  assert.deepEqual(two.next[0], { subject: "Physics", topic: "Mechanics", players: 2, reason: "weak" }, "how lately a weak topic was practiced is not told");
   const own = stats(weak).subjects[0]!;
   assert.deepEqual(two.members[0]!.subjects.find((s) => s.subject === "Physics"), { subject: "Physics", tried: own.tried, right: own.right });
   assert.deepEqual([own.tried, own.right], [5, 2]);
@@ -1151,6 +1151,12 @@ test("a topic is quiet when nobody in the team met it for 14 days", () => {
   const quiet = (now: number) => summaryOf([mate("a", []), mate("b", [s])], now);
   assert.equal(quiet(at + QUIET_DAYS * day).quiet.some((t) => t.topic === "Mechanics"), false);
   assert.equal(quiet(at + QUIET_DAYS * day + 1).quiet.some((t) => t.topic === "Mechanics"), true);
+  const days = (now: number) => quiet(now).quiet.find((t) => t.topic === "Mechanics")!.lastDays;
+  assert.deepEqual([days(at + 14 * day + 1), days(at + 18 * day), days(at + 19 * day - 1), days(at + 19 * day)], [14, 18, 18, 19]);
+  const newer = structuredClone(s);
+  for (const e of newer.events) e.at = new Date(at + 3 * day).toISOString();
+  assert.equal(summaryOf([mate("a", [newer]), mate("b", [s])], at + 20 * day).quiet.find((t) => t.topic === "Mechanics")!.lastDays, 17, "the latest of any member");
+  assert.ok(quiet(at + 18 * day).quiet.filter((t) => t.topic !== "Mechanics").every((t) => t.lastDays === null), "not practiced yet");
   const r = quiet(at);
   assert.equal(r.quiet.length, new Set(questions.map((q) => q.topic)).size - 1);
   assert.equal(new Set(r.next.map((t) => t.subject)).size, 3, "three suggestions from three subjects");
@@ -1159,11 +1165,11 @@ test("a topic is quiet when nobody in the team met it for 14 days", () => {
 test("a team summary names no question, answer, reason, player id or weak player, and nothing for a team of one", () => {
   const weak = onTopic("Mechanics", 5).map((q) => solo(q, "wrong"));
   const r = summaryOf([mate("a", weak), mate("b", weak)], Date.now());
-  assert.deepEqual(Object.keys(r).sort(), ["days", "members", "next", "quiet", "subjects", "weak"]);
+  assert.deepEqual(Object.keys(r).sort(), ["days", "members", "next", "noBuzz", "quiet", "subjects", "weak"]);
   assert.deepEqual(Object.keys(r.members[1]!).sort(), ["id", "nickname", "subjects", "you"]);
   assert.deepEqual(Object.keys(r.members[1]!.subjects[0]!).sort(), ["right", "subject", "tried"]);
   assert.deepEqual(Object.keys(r.weak[0]!).sort(), ["players", "subject", "topic"]);
-  for (const n of r.next) assert.deepEqual(Object.keys(n).sort(), ["players", "reason", "subject", "topic"]);
+  for (const n of r.next) assert.deepEqual(Object.keys(n).sort(), [...(n.reason === "quiet" ? ["lastDays"] : []), "players", "reason", "subject", "topic"]);
   assert.deepEqual(r.next.map((n) => n.reason), ["weak", "quiet", "quiet"]);
   assert.doesNotMatch(JSON.stringify(r), /secret/);
   const alone = summaryOf([mate("a", weak)], Date.now());
@@ -1187,6 +1193,91 @@ test("a room can open on one subject with the usual settings", () => {
   assert.deepEqual([r.settings.subjects, r.settings.questionCount, r.settings.teamAName], [["Physics"], 10, "Team A"]);
   assert.throws(() => openingSettings(undefined, "Nonsense"));
   assert.equal(openingSettings(), undefined);
+});
+
+test("a room can open on one topic, stays on it, and can be widened", async () => {
+  const r = createRoom("ABCDEF", person("host"), openingSettings(undefined, "Physics", "Mechanics"), "m-host");
+  assert.deepEqual([r.settings.subjects, r.settings.topic], [["Physics"], "Mechanics"]);
+  assert.equal(roomView(r, null, "host", 0).topicTossups, questions.filter((q) => q.kind === "tossup" && !q.skipScoring && q.topic === "Mechanics").length);
+  joinRoom(r, person("guest"), "m-guest");
+  const ready = { playerId: "guest", type: "ready", ready: true };
+  const wide = structuredClone(r);
+  await applyAction(r, null, ready, 0, io);
+  const m = (await applyAction(r, null, { playerId: "host", type: "start" }, 0, io))!;
+  assert.equal(m.queue.length, 10);
+  assert.ok(m.queue.flat().every((id) => !id || byId.get(id)!.topic === "Mechanics"), "toss-ups and bonuses");
+  await assert.rejects(applyAction(wide, null, { playerId: "guest", type: "settings", settings: { ...wide.settings, topic: undefined } }, 0, io), RuleError);
+  await applyAction(wide, null, { playerId: "host", type: "settings", settings: { ...wide.settings, topic: undefined } }, 0, io);
+  assert.deepEqual([wide.settings.subjects, "topic" in wide.settings, roomView(wide, null, "host", 0).topicTossups], [["Physics"], false, null]);
+  await applyAction(wide, null, ready, 0, io);
+  const all = (await applyAction(wide, null, { playerId: "host", type: "start" }, 0, { ...io, id: () => "m2" }))!;
+  assert.ok(new Set(all.queue.map(([id]) => byId.get(id!)!.topic)).size > 1);
+});
+test("a topic goes when the host picks other subjects, and a wrong one opens no room", async () => {
+  const r = createRoom("ABCDEF", person("host"), openingSettings(undefined, "Physics", "Mechanics"), "m-host");
+  for (const subjects of [["Physics", "Chemistry"], ["Chemistry"], []]) {
+    const x = structuredClone(r);
+    await applyAction(x, null, { playerId: "host", type: "settings", settings: { ...x.settings, subjects } }, 0, io);
+    assert.equal(x.settings.topic, undefined);
+  }
+  assert.throws(() => openingSettings(undefined, "Chemistry", "Mechanics"), RuleError);
+  assert.throws(() => openingSettings(undefined, undefined, "Mechanics"), RuleError);
+});
+test("a room saved before topics still starts on its subjects", async () => {
+  const r = createRoom("ABCDEF", person("host"), { subjects: ["Physics"] }, "m-host");
+  const old = JSON.parse(JSON.stringify(r)) as RoomState;
+  assert.equal("topic" in old.settings, false);
+  assert.equal(roomView(old, null, "host", 0).topicTossups, null);
+  joinRoom(old, person("guest"), "m-guest");
+  await applyAction(old, null, { playerId: "guest", type: "ready", ready: true }, 0, io);
+  const m = (await applyAction(old, null, { playerId: "host", type: "start" }, 0, io))!;
+  assert.equal(m.config.topics, undefined);
+  assert.equal(m.queue.length, 10);
+});
+
+/** A finished room match. Each toss-up is a list of who buzzed, "time" when it ran out. */
+const roomMatch = (participants: Record<string, string>, plays: [Question, string[]][], bots: string[] = []): SharedMatch => ({
+  participants,
+  state: {
+    phase: "finished", index: plays.length, current: "tossup",
+    seats: [...Object.values(participants).map((code) => ({ code, type: "human" as const })), ...bots.map((code) => ({ code, type: "computer" as const }))].map((x) => ({ ...x, team: x.code[0] as "A" | "B", name: "x" })),
+    events: plays.flatMap(([q, list], tossIndex) => list.map((who) => ({ kind: "tossup", qid: q.id, tossIndex, seat: who === "time" ? null : who, team: who === "time" ? null : who[0] }) as unknown as GameEvent)),
+  },
+});
+const mech = (n: number) => onTopic("Mechanics", n);
+const counts = (matches: SharedMatch[], ids = ["ann", "ben", "cy"]) => teamNoBuzz(matches, ids).map((t) => [t.topic, t.noBuzz, t.tossups]);
+test("a toss-up nobody on the side buzzed on counts once for the team", () => {
+  const [a, b, c, d, e, f] = mech(6) as [Question, Question, Question, Question, Question, Question];
+  const both = { ann: "A-C", ben: "A-1", rival: "B-C" };
+  const m = roomMatch(both, [[a, ["time"]], [b, ["time"]], [c, ["B-C", "time"]], [d, ["A-1"]], [e, ["A-C", "time"]], [f, ["B-C"]]]);
+  assert.deepEqual(teamNoBuzz([m], ["ann", "ben"]), [{ subject: "Physics", topic: "Mechanics", tossups: 5, noBuzz: 3 }], "the one the other side took is left out");
+  assert.deepEqual(counts([m, m]), [["Mechanics", 3, 5]], "the same question again changes nothing");
+  assert.deepEqual(counts([roomMatch(both, [[a, ["A-C"]]]), roomMatch(both, [[a, ["time"]]])]), [], "the first time counts");
+  assert.deepEqual(counts([roomMatch(both, [[a, ["B-C"]]]), roomMatch(both, [[a, ["time"]]])]), [["Mechanics", 1, 1]], "a chance the other side took was not one");
+});
+test("a team no buzz needs two current members in the room", () => {
+  const [a] = mech(1) as [Question];
+  assert.deepEqual(counts([roomMatch({ ann: "A-C", rival: "A-1" }, [[a, ["time"]]])]), []);
+  assert.deepEqual(counts([roomMatch({ ann: "A-C", ben: "A-1" }, [[a, ["time"]]])], ["ann", "cy"]), [], "ben has left the team");
+  assert.deepEqual(counts([roomMatch({ ann: "A-C", ben: "B-C" }, [[a, ["time"]]])]), [["Mechanics", 1, 1]]);
+  assert.deepEqual(counts([roomMatch({ ann: "A-C", ben: "B-C" }, [[a, ["B-C", "time"]]])]), [], "with members on both sides, one of them buzzed");
+  assert.deepEqual(counts([roomMatch({ ann: "A-C", ben: "A-1", rival: "A-2" }, [[a, ["A-2"]]])]), [], "somebody on their side buzzed");
+});
+test("a computer teammate's buzz says nothing about the team, and an open question is not counted yet", () => {
+  const [a, b] = mech(2) as [Question, Question];
+  const m = roomMatch({ ann: "A-C", ben: "A-1" }, [[a, ["A-2", "time"]], [b, ["time"]]], ["A-2"]);
+  assert.deepEqual(counts([m]), [["Mechanics", 1, 1]]);
+  Object.assign(m.state, { index: 1, phase: "tossup" });
+  assert.deepEqual(counts([m]), []);
+});
+test("the team's no buzzes name no player and no question", () => {
+  const rows = [mate("a", []).row, mate("b", []).row], two = new Map(rows.map((r) => [r.playerId, numbersOf([])]));
+  const list = teamNoBuzz([roomMatch({ "secret-a": "A-C", "secret-b": "A-1" }, mech(3).map((q) => [q, ["time"]]))], ["secret-a", "secret-b"]);
+  const r = teamSummary(rows, two, "secret-a", 0, list);
+  assert.deepEqual(r.noBuzz, [{ subject: "Physics", topic: "Mechanics", tossups: 3, noBuzz: 3 }]);
+  assert.doesNotMatch(JSON.stringify(r), /secret/);
+  for (const q of mech(3)) assert.ok(!JSON.stringify(r).includes(q.id));
+  assert.deepEqual(teamSummary(rows.slice(0, 1), two, "secret-a", 0, list).noBuzz, []);
 });
 
 test("a practice session knows its owner from anyone else and from a page that says nothing", () => {

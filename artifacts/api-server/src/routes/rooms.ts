@@ -165,7 +165,7 @@ router.post("/rooms", async (req, res) => {
   const player = await findPlayer(body.playerId);
   for (let attempt = 0; ; attempt++) {
     const code = joinCode();
-    const room = createRoom(code, player, openingSettings(body.settings, body.subject), randomUUID());
+    const room = createRoom(code, player, openingSettings(body.settings, body.subject, body.topic), randomUUID());
     const made = await db.insert(roomsTable).values({ code, state: room }).onConflictDoNothing().returning();
     if (made.length) return void res.status(201).json(roomView(room, null, player.id, Date.now()));
     if (attempt > 5) throw new HttpError(503, "Could not create a room. Try again.");

@@ -1,4 +1,4 @@
-import { byId, SUBJECTS } from "../game/bank";
+import { byId, inSubject, questions, SUBJECTS } from "../game/bank";
 import { apply, currentQuestion, loadQuestion, RuleError } from "../game/engine";
 import { buildQueue, seenIn, type History } from "../game/select";
 import { view } from "../game/view";
@@ -15,6 +15,8 @@ export interface RoomSettings {
   format: "friendly" | "regional" | "national"; questionCount: number; subjects: string[];
   answerMethod: "typed" | "spoken"; answerSeconds: number; difficulty: "rookie" | "varsity" | "champion";
   fillBots: boolean; moderator: "auto" | "human"; teamAName: string; teamBName: string; voice: string; speed: number;
+  /** Limits the match to one topic of its one subject. Rooms from before topics do not have it. */
+  topic?: string;
 }
 export interface Member { id: string; playerId: string; nickname: string; initials: string; seat: string | null; ready: boolean; flair?: string; frame?: string; buzzer?: string; nameStyle?: string }
 export interface RoomState {
@@ -33,19 +35,26 @@ const DEFAULTS: RoomSettings = {
   fillBots: false, moderator: "auto", teamAName: "Team A", teamBName: "Team B", voice: "af_heart", speed: 1,
 };
 
-function clean(s: RoomSettings): RoomSettings {
+/** The toss-ups on one topic of a subject. */
+const tossupsOn = (subject: string | undefined, topic: string) =>
+  questions.filter((q) => q.kind === "tossup" && !q.skipScoring && q.topic === topic && !!subject && inSubject(q, subject)).length;
+
+function clean({ topic, ...s }: RoomSettings): RoomSettings {
+  const subjects = SUBJECTS.filter((x) => s.subjects.includes(x));
   return {
-    ...s,
-    subjects: SUBJECTS.filter((x) => s.subjects.includes(x)),
+    ...s, subjects,
+    // A topic belongs to its one subject, so it goes when the host picks others.
+    ...(topic && subjects.length === 1 && tossupsOn(subjects[0], topic) ? { topic } : {}),
     teamAName: s.teamAName.trim().slice(0, 30) || "Team A",
     teamBName: s.teamBName.trim().slice(0, 30) || "Team B",
   };
 }
 
-/** What a new room starts with: the settings sent along, or the usual ones on one subject. */
-export function openingSettings(settings?: RoomSettings, subject?: string): Partial<RoomSettings> | undefined {
+/** What a new room starts with: the settings sent along, or the usual ones on one subject, or on one topic of it. */
+export function openingSettings(settings?: RoomSettings, subject?: string, topic?: string): Partial<RoomSettings> | undefined {
   if (subject && !SUBJECTS.includes(subject)) throw new RuleError("There is no such subject.");
-  return settings ?? (subject ? { subjects: [subject] } : undefined);
+  if (topic && !tossupsOn(subject, topic)) throw new RuleError("There is no such topic.");
+  return settings ?? (subject ? { subjects: [subject], topic } : undefined);
 }
 
 export function createRoom(code: string, host: Person, settings: Partial<RoomSettings> | undefined, memberId: string): RoomState {
@@ -97,6 +106,7 @@ function start(room: RoomState, now: number, random: () => number, past: History
   const config: MatchConfig = {
     mode: s.format === "friendly" ? "custom" : s.format, presentation: "voice", answerMethod: s.answerMethod, difficulty: s.difficulty,
     subjects: s.subjects.map((name) => ({ name, percent: 100 / s.subjects.length })), answerSeconds: s.answerSeconds,
+    ...(s.topic ? { topics: [s.topic] } : {}),
     questionCount: halfMs ? 60 : s.questionCount, audioEnabled: true, voice: s.voice,
   };
   const queue = buildQueue(config, past, id, config.questionCount!);
@@ -277,6 +287,7 @@ export function roomView(room: RoomState, match: MatchState | null, playerId: st
   const q = match && role === "moderator" && match.phase !== "finished" && match.phase !== "halftime" ? currentQuestion(match) : null;
   return {
     code: room.code, version: room.version, status: room.status, settings: room.settings,
+    topicTossups: room.settings.topic ? tossupsOn(room.settings.subjects[0], room.settings.topic) : null,
     you: { memberId: me?.id ?? "", seat: me?.seat ?? null, role, isHost: host, canJudge },
     members: room.members.map((m) => ({ id: m.id, nickname: m.nickname, initials: m.initials, seat: m.seat, ready: m.ready, role: roleOf(room, m), isHost: m.playerId === room.hostPlayerId, flair: flairView(m.flair, false), frame: frameView(m.frame, false), buzzer: m.buzzer ?? null, nameStyle: m.nameStyle ?? null })),
     match: shown,

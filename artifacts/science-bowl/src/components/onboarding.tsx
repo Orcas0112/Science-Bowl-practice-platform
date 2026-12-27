@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useRecoverPlayer, type Player } from "@workspace/api-client-react";
 import { Mark } from "./mark";
 
 const INPUT = "mt-1 w-full h-11 px-3 bg-card border border-input rounded-sm text-base focus:outline-none focus:ring-2 focus:ring-ring";
 
 /** For a player who has a profile on another device. */
-function Recover({ onRecovered, onBack }: { onRecovered: (p: Player) => void; onBack: () => void }) {
+export function Recover({ onRecovered, onBack, title = "Get your profile back", back = "I am new here", children }: { onRecovered: (p: Player) => void; onBack: () => void; title?: string; back?: string; children?: ReactNode }) {
   const recover = useRecoverPlayer();
   const [nickname, setNickname] = useState("");
   const [code, setCode] = useState("");
@@ -19,7 +19,7 @@ function Recover({ onRecovered, onBack }: { onRecovered: (p: Player) => void; on
         if (ready && !recover.isPending) recover.mutate({ data: { nickname: nickname.trim(), code } }, { onSuccess: onRecovered });
       }}
     >
-      <h1 className="text-3xl font-semibold mb-2">Get your profile back</h1>
+      <h1 className="text-3xl font-semibold mb-2">{title}</h1>
       <p className="text-sm text-muted-foreground mb-8">Use the nickname and the 6-digit code you wrote down together.</p>
       <label className="block mb-5">
         <span className="text-sm font-medium">Nickname</span>
@@ -33,8 +33,79 @@ function Recover({ onRecovered, onBack }: { onRecovered: (p: Player) => void; on
       <button data-testid="button-recover" disabled={!ready || recover.isPending} className="w-full h-11 bg-primary text-primary-foreground rounded-sm font-medium disabled:opacity-50">
         {recover.isPending ? "Looking…" : "Get my profile back"}
       </button>
-      <button type="button" className="mt-6 text-sm underline underline-offset-4 py-1" onClick={onBack} data-testid="button-recover-back">I am new here</button>
-      <p className="mt-4 text-xs text-muted-foreground">Results, badges and frames come back. Saved practice choices and buzzer keys stay on the old device.</p>
+      <button type="button" className="mt-6 text-sm underline underline-offset-4 py-1" onClick={onBack} data-testid="button-recover-back">{back}</button>
+      <p className="mt-4 text-xs text-muted-foreground">{children ?? "Results, badges and frames come back. Saved practice choices and buzzer keys stay on the old device."}</p>
+    </form>
+  );
+}
+
+/** Makes a new profile. A title is given where it does not fill the page by itself. */
+export function Register({ onSubmit, pending, error, title, children }: { onSubmit: (nickname: string, initials: string) => void; pending: boolean; error: string | null; title?: string; children: ReactNode }) {
+  const [nickname, setNickname] = useState("");
+  const [initials, setInitials] = useState("");
+  const [touched, setTouched] = useState(false);
+  const auto = nickname
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 3)
+    .toUpperCase();
+  const ini = (touched ? initials : auto).toUpperCase();
+  const valid = nickname.trim().length > 0 && ini.length > 0;
+
+  return (
+    <form
+      className="w-full max-w-sm"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (valid) onSubmit(nickname.trim(), ini);
+      }}
+    >
+      {!title && <div className="md:hidden flex items-center gap-2 mb-10">
+        <Mark className="w-6 h-6" />
+        <span className="font-display font-semibold">Science Bowl Arena</span>
+      </div>}
+      {!title && <div className="label-caps mb-1">Player registration</div>}
+      <h1 className="text-3xl font-semibold mb-8">{title ?? "Your name on the scoreboard"}</h1>
+      <label className="block mb-5">
+        <span className="label-caps">Nickname</span>
+        <input
+          data-testid="input-nickname"
+          autoFocus
+          maxLength={24}
+          value={nickname}
+          onChange={(e) => setNickname(e.target.value)}
+          className="mt-1 w-full h-11 px-3 bg-card border border-input rounded-sm text-base focus:outline-none focus:ring-2 focus:ring-ring"
+        />
+      </label>
+      <label className="block mb-8">
+        <span className="label-caps">Initials</span>
+        <div className="mt-1 flex items-center gap-3">
+          <input
+            data-testid="input-initials"
+            maxLength={3}
+            value={ini}
+            onChange={(e) => {
+              setTouched(true);
+              setInitials(e.target.value.replace(/[^a-zA-Z0-9]/g, ""));
+            }}
+            className="w-24 h-11 px-3 bg-card border border-input rounded-sm font-mono text-lg tracking-widest uppercase focus:outline-none focus:ring-2 focus:ring-ring"
+          />
+          <span className="w-11 h-11 grid place-items-center border-2 border-foreground font-display font-semibold text-lg">
+            {ini || "–"}
+          </span>
+        </div>
+      </label>
+      {error && <p className="text-sm text-destructive mb-3">{error}</p>}
+      <button
+        data-testid="button-create-player"
+        disabled={!valid || pending}
+        className="w-full h-11 bg-primary text-primary-foreground rounded-sm font-medium disabled:opacity-50"
+      >
+        {pending ? "Registering…" : (title ?? "Enter the arena")}
+      </button>
+      {children}
     </form>
   );
 }
@@ -50,20 +121,7 @@ export function Onboarding({
   pending: boolean;
   error: string | null;
 }) {
-  const [nickname, setNickname] = useState("");
-  const [initials, setInitials] = useState("");
-  const [touched, setTouched] = useState(false);
   const [back, setBack] = useState(false);
-  const auto = nickname
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((w) => w[0])
-    .join("")
-    .slice(0, 3)
-    .toUpperCase();
-  const ini = (touched ? initials : auto).toUpperCase();
-  const valid = nickname.trim().length > 0 && ini.length > 0;
-
   return (
     <div className="min-h-[100dvh] grid md:grid-cols-[1fr_1fr]">
       <div className="hidden md:flex flex-col justify-between border-r p-10 bg-sidebar">
@@ -79,59 +137,10 @@ export function Onboarding({
       </div>
       <div className="flex items-center justify-center p-6">
         {back ? <Recover onRecovered={onRecovered} onBack={() => setBack(false)} /> : (
-        <form
-          className="w-full max-w-sm"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (valid) onSubmit(nickname.trim(), ini);
-          }}
-        >
-          <div className="md:hidden flex items-center gap-2 mb-10">
-            <Mark className="w-6 h-6" />
-            <span className="font-display font-semibold">Science Bowl Arena</span>
-          </div>
-          <div className="label-caps mb-1">Player registration</div>
-          <h1 className="text-3xl font-semibold mb-8">Your name on the scoreboard</h1>
-          <label className="block mb-5">
-            <span className="label-caps">Nickname</span>
-            <input
-              data-testid="input-nickname"
-              autoFocus
-              maxLength={24}
-              value={nickname}
-              onChange={(e) => setNickname(e.target.value)}
-              className="mt-1 w-full h-11 px-3 bg-card border border-input rounded-sm text-base focus:outline-none focus:ring-2 focus:ring-ring"
-            />
-          </label>
-          <label className="block mb-8">
-            <span className="label-caps">Initials</span>
-            <div className="mt-1 flex items-center gap-3">
-              <input
-                data-testid="input-initials"
-                maxLength={3}
-                value={ini}
-                onChange={(e) => {
-                  setTouched(true);
-                  setInitials(e.target.value.replace(/[^a-zA-Z0-9]/g, ""));
-                }}
-                className="w-24 h-11 px-3 bg-card border border-input rounded-sm font-mono text-lg tracking-widest uppercase focus:outline-none focus:ring-2 focus:ring-ring"
-              />
-              <span className="w-11 h-11 grid place-items-center border-2 border-foreground font-display font-semibold text-lg">
-                {ini || "–"}
-              </span>
-            </div>
-          </label>
-          {error && <p className="text-sm text-destructive mb-3">{error}</p>}
-          <button
-            data-testid="button-create-player"
-            disabled={!valid || pending}
-            className="w-full h-11 bg-primary text-primary-foreground rounded-sm font-medium disabled:opacity-50"
-          >
-            {pending ? "Registering…" : "Enter the arena"}
-          </button>
+        <Register onSubmit={onSubmit} pending={pending} error={error}>
           <button type="button" className="mt-6 text-sm underline underline-offset-4 py-1" onClick={() => setBack(true)} data-testid="button-have-profile">I already have a profile</button>
           <p className="mt-4 text-xs text-muted-foreground">No account or email needed.</p>
-        </form>
+        </Register>
         )}
       </div>
     </div>

@@ -125,6 +125,7 @@ export * from './team';
 export * from './teamCodeInput';
 export * from './teammate';
 export * from './teammateNumbers';
+export * from './teamNoBuzz';
 export * from './teamPlayer';
 export * from './teamPreview';
 export * from './teamSubjectCount';

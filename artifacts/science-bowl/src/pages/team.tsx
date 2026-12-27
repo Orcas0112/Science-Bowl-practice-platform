@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Copy } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
@@ -14,7 +14,7 @@ import { usePlayer } from "@/lib/player";
 import { useToast } from "@/hooks/use-toast";
 import { apiErrorMessage } from "./multiplayer";
 
-const SHARED = "Your teammates will see your nickname and badge, how much you practiced, and your first-chance results, including practice from before you joined. The page also shows how many players find a topic weak and which topics nobody has practiced lately, without names. They never see which questions you missed.";
+const SHARED = "Your teammates will see your nickname and badge, how much you practiced, and your first-chance results, including practice and rooms from before you joined. The page also shows how many players find a topic weak, which topics nobody has practiced lately, how long ago someone last did, and on which topics nobody buzzed when you played rooms together, all without names. They never see which questions you missed.";
 const INPUT = "h-11 w-full min-w-0 px-3 bg-background border border-input rounded-sm text-base focus:outline-none focus:ring-2 focus:ring-ring";
 const Wrong = ({ error }: { error: unknown }) => (error ? <p role="alert" className="text-sm text-destructive">{apiErrorMessage(error)}</p> : null);
 
@@ -153,7 +153,7 @@ function Mate({ m, manage }: { m: Teammate; manage: boolean }) {
   );
 }
 
-function MyTeamView({ team }: { team: Team }) {
+function MyTeamView({ team, onLeave }: { team: Team; onLeave: (leaving: boolean) => void }) {
   const { playerId, show, refresh } = useTeamCache();
   const { toast } = useToast();
   const replace = useReplaceTeamCode();
@@ -166,7 +166,7 @@ function MyTeamView({ team }: { team: Team }) {
     <>
       <PageHeader title={team.name} meta={`${team.members.length} of ${team.max} players`} />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6 mb-6">
-        {alone ? <InviteFirst /> : <TeamNumbers members={team.members.map((m) => m.id).sort().join()} />}
+        {alone ? <InviteFirst /> : <TeamNumbers members={team.members.map((m) => m.id).sort().join()} onGone={() => void show(null).then(refresh)} />}
       </div>
       <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-6 items-start">
         <Panel title="Players">
@@ -198,7 +198,10 @@ function MyTeamView({ team }: { team: Team }) {
                 <Sure
                   ask={alone ? "Leave the team? Nobody else is in it, so the team is deleted." : team.leader ? "Leave the team? The player who has been here longest after you becomes the leader. Your own record stays with you." : "Leave the team? Your own record stays with you."}
                   yes="Leave the team" busy={leave.isPending} testid="button-confirm-leave" onNo={() => setAsking(null)}
-                  onYes={() => leave.mutate({ data: { playerId } }, { onSuccess: () => show(null), onError: refresh })}
+                  onYes={() => {
+                    onLeave(true);
+                    leave.mutate({ data: { playerId } }, { onSuccess: () => show(null), onError: () => { onLeave(false); refresh(); } });
+                  }}
                 />
               ) : (
                 <Btn variant="line" className="justify-self-start" onClick={() => setAsking("leave")} data-testid="button-leave-team">Leave the team</Btn>
@@ -214,18 +217,27 @@ function MyTeamView({ team }: { team: Team }) {
 
 export default function TeamPage() {
   const { playerId } = usePlayer();
-  const q = useGetMyTeam(playerId, { query: { queryKey: getGetMyTeamQueryKey(playerId), refetchOnMount: "always", refetchInterval: 30_000 } });
+  const q = useGetMyTeam(playerId, { query: { queryKey: getGetMyTeamQueryKey(playerId), refetchOnMount: "always", refetchInterval: 30_000, refetchOnWindowFocus: true } });
+  // A player who is taken out of the team while looking at it is told so. One who leaves by the button knows.
+  const last = useRef<{ name: string; alone: boolean } | null>(null), leaving = useRef(false);
+  const [lost, setLost] = useState<{ name: string; alone: boolean } | null>(null);
+  const team = q.data?.team;
+  useEffect(() => {
+    if (team) { last.current = { name: team.name, alone: team.members.length === 1 }; setLost(null); }
+    else if (team === null && last.current) { if (!leaving.current) setLost(last.current); last.current = null; leaving.current = false; }
+  }, [team]);
   return (
     <div className="max-w-5xl mx-auto px-4 py-8">
       {q.isLoading ? (
         <><PageHeader title="Team" /><Skeleton className="h-64" /></>
       ) : !q.data ? (
-        <><PageHeader title="Team" /><Panel><ErrorRow onRetry={() => q.refetch()} what="your team" /></Panel></>
+        <><PageHeader title="Team" /><Panel><ErrorRow onRetry={() => q.refetch()} what="your team" error={q.error} /></Panel></>
       ) : q.data.team ? (
-        <MyTeamView key={q.data.team.members.find((m) => m.you)?.id} team={q.data.team} />
+        <MyTeamView key={q.data.team.members.find((m) => m.you)?.id} team={q.data.team} onLeave={(x) => (leaving.current = x)} />
       ) : (
         <>
           <PageHeader title="Team" meta="Practice together with the people you compete with." />
+          {lost && <p role="status" className="border bg-card px-4 py-3 mb-6 break-words" data-testid="text-team-lost">You are no longer in the team {lost.name}. Your own record stays with you.{!lost.alone && " To come back, ask for the newest team code."}</p>}
           <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 gap-6 items-start"><Join /><Create /></div>
         </>
       )}

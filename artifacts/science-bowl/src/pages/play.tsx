@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { usePlayer } from "@/lib/player";
 import { useLaunch } from "@/lib/use-launch";
 import { MODES, MODE_LABEL, defaultConfig, defaultSeats, toSeats, type SeatRow } from "@/lib/match-config";
+import { forPlayer } from "@/lib/for-player";
 import { SEAT_LABEL, keyLabel, usePrefs } from "@/lib/prefs";
 import { topicsFor } from "@/lib/topics";
 import { cn } from "@/lib/utils";
@@ -47,7 +48,7 @@ function shares(b: Builder, names: string[]) {
 /** Saved choices as the builder needs them. Presets from before subjects were buttons hold only percentages, so the
  *  buttons are set from what those percentages really ask for. */
 function fromPreset({ b }: Preset, names: string[], nickname: string): Builder {
-  const whole: Builder = { ...defaultConfig(b.mode, nickname), ...b, mixOn: b.mixOn ?? false, mix: b.mix ?? {}, picked: (b.picked ?? []).filter((n) => names.includes(n)) };
+  const whole: Builder = { ...forPlayer({ ...defaultConfig(b.mode, nickname), ...b }, nickname), mixOn: b.mixOn ?? false, mix: b.mix ?? {}, picked: (b.picked ?? []).filter((n) => names.includes(n)) };
   const used = shares(whole, names).map((s) => s.name);
   return { ...whole, picked: used.length === names.length ? [] : used };
 }

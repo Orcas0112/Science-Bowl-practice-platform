@@ -3622,6 +3622,11 @@
       "type": "number",
       "minimum": 0.7,
       "maximum": 1.4
+     },
+     "topic": {
+      "type": "string",
+      "maxLength": 80,
+      "description": "Limits the match to one topic of its one subject. Missing: the whole subject, as in every older room"
      }
     },
     "required": [
@@ -3652,6 +3657,11 @@
       "type": "string",
       "maxLength": 60,
       "description": "Opens the room on this subject, with the usual settings"
+     },
+     "topic": {
+      "type": "string",
+      "maxLength": 80,
+      "description": "With a subject: opens the room on this topic of it"
      }
     },
     "required": [
@@ -3973,6 +3983,13 @@
        "string",
        "null"
       ]
+     },
+     "topicTossups": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "How many toss-ups there are on the room's topic, or null without one"
      }
     },
     "required": [
@@ -3987,7 +4004,8 @@
      "deadline",
      "serverNow",
      "privateQuestion",
-     "startBlocker"
+     "startBlocker",
+     "topicTossups"
     ]
    },
    "Reward": {
@@ -4742,11 +4760,19 @@
      },
      "topic": {
       "type": "string"
+     },
+     "lastDays": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Whole days since anybody in the team met it, or null when nobody has"
      }
     },
     "required": [
      "subject",
-     "topic"
+     "topic",
+     "lastDays"
     ]
    },
    "SharedWeakTopic": {
@@ -4787,6 +4813,13 @@
        "weak",
        "quiet"
       ]
+     },
+     "lastDays": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Only for a quiet topic: whole days since anybody in the team met it, or null when nobody has"
      }
     },
     "required": [
@@ -4877,6 +4910,12 @@
       "items": {
        "$ref": "#/components/schemas/TeammateNumbers"
       }
+     },
+     "noBuzz": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/TeamNoBuzz"
+      }
      }
     },
     "required": [
@@ -4885,7 +4924,33 @@
      "weak",
      "quiet",
      "subjects",
-     "members"
+     "members",
+     "noBuzz"
+    ]
+   },
+   "TeamNoBuzz": {
+    "type": "object",
+    "properties": {
+     "subject": {
+      "type": "string"
+     },
+     "topic": {
+      "type": "string"
+     },
+     "tossups": {
+      "type": "integer",
+      "description": "Different toss-ups the team had a chance at in rooms"
+     },
+     "noBuzz": {
+      "type": "integer",
+      "description": "Of those, the ones on which time ran out before anybody on the team's side buzzed"
+     }
+    },
+    "required": [
+     "subject",
+     "topic",
+     "tossups",
+     "noBuzz"
     ]
    }
   }

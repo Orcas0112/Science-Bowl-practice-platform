@@ -5,6 +5,7 @@ import { useUpdatePlayer, getGetPlayerQueryKey, useListVoices, getListVoicesQuer
 import { PageHeader, useToggleTheme } from "@/components/shell";
 import { Btn, Empty, ErrorRow, Field, Panel, Seg } from "@/components/kit";
 import { WhoSees } from "@/components/who-sees";
+import { SwitchProfile } from "@/components/switch-profile";
 import { MakeCode } from "@/components/recovery-code";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePlayer } from "@/lib/player";
@@ -22,6 +23,7 @@ export default function SettingsPage() {
       <div className="grid gap-6">
         <Profile />
         <Recovery />
+        <SwitchProfile />
         <WhoSees />
         <VoicePicker />
         <Controls />
@@ -107,7 +109,7 @@ function Recovery() {
   return (
     <Panel title="Recovery code">
       {info.isError && !info.data ? (
-        <ErrorRow onRetry={() => info.refetch()} what="your recovery code" />
+        <ErrorRow onRetry={() => info.refetch()} what="your recovery code" error={info.error} />
       ) : (
         <div className="p-4 grid gap-4 max-w-[70ch]">
           <p className="text-sm text-muted-foreground">

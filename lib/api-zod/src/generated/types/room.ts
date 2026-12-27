@@ -28,4 +28,9 @@ export interface Room {
   privateQuestion: PrivateQuestion | null;
   /** @nullable */
   startBlocker: string | null;
+  /**
+     * How many toss-ups there are on the room's topic, or null without one
+     * @nullable
+     */
+  topicTossups: number | null;
 }

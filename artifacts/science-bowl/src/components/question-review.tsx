@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getListAttemptsQueryKey, useListAttempts, useTagMiss, type Attempt, type MissTagInputTag, type SimilarPlan } from "@workspace/api-client-react";
 import { Btn, Chip, ErrorRow } from "@/components/kit";
 import { Skeleton } from "@/components/ui/skeleton";
+import { heardOffer } from "@/lib/left";
 import { usePlayer } from "@/lib/player";
 import { usePractice } from "@/lib/practice";
 import { playLine, stopSpeech, unlockAudio, withVoice, type PlayHandle } from "@/lib/speech";
@@ -83,7 +84,7 @@ export function MoreQuestions({ topics, name, label, testid, children }: { topic
   const left = useQuery({ queryKey: ["questions-left", playerId, ...chosen], queryFn: () => countOn(chosen), refetchOnMount: "always" });
   if (left.isError)
     return <>{children}<span role="alert" className="text-sm self-center">Could not count the new questions. <button type="button" className="underline underline-offset-4" onClick={() => void left.refetch()}>Try again</button></span></>;
-  const known = !left.isFetching && left.data, fresh = known ? known.fresh : 5, again = known ? Math.min(5, known.heard) : 0;
+  const known = !left.isFetching && left.data, fresh = known ? known.fresh : 5, again = known ? heardOffer(fresh, known.heard) : 0;
   return (
     <>
       {fresh > 0 && (
@@ -116,13 +117,13 @@ function Similar({ questionId, topic }: { questionId: string; topic: string }) {
     return <Btn variant="line" disabled={pending || plan === "looking"} data-testid="button-similar-one" onClick={() => void look()}>{plan ? "Looking…" : "Practice similar questions"}</Btn>;
   if (plan === "failed")
     return <span role="alert" className="text-sm">Could not look for similar questions. <button type="button" className="underline underline-offset-4" onClick={() => void look()}>Try again</button></span>;
-  const fresh = plan.onSubtopic + plan.onTopic, again = Math.min(5, plan.heard);
+  const fresh = plan.onSubtopic + plan.onTopic, again = heardOffer(fresh, plan.heard);
   return (
     <div role="status" className="basis-full border p-3 grid gap-3" data-testid="panel-similar">
       <p>{fresh ? <><span className="font-medium">{fresh} new {fresh === 1 ? "question" : "questions"}:</span> {planText(plan)}.</> : `You have heard every question on ${topic}.`}</p>
       <div className="flex flex-wrap gap-2">
         {fresh > 0 && <Btn disabled={pending} data-testid="button-start-similar" onClick={() => like(questionId, false, fresh)}>Start</Btn>}
-        {fresh < 5 && again > 0 && <Btn variant="line" disabled={pending} data-testid="button-similar-heard" onClick={() => like(questionId, true, again)}>{again === 1 ? "Practice 1 you have heard before" : `Practice ${again} you have heard before`}</Btn>}
+        {again > 0 && <Btn variant="line" disabled={pending} data-testid="button-similar-heard" onClick={() => like(questionId, true, again)}>{again === 1 ? "Practice 1 you have heard before" : `Practice ${again} you have heard before`}</Btn>}
       </div>
     </div>
   );

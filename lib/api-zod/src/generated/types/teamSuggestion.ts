@@ -12,4 +12,9 @@ export interface TeamSuggestion {
   topic: string;
   players: number;
   reason: TeamSuggestionReason;
+  /**
+     * Only for a quiet topic: whole days since anybody in the team met it, or null when nobody has
+     * @nullable
+     */
+  lastDays?: number | null;
 }
