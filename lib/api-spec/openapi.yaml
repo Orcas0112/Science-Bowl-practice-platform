@@ -5199,6 +5199,16 @@
      "focus": {
       "type": "string"
      },
+     "table": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "description": "A small comparison; the first row holds the headings"
+     },
      "whereToLook": {
       "type": "string"
      },
@@ -5223,7 +5233,7 @@
      },
      "tip": {
       "type": "string",
-      "description": "What this one question needs besides the card. Only on cards whose reminders were reviewed for players"
+      "description": "What this one question needs besides the card. Only on cards whose reminders were written for players"
      }
     },
     "required": [

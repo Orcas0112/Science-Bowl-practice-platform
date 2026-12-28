@@ -79,13 +79,14 @@ export const ListSkillsResponseItem = zod.object({
   "id": zod.string(),
   "name": zod.string(),
   "focus": zod.string(),
+  "table": zod.array(zod.array(zod.string())).optional().describe('A small comparison; the first row holds the headings'),
   "whereToLook": zod.string(),
   "lesson": zod.object({
   "title": zod.string(),
   "publisher": zod.string(),
   "url": zod.string()
 }),
-  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were reviewed for players')
+  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were written for players')
 }).describe('What to read about the one concept a missed question tests'))
 }).describe('A scientific skill that questions from several subjects need')
 export const ListSkillsResponse = zod.array(ListSkillsResponseItem)
@@ -723,13 +724,14 @@ export const CreateMatchResponse = zod.object({
   "id": zod.string(),
   "name": zod.string(),
   "focus": zod.string(),
+  "table": zod.array(zod.array(zod.string())).optional().describe('A small comparison; the first row holds the headings'),
   "whereToLook": zod.string(),
   "lesson": zod.object({
   "title": zod.string(),
   "publisher": zod.string(),
   "url": zod.string()
 }),
-  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were reviewed for players')
+  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were written for players')
 }).describe('What to read about the one concept a missed question tests'),zod.null()])
 }),zod.null()]),
   "winner": zod.string().nullable(),
@@ -890,13 +892,14 @@ export const GetMatchResponse = zod.object({
   "id": zod.string(),
   "name": zod.string(),
   "focus": zod.string(),
+  "table": zod.array(zod.array(zod.string())).optional().describe('A small comparison; the first row holds the headings'),
   "whereToLook": zod.string(),
   "lesson": zod.object({
   "title": zod.string(),
   "publisher": zod.string(),
   "url": zod.string()
 }),
-  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were reviewed for players')
+  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were written for players')
 }).describe('What to read about the one concept a missed question tests'),zod.null()])
 }),zod.null()]),
   "winner": zod.string().nullable(),
@@ -1069,13 +1072,14 @@ export const MatchActionResponse = zod.object({
   "id": zod.string(),
   "name": zod.string(),
   "focus": zod.string(),
+  "table": zod.array(zod.array(zod.string())).optional().describe('A small comparison; the first row holds the headings'),
   "whereToLook": zod.string(),
   "lesson": zod.object({
   "title": zod.string(),
   "publisher": zod.string(),
   "url": zod.string()
 }),
-  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were reviewed for players')
+  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were written for players')
 }).describe('What to read about the one concept a missed question tests'),zod.null()])
 }),zod.null()]),
   "winner": zod.string().nullable(),
@@ -1345,13 +1349,14 @@ export const CreateRoomResponse = zod.object({
   "id": zod.string(),
   "name": zod.string(),
   "focus": zod.string(),
+  "table": zod.array(zod.array(zod.string())).optional().describe('A small comparison; the first row holds the headings'),
   "whereToLook": zod.string(),
   "lesson": zod.object({
   "title": zod.string(),
   "publisher": zod.string(),
   "url": zod.string()
 }),
-  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were reviewed for players')
+  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were written for players')
 }).describe('What to read about the one concept a missed question tests'),zod.null()])
 }),zod.null()]),
   "winner": zod.string().nullable(),
@@ -1606,13 +1611,14 @@ export const JoinRoomResponse = zod.object({
   "id": zod.string(),
   "name": zod.string(),
   "focus": zod.string(),
+  "table": zod.array(zod.array(zod.string())).optional().describe('A small comparison; the first row holds the headings'),
   "whereToLook": zod.string(),
   "lesson": zod.object({
   "title": zod.string(),
   "publisher": zod.string(),
   "url": zod.string()
 }),
-  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were reviewed for players')
+  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were written for players')
 }).describe('What to read about the one concept a missed question tests'),zod.null()])
 }),zod.null()]),
   "winner": zod.string().nullable(),
@@ -1903,13 +1909,14 @@ export const RoomActionResponse = zod.object({
   "id": zod.string(),
   "name": zod.string(),
   "focus": zod.string(),
+  "table": zod.array(zod.array(zod.string())).optional().describe('A small comparison; the first row holds the headings'),
   "whereToLook": zod.string(),
   "lesson": zod.object({
   "title": zod.string(),
   "publisher": zod.string(),
   "url": zod.string()
 }),
-  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were reviewed for players')
+  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were written for players')
 }).describe('What to read about the one concept a missed question tests'),zod.null()])
 }),zod.null()]),
   "winner": zod.string().nullable(),
@@ -2164,13 +2171,14 @@ export const SyncRoomResponse = zod.object({
   "id": zod.string(),
   "name": zod.string(),
   "focus": zod.string(),
+  "table": zod.array(zod.array(zod.string())).optional().describe('A small comparison; the first row holds the headings'),
   "whereToLook": zod.string(),
   "lesson": zod.object({
   "title": zod.string(),
   "publisher": zod.string(),
   "url": zod.string()
 }),
-  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were reviewed for players')
+  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were written for players')
 }).describe('What to read about the one concept a missed question tests'),zod.null()])
 }),zod.null()]),
   "winner": zod.string().nullable(),
@@ -2386,13 +2394,14 @@ export const ListAttemptsResponse = zod.object({
   "id": zod.string(),
   "name": zod.string(),
   "focus": zod.string(),
+  "table": zod.array(zod.array(zod.string())).optional().describe('A small comparison; the first row holds the headings'),
   "whereToLook": zod.string(),
   "lesson": zod.object({
   "title": zod.string(),
   "publisher": zod.string(),
   "url": zod.string()
 }),
-  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were reviewed for players')
+  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were written for players')
 }).describe('What to read about the one concept a missed question tests'),zod.null()]),
   "sets": zod.array(zod.int()).describe('The sets chosen for that session; empty means all'),
   "newOnConcept": zod.int().describe('Questions on the same concept, from those sets, that the player has not heard'),

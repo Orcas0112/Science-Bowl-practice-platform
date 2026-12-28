@@ -1315,12 +1315,12 @@ const bonusAlone = (q: Question, right: boolean) => {
   return s;
 };
 
-test("every mapped question is a scored middle school question with one concept and a lesson, and only skill cards leave Physics, Energy and Chemistry", () => {
+test("every mapped question is a scored middle school question with one concept and a lesson, and only skill cards leave Physics, Energy, Chemistry and Biology", () => {
   const ids = mapped.flatMap((c) => c.ids);
-  assert.deepEqual([mapped.length, ids.length, new Set(ids).size], [188, 820, 820]);
+  assert.deepEqual([mapped.length, ids.length, new Set(ids).size], [337, 1580, 1580]);
   for (const id of ids) {
     const q = byId.get(id)!, card = studyCard(id)!;
-    assert.ok(q && !q.skipScoring && (["Physics", "Energy", "Chemistry"].includes(q.subject) || q.skills), id);
+    assert.ok(q && !q.skipScoring && (["Physics", "Energy", "Chemistry", "Biology and Life Science"].includes(q.subject) || q.skills), id);
     assert.ok(card.name && card.focus && card.whereToLook && card.lesson.title && card.lesson.url.startsWith("https://"), id);
   }
   for (const h of concepts.heldOut) assert.equal(studyCard(h.questionId), null, `${h.questionId} was left out on purpose`);
@@ -1816,11 +1816,24 @@ test("Chemistry questions show their own card, and the ones the reviews took out
   for (const id of ["S14-R02-TU18", "S13-R07-B15", "S11-R14-TU06", "S16-R07-B13", "S12-R16-B23", "S14-R10-TU08", "S16-R06-TU17"]) assert.equal(studyCard(id), null, id);
 });
 
-test("each concept has one sentence, a lesson of its own list, and at least 2 questions unless it is a skill card", () => {
+test("Biology questions show their own card with its reminder and table, and the ones left out show none", () => {
+  const miss = view(bonusAlone(byId.get("S13-R09-B17")!, false)).lastResult!.study! as { id: string; tip?: string };
+  assert.deepEqual([miss.id, miss.tip], ["liver", "Cirrhosis is scarring of the liver."]);
+  for (const [id, concept] of [["S13-R12-B23", "rods-and-cones"], ["S12-R17-TU01", "fungi"], ["S13-R16-TU10", "osmosis-and-tonicity"]]) assert.equal(studyCard(id!)?.id, concept, id);
+  const tables = concepts.concepts.flatMap((c) => "table" in c && c.table ? [[c, c.table] as const] : []);
+  assert.equal(tables.length, 13);
+  for (const [c, t] of tables) {
+    assert.ok(t.length >= 3 && t.every((r) => r.length === t[0]!.length), c.id);
+    assert.deepEqual(studyCard([...c.tossups, ...c.bonuses][0]!.id)!.table, t);
+  }
+  for (const id of ["S11-R04-B01", "S12-R14-B11", "S12-R16-B10"]) assert.equal(studyCard(id), null, id);
+});
+
+test("each concept has one or two sentences, a lesson of its own list, and at least 2 questions unless it is a skill card", () => {
   const lessons = concepts.resources.map((r) => r.id);
   assert.equal(new Set(concepts.resources.map((r) => r.url)).size, lessons.length);
   for (const c of concepts.concepts) {
-    assert.match(c.focus, /^(?:[^.!?]|\d\.\d)+\.$/, c.id);
+    assert.match(c.focus, /^(?:(?:[^.!?]|\d\.\d)+\.(?: |$)){1,2}$/, c.id);
     assert.ok(lessons.includes(c.resourceId) && (c.skill || c.tossups.length + c.bonuses.length >= 2), c.id);
   }
   assert.ok(!concepts.resources.some((r) => r.url.includes("noaa.gov")), "that lesson stopped opening");
@@ -2482,10 +2495,10 @@ test("every skill has study cards that name no question, and none is built on a 
   assert.equal(studyCard("S13-R12-TU11")!.id, "control-groups-and-placebos");
 });
 
-test("a reminder comes with its own question on a scientific skill card, and with no other card", () => {
-  const all = concepts.concepts.flatMap((c) => [...c.tossups, ...c.bonuses].map((q) => ({ id: q.id, skill: "skill" in c, step: "extraStep" in q ? q.extraStep : undefined })));
-  for (const { id, skill, step } of all) assert.equal((studyCard(id) as { tip?: string }).tip, skill ? step : undefined, id);
+test("a reminder comes with its own question on scientific skill and Biology cards, and with no older card", () => {
+  const all = concepts.concepts.flatMap((c) => [...c.tossups, ...c.bonuses].map((q) => ({ id: q.id, skill: "skill" in c, shown: "skill" in c || "showSteps" in c, step: "extraStep" in q ? q.extraStep : undefined })));
+  for (const { id, shown, step } of all) assert.equal((studyCard(id) as { tip?: string }).tip, shown ? step : undefined, id);
   assert.equal(all.filter((q) => q.skill && q.step).length, 12);
-  assert.ok(all.filter((q) => !q.skill && q.step).length > 200, "the older ones stay with the reviewers");
+  assert.ok(all.filter((q) => !q.shown && q.step).length > 200, "the older ones stay with the reviewers");
   assert.ok(SKILL_SHELF.every((s) => s.cards.every((c) => !("tip" in c))), "the shelf names no question");
 });

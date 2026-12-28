@@ -2,15 +2,15 @@ import raw from "../../data/study-concepts.json";
 import { byId } from "./bank";
 import type { Question } from "./types";
 
-interface Concept { id: string; name: string; focus: string; whereToLook: string; lesson: { title: string; publisher: string; url: string }; questions: Question[] }
+interface Concept { id: string; name: string; focus: string; table?: string[][]; whereToLook: string; lesson: { title: string; publisher: string; url: string }; questions: Question[] }
 
 const lessons = new Map(raw.resources.map((r) => [r.id, { title: r.title, publisher: r.publisher, url: r.url }]));
 const concepts = raw.concepts.map((c): Concept => ({
-  id: c.id, name: c.name, focus: c.focus, whereToLook: c.whereToLook, lesson: lessons.get(c.resourceId)!,
+  id: c.id, name: c.name, focus: c.focus, ...("table" in c && c.table && { table: c.table }), whereToLook: c.whereToLook, lesson: lessons.get(c.resourceId)!,
   questions: [...c.tossups, ...c.bonuses].map((q) => byId.get(q.id)).filter((q): q is Question => !!q && !q.skipScoring),
 }));
-/** The reminders on the scientific skill cards. Those on the older cards were written for the reviewers, not for players, so they are not sent. */
-const tips = new Map(raw.concepts.flatMap((c) => "skill" in c ? [...c.tossups, ...c.bonuses].flatMap((q) => "extraStep" in q && q.extraStep ? [[q.id, q.extraStep] as const] : []) : []));
+/** The reminders on the scientific skill cards, and on those marked `showSteps`. The others were written for the reviewers, not for players, so they are not sent. */
+const tips = new Map(raw.concepts.flatMap((c) => "skill" in c || "showSteps" in c ? [...c.tossups, ...c.bonuses].flatMap((q) => "extraStep" in q && q.extraStep ? [[q.id, q.extraStep] as const] : []) : []));
 const conceptOf = new Map(concepts.flatMap((c) => c.questions.map((q) => [q.id, c] as const)));
 
 /** What to read about the one concept a question tests, or null when it has none. It names the answer's idea, so only for a question that is over. */
@@ -21,7 +21,7 @@ export function studyCard(questionId: string) {
 /** The card itself, for reading without a question. */
 export function conceptCard(id: string | undefined) {
   const c = concepts.find((x) => x.id === id);
-  return c ? { id: c.id, name: c.name, focus: c.focus, whereToLook: c.whereToLook, lesson: c.lesson } : null;
+  return c ? { id: c.id, name: c.name, focus: c.focus, ...(c.table && { table: c.table }), whereToLook: c.whereToLook, lesson: c.lesson } : null;
 }
 
 /** The other questions on the same concept that were never read to the player, from the chosen sets. No sets means all of them. */

@@ -21,6 +21,23 @@ export function StudyCard({ study, shelf, children }: { study: StudyConcept; she
       <div id={body} hidden={!open}>
         <div className="px-3 pt-1 pb-3 grid gap-2">
           <p className="leading-relaxed" data-testid="text-study-focus">{study.focus}</p>
+          {study.table && (
+            <div className="overflow-x-auto" role="region" aria-label={`${study.name}: comparison`} tabIndex={0}>
+              <table className="w-full text-left" data-testid="table-study">
+                <thead>
+                  <tr className="border-b">{study.table[0]!.map((h) => <th key={h} scope="col" className="py-1 pr-3 font-medium align-bottom">{h}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {study.table.slice(1).map(([name, ...cells]) => (
+                    <tr key={name} className="border-b last:border-b-0 align-top">
+                      <th scope="row" className="py-1 pr-3 font-medium">{name}</th>
+                      {cells.map((t, i) => <td key={i} className="py-1 pr-3">{t}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
           {study.tip && <p className="leading-relaxed" data-testid="text-study-tip"><span className="font-medium">For this question:</span> {study.tip}</p>}
           <div>
             <a href={study.lesson.url} target="_blank" rel="noopener noreferrer" onClick={release} className="font-medium underline underline-offset-4 inline-flex items-center gap-1.5" data-testid="link-study-lesson">

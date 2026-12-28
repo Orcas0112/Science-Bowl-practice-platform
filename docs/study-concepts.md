@@ -3,7 +3,7 @@
 Status: approved. The app reads the same file. Lessons opened and read on 2026-12-27.
 This page is made from `artifacts/api-server/data/study-concepts.json` by `node scripts/study-concepts-review.mjs`. Change the JSON file, not this page.
 
-188 concepts, 183 lessons, 820 questions (419 toss-ups and 401 bonuses).
+337 concepts, 298 lessons, 1580 questions (808 toss-ups and 772 bonuses).
 
 ## Reviews so far
 
@@ -22,6 +22,7 @@ This page is made from `artifacts/api-server/data/study-concepts.json` by `node 
 - **AGY, on General Science:** One review of the 17 cards for scientific skills. It opened every lesson, kept every card and asked for changes to 6. Done here, except that Ptolemy stays out of the astronomers sentence because the lesson does not name him, and the end of smallpox is a reminder on its question because the lesson does not cover it.
 - **GPT, on General Science:** Sent four reminders for the questions on evidence and conclusions. All added.
 - **Owner:** Chose to add the 17 General Science cards after these reviews, and 3 questions to cards already in the app.
+- **GPT and AGY, on Biology:** Both reviewed the first draft of 141 cards. The draft was then rewritten: science corrections, 8 new cards, two sentences where one was not enough, small tables, and extra steps that state the missing fact and are shown to players. Claude then checked the rewritten cards against all 760 questions in a separate review, and three were corrected. GPT and AGY have not seen the rewritten text.
 
 ## Rules agreed for this and later batches
 
@@ -37,7 +38,7 @@ This page is made from `artifacts/api-server/data/study-concepts.json` by `node 
 
 1. Does each question really test the concept it is under, and not only mention it?
 2. Open the lesson. Does the named part teach that exact concept, for free, at a level a middle school student can follow?
-3. Is the focus sentence correct, and would it help a student who just missed one of these questions?
+3. Is the focus correct, and would it help a student who just missed one of these questions?
 4. Questions marked with an extra step need something more than the concept. Should they stay?
 5. Look at the questions left out. Should any of them be in?
 
@@ -235,10 +236,159 @@ Please answer per concept: agree, change (say what), or remove.
 | Astronomers who changed our picture of space | [Planetary Motion: The History of an Idea That Launched the Scientific Revolution](https://science.nasa.gov/earth/earth-observatory/planetary-motion/) (NASA Earth Observatory) | S13-R04-TU01, S13-R07-TU21, S14-R05-TU05 | S12-R08-B02, S13-R01-B02, S14-R01-B19 |
 | Darwin and natural selection | [11.1 Discovering How Populations Change](https://openstax.org/books/concepts-biology/pages/11-1-discovering-how-populations-change) (OpenStax Concepts of Biology) | S11-R08-TU04, S14-R08-TU08, S15-R02-TU08 | none |
 | Jenner and the smallpox vaccine | [Smallpox: Vaccination](https://www.nlm.nih.gov/exhibition/smallpox/sp_vaccination.html) (National Library of Medicine) | S14-R03-TU12, S16-R09-TU06 | none |
+| Carbohydrates | [2.3 Biological Molecules](https://openstax.org/books/concepts-biology/pages/2-3-biological-molecules) (OpenStax Concepts of Biology) | S12-R03-TU08, S12-R05-TU13, S13-R07-TU14, S15-R07-TU06, S12-R06-TU06, S14-R14-TU08 | S12-R07-B04, S11-R11-B10 |
+| Lipids | [2.3 Biological Molecules](https://openstax.org/books/concepts-biology/pages/2-3-biological-molecules) (OpenStax Concepts of Biology) | S12-R08-TU17 | S11-R02-B14, S12-R11-B09, S14-R14-B21, S16-R06-B04 |
+| Proteins are built from amino acids | [What are proteins?](https://askabiologist.asu.edu/venom/what-are-proteins) (Ask A Biologist, Arizona State University) | S11-R04-TU11, S13-R03-TU18, S13-R05-TU04, S13-R06-TU15, S14-R02-TU21, S11-R03-TU08 | S12-R13-B21, S14-R16-B15, S12-R06-B10 |
+| Levels of protein structure | [3.4 Proteins](https://openstax.org/books/biology-2e/pages/3-4-proteins) (OpenStax Biology 2e) | S11-R06-TU22, S12-R11-TU03 | S12-R07-B22 |
+| Keratin | [5.1 Layers of the Skin](https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin) (OpenStax Anatomy and Physiology 2e) | S12-R17-TU13, S14-R17-TU19 | S13-R11-B15, S13-R07-B11 |
+| Enzymes are catalysts | [4.1 Energy and Metabolism](https://openstax.org/books/concepts-biology/pages/4-1-energy-and-metabolism) (OpenStax Concepts of Biology) | S11-R01-TU10, S13-R14-TU08, S14-R07-TU12 | S13-R08-B05, S12-R04-B07 |
+| Active sites, inhibitors and cofactors | [6.5 Enzymes](https://openstax.org/books/biology-2e/pages/6-5-enzymes) (OpenStax Biology 2e) | S12-R03-TU12, S11-R15-TU05, S13-R06-TU10 | S16-R04-B14, S12-R02-B05 |
+| Kinases add phosphate | [9.1 Signaling Molecules and Cellular Receptors](https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors) (OpenStax Biology 2e) | S12-R15-TU19, S14-R16-TU12, S15-R08-TU15 | S11-R03-B05, S11-R12-B05, S12-R07-B13, S12-R05-B16 |
+| What vitamins do | [Vitamins: MedlinePlus Medical Encyclopedia](https://medlineplus.gov/ency/article/002399.htm) (MedlinePlus, National Library of Medicine) | S12-R10-TU22, S12-R17-TU03 | S12-R13-B12, S14-R03-B17, S14-R04-B16 |
+| ATP carries energy in cells | [4.2 Glycolysis](https://openstax.org/books/concepts-biology/pages/4-2-glycolysis) (OpenStax Concepts of Biology) | S12-R04-TU07, S16-R08-TU16 | S14-R13-B23 |
+| What photosynthesis does | [5.1 Overview of Photosynthesis](https://openstax.org/books/concepts-biology/pages/5-1-overview-of-photosynthesis) (OpenStax Concepts of Biology) | S11-R08-TU01, S12-R02-TU05, S14-R02-TU05, S14-R05-TU16, S16-R01-TU13, S16-R03-TU14 | S11-R04-B21, S15-R03-B11 |
+| Carbon in sugar comes from carbon dioxide | [5.3 The Calvin Cycle](https://openstax.org/books/concepts-biology/pages/5-3-the-calvin-cycle) (OpenStax Concepts of Biology) | none | S11-R08-B11, S12-R08-B14, S14-R07-B22 |
+| Oxygen in photosynthesis comes from water | [5.2 The Light-Dependent Reactions of Photosynthesis](https://openstax.org/books/concepts-biology/pages/5-2-the-light-dependent-reactions-of-photosynthesis) (OpenStax Concepts of Biology) | S11-R12-TU09, S15-R06-TU11, S12-R14-TU08, S13-R05-TU12 | none |
+| Chloroplasts | [5.1 Overview of Photosynthesis](https://openstax.org/books/concepts-biology/pages/5-1-overview-of-photosynthesis) (OpenStax Concepts of Biology) | S11-R02-TU10, S11-R11-TU10, S14-R06-TU01, S16-R03-TU17, S12-R16-TU22, S13-R12-TU15, S14-R02-TU09 | S13-R03-B22, S12-R16-B17, S14-R17-B09 |
+| Light reactions make ATP and NADPH | [5.2 The Light-Dependent Reactions of Photosynthesis](https://openstax.org/books/concepts-biology/pages/5-2-the-light-dependent-reactions-of-photosynthesis) (OpenStax Concepts of Biology) | S14-R16-TU09 | S11-R07-B18, S13-R17-B16 |
+| Cellular respiration | [4.3 Citric Acid Cycle and Oxidative Phosphorylation](https://openstax.org/books/concepts-biology/pages/4-3-citric-acid-cycle-and-oxidative-phosphorylation) (OpenStax Concepts of Biology) | S11-R16-TU04, S14-R01-TU01, S11-R04-TU03, S12-R07-TU11 | S12-R01-B01, S14-R08-B17, S14-R06-B12 |
+| Glycolysis | [4.2 Glycolysis](https://openstax.org/books/concepts-biology/pages/4-2-glycolysis) (OpenStax Concepts of Biology) | S11-R10-TU20, S12-R10-TU16, S14-R08-TU13, S16-R06-TU16, S11-R08-TU13 | S11-R07-B08, S11-R09-B21, S12-R15-B12 |
+| The citric acid cycle | [4.3 Citric Acid Cycle and Oxidative Phosphorylation](https://openstax.org/books/concepts-biology/pages/4-3-citric-acid-cycle-and-oxidative-phosphorylation) (OpenStax Concepts of Biology) | S12-R08-TU10, S13-R15-TU12 | S12-R12-B15, S13-R02-B08, S16-R02-B03, S11-R07-B22 |
+| Mitochondria | [3.3 Eukaryotic Cells](https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells) (OpenStax Concepts of Biology) | S16-R05-TU15, S11-R13-TU01, S15-R07-TU05 | S11-R01-B04 |
+| Fermentation | [4.4 Fermentation](https://openstax.org/books/concepts-biology/pages/4-4-fermentation) (OpenStax Concepts of Biology) | S12-R06-TU16, S16-R08-TU01 | S12-R05-B10, S13-R06-B06 |
+| The endosymbiotic theory | [13.2 Eukaryotic Origins](https://openstax.org/books/concepts-biology/pages/13-2-eukaryotic-origins) (OpenStax Concepts of Biology) | none | S11-R06-B22, S12-R09-B18, S13-R05-B06 |
+| Prokaryotes and eukaryotes | [3.2 Comparing Prokaryotic and Eukaryotic Cells](https://openstax.org/books/concepts-biology/pages/3-2-comparing-prokaryotic-and-eukaryotic-cells) (OpenStax Concepts of Biology) | S11-R05-TU06, S12-R01-TU01, S13-R03-TU22, S14-R06-TU22, S11-R06-TU06, S12-R04-TU18, S12-R16-TU10, S14-R10-TU06 | S11-R05-B01, S13-R05-B20, S13-R07-B02, S16-R01-B13, S16-R03-B11, S15-R04-B06 |
+| Plant cells and animal cells | [3.3 Eukaryotic Cells](https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells) (OpenStax Concepts of Biology) | S12-R07-TU02, S15-R01-TU09, S12-R02-TU02 | S11-R09-B09, S12-R06-B20 |
+| Ribosomes | [Ribosome](https://www.genome.gov/genetics-glossary/Ribosome) (National Human Genome Research Institute) | S11-R09-TU23, S12-R01-TU22, S14-R09-TU07, S16-R04-TU14, S13-R06-TU22 | none |
+| The nucleus and nucleolus | [3.3 Eukaryotic Cells](https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells) (OpenStax Concepts of Biology) | S14-R07-TU22, S14-R08-TU04 | S11-R09-B23, S13-R01-B07 |
+| The endoplasmic reticulum and Golgi | [3.3 Eukaryotic Cells](https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells) (OpenStax Concepts of Biology) | S12-R01-TU13, S12-R06-TU20, S16-R02-TU15, S11-R05-TU09 | none |
+| Lysosomes | [3.3 Eukaryotic Cells](https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells) (OpenStax Concepts of Biology) | S11-R05-TU21, S14-R02-TU08 | S12-R11-B06 |
+| The cytoskeleton | [3.3 Eukaryotic Cells](https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells) (OpenStax Concepts of Biology) | S11-R04-TU21, S15-R07-TU01 | S11-R03-B13, S12-R03-B18, S12-R06-B22, S12-R10-B03, S15-R03-B06 |
+| How single cells move | [13.3 Protists](https://openstax.org/books/concepts-biology/pages/13-3-protists) (OpenStax Concepts of Biology) | S11-R03-TU21 | S14-R02-B05, S12-R06-B09, S13-R06-B20 |
+| The four types of tissue | [4.1 Types of Tissues](https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues) (OpenStax Anatomy and Physiology 2e) | none | S14-R07-B12, S12-R07-B14, S12-R12-B11, S11-R16-B15 |
+| The cell membrane | [3.4 The Cell Membrane](https://openstax.org/books/concepts-biology/pages/3-4-the-cell-membrane) (OpenStax Concepts of Biology) | S11-R01-TU22, S12-R05-TU16, S15-R10-TU08, S16-R04-TU08, S12-R08-TU14 | none |
+| Osmosis and passive transport | [3.5 Passive Transport](https://openstax.org/books/concepts-biology/pages/3-5-passive-transport) (OpenStax Concepts of Biology) | S11-R02-TU06, S11-R08-TU19, S12-R11-TU06, S13-R08-TU17, S14-R05-TU19, S13-R16-TU10 | S11-R02-B10, S11-R02-B06, S16-R05-B15, S12-R16-B22 |
+| Active transport | [3.6 Active Transport](https://openstax.org/books/concepts-biology/pages/3-6-active-transport) (OpenStax Concepts of Biology) | S16-R02-TU03 | S11-R03-B21, S13-R10-B18, S11-R10-B14 |
+| The phases of mitosis | [6.2 The Cell Cycle](https://openstax.org/books/concepts-biology/pages/6-2-the-cell-cycle) (OpenStax Concepts of Biology) | S11-R12-TU16, S12-R13-TU04, S12-R14-TU21 | S12-R03-B12, S12-R05-B06, S12-R07-B17, S13-R01-B13, S12-R15-B23, S14-R03-B04 |
+| Mitosis makes two identical cells | [Mitosis](https://www.genome.gov/genetics-glossary/Mitosis) (National Human Genome Research Institute) | S11-R07-TU22, S12-R02-TU14 | S11-R09-B13 |
+| Interphase and copying DNA | [6.2 The Cell Cycle](https://openstax.org/books/concepts-biology/pages/6-2-the-cell-cycle) (OpenStax Concepts of Biology) | S11-R17-TU11, S15-R09-TU04 | S12-R05-B13, S16-R09-B06 |
+| Meiosis | [7.2 Meiosis](https://openstax.org/books/concepts-biology/pages/7-2-meiosis) (OpenStax Concepts of Biology) | S14-R04-TU08, S12-R17-TU20 | S13-R06-B09, S14-R11-B14, S14-R11-B01 |
+| Crossing over | [7.2 Meiosis](https://openstax.org/books/concepts-biology/pages/7-2-meiosis) (OpenStax Concepts of Biology) | S11-R10-TU14 | S11-R01-B22, S12-R09-B21, S12-R12-B05, S14-R09-B23, S15-R01-B04 |
+| Haploid and diploid cells | [Diploid](https://www.genome.gov/genetics-glossary/Diploid) (National Human Genome Research Institute) | S11-R11-TU21, S14-R13-TU23 | S12-R01-B22 |
+| Sister chromatids and centromeres | [Centromere](https://www.genome.gov/genetics-glossary/Centromere) (National Human Genome Research Institute) | S14-R10-TU13, S14-R11-TU11 | S14-R15-B12 |
+| DNA packing: chromatin and histones | [Chromatin](https://www.genome.gov/genetics-glossary/Chromatin) (National Human Genome Research Institute) | S12-R14-TU04 | S13-R02-B05, S14-R02-B04 |
+| Extra or missing chromosomes | [7.3 Variations in Meiosis](https://openstax.org/books/concepts-biology/pages/7-3-variations-in-meiosis) (OpenStax Concepts of Biology) | S12-R04-TU22, S16-R03-TU05, S12-R09-TU14, S14-R10-TU21, S14-R15-TU07 | S12-R08-B10, S12-R09-B06, S12-R17-B20 |
+| Programmed cell death | [Apoptosis](https://www.genome.gov/genetics-glossary/apoptosis) (National Human Genome Research Institute) | S12-R10-TU13, S14-R15-TU03 | S16-R05-B09 |
+| Cancer is uncontrolled cell growth | [What Is Cancer? - NCI](https://www.cancer.gov/about-cancer/understanding/what-is-cancer) (National Cancer Institute) | S13-R08-TU04, S13-R10-TU13 | S12-R07-B09, S12-R13-B10 |
+| From gene to mRNA to protein | [9.3 Transcription](https://openstax.org/books/concepts-biology/pages/9-3-transcription) (OpenStax Concepts of Biology) | S11-R07-TU02, S13-R17-TU01 | S14-R01-B07, S16-R01-B01, S13-R16-B22, S15-R06-B12 |
+| Codons and tRNA | [9.4 Translation](https://openstax.org/books/concepts-biology/pages/9-4-translation) (OpenStax Concepts of Biology) | S11-R11-TU19 | S12-R17-B13, S11-R05-B21, S12-R10-B16 |
+| DNA bases and base pairs | [9.1 The Structure of DNA](https://openstax.org/books/concepts-biology/pages/9-1-the-structure-of-dna) (OpenStax Concepts of Biology) | S14-R10-TU04, S15-R04-TU01, S16-R04-TU05, S11-R10-TU22 | S12-R03-B02, S12-R11-B21, S11-R05-B06 |
+| Genes and nucleic acids | [Gene](https://www.genome.gov/genetics-glossary/Gene) (National Human Genome Research Institute) | S14-R01-TU18, S14-R02-TU02 | S12-R04-B18 |
+| DNA replication | [9.2 DNA Replication](https://openstax.org/books/concepts-biology/pages/9-2-dna-replication) (OpenStax Concepts of Biology) | S11-R17-TU02, S16-R01-TU07 | S11-R15-B11, S12-R12-B23, S13-R04-B08, S15-R02-B08 |
+| How cells control their genes | [9.5 How Genes Are Regulated](https://openstax.org/books/concepts-biology/pages/9-5-how-genes-are-regulated) (OpenStax Concepts of Biology) | S12-R12-TU04, S14-R17-TU22, S15-R08-TU05, S12-R14-TU14 | S12-R17-B08, S14-R02-B21, S15-R01-B09 |
+| Alleles, genotype and phenotype | [8.2 Laws of Inheritance](https://openstax.org/books/concepts-biology/pages/8-2-laws-of-inheritance) (OpenStax Concepts of Biology) | S12-R05-TU06, S12-R12-TU15, S13-R05-TU20, S14-R07-TU03, S12-R05-TU10 | none |
+| Punnett squares | [8.2 Laws of Inheritance](https://openstax.org/books/concepts-biology/pages/8-2-laws-of-inheritance) (OpenStax Concepts of Biology) | S11-R02-TU02, S12-R09-TU08 | S11-R07-B04, S13-R07-B22, S15-R05-B08, S14-R14-B08, S14-R16-B21 |
+| Codominance and incomplete dominance | [8.3 Extensions of the Laws of Inheritance](https://openstax.org/books/concepts-biology/pages/8-3-extensions-of-the-laws-of-inheritance) (OpenStax Concepts of Biology) | none | S12-R06-B06, S13-R05-B13, S14-R01-B13 |
+| ABO blood types | [Blood typing: MedlinePlus Medical Encyclopedia](https://medlineplus.gov/ency/article/003345.htm) (MedlinePlus, National Library of Medicine) | none | S14-R16-B17, S13-R11-B21, S14-R05-B19 |
+| Sex-linked traits | [Sex Linked](https://www.genome.gov/genetics-glossary/Sex-Linked) (National Human Genome Research Institute) | none | S11-R03-B08, S12-R09-B14, S14-R06-B17 |
+| Mendel's laws | [8.2 Laws of Inheritance](https://openstax.org/books/concepts-biology/pages/8-2-laws-of-inheritance) (OpenStax Concepts of Biology) | S12-R09-TU18 | S12-R10-B13, S14-R02-B08 |
+| Types of mutation | [What kinds of gene variants are possible?: MedlinePlus Genetics](https://medlineplus.gov/genetics/understanding/mutationsanddisorders/possiblemutations/) (MedlinePlus, National Library of Medicine) | S14-R11-TU14, S15-R01-TU14 | S13-R16-B17, S14-R17-B11, S15-R06-B02, S15-R07-B01, S16-R08-B07 |
+| Dominant and recessive disorders | [What are the different ways a genetic condition can be inherited?: MedlinePlus Genetics](https://medlineplus.gov/genetics/understanding/inheritance/inheritancepatterns/) (MedlinePlus, National Library of Medicine) | S14-R16-TU17 | S11-R04-B03, S13-R15-B19 |
+| Restriction enzymes and plasmids | [10.1 Cloning and Genetic Engineering](https://openstax.org/books/concepts-biology/pages/10-1-cloning-and-genetic-engineering) (OpenStax Concepts of Biology) | S13-R14-TU14, S15-R02-TU12, S14-R14-TU05 | S16-R05-B03 |
+| DNA sequencing | [17.3 Whole-Genome Sequencing](https://openstax.org/books/biology-2e/pages/17-3-whole-genome-sequencing) (OpenStax Biology 2e) | S11-R11-TU17, S14-R12-TU23, S12-R11-TU10 | none |
+| What a virus is | [Virus](https://www.genome.gov/genetics-glossary/Virus) (National Human Genome Research Institute) | S11-R03-TU02, S14-R08-TU07, S15-R05-TU02 | S13-R04-B22, S13-R07-B04, S15-R09-B03 |
+| Bacteriophages | [21.2 Virus Infections and Hosts](https://openstax.org/books/biology-2e/pages/21-2-virus-infections-and-hosts) (OpenStax Biology 2e) | S13-R05-TU16, S11-R06-TU15 | S11-R10-B22, S11-R04-B14, S13-R13-B17, S15-R09-B09 |
+| Retroviruses and HIV | [17.1 Viruses](https://openstax.org/books/concepts-biology/pages/17-1-viruses) (OpenStax Concepts of Biology) | S11-R16-TU23, S13-R12-TU18, S12-R09-TU03, S11-R17-TU20 | S14-R09-B02 |
+| Fungi | [13.4 Fungi](https://openstax.org/books/concepts-biology/pages/13-4-fungi) (OpenStax Concepts of Biology) | S13-R01-TU22, S13-R03-TU02, S14-R14-TU13, S15-R02-TU02, S12-R17-TU01 | S11-R06-B09, S15-R03-B12, S16-R06-B10, S11-R15-B17 |
+| Protists | [13.3 Protists](https://openstax.org/books/concepts-biology/pages/13-3-protists) (OpenStax Concepts of Biology) | S13-R02-TU21, S13-R11-TU15 | S15-R04-B01, S13-R14-B21, S14-R04-B08 |
+| Archaea | [13.1 Prokaryotic Diversity](https://openstax.org/books/concepts-biology/pages/13-1-prokaryotic-diversity) (OpenStax Concepts of Biology) | S11-R09-TU09, S12-R12-TU05, S12-R15-TU16 | S11-R01-B15, S13-R08-B22 |
+| Binary fission and asexual reproduction | [6.4 Prokaryotic Cell Division](https://openstax.org/books/concepts-biology/pages/6-4-prokaryotic-cell-division) (OpenStax Concepts of Biology) | S11-R09-TU13, S12-R07-TU14, S16-R09-TU12 | S13-R04-B02, S14-R09-B20 |
+| Bacteria shapes and endospores | [3.3 Unique Characteristics of Prokaryotic Cells](https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells) (OpenStax Microbiology) | S13-R10-TU03, S13-R11-TU21 | S14-R03-B21 |
+| The Gram stain and bacterial cell walls | [2.4 Staining Microscopic Specimens](https://openstax.org/books/microbiology/pages/2-4-staining-microscopic-specimens) (OpenStax Microbiology) | S13-R11-TU10, S14-R11-TU08, S14-R05-TU03 | S12-R15-B19 |
+| Antibiotics work on bacteria, not viruses | [Antibiotics: MedlinePlus](https://medlineplus.gov/antibiotics.html) (MedlinePlus, National Library of Medicine) | S13-R07-TU11 | S16-R02-B15, S14-R07-B15, S11-R08-B13, S14-R11-B03 |
+| Vaccines | [Vaccines](https://medlineplus.gov/vaccines.html) (MedlinePlus, National Library of Medicine) | S13-R05-TU10, S15-R05-TU07, S16-R01-TU16 | none |
+| Which germs cause which diseases | [Infectious Disease](https://medlineplus.gov/infectiousdiseases.html) (MedlinePlus, National Library of Medicine) | S15-R02-TU03, S15-R01-TU13 | S13-R10-B16, S14-R15-B07, S13-R15-B23 |
+| Plants with and without vascular tissue | [14.1 The Plant Kingdom](https://openstax.org/books/concepts-biology/pages/14-1-the-plant-kingdom) (OpenStax Concepts of Biology) | S11-R01-TU15 | S11-R05-B15, S13-R10-B13, S14-R12-B23, S15-R02-B02, S15-R03-B02 |
+| Gymnosperms | [14.3 Seed Plants: Gymnosperms](https://openstax.org/books/concepts-biology/pages/14-3-seed-plants-gymnosperms) (OpenStax Concepts of Biology) | none | S13-R02-B02, S13-R05-B10, S14-R04-B12 |
+| Flowering plants | [14.4 Seed Plants: Angiosperms](https://openstax.org/books/concepts-biology/pages/14-4-seed-plants-angiosperms) (OpenStax Concepts of Biology) | S11-R03-TU13, S13-R07-TU17, S13-R14-TU21, S12-R17-TU16 | S14-R17-B19, S13-R13-B21 |
+| Xylem and phloem | [30.5 Transport of Water and Solutes in Plants](https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants) (OpenStax Biology 2e) | S11-R07-TU04, S11-R16-TU11, S13-R03-TU12 | S11-R08-B04, S13-R12-B18, S14-R03-B09, S15-R02-B13 |
+| Stomata | [30.4 Leaves](https://openstax.org/books/biology-2e/pages/30-4-leaves) (OpenStax Biology 2e) | S11-R04-TU01, S13-R09-TU03, S14-R17-TU05, S15-R08-TU10 | none |
+| Meristems | [14.1 The Plant Kingdom](https://openstax.org/books/concepts-biology/pages/14-1-the-plant-kingdom) (OpenStax Concepts of Biology) | S11-R15-TU11, S13-R08-TU05 | S13-R04-B07 |
+| Lignin and wood | [30.2 Stems](https://openstax.org/books/biology-2e/pages/30-2-stems) (OpenStax Biology 2e) | S11-R12-TU23, S13-R11-TU03, S15-R03-TU11, S16-R01-TU04 | S12-R02-B07 |
+| The organs of a plant | [30.1 The Plant Body](https://openstax.org/books/biology-2e/pages/30-1-the-plant-body) (OpenStax Biology 2e) | S13-R17-TU13, S11-R10-TU05 | S12-R15-B03, S14-R06-B10 |
+| How animals communicate | [Ant Colony](https://askabiologist.asu.edu/explore/secrets-superorganism) (Ask A Biologist, Arizona State University) | S13-R09-TU06, S14-R10-TU18 | S13-R03-B02, S11-R06-B15 |
+| Imprinting and altruism | [45.7 Behavioral Biology: Proximate and Ultimate Causes of Behavior](https://openstax.org/books/biology-2e/pages/45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior) (OpenStax Biology 2e) | none | S15-R07-B06, S16-R04-B02, S15-R07-B11 |
+| Germ layers | [18.2 Development and Organogenesis](https://openstax.org/books/concepts-biology/pages/18-2-development-and-organogenesis) (OpenStax Concepts of Biology) | S11-R17-TU16 | S13-R14-B04, S16-R07-B06 |
+| The amniotic egg | [29.4 Reptiles](https://openstax.org/books/biology-2e/pages/29-4-reptiles) (OpenStax Biology 2e) | S12-R10-TU09, S13-R14-TU04, S13-R06-TU09 | S13-R13-B12 |
+| Body symmetry | [27.2 Features Used to Classify Animals](https://openstax.org/books/biology-2e/pages/27-2-features-used-to-classify-animals) (OpenStax Biology 2e) | S12-R08-TU22, S12-R14-TU18, S13-R02-TU14, S14-R12-TU18, S14-R01-TU22 | S11-R01-B21 |
+| Arthropods | [15.3 Flatworms, Nematodes, and Arthropods](https://openstax.org/books/concepts-biology/pages/15-3-flatworms-nematodes-and-arthropods) (OpenStax Concepts of Biology) | S11-R14-TU19, S13-R06-TU06, S15-R01-TU04, S13-R01-TU04, S15-R05-TU13, S13-R16-TU14 | S13-R10-B09, S16-R03-B05, S13-R11-B03 |
+| Sponges and cnidarians | [15.2 Sponges and Cnidarians](https://openstax.org/books/concepts-biology/pages/15-2-sponges-and-cnidarians) (OpenStax Concepts of Biology) | S13-R05-TU13 | S11-R14-B19, S12-R02-B14, S13-R11-B13, S14-R13-B20, S11-R17-B16 |
+| Mollusks | [15.4 Mollusks and Annelids](https://openstax.org/books/concepts-biology/pages/15-4-mollusks-and-annelids) (OpenStax Concepts of Biology) | none | S13-R06-B22, S13-R12-B15, S14-R15-B03 |
+| Segmented worms | [15.4 Mollusks and Annelids](https://openstax.org/books/concepts-biology/pages/15-4-mollusks-and-annelids) (OpenStax Concepts of Biology) | S13-R01-TU18, S13-R13-TU21 | S12-R09-B08, S14-R08-B01 |
+| Chordates | [15.5 Echinoderms and Chordates](https://openstax.org/books/concepts-biology/pages/15-5-echinoderms-and-chordates) (OpenStax Concepts of Biology) | S12-R02-TU21, S12-R14-TU11, S13-R02-TU08, S16-R06-TU10, S13-R07-TU02 | none |
+| Mammals | [15.6 Vertebrates](https://openstax.org/books/concepts-biology/pages/15-6-vertebrates) (OpenStax Concepts of Biology) | S13-R01-TU13, S13-R02-TU02, S15-R04-TU06, S15-R02-TU13 | S12-R10-B09, S14-R08-B20, S13-R13-B09, S13-R02-B14 |
+| Sharks, rays and bony fish | [15.6 Vertebrates](https://openstax.org/books/concepts-biology/pages/15-6-vertebrates) (OpenStax Concepts of Biology) | S14-R15-TU12 | S13-R15-B12, S16-R07-B18, S16-R07-B12 |
+| Amphibians | [15.6 Vertebrates](https://openstax.org/books/concepts-biology/pages/15-6-vertebrates) (OpenStax Concepts of Biology) | S14-R05-TU21, S12-R12-TU11 | S13-R09-B18 |
+| Taxonomic ranks and scientific names | [12.1 Organizing Life on Earth](https://openstax.org/books/concepts-biology/pages/12-1-organizing-life-on-earth) (OpenStax Concepts of Biology) | S11-R01-TU21, S13-R08-TU10, S12-R03-TU02, S14-R03-TU17, S16-R02-TU09 | none |
+| The three domains of life | [12.1 Organizing Life on Earth](https://openstax.org/books/concepts-biology/pages/12-1-organizing-life-on-earth) (OpenStax Concepts of Biology) | S12-R08-TU05, S13-R01-TU20, S13-R11-TU04, S13-R12-TU12, S14-R03-TU10, S16-R09-TU15 | none |
+| Species and reproductive isolation | [18.2 Formation of New Species](https://openstax.org/books/biology-2e/pages/18-2-formation-of-new-species) (OpenStax Biology 2e) | S13-R14-TU11, S13-R08-TU22, S13-R13-TU12, S12-R15-TU12 | S14-R13-B02, S16-R01-B07, S14-R10-B21, S13-R07-B14 |
+| Autotrophs and heterotrophs | [20.1 Energy Flow through Ecosystems](https://openstax.org/books/concepts-biology/pages/20-1-energy-flow-through-ecosystems) (OpenStax Concepts of Biology) | S11-R01-TU04 | S13-R14-B18, S11-R08-B03 |
+| Nitrogen fixation | [31.3 Nutritional Adaptations of Plants](https://openstax.org/books/biology-2e/pages/31-3-nutritional-adaptations-of-plants) (OpenStax Biology 2e) | S12-R11-TU15, S14-R12-TU08, S14-R17-TU04, S15-R06-TU02, S12-R14-TU13 | S11-R12-B20 |
+| Biomes on land | [20.3 Terrestrial Biomes](https://openstax.org/books/concepts-biology/pages/20-3-terrestrial-biomes) (OpenStax Concepts of Biology) | S12-R03-TU07 | S12-R03-B17, S14-R01-B01, S14-R11-B19, S12-R11-B13 |
+| Trophic levels | [20.1 Energy Flow through Ecosystems](https://openstax.org/books/concepts-biology/pages/20-1-energy-flow-through-ecosystems) (OpenStax Concepts of Biology) | S16-R07-TU12 | S13-R03-B08, S13-R08-B17, S14-R05-B16 |
+| Symbiosis | [19.4 Community Ecology](https://openstax.org/books/concepts-biology/pages/19-4-community-ecology) (OpenStax Concepts of Biology) | S11-R13-TU06, S14-R13-TU08, S16-R04-TU11 | S15-R10-B13, S13-R17-B08 |
+| Mycorrhizae and lichens | [13.4 Fungi](https://openstax.org/books/concepts-biology/pages/13-4-fungi) (OpenStax Concepts of Biology) | S13-R06-TU16, S13-R09-TU14, S15-R04-TU05, S15-R10-TU02 | S15-R06-B07 |
+| What limits a population | [19.2 Population Growth and Regulation](https://openstax.org/books/concepts-biology/pages/19-2-population-growth-and-regulation) (OpenStax Concepts of Biology) | none | S13-R07-B17, S15-R08-B15, S16-R02-B09, S16-R09-B12 |
+| Communities and succession | [19.4 Community Ecology](https://openstax.org/books/concepts-biology/pages/19-4-community-ecology) (OpenStax Concepts of Biology) | S14-R08-TU20, S13-R17-TU08 | S12-R01-B13, S13-R04-B14, S15-R05-B13 |
+| Mass extinctions | [47.1 The Biodiversity Crisis](https://openstax.org/books/biology-2e/pages/47-1-the-biodiversity-crisis) (OpenStax Biology 2e) | S12-R16-TU14, S14-R08-TU01, S16-R03-TU11 | S14-R10-B06, S14-R02-B14 |
+| The order of life on Earth | [Geologic Time Scale](https://www.nps.gov/subjects/geology/time-scale.htm) (National Park Service) | S14-R15-TU17 | S14-R12-B18, S15-R10-B03, S14-R07-B19, S14-R03-B12, S14-R14-B01, S11-R02-B02 |
+| Evidence for evolution | [11.3 Evidence of Evolution](https://openstax.org/books/concepts-biology/pages/11-3-evidence-of-evolution) (OpenStax Concepts of Biology) | S14-R10-TU09 | S11-R06-B01, S11-R12-B23, S13-R08-B14 |
+| Directional selection | [19.3 Adaptive Evolution](https://openstax.org/books/biology-2e/pages/19-3-adaptive-evolution) (OpenStax Biology 2e) | S11-R09-TU01, S14-R13-TU16 | S13-R06-B16 |
+| Selection in action | [Natural selection at work](https://evolution.berkeley.edu/evolution-101/mechanisms-the-processes-of-evolution/natural-selection-at-work/) (Understanding Evolution, UC Berkeley) | S14-R09-TU16, S13-R16-TU08 | S13-R16-B10, S14-R07-B11 |
+| Warning colors and mimicry | [45.6 Community Ecology](https://openstax.org/books/biology-2e/pages/45-6-community-ecology) (OpenStax Biology 2e) | none | S12-R04-B14, S12-R07-B11, S14-R10-B13, S14-R12-B03 |
+| How blood flows through the heart | [How the Heart Works - How Blood Flows through the Heart](https://www.nhlbi.nih.gov/health/heart/blood-flow) (National Heart, Lung, and Blood Institute) | S12-R13-TU21, S13-R16-TU17, S13-R17-TU16, S14-R01-TU13, S13-R05-TU06 | S11-R01-B10, S11-R08-B01, S12-R03-B08, S14-R04-B21, S14-R16-B09, S11-R05-B09, S11-R13-B06, S14-R05-B03, S14-R06-B14, S15-R09-B04 |
+| Valves in the heart and veins | [16.3 Circulatory and Respiratory Systems](https://openstax.org/books/concepts-biology/pages/16-3-circulatory-and-respiratory-systems) (OpenStax Concepts of Biology) | S13-R10-TU22, S11-R06-TU01 | S16-R03-B17 |
+| Arteries, veins and capillaries | [16.3 Circulatory and Respiratory Systems](https://openstax.org/books/concepts-biology/pages/16-3-circulatory-and-respiratory-systems) (OpenStax Concepts of Biology) | S14-R02-TU14, S14-R03-TU04, S12-R07-TU22 | S13-R03-B12, S16-R04-B08, S11-R14-B07 |
+| Red blood cells and hemoglobin | [18.3 Erythrocytes](https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes) (OpenStax Anatomy and Physiology 2e) | S11-R14-TU23, S12-R09-TU21, S13-R03-TU08, S13-R03-TU17, S14-R03-TU21, S15-R09-TU09, S14-R04-TU12 | S11-R11-B17, S13-R15-B03 |
+| The parts of blood | [40.2 Components of the Blood](https://openstax.org/books/biology-2e/pages/40-2-components-of-the-blood) (OpenStax Biology 2e) | S11-R14-TU15, S12-R13-TU12, S14-R04-TU16, S13-R09-TU21 | S12-R08-B05 |
+| Gas exchange in the lungs | [16.3 Circulatory and Respiratory Systems](https://openstax.org/books/concepts-biology/pages/16-3-circulatory-and-respiratory-systems) (OpenStax Concepts of Biology) | S12-R07-TU17, S12-R09-TU06 | S11-R02-B19, S14-R07-B03, S15-R09-B14, S14-R01-B22 |
+| Antibodies | [Antibody](https://www.genome.gov/genetics-glossary/Antibody) (National Human Genome Research Institute) | S11-R05-TU01, S15-R09-TU08 | S15-R05-B03 |
+| Allergies and histamine | [17.4 Disruptions in the Immune System](https://openstax.org/books/concepts-biology/pages/17-4-disruptions-in-the-immune-system) (OpenStax Concepts of Biology) | S13-R15-TU03, S14-R14-TU01, S15-R03-TU02, S15-R06-TU12 | S11-R12-B09, S16-R08-B13 |
+| The lymphatic system | [Components of the Lymphatic System](https://training.seer.cancer.gov/anatomy/lymphatic/components/) (SEER Training, National Cancer Institute) | S14-R06-TU17 | S14-R06-B22, S12-R11-B15 |
+| The path of food | [16.2 Digestive System](https://openstax.org/books/concepts-biology/pages/16-2-digestive-system) (OpenStax Concepts of Biology) | S14-R06-TU04 | S11-R17-B22, S12-R02-B21, S12-R07-B02, S13-R09-B21, S16-R06-B16, S13-R09-B06 |
+| The small intestine | [Small & Large Intestine](https://training.seer.cancer.gov/anatomy/digestive/regions/intestine.html) (SEER Training, National Cancer Institute) | S11-R16-TU21, S12-R03-TU17, S11-R17-TU22 | none |
+| Digestive juices and enzymes | [16.2 Digestive System](https://openstax.org/books/concepts-biology/pages/16-2-digestive-system) (OpenStax Concepts of Biology) | S11-R07-TU18, S12-R05-TU20, S15-R07-TU11, S11-R09-TU21 | S11-R11-B19, S14-R09-B07, S11-R15-B21, S11-R14-B23 |
+| What the liver does | [Accessory Organs](https://training.seer.cancer.gov/anatomy/digestive/regions/accessory.html) (SEER Training, National Cancer Institute) | S11-R15-TU21, S11-R13-TU22 | S13-R09-B17, S12-R02-B02 |
+| What the kidneys do | [Your Kidneys & How They Work](https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work) (National Institute of Diabetes and Digestive and Kidney Diseases) | S14-R08-TU17, S13-R17-TU03, S14-R13-TU02 | S11-R08-B19, S12-R03-B22, S12-R13-B04, S13-R12-B11, S13-R14-B11 |
+| Insulin and glucagon | [16.4 Endocrine System](https://openstax.org/books/concepts-biology/pages/16-4-endocrine-system) (OpenStax Concepts of Biology) | S11-R14-TU07, S13-R04-TU07, S14-R07-TU15, S12-R13-TU10 | S11-R06-B06, S11-R16-B11, S12-R10-B22, S14-R08-B12 |
+| Hormones and glands | [16.4 Endocrine System](https://openstax.org/books/concepts-biology/pages/16-4-endocrine-system) (OpenStax Concepts of Biology) | S11-R12-TU05, S11-R16-TU15, S12-R06-TU22, S13-R04-TU14, S14-R03-TU09, S11-R15-TU17 | S13-R10-B03 |
+| Signals between cells | [9.1 Signaling Molecules and Cellular Receptors](https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors) (OpenStax Biology 2e) | S11-R11-TU05, S15-R10-TU03 | S12-R12-B18 |
+| Steroid hormones | [37.1 Types of Hormones](https://openstax.org/books/biology-2e/pages/37-1-types-of-hormones) (OpenStax Biology 2e) | S13-R16-TU04 | S13-R17-B03, S14-R16-B12 |
+| Feedback loops | [1.5 Homeostasis](https://openstax.org/books/anatomy-and-physiology-2e/pages/1-5-homeostasis) (OpenStax Anatomy and Physiology 2e) | S12-R01-TU18 | S13-R05-B16, S14-R05-B12 |
+| The hypothalamus | [16.6 Nervous System](https://openstax.org/books/concepts-biology/pages/16-6-nervous-system) (OpenStax Concepts of Biology) | S13-R15-TU23, S14-R16-TU21, S12-R11-TU21, S16-R07-TU06 | S15-R02-B03, S11-R14-B01, S12-R17-B16 |
+| Fight or flight | [16.6 Nervous System](https://openstax.org/books/concepts-biology/pages/16-6-nervous-system) (OpenStax Concepts of Biology) | S14-R11-TU01 | S13-R13-B04, S14-R15-B20, S14-R14-B05, S13-R11-B06 |
+| Parts of a neuron | [Neuron Diagram & Types](https://askabiologist.asu.edu/neuron-anatomy) (Ask A Biologist, Arizona State University) | S11-R13-TU19, S13-R16-TU22, S14-R07-TU19, S14-R09-TU23 | none |
+| Synapses and neurotransmitters | [16.6 Nervous System](https://openstax.org/books/concepts-biology/pages/16-6-nervous-system) (OpenStax Concepts of Biology) | S13-R01-TU01, S14-R04-TU21, S13-R14-TU18, S13-R11-TU06 | S11-R10-B20, S11-R15-B05, S13-R02-B21, S14-R04-B02, S14-R01-B04 |
+| Action potentials | [16.6 Nervous System](https://openstax.org/books/concepts-biology/pages/16-6-nervous-system) (OpenStax Concepts of Biology) | S14-R01-TU20 | S11-R17-B02, S15-R09-B08 |
+| Myelin and glial cells | [Nerve Tissue](https://training.seer.cancer.gov/anatomy/nervous/tissue.html) (SEER Training, National Cancer Institute) | S14-R09-TU20, S11-R13-TU17 | S11-R17-B11, S13-R08-B10 |
+| Reflexes | [16.6 Nervous System](https://openstax.org/books/concepts-biology/pages/16-6-nervous-system) (OpenStax Concepts of Biology) | S13-R01-TU07 | S12-R13-B17, S15-R08-B10, S14-R15-B17 |
+| Parts of the brain | [Parts of the Brain](https://askabiologist.asu.edu/parts-of-the-brain) (Ask A Biologist, Arizona State University) | S13-R02-TU05, S13-R13-TU04 | S11-R13-B01, S14-R10-B18, S15-R04-B11, S13-R16-B14 |
+| The central and peripheral nervous systems | [16.6 Nervous System](https://openstax.org/books/concepts-biology/pages/16-6-nervous-system) (OpenStax Concepts of Biology) | S14-R14-TU17, S15-R06-TU07, S13-R13-TU17 | S13-R01-B22, S13-R15-B16 |
+| Alzheimer's disease | [Alzheimer's disease: MedlinePlus Genetics](https://medlineplus.gov/genetics/condition/alzheimers-disease/) (MedlinePlus, National Library of Medicine) | S12-R01-TU04, S13-R08-TU14, S14-R06-TU10 | none |
+| Dopamine and Parkinson's disease | [Parkinson's Disease](https://medlineplus.gov/parkinsonsdisease.html) (MedlinePlus, National Library of Medicine) | S16-R06-TU07 | S14-R08-B13, S16-R08-B04 |
+| How the eye works | [How the Eyes Work](https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work) (National Eye Institute) | S14-R09-TU02, S12-R03-TU22, S14-R15-TU20 | S13-R01-B18, S13-R17-B11, S14-R08-B08, S13-R05-B04, S14-R12-B08 |
+| Rods, cones and color vision | [How Do We See Light?](https://askabiologist.asu.edu/rods-and-cones) (Ask A Biologist, Arizona State University) | S14-R16-TU06 | S13-R12-B23, S15-R03-B07 |
+| How the ear works | [14.1 Sensory Perception](https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception) (OpenStax Anatomy and Physiology 2e) | S14-R04-TU04, S14-R12-TU13 | S11-R10-B05, S13-R03-B17, S14-R11-B08, S14-R01-B18 |
+| Three types of muscle | [Muscle Types](https://training.seer.cancer.gov/anatomy/muscular/types.html) (SEER Training, National Cancer Institute) | S12-R10-TU03, S14-R11-TU19, S14-R12-TU03, S12-R01-TU07 | S11-R13-B17, S12-R08-B17, S13-R17-B13, S14-R13-B16 |
+| How muscles contract | [16.5 Musculoskeletal System](https://openstax.org/books/concepts-biology/pages/16-5-musculoskeletal-system) (OpenStax Concepts of Biology) | S13-R09-TU18 | S14-R17-B22, S11-R16-B21 |
+| Types of joints | [38.3 Joints and Skeletal Movement](https://openstax.org/books/biology-2e/pages/38-3-joints-and-skeletal-movement) (OpenStax Biology 2e) | S12-R13-TU09, S14-R13-TU20, S12-R12-TU18 | S12-R01-B18 |
+| Cartilage and tendons | [4.3 Connective Tissue Supports and Protects](https://openstax.org/books/anatomy-and-physiology-2e/pages/4-3-connective-tissue-supports-and-protects) (OpenStax Anatomy and Physiology 2e) | S11-R06-TU09, S13-R10-TU09, S16-R05-TU06 | S16-R07-B15 |
+| Collagen | [4.3 Connective Tissue Supports and Protects](https://openstax.org/books/anatomy-and-physiology-2e/pages/4-3-connective-tissue-supports-and-protects) (OpenStax Anatomy and Physiology 2e) | S12-R04-TU14 | S11-R13-B19, S12-R14-B21 |
+| From egg to embryo | [18.3 Human Reproduction](https://openstax.org/books/concepts-biology/pages/18-3-human-reproduction) (OpenStax Concepts of Biology) | S14-R05-TU12, S16-R01-TU01, S11-R04-TU14 | S11-R07-B02, S14-R13-B08, S16-R08-B01 |
 
 ## 1. Newton's second law: force, mass and acceleration
 
-- **Focus sentence:** Use force = mass × acceleration, or acceleration = force ÷ mass, and change grams to kilograms first.
+- **Focus:** Use force = mass × acceleration, or acceleration = force ÷ mass, and change grams to kilograms first.
 - **Lesson:** [Newton's Second Law](https://www.physicsclassroom.com/tutorial/newtons-laws/newtons-second-law/newtons-second-law), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "The BIG Equation" gives a = F ÷ m and F = m × a. Then try the table in "Your Turn to Practice", which finds force, mass and acceleration.
 
@@ -252,7 +402,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 2. Work is force times distance in the direction of the force
 
-- **Focus sentence:** Multiply the force by the distance moved in the force's direction; if nothing moves that way, the work is zero.
+- **Focus:** Multiply the force by the distance moved in the force's direction; if nothing moves that way, the work is zero.
 - **Lesson:** [9.1 Work, Power, and the Work–Energy Theorem](https://openstax.org/books/physics/pages/9-1-work-power-and-the-work-energy-theorem), OpenStax Physics. Level: high school. Type: web page.
 - **Where to look:** "The Work–Energy Theorem" starts with W = fd, why homework is not work, and the rock being lifted and carried.
 
@@ -270,7 +420,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 3. Kinetic energy: ½mv² and the square of speed
 
-- **Focus sentence:** Use kinetic energy = ½ × mass × speed², with mass in kilograms, so twice the speed gives four times the energy.
+- **Focus:** Use kinetic energy = ½ × mass × speed², with mass in kilograms, so twice the speed gives four times the energy.
 - **Lesson:** [Kinetic Energy](https://www.physicsclassroom.com/tutorial/work-and-energy/forms-of-energy/kinetic-energy), The Physics Classroom. Level: high school, plain language. Type: short web page with practice.
 - **Where to look:** The formula near the top, and the paragraph under it on two, three and four times the speed. Questions 1 and 2 in "Check Your Understanding" show both ideas with numbers. An object at rest has a speed of zero, so the formula gives zero.
 
@@ -283,7 +433,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 4. Conduction, convection and radiation
 
-- **Focus sentence:** Conduction is heat moving by touch, convection is heat carried by a moving liquid or gas, and radiation is heat carried by waves that need no material.
+- **Focus:** Conduction is heat moving by touch, convection is heat carried by a moving liquid or gas, and radiation is heat carried by waves that need no material.
 - **Lesson:** [Methods of Heat Transfer](https://www.physicsclassroom.com/tutorial/Thermal-Physics/heat-and-temperature/methods-of-heat-transfer), The Physics Classroom. Level: high school, plain language. Type: web page.
 - **Where to look:** The start of each part: "Conduction - A Particle View" (a hot can in cold water), "Heat Transfer by Convection" (a pot of water on a stove) and "Heat Transfer by Radiation" (the Sun).
 
@@ -297,7 +447,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 5. Wave speed equals frequency times wavelength
 
-- **Focus sentence:** Use speed = frequency × wavelength, and remember that light travels at about 3 × 10⁸ meters per second and sound in air at about 340.
+- **Focus:** Use speed = frequency × wavelength, and remember that light travels at about 3 × 10⁸ meters per second and sound in air at about 340.
 - **Lesson:** [The Wave Equation](https://www.physicsclassroom.com/tutorial/vibrations-and-waves/properties-of-a-wave/wave-equation), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The line "Speed = Wavelength • Frequency" and the slinky table under it. Question 4 in "Check Your Understanding" (the hummingbird) finds a wavelength from the speed of sound.
 
@@ -316,7 +466,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 6. Ohm's law: voltage, current and resistance
 
-- **Focus sentence:** Voltage equals current times resistance, so any two of them give you the third.
+- **Focus:** Voltage equals current times resistance, so any two of them give you the third.
 - **Lesson:** [Ohm's Law](https://www.physicsclassroom.com/tutorial/Electric-Circuits/electrical-resistance-delta-vir-relationship/ohms-law), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The equation at the top, where ΔV means voltage, and the table in "Ohm's Law as a Predictor of Current".
 
@@ -331,7 +481,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 7. Equivalent resistance of resistors in parallel
 
-- **Focus sentence:** Add the reciprocals of the resistances, then flip the result; the total is always less than the smallest resistor.
+- **Focus:** Add the reciprocals of the resistances, then flip the result; the total is always less than the smallest resistor.
 - **Lesson:** [Parallel Circuits](https://www.physicsclassroom.com/tutorial/Electric-Circuits/circuit-connections/parallel-circuits#Equivalent-Resistance), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** Go to "Equivalent Resistance": two 4-ohm resistors make 2 ohms, then the formula and two worked cases. The first part, on current, is not needed.
 
@@ -343,7 +493,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 8. Nuclear fission splits atoms and nuclear fusion joins them
 
-- **Focus sentence:** Decide whether a heavy nucleus such as uranium is splitting, or light nuclei such as hydrogen (including deuterium and tritium) are joining.
+- **Focus:** Decide whether a heavy nucleus such as uranium is splitting, or light nuclei such as hydrogen (including deuterium and tritium) are joining.
 - **Lesson:** [Fission and Fusion: What is the Difference?](https://www.energy.gov/ne/articles/fission-and-fusion-what-difference), U.S. Department of Energy. Level: general readers. Type: very short web page with a video.
 - **Where to look:** The two short sections "Fission" (uranium splits, used in power plants) and "Fusion" (hydrogen atoms join, as in the Sun).
 
@@ -358,7 +508,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 9. Photovoltaic cells turn light directly into electricity
 
-- **Focus sentence:** Name the energy that goes in, which is light (radiant energy), and the energy that comes out, which is electricity.
+- **Focus:** Name the energy that goes in, which is light (radiant energy), and the energy that comes out, which is electricity.
 - **Lesson:** [Photovoltaics and electricity](https://www.eia.gov/energyexplained/solar/photovoltaics-and-electricity.php), U.S. Energy Information Administration. Level: general readers. Type: web page.
 - **Where to look:** "Photovoltaic cells", first paragraph, and "The flow of electricity in a solar cell".
 
@@ -370,7 +520,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 10. Hydrogen fuel cells make electricity and water
 
-- **Focus sentence:** Remember what goes in, hydrogen and oxygen, and what comes out: electricity, water and a little heat.
+- **Focus:** Remember what goes in, hydrogen and oxygen, and what comes out: electricity, water and a little heat.
 - **Lesson:** [Use of hydrogen](https://www.eia.gov/energyexplained/hydrogen/use-of-hydrogen.php), U.S. Energy Information Administration. Level: general readers. Type: web page.
 - **Where to look:** "Hydrogen fuel cells produce electricity": the first paragraph and the fuel cell diagram.
 
@@ -381,7 +531,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 11. Displacement is the straight line from start to finish
 
-- **Focus sentence:** Distance is the whole path traveled, but displacement is only how far and in what direction the end is from the start.
+- **Focus:** Distance is the whole path traveled, but displacement is only how far and in what direction the end is from the start.
 - **Lesson:** [Distance and Displacement](https://www.physicsclassroom.com/tutorial/1d-kinematics/language-of-kinematics/distance-and-displacement), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The physics teacher who walks 12 meters and ends with a displacement of 0.
 
@@ -394,7 +544,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 12. Velocity is speed with a direction
 
-- **Focus sentence:** Velocity is speed with a direction, and over a whole trip average velocity is displacement divided by time while average speed is distance divided by time.
+- **Focus:** Velocity is speed with a direction, and over a whole trip average velocity is displacement divided by time while average speed is distance divided by time.
 - **Lesson:** [Speed and Velocity](https://www.physicsclassroom.com/tutorial/1d-kinematics/language-of-kinematics/speed-and-velocity), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Velocity as a Vector Quantity", then the teacher's round trip in "Calculating Average Speed and Average Velocity", where the average velocity is 0.
 
@@ -410,7 +560,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 13. Average speed is distance divided by time
 
-- **Focus sentence:** Divide the distance by the time, or multiply speed by time to get distance, and make the units match first.
+- **Focus:** Divide the distance by the time, or multiply speed by time to get distance, and make the units match first.
 - **Lesson:** [Speed and Velocity](https://www.physicsclassroom.com/tutorial/1d-kinematics/language-of-kinematics/speed-and-velocity), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Calculating Average Speed and Average Velocity".
 
@@ -425,7 +575,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 14. Acceleration is the change in velocity divided by time
 
-- **Focus sentence:** Acceleration is the change in velocity divided by the time, so speeding up, slowing down and turning all count, and constant velocity means zero acceleration.
+- **Focus:** Acceleration is the change in velocity divided by the time, so speeding up, slowing down and turning all count, and constant velocity means zero acceleration.
 - **Lesson:** [Acceleration](https://www.physicsclassroom.com/tutorial/1d-kinematics/language-of-kinematics/acceleration), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The first part on what acceleration means, then "Calculating the Average Acceleration".
 
@@ -443,7 +593,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 15. Distance traveled with constant acceleration
 
-- **Focus sentence:** Distance is the starting speed times the time, plus half the acceleration times the time squared.
+- **Focus:** Distance is the starting speed times the time, plus half the acceleration times the time squared.
 - **Lesson:** [Kinematic Equations](https://www.physicsclassroom.com/tutorial/1d-kinematics/kinematic-equations/kinematic-equations), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "The BIG 4": the equation d = vi·t + ½·a·t², where vi is the starting velocity.
 
@@ -457,7 +607,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 16. Free fall: gravity accelerates everything downward at 9.8 meters per second squared
 
-- **Focus sentence:** Without air resistance, everything near the Earth accelerates downward at 9.8 meters per second squared, on the way up and on the way down.
+- **Focus:** Without air resistance, everything near the Earth accelerates downward at 9.8 meters per second squared, on the way up and on the way down.
 - **Lesson:** [Kinematic Equations and Free Fall](https://www.physicsclassroom.com/tutorial/1d-kinematics/kinematic-equations/kinematic-equations-and-free-fall), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Applying Free Fall Concepts to Problem-Solving", then Example Problems A (dropped) and B (thrown up).
 
@@ -474,7 +624,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 17. Terminal velocity: air resistance balances weight
 
-- **Focus sentence:** Air resistance grows as an object falls faster, until it equals the weight, the net force is zero and the speed stays the same.
+- **Focus:** Air resistance grows as an object falls faster, until it equals the weight, the net force is zero and the speed stays the same.
 - **Lesson:** [Free Fall and Air Resistance](https://www.physicsclassroom.com/tutorial/newtons-laws/newtons-second-law/free-fall-and-air-resistance), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The two skydivers of different mass, in the part about falling with air resistance.
 
@@ -486,7 +636,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 18. Projectiles: sideways speed stays the same, up and down speed changes
 
-- **Focus sentence:** Without air resistance, gravity changes only the vertical speed, so the horizontal speed is constant and the path is a parabola.
+- **Focus:** Without air resistance, gravity changes only the vertical speed, so the horizontal speed is constant and the path is a parabola.
 - **Lesson:** [5.3 Projectile Motion](https://openstax.org/books/physics/pages/5-3-projectile-motion), OpenStax Physics. Level: high school. Type: textbook section.
 - **Where to look:** "Properties of Projectile Motion", and the note on range that two launch angles adding to 90 degrees give the same range.
 
@@ -501,7 +651,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 19. Combine two perpendicular velocities with the Pythagorean theorem
 
-- **Focus sentence:** When two parts of a velocity are at right angles, the speed is the square root of one part squared plus the other part squared.
+- **Focus:** When two parts of a velocity are at right angles, the speed is the square root of one part squared plus the other part squared.
 - **Lesson:** [5.2 Vector Addition and Subtraction: Analytical Methods](https://openstax.org/books/physics/pages/5-2-vector-addition-and-subtraction-analytical-methods), OpenStax Physics. Level: high school. Type: textbook section.
 - **Where to look:** "Components of Vectors" and the part where the Pythagorean theorem gives the size of the resultant.
 
@@ -513,7 +663,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 20. Mass and weight are different
 
-- **Focus sentence:** Mass is the amount of matter and stays the same everywhere, while weight is the force of gravity, mass times 9.8 on Earth, in newtons.
+- **Focus:** Mass is the amount of matter and stays the same everywhere, while weight is the force of gravity, mass times 9.8 on Earth, in newtons.
 - **Lesson:** [Types of Forces](https://www.physicsclassroom.com/tutorial/newtons-laws/forces-and-its-representation/types-of-forces), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Gravity Force (also known as Weight)" gives Fgrav = m × g. Then "Confusion of Mass and Weight".
 
@@ -528,7 +678,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 21. Newton's third law: forces come in equal and opposite pairs
 
-- **Focus sentence:** When one object pushes or pulls a second, the second pushes or pulls back just as hard in the opposite direction.
+- **Focus:** When one object pushes or pulls a second, the second pushes or pulls back just as hard in the opposite direction.
 - **Lesson:** [Newton's Third Law](https://www.physicsclassroom.com/tutorial/newtons-laws/newtons-third-law/newtons-third-law), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The meaning of the law, then "Examples of Interaction Force Pairs".
 
@@ -540,7 +690,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 22. Inertia: objects resist changes in motion
 
-- **Focus sentence:** Inertia is the tendency of an object to keep doing what it is doing, and more mass means more inertia.
+- **Focus:** Inertia is the tendency of an object to keep doing what it is doing, and more mass means more inertia.
 - **Lesson:** [Inertia and Mass](https://www.physicsclassroom.com/tutorial/newtons-laws/newtons-first-law/inertia-and-mass), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The first part, then "Mass as a Measure of the Amount of Inertia".
 
@@ -553,7 +703,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 23. Friction depends on the normal force
 
-- **Focus sentence:** Sliding friction is the coefficient of friction times the normal force, and static friction, which acts before an object slides, can grow larger than that.
+- **Focus:** Sliding friction is the coefficient of friction times the normal force, and static friction, which acts before an object slides, can grow larger than that.
 - **Lesson:** [Types of Forces](https://www.physicsclassroom.com/tutorial/newtons-laws/forces-and-its-representation/types-of-forces), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Sliding versus Static Friction", with both formulas.
 
@@ -569,7 +719,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 24. Centripetal force points to the center of the circle
 
-- **Focus sentence:** An object moving in a circle at a steady speed is pulled toward the center by a centripetal force, and its acceleration points to the center too.
+- **Focus:** An object moving in a circle at a steady speed is pulled toward the center by a centripetal force, and its acceleration points to the center too.
 - **Lesson:** [The Centripetal Force Requirement](https://www.physicsclassroom.com/tutorial/circular-and-satellite-motion/circular-motion/centripetal-force-requirement), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The first part, which says that any object moving in a circle has a force toward the center.
 
@@ -583,7 +733,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 25. Objects in orbit still feel gravity and are always falling
 
-- **Focus sentence:** Gravity keeps pulling on everything in orbit and keeps changing its velocity, and astronauts float only because they and their spacecraft fall together.
+- **Focus:** Gravity keeps pulling on everything in orbit and keeps changing its velocity, and astronauts float only because they and their spacecraft fall together.
 - **Lesson:** [Weightlessness in Orbit](https://www.physicsclassroom.com/tutorial/circular-and-satellite-motion/satellite-motion/weightlessness-in-orbit), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Weightlessness in Orbit", the paragraph on Earth-orbiting astronauts.
 
@@ -595,7 +745,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 26. Gravity depends on both masses and on the distance squared
 
-- **Focus sentence:** Multiply either mass by a number and the force is multiplied by that number, but multiply the distance by a number and the force is divided by that number squared.
+- **Focus:** Multiply either mass by a number and the force is multiplied by that number, but multiply the distance by a number and the force is divided by that number squared.
 - **Lesson:** [Newton's Law of Universal Gravitation](https://www.physicsclassroom.com/tutorial/circular-and-satellite-motion/universal-gravitation/newtons-law-of-universal-gravitation), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Thinking Proportionally About Newton's Equation".
 
@@ -608,7 +758,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 27. Kepler's laws of planetary motion
 
-- **Focus sentence:** Kepler used Brahe's data to describe orbits, and his third law says that for planets of the same star, the period squared goes with the cube of the average distance from the star.
+- **Focus:** Kepler used Brahe's data to describe orbits, and his third law says that for planets of the same star, the period squared goes with the cube of the average distance from the star.
 - **Lesson:** [Kepler's Three Laws](https://www.physicsclassroom.com/tutorial/circular-and-satellite-motion/satellite-motion/keplers-three-laws), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The first part for Kepler and Brahe, then "The Law of Harmonies" for the period and distance.
 
@@ -621,7 +771,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 28. Hooke's law: spring force equals spring constant times stretch
 
-- **Focus sentence:** A spring pushes or pulls back toward its rest position with a force equal to its spring constant times how far it is stretched or squeezed.
+- **Focus:** A spring pushes or pulls back toward its rest position with a force equal to its spring constant times how far it is stretched or squeezed.
 - **Lesson:** [Motion of a Mass on a Spring](https://www.physicsclassroom.com/tutorial/vibrations-and-waves/vibrations/motion-of-a-mass-on-a-spring), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Hooke's Law".
 
@@ -633,7 +783,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 29. Momentum is mass times velocity
 
-- **Focus sentence:** Multiply the mass in kilograms by the velocity in meters per second, which gives kilogram-meters per second, the same as newton-seconds.
+- **Focus:** Multiply the mass in kilograms by the velocity in meters per second, which gives kilogram-meters per second, the same as newton-seconds.
 - **Lesson:** [Momentum](https://www.physicsclassroom.com/tutorial/momentum-collisions-and-explosions/impulse-momentum-change/momentum), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The first part with p = m × v, then "The Momentum Equation as a Guide to Thinking".
 
@@ -647,7 +797,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 30. Impulse is force times time and equals the change in momentum
 
-- **Focus sentence:** Impulse is force times time, or the area under a force-time graph, and it equals the change in momentum, so force is how fast momentum changes.
+- **Focus:** Impulse is force times time, or the area under a force-time graph, and it equals the change in momentum, so force is how fast momentum changes.
 - **Lesson:** [Momentum Change and Impulse Connection](https://www.physicsclassroom.com/tutorial/momentum-collisions-and-explosions/impulse-momentum-change/momentum-and-impulse-connection), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Impulse", where F × t = m × Δv is explained in words.
 
@@ -660,7 +810,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 31. Recoil: two objects pushed apart get equal and opposite momentum
 
-- **Focus sentence:** When two objects at rest push apart, they get equal and opposite momentum, so the heavier one moves more slowly.
+- **Focus:** When two objects at rest push apart, they get equal and opposite momentum, so the heavier one moves more slowly.
 - **Lesson:** [Momentum Conservation in Explosions](https://www.physicsclassroom.com/tutorial/momentum-collisions-and-explosions/momentum-conservation/momentum-conservation-in-explosions), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The cannon and tennis ball at the start of the page.
 
@@ -672,7 +822,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 32. Total momentum is the same before and after a collision
 
-- **Focus sentence:** Add mass times velocity for everything before the crash, with a minus sign for the opposite direction, and set it equal to the total afterward.
+- **Focus:** Add mass times velocity for everything before the crash, with a minus sign for the opposite direction, and set it equal to the total afterward.
 - **Lesson:** [Using Equations as a "Recipe" for Algebraic Problem-Solving](https://www.physicsclassroom.com/tutorial/momentum-collisions-and-explosions/momentum-conservation/using-equations-as-a-recipe-for-algebraic-problem), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** Examples 1 and 2 (objects that move on together) and Example 3 (objects that do not).
 
@@ -685,7 +835,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 33. Elastic collisions keep kinetic energy, inelastic ones do not
 
-- **Focus sentence:** Every collision keeps momentum and total energy, but only an elastic one keeps kinetic energy, and a collision where the objects stick together is perfectly inelastic.
+- **Focus:** Every collision keeps momentum and total energy, but only an elastic one keeps kinetic energy, and a collision where the objects stick together is perfectly inelastic.
 - **Lesson:** [8.3 Elastic and Inelastic Collisions](https://openstax.org/books/physics/pages/8-3-elastic-and-inelastic-collisions), OpenStax Physics. Level: high school. Type: textbook section.
 - **Where to look:** "Elastic and Inelastic Collisions", the two definitions.
 
@@ -698,7 +848,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 34. Mechanical advantage of simple machines
 
-- **Focus sentence:** Mechanical advantage is output force divided by input force, wheel radius divided by axle radius, or the number of rope sections holding a pulley's load.
+- **Focus:** Mechanical advantage is output force divided by input force, wheel radius divided by axle radius, or the number of rope sections holding a pulley's load.
 - **Lesson:** [9.3 Simple Machines](https://openstax.org/books/physics/pages/9-3-simple-machines), OpenStax Physics. Level: high school. Type: textbook section.
 - **Where to look:** The lever, wheel and axle, and pulley paragraphs, with a formula for each.
 
@@ -712,7 +862,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 35. A lever balances when force times distance is equal on both sides
 
-- **Focus sentence:** Multiply each weight by its distance from the balance point, and set the two sides equal, with an even stick's own weight acting at its middle.
+- **Focus:** Multiply each weight by its distance from the balance point, and set the two sides equal, with an even stick's own weight acting at its middle.
 - **Lesson:** [Equilibrium](https://www.physicsclassroom.com/tutorial/rotation-and-balance/rotational-dynamics/equilibrium), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Conditions for Equilibrium", then questions 1 (a balanced meterstick) and 3 under "Check Your Understanding".
 
@@ -724,7 +874,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 36. Gravitational potential energy: mass × 9.8 × height
 
-- **Focus sentence:** Gravitational potential energy in joules is mass in kilograms times 9.8 times height in meters, so twice the mass or twice the height gives twice the energy.
+- **Focus:** Gravitational potential energy in joules is mass in kilograms times 9.8 times height in meters, so twice the mass or twice the height gives twice the energy.
 - **Lesson:** [Potential Energy](https://www.physicsclassroom.com/tutorial/work-and-energy/forms-of-energy/potential-energy), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Gravitational Potential Energy", with PE = m × g × h.
 
@@ -737,7 +887,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 37. Power is work divided by time
 
-- **Focus sentence:** Divide the work or energy in joules by the time in seconds to get watts.
+- **Focus:** Divide the work or energy in joules by the time in seconds to get watts.
 - **Lesson:** [Power](https://www.physicsclassroom.com/tutorial/work-and-energy/forms-of-energy/power), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The first part: Power = Work ÷ time, and a watt is a joule per second.
 
@@ -749,7 +899,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 38. Torque changes angular momentum
 
-- **Focus sentence:** Torque tells how fast angular momentum changes, so a spinning object keeps its angular momentum unless an outside torque acts on it.
+- **Focus:** Torque tells how fast angular momentum changes, so a spinning object keeps its angular momentum unless an outside torque acts on it.
 - **Lesson:** [Angular Momentum and Angular Impulse](https://www.physicsclassroom.com/tutorial/rotation-and-balance/angular-momentum/angular-momentum-and-angular-impulse), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Angular Impulse": torque times time equals the change in angular momentum. Skip the examples.
 
@@ -762,7 +912,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 39. Sound is faster in warm air, and faster in solids than in liquids and gases
 
-- **Focus sentence:** Sound is fastest in solids, slower in liquids and slowest in gases, and it speeds up when air gets warmer.
+- **Focus:** Sound is fastest in solids, slower in liquids and slowest in gases, and it speeds up when air gets warmer.
 - **Lesson:** [The Speed of Sound](https://www.physicsclassroom.com/tutorial/sound-waves/properties-of-sound/speed-of-sound), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Factors Affecting Wave Speed" for solids, liquids and gases, then "The Speed of Sound in Air" for temperature.
 
@@ -775,7 +925,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 40. Every 10 decibels means 10 times the intensity
 
-- **Focus sentence:** Sound level is measured in decibels, and each step of 10 decibels multiplies the intensity by 10.
+- **Focus:** Sound level is measured in decibels, and each step of 10 decibels multiplies the intensity by 10.
 - **Lesson:** [Intensity and the Decibel Scale](https://www.physicsclassroom.com/tutorial/sound-waves/properties-of-sound/intensity-and-the-decibel-scale), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "The Threshold of Hearing and the Decibel Scale", with its table.
 
@@ -787,7 +937,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 41. Harmonics of a string are whole-number multiples of the lowest frequency
 
-- **Focus sentence:** The second harmonic, also called the first overtone, is 2 times the fundamental frequency, the third harmonic is 3 times, and so on.
+- **Focus:** The second harmonic, also called the first overtone, is 2 times the fundamental frequency, the third harmonic is 3 times, and so on.
 - **Lesson:** [Fundamental Frequency and Harmonics](https://www.physicsclassroom.com/tutorial/sound-waves/resonance-and-standing-waves/fundamental-frequency-and-harmonics), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Determining the Harmonic Frequencies", with the 80-centimeter guitar string.
 
@@ -799,7 +949,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 42. Amplitude tells how much energy a wave carries
 
-- **Focus sentence:** Amplitude is the distance from the rest position to a crest, and a bigger amplitude means more energy and a louder sound.
+- **Focus:** Amplitude is the distance from the rest position to a crest, and a bigger amplitude means more energy and a louder sound.
 - **Lesson:** [Energy Transport and the Amplitude of a Wave](https://www.physicsclassroom.com/tutorial/vibrations-and-waves/properties-of-a-wave/energy-transport-and-the-amplitude-of-a-wave), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The first part on amplitude and energy, then question 1, where the amplitude is half the height from trough to crest.
 
@@ -811,7 +961,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 43. Frequency counts waves per second, in hertz
 
-- **Focus sentence:** A frequency of 1 hertz means one wave each second, and frequency is 1 divided by the period in seconds.
+- **Focus:** A frequency of 1 hertz means one wave each second, and frequency is 1 divided by the period in seconds.
 - **Lesson:** [Frequency and Period of a Wave](https://www.physicsclassroom.com/tutorial/vibrations-and-waves/properties-of-a-wave/frequency-and-period-of-a-wave), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The part that calls frequency and period reciprocals, then the practice questions.
 
@@ -823,7 +973,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 44. Transverse and longitudinal waves
 
-- **Focus sentence:** In a transverse wave such as light the movement is across the direction of travel, in a longitudinal wave such as sound it is along it, and water waves mix both.
+- **Focus:** In a transverse wave such as light the movement is across the direction of travel, in a longitudinal wave such as sound it is along it, and water waves mix both.
 - **Lesson:** [Categories of Waves](https://www.physicsclassroom.com/tutorial/vibrations-and-waves/nature-of-a-wave/categories-of-waves), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The definitions of transverse and longitudinal waves, with sound as the example.
 
@@ -837,7 +987,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 45. Interference: overlapping waves add together
 
-- **Focus sentence:** Waves that meet interfere, which means their displacements add (superposition), so they build each other up (constructive) or cancel out (destructive).
+- **Focus:** Waves that meet interfere, which means their displacements add (superposition), so they build each other up (constructive) or cancel out (destructive).
 - **Lesson:** [Interference of Waves](https://www.physicsclassroom.com/tutorial/vibrations-and-waves/behaviors-of-waves/interference-of-waves), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Constructive Interference", "Destructive Interference" and "The Principle of Superposition".
 
@@ -849,7 +999,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 46. Refraction: waves bend when their speed changes
 
-- **Focus sentence:** A wave bends when it enters a new medium at an angle because its speed changes, while its frequency stays the same.
+- **Focus:** A wave bends when it enters a new medium at an angle because its speed changes, while its frequency stays the same.
 - **Lesson:** [The Cause of Refraction](https://www.physicsclassroom.com/tutorial/refraction-and-lenses/refraction/cause-of-refraction), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "The Marching Soldiers" and "Conditions of Refraction".
 
@@ -863,7 +1013,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 47. Order of the electromagnetic spectrum
 
-- **Focus sentence:** From radio, microwave, infrared, visible (red to violet) and ultraviolet to X-rays and gamma rays, the wavelength gets shorter while frequency and energy go up.
+- **Focus:** From radio, microwave, infrared, visible (red to violet) and ultraviolet to X-rays and gamma rays, the wavelength gets shorter while frequency and energy go up.
 - **Lesson:** [The Electromagnetic Spectrum: Introduction](https://imagine.gsfc.nasa.gov/science/toolbox/emspectrum1.html), NASA's Imagine the Universe!. Level: middle and high school. Type: short web page.
 - **Where to look:** The picture of the spectrum, from longest wavelength to shortest, and the chart that compares wavelength, frequency and energy.
 
@@ -886,7 +1036,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 48. Moving charges make magnetic fields
 
-- **Focus sentence:** Moving charges, such as electrons in a magnet or a current in a wire, make magnetic fields, and the field of a wire goes in circles around it.
+- **Focus:** Moving charges, such as electrons in a magnet or a current in a wire, make magnetic fields, and the field of a wire goes in circles around it.
 - **Lesson:** [Magnetic Field of a Current-Carrying Wire](https://www.physicsclassroom.com/tutorial/magnetic-fields-and-electromagnetism/electromagnetism/magnetic-field-of-a-current-carrying-wire), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Magnetic Field Produced by a Current-Carrying Wire", with the circles of iron filings.
 
@@ -898,7 +1048,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 49. Magnetic fields bend the path of moving charges only
 
-- **Focus sentence:** A magnetic field pushes sideways on a moving charged particle, and neither a magnetic field nor an electric field pushes on a particle with no charge.
+- **Focus:** A magnetic field pushes sideways on a moving charged particle, and neither a magnetic field nor an electric field pushes on a particle with no charge.
 - **Lesson:** [Force on a Moving Charge](https://www.physicsclassroom.com/tutorial/magnetic-fields-and-electromagnetism/magnetism-and-moving-charges/force-on-a-moving-charge), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Forces on Moving Charges in Magnetic Fields": the force is charge × speed × field, so no charge means no force.
 
@@ -910,7 +1060,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 50. Coulomb's law: electric force, charge and distance
 
-- **Focus sentence:** The force grows with the product of the two charges, whatever their signs, and when the distance is multiplied by a number, the force is divided by that number squared.
+- **Focus:** The force grows with the product of the two charges, whatever their signs, and when the distance is multiplied by a number, the force is divided by that number squared.
 - **Lesson:** [Inverse Square Law](https://www.physicsclassroom.com/tutorial/static-electricity/electric-force/inverse-square-law), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The table that doubles and triples the distance, then practice questions 3 to 8.
 
@@ -923,7 +1073,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 51. Capacitors store charge and energy between two plates
 
-- **Focus sentence:** A capacitor stores energy in the electric field between two plates with an insulator called a dielectric, and capacitance is charge divided by voltage.
+- **Focus:** A capacitor stores energy in the electric field between two plates with an insulator called a dielectric, and capacitance is charge divided by voltage.
 - **Lesson:** [18.5 Capacitors and Dielectrics](https://openstax.org/books/physics/pages/18-5-capacitors-and-dielectrics), OpenStax Physics. Level: high school. Type: textbook section.
 - **Where to look:** "Capacitors", then the part on dielectrics.
 
@@ -936,7 +1086,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 52. Conductors let electrons move, insulators do not
 
-- **Focus sentence:** Metals conduct because their electrons move freely, while rubber, glass and plastic are insulators.
+- **Focus:** Metals conduct because their electrons move freely, while rubber, glass and plastic are insulators.
 - **Lesson:** [Conductors and Insulators](https://www.physicsclassroom.com/tutorial/static-electricity/charge-and-charge-interactions/conductors-and-insulators), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Examples of Conductors and Insulators".
 
@@ -949,7 +1099,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 53. Electric power is current times voltage
 
-- **Focus sentence:** Electric power in watts is current times voltage, which is the same as voltage squared divided by resistance.
+- **Focus:** Electric power in watts is current times voltage, which is the same as voltage squared divided by resistance.
 - **Lesson:** [Electric Power Revisited](https://www.physicsclassroom.com/tutorial/electric-circuits/electrical-resistance-delta-vir-relationship/power-revisited), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "New Equations for Power", with all three equations.
 
@@ -963,7 +1113,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 54. Transformers change voltage with the number of turns
 
-- **Focus sentence:** The voltage goes up or down by the same factor as the number of turns, and in an ideal transformer the current changes by the opposite factor.
+- **Focus:** The voltage goes up or down by the same factor as the number of turns, and in an ideal transformer the current changes by the opposite factor.
 - **Lesson:** [Transformers](https://www.physicsclassroom.com/tutorial/electromagnetic-induction/generators-and-power-transmission/transformers), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Step Up, Step Down" and Examples 2 to 4. Example 4 shows the current.
 
@@ -975,7 +1125,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 55. Archimedes' principle: buoyant force equals the weight of the fluid pushed aside
 
-- **Focus sentence:** A fluid pushes up on an object with a force equal to the weight of the fluid the object pushes aside.
+- **Focus:** A fluid pushes up on an object with a force equal to the weight of the fluid the object pushes aside.
 - **Lesson:** [Buoyant Force and Archimedes’ Principle](https://www.physicsclassroom.com/tutorial/fluids/pressure/buoyant-force-and-archimedes-principle), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Archimedes' Principle".
 
@@ -992,7 +1142,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 56. Floating depends on density compared with water
 
-- **Focus sentence:** An object floats if it is less dense than the fluid, and its specific gravity, its density divided by water's, is the part under water when it floats in water.
+- **Focus:** An object floats if it is less dense than the fluid, and its specific gravity, its density divided by water's, is the part under water when it floats in water.
 - **Lesson:** [Sinking and Floating](https://www.physicsclassroom.com/tutorial/fluids/pressure/sinking-and-floating), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "What Makes an Object Sink or Float?" and "Percent Submerged".
 
@@ -1007,7 +1157,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 57. Pressure is force divided by area
 
-- **Focus sentence:** Divide the force in newtons by the area in square meters to get pascals.
+- **Focus:** Divide the force in newtons by the area in square meters to get pascals.
 - **Lesson:** [Pressure](https://www.physicsclassroom.com/tutorial/fluids/pressure/pressure), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Calculating Pressure" and "Units of Pressure".
 
@@ -1023,7 +1173,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 58. A barometer measures air pressure
 
-- **Focus sentence:** Air pressure holds up a column of liquid in a barometer, and a less dense liquid such as water needs a much taller column.
+- **Focus:** Air pressure holds up a column of liquid in a barometer, and a less dense liquid such as water needs a much taller column.
 - **Lesson:** [Pressure in a Fluid](https://www.physicsclassroom.com/tutorial/fluids/pressure/pressure-in-a-fluid), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Pressure Gauges" and "Example 3: How Tall Does the Barometer Need to Be?".
 
@@ -1036,7 +1186,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 59. Pressure, volume and temperature of a gas
 
-- **Focus sentence:** For a fixed amount of gas, pressure times volume divided by the kelvin temperature stays the same.
+- **Focus:** For a fixed amount of gas, pressure times volume divided by the kelvin temperature stays the same.
 - **Lesson:** [Combined Gas Law](https://www.physicsclassroom.com/tutorial/gases-and-gas-laws/gas-laws/combined-gas-law), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Derivation of the Combined Gas Law", then "Example 1".
 
@@ -1049,7 +1199,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 60. Adiabatic and isobaric processes
 
-- **Focus sentence:** Adiabatic means no heat goes in or out, and isobaric means the pressure stays the same.
+- **Focus:** Adiabatic means no heat goes in or out, and isobaric means the pressure stays the same.
 - **Lesson:** [15.2 The First Law of Thermodynamics and Some Simple Processes](https://openstax.org/books/college-physics-2e/pages/15-2-the-first-law-of-thermodynamics-and-some-simple-processes), OpenStax College Physics 2e. Level: college, only the named part is needed. Type: textbook section.
 - **Where to look:** Near the end, "Summary of Simple Thermodynamic Processes": read only the isobaric and adiabatic rows. Skip the rest of the page.
 
@@ -1062,7 +1212,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 61. Change between Celsius and Fahrenheit
 
-- **Focus sentence:** Multiply Celsius by 1.8 and add 32 to get Fahrenheit, or subtract 32 and divide by 1.8 to go back.
+- **Focus:** Multiply Celsius by 1.8 and add 32 to get Fahrenheit, or subtract 32 and divide by 1.8 to go back.
 - **Lesson:** [11.1 Temperature and Thermal Energy](https://openstax.org/books/physics/pages/11-1-temperature-and-thermal-energy), OpenStax Physics. Level: high school. Type: textbook section.
 - **Where to look:** "Converting Between Celsius, Kelvin, and Fahrenheit Scales".
 
@@ -1077,7 +1227,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 62. The seven SI base units
 
-- **Focus sentence:** The base units are the meter, kilogram, second, ampere, kelvin, mole and candela, and all others are built from them.
+- **Focus:** The base units are the meter, kilogram, second, ampere, kelvin, mole and candela, and all others are built from them.
 - **Lesson:** [SI Units](https://www.nist.gov/pml/owm/metric-si/si-units), National Institute of Standards and Technology. Level: general readers. Type: short web page.
 - **Where to look:** "Base and Derived Units": the list of seven.
 
@@ -1091,7 +1241,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 63. Derived SI units with their own names
 
-- **Focus sentence:** Energy is in joules, force in newtons, charge in coulombs and electric potential in volts, and one volt is one joule per coulomb.
+- **Focus:** Energy is in joules, force in newtons, charge in coulombs and electric potential in volts, and one volt is one joule per coulomb.
 - **Lesson:** [NIST Guide to the SI, Chapter 4](https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes), National Institute of Standards and Technology. Level: reference, only the named table is needed. Type: web page with tables.
 - **Where to look:** Table 3: read only the name and symbol for force, energy, electric charge and electric potential difference. Skip the rest of the page.
 
@@ -1107,7 +1257,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 64. Accuracy and precision
 
-- **Focus sentence:** Accurate measurements are close to the true value, and precise measurements are close to each other.
+- **Focus:** Accurate measurements are close to the true value, and precise measurements are close to each other.
 - **Lesson:** [1.3 The Language of Physics: Physical Quantities and Units](https://openstax.org/books/physics/pages/1-3-the-language-of-physics-physical-quantities-and-units), OpenStax Physics. Level: high school. Type: textbook section.
 - **Where to look:** "Accuracy, Precision and Significant Figures": the printer paper, then the GPS pictures (Figures 1.21 to 1.23).
 
@@ -1119,7 +1269,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 65. Alpha, beta and gamma radiation
 
-- **Focus sentence:** Alpha particles are helium nuclei with positive charge, beta particles are fast electrons with negative charge, and gamma rays are high-energy photons with no charge.
+- **Focus:** Alpha particles are helium nuclei with positive charge, beta particles are fast electrons with negative charge, and gamma rays are high-energy photons with no charge.
 - **Lesson:** [Nuclear Decay Processes](https://www.physicsclassroom.com/tutorial/nuclear-chemistry-and-radiation/nuclear-radiation/radioactive-decay), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The first paragraph of "Alpha Decay", "Beta Decay" and "Gamma Decay". It gives what each one is and its charge.
 
@@ -1132,7 +1282,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 66. Alpha decay takes away 2 protons and 2 neutrons
 
-- **Focus sentence:** In alpha decay the mass number goes down by 4 and the atomic number goes down by 2.
+- **Focus:** In alpha decay the mass number goes down by 4 and the atomic number goes down by 2.
 - **Lesson:** [Nuclear Decay Processes](https://www.physicsclassroom.com/tutorial/nuclear-chemistry-and-radiation/nuclear-radiation/radioactive-decay), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Alpha Decay".
 
@@ -1145,7 +1295,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 67. Beta-minus decay turns a neutron into a proton
 
-- **Focus sentence:** In beta minus decay a neutron becomes a proton and an electron flies out, so the atomic number goes up by 1 and the mass number stays the same.
+- **Focus:** In beta minus decay a neutron becomes a proton and an electron flies out, so the atomic number goes up by 1 and the mass number stays the same.
 - **Lesson:** [Nuclear Decay Processes](https://www.physicsclassroom.com/tutorial/nuclear-chemistry-and-radiation/nuclear-radiation/radioactive-decay), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Beta Decay", with carbon-14 as the example.
 
@@ -1159,7 +1309,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 68. Protons and neutrons are made of quarks
 
-- **Focus sentence:** A proton is two up quarks and one down quark, a neutron is one up and two down, and quarks come in six flavors.
+- **Focus:** A proton is two up quarks and one down quark, a neutron is one up and two down, and quarks come in six flavors.
 - **Lesson:** [DOE Explains...Protons](https://www.energy.gov/science/doe-explainsprotons), U.S. Department of Energy. Level: general readers. Type: short web page.
 - **Where to look:** The paragraph on nucleons and hadrons, with the quarks of the proton and the neutron.
 
@@ -1171,7 +1321,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 69. The strong force holds quarks and nuclei together
 
-- **Focus sentence:** The strong force, carried by gluons, holds quarks together so tightly that they are never found alone, and it holds protons and neutrons together in the nucleus.
+- **Focus:** The strong force, carried by gluons, holds quarks together so tightly that they are never found alone, and it holds protons and neutrons together in the nucleus.
 - **Lesson:** [DOE Explains...The Strong Force](https://www.energy.gov/science/doe-explainsthe-strong-force), U.S. Department of Energy. Level: general readers. Type: short web page.
 - **Where to look:** The first paragraphs, then "Strong Force Facts", which says why quarks are never found in isolation.
 
@@ -1187,7 +1337,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 70. Neutrinos: tiny, neutral and hard to stop
 
-- **Focus sentence:** Neutrinos have no charge and almost no mass, pass through nearly everything, and change between three types as they travel.
+- **Focus:** Neutrinos have no charge and almost no mass, pass through nearly everything, and change between three types as they travel.
 - **Lesson:** [DOE Explains...Neutrinos](https://www.energy.gov/science/doe-explainsneutrinos), U.S. Department of Energy. Level: general readers. Type: short web page.
 - **Where to look:** The first paragraphs, then "Neutrino Facts" on the three types and oscillation.
 
@@ -1202,7 +1352,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 71. Antimatter: each particle has an opposite twin
 
-- **Focus sentence:** A particle and its antiparticle, such as the electron and the positron, have opposite charge, are made in pairs, and destroy each other when they meet, which is called annihilation.
+- **Focus:** A particle and its antiparticle, such as the electron and the positron, have opposite charge, are made in pairs, and destroy each other when they meet, which is called annihilation.
 - **Lesson:** [23.2 Quarks](https://openstax.org/books/physics/pages/23-2-quarks), OpenStax Physics. Level: high school. Type: textbook section.
 - **Where to look:** "Matter and Antimatter". The electron's antiparticle is the positron.
 
@@ -1216,7 +1366,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 72. Mesons are a quark and an antiquark
 
-- **Focus sentence:** A meson is made of one quark and one antiquark, such as a pion, which is made from up and down quarks, while a proton has three quarks.
+- **Focus:** A meson is made of one quark and one antiquark, such as a pion, which is made from up and down quarks, while a proton has three quarks.
 - **Lesson:** [23.2 Quarks](https://openstax.org/books/physics/pages/23-2-quarks), OpenStax Physics. Level: high school. Type: textbook section.
 - **Where to look:** "Hadrons and Leptons", Figure 23.14 with the pions. The table of quark charges is above it.
 
@@ -1228,7 +1378,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 73. Bosons and fermions, the two kinds of particles
 
-- **Focus sentence:** Photons and gluons are bosons, while quarks, electrons, protons and neutrons are fermions.
+- **Focus:** Photons and gluons are bosons, while quarks, electrons, protons and neutrons are fermions.
 - **Lesson:** [DOE Explains...Bosons and Fermions](https://www.energy.gov/science/doe-explainsbosons-and-fermions), U.S. Department of Energy. Level: general readers. Type: short web page.
 - **Where to look:** The paragraph "What distinguishes bosons and fermions?", which lists both kinds.
 
@@ -1240,7 +1390,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 74. Photoelectric effect: light knocks electrons out of metal
 
-- **Focus sentence:** Light with a high enough frequency knocks electrons out of a metal, which shows that light comes in particles called photons.
+- **Focus:** Light with a high enough frequency knocks electrons out of a metal, which shows that light comes in particles called photons.
 - **Lesson:** [21.2 Einstein and the Photoelectric Effect](https://openstax.org/books/physics/pages/21-2-einstein-and-the-photoelectric-effect), OpenStax Physics. Level: high school. Type: textbook section.
 - **Where to look:** "The Photoelectric Effect" and "Revolutionary Properties of the Photoelectric Effect".
 
@@ -1252,7 +1402,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 75. Planck and the light from hot objects
 
-- **Focus sentence:** Max Planck explained blackbody radiation, the light from hot objects, by saying that energy comes in packets called quanta, which are bigger at higher frequency.
+- **Focus:** Max Planck explained blackbody radiation, the light from hot objects, by saying that energy comes in packets called quanta, which are bigger at higher frequency.
 - **Lesson:** [21.1 Planck and Quantum Nature of Light](https://openstax.org/books/physics/pages/21-1-planck-and-quantum-nature-of-light), OpenStax Physics. Level: high school. Type: textbook section.
 - **Where to look:** "Blackbodies" and "Planck's Revolution", with the ultraviolet catastrophe.
 
@@ -1264,7 +1414,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 76. Electron spin is plus or minus one half
 
-- **Focus sentence:** An electron has spin ½, so its spin quantum number is +½ or −½, and the Pauli exclusion principle says two electrons in one orbital must have opposite spins.
+- **Focus:** An electron has spin ½, so its spin quantum number is +½ or −½, and the Pauli exclusion principle says two electrons in one orbital must have opposite spins.
 - **Lesson:** [6.3 Development of Quantum Theory](https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory), OpenStax Chemistry 2e. Level: college, only the named part is needed. Type: textbook section.
 - **Where to look:** The part on electron spin at Figure 6.23, then "The Pauli Exclusion Principle". Skip the rest of the page.
 
@@ -1276,7 +1426,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 77. X-rays show where atoms are in crystals and proteins
 
-- **Focus sentence:** X-rays have such short wavelengths that they can show where the atoms are in solid crystals and in proteins, and one method is called X-ray crystallography.
+- **Focus:** X-rays have such short wavelengths that they can show where the atoms are in solid crystals and in proteins, and one method is called X-ray crystallography.
 - **Lesson:** [DOE Explains...Light Sources](https://www.energy.gov/science/doe-explainslight-sources), U.S. Department of Energy. Level: general readers. Type: short web page.
 - **Where to look:** The paragraph on wavelengths and hard X-rays, then "Fast Facts" for the Linac Coherent Light Source.
 
@@ -1293,7 +1443,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 78. Superconductors have no resistance when very cold
 
-- **Focus sentence:** Below a very low temperature, electrons in a superconductor form Cooper pairs, resistance disappears and magnetic fields are pushed out, which is called the Meissner effect.
+- **Focus:** Below a very low temperature, electrons in a superconductor form Cooper pairs, resistance disappears and magnetic fields are pushed out, which is called the Meissner effect.
 - **Lesson:** [DOE Explains...Superconductivity](https://www.energy.gov/science/doe-explainssuperconductivity), U.S. Department of Energy. Level: general readers. Type: short web page.
 - **Where to look:** The first three paragraphs: look for the electron pairs (Cooper pairs) and the magnetic field that is pushed out (the Meissner effect).
 
@@ -1305,7 +1455,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 79. Graphene is a sheet of carbon one atom thick
 
-- **Focus sentence:** Graphene is a single layer of carbon atoms that is very strong and conducts electricity and heat very well.
+- **Focus:** Graphene is a single layer of carbon atoms that is very strong and conducts electricity and heat very well.
 - **Lesson:** [The Nobel Prize in Physics 2010: Popular Information](https://www.nobelprize.org/prizes/physics/2010/popular-information/), The Nobel Prize. Level: general readers. Type: web page.
 - **Where to look:** The first two paragraphs.
 
@@ -1320,7 +1470,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 80. Potential energy: stored energy
 
-- **Focus sentence:** Potential energy is stored energy, as in a squeezed spring or water held high behind a dam, and it can change into kinetic energy as an object moves.
+- **Focus:** Potential energy is stored energy, as in a squeezed spring or water held high behind a dam, and it can change into kinetic energy as an object moves.
 - **Lesson:** [Forms of energy](https://www.eia.gov/energyexplained/what-is-energy/forms-of-energy.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
 - **Where to look:** "Potential energy": read the parts on mechanical energy (springs) and gravitational energy (height). Then read "Kinetic energy".
 
@@ -1332,7 +1482,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 81. Temperature and moving particles
 
-- **Focus sentence:** Temperature, which a thermometer measures, tells the average kinetic energy of the particles in something, so adding thermal energy usually raises the temperature.
+- **Focus:** Temperature, which a thermometer measures, tells the average kinetic energy of the particles in something, so adding thermal energy usually raises the temperature.
 - **Lesson:** [Thermometers as Speedometers](https://www.physicsclassroom.com/tutorial/Thermal-Physics/heat-and-temperature/thermometers-as-speedometers), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Temperature as a Measure of Kinetic Energy". You can skip the graphs after it.
 
@@ -1345,7 +1495,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 82. Energy, power and kilowatt-hours
 
-- **Focus sentence:** Energy is power multiplied by time, so 1 kilowatt used for 1 hour is 1 kilowatt-hour; joules and British thermal units also measure energy, while watts and horsepower measure power.
+- **Focus:** Energy is power multiplied by time, so 1 kilowatt used for 1 hour is 1 kilowatt-hour; joules and British thermal units also measure energy, while watts and horsepower measure power.
 - **Lesson:** [Measuring electricity](https://www.eia.gov/energyexplained/electricity/measuring-electricity.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
 - **Where to look:** "Electricity is measured in Watts and kilowatts" covers power. "Electricity use over time is measured in Watthours" covers energy and works through a light bulb example.
 
@@ -1357,7 +1507,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 83. What burning a fuel makes
 
-- **Focus sentence:** When a fuel containing carbon and hydrogen burns completely, it makes carbon dioxide, which is a greenhouse gas, and water.
+- **Focus:** When a fuel containing carbon and hydrogen burns completely, it makes carbon dioxide, which is a greenhouse gas, and water.
 - **Lesson:** [Where greenhouse gases come from](https://www.eia.gov/energyexplained/energy-and-the-environment/where-greenhouse-gases-come-from.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
 - **Where to look:** "The energy connection" says what forms when fossil fuels burn. "Carbon dioxide" says how much of our carbon dioxide comes from them.
 
@@ -1371,7 +1521,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 84. Air pollution from burning fuels
 
-- **Focus sentence:** Burning coal gives off mercury, sulfur dioxide and nitrogen oxides; the last two cause acid rain, and nitrogen oxides, which also come from cars, help make brown haze.
+- **Focus:** Burning coal gives off mercury, sulfur dioxide and nitrogen oxides; the last two cause acid rain, and nitrogen oxides, which also come from cars, help make brown haze.
 - **Lesson:** [Coal and the environment](https://www.eia.gov/energyexplained/coal/coal-and-the-environment.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
 - **Where to look:** The list in "Emissions from burning coal". It names each pollutant and what it does.
 
@@ -1383,7 +1533,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 85. Carbon capture and sequestration
 
-- **Focus sentence:** Carbon capture takes carbon dioxide out of the air or out of power plant gases, and storing it so that it stays out of the air is called carbon sequestration.
+- **Focus:** Carbon capture takes carbon dioxide out of the air or out of power plant gases, and storing it so that it stays out of the air is called carbon sequestration.
 - **Lesson:** [DOE Explains...Carbon Sequestration](https://www.energy.gov/science/doe-explainscarbon-sequestration), U.S. Department of Energy. Level: general readers. Type: short web page.
 - **Where to look:** The paragraphs at the top: storing captured carbon dioxide in rock underground, then how plants, soil and oceans store it.
 
@@ -1395,7 +1545,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 86. Natural gas is mostly methane
 
-- **Focus sentence:** Natural gas is a fossil fuel made mostly of methane, CH₄, with smaller amounts of other gases such as ethane.
+- **Focus:** Natural gas is a fossil fuel made mostly of methane, CH₄, with smaller amounts of other gases such as ethane.
 - **Lesson:** [Natural gas explained](https://www.eia.gov/energyexplained/natural-gas/), U.S. Energy Information Administration. Level: general readers. Type: short web page.
 - **Where to look:** "What is natural gas?" names its main part. "How is natural gas processed for sale and consumption?" names the other gases in it.
 
@@ -1407,7 +1557,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 87. Hydraulic fracturing and shale
 
-- **Focus sentence:** Hydraulic fracturing, or fracking, cracks a sedimentary rock such as shale to release the oil and natural gas trapped inside.
+- **Focus:** Hydraulic fracturing, or fracking, cracks a sedimentary rock such as shale to release the oil and natural gas trapped inside.
 - **Lesson:** [Where our natural gas comes from](https://www.eia.gov/energyexplained/natural-gas/where-our-natural-gas-comes-from.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
 - **Where to look:** "What is shale?" says what is trapped in the rock. The start of "Shale natural gas" tells how fracturing made it possible to get the gas out.
 
@@ -1419,7 +1569,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 88. How coal forms and its types
 
-- **Focus sentence:** Coal forms from plants buried for millions of years, and anthracite generally gives the most heat per pound but is the least mined type in the United States.
+- **Focus:** Coal forms from plants buried for millions of years, and anthracite generally gives the most heat per pound but is the least mined type in the United States.
 - **Lesson:** [Coal explained](https://www.eia.gov/energyexplained/coal/), U.S. Energy Information Administration. Level: general readers. Type: short web page.
 - **Where to look:** "Coal takes millions of years to form", then the four ranks in "Types of coal".
 
@@ -1431,7 +1581,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 89. Ethanol fuel
 
-- **Focus sentence:** Ethanol is an alcohol fuel made by fermenting sugars, mostly from corn in the United States and from sugar cane in Brazil.
+- **Focus:** Ethanol is an alcohol fuel made by fermenting sugars, mostly from corn in the United States and from sugar cane in Brazil.
 - **Lesson:** [Ethanol](https://www.eia.gov/energyexplained/biofuels/ethanol.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
 - **Where to look:** "Fermentation is the most common method for producing ethanol".
 
@@ -1443,7 +1593,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 90. Inside a nuclear reactor
 
-- **Focus sentence:** In a nuclear reactor, splitting uranium in the fuel rods gives off heat, water carries that heat away and makes steam that turns a turbine, and pushing in control rods slows the reaction.
+- **Focus:** In a nuclear reactor, splitting uranium in the fuel rods gives off heat, water carries that heat away and makes steam that turns a turbine, and pushing in control rods slows the reaction.
 - **Lesson:** [NUCLEAR 101: How Does a Nuclear Reactor Work?](https://www.energy.gov/ne/articles/nuclear-101-how-does-nuclear-reactor-work), U.S. Department of Energy. Level: general readers. Type: short web page.
 - **Where to look:** "Nuclear Fission Creates Heat" covers fuel rods, water and control rods. "Types of Light-Water Reactors in the United States" and the two sections after it cover cooling and steam.
 
@@ -1455,7 +1605,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 91. Concentrating solar power
 
-- **Focus sentence:** Curved mirrors, such as parabolic troughs, focus sunlight to heat a fluid, and that heat can be stored or used to boil water into steam for a turbine.
+- **Focus:** Curved mirrors, such as parabolic troughs, focus sunlight to heat a fluid, and that heat can be stored or used to boil water into steam for a turbine.
 - **Lesson:** [Solar thermal power plants](https://www.eia.gov/energyexplained/solar/solar-thermal-power-plants.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
 - **Where to look:** The paragraphs at the top, then "Linear concentrating systems" and "Parabolic troughs". "Solar power towers" covers molten salt.
 
@@ -1467,7 +1617,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 92. Solar cells are made of silicon
 
-- **Focus sentence:** Most solar cells are made of silicon, a semiconductor and one of the most common elements on Earth.
+- **Focus:** Most solar cells are made of silicon, a semiconductor and one of the most common elements on Earth.
 - **Lesson:** [Solar Photovoltaic Cell Basics](https://www.energy.gov/cmei/systems/solar-photovoltaic-cell-basics), U.S. Department of Energy. Level: general readers. Type: short web page.
 - **Where to look:** "Silicon". "Thin-Film Photovoltaics" covers other materials, including perovskites.
 
@@ -1479,7 +1629,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 93. Baseload and intermittent power
 
-- **Focus sentence:** Baseload power plants, such as nuclear plants, run almost all the time to meet the lowest level of demand, while wind and solar power are intermittent because they depend on the weather.
+- **Focus:** Baseload power plants, such as nuclear plants, run almost all the time to meet the lowest level of demand, while wind and solar power are intermittent because they depend on the weather.
 - **Lesson:** [Electricity generation, capacity, and sales in the United States](https://www.eia.gov/energyexplained/electricity/electricity-in-the-us-generation-capacity-and-sales.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
 - **Where to look:** "Electricity generation capacity": read the paragraphs on base-load generators and on intermittent renewable generators.
 
@@ -1491,7 +1641,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 94. Dry cells and rechargeable batteries
 
-- **Focus sentence:** Zinc-carbon (Leclanché) and alkaline dry cells are primary batteries, which cannot normally be recharged, with a zinc anode and manganese oxide at the cathode, while nickel-cadmium, nickel-metal hydride and lithium-ion batteries are secondary, or rechargeable.
+- **Focus:** Zinc-carbon (Leclanché) and alkaline dry cells are primary batteries, which cannot normally be recharged, with a zinc anode and manganese oxide at the cathode, while nickel-cadmium, nickel-metal hydride and lithium-ion batteries are secondary, or rechargeable.
 - **Lesson:** [17.5 Batteries and Fuel Cells](https://openstax.org/books/chemistry-2e/pages/17-5-batteries-and-fuel-cells), OpenStax Chemistry 2e. Level: first-year college, some equations. Type: textbook section.
 - **Where to look:** Look at Figures 17.9 and 17.10 and find zinc (Zn) and manganese dioxide (MnO₂). Then read the first nickel-cadmium paragraph under "Rechargeable (Secondary) Batteries". You can skip the equations.
 
@@ -1504,7 +1654,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 95. Lithium-ion batteries in cars and electronics
 
-- **Focus sentence:** Most electric cars, phones and laptops use lithium-ion batteries, which use the lightweight metal lithium, because they store a lot of energy for their weight.
+- **Focus:** Most electric cars, phones and laptops use lithium-ion batteries, which use the lightweight metal lithium, because they store a lot of energy for their weight.
 - **Lesson:** [Batteries for Electric Vehicles](https://afdc.energy.gov/vehicles/electric-batteries), U.S. Department of Energy. Level: general readers. Type: short web page.
 - **Where to look:** "Lithium-Ion Batteries".
 
@@ -1516,7 +1666,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 96. What lithium-ion batteries are made of
 
-- **Focus sentence:** Rechargeable lithium-ion batteries usually have a graphite (carbon) anode, and many have cobalt in the cathode, a rare material that would be in short supply if far more batteries were made.
+- **Focus:** Rechargeable lithium-ion batteries usually have a graphite (carbon) anode, and many have cobalt in the cathode, a rare material that would be in short supply if far more batteries were made.
 - **Lesson:** [Lithium-Ion Battery](https://www.cei.washington.edu/research/energy-storage/lithium-ion-battery/), University of Washington Clean Energy Institute. Level: high school and up; only the named parts are needed. Type: web page.
 - **Where to look:** Under "What is a lithium-ion battery and how does it work?", find the sentence that begins "The most common combination" and the one after it. Then, under "What are some disadvantages of Li-ion batteries?", find "rare materials".
 
@@ -1528,7 +1678,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 97. Machine learning and neural networks
 
-- **Focus sentence:** In supervised machine learning a computer learns from examples that people have labeled, and deep learning is machine learning that uses a neural network, many connected units in layers.
+- **Focus:** In supervised machine learning a computer learns from examples that people have labeled, and deep learning is machine learning that uses a neural network, many connected units in layers.
 - **Lesson:** [Machine learning, explained](https://mitsloan.mit.edu/ideas-made-to-matter/machine-learning-explained), MIT Sloan. Level: high school and up. Type: web article.
 - **Where to look:** The paragraph that starts "Supervised machine learning", with the pictures of dogs. Then read "Neural networks" and "Deep learning".
 
@@ -1540,7 +1690,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 98. How the parts of the atom were found
 
-- **Focus sentence:** Thomson discovered the negative electron, Rutherford discovered the small positive nucleus and identified the proton, and Chadwick discovered the neutron, which has no charge.
+- **Focus:** Thomson discovered the negative electron, Rutherford discovered the small positive nucleus and identified the proton, and Chadwick discovered the neutron, which has no charge.
 - **Lesson:** [2.2 Evolution of Atomic Theory](https://openstax.org/books/chemistry-2e/pages/2-2-evolution-of-atomic-theory), OpenStax Chemistry 2e. Level: first-year college; only the named part is needed. Type: textbook section.
 - **Where to look:** Thomson's cathode ray tube, Rutherford's gold foil experiment, and the last paragraph, on Chadwick in 1932. Skip the calculations.
 
@@ -1555,7 +1705,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 99. Where protons, neutrons and electrons are
 
-- **Focus sentence:** Protons and neutrons are in the nucleus at the center of an atom, and electrons move in the space around it, in regions called orbitals.
+- **Focus:** Protons and neutrons are in the nucleus at the center of an atom, and electrons move in the space around it, in regions called orbitals.
 - **Lesson:** [Lesson 4.1: Protons, Neutrons, and Electrons](https://www.acs.org/middleschoolchemistry/lessonplans/chapter4/lesson1.html), American Chemical Society. Level: middle school. Type: lesson page.
 - **Where to look:** "Key Concepts" at the top. The rest is for teachers.
 
@@ -1568,7 +1718,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 100. Atomic number counts protons
 
-- **Focus sentence:** The atomic number is the number of protons, which decides the element, and a neutral atom has the same number of electrons.
+- **Focus:** The atomic number is the number of protons, which decides the element, and a neutral atom has the same number of electrons.
 - **Lesson:** [Atomic Number](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/04%3A_Atomic_Structure/4.16%3A_Atomic_Number), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Atomic Number".
 
@@ -1583,7 +1733,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 101. Mass number and counting neutrons
 
-- **Focus sentence:** The mass number is protons plus neutrons, so the number of neutrons is the mass number minus the atomic number.
+- **Focus:** The mass number is protons plus neutrons, so the number of neutrons is the mass number minus the atomic number.
 - **Lesson:** [Mass Number](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/04%3A_Atomic_Structure/4.17%3A_Mass_Number), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Mass Number" and its example.
 
@@ -1602,7 +1752,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 102. Isotopes
 
-- **Focus sentence:** Isotopes are atoms of the same element, with the same number of protons, that have different numbers of neutrons.
+- **Focus:** Isotopes are atoms of the same element, with the same number of protons, that have different numbers of neutrons.
 - **Lesson:** [Isotopes](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/04%3A_Atomic_Structure/4.18%3A_Isotopes), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "What are Isotopes?"
 
@@ -1617,7 +1767,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 103. Average atomic mass
 
-- **Focus sentence:** The atomic mass on the periodic table is a weighted average of an element's isotopes, so common isotopes count more than rare ones and no single atom has to have that mass.
+- **Focus:** The atomic mass on the periodic table is a weighted average of an element's isotopes, so common isotopes count more than rare ones and no single atom has to have that mass.
 - **Lesson:** [Calculating Average Atomic Mass](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/04%3A_Atomic_Structure/4.20%3A_Calculating_Average_Atomic_Mass), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Percent Natural Abundance": the table and the chlorine paragraph. You can skip the calculation.
 
@@ -1630,7 +1780,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 104. Ions have gained or lost electrons
 
-- **Focus sentence:** An ion is a charged atom or group of atoms: losing electrons makes it positive, as metals usually do, and gaining electrons makes it negative, as nonmetals often do.
+- **Focus:** An ion is a charged atom or group of atoms: losing electrons makes it positive, as metals usually do, and gaining electrons makes it negative, as nonmetals often do.
 - **Lesson:** [Metals, Nonmetals, and Ions](https://www.physicsclassroom.com/tutorial/elements-atoms-and-ions/ions/metals-nonmetals-and-ions), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Atoms versus Ions", then "Predicted Ion Charges for Main Group Metals and Nonmetals".
 
@@ -1645,7 +1795,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 105. How many electrons each energy level holds
 
-- **Focus sentence:** Energy level n has n subshells and holds at most 2n² electrons, which gives 2, 8, 18 and 32 for the first four levels.
+- **Focus:** Energy level n has n subshells and holds at most 2n² electrons, which gives 2, 8, 18 and 32 for the first four levels.
 - **Lesson:** [Energy Level](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/05%3A_Electrons_in_Atoms/5.12%3A_Energy_Level), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Energy Levels and Orbitals" and the picture above it.
 
@@ -1658,7 +1808,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 106. How electrons fill orbitals
 
-- **Focus sentence:** Electrons fill the lowest energy orbitals first, Hund's rule says they take orbitals of equal energy one each before pairing up, and at most two fit in an orbital.
+- **Focus:** Electrons fill the lowest energy orbitals first, Hund's rule says they take orbitals of equal energy one each before pairing up, and at most two fit in an orbital.
 - **Lesson:** [Electron Configurations](https://www.physicsclassroom.com/tutorial/modern-atomic-model/electrons/electron-configurations), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Rules for Electron Configurations", then "Examples of Electron Configurations".
 
@@ -1670,7 +1820,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 107. Valence electrons
 
-- **Focus sentence:** Valence electrons are the electrons in the outermost energy level, and across a row of the main groups the number goes up by one each step.
+- **Focus:** Valence electrons are the electrons in the outermost energy level, and across a row of the main groups the number goes up by one each step.
 - **Lesson:** [Valence Electrons](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/05%3A_Electrons_in_Atoms/5.19%3A_Valence_Electrons), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Valence Electrons". The whole page is short.
 
@@ -1682,7 +1832,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 108. Full outer levels, like a noble gas
 
-- **Focus sentence:** Atoms often gain, lose or share electrons to get a full outer energy level like a noble gas, which is two electrons for helium and eight for the others.
+- **Focus:** Atoms often gain, lose or share electrons to get a full outer energy level like a noble gas, which is two electrons for helium and eight for the others.
 - **Lesson:** [Octet Rule](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/08%3A_Ionic_and_Metallic_Bonding/8.02%3A_Octet_Rule), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Octet Rule".
 
@@ -1695,7 +1845,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 109. Flame colors
 
-- **Focus sentence:** Heat lifts electrons to higher energy and they give off light as they fall back, with a color that depends on the metal, such as green for barium and green or blue for copper.
+- **Focus:** Heat lifts electrons to higher energy and they give off light as they fall back, with a color that depends on the metal, such as green for barium and green or blue for copper.
 - **Lesson:** [Flame Test](https://chem.libretexts.org/Courses/University_of_California_Davis/UCDemos/Flame_Test), UC Davis on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** The list of colors and the explanation of excited electrons. Do not try this at home.
 
@@ -1707,7 +1857,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 110. Metals, nonmetals and metalloids
 
-- **Focus sentence:** Metals usually conduct heat and electricity well and bend without breaking, nonmetals usually do not, and metalloids, such as silicon and germanium, are in between and sit along the stair-step line.
+- **Focus:** Metals usually conduct heat and electricity well and bend without breaking, nonmetals usually do not, and metalloids, such as silicon and germanium, are in between and sit along the stair-step line.
 - **Lesson:** [2.5 The Periodic Table](https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table), OpenStax Chemistry 2e. Level: first-year college; only the named part is needed. Type: textbook section.
 - **Where to look:** The paragraph that sorts elements into metals, nonmetals and metalloids, and Figure 2.26, where the colors show each class.
 
@@ -1721,7 +1871,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 111. Elements in the same column behave alike
 
-- **Focus sentence:** Elements in the same column, or group, of the periodic table have similar outer electrons, so they react in similar ways.
+- **Focus:** Elements in the same column, or group, of the periodic table have similar outer electrons, so they react in similar ways.
 - **Lesson:** [Modern Periodic Table: Periods and Groups](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/06%3A_The_Periodic_Table/6.04%3A_Modern_Periodic_Table-_Periods_and_Groups), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "The Modern Periodic Table": the parts on groups.
 
@@ -1734,7 +1884,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 112. Blocks of the periodic table: s, p, d and f
 
-- **Focus sentence:** The periodic table has blocks named for the orbital being filled: s on the left, p on the right, d for the transition metals and f for the lanthanides and actinides.
+- **Focus:** The periodic table has blocks named for the orbital being filled: s on the left, p on the right, d for the transition metals and f for the lanthanides and actinides.
 - **Lesson:** [Electrons and the Periodic Table](https://www.physicsclassroom.com/tutorial/modern-atomic-model/electrons/electrons-and-the-periodic-table), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "The d Block Elements" and "The f Block Elements": the first paragraph of each.
 
@@ -1746,7 +1896,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 113. Rare earth elements
 
-- **Focus sentence:** The rare earth elements are 17 metals, the lanthanides plus scandium and yttrium, most are far more common than gold, and neodymium makes strong magnets while gadolinium is used in some MRI scans.
+- **Focus:** The rare earth elements are 17 metals, the lanthanides plus scandium and yttrium, most are far more common than gold, and neodymium makes strong magnets while gadolinium is used in some MRI scans.
 - **Lesson:** [Rare Earth Elements: Critical Resources for High Technology](https://pubs.usgs.gov/fs/2002/fs087-02/), U.S. Geological Survey. Level: high school and up; only the named parts are needed. Type: fact sheet.
 - **Where to look:** The list of elements, "Rare Earth Element Abundances", which compares them with gold, and the paragraph that starts "Permanent magnet technology".
 
@@ -1758,7 +1908,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 114. Electronegativity
 
-- **Focus sentence:** Electronegativity is how strongly an atom pulls on shared electrons in a bond, and it generally goes up toward fluorine, which has the highest value.
+- **Focus:** Electronegativity is how strongly an atom pulls on shared electrons in a bond, and it generally goes up toward fluorine, which has the highest value.
 - **Lesson:** [Periodic Trends: Electronegativity](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/06%3A_The_Periodic_Table/6.21%3A_Periodic_Trends-_Electronegativity), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Electronegativity" and "Trends".
 
@@ -1770,7 +1920,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 115. The size of atoms
 
-- **Focus sentence:** Atoms generally get smaller from left to right across a row and bigger from top to bottom down a column.
+- **Focus:** Atoms generally get smaller from left to right across a row and bigger from top to bottom down a column.
 - **Lesson:** [Periodic Trends: Atomic Radius](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/06%3A_The_Periodic_Table/6.15%3A_Periodic_Trends-_Atomic_Radius), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Periodic Trend" and "Group Trend".
 
@@ -1782,7 +1932,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 116. Ionization energy
 
-- **Focus sentence:** The first ionization energy is the energy needed to remove one electron from an atom, and it generally goes up from left to right and from bottom to top, so noble gases are high and alkali metals are low.
+- **Focus:** The first ionization energy is the energy needed to remove one electron from an atom, and it generally goes up from left to right and from bottom to top, so noble gases are high and alkali metals are low.
 - **Lesson:** [Periodic Trends: Ionization Energy](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/06%3A_The_Periodic_Table/6.17%3A_Periodic_Trends_-_Ionization_Energy), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Ionization Energy": the graph and the text around it.
 
@@ -1794,7 +1944,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 117. Ionic bonds
 
-- **Focus sentence:** An ionic bond is the pull between positive and negative ions, and it usually forms between a metal and a nonmetal.
+- **Focus:** An ionic bond is the pull between positive and negative ions, and it usually forms between a metal and a nonmetal.
 - **Lesson:** [Ionic Bonding](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/08%3A_Ionic_and_Metallic_Bonding/8.06%3A_Ionic_Bonding), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Ionic Bonds".
 
@@ -1807,7 +1957,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 118. Covalent bonds
 
-- **Focus sentence:** A covalent bond forms when two atoms, usually both nonmetals, share one or more pairs of electrons.
+- **Focus:** A covalent bond forms when two atoms, usually both nonmetals, share one or more pairs of electrons.
 - **Lesson:** [Covalent Bond](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/09%3A_Covalent_Bonding/9.02%3A_Covalent_Bond), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Sharing Electrons" and "Covalent Compounds and Diatomic Elements".
 
@@ -1820,7 +1970,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 119. Polar bonds
 
-- **Focus sentence:** The bigger the difference in electronegativity between two atoms, the more unevenly they share electrons and the more ionic the bond is.
+- **Focus:** The bigger the difference in electronegativity between two atoms, the more unevenly they share electrons and the more ionic the bond is.
 - **Lesson:** [Bond Polarity](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/09%3A_Covalent_Bonding/9.16%3A_Bond_Polarity), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Bond Polarity" and "Polar Covalent Bonds".
 
@@ -1832,7 +1982,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 120. Lone pairs in Lewis diagrams
 
-- **Focus sentence:** A lone pair is two outer electrons that are not shared in a bond, and water has two lone pairs, both on the oxygen.
+- **Focus:** A lone pair is two outer electrons that are not shared in a bond, and water has two lone pairs, both on the oxygen.
 - **Lesson:** [Lewis Electron Dot Structures](https://www.physicsclassroom.com/tutorial/chemical-bonding-and-molecular-shape/covalent-bonding/lewis-electron-dot-structures), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Shared Pairs vs. Unshared Pairs", then "Practice #2: H2O".
 
@@ -1846,7 +1996,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 121. Shapes of molecules (VSEPR)
 
-- **Focus sentence:** Bonds and lone pairs spread out around the central atom: three bonds lie flat, four make a tetrahedron and five make a trigonal bipyramid, while three bonds and a lone pair make a pyramid and two bonds and two lone pairs make a bent shape.
+- **Focus:** Bonds and lone pairs spread out around the central atom: three bonds lie flat, four make a tetrahedron and five make a trigonal bipyramid, while three bonds and a lone pair make a pyramid and two bonds and two lone pairs make a bent shape.
 - **Lesson:** [Advanced VSEPR](https://www.physicsclassroom.com/tutorial/chemical-bonding-and-molecular-shape/molecular-shape/advanced-vsepr), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The table in "Complete Summary of the Various Molecular Geometries". Then read about any shape you missed: trigonal planar, tetrahedral or trigonal bipyramidal. You can skip the octahedral section.
 
@@ -1861,7 +2011,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 122. Polar molecules
 
-- **Focus sentence:** A molecule is polar when its shape keeps the pulls of its bonds from canceling, so one end is slightly positive and the other slightly negative.
+- **Focus:** A molecule is polar when its shape keeps the pulls of its bonds from canceling, so one end is slightly positive and the other slightly negative.
 - **Lesson:** [Polar Molecules](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/09%3A_Covalent_Bonding/9.17%3A_Polar_Molecules), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Polar Molecules", above all the picture that compares carbon dioxide with water.
 
@@ -1876,7 +2026,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 123. Hydrogen bonds
 
-- **Focus sentence:** A hydrogen bond is a pull between molecules, from a hydrogen joined to nitrogen, oxygen or fluorine toward a lone pair on a nearby molecule, and it holds water molecules together.
+- **Focus:** A hydrogen bond is a pull between molecules, from a hydrogen joined to nitrogen, oxygen or fluorine toward a lone pair on a nearby molecule, and it holds water molecules together.
 - **Lesson:** [Hydrogen Bonding](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/09%3A_Covalent_Bonding/9.19%3A_Hydrogen_Bonding), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Hydrogen Bonding", including the part on ice.
 
@@ -1890,7 +2040,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 124. Counting atoms in a formula
 
-- **Focus sentence:** A small number after a symbol counts that atom, no small number means one, and a number in front multiplies the whole formula.
+- **Focus:** A small number after a symbol counts that atom, no small number means one, and a number in front multiplies the whole formula.
 - **Lesson:** [2.4 Chemical Formulas](https://openstax.org/books/chemistry-2e/pages/2-4-chemical-formulas), OpenStax Chemistry 2e. Level: first-year college; only the named part is needed. Type: textbook section.
 - **Where to look:** The paragraph that compares H₂ and 2H, with Figure 2.18.
 
@@ -1902,7 +2052,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 125. Writing formulas for ionic compounds
 
-- **Focus sentence:** Use the smallest number of each ion that makes the charges add up to zero, with parentheses around a group such as OH⁻ when there is more than one of it.
+- **Focus:** Use the smallest number of each ion that makes the charges add up to zero, with parentheses around a group such as OH⁻ when there is more than one of it.
 - **Lesson:** [Formulas for Binary Ionic Compounds](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/07%3A_Chemical_Nomenclature/7.08%3A_Formulas_for_Binary_Ionic_Compounds), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Writing Formulas for Binary Ionic Compounds".
 
@@ -1917,7 +2067,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 126. Naming compounds
 
-- **Focus sentence:** Name the positive ion first and the negative ion second in an ionic compound, and use prefixes such as di-, tri- and tetra- to count atoms in a compound of two nonmetals.
+- **Focus:** Name the positive ion first and the negative ion second in an ionic compound, and use prefixes such as di-, tri- and tetra- to count atoms in a compound of two nonmetals.
 - **Lesson:** [2.7 Chemical Nomenclature](https://openstax.org/books/chemistry-2e/pages/2-7-chemical-nomenclature), OpenStax Chemistry 2e. Level: first-year college; only the named part is needed. Type: textbook section.
 - **Where to look:** The first paragraph of "Ionic Compounds" with Tables 2.6 and 2.7, then the prefixes in Table 2.10 and the examples in Table 2.11. Stop before "Binary Acids".
 
@@ -1931,7 +2081,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 127. Oxidation numbers
 
-- **Focus sentence:** Oxygen is usually −2 and hydrogen is usually +1, or −1 when joined to a metal, and all the oxidation numbers add up to the total charge, which is zero for a compound.
+- **Focus:** Oxygen is usually −2 and hydrogen is usually +1, or −1 when joined to a metal, and all the oxidation numbers add up to the total charge, which is zero for a compound.
 - **Lesson:** [Assigning Oxidation Numbers](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/22%3A_Oxidation-Reduction_Reactions/22.06%3A_Assigning_Oxidation_Numbers), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** The list of rules and the two examples in "Assigning Oxidation Numbers".
 
@@ -1953,7 +2103,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 128. Empirical formulas
 
-- **Focus sentence:** The empirical formula shows the smallest whole-number ratio of the atoms in a compound.
+- **Focus:** The empirical formula shows the smallest whole-number ratio of the atoms in a compound.
 - **Lesson:** [Empirical Formula](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/07%3A_Chemical_Nomenclature/7.02%3A_Empirical_Formula), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Empirical Formula". It uses glucose as the example.
 
@@ -1966,7 +2116,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 129. Molar mass
 
-- **Focus sentence:** Molar mass is the grams in one mole, found by adding the atomic masses in the formula, and moles times molar mass gives grams.
+- **Focus:** Molar mass is the grams in one mole, found by adding the atomic masses in the formula, and moles times molar mass gives grams.
 - **Lesson:** [Molar Mass](https://www.physicsclassroom.com/tutorial/mole/quantitative-analysis-of-compounds/molar-mass), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Molar Mass Concept" and "How to Calculate the Molar Mass of Compounds".
 
@@ -1983,7 +2133,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 130. Mole ratios from an equation
 
-- **Focus sentence:** The numbers in front of the formulas in a balanced equation give the ratio of particles, or of moles, used and made.
+- **Focus:** The numbers in front of the formulas in a balanced equation give the ratio of particles, or of moles, used and made.
 - **Lesson:** [Mole Ratios](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/12%3A_Stoichiometry/12.02%3A_Mole_Ratios), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Mole Ratios" and the example.
 
@@ -1998,7 +2148,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 131. Reactants and products
 
-- **Focus sentence:** Reactants are what you start with, on the left of the arrow, and products are what is made, on the right.
+- **Focus:** Reactants are what you start with, on the left of the arrow, and products are what is made, on the right.
 - **Lesson:** [Reactants and Products](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.17%3A_Reactants_and_Products), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Chemical Equation".
 
@@ -2010,7 +2160,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 132. Balancing equations
 
-- **Focus sentence:** Put the smallest whole numbers in front of the formulas that give both sides the same number of each kind of atom, and never change the small numbers inside a formula.
+- **Focus:** Put the smallest whole numbers in front of the formulas that give both sides the same number of each kind of atom, and never change the small numbers inside a formula.
 - **Lesson:** [Balancing Equations](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/11%3A_Chemical_Reactions/11.03%3A_Balancing_Equations), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Balancing Chemical Equations" and the example.
 
@@ -2024,7 +2174,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 133. Oxidation and reduction
 
-- **Focus sentence:** Oxidation is losing electrons and reduction is gaining electrons, and a reducing agent gives electrons away.
+- **Focus:** Oxidation is losing electrons and reduction is gaining electrons, and a reducing agent gives electrons away.
 - **Lesson:** [Oxidation and Reduction](https://www.physicsclassroom.com/tutorial/electrochemistry/redox-reactions/oxidation-and-reduction), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "LEO the Lion says GER" and "Oxidizing and Reducing Agents".
 
@@ -2037,7 +2187,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 134. Which reactions are redox reactions
 
-- **Focus sentence:** In a redox reaction oxidation numbers change because electrons move, as in burning and single replacement, but not in double replacement or when an acid neutralizes a base.
+- **Focus:** In a redox reaction oxidation numbers change because electrons move, as in burning and single replacement, but not in double replacement or when an acid neutralizes a base.
 - **Lesson:** [Identifying Reaction Types](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/22%3A_Oxidation-Reduction_Reactions/22.08%3A_Identifying_Reaction_Types), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** The whole page is short. The summary lists which types are redox.
 
@@ -2050,7 +2200,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 135. Cathode, anode and electroplating
 
-- **Focus sentence:** Oxidation happens at the anode and reduction at the cathode, so in electroplating the object is the cathode, where metal ions gain electrons and coat it.
+- **Focus:** Oxidation happens at the anode and reduction at the cathode, so in electroplating the object is the cathode, where metal ions gain electrons and coat it.
 - **Lesson:** [Electrolysis and Its Applications](https://www.physicsclassroom.com/tutorial/electrochemistry/electrolytic-cells/electrolysis-and-its-applications), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Galvanic vs. Electrolytic Cells", "Electrolytic Refining of Impure Metals" and "Electroplating".
 
@@ -2062,7 +2212,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 136. The activity series of metals
 
-- **Focus sentence:** Metals higher in the activity series lose electrons more easily, those above hydrogen push hydrogen gas out of acids such as hydrochloric acid, and mercury, platinum and gold are near the bottom.
+- **Focus:** Metals higher in the activity series lose electrons more easily, those above hydrogen push hydrogen gas out of acids such as hydrochloric acid, and mercury, platinum and gold are near the bottom.
 - **Lesson:** [Activity Series](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/11%3A_Chemical_Reactions/11.08%3A_Activity_Series), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** The table in "The Activity Series".
 
@@ -2074,7 +2224,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 137. Activation energy
 
-- **Focus sentence:** Activation energy is the least energy needed to start a reaction, like a hill to climb, and at the same temperature a higher hill usually means a slower reaction.
+- **Focus:** Activation energy is the least energy needed to start a reaction, like a hill to climb, and at the same temperature a higher hill usually means a slower reaction.
 - **Lesson:** [The Collision Model of Reactions](https://www.physicsclassroom.com/tutorial/kinetics-and-equilibrium/kinetics-of-reactions/collision-model-of-reactions), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "An Effective Collision Requires Sufficient Energy".
 
@@ -2088,7 +2238,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 138. Catalysts
 
-- **Focus sentence:** A catalyst speeds up a reaction by lowering the activation energy, and it is not used up.
+- **Focus:** A catalyst speeds up a reaction by lowering the activation energy, and it is not used up.
 - **Lesson:** [DOE Explains...Catalysts](https://www.energy.gov/science/doe-explainscatalysts), U.S. Department of Energy. Level: general readers. Type: short web page.
 - **Where to look:** The first two paragraphs.
 
@@ -2101,7 +2251,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 139. What changes the speed of a reaction
 
-- **Focus sentence:** A reaction usually goes faster with higher temperature, higher concentration, more surface area or a catalyst.
+- **Focus:** A reaction usually goes faster with higher temperature, higher concentration, more surface area or a catalyst.
 - **Lesson:** [Factors Affecting Reaction Rates](https://www.physicsclassroom.com/tutorial/kinetics-and-equilibrium/kinetics-of-reactions/factors-affecting-reaction-rates), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** The four sections named "Affects Reaction Rates".
 
@@ -2114,7 +2264,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 140. Exothermic and endothermic
 
-- **Focus sentence:** Exothermic changes give off heat to the surroundings, and endothermic changes take heat in.
+- **Focus:** Exothermic changes give off heat to the surroundings, and endothermic changes take heat in.
 - **Lesson:** [Exothermic and Endothermic Processes](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/17%3A_Thermochemistry/17.03%3A_Exothermic_and_Endothermic_Processes), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Exothermic and Endothermic Processes" and Figure 1.
 
@@ -2127,7 +2277,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 141. Specific heat
 
-- **Focus sentence:** Specific heat is the energy needed to warm 1 gram by 1 °C, so energy equals mass times specific heat times temperature change, and for liquid water it is about 4.18 joules, or 1 calorie.
+- **Focus:** Specific heat is the energy needed to warm 1 gram by 1 °C, so energy equals mass times specific heat times temperature change, and for liquid water it is about 4.18 joules, or 1 calorie.
 - **Lesson:** [5.1 Energy Basics](https://openstax.org/books/chemistry-2e/pages/5-1-energy-basics), OpenStax Chemistry 2e. Level: first-year college; only the named part is needed. Type: textbook section.
 - **Where to look:** Table 5.1, to compare copper, ice and liquid water, then Example 5.1, "Measuring Heat".
 
@@ -2139,7 +2289,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 142. Enthalpy and Hess's law
 
-- **Focus sentence:** Enthalpy, often called heat content, depends only on the state of a system and not on the path, so by Hess's law the enthalpy changes of the steps add up to the total.
+- **Focus:** Enthalpy, often called heat content, depends only on the state of a system and not on the path, so by Hess's law the enthalpy changes of the steps add up to the total.
 - **Lesson:** [5.3 Enthalpy](https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy), OpenStax Chemistry 2e. Level: first-year college; only the named part is needed. Type: textbook section.
 - **Where to look:** The paragraphs on a state function and on enthalpy (H), then the first two paragraphs of "Hess's Law". Skip the calculations.
 
@@ -2151,7 +2301,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 143. Density
 
-- **Focus sentence:** Density is mass divided by volume, so more mass in the same space means more density.
+- **Focus:** Density is mass divided by volume, so more mass in the same space means more density.
 - **Lesson:** [Density](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/03%3A_Measurements/3.11%3A_Density), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Density" and the table of densities.
 
@@ -2166,7 +2316,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 144. Extensive and intensive properties
 
-- **Focus sentence:** Extensive properties, such as mass and volume, depend on how much you have, and intensive ones, such as density and boiling point, do not.
+- **Focus:** Extensive properties, such as mass and volume, depend on how much you have, and intensive ones, such as density and boiling point, do not.
 - **Lesson:** [Extensive and Intensive Properties](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.04%3A_Extensive_and_Intensive_Properties), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Extensive Properties" and "Intensive Properties".
 
@@ -2178,7 +2328,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 145. Physical and chemical changes
 
-- **Focus sentence:** A chemical change makes a new substance, as in burning or rusting, and a physical change, such as boiling or cutting, does not.
+- **Focus:** A chemical change makes a new substance, as in burning or rusting, and a physical change, such as boiling or cutting, does not.
 - **Lesson:** [Chemical and Physical Changes](https://www.physicsclassroom.com/tutorial/matter/properties-of-matter/physical-chemical-changes), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Explanation and Examples of Physical Changes" and "Explanation and Examples of Chemical Changes".
 
@@ -2192,7 +2342,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 146. Solids, liquids and gases
 
-- **Focus sentence:** A solid keeps its shape and volume, a liquid keeps only its volume, and a gas keeps neither and is easily squeezed because its particles are far apart.
+- **Focus:** A solid keeps its shape and volume, a liquid keeps only its volume, and a gas keeps neither and is easily squeezed because its particles are far apart.
 - **Lesson:** [States of Matter](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.05%3A_States_of_Matter), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** The lists under "Liquid", "Gas" and "Solid".
 
@@ -2205,7 +2355,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 147. Names of the changes of state
 
-- **Focus sentence:** Melting and freezing link solid and liquid, boiling and condensation link liquid and gas, and sublimation and deposition link solid and gas directly.
+- **Focus:** Melting and freezing link solid and liquid, boiling and condensation link liquid and gas, and sublimation and deposition link solid and gas directly.
 - **Lesson:** [Boiling and Melting](https://www.physicsclassroom.com/tutorial/solids-liquids-and-intermolecular-forces/properties-of-liquids/boiling-and-melting), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Changes of State": the picture that names each change.
 
@@ -2220,7 +2370,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 148. Heat in changes of state
 
-- **Focus sentence:** Melting, boiling and sublimation take in heat, while freezing, condensation and deposition give off heat, and the heat that melts a solid is its heat of fusion.
+- **Focus:** Melting, boiling and sublimation take in heat, while freezing, condensation and deposition give off heat, and the heat that melts a solid is its heat of fusion.
 - **Lesson:** [Heats of Fusion and Solidification](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/17%3A_Thermochemistry/17.10%3A_Heats_of_Fusion_and_Solidification), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** The first paragraph and Figure 1, "Heats of Fusion and Solidification".
 
@@ -2234,7 +2384,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 149. The triple point
 
-- **Focus sentence:** At the triple point, solid, liquid and gas can exist together at one temperature and pressure, which for water is 0.01 °C and a very low pressure.
+- **Focus:** At the triple point, solid, liquid and gas can exist together at one temperature and pressure, which for water is 0.01 °C and a very low pressure.
 - **Lesson:** [10.4 Phase Diagrams](https://openstax.org/books/chemistry-2e/pages/10-4-phase-diagrams), OpenStax Chemistry 2e. Level: first-year college; only the named part is needed. Type: textbook section.
 - **Where to look:** Figure 10.31: point B, where the three lines meet. Follow its dotted line down to 0.01 °C.
 
@@ -2246,7 +2396,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 150. Amorphous solids
 
-- **Focus sentence:** An amorphous solid, such as glass or many plastics, has no long, regular repeating pattern of particles, unlike a crystal.
+- **Focus:** An amorphous solid, such as glass or many plastics, has no long, regular repeating pattern of particles, unlike a crystal.
 - **Lesson:** [Amorphous Solids](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/13%3A_States_of_Matter/13.17%3A_Amorphous_Solids), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Amorphous Solids".
 
@@ -2259,7 +2409,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 151. Homogeneous and heterogeneous mixtures
 
-- **Focus sentence:** A mixture is substances combined without a chemical change, homogeneous if it is the same throughout and heterogeneous if it is not.
+- **Focus:** A mixture is substances combined without a chemical change, homogeneous if it is the same throughout and heterogeneous if it is not.
 - **Lesson:** [Mixture](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.07%3A_Mixture), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "What Is a Mixture?" and "Homogeneous or Heterogeneous?"
 
@@ -2272,7 +2422,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 152. Colloids
 
-- **Focus sentence:** A colloid, such as milk, has medium-sized particles that stay spread out and scatter light (the Tyndall effect), and a colloid of bits in a gas, such as fog, is an aerosol.
+- **Focus:** A colloid, such as milk, has medium-sized particles that stay spread out and scatter light (the Tyndall effect), and a colloid of bits in a gas, such as fog, is an aerosol.
 - **Lesson:** [Colloids](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/15%3A_Water/15.11%3A_Colloids), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Colloids", "The Tyndall Effect" and the table of examples.
 
@@ -2286,7 +2436,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 153. Separating mixtures
 
-- **Focus sentence:** Filtration separates an undissolved solid from a liquid, distillation separates liquids by boiling point, and chromatography separates parts that move at different speeds.
+- **Focus:** Filtration separates an undissolved solid from a liquid, distillation separates liquids by boiling point, and chromatography separates parts that move at different speeds.
 - **Lesson:** [Separating Mixtures](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.10%3A_Separating_Mixtures), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Chromatography", "Distillation" and "Filtration".
 
@@ -2299,7 +2449,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 154. Alloys
 
-- **Focus sentence:** An alloy is a mixture of a metal with one or more other elements, such as brass, which is copper and zinc.
+- **Focus:** An alloy is a mixture of a metal with one or more other elements, such as brass, which is copper and zinc.
 - **Lesson:** [Alloys](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/08%3A_Ionic_and_Metallic_Bonding/8.12%3A_Alloys), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Alloys".
 
@@ -2311,7 +2461,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 155. Boyle's law: pressure and volume
 
-- **Focus sentence:** For a fixed amount of gas at one temperature, pressure times volume stays the same, so squeezing it into half the space doubles its pressure.
+- **Focus:** For a fixed amount of gas at one temperature, pressure times volume stays the same, so squeezing it into half the space doubles its pressure.
 - **Lesson:** [Boyle's Law](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/14%3A_The_Behavior_of_Gases/14.03%3A_Boyle's_Law), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Boyle's Law" and the example.
 
@@ -2323,7 +2473,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 156. Avogadro's law and molar volume
 
-- **Focus sentence:** Equal volumes of gases at the same temperature and pressure have the same number of particles, and one mole takes up about 22.4 liters at 0 °C and 1 atmosphere.
+- **Focus:** Equal volumes of gases at the same temperature and pressure have the same number of particles, and one mole takes up about 22.4 liters at 0 °C and 1 atmosphere.
 - **Lesson:** [Avogadro's Hypothesis and Molar Volume](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/10%3A_The_Mole/10.06%3A_Avogadro's_Hypothesis_and_Molar_Volume), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Avogadro's Hypothesis and Molar Volume".
 
@@ -2335,7 +2485,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 157. Solutes and solvents
 
-- **Focus sentence:** The solute is what gets dissolved and the solvent, usually the larger part, does the dissolving, even in a solid solution such as an alloy.
+- **Focus:** The solute is what gets dissolved and the solvent, usually the larger part, does the dissolving, even in a solid solution such as an alloy.
 - **Lesson:** [What is a Solution?](https://www.physicsclassroom.com/tutorial/solutions/model-of-solutions/what-is-a-solution), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "Solutions Consist of Solutes and a Solvent".
 
@@ -2349,7 +2499,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 158. Molarity and dilution
 
-- **Focus sentence:** Molarity is moles of dissolved substance in each liter of solution, and adding water lowers it but keeps the number of moles the same.
+- **Focus:** Molarity is moles of dissolved substance in each liter of solution, and adding water lowers it but keeps the number of moles the same.
 - **Lesson:** [3.3 Molarity](https://openstax.org/books/chemistry-2e/pages/3-3-molarity), OpenStax Chemistry 2e. Level: first-year college; only the named part is needed. Type: textbook section.
 - **Where to look:** Example 3.16, which goes from grams to molarity, then the start of "Dilution of Solutions" and Example 3.19.
 
@@ -2361,7 +2511,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 159. The pH scale
 
-- **Focus sentence:** In water at 25 °C, a pH below 7 is acidic, 7 is neutral and above 7 is basic, so lemon juice and vinegar are low and ammonia and bleach are high.
+- **Focus:** In water at 25 °C, a pH below 7 is acidic, 7 is neutral and above 7 is basic, so lemon juice and vinegar are low and ammonia and bleach are high.
 - **Lesson:** [The pH Scale](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.09%3A_The_pH_Scale), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** The last two paragraphs of "The pH Scale" and Figure 1, which places common liquids on the scale.
 
@@ -2378,7 +2528,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 160. pH goes in steps of ten
 
-- **Focus sentence:** Each step down in pH means ten times more hydronium ions, because pH is the negative log of their concentration, and pH plus pOH is 14 at 25 °C.
+- **Focus:** Each step down in pH means ten times more hydronium ions, because pH is the negative log of their concentration, and pH plus pOH is 14 at 25 °C.
 - **Lesson:** [The pH Scale](https://www.physicsclassroom.com/tutorial/acids-and-bases/acids-and-bases-in-aqueous-solutions/ph-scale), The Physics Classroom. Level: high school, plain language. Type: web page with practice.
 - **Where to look:** "pH as a Logarithmic Scale", then "How are pH and pOH Related?"
 
@@ -2392,7 +2542,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 161. Strong and weak acids
 
-- **Focus sentence:** A strong acid, such as hydrochloric acid, ionizes completely in water, and a weak acid, such as acetic acid, ionizes only partly.
+- **Focus:** A strong acid, such as hydrochloric acid, ionizes completely in water, and a weak acid, such as acetic acid, ionizes only partly.
 - **Lesson:** [Strong and Weak Acids and Acid Ionization Constant](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.12%3A_Strong_and_Weak_Acids_and_Acid_Ionization_Constant_(K_texta)), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Strong and Weak Acids and Acid Ionization Constant". Stop before the section on the acid ionization constant.
 
@@ -2405,7 +2555,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 162. Neutralization
 
-- **Focus sentence:** In neutralization an acid and a base react: H⁺ and OH⁻ join to make water, and the other ions make a salt.
+- **Focus:** In neutralization an acid and a base react: H⁺ and OH⁻ join to make water, and the other ions make a salt.
 - **Lesson:** [Neutralization Reaction and Net Ionic Equations for Neutralization Reactions](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.16%3A_Neutralization_Reaction_and_Net_Ionic_Equations_for_Neutralization_Reactions), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Neutralization Reactions", and the first equation in "Strong Acid-Strong Base Reactions".
 
@@ -2419,7 +2569,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 163. Acids give H⁺ and bases take it (Brønsted-Lowry)
 
-- **Focus sentence:** A Brønsted-Lowry acid gives away an H⁺ and becomes its conjugate base, a base takes an H⁺, and water can do either.
+- **Focus:** A Brønsted-Lowry acid gives away an H⁺ and becomes its conjugate base, a base takes an H⁺, and water can do either.
 - **Lesson:** [Brønsted-Lowry Acid-Base Reactions](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.06%3A_Brnsted-Lowry_Acid-Base_Reactions), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Brønsted-Lowry Acid-Base Reactions" and "Conjugate Acids and Bases".
 
@@ -2431,7 +2581,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 164. Alkanes: methane, ethane, propane, butane
 
-- **Focus sentence:** Alkanes are saturated hydrocarbons, which means carbon and hydrogen with only single bonds, and their names count the carbons: methane 1, ethane 2, propane 3, butane 4.
+- **Focus:** Alkanes are saturated hydrocarbons, which means carbon and hydrogen with only single bonds, and their names count the carbons: methane 1, ethane 2, propane 3, butane 4.
 - **Lesson:** [Straight-Chain Alkanes](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.02%3A_Straight-Chain_Alkanes), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Hydrocarbons" and "Alkanes", with the table of names.
 
@@ -2444,7 +2594,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 165. Alkenes have a carbon-carbon double bond
 
-- **Focus sentence:** An alkene is a hydrocarbon with at least one carbon-carbon double bond, and its name ends in -ene.
+- **Focus:** An alkene is a hydrocarbon with at least one carbon-carbon double bond, and its name ends in -ene.
 - **Lesson:** [Alkenes and Alkynes](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.04%3A_Alkenes_and_Alkynes), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Alkenes".
 
@@ -2457,7 +2607,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 166. Isomers
 
-- **Focus sentence:** Isomers have the same molecular formula but a different arrangement of atoms.
+- **Focus:** Isomers have the same molecular formula but a different arrangement of atoms.
 - **Lesson:** [Isomers](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.05%3A_Isomers), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** The start of "Isomers" and "Structural Isomers".
 
@@ -2470,7 +2620,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 167. Alcohols have an -OH group
 
-- **Focus sentence:** An alcohol has a hydroxyl group, -OH, on a carbon that has only single bonds, and its name ends in -ol, as in methanol with one carbon and propanol with three.
+- **Focus:** An alcohol has a hydroxyl group, -OH, on a carbon that has only single bonds, and its name ends in -ol, as in methanol with one carbon and propanol with three.
 - **Lesson:** [Alcohols](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.09%3A_Alcohols), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Alcohols", up to the naming rules.
 
@@ -2482,7 +2632,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 168. Amines contain nitrogen
 
-- **Focus sentence:** An amine is like ammonia with one or more hydrogens replaced by carbon groups, so it always has a nitrogen, which has a lone pair.
+- **Focus:** An amine is like ammonia with one or more hydrogens replaced by carbon groups, so it always has a nitrogen, which has a lone pair.
 - **Lesson:** [Amines](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.14%3A_Amines), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Amines" and the first lines of "Properties of Amines".
 
@@ -2494,7 +2644,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 169. Carboxylic acids have a -COOH group
 
-- **Focus sentence:** A carboxylic acid has a carboxyl group, -COOH, as in the acetic acid in vinegar and in every amino acid.
+- **Focus:** A carboxylic acid has a carboxyl group, -COOH, as in the acetic acid in vinegar and in every amino acid.
 - **Lesson:** [Carboxylic Acids](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.12%3A_Carboxylic_Acids), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Carboxylic Acids", then the part of "Properties of Carboxylic Acids" on vinegar.
 
@@ -2508,7 +2658,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 170. Esters come from an acid and an alcohol
 
-- **Focus sentence:** An alcohol and a carboxylic acid join to make an ester, which has a -COO- link, and a water molecule comes off.
+- **Focus:** An alcohol and a carboxylic acid join to make an ester, which has a -COO- link, and a water molecule comes off.
 - **Lesson:** [Condensation Reactions](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.18%3A_Condensation_Reactions), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Esterification".
 
@@ -2520,7 +2670,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 171. Polymers are long chains of small units
 
-- **Focus sentence:** A polymer is a very long chain of small units called monomers, such as polyethylene, which is made from ethene, C₂H₄.
+- **Focus:** A polymer is a very long chain of small units called monomers, such as polyethylene, which is made from ethene, C₂H₄.
 - **Lesson:** [Polymerization - Addition Polymers](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.19%3A_Polymerization_-_Addition_Polymers), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Polymerization - Addition Polymers" and the first paragraph of "Addition Polymers".
 
@@ -2533,7 +2683,7 @@ Please answer per concept: agree, change (say what), or remove.
 ## 172. Planning a fair test
 
 - **Scientific skill:** Scientific method and experimental design.
-- **Focus sentence:** In a fair test you change one thing, keep everything else the same, and compare the results.
+- **Focus:** In a fair test you change one thing, keep everything else the same, and compare the results.
 - **Lesson:** [Fair tests: A do-it-yourself guide](https://undsci.berkeley.edu/fair-tests-a-do-it-yourself-guide/), Understanding Science, UC Berkeley. Level: middle school and up. Type: web page.
 - **Where to look:** The opening example, then the parts on controlling variables, avoiding bias and chance differences.
 
@@ -2544,7 +2694,7 @@ Please answer per concept: agree, change (say what), or remove.
 ## 173. Independent, dependent and controlled variables
 
 - **Scientific skill:** Independent, dependent and controlled variables.
-- **Focus sentence:** The independent variable is what you change, the dependent variable is what you measure, and controlled variables are what you keep the same.
+- **Focus:** The independent variable is what you change, the dependent variable is what you measure, and controlled variables are what you keep the same.
 - **Lesson:** [Variables](https://www.thenational.academy/teachers/programmes/science-secondary-ks3/units/solutions/lessons/variables), Oak National Academy. Level: middle school. Type: lesson with practice.
 - **Where to look:** "Key learning points", then "Keywords" for the definitions.
 
@@ -2555,7 +2705,7 @@ Please answer per concept: agree, change (say what), or remove.
 ## 174. Control groups and placebos
 
 - **Scientific skill:** Scientific method and experimental design.
-- **Focus sentence:** A control group does not get the real treatment, and a placebo looks like the treatment but has no active effect, so the two groups can be compared.
+- **Focus:** A control group does not get the real treatment, and a placebo looks like the treatment but has no active effect, so the two groups can be compared.
 - **Lesson:** [1.4 Experimental Design and Ethics](https://openstax.org/books/introductory-statistics-2e/pages/1-4-experimental-design-and-ethics), OpenStax Introductory Statistics 2e. Level: high school. Type: open textbook.
 - **Where to look:** The paragraph on the control group and placebo, then the aspirin example.
 
@@ -2567,7 +2717,7 @@ Please answer per concept: agree, change (say what), or remove.
 ## 175. Metric prefixes
 
 - **Scientific skill:** Measurement, SI units and conversions.
-- **Focus sentence:** Learn the powers of 10: peta is 10¹⁵, kilo 10³, centi 10⁻², milli 10⁻³, micro 10⁻⁶, nano 10⁻⁹, pico 10⁻¹², femto 10⁻¹⁵ and atto 10⁻¹⁸.
+- **Focus:** Learn the powers of 10: peta is 10¹⁵, kilo 10³, centi 10⁻², milli 10⁻³, micro 10⁻⁶, nano 10⁻⁹, pico 10⁻¹², femto 10⁻¹⁵ and atto 10⁻¹⁸.
 - **Lesson:** [Metric (SI) Prefixes](https://www.nist.gov/pml/owm/metric-si-prefixes), NIST. Level: all levels. Type: web page with a table.
 - **Where to look:** The table under "Prefixes": read the name, symbol and factor.
 
@@ -2585,7 +2735,7 @@ Please answer per concept: agree, change (say what), or remove.
 ## 176. Changing units step by step
 
 - **Scientific skill:** Measurement, SI units and conversions.
-- **Focus sentence:** Multiply by a fraction equal to 1, such as 1000 meters over 1 kilometer, so the unit you do not want cancels.
+- **Focus:** Multiply by a fraction equal to 1, such as 1000 meters over 1 kilometer, so the unit you do not want cancels.
 - **Lesson:** [1.2 Physical Quantities and Units](https://openstax.org/books/college-physics-2e/pages/1-2-physical-quantities-and-units), OpenStax College Physics 2e. Level: high school. Type: open textbook.
 - **Where to look:** "Unit Conversion and Dimensional Analysis", then the example "Unit Conversions: A Short Drive Home".
 
@@ -2608,7 +2758,7 @@ Please answer per concept: agree, change (say what), or remove.
 ## 177. Units of distance in space
 
 - **Scientific skill:** Measurement, SI units and conversions.
-- **Focus sentence:** An astronomical unit is the average distance from Earth to the Sun, a light-year is about 63,000 of those, and a parsec is 3.26 light-years.
+- **Focus:** An astronomical unit is the average distance from Earth to the Sun, a light-year is about 63,000 of those, and a parsec is 3.26 light-years.
 - **Lesson:** [Cosmic Distances](https://science.nasa.gov/solar-system/cosmic-distances/), NASA. Level: middle school and up. Type: web page.
 - **Where to look:** The paragraphs on astronomical units, light years and parsecs. The Sun is about 8 light minutes away.
 
@@ -2624,7 +2774,7 @@ Please answer per concept: agree, change (say what), or remove.
 ## 178. Counting and keeping significant figures
 
 - **Scientific skill:** Significant figures and scientific notation.
-- **Focus sentence:** When you add, keep as many decimal places as the least precise number, and when you multiply, keep as many significant figures as the number with the fewest.
+- **Focus:** When you add, keep as many decimal places as the least precise number, and when you multiply, keep as many significant figures as the number with the fewest.
 - **Lesson:** [1.3 Accuracy, Precision, and Significant Figures](https://openstax.org/books/college-physics-2e/pages/1-3-accuracy-precision-and-significant-figures), OpenStax College Physics 2e. Level: high school. Type: open textbook.
 - **Where to look:** "Precision of Measuring Tools and Significant Figures": read "Zeros" for counting, then the two rules in "Significant Figures in Calculations".
 
@@ -2637,7 +2787,7 @@ Please answer per concept: agree, change (say what), or remove.
 ## 179. Scientific notation
 
 - **Scientific skill:** Significant figures and scientific notation.
-- **Focus sentence:** Write a number that is at least 1 and less than 10, times a power of 10, and when you divide, subtract the exponents.
+- **Focus:** Write a number that is at least 1 and less than 10, times a power of 10, and when you divide, subtract the exponents.
 - **Lesson:** [10.5 Integer Exponents and Scientific Notation](https://openstax.org/books/prealgebra-2e/pages/10-5-integer-exponents-and-scientific-notation), OpenStax Prealgebra 2e. Level: middle school. Type: open textbook with practice.
 - **Where to look:** "Convert from Decimal Notation to Scientific Notation", then "Multiply and Divide Using Scientific Notation".
 
@@ -2653,7 +2803,7 @@ Please answer per concept: agree, change (say what), or remove.
 ## 180. Measuring liquids in glassware
 
 - **Scientific skill:** Scientific tools and techniques.
-- **Focus sentence:** Read the bottom of the curved surface, called the meniscus, at eye level, and use a volumetric flask, buret or pipet when you need the most exact volume.
+- **Focus:** Read the bottom of the curved surface, called the meniscus, at eye level, and use a volumetric flask, buret or pipet when you need the most exact volume.
 - **Lesson:** [Measuring the Volume of Liquids](https://dept.harpercollege.edu/chemistry/chm/100/dgodambe/thedisk/labtech/volume.htm), Harper College. Level: high school, plain language. Type: short web page.
 - **Where to look:** "The Meniscus" and "Accuracy".
 
@@ -2667,7 +2817,7 @@ Please answer per concept: agree, change (say what), or remove.
 ## 181. Choosing a microscope
 
 - **Scientific skill:** Scientific tools and techniques.
-- **Focus sentence:** A light microscope uses visible light and shows cells and bacteria, while an electron microscope uses electrons and shows much smaller things such as viruses.
+- **Focus:** A light microscope uses visible light and shows cells and bacteria, while an electron microscope uses electrons and shows much smaller things such as viruses.
 - **Lesson:** [3.1 How Cells Are Studied](https://openstax.org/books/concepts-biology/pages/3-1-how-cells-are-studied), OpenStax Concepts of Biology. Level: high school. Type: open textbook.
 - **Where to look:** "Light Microscopes" and "Electron Microscopes".
 
@@ -2682,7 +2832,7 @@ Please answer per concept: agree, change (say what), or remove.
 ## 182. Staying safe in the lab
 
 - **Scientific skill:** Laboratory safety.
-- **Focus sentence:** Wear goggles, read the hazard information on the label, add acid to water and never the other way, and treat every acid, weak or strong, as dangerous.
+- **Focus:** Wear goggles, read the hazard information on the label, add acid to water and never the other way, and treat every acid, weak or strong, as dangerous.
 - **Lesson:** [General Lab and Safety Instructions](https://www.harpercollege.edu/academics/science/chemistry/docs/general-lab-and-safety-instructions.php), Harper College. Level: high school, plain language. Type: web page.
 - **Where to look:** "Pre Lab" for clothing and goggles, then "In the Lab" for labels and acids.
 
@@ -2693,7 +2843,7 @@ Please answer per concept: agree, change (say what), or remove.
 ## 183. Slope and area on a graph
 
 - **Scientific skill:** Graphs and data interpretation.
-- **Focus sentence:** The slope tells how much the up-and-down quantity changes for each step across, and the area under a velocity-time line is the displacement.
+- **Focus:** The slope tells how much the up-and-down quantity changes for each step across, and the area under a velocity-time line is the displacement.
 - **Lesson:** [2.4 Velocity vs. Time Graphs](https://openstax.org/books/physics/pages/2-4-velocity-vs-time-graphs), OpenStax Physics. Level: high school. Type: open textbook with practice.
 - **Where to look:** "Graphing Velocity as a Function of Time": what the slope and the area under the line stand for.
 
@@ -2704,7 +2854,7 @@ Please answer per concept: agree, change (say what), or remove.
 ## 184. Random and systematic error
 
 - **Scientific skill:** Accuracy, precision and experimental error.
-- **Focus sentence:** Random errors go both ways and shrink when you average many measurements, while a systematic error pushes every measurement the same way.
+- **Focus:** Random errors go both ways and shrink when you average many measurements, while a systematic error pushes every measurement the same way.
 - **Lesson:** [Measurements and Error Analysis](https://www.webassign.net/question_assets/unccolphysmechl1/measurements/manual.html), University of North Carolina, on WebAssign. Level: high school. Type: lab manual page.
 - **Where to look:** "Types of Errors": the two definitions at the start.
 
@@ -2716,7 +2866,7 @@ Please answer per concept: agree, change (say what), or remove.
 ## 185. Observation, evidence and conclusion
 
 - **Scientific skill:** Scientific reasoning and evidence.
-- **Focus sentence:** Ask what you would expect to see if each idea were true, and choose the one that fits what was really observed.
+- **Focus:** Ask what you would expect to see if each idea were true, and choose the one that fits what was really observed.
 - **Lesson:** [The logic of scientific arguments](https://undsci.berkeley.edu/understanding-science-101/how-science-works/the-logic-of-scientific-arguments/), Understanding Science, UC Berkeley. Level: middle school and up. Type: web page.
 - **Where to look:** The opening part on ideas, expectations and observations, with the example of doctors' dirty hands.
 
@@ -2730,7 +2880,7 @@ Please answer per concept: agree, change (say what), or remove.
 ## 186. Astronomers who changed our picture of space
 
 - **Scientific skill:** History of science and discoveries.
-- **Focus sentence:** Brahe put Earth at the center, Copernicus put the Sun there, Galileo saw moons around Jupiter, and Kepler used Brahe's data to show that orbits are ellipses.
+- **Focus:** Brahe put Earth at the center, Copernicus put the Sun there, Galileo saw moons around Jupiter, and Kepler used Brahe's data to show that orbits are ellipses.
 - **Lesson:** [Planetary Motion: The History of an Idea That Launched the Scientific Revolution](https://science.nasa.gov/earth/earth-observatory/planetary-motion/), NASA Earth Observatory. Level: middle school and up. Type: web page.
 - **Where to look:** "Evolution of an Idea" and "Kepler's Laws of Planetary Motion". Stop at "Newton's Laws of Motion".
 
@@ -2746,7 +2896,7 @@ Please answer per concept: agree, change (say what), or remove.
 ## 187. Darwin and natural selection
 
 - **Scientific skill:** History of science and discoveries.
-- **Focus sentence:** Charles Darwin explained evolution by natural selection, in which the individuals best suited to their environment leave the most offspring.
+- **Focus:** Charles Darwin explained evolution by natural selection, in which the individuals best suited to their environment leave the most offspring.
 - **Lesson:** [11.1 Discovering How Populations Change](https://openstax.org/books/concepts-biology/pages/11-1-discovering-how-populations-change), OpenStax Concepts of Biology. Level: high school. Type: open textbook.
 - **Where to look:** "Charles Darwin and Natural Selection".
 
@@ -2759,7 +2909,7 @@ Please answer per concept: agree, change (say what), or remove.
 ## 188. Jenner and the smallpox vaccine
 
 - **Scientific skill:** History of science and discoveries.
-- **Focus sentence:** Edward Jenner showed that a mild cowpox infection protects people from smallpox, a far more deadly disease.
+- **Focus:** Edward Jenner showed that a mild cowpox infection protects people from smallpox, a far more deadly disease.
 - **Lesson:** [Smallpox: Vaccination](https://www.nlm.nih.gov/exhibition/smallpox/sp_vaccination.html), National Library of Medicine. Level: middle school and up. Type: short web page.
 - **Where to look:** The first paragraph, on Edward Jenner and James Phipps in 1796.
 
@@ -2767,6 +2917,2207 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S14-R03-TU12 | Toss-up | Edward Jenner found that inoculating patients with cowpox virus would cause a mild illness but would grant immunity to a much more deadly disease. What was this disease, which is now eradicated? | Smallpox (accept: variola) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
 | S16-R09-TU06 | Toss-up | In 1979, the World Health Organization declared which infectious disease eradicated? | Smallpox (accept: variola) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Smallpox is the only human disease ever wiped out. |
+
+## 189. Carbohydrates
+
+- **Focus:** Carbohydrates are single sugars such as glucose (monosaccharides), pairs of sugars such as lactose and sucrose (disaccharides), and long chains of sugars (polysaccharides). Starch, glycogen and cellulose are all long chains of glucose, and cellulose makes up plant cell walls.
+- **Lesson:** [2.3 Biological Molecules](https://openstax.org/books/concepts-biology/pages/2-3-biological-molecules), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Carbohydrates.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R03-TU08 | Toss-up | A disaccharide, such as lactose, is composed of how many simple sugar subunits? | 2 | Biomolecules and Metabolism › Biological Macromolecules | Direct |
+| S12-R05-TU13 | Toss-up | What is the general term for a polymer composed of sugars? | Polysaccharide (accept: starch) | Biomolecules and Metabolism › Biological Macromolecules | Direct |
+| S13-R07-TU14 | Toss-up | Which of the following is an example of a carbohydrate? W) Glucose X) Stearate Y) Cholesterol Z) Glycine | W) Glucose | Biomolecules and Metabolism › Biological Macromolecules | Direct |
+| S15-R07-TU06 | Toss-up | Cellulose and glycogen are examples of what type of macromolecule? W) Protein X) Lipid Y) Carbohydrate Z) Nucleic acid | Y) Carbohydrate | Biomolecules and Metabolism › Biological Macromolecules | Direct |
+| S12-R06-TU06 | Toss-up | What polymer is the primary component of the cell wall in maize? | Cellulose | Biomolecules and Metabolism › Biological Macromolecules | Direct |
+| S14-R14-TU08 | Toss-up | Which of following correctly pairs a monomer with one of its corresponding polymers? W) Lactose and allolactose X) Sucrose and glycogen Y) Glucose and cellulose Z) Mannose and mannitol | Y) Glucose and cellulose | Biomolecules and Metabolism › Biological Macromolecules | Direct |
+| S12-R07-B04 | Bonus | Scientists are using the Advanced Photon Source to study the structure of cellulose, a polymer composed of what monomer? | Glucose (accept: beta-glucose) | Biomolecules and Metabolism › Biological Macromolecules | Direct |
+| S11-R11-B10 | Bonus | Beta-galactosidase [[BAY-tah gah-lac-toh-SIGH-dase] is an enzyme that cleaves what disaccharide? | Lactose | Biomolecules and Metabolism › Enzymes | Lactose is the sugar in milk. It is a disaccharide made of galactose and glucose, and beta-galactosidase cuts the bond between them. |
+
+## 190. Lipids
+
+- **Focus:** Lipids include fats, which store energy, and steroid hormones. A fat has three fatty acids on glycerol, while a typical phospholipid in a cell membrane has two fatty acids and a phosphate group.
+- **Lesson:** [2.3 Biological Molecules](https://openstax.org/books/concepts-biology/pages/2-3-biological-molecules), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Lipids.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R08-TU17 | Toss-up | In the cell membrane, which of the four biological macromolecule classes can be found as hormones and are also used to store energy? | Lipids (accept: fats, oils) | Biomolecules and Metabolism › Biological Macromolecules | Direct |
+| S11-R02-B14 | Bonus | Lecithin is an example of which of the following? W) Carbohydrate X) Protein Y) Phospholipid [faws-foe-lip-id] Z) Nucleic [new-CLAY-ik] acid | Y) Phospholipid | Biomolecules and Metabolism › Biological Macromolecules | Lecithin is a common phospholipid in cell membranes and egg yolk. |
+| S12-R11-B09 | Bonus | How many fatty acid chains are present in one molecule of a phospholipid? | 2 | Biomolecules and Metabolism › Biological Macromolecules | Direct |
+| S14-R14-B21 | Bonus | How many fatty acid chains are attached to glycerol in a typical fat molecule in vegetable oil? | Three | Biomolecules and Metabolism › Biological Macromolecules | Direct |
+| S16-R06-B04 | Bonus | Which of the classes of biomacromolecules has the highest energy density per unit mass? W) Fats X) Carbohydrates Y) Proteins Z) Nucleic acids | W) Fats | Biomolecules and Metabolism › Biological Macromolecules | Fats store about 9 Calories per gram, while carbohydrates and proteins store about 4. |
+
+## 191. Proteins are built from amino acids
+
+- **Focus:** Proteins are chains of amino acids joined by peptide bonds, and the chains fold into many shapes. That is why proteins can do so many jobs, as enzymes, hormones, oxygen carriers and building material.
+- **Lesson:** [What are proteins?](https://askabiologist.asu.edu/venom/what-are-proteins), Ask A Biologist, Arizona State University. Level: middle school. Type: web page.
+- **Where to look:** The whole article, from What are proteins through Kinds of proteins.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R04-TU11 | Toss-up | Which of the following is a protein? W) Triglycerides [try-GLIH-sir-ides] X) Myoglobin [MY-oh-glow-bin] Y) Uracil [YUR-ah-sil] Z) Ribose [RYE-bose] | X) Myoglobin | Biomolecules and Metabolism › Biological Macromolecules | Myoglobin is a protein that holds oxygen in muscle. |
+| S13-R03-TU18 | Toss-up | Lawrence Berkeley National Lab scientists have developed ReACT, a new amino acid labeling technique. This technique can be used to study which of the following biomolecules? W) Proteins X) Phospholipids Y) DNA Z) RNA | W) Proteins | Biomolecules and Metabolism › Biological Macromolecules | Direct |
+| S13-R05-TU04 | Toss-up | Researchers at Lawrence Berkeley National Lab have developed a new method to chemically add synthetic tags to proteins. These tags are added to the side chains of what class of compounds that are the monomers that compose proteins? | Amino acids | Biomolecules and Metabolism › Biological Macromolecules | Direct |
+| S13-R06-TU15 | Toss-up | Lawrence Berkeley National Lab researchers are studying the structure of PRC2, an enzyme that silences genes. Which of the following best characterizes PRC2? W) Lipid X) Protein Y) Carbohydrate Z) Nucleic acid | X) Protein | Biomolecules and Metabolism › Biological Macromolecules | Most enzymes are proteins, although a few are made of RNA. |
+| S14-R02-TU21 | Toss-up | Keratin and hemoglobin are both examples of which of the following macromolecules? W) Carbohydrates X) Nucleic [new-CLAY-ik] acids Y) Proteins Z) Lipids | Y) Proteins | Biomolecules and Metabolism › Biological Macromolecules | Keratin is a building protein in hair and skin, and hemoglobin is a protein that carries oxygen in blood. |
+| S11-R03-TU08 | Toss-up | Which of the following groups of organic compounds in the human body are the most diverse in size, shape, and function? W) Carbohydrates X) Lipids Y) Proteins Z) Nucleic [new-CLAY-ik] acids | Y) Proteins | Biomolecules and Metabolism › Biological Macromolecules | Direct |
+| S12-R13-B21 | Bonus | Identify all of the following three molecules that are proteins: 1) Keratin; 2) Casein [KAY-seen]; 3) Insulin. | All | Biomolecules and Metabolism › Biological Macromolecules | Casein is a milk protein, and insulin is a protein hormone. |
+| S14-R16-B15 | Bonus | Scientists at Lawrence Berkeley National Lab are developing new polymerizable [paw-lim-ur-EYE-zah-bul] linkages to produce plastics that can be recycled. What type of linkage is present in proteins? W) Polycarbonate X) Polyester Y) Polyamide [poly-AM-ide] Z) Polystyrene [poly-STYE-reen] | Y) Polyamide | Biomolecules and Metabolism › Biological Macromolecules | The peptide bond that joins amino acids is a kind of amide bond. |
+| S12-R06-B10 | Bonus | DOE-sponsored researchers recently demonstrated that the replacement of iron with iridium [ih-RID-ee-um] in an oxygen-binding human muscle protein exhibited catalytic ability. What protein did they use? | Myoglobin | Biomolecules and Metabolism › Biological Macromolecules | Myoglobin is the protein that holds oxygen in muscle, with an iron atom at its center. |
+
+## 192. Levels of protein structure
+
+- **Focus:** The primary structure of a protein is the order of its amino acids, the secondary structure is local folding into helices and sheets, and the tertiary structure is the full shape of one chain. Quaternary structure exists only when two or more chains join, as in hemoglobin.
+- **Lesson:** [3.4 Proteins](https://openstax.org/books/biology-2e/pages/3-4-proteins), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The parts headed Primary Structure through Quaternary Structure.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R06-TU22 | Toss-up | A protein consists of a single polypeptide chain. How many levels of protein structure does it possess? | Three | Biomolecules and Metabolism › Biological Macromolecules | Direct |
+| S12-R11-TU03 | Toss-up | Which of the following exhibits quaternary [QUAH-tur-nairee] protein structure? W) Myoglobin [MY-oh-glow-bin] X) Bilirubin [BIL-ih-roo-bin] Y) Hemoglobin Z) Adenosine [ah-DEN-oh-seen] triphosphate | Y) Hemoglobin | Biomolecules and Metabolism › Biological Macromolecules | Hemoglobin is made of four chains, while myoglobin has only one. |
+| S12-R07-B22 | Bonus | What amino acid is responsible for disulfide [dye-SUL-fide] bonds, which are important to protein structure? | Cysteine | Biomolecules and Metabolism › Biological Macromolecules | The amino acid cysteine has a sulfur atom, and two of these sulfurs can bond to make a disulfide bridge. |
+
+## 193. Keratin
+
+- **Focus:** Keratin is the tough structural protein in skin, hair, wool, nails, horns and feathers.
+- **Lesson:** [5.1 Layers of the Skin](https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin), OpenStax Anatomy and Physiology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The part headed The Epidermis, where keratin is explained.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R17-TU13 | Toss-up | What family of structural proteins is a major component of wool, hair, fingernails, and epithelial [eh-pih-THEEL-ee-ul] cells? | Keratins (accept: keratin) | Biomolecules and Metabolism › Biological Macromolecules | Direct |
+| S14-R17-TU19 | Toss-up | Hair, horns, and feathers are primarily composed of what structural protein? | Keratin | Biomolecules and Metabolism › Biological Macromolecules | Direct |
+| S13-R11-B15 | Bonus | In which of the following organs would one find the greatest amount of keratin proteins? W) Heart X) Skin Y) Stomach Z) Lung | X) Skin | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
+| S13-R07-B11 | Bonus | Which of the following is likely to occur when applying water or heat from an iron to reversibly straighten hair? W) Disruption of keratin hydrogen bonds X) Denaturation of collagen proteins Y) Altered peptide bond synthesis Z) Positional isomerization [eye-saw-mor-eyes-AY-shun] of keratin chains | W) Disruption of keratin hydrogen bonds | Biomolecules and Metabolism › Biological Macromolecules | Water or mild heat breaks hydrogen bonds between keratin chains, and the bonds form again later, so the change can be undone. Stronger heat can damage hair for good. |
+
+## 194. Enzymes are catalysts
+
+- **Focus:** Enzymes are catalysts: they speed up reactions in living things by lowering the activation energy, and they are not used up. Most enzymes are proteins, but a few are made of RNA.
+- **Lesson:** [4.1 Energy and Metabolism](https://openstax.org/books/concepts-biology/pages/4-1-energy-and-metabolism), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Enzymes.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R01-TU10 | Toss-up | What is the term for proteins that act as catalysts in chemical reactions? | Enzymes | Biomolecules and Metabolism › Enzymes | Direct |
+| S13-R14-TU08 | Toss-up | Scientists at the National Renewable Energy Lab investigated a biomolecule that catalyzes the degradation of the plastic PET. What is the general name for this type of biological catalyst? | Enzyme | Biomolecules and Metabolism › Enzymes | Direct |
+| S14-R07-TU12 | Toss-up | What is the term for a protein that acts as a catalyst? | Enzyme | Biomolecules and Metabolism › Enzymes | Direct |
+| S13-R08-B05 | Bonus | What is the term for proteins that act as catalysts? | Enzymes | Biomolecules and Metabolism › Enzymes | Direct |
+| S12-R04-B07 | Bonus | What specific energetic aspect of a reaction do enzymes reduce? | Activation energy (accept: transition state) | Biomolecules and Metabolism › Enzymes | Direct |
+
+## 195. Active sites, inhibitors and cofactors
+
+- **Focus:** A substrate is a reactant that binds at the active site of an enzyme, and a cofactor is a helper that some enzymes need. A competitive inhibitor blocks the active site, while an allosteric inhibitor binds somewhere else and changes the shape of the enzyme.
+- **Lesson:** [6.5 Enzymes](https://openstax.org/books/biology-2e/pages/6-5-enzymes), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The parts headed Enzyme Active Site and Substrate Specificity, and Molecular Regulation of Enzymes.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R03-TU12 | Toss-up | Some inhibitors, rather than competing with the substrate at the active site, bind to a distal site on the enzyme to inhibit activity. What type of inhibition is this? W) Competitive X) Co-factor Y) Feedback Z) Allosteric [al-loh-STAIR-ic] | Z) Allosteric | Biomolecules and Metabolism › Enzymes | Direct |
+| S11-R15-TU05 | Toss-up | Often, an enzyme requires the presence of another small molecule in order to function. What is the term for these small molecules? W) Inhibitors X) Haloproteins [HAY-lo-proteins] Y) Apofactors Z) Cofactors | Z) Cofactors | Biomolecules and Metabolism › Enzymes | Direct |
+| S13-R06-TU10 | Toss-up | Oak Ridge National Lab scientists have been studying a new derivative of vitamin B12 that must be bound to a certain enzyme for that enzyme to function. The derivative can therefore be classified as what? W) Catalyst X) Reactant Y) Cofactor Z) Protein | Y) Cofactor | Biomolecules and Metabolism › Enzymes | Direct |
+| S16-R04-B14 | Bonus | What is the term for the site on an enzyme that a substrate binds to? W) Allosteric site X) Inhibitory site Y) Activated complex Z) Active site | Z) Active site | Biomolecules and Metabolism › Enzymes | Direct |
+| S12-R02-B05 | Bonus | Catalase [CAT-ah-lace] is an enzyme that catalyzes the transformation of hydrogen peroxide to water and oxygen gas. Identify all of the following three terms that apply to hydrogen peroxide in this reaction: 1) Substrate; 2) Inhibitor; 3) Reactant. | 1 and 3 | Biomolecules and Metabolism › Enzymes | Direct |
+
+## 196. Kinases add phosphate
+
+- **Focus:** A kinase is an enzyme that moves a phosphate group, usually from ATP, onto another molecule. This is called phosphorylation, and it often switches a protein on or off.
+- **Lesson:** [9.1 Signaling Molecules and Cellular Receptors](https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The part headed Cell-Surface Receptors, at the sentences on tyrosine kinase.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R15-TU19 | Toss-up | What is the term for the post-translational modification of an amino acid residue by a kinase [KYE-nayse]? | Phosphorylation | Biomolecules and Metabolism › Enzymes | Direct |
+| S14-R16-TU12 | Toss-up | Many enzymes in signaling cascades are called kinases [KYE-nases], because they move what inorganic group usually from ATP onto substrates? | Phosphate (accept: PO₄⁻) | Biomolecules and Metabolism › Enzymes | Direct |
+| S15-R08-TU15 | Toss-up | The MAP [map] kinase [KYE-nayse] pathway is a signaling cascade pathway where successive proteins become activated. Activation of these proteins is mediated by the addition of what inorganic functional group? | Phosphate (accept: PO₄³⁻) | Biomolecules and Metabolism › Enzymes | Direct |
+| S11-R03-B05 | Bonus | After a signaling molecule binds to a receptor, what enzymes often set off a cascade of phosphorylation [faws-four-il-AY-shun] events? W) Kinases [KYE-nayses] X) Phosphatases [FAWS-fa-tases] Y) Amylases [AM-ill-aces] Z) Lipases [LYE-paces] | W) Kinases | Biomolecules and Metabolism › Enzymes | Direct |
+| S11-R12-B05 | Bonus | What general type of enzyme catalyzes reactions that add phosphate groups to substrates? | Kinases | Biomolecules and Metabolism › Enzymes | Direct |
+| S12-R07-B13 | Bonus | Researchers at Brookhaven National Lab have discovered that KIN10 [kin-ten], a protein kinase [KYE-nayse], is responsible for controlling sugar homeostasis in plants and oil production. What functional group does KIN10 add to proteins? | Phosphate | Biomolecules and Metabolism › Enzymes | Direct |
+| S12-R05-B16 | Bonus | Hexokinase [hex-oh-KYE-nase] is an enzyme that catalyzes the first step of glycolysis [glye-KAWL-eh-sis]. What functional group does it add to the glucose molecule? | Phosphate | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Hexokinase is a kinase, and its name means that it acts on six-carbon sugars (hexoses) such as glucose. |
+
+## 197. What vitamins do
+
+- **Focus:** Vitamins A, D, E and K dissolve in fat, while the B vitamins and vitamin C dissolve in water.
+
+| Vitamin | One main job |
+|---|---|
+| A | Vision |
+| B2 (riboflavin) | Used to make FAD, which carries electrons |
+| C | Making collagen |
+| D | Absorbing calcium |
+| K | Blood clotting |
+
+- **Lesson:** [Vitamins: MedlinePlus Medical Encyclopedia](https://medlineplus.gov/ency/article/002399.htm), MedlinePlus, National Library of Medicine. Level: middle school and up. Type: web page.
+- **Where to look:** The part headed Function, which lists each vitamin and its job.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R10-TU22 | Toss-up | Identify all of the following four vitamins that are fat soluble: 1) Vitamin A; 2) Vitamin C; 3) Vitamin D; 4) Vitamin B6. | 1 and 3 | Biomolecules and Metabolism › Biological Macromolecules | Direct |
+| S12-R17-TU03 | Toss-up | Which of the following would be most effective for treating a human collagen deficiency? W) Vitamin A X) Vitamin B-1 Y) Vitamin B-2 Z) Vitamin C | Z) Vitamin C | Biomolecules and Metabolism › Biological Macromolecules | The body needs vitamin C to build strong collagen, and without enough of it people get scurvy. |
+| S12-R13-B12 | Bonus | FAD [F.A.D.] is a cofactor derived from what vitamin? W) A X) B Y) E Z) K | X) B | Biomolecules and Metabolism › Biological Macromolecules | FAD is made from riboflavin, which is vitamin B2. |
+| S14-R03-B17 | Bonus | Golden rice plants have been genetically modified to supply what vitamin, the deficiency of which can result in blindness? | A (accept: retinal, retinaldehyde, retinol) | Genetics and Heredity › Mutations, Disorders and Biotechnology | Golden rice makes beta-carotene, which the body turns into vitamin A, and vitamin A is needed for sight. |
+| S14-R04-B16 | Bonus | Parathyroid hormone helps increase calcium levels in the blood in part by increasing the production of what vitamin? | D (accept: calcitriol, cholecalciferol) | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Vitamin D helps the gut absorb calcium, and parathyroid hormone makes the body turn on more of it. |
+
+## 198. ATP carries energy in cells
+
+- **Focus:** ATP (adenosine triphosphate) is the main energy carrier in cells. When ATP reacts with water to form ADP and phosphate, energy becomes available for work in the cell.
+- **Lesson:** [4.2 Glycolysis](https://openstax.org/books/concepts-biology/pages/4-2-glycolysis), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed ATP in Living Systems.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R04-TU07 | Toss-up | What molecule is used as the energy currency of the cell due to its high- energy phosphorous-oxygen bonds? | Adenosine triphosphate (accept: ATP) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S16-R08-TU16 | Toss-up | Scientists supported by the Department of Energy are studying hexokinase, an enzyme that adds a phosphate group to glucose by taking it from what compound? | ATP (accept: adenosine triphosphate) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Hexokinase is a kinase, and kinases usually take their phosphate group from ATP. |
+| S14-R13-B23 | Bonus | The hydrolysis of ATP to ADP results in the release of what anion [AN-eye-on]? | Phosphate (accept: PO₄) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+
+## 199. What photosynthesis does
+
+- **Focus:** Photosynthesis uses light energy to turn carbon dioxide and water into sugar and oxygen. In short, 6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂.
+- **Lesson:** [5.1 Overview of Photosynthesis](https://openstax.org/books/concepts-biology/pages/5-1-overview-of-photosynthesis), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Solar Dependence and Food Production, and Main Structures and Summary of Photosynthesis.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R08-TU01 | Toss-up | From what source does the energy required for photsynthesis come? W) Water X) Oxygen Y) Carbon Dioxide Z) Sunlight | Z) Sunlight | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S12-R02-TU05 | Toss-up | Photosynthesis produces sugar and what gaseous [gah-shus] byproduct? | Oxygen (accept: O₂) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S14-R02-TU05 | Toss-up | Chloroplasts use energy from what energy source to make food molecules? | Light (accept: the Sun) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S14-R05-TU16 | Toss-up | What series of chemical reactions are performed by plants to synthesize sugars from water and carbon dioxide? | Photosynthesis | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S16-R01-TU13 | Toss-up | What general process allows a plant to convert solar energy into chemical energy? | Photosynthesis | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S16-R03-TU14 | Toss-up | Researchers at SLAC National Accelerator Lab are using an x-ray free-electron laser to study changes molecules undergo when interacting with light. Which of the following biological processes depends most strongly on the interaction of light with molecules? W) Respiration X) Mitosis Y) Citric acid cycle Z) Photosynthesis | Z) Photosynthesis | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S11-R04-B21 | Bonus | If 6 molecules of CO₂ and 6 molecules of H₂O combine to form one glucose molecule, how many molecules of O₂ are also produced? | 6 | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S15-R03-B11 | Bonus | Scientists at Argonne National Lab are studying the charge-separation mechanisms in photosynthetic reaction centers. Identify all of the following three kingdoms of life that contain organisms that utilize these reaction centers: 1) Bacteria; 2) Plantae; 3) Protista. | All | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Plants, algae (which are protists) and some bacteria, such as cyanobacteria, all carry out photosynthesis. |
+
+## 200. Carbon in sugar comes from carbon dioxide
+
+- **Focus:** In the Calvin cycle, plants build sugar with carbon atoms taken from carbon dioxide in the air.
+- **Lesson:** [5.3 The Calvin Cycle](https://openstax.org/books/concepts-biology/pages/5-3-the-calvin-cycle), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed The Interworkings of the Calvin Cycle.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R08-B11 | Bonus | Over the course of their lives, plants will build significant carbon-based biomass without reducing the mass of the soil they are growing in. From what molecule does the carbon for this biomass come? | Carbon dioxide (accept: CO₂) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S12-R08-B14 | Bonus | What molecule is the carbon source in the Calvin cycle? | CO₂ (accept: carbon dioxide) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S14-R07-B22 | Bonus | One of the products of photosynthesis is glucose. From what reactant do the carbon atoms of this glucose originate? | Carbon dioxide (accept: CO₂) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+
+## 201. Oxygen in photosynthesis comes from water
+
+- **Focus:** The oxygen that plants release comes from water molecules that are split during the light-dependent reactions.
+- **Lesson:** [5.2 The Light-Dependent Reactions of Photosynthesis](https://openstax.org/books/concepts-biology/pages/5-2-the-light-dependent-reactions-of-photosynthesis), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed How Light-Dependent Reactions Work.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R12-TU09 | Toss-up | In photosynthesis, carbon dioxide, light, and water are converted to sugar, oxygen, and water. From which of the starting materials is the oxygen gas produced? | Water (accept: H₂O) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S15-R06-TU11 | Toss-up | Scientists at SLAC National Accelerator Lab are studying the oxygen-evolving complex. What molecule does this complex break down to form oxygen? | Water (accept: H₂O) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S12-R14-TU08 | Toss-up | DOE researchers recently were able to capture a 3D sequence of the water- splitting reaction of photosynthesis in action. The oxygen atoms released by this step are eventually incorporated by photosynthesis into what molecule? W) Carbon dioxide X) Oxygen gas Y) G3P Z) Glucose | X) Oxygen gas | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S13-R05-TU12 | Toss-up | Researchers at Lawrence Berkeley National Lab are studying a special type of photosynthesis described as anoxygenic [an-ox-ih-JEN-ik]. This means that it does not produce what molecule? | Oxygen (accept: O₂, dioxygen) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | The prefix "an-" means without, so this kind of photosynthesis makes no oxygen. The bacteria that do it use something other than water, such as hydrogen sulfide. |
+
+## 202. Chloroplasts
+
+- **Focus:** Photosynthesis happens in chloroplasts, where the green pigment chlorophyll sits in flat sacs called thylakoids, stacked into grana. The fluid around the stacks is the stroma, where the Calvin cycle builds sugar.
+- **Lesson:** [5.1 Overview of Photosynthesis](https://openstax.org/books/concepts-biology/pages/5-1-overview-of-photosynthesis), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Main Structures and Summary of Photosynthesis, and The Two Parts of Photosynthesis.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R02-TU10 | Toss-up | In what cellular organelle [organ-ELL] does photosynthesis occur? | Chloroplast | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S11-R11-TU10 | Toss-up | What cellular organelle [organ-ELL] contains grana and is responsible for harvesting energy from light? | Chloroplast | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S14-R06-TU01 | Toss-up | Scientists at Lawrence Berkeley National Lab are studying the oxygen- evolving complex in photosystem II. In eukaryotes, this complex is located in what organelle? | Chloroplast | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Photosystem II is part of the light reactions of photosynthesis. |
+| S16-R03-TU17 | Toss-up | What organelles in plant cells contain chlorophyll? | Chloroplasts | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S12-R16-TU22 | Toss-up | A scientist has fluorescently labelled enzymes of the Calvin cycle. To what organelle does the color localize? | Chloroplast | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S13-R12-TU15 | Toss-up | Which of the following statements is NOT true regarding chloroplasts? W) Chloroplasts possess inner and outer membranes X) Thylakoids contain chlorophylls and carotenoids [cah-ROT-en-oids] Y) Pigment molecules and proteins associate to form photosystems Z) The stroma is characterized by surface area-increasing folds called cristae [KRIS-tee] | Z) The stroma is characterized by surface area-increasing folds called cristae | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Cristae are folds inside mitochondria. In a chloroplast, the thylakoids provide the extra surface. |
+| S14-R02-TU09 | Toss-up | Department of Energy-supported researchers are developing donor-bridge- acceptor systems that, upon excitation with light, cause an electron transfer reaction. These systems will serve to model biochemical processes occurring in what eukaryotic organelle? | Chloroplast | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | In photosynthesis light makes electrons move from one molecule to another, and that happens in the chloroplast. |
+| S13-R03-B22 | Bonus | What is the principal pigment that plants use to absorb light for photosynthesis? | Chlorophyll | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S12-R16-B17 | Bonus | Which of the following locations in a chloroplast has the highest acidity? W) Granum X) Thylakoid [THIGH-la-koid] lumen Y) Stroma Z) Intermembrane space | X) Thylakoid lumen | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | The light reactions pump hydrogen ions into the space inside the thylakoid (the lumen), and more hydrogen ions means more acidic. |
+| S14-R17-B09 | Bonus | Scientists at Lawrence Berkeley National Lab are studying the carboxysome [car-BOX-ih-sohm], a bacterial microcompartment containing RuBisCO [roo-BIS-koh]. The function of the carboxysome is most analogous to the function of what eukaryotic organelle? W) Nucleus X) Mitochondria Y) Ribosome Z) Chloroplast | Z) Chloroplast | Cell Biology › Cell Structure and Organelles | RuBisCO is the enzyme that captures carbon dioxide in the Calvin cycle. In plants and algae that cycle runs in the chloroplast. |
+
+## 203. Light reactions make ATP and NADPH
+
+- **Focus:** The light-dependent reactions store light energy in two carriers, ATP and NADPH, that power the Calvin cycle.
+- **Lesson:** [5.2 The Light-Dependent Reactions of Photosynthesis](https://openstax.org/books/concepts-biology/pages/5-2-the-light-dependent-reactions-of-photosynthesis), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Generating an Energy Carrier: ATP, and Generating Another Energy Carrier: NADPH.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R16-TU09 | Toss-up | During the light-dependent reactions of photosynthesis, absorption of light drives a series of electron transfer events resulting in the production of ATP and what reduced energy-carrying product? | NADPH (accept: reduced nicotinamide adenine dinucleotide phosphate; do not accept: NADP, NADP⁺) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S11-R07-B18 | Bonus | Which of the following best describes the role of NADPH in the process of photosynthesis? W) Source of high energy phosphate X) Oxidizing agent Y) Reducing agent Z) Acceptor of high energy phosphate | Y) Reducing agent | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | NADPH gives electrons away, and a molecule that gives electrons is a reducing agent. |
+| S13-R17-B16 | Bonus | The light-dependent reactions of photosynthesis primarily serve to synthesize ATP and what other high-energy molecule for the Calvin cycle? | NADPH | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+
+## 204. Cellular respiration
+
+- **Focus:** Aerobic respiration breaks glucose down to carbon dioxide and water and makes far more ATP than glycolysis or fermentation. Glucose loses electrons (it is oxidized), and oxygen accepts them at the end (it is reduced).
+- **Lesson:** [4.3 Citric Acid Cycle and Oxidative Phosphorylation](https://openstax.org/books/concepts-biology/pages/4-3-citric-acid-cycle-and-oxidative-phosphorylation), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Oxidative Phosphorylation and ATP Yield.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R16-TU04 | Toss-up | The reactions that the cell uses to harvest energy from sugars can be classified as what? W) Decomposition X) Synthesis Y) Redox [REE-dox] Z) Combustion | Y) Redox | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Reactions that pass electrons from one substance to another are called redox reactions. |
+| S14-R01-TU01 | Toss-up | What general series of reactions do cells use to convert the energy in sugar into ATP? | Respiration (accept: cellular respiration) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S11-R04-TU03 | Toss-up | The breakdown of molecules to obtain energy is which of the following? W) Catabolism [cah-TAB-eh-lizm] X) Anabolism [an-AB-beh-lizm] Y) Respiration Z) Transpiration | W) Catabolism | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Catabolism breaks molecules down and releases energy, as respiration does. Anabolism uses energy to build molecules. |
+| S12-R07-TU11 | Toss-up | The conversion of glucose to carbon dioxide and water is an example of what type of reaction? W) Condensation X) Esterification [es-TARE-ih-fih-KAY-shun] Y) Anabolic Z) Catabolic | Z) Catabolic | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Breaking a large molecule into smaller ones is catabolic. Anabolic reactions build larger molecules. |
+| S12-R01-B01 | Bonus | Which of the following best describes the pathway of aerobic respiration? W) Glucose is oxidized and oxygen is reduced X) Oxygen is oxidized and glucose is reduced Y) Both glucose and oxygen are oxidized Z) Both glucose and oxygen are reduced | W) Glucose is oxidized and oxygen is reduced | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Losing electrons is oxidation, and gaining electrons is reduction. |
+| S14-R08-B17 | Bonus | Which of the following pathways harvests the largest number of ATP molecules per molecule of glucose? W) Glycolysis [glye-KAWL-eh-sis] X) Aerobic respiration Y) Lactic acid fermentation Z) Alcohol fermentation | X) Aerobic respiration | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S14-R06-B12 | Bonus | Pacific Northwest and Savannah River National Lab researchers are working together to study the role of the iodate ion in bacteria as a potential terminal electron acceptor. What molecule is typically the terminal electron acceptor in aerobic respiration? | Oxygen (accept: dioxygen, O₂) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+
+## 205. Glycolysis
+
+- **Focus:** Glycolysis happens in the cytosol, the fluid part of the cytoplasm, and needs no oxygen. It splits one glucose into two pyruvate molecules, with a net gain of two ATP and two NADH.
+- **Lesson:** [4.2 Glycolysis](https://openstax.org/books/concepts-biology/pages/4-2-glycolysis), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Glycolysis.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R10-TU20 | Toss-up | In what area of the cell does glycolysis [glye-KAWL-eh-sis] occur? | Cytosol | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | The cytosol is the fluid part of the cytoplasm. |
+| S12-R10-TU16 | Toss-up | In what part of the cell does glycolysis [glye-KAWL-eh-sis] occur? | Cytoplasm (accept: cytosol) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S14-R08-TU13 | Toss-up | What molecule is the initial substrate in the process of glycolysis [glye-KAWL-eh-sis]? | Glucose (accept: dextrose) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S16-R06-TU16 | Toss-up | What biochemical process converts glucose to two molecules of pyruvate? | Glycolysis | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S11-R08-TU13 | Toss-up | Which of the following correctly explains why glucose is converted to glucose-6-phosphate in the first step of glycolysis [glye-KAWL-eh-sis]? W) The cell membrane is impermeable to large, negatively-charged molecules X) It enables the splitting of glucose in half during the next step Y) The isomerization [eye-saw-mor-eyes-AY-shun] of glucose is less favorable than that of glucose-6-phosphate Z) Glucose-6-phosphate can also be incorporated into glycogen [GLYE-koh-jen] | W) The cell membrane is impermeable to large, negatively-charged molecules | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | The phosphate group gives the molecule a negative charge. The cell membrane blocks it, so the glucose stays trapped in the cell. |
+| S11-R07-B08 | Bonus | What stage of cellular respiration involves the net conversion of glucose to two pyruvate [pie-ROO-vate] molecules? | Glycolysis | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S11-R09-B21 | Bonus | What biochemical pathway breaks down glucose to two molecules of pyruvate [pie-ROO-vate]? | Glycolysis | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S12-R15-B12 | Bonus | Identify all of the following three molecules that are produced by glycolysis [glye-KAWL-eh-sis]: 1) Pyruvate [pie-ROO-vate]; 2) ATP; 3) NADH. | All | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+
+## 206. The citric acid cycle
+
+- **Focus:** The citric acid cycle, also called the Krebs cycle, runs in the inner space (matrix) of mitochondria. Carbon from glucose enters two atoms at a time as acetyl-CoA and leaves as carbon dioxide, while NADH and FADH₂ carry off the electrons.
+- **Lesson:** [4.3 Citric Acid Cycle and Oxidative Phosphorylation](https://openstax.org/books/concepts-biology/pages/4-3-citric-acid-cycle-and-oxidative-phosphorylation), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed The Citric Acid Cycle.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R08-TU10 | Toss-up | In what organelle do the reactions of the citric acid cycle occur? | Mitochondrion (accept: mitochondria) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S13-R15-TU12 | Toss-up | In order for an acetyl [ah-see-til] group to be attached to oxaloacetate [ox-aloe-ASS-eh-tayt], it must first be attached to what carrier cofactor? | Coenzyme A (accept: CoA) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S12-R12-B15 | Bonus | Identify all of the following three steps of aerobic respiration that produce carbon dioxide: 1) Glycolysis [glye-KAWL-eh-sis]; 2) Krebs cycle; 3) Oxidative phosphorylation [faws-four-il-AY-shun]. | 2 | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S13-R02-B08 | Bonus | What part of cellular respiration oxidizes the original carbon atoms from glucose and releases them as carbon dioxide? | Krebs cycle (accept: citric acid cycle, tricarboxylic acid cycle) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S16-R02-B03 | Bonus | Decarboxylation [dee-car-box-ill-AY- shun] occurs in two steps of the citric acid cycle. What gaseous molecule is released during these steps? | Carbon dioxide (accept: CO₂) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Decarboxylation means that a molecule loses a carbon atom, which leaves as carbon dioxide. |
+| S11-R07-B22 | Bonus | What eukaryotic [YOU-care-ee-AW-tic] cellular organelle [organ-ELL] is the location of the Krebs cycle? | Mitochondrion | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+
+## 207. Mitochondria
+
+- **Focus:** In most eukaryotic cells that use oxygen, mitochondria make most of the ATP. Folds called cristae give their inner membrane more surface for this work.
+- **Lesson:** [3.3 Eukaryotic Cells](https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Mitochondria.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R05-TU15 | Toss-up | The role of cristae is to increase the surface area of the inner membrane of what eukaryotic organelle? | Mitochondria (accept: mitochondrion) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S11-R13-TU01 | Toss-up | Which of the following statements is correct? W) Mitochondria [my-tow-KON-dree-ah] generate ATP X) Ribosomes [RYE-beh-sohms] synthesize DNA Y) Nuclei [NEW-klee-eye] recycle waste Z) Ribosomes [RYE-beh-sohms] synthesize RNA | W) Mitochondria generate ATP | Cell Biology › Cell Structure and Organelles | Direct |
+| S15-R07-TU05 | Toss-up | Scientists at Lawrence Berkeley National Lab are studying enzymes responsible for fat metabolism. In what animal organelle are these enzymes most active? W) Cytosol X) Mitochondrion Y) Nucleus Z) Smooth ER | X) Mitochondrion | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Mitochondria break down fatty acids as well as the products of glucose. |
+| S11-R01-B04 | Bonus | A liver cell has stopped functioning and a scientist observes that it is producing lactic acid. Failure of what organelle [organ-ELL] most likely caused the liver cell to stop functioning? W) Mitochondrion [my-tow-KON-dree-un] X) Nucleus Y) Ribosome [RYE-beh-sohm] Z) Golgi [GOAL-jee] Body | W) Mitochondrion | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Aerobic respiration finishes in the mitochondria. When they fail, the cell must rely on fermentation, which makes lactic acid. |
+
+## 208. Fermentation
+
+- **Focus:** When oxygen is short, fermentation remakes NAD⁺ so that glycolysis can keep making ATP. Muscle cells turn pyruvate into lactic acid (lactate), while yeast turns it into ethanol and carbon dioxide.
+- **Lesson:** [4.4 Fermentation](https://openstax.org/books/concepts-biology/pages/4-4-fermentation), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Lactic Acid Fermentation and Alcohol Fermentation.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R06-TU16 | Toss-up | During which of the following activities would you expect there to be the highest concentration of lactic acid in the leg muscles of a human? W) Sprinting a long distance X) Walking a short distance Y) Drinking water Z) Sleeping | W) Sprinting a long distance | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S16-R08-TU01 | Toss-up | During intense periods of exercise, the blood may not be able to provide sufficient oxygen to the muscles to support aerobic respiration. Under these conditions, pyruvate is converted by fermentation into what molecule? | Lactic acid (accept: lactate) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S12-R05-B10 | Bonus | Fermentation occurring in humans produces what molecule? | Lactic acid (accept: lactate) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S13-R06-B06 | Bonus | What process can produce energy from glucose in the absence of oxygen and produces ethanol or lactic acid as products? | Fermentation | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+
+## 209. The endosymbiotic theory
+
+- **Focus:** Mitochondria and chloroplasts are thought to come from bacteria that a larger cell took in long ago. They still have their own DNA and ribosomes, which supports this endosymbiotic theory.
+- **Lesson:** [13.2 Eukaryotic Origins](https://openstax.org/books/concepts-biology/pages/13-2-eukaryotic-origins), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Endosymbiosis, Mitochondria and Chloroplasts.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R06-B22 | Bonus | Scientists believe that the chloroplast was once a bacterial cell that was engulfed by an ancestral eukaryotic [YOU-care-ee-AW-tic] cell. What other organelle [organ-ELL] did the ancestral eukaryotic cell engulf? | Mitochondrion | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
+| S12-R09-B18 | Bonus | Identify all of the following four organelles that are thought to have evolved from endosymbionts [endo-SIM-by-awnts]: 1) Mitochondrion [my-tow-KON-dree-on]; 2) Chloroplast; 3) Nucleus; 4) Lysosome [LYE-soh-sohm]. | 1 and 2 | Cell Biology › Cell Structure and Organelles | Direct |
+| S13-R05-B06 | Bonus | What theory posits that chloroplasts and mitochondria were originally ingested microorganisms? | Endosymbiotic theory (accept: endosymbiosis, symbiogenesis) | Cell Biology › Cell Structure and Organelles | Direct |
+
+## 210. Prokaryotes and eukaryotes
+
+- **Focus:** Eukaryotic cells have a nucleus and other membrane-bound organelles, and prokaryotes (bacteria and archaea) do not. Both have DNA, ribosomes and a cell membrane, and most bacteria also have a cell wall.
+
+| Part | Prokaryote | Eukaryote |
+|---|---|---|
+| Nucleus | No | Yes |
+| Mitochondria, ER, Golgi | No | Yes, in most cells |
+| Ribosomes and DNA | Yes | Yes |
+| Examples | Bacteria, archaea | Animals, plants, fungi, protists |
+
+- **Lesson:** [3.2 Comparing Prokaryotic and Eukaryotic Cells](https://openstax.org/books/concepts-biology/pages/3-2-comparing-prokaryotic-and-eukaryotic-cells), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Components of Prokaryotic Cells and Eukaryotic Cells.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R05-TU06 | Toss-up | Which of the following is NOT found in both bacterial and human cells? W) Ribosomes [RYE-beh-sohms] X) DNA Y) Nucleus Z) RNA | Y) Nucleus | Cell Biology › Cell Structure and Organelles | Direct |
+| S12-R01-TU01 | Toss-up | Which of the following cellular components is present in eukaryotes [YOO-care-ee-oats], but not prokaryotes [PRO-care-ee-oats]? W) Ribosome X) Nucleus Y) Vesicle Z) Cell wall | X) Nucleus | Cell Biology › Cell Structure and Organelles | Direct |
+| S13-R03-TU22 | Toss-up | What is the term for unicellular organisms that lack a nucleus? | Prokaryotes | Cell Biology › Cell Structure and Organelles | Direct |
+| S14-R06-TU22 | Toss-up | Bacterial cells are an example of what type of cell that lacks a nucleus and membrane-bound organelles? | Prokaryotic (accept: prokaryote) | Cell Biology › Cell Structure and Organelles | Direct |
+| S11-R06-TU06 | Toss-up | Which of the following is found in both prokaryotic [PRO-care-ee-AW-tic] and eukaryotic [YOU-care-ee-AW-tic] cells? W) Ribosomes [RYE-beh-sohms] X) Golgi [GOAL-jee] apparatus Y) Mitochondria [my-tow-KON-dree-ah] Z) Endoplasmic [EN-doh-PLAZ-mik] reticulum [reh-TIK-yoo-lum] | W) Ribosomes | Cell Biology › Cell Structure and Organelles | Direct |
+| S12-R04-TU18 | Toss-up | Which of the following structures can be found in an E. coli cell? W) Endoplasmic reticulum [reh-TIK-yoo-lum] X) Ribosome Y) Mitochondrion Z) Nucleus | X) Ribosome | Cell Biology › Cell Structure and Organelles | E coli is a bacterium, so it has ribosomes but no membrane-bound organelles. |
+| S12-R16-TU10 | Toss-up | A scientist discovers a new single-cell organism that can concurrently produce mRNA from DNA and read the mRNA to produce protein. What is the likeliest classification of this organism? W) Fungi [fun-ji] X) Bacteria Y) Protozoa Z) Algae [AL-jee] | X) Bacteria | Cell Biology › Cell Structure and Organelles | With no nucleus in the way, protein making can start before the mRNA is finished. |
+| S14-R10-TU06 | Toss-up | What is the term for the specialized membrane-bound compartments in eukaryotic cells that carry out specific functions for the cell? | Organelles | Cell Biology › Cell Structure and Organelles | Direct |
+| S11-R05-B01 | Bonus | Which of the following can be found in eukaryotes [YOU-care-ee-oats], but not in prokaryotes [PRO-care-ee-oats]? W) Mitochondria [my-tow-KON-dree-ah] X) Plasma membrane Y) Chromosome Z) Cell wall | W) Mitochondria | Cell Biology › Cell Structure and Organelles | Direct |
+| S13-R05-B20 | Bonus | Identify all of the following four structures that would typically be found in a bacterial cell: 1) Cell wall; 2) Nucleus; 3) Mitochondrion; 4) Ribosome. | 1, 4 | Cell Biology › Cell Structure and Organelles | Direct |
+| S13-R07-B02 | Bonus | What is the term for cells that contain membrane-bound nuclei? | Eukaryotes | Cell Biology › Cell Structure and Organelles | Direct |
+| S16-R01-B13 | Bonus | Identify all of the following three organelles that are present in both eukaryotes and prokaryotes [PRO-care-ee-oats]: 1) Nuclei; 2) Ribosomes; 3) Mitochondria. | 2 | Cell Biology › Cell Structure and Organelles | Direct |
+| S16-R03-B11 | Bonus | A biologist identifies a new unicellular species lacking a nucleus that can undergo both transcription and translation concurrently on the same strand of mRNA. Which of the following groups of organisms could this cell be a member of? W) Plants X) Protozoa Y) Fungi Z) Bacteria | Z) Bacteria | Cell Biology › Cell Structure and Organelles | With no nucleus in the way, protein making can start before the mRNA is finished. |
+| S15-R04-B06 | Bonus | Identify all of the following three statements that are true of single-celled organisms: 1) They are all prokaryotic [PRO-care-ee-AW-tic]; 2) They can sexually reproduce; 3) They include both autotrophs and heterotrophs [HEH-turoh-trofes]. | 2, 3 | Cell Biology › Cell Structure and Organelles | Yeast and many protists are single cells with a nucleus. Some of them can reproduce sexually, and some, such as algae, make their own food. |
+
+## 211. Plant cells and animal cells
+
+- **Focus:** Plant cells have a cell wall and a large central vacuole that stores water, and the ones that do photosynthesis also have chloroplasts. Animal cells have none of these, but both kinds have a nucleus and mitochondria.
+
+| Part | Plant cell | Animal cell |
+|---|---|---|
+| Cell wall | Yes | No |
+| Large central vacuole | Yes | No |
+| Chloroplasts | Only in cells that do photosynthesis | No |
+| Nucleus, mitochondria | Yes | Yes |
+
+- **Lesson:** [3.3 Eukaryotic Cells](https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Animal Cells versus Plant Cells.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R07-TU02 | Toss-up | Plants and bacteria possess what component that provides structural support to the plasma membrane? | Cell wall | Cell Biology › Cell Structure and Organelles | Direct |
+| S15-R01-TU09 | Toss-up | Which of the following is NOT found in an animal cell? W) Mitochondrion X) Cytoskeleton Y) Endoplasmic reticulum [reh-TIK-yoo-lum] Z) Cell wall | Z) Cell wall | Cell Biology › Cell Structure and Organelles | Direct |
+| S12-R02-TU02 | Toss-up | In what cellular component does a plant cell store water? W) Lysosome [LYE-soh-sohm] X) Central vacuole [VAK-yu-ole] Y) Golgi [GOAL-jee] complex Z) Chloroplast | X) Central vacuole | Cell Biology › Cell Structure and Organelles | Direct |
+| S11-R09-B09 | Bonus | Identify all of the following three characteristics that are possessed by both plants and animals: 1) Nuclear envelope; 2) Mitochondria [my-tow-KON-dree-ah]; 3) Chloroplasts [KLOR-oh-plasts]. | 1 and 2 | Cell Biology › Cell Structure and Organelles | Direct |
+| S12-R06-B20 | Bonus | Identify all of the following three organelles that both plants and animals possess: 1) Mitochondrion; 2) Chloroplast; 3) Nucleus. | 1 and 3 | Cell Biology › Cell Structure and Organelles | Direct |
+
+## 212. Ribosomes
+
+- **Focus:** Ribosomes are made of RNA and protein. They read mRNA and join amino acids to build proteins, either free in the cytoplasm or attached to the rough endoplasmic reticulum.
+- **Lesson:** [Ribosome](https://www.genome.gov/genetics-glossary/Ribosome), National Human Genome Research Institute. Level: middle school and up. Type: short web page with a recording.
+- **Where to look:** The short definition at the top.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R09-TU23 | Toss-up | What organelle [organ-ELL] gives the "roughness" to the rough ER? | Ribosome | Cell Biology › Cell Structure and Organelles | Ribosomes attached to its surface make the rough endoplasmic reticulum look bumpy. |
+| S12-R01-TU22 | Toss-up | What cellular organelle is responsible for forming proteins from amino acids? | Ribosome | Cell Biology › Cell Structure and Organelles | Direct |
+| S14-R09-TU07 | Toss-up | While most complexes in the cell are made of proteins, ribosomes are mostly composed of protein and what other macromolecule? | Nucleic acids (accept: RNA, ribonucleic acids; do not accept: DNA) | Cell Biology › Cell Structure and Organelles | Direct |
+| S16-R04-TU14 | Toss-up | What organelle reads mRNA transcripts to produce proteins? | Ribosome | Cell Biology › Cell Structure and Organelles | Direct |
+| S13-R06-TU22 | Toss-up | What small particles of RNA and protein are responsible for synthesizing proteins by reading mRNA? | Ribosomes | Genetics and Heredity › DNA and Gene Expression | Direct |
+
+## 213. The nucleus and nucleolus
+
+- **Focus:** The nucleus holds the DNA of the cell in chromosomes. The nucleolus inside it makes most of the ribosomal RNA and puts together the parts of ribosomes.
+- **Lesson:** [3.3 Eukaryotic Cells](https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed The Nucleus.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R07-TU22 | Toss-up | What organelle in a eukaryotic cell contains the chromosomes? | Nucleus | Cell Biology › Cell Structure and Organelles | Direct |
+| S14-R08-TU04 | Toss-up | Scientists at Savannah River National Lab are analyzing microbial activity through staining cells with DAPI [DAP-ee], which marks regions rich in adenine [AD-eh-neen] and thymine [THIGH-meen]. Which of the following organelles will be stained the most? W) Cell wall X) Endoplasmic reticulum Y) Nucleus Z) Cytoplasm | Y) Nucleus | Cell Biology › Cell Structure and Organelles | Adenine and thymine are bases of DNA, and most of a cell's DNA is in the nucleus. |
+| S11-R09-B23 | Bonus | At what specific area of the cell is rRNA transcribed? | Nucleolus (do not accept: nucleus) | Cell Biology › Cell Structure and Organelles | Direct |
+| S13-R01-B07 | Bonus | What region in the eukaryotic nucleus is the site of initial rRNA synthesis? | Nucleolus | Cell Biology › Cell Structure and Organelles | Direct |
+
+## 214. The endoplasmic reticulum and Golgi
+
+- **Focus:** The rough endoplasmic reticulum is covered with ribosomes and handles new proteins, while the smooth part makes lipids and breaks down poisons. The Golgi apparatus then changes, sorts and ships the proteins.
+- **Lesson:** [3.3 Eukaryotic Cells](https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed The Endoplasmic Reticulum and The Golgi Apparatus.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R01-TU13 | Toss-up | A liver cell is slowly dying because it can not break down toxins. What organelle is likely defective in this cell? W) Golgi [GOAL-jee] complex X) Mitochondria Y) Ribosome Z) Endoplasmic reticulum [reh-TIK-yoo-lum] | Z) Endoplasmic reticulum | Cell Biology › Cell Structure and Organelles | Direct |
+| S12-R06-TU20 | Toss-up | What portion of the endoplasmic reticulum [reh-TIK-yoo-lum] does not have ribosomes [RYE-beh-sohms] on the surface? | Smooth (accept: smooth ER, smooth endoplasmic reticulum) | Cell Biology › Cell Structure and Organelles | Direct |
+| S16-R02-TU15 | Toss-up | What cellular organelle is responsible for post-translational modification of secreted proteins? | Golgi (accept: Golgi body, Golgi apparatus, Golgi complex) | Cell Biology › Cell Structure and Organelles | Direct |
+| S11-R05-TU09 | Toss-up | Ribosomes [RYE-beh-sohms] produce numerous proteins needed for cellular functions. In what organelle can you find embedded ribosomes? W) Smooth endoplasmic [EN-doh-PLAZ-mik] reticulum [reh-TIK-yoo-lum] X) Plasma membrane Y) Microfilaments Z) Rough endoplasmic [EN-doh-PLAZ-mik] reticulum [reh-TIK-yoo-lum] | Z) Rough endoplasmic reticulum | Cell Biology › Cell Structure and Organelles | Direct |
+
+## 215. Lysosomes
+
+- **Focus:** Lysosomes are sacs of digestive enzymes that break down worn-out cell parts. When a cell swallows food or a germ (phagocytosis), a lysosome joins that sac and digests what is inside.
+- **Lesson:** [3.3 Eukaryotic Cells](https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Lysosomes.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R05-TU21 | Toss-up | What is the term for vesicles that contain digestive enzymes? | Lysosomes | Cell Biology › Cell Structure and Organelles | Direct |
+| S14-R02-TU08 | Toss-up | Which of the following eukaryotic organelles contains digestive enzymes at maturity? W) Lysosome [LYE-soh-sohm] X) Chloroplast Y) Golgi apparatus Z) Nucleus | W) Lysosome | Cell Biology › Cell Structure and Organelles | Direct |
+| S12-R11-B06 | Bonus | An amoeba [ah-MEE-bah] creates a vesicle by phagocytosis [fag-oh- sye-TOW-sis]. The next step for the vesicle is fusion with what organelle? | Lysosome | Cell Biology › Membranes and Transport | Direct |
+
+## 216. The cytoskeleton
+
+- **Focus:** The cytoskeleton is a network of protein fibers that shapes and moves the cell. Microfilaments are the thinnest, intermediate filaments such as keratin are in the middle, and microtubules are the thickest.
+- **Lesson:** [3.3 Eukaryotic Cells](https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed The Cytoskeleton.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R04-TU21 | Toss-up | Microtubules [micro-TUBE-yules] and microfilaments make up what cellular structure in eukaryotes [YOU-care-ee-oats]? | Cytoskeleton | Cell Biology › Cell Structure and Organelles | Direct |
+| S15-R07-TU01 | Toss-up | Microtubules, microfilaments, and intermediate filaments together form what network of support structures for the cell? | Cytoskeleton | Cell Biology › Cell Structure and Organelles | Direct |
+| S11-R03-B13 | Bonus | Which of the following cytoskeletal [SIGH-toh-skeletul] components has the largest diameter? W) Intermediate filaments X) Keratin filaments Y) Microtubules [micro-TUBE-yules] Z) Microfilaments | Y) Microtubules | Cell Biology › Cell Structure and Organelles | Direct |
+| S12-R03-B18 | Bonus | DOE researchers have used advanced imaging methods to visualize how the structural fibers in the cytosol of a cell connect the nucleus to the extracellular matrix. What is the general term for these fibers that give structure to the inside of the cell? | Cytoskeleton | Cell Biology › Cell Structure and Organelles | Direct |
+| S12-R06-B22 | Bonus | Cells contain a network of structural fibers that enable them to maintain their shape and to move. What is this network called? | Cytoskeleton | Cell Biology › Cell Structure and Organelles | Direct |
+| S12-R10-B03 | Bonus | Keratins and lamins, known for their mechanical strength, belong to what class of cytoskeletal [SIGH-toh-skeletal] filament? | Intermediate filament | Cell Biology › Cell Structure and Organelles | Direct |
+| S15-R03-B06 | Bonus | Oak Ridge National Lab researchers are using neutron scattering to study the mechanics of alpha-catenin [KAT-ah-nin] and its ability to bind to actin. Which of the following roles do these proteins play in the cell? W) Metabolic X) Structural Y) Transcriptional Z) Translational | X) Structural | Cell Biology › Cell Structure and Organelles | Alpha-catenin connects the cytoskeleton's actin fibers to the places where cells join, so its job is structural. |
+
+## 217. How single cells move
+
+- **Focus:** Many bacteria swim with flagella that spin like propellers. Some single-celled eukaryotes move with whip-like flagella that bend, short hair-like cilia or temporary bulges called pseudopods.
+- **Lesson:** [13.3 Protists](https://openstax.org/books/concepts-biology/pages/13-3-protists), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Protist Structure, at the paragraph on ways of moving.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R03-TU21 | Toss-up | What long, rope-like structure do some bacteria use to move around? | Flagellum | Classification and Diversity of Life › Microorganisms and Viruses | The lesson is about protists, but many bacteria swim with a flagellum too. |
+| S14-R02-B05 | Bonus | Identify all of the following three cellular structures that are directly used for movement: 1) Mitochondrion; 2) Cilium [SILL-ee-um]; 3) Flagellum. | 2, 3 | Cell Biology › Cell Structure and Organelles | Direct |
+| S12-R06-B09 | Bonus | Most bacteria move around by using what rotor-like structures? | Flagella | Classification and Diversity of Life › Microorganisms and Viruses | A bacterial flagellum is turned by a tiny motor in the cell's surface, so it spins like a propeller. |
+| S13-R06-B20 | Bonus | In an amoeba, which of the following is the primary purpose of the pseudopods? W) Structural support X) Movement Y) Reproduction Z) Protein synthesis | X) Movement | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+
+## 218. The four types of tissue
+
+- **Focus:** A tissue is a group of similar cells working together. Epithelial tissue covers and lines surfaces, connective tissue supports and joins, muscle tissue contracts, and nervous tissue carries signals.
+- **Lesson:** [4.1 Types of Tissues](https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues), OpenStax Anatomy and Physiology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The parts headed The Four Types of Tissues, and Embryonic Origin of Tissues.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R07-B12 | Bonus | What is the general term for a group of cells within an organ that work together to perform a higher-order function? | Tissue | Cell Biology › Cell Structure and Organelles | Direct |
+| S12-R07-B14 | Bonus | Skin cells can be classified as a part of which of the four general classes of tissue? | Epithelial | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | The outer layer of skin covers the body, so its cells are epithelial. |
+| S12-R12-B11 | Bonus | Elastin is a protein that is most commonly found in which of the four general classes of human tissue? | Connective | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Elastin fibers are part of connective tissue and let it stretch and spring back. |
+| S11-R16-B15 | Bonus | What type of tissue covers the surface of the vertebrate body and is derived from all three germ layers? | Epithelium | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
+
+## 219. The cell membrane
+
+- **Focus:** The cell membrane is a double layer of phospholipids with proteins moving within it, which is called the fluid mosaic model. The phosphate heads face the water (hydrophilic), and the fatty acid tails hide inside (hydrophobic).
+- **Lesson:** [3.4 The Cell Membrane](https://openstax.org/books/concepts-biology/pages/3-4-the-cell-membrane), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Fluid Mosaic Model.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R01-TU22 | Toss-up | What cellular organelle [organ-ELL] encloses the cell with a lipid bilayer and separates the internal environment from the outside? | Plasma membrane (accept: cell membrane) | Cell Biology › Membranes and Transport | Direct |
+| S12-R05-TU16 | Toss-up | What group of lipids that are composed of two fatty acid tails and a phosphate group can be found in the lipid bilayer of the cell membrane? | Phospholipid | Cell Biology › Membranes and Transport | Direct |
+| S15-R10-TU08 | Toss-up | The fluid-mosaic model is a representation of the structure and behavior of what cell structure? | Plasma membrane (accept: cell membrane) | Cell Biology › Membranes and Transport | Direct |
+| S16-R04-TU08 | Toss-up | Integral membrane proteins are firmly associated with the cell membrane lipid bilayer and are only removable by agents that interfere with what type of interactions? W) Hydrophobic X) Hydrophilic Y) Covalent Z) Ionic | W) Hydrophobic | Cell Biology › Membranes and Transport | Direct |
+| S12-R08-TU14 | Toss-up | A biologist creates an artificial phospholipid [faws-foe-lipid] bilayer that contains no transmembrane proteins. Identify all of the following three elements that can be encountered exactly halfway between the two layers: 1) Phosphorous; 2) Oxygen; 3) Hydrogen. | 3 | Cell Biology › Membranes and Transport | Exactly halfway there are only fatty acid tails, which are chains of carbon and hydrogen. The phosphorus and oxygen are near the two surfaces. |
+
+## 220. Osmosis and passive transport
+
+- **Focus:** Osmosis is the movement of water across a membrane toward the side with more solute, and like all passive transport it uses no energy from the cell. In facilitated diffusion, another passive kind, proteins help substances cross.
+
+| Solution outside | Animal cell | Plant cell |
+|---|---|---|
+| Hypertonic (more solute) | Shrinks | Membrane pulls away from the wall (plasmolysis) |
+| Isotonic (the same) | Stays the same | Goes limp |
+| Hypotonic (less solute) | Swells and may burst | Firm, from turgor pressure |
+
+- **Lesson:** [3.5 Passive Transport](https://openstax.org/books/concepts-biology/pages/3-5-passive-transport), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Facilitated transport, Osmosis, and Tonicity.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R02-TU06 | Toss-up | A blood cell is placed into a salt solution and is observed to shrink. What type of solution was the blood cell placed in? W) Hypertonic [high-pur-tawn-ik] X) Isotonic Y) Hypotonic [high-poh-tawnic] Z) Osmotic [oz-MAW-tik] | W) Hypertonic | Cell Biology › Membranes and Transport | Direct |
+| S11-R08-TU19 | Toss-up | What is the name of the process responsible for bursting red blood cells when they are placed in pure water? | Osmosis | Cell Biology › Membranes and Transport | Direct |
+| S12-R11-TU06 | Toss-up | What type of solution can cause plasmolysis of a plant cell when the cell is immersed in the solution? W) Isotonic X) Nontonic Y) Hypertonic Z) Hypotonic | Y) Hypertonic | Cell Biology › Membranes and Transport | Plasmolysis is when a plant cell loses water and its membrane pulls away from the wall. |
+| S13-R08-TU17 | Toss-up | Which of the following is true of osmosis? W) Osmosis is the movement of water from a region of high solute concentration to a region of low solute concentration X) Osmosis is a form of passive transport Y) Osmosis cannot occur across a semi-permeable membrane Z) Osmosis involves the active transport of solute and requires ATP | X) Osmosis is a form of passive transport | Cell Biology › Membranes and Transport | Direct |
+| S14-R05-TU19 | Toss-up | You put two solutions with different concentrations of salt in a container, separated by a semi-permeable membrane. Later, you observe that the water level on one side of the container is higher than the other. What effect is responsible for this? | Osmosis | Cell Biology › Membranes and Transport | Direct |
+| S13-R16-TU10 | Toss-up | What type of passive transport occurs through protein channels? | Facilitated diffusion | Cell Biology › Membranes and Transport | Direct |
+| S11-R02-B10 | Bonus | A plant cell containing 0.1 molar sucrose and 0.2 molar glucose is placed in a 0.3 molar solution of sucrose. What type of solution is this? W) Super saturated X) Isotonic Y) Hypotonic [high-poh-tawnic] Z) Hypertonic [high-pur-tawn-ik] | X) Isotonic | Cell Biology › Membranes and Transport | The cell holds 0.1 + 0.2 = 0.3 molar sugar, the same as outside. This assumes that the sugars do not cross the membrane. |
+| S11-R02-B06 | Bonus | In what state will a plant cell be if placed in a hypotonic [high-poh-tawnic] environment? W) Lysis [LYE-sis] X) Plasmolysis [plazz-MAWL-ih-sis] Y) Turgor Z) Shrinking | Y) Turgor | Cell Biology › Membranes and Transport | In a hypotonic solution water enters the cell and pushes on the cell wall. This push is turgor pressure, and it keeps the plant cell firm. |
+| S16-R05-B15 | Bonus | Lettuce wilts when it loses water, which reduces pressure exerted against the cell wall. What is the term for this pressure, caused by the osmotic flow of water that pushes the cell membrane against the cell wall? | Turgor | Cell Biology › Membranes and Transport | Water that enters by osmosis pushes the membrane against the cell wall. This is turgor pressure, and a plant wilts when it drops. |
+| S12-R16-B22 | Bonus | Antidiuretic [anti-dye-yur-EH-tic] hormone acts by stimulating the production of water channels in the kidney. What are these channels called? | Aquaporins | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Aquaporins are protein channels for water. The hormone puts more of them in the kidney, so more water goes back into the blood. |
+
+## 221. Active transport
+
+- **Focus:** Active transport uses energy to move substances from low to high concentration, as the sodium-potassium pump does with ATP. The energy can come straight from ATP or from a gradient that another pump built.
+
+| Kind | Direction | Needs cell energy? |
+|---|---|---|
+| Diffusion and facilitated diffusion | High to low | No |
+| Osmosis | Water toward more solute | No |
+| Active transport | Low to high | Yes |
+
+- **Lesson:** [3.6 Active Transport](https://openstax.org/books/concepts-biology/pages/3-6-active-transport), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Moving Against a Gradient, and Endocytosis.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R02-TU03 | Toss-up | The action of the sodium-potassium pump is an example of which of the following types of transport? W) Active transport X) Cotransport Y) Simple diffusion Z) Facilitated diffusion | W) Active transport | Cell Biology › Membranes and Transport | Direct |
+| S11-R03-B21 | Bonus | A cell's surface protein pump stops working when ATP is not present. What is the type of transport these protein pumps carry out? | Active transport | Cell Biology › Membranes and Transport | Direct |
+| S13-R10-B18 | Bonus | Los Alamos National Lab researchers are studying a group of pumps known as RND efflux pumps. These proteins perform which of the following types of transport? W) Passive diffusion X) Osmosis Y) Active transport Z) Facilitated diffusion | Y) Active transport | Cell Biology › Membranes and Transport | Efflux pumps push drugs and other substances out of a bacterium against the gradient, which takes energy. |
+| S11-R10-B14 | Bonus | Phagocytosis [fag-oh-sye-TOW-sis] and pinocytosis [PEE-noh-sigh-TOW-sis] are both examples of what type of general cellular process? | Endocytosis (accept: active transport, bulk transport) | Cell Biology › Membranes and Transport | In endocytosis the membrane folds around material and brings it inside, and this takes energy. Phagocytosis takes in large particles, and pinocytosis takes in fluid. |
+
+## 222. The phases of mitosis
+
+- **Focus:** In mitosis, chromosomes condense in prophase, line up in metaphase, pull apart in anaphase and get new nuclei in telophase. The DNA was already copied before mitosis, and cytokinesis splits the cytoplasm afterward.
+- **Lesson:** [6.2 The Cell Cycle](https://openstax.org/books/concepts-biology/pages/6-2-the-cell-cycle), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Mitosis and the diagram of its phases.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R12-TU16 | Toss-up | During what phase of mitosis [my-TOW-sis] do sister chromatids [CROW-mah-tids] split and move towards opposite ends of the cell? | Anaphase | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S12-R13-TU04 | Toss-up | A cell is undergoing mitosis and has its paired chromatids [CROW- mah-tids] aligned at the center of the cell. In what stage of mitosis is the cell? W) Telophase X) Prophase Y) Metaphase Z) Interphase | Y) Metaphase | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S12-R14-TU21 | Toss-up | During what phase of mitosis does the nucleus re-form around each set of chromosomes? | Telophase | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S12-R03-B12 | Bonus | What phase of mitosis is marked by the sister chromatids traveling in opposite directions away from the metaphase plate? | Anaphase | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S12-R05-B06 | Bonus | What is the name for the phase of mitosis in which chromosomes condense and the nuclear membrane breaks down? | Prophase | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S12-R07-B17 | Bonus | Place the following three stages of mitosis in chronological order, starting at the end of G2: 1) Metaphase; 2) Prophase; 3) Telophase. | 2, 1, 3 | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S13-R01-B13 | Bonus | During what phase of mitosis do chromosomes line up in the middle of the cell? | Metaphase | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S12-R15-B23 | Bonus | Which of the following does NOT occur during prometaphase [pro- MEHTA-phase]? W) The nuclear membrane dissolves X) Chromatids [CROW-mah-tids] arrive at opposite cell poles Y) Kinetochores [kin-EHT-oh-cores] form as proteins attached to centromeres [SEN-troh-meers] Z) Microtubules [micro-TUBE-yules] attach to kinetochores | X) Chromatids arrive at opposite cell poles | Cell Biology › Cell Division and the Cell Cycle | Prometaphase comes just before metaphase. Chromatids reach the opposite poles much later, at the end of anaphase. |
+| S14-R03-B04 | Bonus | Identify all of the following three actions that occur during mitosis in the process of replicating a cell: 1) DNA is copied; 2) Nuclear envelope disappears; 3) Daughter chromosomes are pulled apart. | 2, 3 | Cell Biology › Cell Division and the Cell Cycle | DNA is copied before mitosis starts, during S phase. |
+
+## 223. Mitosis makes two identical cells
+
+- **Focus:** Mitosis sorts the copied chromosomes into two matching nuclei. Once the cytoplasm also divides (cytokinesis), there are two cells with the same DNA.
+- **Lesson:** [Mitosis](https://www.genome.gov/genetics-glossary/Mitosis), National Human Genome Research Institute. Level: middle school and up. Type: short web page with a recording.
+- **Where to look:** The short definition at the top.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R07-TU22 | Toss-up | What process do eukaryotic [YOU-care-ee-AW-tic] cells use to divide into two identical daughter cells? | Mitosis | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S12-R02-TU14 | Toss-up | During what phase of the cell cycle does a eukaryotic [YOU-care-ee-AW-tic] cell divide into two genetically identical daughter cells? | Mitosis (accept: mitotic, M; do not accept: telophase) | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S11-R09-B13 | Bonus | After a cell undergoes the process of mitosis [my-TOW-sis], how many daughter cells are formed? | Two | Cell Biology › Cell Division and the Cell Cycle | Direct |
+
+## 224. Interphase and copying DNA
+
+- **Focus:** A cell spends interphase growing in G1, copying its DNA in S phase and getting ready to divide in G2. A checkpoint at the end of G2 stops the cell if its DNA is damaged or not fully copied.
+- **Lesson:** [6.2 The Cell Cycle](https://openstax.org/books/concepts-biology/pages/6-2-the-cell-cycle), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Interphase, then The G2 Checkpoint.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R17-TU11 | Toss-up | During what phase of the cell cycle do cells synthesize new DNA? | S phase (accept: S or synthesis phase) | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S15-R09-TU04 | Toss-up | What phase of the cell cycle is comprised of the three subphases G1, S, and G2? | Interphase | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S12-R05-B13 | Bonus | During what phase of interphase is DNA actively being synthesized? | S phase | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S16-R09-B06 | Bonus | Which of the following is the primary reason for a cell to undergo arrest at the G2-M checkpoint of the cell cycle? W) Lack of nutrients X) Incompletely-replicated DNA Y) Nuclear membrane still intact Z) Chromosomes not attached to spindle fibers | X) Incompletely-replicated DNA | Cell Biology › Cell Division and the Cell Cycle | Direct |
+
+## 225. Meiosis
+
+- **Focus:** Meiosis divides one diploid cell twice to make haploid cells for reproduction. Homologous chromosomes (a matching pair, one from each parent) separate in anaphase I, and sister chromatids (two copies of one chromosome) separate in anaphase II.
+
+| Compare | Mitosis | Meiosis |
+|---|---|---|
+| Divisions | One | Two |
+| Cells made | Two, with the same DNA | Up to four, all different |
+| Sets of chromosomes | Same as the parent cell | Half (haploid) |
+| Used for | Growth and repair | Making eggs and sperm |
+
+- **Lesson:** [7.2 Meiosis](https://openstax.org/books/concepts-biology/pages/7-2-meiosis), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Meiosis I and Meiosis II.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R04-TU08 | Toss-up | What is the type of cell division that diploid eukaryotic cells undergo to produce gametes [GAM-eets]? | Meiosis | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S12-R17-TU20 | Toss-up | Sister chromatids [CROW-mah-tids] separate during what stage of meiosis [my-OH-sis]? | Anaphase II | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S13-R06-B09 | Bonus | Which of the following statements is true about meiosis [my-OH-sis]? W) In the first meiotic division, sister chromatids separate X) The second meiotic division results in four haploid daughter cells Y) Crossing over occurs during the second meiotic [my-AW-tik] division Z) Individual chromatids line up at the midzone for separation during metaphase I | X) The second meiotic division results in four haploid daughter cells | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S14-R11-B14 | Bonus | How many mature sperm cells are formed from the development of a single diploid primary spermatocyte [spur-MAT-oh-site]? | 4 | Cell Biology › Cell Division and the Cell Cycle | One spermatocyte goes through both divisions and makes four sperm. When eggs form, usually only one of the cells becomes an egg. |
+| S14-R11-B01 | Bonus | During which of the following phases of meiosis [my-OH-sis] do homologous [ha-MAWL-uh-gus] chromosomes break apart? W) Telophase I X) Anaphase I Y) Prophase II Z) Anaphase II | X) Anaphase I | Cell Biology › Cell Division and the Cell Cycle | Direct |
+
+## 226. Crossing over
+
+- **Focus:** In prophase I of meiosis, homologous chromosomes pair up (synapsis), and their nonsister chromatids trade pieces of DNA at points called chiasmata. This crossing over makes new gene combinations.
+- **Lesson:** [7.2 Meiosis](https://openstax.org/books/concepts-biology/pages/7-2-meiosis), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Meiosis I, at the paragraphs on prophase I.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R10-TU14 | Toss-up | During what cellular process do synapsis [sin-AP-sis] and crossing over occur? | Meiosis (accept: prophase I) | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S11-R01-B22 | Bonus | What process introduces genetic variation during meiosis [my-OH-sis] and does not occur during mitosis [my-TOW-sis]? | Crossing over (accept: chromosomal crossover) | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S12-R09-B21 | Bonus | Crossing over during prophase I forms what point of contact between homologous [ha-MAWL-uh-gus] chromosomes? | Chiasma | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S12-R12-B05 | Bonus | Identify all of the following three stages of meiosis [my-OH-sis] that are marked by the synapsis [sih-NAP-sis] of homologous [ha-MAWL-uh-gus] chromosomes: 1) Prophase I; 2) Prophase II; 3) Metaphase II. | 1 | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S14-R09-B23 | Bonus | During what phase of meiosis [my-OH-sis] does crossing over occur? | Prophase I (accept: pachytene; do not accept: prophase) | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S15-R01-B04 | Bonus | During prophase I, what process results in the exchange of DNA between homologous [ha-MAWL-uh-gus] chromosomes? | Crossing over (accept: synapsis; do not accept: recombination) | Cell Biology › Cell Division and the Cell Cycle | Direct |
+
+## 227. Haploid and diploid cells
+
+- **Focus:** Diploid cells have two sets of chromosomes, one from each parent. Haploid cells have one set, and gametes (eggs and sperm) are haploid.
+- **Lesson:** [Diploid](https://www.genome.gov/genetics-glossary/Diploid), National Human Genome Research Institute. Level: middle school and up. Type: short web page with a recording.
+- **Where to look:** The short definition at the top.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R11-TU21 | Toss-up | What term is used to describe organisms that possess two sets of chromosomes in their somatic cells? | Diploid | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S14-R13-TU23 | Toss-up | In sexual reproduction, the zygote obtains its genetic material from two haploid parent cells. What is the general term for these cells? | Gametes | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S12-R01-B22 | Bonus | What is the general term for cells that have half as many chromosomes as diploid cells? | Haploid cells (accept: haploid) | Cell Biology › Cell Division and the Cell Cycle | Direct |
+
+## 228. Sister chromatids and centromeres
+
+- **Focus:** A copied chromosome is two identical sister chromatids joined at a stretch of DNA called the centromere. Proteins there form a kinetochore, where spindle fibers attach to pull the chromatids apart.
+- **Lesson:** [Centromere](https://www.genome.gov/genetics-glossary/Centromere), National Human Genome Research Institute. Level: middle school and up. Type: short web page with a recording.
+- **Where to look:** The short definition at the top.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R10-TU13 | Toss-up | Which of the following terms is used to describe the extra copy of a chromosome synthesized during S phase prior to mitosis? W) Homologous [ha-MAWL-uh-gus] chromosome X) Sister chromatid Y) Centromere [SEN-troh-meer] Z) Mitotic [my-TAW-dik] spindle | X) Sister chromatid | Cell Biology › Cell Division and the Cell Cycle | The cell copies each chromosome in S phase, and the two identical copies that stay joined are sister chromatids. |
+| S14-R11-TU11 | Toss-up | Scientists at the Joint Genome Institute are studying the specialized DNA sequence that links sister chromatids. What is the name of this sequence? | Centromere | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S14-R15-B12 | Bonus | Identify all of the following three statements that are true regarding mitosis: 1) Spindle microtubules undergo crosslinking during cytokinesis [sigh-toh-kin-EE-sis]; 2) Sister chromatids are held together at the centromere [SEN-troh-meer]; 3) Spindle fibers attach to the kinetochore [kin-EHT-oh-core] complexes on chromatids. | 2, 3 | Cell Biology › Cell Division and the Cell Cycle | The kinetochore is a group of proteins on the centromere, and the spindle fibers attach there. |
+
+## 229. DNA packing: chromatin and histones
+
+- **Focus:** In eukaryotes, DNA wraps around proteins called histones to form chromatin inside the nucleus. Before a cell divides, the chromatin coils tightly into chromosomes that can be seen.
+- **Lesson:** [Chromatin](https://www.genome.gov/genetics-glossary/Chromatin), National Human Genome Research Institute. Level: middle school and up. Type: short web page with a recording.
+- **Where to look:** The short definition and the narration.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R14-TU04 | Toss-up | In eukaryotes [YOO-care-ee-oats], DNA and histones are organized into what structures? | Chromosomes | Cell Biology › Cell Division and the Cell Cycle | Chromatin is the DNA and protein material. Each long piece of it is a chromosome, which is the structure asked for here. |
+| S13-R02-B05 | Bonus | What is the term for the granular material inside the nucleus that consists of DNA bound to protein? | Chromatin | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S14-R02-B04 | Bonus | Los Alamos National Lab researchers are modeling the behavior of histone proteins, which are typically localized to what organelle? | Nucleus | Cell Biology › Cell Structure and Organelles | Direct |
+
+## 230. Extra or missing chromosomes
+
+- **Focus:** When chromosomes fail to separate in meiosis (nondisjunction), a cell can end up with one too many or one too few, which is called aneuploidy. A karyotype shows it: Down syndrome has an extra chromosome 21, and Turner syndrome has only one X (XO).
+- **Lesson:** [7.3 Variations in Meiosis](https://openstax.org/books/concepts-biology/pages/7-3-variations-in-meiosis), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Disorders in Chromosome Number.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R04-TU22 | Toss-up | A geneticist has stained the chromosomes of a normal adult human cell to create a karyotype [KAIR-ee-oh-type]. How many autosomal [auto-SOHM-al] chromosomes does she see? | 44 | Cell Biology › Cell Division and the Cell Cycle | A human cell has 46 chromosomes. Two are sex chromosomes, and the other 44 are autosomes. |
+| S16-R03-TU05 | Toss-up | Looking at a picture of all of the chromosomes in a cell can help in the identification of mutations and abnormalities. What is this type of picture called? W) Pedigree X) DNA fingerprint Y) Genotype Z) Karyotype | Z) Karyotype | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S12-R09-TU14 | Toss-up | What genetic disorder is caused by trisomy of the 21st chromosome? | Down syndrome | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
+| S14-R10-TU21 | Toss-up | Which of the following genetic disorders results from a chromosomal trisomy [TRY-soh-mee]? W) Red-green colorblindness X) Down syndrome Y) Polydactyly [poly-DAK-til-ee] Z) Tay-Sachs [TAY-saks] disease | X) Down syndrome | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
+| S14-R15-TU07 | Toss-up | In mammals, the Barr body is an inactivated form of which chromosome? | X | Genetics and Heredity › DNA and Gene Expression | Cells with two X chromosomes shut one of them down, and it shrinks into a Barr body. |
+| S12-R08-B10 | Bonus | A newborn baby was found to have 47 chromosomes. What is the term for this disorder? W) Chromosomal inversion X) Chromosomal deletion Y) Aneuploidy [AN-yoo-ploy-dee] Z) Chromosomal translocation | Y) Aneuploidy | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
+| S12-R09-B06 | Bonus | An individual with the monosomy [MAW-no-soh-mee] Turner syndrome has what karyotype [KAIR-ee-oh-type]? W) X-O X) Y-O Y) XXX Z) XXY | W) X-O | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
+| S12-R17-B20 | Bonus | Identify all of the following three disorders that are likely to be caused by non-disjunction events: 1) Down syndrome; 2) Tay-Sachs [saks]; 3) Turner syndrome. | 1 and 3 | Genetics and Heredity › Mutations, Disorders and Biotechnology | Tay-Sachs comes from a change in one gene, not a wrong number of chromosomes. |
+
+## 231. Programmed cell death
+
+- **Focus:** Apoptosis is programmed cell death, in which a cell shuts itself down in an orderly way. It shapes the body before birth, for example by separating the fingers, and removes damaged cells.
+- **Lesson:** [Apoptosis](https://www.genome.gov/genetics-glossary/apoptosis), National Human Genome Research Institute. Level: middle school and up. Type: short web page with a recording.
+- **Where to look:** The short definition at the top.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R10-TU13 | Toss-up | What is the term for the process of programmed cell death? | Apoptosis | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S14-R15-TU03 | Toss-up | In the human embryo, the fingers initially develop with webbing in between them. What process occurs in these cells as the webbing disappears? | Apoptosis | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S16-R05-B09 | Bonus | What is the term for the process of programmed cell death that helps structures develop shape during development? W) Necrosis X) Apoptosis Y) Cytokinesis Z) Telophase | X) Apoptosis | Cell Biology › Cell Division and the Cell Cycle | Direct |
+
+## 232. Cancer is uncontrolled cell growth
+
+- **Focus:** Cancer cells keep dividing when they should stop, because changes in their genes switch off the controls. Cancerous (malignant) tumors invade nearby tissue and can spread to new places, which is called metastasis, but benign tumors do not.
+- **Lesson:** [What Is Cancer? - NCI](https://www.cancer.gov/about-cancer/understanding/what-is-cancer), National Cancer Institute. Level: high school. Type: web page.
+- **Where to look:** The parts headed The Definition of Cancer, How Does Cancer Develop, Types of Genes that Cause Cancer, and When Cancer Spreads.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R08-TU04 | Toss-up | Princeton Plasma Physics Lab-associated scientists are studying drugs that prevent DNA replication. These drugs are used to treat what group of neoplastic diseases? | Cancer | Cell Biology › Cell Division and the Cell Cycle | Cells must copy their DNA to divide, so a drug that stops the copying slows the growth of cancer. |
+| S13-R10-TU13 | Toss-up | Tanning salons can increase the risk of skin cancer due to exposure to light of what region of the electromagnetic spectrum? | UV (accept: ultraviolet) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Ultraviolet light from the sun or a tanning bed damages the DNA in skin cells. |
+| S12-R07-B09 | Bonus | Cancer researchers at SLAC [slack] are studying the interaction of the peripheral protein Axl [ax-one] with serum protein Gas6, which signals to the cancer cell to break free of the original neoplasm and seed new tumors. What is the term for this process of migration and clonal expansion? | Metastasis | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S12-R13-B10 | Bonus | Researchers at Pacific Northwest National Lab are studying the dependence of mouse embryo implantation on the levels of what tumor-suppressor gene often lost in cancers, which is named for the molar mass of its protein product? | p53 | Cell Biology › Cell Division and the Cell Cycle | The p53 protein is a tumor suppressor, which stops damaged cells from dividing. Its name comes from its mass, about 53 kilodaltons. |
+
+## 233. From gene to mRNA to protein
+
+- **Focus:** In transcription, RNA polymerase binds a promoter and copies a gene into RNA, and in translation, ribosomes read mRNA to build a protein. In eukaryotes the mRNA leaves the nucleus before it is translated.
+- **Lesson:** [9.3 Transcription](https://openstax.org/books/concepts-biology/pages/9-3-transcription), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed The Central Dogma, Initiation and Elongation.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R07-TU02 | Toss-up | Before a protein can be made, a gene must first be transcribed into what molecule? W) tRNA X) rRNA Y) mRNA Z) sRNA | Y) mRNA | Genetics and Heredity › DNA and Gene Expression | Direct |
+| S13-R17-TU01 | Toss-up | Researchers at Pacific Northwest National Lab are studying the process of aberrant O-linked glycosylation [glye-kaw-sil-AY-shun] that occurs in some neurodegenerative diseases. In this process, sugars are linked to proteins through oxygen atoms. Which of the following best describes when this process occurs in cells? W) During transcription X) After transcription but before translation Y) During translation Z) After translation | Z) After translation | Genetics and Heredity › DNA and Gene Expression | A protein is finished first and then sugars are added to it. This is called a post-translational change, which means after translation. |
+| S14-R01-B07 | Bonus | Place the following three events in order from earliest to latest in the process of generating protein from a DNA sequence in eukaryotes: 1) Translocation of mRNA to the cytoplasm; 2) Transcription; 3) Translation. | 2, 1, 3 | Genetics and Heredity › DNA and Gene Expression | Direct |
+| S16-R01-B01 | Bonus | What enzyme is responsible for transcribing DNA to RNA in bacteria? | RNA polymerase (accept: RNAP; do not accept: RNA polymerase II) | Genetics and Heredity › DNA and Gene Expression | Direct |
+| S13-R16-B22 | Bonus | RNA polymerase [pah-LIM-er-ace] "knows" where to start transcribing a gene because it binds what regions of DNA? | Promoters | Genetics and Heredity › DNA and Gene Expression | Direct |
+| S15-R06-B12 | Bonus | Which of the following proteins is the most highly conserved across all living organisms? W) Insulin X) RNA polymerase [pah-LIM-er-ace] Y) P53 Z) Hemoglobin | X) RNA polymerase | Genetics and Heredity › DNA and Gene Expression | Every living thing must copy its genes into RNA, so all of them have an RNA polymerase, and it has changed little. |
+
+## 234. Codons and tRNA
+
+- **Focus:** Every three mRNA bases form a codon, and most codons stand for one amino acid, which a tRNA with the matching anticodon brings to the ribosome. A stop codon ends the protein and adds no amino acid.
+- **Lesson:** [9.4 Translation](https://openstax.org/books/concepts-biology/pages/9-4-translation), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed The Protein Synthesis Machinery and The Genetic Code.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R11-TU19 | Toss-up | What enzymes are responsible for charging tRNA molecules with amino acids? | Aminoacyl-tRNA synthetase | Genetics and Heredity › DNA and Gene Expression | These enzymes join each amino acid to its own tRNA, and their name, aminoacyl-tRNA synthetase, says so. |
+| S12-R17-B13 | Bonus | How many nucleotides are in a codon for an amino acid? | 3 | Genetics and Heredity › DNA and Gene Expression | Direct |
+| S11-R05-B21 | Bonus | A scientist discovers a new protein that contains 20 amino acids. What is the minimum length, in nucleotides, of the mRNA that produces this protein? | 63 | Genetics and Heredity › DNA and Gene Expression | Twenty amino acids need 20 × 3 = 60 bases, and one stop codon adds 3 more. |
+| S12-R10-B16 | Bonus | What structures are responsible for delivering amino acids to the ribosome [RYE-beh-sohm]? W) mRNA X) dsRNA Y) tRNA Z) polymerase [paw-LIM-er-ace] | Y) tRNA | Genetics and Heredity › DNA and Gene Expression | Direct |
+
+## 235. DNA bases and base pairs
+
+- **Focus:** In DNA, adenine pairs with thymine and guanine pairs with cytosine, held together by hydrogen bonds. Adenine and guanine are purines (two rings), while cytosine, thymine and uracil are pyrimidines (one ring).
+
+| Compare | DNA | RNA |
+|---|---|---|
+| Sugar | Deoxyribose | Ribose |
+| Bases | A, T, G, C | A, U, G, C |
+| Strands | Usually two | Usually one |
+| Job | Stores genes | Copies genes and helps build proteins |
+
+- **Lesson:** [9.1 The Structure of DNA](https://openstax.org/books/concepts-biology/pages/9-1-the-structure-of-dna), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The start of the page, through the pictures of the bases and the double helix.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R10-TU04 | Toss-up | Brookhaven National Lab scientists are exploiting the base pairing of DNA to attach nanoparticles to one another. Under normal base pairing rules, what DNA base is complementary to cytosine [SIGH-toh-seen]? | Guanine (accept: G) | Genetics and Heredity › DNA and Gene Expression | Direct |
+| S15-R04-TU01 | Toss-up | Which of the following nitrogenous bases is the most structurally similar to guanine? W) Thymine [THIGH-meen] X) Uracil [YUR-ah-sil] Y) Adenine [AD-eh-neen] Z) Cytosine [sigh-toh-seen] | Y) Adenine | Genetics and Heredity › DNA and Gene Expression | Adenine and guanine are the two purines, so both have two rings. |
+| S16-R04-TU05 | Toss-up | Scientists at Brookhaven National Lab are making DNA origami. What two purines are found in DNA origami? | Guanine and adenine (accept: A and G) | Genetics and Heredity › DNA and Gene Expression | Direct |
+| S11-R10-TU22 | Toss-up | What scientist is famous for her x-ray diffraction experiments that contributed to the discovery of the structure of DNA? | Rosalind Franklin | Biological Inquiry and Tools › Methods, Tools and History of Biology | The X-ray pictures that Rosalind Franklin made helped Watson and Crick work out that DNA is a double helix. |
+| S12-R03-B02 | Bonus | The two strands of DNA are held together by hydrogen bonds between what components of the DNA? | Bases (accept: nitrogenous bases) | Genetics and Heredity › DNA and Gene Expression | Direct |
+| S12-R11-B21 | Bonus | In DNA, what is the nucleotide base that pairs with adenine [AD-eh- neen]? | Thymine | Genetics and Heredity › DNA and Gene Expression | Direct |
+| S11-R05-B06 | Bonus | Which of the following statements is true regarding thymine [THIGH-meen], cytosine [sigh-toh-seen], and uracil [YUR-ah-sil]? W) They can all be found in RNA X) They can all be found in DNA Y) They are all purines [PURE-eens] Z) They are all pyrimidines [pur-RIM-ih-deens] | Z) They are all pyrimidines | Biomolecules and Metabolism › Biological Macromolecules | Direct |
+
+## 236. Genes and nucleic acids
+
+- **Focus:** DNA and RNA are nucleic acids, which store genetic information in the order of their bases. A gene is a stretch of DNA with the instructions for a protein or a working RNA, and each gene has its own place on a chromosome.
+- **Lesson:** [Gene](https://www.genome.gov/genetics-glossary/Gene), National Human Genome Research Institute. Level: middle school and up. Type: short web page with a recording.
+- **Where to look:** The short definition at the top.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R01-TU18 | Toss-up | The information that encodes a protein sequence is located in what group of macromolecules, of which DNA and RNA are examples? | Nucleic acids | Biomolecules and Metabolism › Biological Macromolecules | Direct |
+| S14-R02-TU02 | Toss-up | What is the term for a region of DNA that encodes all of the information for a specific protein? | Gene | Genetics and Heredity › DNA and Gene Expression | Direct |
+| S12-R04-B18 | Bonus | You are looking at a cytological [sigh-toh-LAW-jih-kul] map of a chromosome, which has several points indicated on it. To what do each of these points correspond? | Gene (accept: location of a gene, locus, loci) | Cell Biology › Cell Division and the Cell Cycle | The place of a gene on a chromosome is called its locus, and a chromosome map marks each one. |
+
+## 237. DNA replication
+
+- **Focus:** Helicase opens the double helix, DNA polymerase adds matching bases, and ligase joins the pieces. Each new molecule keeps one old strand and gets one new one.
+- **Lesson:** [9.2 DNA Replication](https://openstax.org/books/concepts-biology/pages/9-2-dna-replication), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The start of the page and the parts headed DNA Replication in Eukaryotes, and Telomere Replication.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R17-TU02 | Toss-up | DNA ligase [LYE-gase] is an enzyme that catalyzes which of the following reactions? W) Cutting phosphodiester [faws-fo-dye-ES-tur] bonds X) Cutting hydrogen bonds Y) Forming phosphodiester [faws-fo-dye-ES-tur] bonds Z) Forming hydrogen bonds | Y) Forming phosphodiester bonds | Genetics and Heredity › DNA and Gene Expression | Phosphodiester bonds hold together the backbone of a DNA strand. Ligase makes these bonds to seal the pieces into one strand. |
+| S16-R01-TU07 | Toss-up | What is the term for the protective caps at the end of eukaryotic chromosomes that tend to shorten as the cell divides? | Telomeres | Cell Biology › Cell Division and the Cell Cycle | The very ends of chromosomes cannot be fully copied. Caps called telomeres protect the genes there and get shorter with each division. |
+| S11-R15-B11 | Bonus | During DNA replication, what enzyme is responsible for unwinding the double helix? | Helicase | Genetics and Heredity › DNA and Gene Expression | Direct |
+| S12-R12-B23 | Bonus | What family of enzymes is responsible for synthesizing new DNA during replication? | DNA polymerases (accept: polymerases) | Genetics and Heredity › DNA and Gene Expression | Direct |
+| S13-R04-B08 | Bonus | Scientists at Brookhaven National Lab are studying the structure of the replisome [REH-plih-sohm] within the cell's nucleus. The replisome forms in order to synthesize what molecule? | DNA | Genetics and Heredity › DNA and Gene Expression | The replisome is the group of proteins that carries out replication. |
+| S15-R02-B08 | Bonus | Consider a single double-helix of DNA, which then undergoes three rounds of replication. What percentage of the resulting DNA molecules contain the original DNA strands? | 25 (accept: 25%) | Genetics and Heredity › DNA and Gene Expression | Three rounds make 2 × 2 × 2 = 8 molecules. The two original strands end up in 2 of them, and 2 out of 8 is 25 percent. |
+
+## 238. How cells control their genes
+
+- **Focus:** Cells with the same DNA differ because proteins called transcription factors control which genes are copied into RNA. In eukaryotes, splicing then cuts out introns and joins exons, sometimes in different ways (alternative splicing).
+- **Lesson:** [9.5 How Genes Are Regulated](https://openstax.org/books/concepts-biology/pages/9-5-how-genes-are-regulated), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Prokaryotic versus Eukaryotic Gene Expression, and the box on alternative RNA splicing.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R12-TU04 | Toss-up | Scientists at the Joint Genome Institute recently conducted epigenetic sequencing of fungi [fun-ji]. Which of the following is primarily measured in epigenetic analysis? W) Methylation on DNA bases X) Quantity of RNA transcripts Y) Sequences of various genes Z) Quantity of various proteins | W) Methylation on DNA bases | Genetics and Heredity › DNA and Gene Expression | Epigenetic changes, such as adding methyl groups to DNA bases, turn genes up or down without changing the order of the bases. |
+| S14-R17-TU22 | Toss-up | The same region of DNA results in different mRNA transcripts, depending on the organ in which the gene is expressed. This is an example of what form of RNA processing? | Splicing (accept: alternative splicing) | Genetics and Heredity › DNA and Gene Expression | Direct |
+| S15-R08-TU05 | Toss-up | What gene elements are removed from mRNA through the process of splicing? W) Poly-A tails X) Promoters Y) Exons Z) Introns | Z) Introns | Genetics and Heredity › DNA and Gene Expression | Direct |
+| S12-R14-TU14 | Toss-up | Which of the following organisms has most of its genes organized into operons? W) Human X) Bird Y) E. coli Z) Yeast | Y) E. coli | Genetics and Heredity › DNA and Gene Expression | Bacteria often group genes that work together into units called operons, and E. coli is a bacterium. |
+| S12-R17-B08 | Bonus | Signaling pathways that affect gene expression work by modulating the activity of what DNA-binding proteins? | Transcription factors | Genetics and Heredity › DNA and Gene Expression | Direct |
+| S14-R02-B21 | Bonus | Which of the following statements best describes the histone code? W) DNA transcription is regulated by chemical modifications of histone tails X) Chromatin is tightly coiled around histone proteins forming nucleosomes Y) The number of histone proteins per cell correlates directly with transcriptional activity Z) Histone euchromatin is characterized by highly repetitive sequences | W) DNA transcription is regulated by chemical modifications of histone tails | Genetics and Heredity › DNA and Gene Expression | Chemical tags on histone tails can loosen or tighten the DNA wrapped around them. |
+| S15-R01-B09 | Bonus | In a multicellular organism, cells in different tissues have very different functions. Identify all of the following three features that are typically different between two such cells: 1) DNA sequence; 2) Transcriptomic [trans-krip-TOH-mik] profile; 3) Proteomic [pro-tee-OH-mik] profile. | 2, 3 | Genetics and Heredity › DNA and Gene Expression | The transcriptome is all the RNA in a cell, and the proteome is all its protein. |
+
+## 239. Alleles, genotype and phenotype
+
+- **Focus:** Alleles are versions of the same gene, and you inherit two, one from each parent. The pair you have is your genotype, and the trait that can be observed is your phenotype.
+
+| Alleles | Word | Pea color |
+|---|---|---|
+| YY | Homozygous dominant | Yellow |
+| Yy | Heterozygous | Yellow |
+| yy | Homozygous recessive | Green |
+
+- **Lesson:** [8.2 Laws of Inheritance](https://openstax.org/books/concepts-biology/pages/8-2-laws-of-inheritance), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Phenotypes and Genotypes.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R05-TU06 | Toss-up | What is the term for alternative versions of the same gene? | Allele | Genetics and Heredity › Mendelian Inheritance | Direct |
+| S12-R12-TU15 | Toss-up | For each gene, what is the maximum number of different alleles [ah- LEELZ] a human can inherit? | Two | Genetics and Heredity › Mendelian Inheritance | Direct |
+| S13-R05-TU20 | Toss-up | What is the term for different forms of a gene? | Alleles | Genetics and Heredity › Mendelian Inheritance | Direct |
+| S14-R07-TU03 | Toss-up | What is the term for an organism that possesses two copies of the same allele for a given gene? | Homozygous | Genetics and Heredity › Mendelian Inheritance | Direct |
+| S12-R05-TU10 | Toss-up | What term describes an observable trait or traits of an organism? | Phenotype | Genetics and Heredity › Mendelian Inheritance | Direct |
+
+## 240. Punnett squares
+
+- **Focus:** A Punnett square shows the chance of each genotype, not a promise. For two heterozygous parents the chances are 1/4 homozygous dominant, 1/2 heterozygous and 1/4 homozygous recessive, so 3/4 show the dominant trait.
+- **Lesson:** [8.2 Laws of Inheritance](https://openstax.org/books/concepts-biology/pages/8-2-laws-of-inheritance), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Monohybrid Cross and the Punnett Square.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R02-TU02 | Toss-up | If both parents are heterozygous [hetero-ZYE-gus] for a Mendelian [men-DAY-lee-an] trait, what is the percent probability that an offspring is homozygous recessive for that trait? W) Zero X) 25 Y) 50 Z) 100 | X) 25 | Genetics and Heredity › Mendelian Inheritance | Direct |
+| S12-R09-TU08 | Toss-up | Two plants with yellow peas are heterozygous [hetero-ZYE-gus] for that dominant trait. What percentage of their offspring will have yellow peas? | 75 | Genetics and Heredity › Mendelian Inheritance | Direct |
+| S11-R07-B04 | Bonus | If one parent is homozygous [homo-ZYE-gus] dominant for a trait and the other is homozygous recessive for that trait, what is the probability that the offspring will be homozygous recessive for that trait? | Zero | Genetics and Heredity › Mendelian Inheritance | Direct |
+| S13-R07-B22 | Bonus | In a group of pea plants, the tall trait is dominant over the short trait in a Mendelian [men-DEEL-ee-an] manner. If two heterozygous [hetero-ZYE-gus] plants breed and produce 24 offspring, what is the expected value of the number of tall plants within the offspring? | 18 | Genetics and Heredity › Mendelian Inheritance | Three fourths of the offspring should be tall, and 3/4 of 24 is 18. This is the expected number, and a real cross can differ. |
+| S15-R05-B08 | Bonus | Consider a cross between two plants that are heterozygous [hetero-ZYE-gus] for a certain monogenic trait. What percentage of the offspring of this cross will also be heterozygous for this trait? | 50 (accept: 50%) | Genetics and Heredity › Mendelian Inheritance | Direct |
+| S14-R14-B08 | Bonus | For pea plants, yellow seed color is dominant to green seed color. Identify all of the following three statements that are ALWAYS true if you breed two yellow-seeded plants: 1) All of the offspring will have yellow seeds; 2) None of the offspring will have green seeds; 3) Some of the offspring will have intermediate yellowish-green seeds. | None | Genetics and Heredity › Mendelian Inheritance | A yellow pea plant can be homozygous or heterozygous, and "always" must hold for both. |
+| S14-R16-B21 | Bonus | Consider the cross of two plants, one of which has red flowers and one of which has white flowers. Given that 50% of their offspring have white flowers and 50% have red flowers and assuming complete dominance and independent assortment, identify all of the following three statements that can be concluded from this cross: 1) The red flower trait is dominant to the white flower trait; 2) One of the plants is homozygous [homo-ZYE-gus] for the trait that it possesses; 3) The white- flowered plant is heterozygous [hetero-ZYE-gus] for the trait that it possesses. | 2 | Genetics and Heredity › Mendelian Inheritance | A half-and-half result means one parent is heterozygous, but it does not show which one. |
+
+## 241. Codominance and incomplete dominance
+
+- **Focus:** In codominance both alleles show fully, as in AB blood. In incomplete dominance the trait is in between, as in pink flowers from red and white parents, but the alleles themselves do not mix.
+- **Lesson:** [8.3 Extensions of the Laws of Inheritance](https://openstax.org/books/concepts-biology/pages/8-3-extensions-of-the-laws-of-inheritance), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Alternatives to Dominance and Recessiveness.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R06-B06 | Bonus | In the ABO blood system, if a child has parents that are A type and B type, they can have AB type blood. This is an example of what type of genetic interaction? | Codominance | Genetics and Heredity › Mendelian Inheritance | Direct |
+| S13-R05-B13 | Bonus | A biologist crosses a plant with red flowers with a plant with white flowers. The offspring plants all have pink flowers. What type of genetic interaction is being demonstrated here? | Incomplete dominance | Genetics and Heredity › Mendelian Inheritance | Direct |
+| S14-R01-B13 | Bonus | What is the term for the genetic interaction in which two alleles are both equally expressed, resulting in a phenotype such as AB blood type that has properties of both traits? | Codominance (do not accept: incomplete dominance) | Genetics and Heredity › Mendelian Inheritance | Direct |
+
+## 242. ABO blood types
+
+- **Focus:** For red blood cells and the ABO types alone, type O can be given to everyone, and people with type AB can receive every type, but people with type O can receive only O. With the Rh factor counted too, O negative is the universal donor and AB positive the universal receiver.
+- **Lesson:** [Blood typing: MedlinePlus Medical Encyclopedia](https://medlineplus.gov/ency/article/003345.htm), MedlinePlus, National Library of Medicine. Level: middle school and up. Type: web page.
+- **Where to look:** The part headed How the Test is Performed and the part on which types you can receive.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R16-B17 | Bonus | Abby’s biological parents have type O blood and type AB blood. Identify all of the following three blood types that Abby could have: 1) O; 2) A; 3) AB. | 2 | Genetics and Heredity › Mendelian Inheritance | A type O parent gives an O allele, and a type AB parent gives A or B. The child is AO or BO, which is type A or type B. |
+| S13-R11-B21 | Bonus | What blood type is considered to be the universal receiver? | AB (accept: AB+) | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S14-R05-B19 | Bonus | When only considering the ABO blood group, identify all of the following three types of blood that a person with blood type O could safely receive: 1) A; 2) B; 3) AB. | None | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+
+## 243. Sex-linked traits
+
+- **Focus:** Red-green color blindness and hemophilia are recessive traits carried on the X chromosome. Males have only one X, so one changed copy is enough, while females usually need two.
+- **Lesson:** [Sex Linked](https://www.genome.gov/genetics-glossary/Sex-Linked), National Human Genome Research Institute. Level: middle school and up. Type: short web page with a recording.
+- **Where to look:** The short definition and the narration.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R03-B08 | Bonus | Which of the following is a sex-linked trait in humans? W) Eye color X) Skin tone Y) Color blindness Z) Freckles | Y) Color blindness | Genetics and Heredity › Mendelian Inheritance | Direct |
+| S12-R09-B14 | Bonus | Hemophilia is an X-chromosome-linked recessive trait. Which of the following percentages is the probability that the daughter of a male with the disease and a female carrier is a hemophiliac? W) 0 X) 25 Y) 50 Z) 100 | Y) 50 | Genetics and Heredity › Mendelian Inheritance | The daughter always gets the changed X from her father. Half of the time she also gets the changed X from her carrier mother, so the chance is 50 percent. |
+| S14-R06-B17 | Bonus | The most common form of color blindness results in the difficulty of distinguishing what two primary colors? | Red and green (accept in any order) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+
+## 244. Mendel's laws
+
+- **Focus:** The law of segregation says that the two alleles of a gene separate into different gametes. The law of independent assortment says that alleles of different genes sort separately, unless the genes sit close together on one chromosome.
+- **Lesson:** [8.2 Laws of Inheritance](https://openstax.org/books/concepts-biology/pages/8-2-laws-of-inheritance), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Monohybrid Cross and the Punnett Square, Law of Segregation, and Law of Independent Assortment.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R09-TU18 | Toss-up | What is the term for a cross in genetics that is used to track the inheritance of only a single characteristic? | Monohybrid | Genetics and Heredity › Mendelian Inheritance | A monohybrid cross follows one trait, because "mono" means one. |
+| S12-R10-B13 | Bonus | The haploidy [HAP-loy-dee] of gametes [GAM-eets] supports which of Gregor Mendel's laws? W) Law of independent assortment X) Law of dominance Y) Law of segregation of alleles [ah-LEELZ] Z) Law of meiosis [my-OH-sis] | Y) Law of segregation of alleles | Genetics and Heredity › Mendelian Inheritance | Each haploid gamete holds only one allele of each gene. |
+| S14-R02-B08 | Bonus | What law of genetics states that the alleles for one trait separate independently of the alleles for another trait? | Law of independent assortment | Genetics and Heredity › Mendelian Inheritance | Direct |
+
+## 245. Types of mutation
+
+- **Focus:** Swapping one base can change one amino acid (missense), make an early stop (nonsense) or change nothing (silent). Adding or removing bases shifts every codon after that point (frameshift) unless the number is a multiple of three, so it often does great harm.
+- **Lesson:** [What kinds of gene variants are possible?: MedlinePlus Genetics](https://medlineplus.gov/genetics/understanding/mutationsanddisorders/possiblemutations/), MedlinePlus, National Library of Medicine. Level: middle school and up. Type: web page.
+- **Where to look:** The list of variant types, from missense to frameshift.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R11-TU14 | Toss-up | A nonsense mutation is most likely to result in which of the following events? W) Transcriptional run-on X) Intron inclusion Y) Protein truncation Z) Post-translational modification | Y) Protein truncation | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
+| S15-R01-TU14 | Toss-up | What is the term for sequence alterations within DNA that may result from errors in replication, exposure to radiation or chemicals, or viral infection? | Mutations | Genetics and Heredity › Mutations, Disorders and Biotechnology | Mutation is the general name for any change in the DNA sequence, whatever caused it. |
+| S13-R16-B17 | Bonus | Which of the following is an example of a frameshift mutation? W) Changing one nucleotide into another X) Adding one nucleotide in the middle of a gene Y) Deleting three nucleotides in the middle of a gene Z) Adding three nucleotides in the middle of a gene | X) Adding one nucleotide in the middle of a gene | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
+| S14-R17-B11 | Bonus | Which of the following mutations in a coding region would cause the LEAST damage to the rest of the translated protein? W) Deletion of 1 base X) Insertion of 3 bases Y) Insertion of 2 bases Z) Insertion of 1 base | X) Insertion of 3 bases | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
+| S15-R06-B02 | Bonus | Base substitutions that occur in coding regions that result in the change from one amino acid to another in the resulting protein are referred to as what type of mutation? W) Silent X) Nonsense Y) Missense Z) Insertion | Y) Missense | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
+| S15-R07-B01 | Bonus | Within a given codon, which of the following mutations would have the highest likelihood of being a synonymous alteration within the resulting amino acid? W) Substitution of a base in the third position X) Deletion of a base in the third position Y) Substitution of a base in the first position Z) Deletion of a base in the first position | W) Substitution of a base in the third position | Genetics and Heredity › Mutations, Disorders and Biotechnology | Several codons for the same amino acid often differ only in their last base. |
+| S16-R08-B07 | Bonus | Individuals with a thymine at position 478 in the MC1R gene will have red hair and freckles, whereas other individuals may have a cytosine at this nucleotide position. What is the term for such genetic variants that are determined by one base change? | Single nucleotide polymorphism (accept: SNP, "snip") | Genetics and Heredity › Mutations, Disorders and Biotechnology | A single nucleotide polymorphism, or SNP, is one place in the DNA where people commonly have different bases. |
+
+## 246. Dominant and recessive disorders
+
+- **Focus:** One changed copy of a gene is enough to cause a dominant disorder such as Huntington's disease. A recessive disorder such as cystic fibrosis or sickle cell disease appears only when both copies are changed.
+- **Lesson:** [What are the different ways a genetic condition can be inherited?: MedlinePlus Genetics](https://medlineplus.gov/genetics/understanding/inheritance/inheritancepatterns/), MedlinePlus, National Library of Medicine. Level: middle school and up. Type: web page.
+- **Where to look:** The first rows of the table, autosomal dominant and autosomal recessive.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R16-TU17 | Toss-up | Which of the following genetic disorders results from a dominant allele? W) Huntington’s disease X) Sickle-cell disease Y) Hemophilia A Z) Tay-Sachs [TAY-saks] disease | W) Huntington's disease | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
+| S11-R04-B03 | Bonus | Which of the following human diseases is dominant? W) Red-green color blindness X) Cystic fibrosis Y) Hemophilia Z) Huntington's disease | Z) Huntington's disease | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
+| S13-R15-B19 | Bonus | Identify all of the following three diseases that are recessive: 1) Albinism [AL-beh-nih-zim]; 2) Phenylketonuria [fennel-keetoh-nur-EE-a]; 3) Tay-Sachs [TAY-saks] disease. | All of them | Genetics and Heredity › Mutations, Disorders and Biotechnology | Albinism, phenylketonuria and Tay-Sachs disease all appear only when both gene copies fail to make a working protein. |
+
+## 247. Restriction enzymes and plasmids
+
+- **Focus:** Bacteria make restriction enzymes to defend against foreign DNA, and each one cuts DNA at a specific base sequence. Scientists use them to put genes into plasmids, which are small rings of bacterial DNA.
+- **Lesson:** [10.1 Cloning and Genetic Engineering](https://openstax.org/books/concepts-biology/pages/10-1-cloning-and-genetic-engineering), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Molecular Cloning.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R14-TU14 | Toss-up | What bacterially-derived enzymes are often used in DNA- engineering applications due to their ability to cut DNA at very specific nucleotide sequences? | Restriction enzymes (accept: restriction endonuclease) | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
+| S15-R02-TU12 | Toss-up | Oak Ridge National Lab scientists are studying how certain bacteria defend themselves from foreign DNA by using enzymes that cut DNA strands when they recognize a certain sequence. What is the term for these enzymes? | Restriction enzyme (accept: restriction endonuclease, restrictase) | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
+| S14-R14-TU05 | Toss-up | Plasmids that are used in laboratory methods typically originate from which of the following groups of organisms? W) Bacteria X) Flies Y) Mice Z) Plants | W) Bacteria | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
+| S16-R05-B03 | Bonus | What bacterial enzymes recognize specific DNA sequences and introduce a double-stranded break? | Restriction enzymes (accept: restriction endonucleases) | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
+
+## 248. DNA sequencing
+
+- **Focus:** DNA sequencing finds the order of the bases. Shotgun sequencing breaks DNA into overlapping pieces, sequences each one and fits them back together, and annotation then notes what each part does.
+- **Lesson:** [17.3 Whole-Genome Sequencing](https://openstax.org/books/biology-2e/pages/17-3-whole-genome-sequencing), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The parts headed Strategies Used in Sequencing Projects, Early Strategies, and Use of Whole-Genome Sequences of Model Organisms.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R11-TU17 | Toss-up | Sanger [SANE-gur] sequencing is a technique used to determine the sequence of what? | Nucleic acids (accept: DNA or RNA) | Genetics and Heredity › Mutations, Disorders and Biotechnology | Sanger sequencing, from the 1970s, copies DNA in a way that stops at known bases, which shows their order. |
+| S14-R12-TU23 | Toss-up | Sequencing in the Human Genome Project involved a process of first fragmenting DNA into many overlapping segments, sequencing each fragment, then piecing everything back together. What is the term for this approach to sequencing? | Shotgun | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
+| S12-R11-TU10 | Toss-up | Argonne National Lab researchers are developing techniques to better annotate genomes [JEE-nomes] of organisms. In this case, to what does annotation refer? W) Adding information about the functions of different sequences X) Adding information about similar genes in other organisms Y) Converting the genome to amino acid code Z) Converting the genome to RNA code | W) Adding information about the functions of different sequences | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
+
+## 249. What a virus is
+
+- **Focus:** A virus is not a cell: it is DNA or RNA inside a protein coat called a capsid. It has no ribosomes of its own, so it can copy itself only by using a living host cell.
+- **Lesson:** [Virus](https://www.genome.gov/genetics-glossary/Virus), National Human Genome Research Institute. Level: middle school and up. Type: short web page with a recording.
+- **Where to look:** The short definition at the top.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R03-TU02 | Toss-up | Which of the following is true of virus genomes [ JEE-nomes]? W) They are always composed of DNA X) They are always circular Y) They may be composed of either DNA or RNA Z) They are diploid | Y) They may be composed of either DNA or RNA | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S14-R08-TU07 | Toss-up | Scientists at the Joint Genome Institute are studying infectious agents best described as simple protein coats surrounding a DNA or RNA payload. What are these infectious agents known as? | Viruses | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S15-R05-TU02 | Toss-up | Researchers at Argonne National Lab are studying the protein Nsp15, which is found in the viruses that cause SARS, MERS, and COVID-19. What subfamily are these viruses part of? | Coronavirus (accept: Orthocoronavirinae) | Classification and Diversity of Life › Microorganisms and Viruses | SARS, MERS and COVID-19 are all caused by coronaviruses, which are named for the crown of spikes on their surface. |
+| S13-R04-B22 | Bonus | What group of pathogens possesses nucleic acids but not ribosomes? | Viruses | Classification and Diversity of Life › Microorganisms and Viruses | Bacteria, protists, fungi and animals all make their own ribosomes. A virus has DNA or RNA but must use the ribosomes of its host. |
+| S13-R07-B04 | Bonus | Scientists from Lawrence Berkeley National Lab participated in a collaboration to identify the capsid of what type of infectious agent? | Virus | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S15-R09-B03 | Bonus | Scientists at Pacific Northwest National Lab are studying coronavirus, which contains what type of genome? W) dsRNA X) ssRNA Y) dsDNA Z) ssDNA | X) ssRNA | Classification and Diversity of Life › Microorganisms and Viruses | Coronaviruses carry their genes as one strand of RNA, which is written ssRNA. |
+
+## 250. Bacteriophages
+
+- **Focus:** Bacteriophages are viruses that infect bacteria. In the lytic cycle they burst the cell to spread, and in the lysogenic cycle their DNA joins the bacterial DNA and is called a prophage.
+- **Lesson:** [21.2 Virus Infections and Hosts](https://openstax.org/books/biology-2e/pages/21-2-virus-infections-and-hosts), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The part headed Bacteriophages.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R05-TU16 | Toss-up | What is the term for viruses that exclusively infect bacteria? | Bacteriophage (accept: phage) | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S11-R06-TU15 | Toss-up | Some bacteriophages [bak-TEER-ee-oh-fay-jez] do not immediately kill the bacteria that they infect; rather, they incorporate themselves into the host genome [JEE-nome]. What is the term for the incorporated virus? W) Lysogen [LYE-soh-jen] X) Temperate Y) Prophage [pro-fayj] Z) Lytic [LIH-tik] phage [fayj] | Y) Prophage | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S11-R10-B22 | Bonus | What type of viruses exclusively attack bacteria? | Bacteriophages | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S11-R04-B14 | Bonus | In which of the following classifications is a bacteriophage? W) Moneran [mo-NEER-en] X) Chordate [KOR-date] Y) Virus Z) Protist [PRO-tist] | Y) Virus | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S13-R13-B17 | Bonus | A phage can incorporate its DNA into the bacterial chromosome in the lysogenic cycle of infection. What is the term for the viral DNA that is embedded in the host DNA? | Prophage (accept: provirus) | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S15-R09-B09 | Bonus | Andrew synthesizes some bacteriophage viral particles that contain biomolecules labeled with both phosphorus-32 and sulfur-35. He then infects some unlabeled bacteria with the viral particles. Which of the following observations would he NOT be able to make after the infection? W) The original viral particles still contain sulfur-35-labeled molecules X) The bacteria contain sulfur-35-labeled molecules Y) The bacteria contain phosphorus-32-labeled molecules Z) If the bacteria are allowed to produce more viral particles, they will contain phosphorus-32-labeled molecules | X) The bacteria contain sulfur-35-labeled molecules | Genetics and Heredity › DNA and Gene Expression | Phosphorus is in DNA and sulfur is in protein, and only the DNA of the virus enters the bacterium. |
+
+## 251. Retroviruses and HIV
+
+- **Focus:** Retroviruses carry RNA and use the enzyme reverse transcriptase to copy it into DNA inside the host cell. HIV, the virus that causes AIDS, is a retrovirus.
+- **Lesson:** [17.1 Viruses](https://openstax.org/books/concepts-biology/pages/17-1-viruses), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Steps of Virus Infections, at the paragraphs on HIV.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R16-TU23 | Toss-up | What is the term for RNA-based viruses that produce DNA once they infect their host? | Retrovirus | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S13-R12-TU18 | Toss-up | What type of virus has an RNA genome that it converts into DNA once it enters the host cell? | Retrovirus | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S12-R09-TU03 | Toss-up | Scientists at Oak Ridge National Lab determined the crystal structure of a protease responsible for cleaving Gag and Pol proteins. This protease is important in the life cycle of which clinically-important retrovirus? W) Human Immunodeficiency Virus X) Influenza Y) Smallpox Z) Chicken pox | W) Human Immunodeficiency Virus | Classification and Diversity of Life › Microorganisms and Viruses | Gag and Pol are proteins of HIV, and HIV is the retrovirus among the choices. |
+| S11-R17-TU20 | Toss-up | AIDS is a human syndrome caused by what virus? | HIV (accept: human immunodeficiency virus) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
+| S14-R09-B02 | Bonus | What retroviral [retro-viral] enzyme catalyzes the formation of DNA from a viral RNA template? | Reverse transcriptase | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+
+## 252. Fungi
+
+- **Focus:** Fungi, such as mushrooms, molds and yeast, digest food outside their bodies and absorb it, so they are heterotrophs and have no chlorophyll. Their cell walls are made of chitin.
+- **Lesson:** [13.4 Fungi](https://openstax.org/books/concepts-biology/pages/13-4-fungi), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Cell Structure and Function, and How Fungi Obtain Nutrition.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R01-TU22 | Toss-up | Which of the following best describes how fungi feed? W) They are chemoautotrophs X) They are photoautotrophs Y) They are heterotrophs Z) Some are photoautotrophs, while others are chemoautotrophs | Y) They are heterotrophs | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S13-R03-TU02 | Toss-up | Mushrooms are parts of organisms that are contained in what kingdom of life? | Fungi (do not accept: fungus) | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S14-R14-TU13 | Toss-up | Scientists at the Joint Genome Institute are studying the organism that causes dry rot in homes. In what kingdom is this organism? | Fungi | Classification and Diversity of Life › Microorganisms and Viruses | Dry rot is a fungus that breaks down the wood in houses. |
+| S15-R02-TU02 | Toss-up | Scientists at Lawrence Berkeley National Lab are studying Neurospora. What kingdom is this organism classified under? | Fungi (accept: fungus) | Classification and Diversity of Life › Microorganisms and Viruses | Neurospora is a bread mold, and molds are fungi. |
+| S12-R17-TU01 | Toss-up | What kingdom of organisms is primarily responsible for converting biomass into ethanol commercially? | Fungi | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Yeast ferments sugar from plants into ethanol, and yeast is a fungus. |
+| S11-R06-B09 | Bonus | What kingdom primarily contains organisms that possess a cell wall but no chlorophyll [KLOR-oh-fil]? | Fungi | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S15-R03-B12 | Bonus | What biopolymer is the primary constituent of the cell wall of fungi? | Chitin | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S16-R06-B10 | Bonus | What polysaccharide is the major component of the fungal cell wall? | Chitin | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S11-R15-B17 | Bonus | Of plants, animals and fungi [fun-ji], which kingdom contains organisms that produce two-nucleus reproductive cells called a dikaryons [dye-KAIR-ee-uns]? | Fungi | Classification and Diversity of Life › Microorganisms and Viruses | Many fungi have a stage with two separate nuclei in each cell, which is called a dikaryon. |
+
+## 253. Protists
+
+- **Focus:** Protist is a handy name for eukaryotes that are not plants, animals or fungi, and it is not one related family. Diatoms, kelp and dinoflagellates are protists, and they do much of the photosynthesis in the ocean.
+- **Lesson:** [13.3 Protists](https://openstax.org/books/concepts-biology/pages/13-3-protists), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Protist Structure and Protists as Food Sources.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R02-TU21 | Toss-up | A diatom is an example of what? W) Bacterium X) Fungus Y) Protist Z) Archaean | Y) Protist | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S13-R11-TU15 | Toss-up | Red tides are a type of algal bloom associated with what group of organisms? | Dinoflagellates | Classification and Diversity of Life › Microorganisms and Viruses | Red tides are huge blooms of dinoflagellates, which are tiny swimmers with two flagella. |
+| S15-R04-B01 | Bonus | Which of the following is an example of a protist? W) Cyanobacterium X) Mosquito Y) Mushroom Z) Kelp | Z) Kelp | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S13-R14-B21 | Bonus | Of what are the cell walls of diatoms composed? | Silica (accept: SiO₂) | Classification and Diversity of Life › Microorganisms and Viruses | Diatoms build glassy shells out of silica. |
+| S14-R04-B08 | Bonus | Which of the following groups of organisms is responsible for most of the photosynthetic activity in the oceans? W) Plants X) Protists Y) Cyanobacteria Z) Proteobacteria | X) Protists | Ecology › Ecosystems, Biomes and Cycles | Direct |
+
+## 254. Archaea
+
+- **Focus:** Archaea are single cells without a nucleus, like bacteria, but their cell walls have no peptidoglycan. Many live in ordinary places, and some are extremophiles that live in very hot, salty or acidic ones.
+- **Lesson:** [13.1 Prokaryotic Diversity](https://openstax.org/books/concepts-biology/pages/13-1-prokaryotic-diversity), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Prokaryotic Diversity and The Cell Wall.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R09-TU09 | Toss-up | Most extremophiles are placed into what biological domain? | Archaea (accept: archaebacteria) | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S12-R12-TU05 | Toss-up | Which of the following kingdoms contains organisms that directly produce methane as a byproduct of metabolism? W) Bacteria X) Archaea [ar-KEE-ah] Y) Fungi [fun-ji] Z) Animalia | X) Archaea | Classification and Diversity of Life › Microorganisms and Viruses | The microbes that make methane are called methanogens, and they are all archaea. |
+| S12-R15-TU16 | Toss-up | What kingdom, originally described by Carl Woese [wohz], contains many extremophile [extreme-oh-file] prokaryotes [PRO-care-ee-oats]? | Archaea (accept: Archaebacteria) | Classification and Diversity of Life › Taxonomy and Classification | Carl Woese compared the RNA of microbes and found that archaea are a group of their own. |
+| S11-R01-B15 | Bonus | Which of the following is NOT a difference between archaeans and eubacteria? W) Archaeans have a nucleus, while eubacteria do not X) Eubacteria have peptidoglycan [peptihdo-GLY-can] in their cell walls, while Archaeans do not Y) Archaeans can have introns, while eubacteria do not Z) Archaeans have several different RNA polymerases [paw-LIM-er-aces], while eubacteria have just one | W) Archaeans have a nucleus, while eubacteria do not | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S13-R08-B22 | Bonus | Identify all of the following three statements that are true of Archaeans: 1) They have cell walls containing peptidoglycan [peptihdo-GLY-can]; 2) They are unicellular; 3) They can be autotrophs. | 2, 3 | Classification and Diversity of Life › Microorganisms and Viruses | Archaea are single cells with no peptidoglycan. Some make their own food from chemicals, so they are autotrophs. |
+
+## 255. Binary fission and asexual reproduction
+
+- **Focus:** In asexual reproduction one parent makes offspring with the same DNA. Bacteria do this by binary fission, in which a cell copies its DNA and splits in two, so new differences come mostly from mutations.
+- **Lesson:** [6.4 Prokaryotic Cell Division](https://openstax.org/books/concepts-biology/pages/6-4-prokaryotic-cell-division), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The start of the page and the part headed Binary Fission.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R09-TU13 | Toss-up | By what process do bacteria divide? | Binary fission | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S12-R07-TU14 | Toss-up | What type of reproduction involves a single parent creating offspring that have the exact same genetic information as the parent? | Asexual (accept: parthenogenetic, aptomictic) | Animal Biology › Animal Behavior and Development | Direct |
+| S16-R09-TU12 | Toss-up | Strawberry plants can often be found with runners or stolons. Which of the following is the primary purpose of these structures? W) Defense against pathogens X) Nutrient absorption Y) Sexual reproduction Z) Asexual reproduction | Z) Asexual reproduction | Plant Biology › Plant Structure and Function | A runner grows into a new plant that is a copy of its one parent. |
+| S13-R04-B02 | Bonus | What is the term for the process by which bacteria divide into two cells? | Binary fission | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S14-R09-B20 | Bonus | Most bacteria undergo a form of asexual reproduction in which the cells divide into two. What is the term for this type of reproduction? | Fission (accept: binary fission; do not accept: mitosis) | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+
+## 256. Bacteria shapes and endospores
+
+- **Focus:** Many bacteria are round (cocci), rod-shaped (bacilli) or spiral. When conditions are bad, some kinds form an endospore, a tough resting cell that can survive heat, drying and chemicals until things improve.
+- **Lesson:** [3.3 Unique Characteristics of Prokaryotic Cells](https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells), OpenStax Microbiology. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The parts headed Common Cell Morphologies and Arrangements, and Endospores.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R10-TU03 | Toss-up | What is the term for a rod-shaped bacterium? | Bacillus (accept: bacilli) | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S13-R11-TU21 | Toss-up | In certain adverse conditions, a bacterium will form an internal structure around its DNA that enables it to remain dormant for years while waiting for the environment to become more favorable. What is the term for this structure? | Endospore | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S14-R03-B21 | Bonus | Which of the following structures would likely be the most resistant to heat denaturation? W) Bovine serum albumin X) Jellyfish-derived GFP Y) Bacterial endospore Z) Hepatitis B DNA | Y) Bacterial endospore | Classification and Diversity of Life › Microorganisms and Viruses | Heat makes most proteins and DNA lose their shape, but an endospore is built to survive it. |
+
+## 257. The Gram stain and bacterial cell walls
+
+- **Focus:** Gram-positive bacteria have a thick layer of peptidoglycan in their cell walls and stain purple. Gram-negative bacteria have a thin layer and an extra outer membrane, and they stain pink.
+- **Lesson:** [2.4 Staining Microscopic Specimens](https://openstax.org/books/microbiology/pages/2-4-staining-microscopic-specimens), OpenStax Microbiology. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The part headed Gram Staining.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R11-TU10 | Toss-up | Scientists at Argonne National Lab are studying the secondary metabolites of Streptococcus [strep-toh-KAW-kus], a bacterium with a large amount of peptidoglycan [pep-tid-oh-GLY-cun] in its cell wall. In a classical Gram stain, what color would this bacterium be stained? | Purple (accept: violet) | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S14-R11-TU08 | Toss-up | A Gram stain would be most useful in distinguishing organisms from which of the following groups? W) Bacteria X) Fungi Y) Protozoans Z) Plants | W) Bacteria | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+| S14-R05-TU03 | Toss-up | Penicillin is able to inhibit bacterial growth without harming human cells because it targets what bacterial structure that animal cells lack? | Cell wall | Classification and Diversity of Life › Microorganisms and Viruses | Penicillin stops bacteria from building peptidoglycan, the main material in their cell walls. Animal cells have no cell wall. |
+| S12-R15-B19 | Bonus | Gram-positive bacteria are so named because they show up purple under a Gram stain. What polymer in their cell wall causes them to turn purple? | Peptidoglycan | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
+
+## 258. Antibiotics work on bacteria, not viruses
+
+- **Focus:** Antibiotics kill bacteria or stop their growth, often by attacking their cell walls or their ribosomes. They do not work on viruses, which cause colds and flu.
+- **Lesson:** [Antibiotics: MedlinePlus](https://medlineplus.gov/antibiotics.html), MedlinePlus, National Library of Medicine. Level: middle school and up. Type: web page.
+- **Where to look:** The parts headed What are antibiotics, What do antibiotics treat, and Do antibiotics treat viral infections.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R07-TU11 | Toss-up | You catch a common cold from one of your Science Bowl teammates. Which of the following would be LEAST effective for treating your symptoms? W) Bed rest X) Antibiotics Y) Acetaminophen [ah-see-tah-MIN-uh-fen] Z) Hydration | X) Antibiotics | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
+| S16-R02-B15 | Bonus | Antibiotics are completely ineffective at treating the causative agent of which of the following diseases? W) Strep throat X) Syphilis Y) Influenza Z) Tuberculosis | Y) Influenza | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
+| S14-R07-B15 | Bonus | For antiviral drugs, identify all of the following three mechanisms of actions that would be effective for directly inhibiting viral growth: 1) Preventing cross-linking of cell walls; 2) Inhibiting the 70S ribosome; 3) Preventing genome replication. | 3 | Classification and Diversity of Life › Microorganisms and Viruses | Viruses have no cell walls or ribosomes of their own, but they must copy their genes. |
+| S11-R08-B13 | Bonus | Many antibiotics inhibit bacterial protein synthesis, but not eukaryotic [YOU-care-ee-AW-tic] protein synthesis. Which of the following best explains why? W) The antibiotics cut up bacterial mRNA, but not eukaryotic mRNA X) Eukaryotes [YOU-care-ee-oats] have enzymes to destroy the antibiotics, but bacteria do not Y) Eukaryotes can export the antibiotics, preventing them from damaging the cell Z) The antibiotics affect bacterial but not eukaryotic ribosomes | Z) The antibiotics affect bacterial but not eukaryotic ribosomes | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | The ribosomes of bacteria differ from those of our cells. |
+| S14-R11-B03 | Bonus | Scientists at the Joint BioEnergy Institute are studying the synthesis of macrolides, which are protein synthesis inhibitors. These molecules are often used for which of the following purposes? W) Lubricants X) Antibiotics Y) Antivirals Z) Lactamases [LACK-tah-mases] | X) Antibiotics | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Many drugs that stop bacteria do so by blocking their ribosomes. |
+
+## 259. Vaccines
+
+- **Focus:** A vaccine teaches the immune system to recognize a germ, so that it can respond fast if the real germ arrives. When most people are immune, a germ that spreads from person to person has trouble reaching the rest, which is called herd or community immunity.
+- **Lesson:** [Vaccines](https://medlineplus.gov/vaccines.html), MedlinePlus, National Library of Medicine. Level: middle school and up. Type: web page.
+- **Where to look:** The parts headed What are vaccines, and What is community immunity.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R05-TU10 | Toss-up | Identify all of the following three statements that are TRUE of vaccines: 1) Vaccines can only be used to prevent viral diseases; 2) Some vaccines require multiple injections; 3) The measles-mumps-rubella vaccine is linked to the development of autism. | 2 (do not accept: 3) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Some vaccines prevent diseases caused by bacteria, such as tetanus and whooping cough. Large studies have found no link between vaccines and autism. |
+| S15-R05-TU07 | Toss-up | Scientists at Lawrence Livermore National Lab are developing a preparation to generate active immunity in people against the bacterium that causes rabbit fever. What is the term for this type of preparation? | Vaccine (accept: vaccination) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
+| S16-R01-TU16 | Toss-up | Brookhaven National Lab scientists are developing mathematical models of COVID-19 transmission in society. The goal of mass vaccination is to achieve what threshold, at which the immunized population is sufficiently large to shield the susceptible population? | Herd immunity | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
+
+## 260. Which germs cause which diseases
+
+- **Focus:** Four main kinds of germs make people sick: bacteria, viruses, fungi and parasites. Antibiotics work only on the bacteria, so it matters which kind causes a disease.
+
+| Germ | Diseases |
+|---|---|
+| Bacteria | Strep throat, tuberculosis, tetanus, botulism |
+| Viruses | Colds, flu, COVID-19, West Nile, Zika |
+| Fungi | Yeast infections, ringworm |
+| Protists (one-celled parasites) | Malaria, African sleeping sickness |
+
+- **Lesson:** [Infectious Disease](https://medlineplus.gov/infectiousdiseases.html), MedlinePlus, National Library of Medicine. Level: middle school and up. Type: web page.
+- **Where to look:** The summary at the top, which lists the four kinds of germs.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S15-R02-TU03 | Toss-up | What common illness is most frequently caused by rhinoviruses, but can also be caused by certain coronaviruses or adenoviruses [AD-an-oh-viruses]? | Cold (accept: common cold; do not accept: respiratory illness) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
+| S15-R01-TU13 | Toss-up | Scientists at Pacific Northwest National Lab are studying antibiotic resistance in the bacterial genus Mycobacterium. What human lung disease, which can be diagnosed with a PPD skin test, is caused by bacteria in this genus? | Tuberculosis (accept: TB) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Mycobacterium is the kind of bacterium that causes tuberculosis, a lung disease. |
+| S13-R10-B16 | Bonus | Identify all of the following three diseases that are caused by viruses: 1) West Nile; 2) Influenza; 3) Tetanus. | 1, 2 | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | West Nile and flu are caused by viruses, and tetanus is caused by bacteria that live in soil. |
+| S14-R15-B07 | Bonus | Identify all of the following three diseases that are caused by fungi: 1) Yeast infection; 2) Tuberculosis; 3) Ringworm. | 1, 3 | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Ringworm is a skin infection caused by a fungus, not a worm. Tuberculosis is caused by bacteria. |
+| S13-R15-B23 | Bonus | Identify all of the following three diseases that are caused by protists: 1) African sleeping sickness; 2) Botulism; 3) Zika. | 1 | Classification and Diversity of Life › Microorganisms and Viruses | African sleeping sickness is caused by a protist spread by the tsetse fly. Botulism comes from bacteria, and Zika is a virus. |
+
+## 261. Plants with and without vascular tissue
+
+- **Focus:** Mosses, liverworts and hornworts (bryophytes) have no vascular tissue, so they stay small. Ferns, conifers and flowering plants have it, and of these only ferns spread by spores instead of seeds.
+- **Lesson:** [14.1 The Plant Kingdom](https://openstax.org/books/concepts-biology/pages/14-1-the-plant-kingdom), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed The Major Divisions of Land Plants.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R01-TU15 | Toss-up | Which of the major groups of plants contains no vasculature [VASS-kyu-lah-chur]? W) Bryophytes [BRYE-oh-fites] X) Gymnosperms [ JIM-no-sperms] Y) Angiosperms [AN-jee-oh-sperms] Z) Embryophytes [EM-bree-oh-fites] | W) Bryophytes | Plant Biology › Plant Reproduction and Classification | Direct |
+| S11-R05-B15 | Bonus | Which of the following are not considered to belong to the bryophyte [BRYE-oh- fite] group? W) Mosses X) Ferns Y) Liverworts Z) Hornworts | X) Ferns | Plant Biology › Plant Reproduction and Classification | Direct |
+| S13-R10-B13 | Bonus | Identify all of the following three organisms that are bryophytes [BRYE-oh-fites]: 1) Mosses; 2) Ferns; 3) Pine trees. | 1 | Plant Biology › Plant Reproduction and Classification | Direct |
+| S14-R12-B23 | Bonus | Identify all of the following three plants that possess vascular tissues: 1) Ferns; 2) Mosses; 3) Gymnosperms. | 1, 3 | Plant Biology › Plant Reproduction and Classification | Direct |
+| S15-R02-B02 | Bonus | Scientists at the Joint Genome Institute are studying the genomes of mosses. These plants are part of what plant division? | Bryophyta (accept: bryophytes) | Plant Biology › Plant Reproduction and Classification | Direct |
+| S15-R03-B02 | Bonus | Which of the following types of plants is considered non-vascular? W) Fern X) Moss Y) Oak Z) Conifer | X) Moss | Plant Biology › Plant Reproduction and Classification | Direct |
+
+## 262. Gymnosperms
+
+- **Focus:** Gymnosperms, such as pines, sequoias and ginkgos, make seeds that are not enclosed in a fruit. Conifers carry theirs in cones: male cones make pollen, and female cones hold the seeds.
+- **Lesson:** [14.3 Seed Plants: Gymnosperms](https://openstax.org/books/concepts-biology/pages/14-3-seed-plants-gymnosperms), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Life Cycle of a Conifer and Diversity of Gymnosperms.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R02-B02 | Bonus | To what group of plants do sequoias belong? W) Conifers X) Cycads [SIGH-cads] Y) Angiosperms Z) Ginkgos | W) Conifers | Plant Biology › Plant Reproduction and Classification | Direct |
+| S13-R05-B10 | Bonus | Which of the following is an example of a gymnosperm? W) Corn X) Ginkgo Y) Broccoli Z) Daffodil | X) Ginkgo | Plant Biology › Plant Reproduction and Classification | Direct |
+| S14-R04-B12 | Bonus | Conifers typically have two main types of cones, one that is the familiar-looking ovulate [AW-vyoo-late] cone, and the other which produces what? | Pollen | Plant Biology › Plant Reproduction and Classification | Direct |
+
+## 263. Flowering plants
+
+- **Focus:** Flowering plants (angiosperms) grow their seeds inside fruits and have more species than any other plant group. In a flower, the stamen makes pollen on top of a filament, and the pistil has a stigma on top of a tube called the style.
+- **Lesson:** [14.4 Seed Plants: Angiosperms](https://openstax.org/books/concepts-biology/pages/14-4-seed-plants-angiosperms), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The start of the page and the parts headed Flowers, and Diversity of Angiosperms.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R03-TU13 | Toss-up | Which of the following plant phyla [FYE-lah] has the most extant species? W) Ginkgophyta [GINK-oh-fitah] X) Coniferophyta [kaw-nif-er-AW-fih-tah] Y) Psilophyta [sigh-LAW-fih-tah] Z) Anthophyta [an-THAW-fih-tah] | Z) Anthophyta | Plant Biology › Plant Reproduction and Classification | Anthophyta is the phylum name for flowering plants. |
+| S13-R07-TU17 | Toss-up | Within the land plants, which of the following groups has the greatest number of species? W) Flowering plants X) Pine trees Y) Ferns Z) Mosses | W) Flowering plants | Plant Biology › Plant Reproduction and Classification | Direct |
+| S13-R14-TU21 | Toss-up | Of what group of seed plants are flowering plants a part? | Angiosperms | Plant Biology › Plant Reproduction and Classification | Direct |
+| S12-R17-TU16 | Toss-up | To control cross-pollination in his experiments, Gregor Mendel removed what pollen-producing organ of the flower? W) Stamen [STAY-men] X) Pistil Y) Sepal [SEE-pul] Z) Petal | W) Stamen | Plant Biology › Plant Reproduction and Classification | Direct |
+| S14-R17-B19 | Bonus | Identify all of the following three statements that are true of flower anatomy: 1) The filament supports the pistil; 2) The stigma is located at the tip of the pistil; 3) The stigma is at the top of a tube called the style. | 2, 3 | Plant Biology › Plant Reproduction and Classification | Direct |
+| S13-R13-B21 | Bonus | Identify all of the following three features that are characteristic of monocots: 1) Branched venation in leaves; 2) Fibrous roots; 3) Scattered vascular bundles in stem. | 2, 3 | Plant Biology › Plant Reproduction and Classification | Monocots, such as grasses, have parallel leaf veins, fibrous roots and scattered vascular bundles. Dicots have branching veins and usually one main root. |
+
+## 264. Xylem and phloem
+
+- **Focus:** Xylem carries water and minerals up from the roots. Phloem carries sugar up or down, from where it is made or stored (a source, such as a summer leaf) to where it is needed (a sink, such as a root, flower or fruit).
+- **Lesson:** [30.5 Transport of Water and Solutes in Plants](https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The parts headed Movement of Water and Minerals in the Xylem, and Transportation of Photosynthates in the Phloem.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R07-TU04 | Toss-up | What is the structure capable of transporting dissolved organic material throughout a plant? | Phloem | Plant Biology › Plant Structure and Function | Direct |
+| S11-R16-TU11 | Toss-up | What are the two types of vascular tissue found in plants? | Xylem and phloem | Plant Biology › Plant Structure and Function | Direct |
+| S13-R03-TU12 | Toss-up | What plant vascular system transports nutrients and carbohydrates throughout the plant? | Phloem | Plant Biology › Plant Structure and Function | Direct |
+| S11-R08-B04 | Bonus | What is the structure capable of transporting water only upward in plants? | Xylem | Plant Biology › Plant Structure and Function | Direct |
+| S13-R12-B18 | Bonus | In a woody stem, what is the term for the old xylem that no longer conducts fluid, causing it to darken with age? | Heartwood | Plant Biology › Plant Structure and Function | The old xylem in the center of a trunk is called heartwood. It fills with dark substances and only gives support. |
+| S14-R03-B09 | Bonus | During the summer, identify all of the following three plant structures that will typically act as net sugar sources: 1) Leaves; 2) Fruits; 3) Roots. | 1 | Plant Biology › Plant Structure and Function | Direct |
+| S15-R02-B13 | Bonus | During the summer months, which of the following plant structures is NOT a sugar sink? W) Flower X) Root Y) Leaf Z) Fruit | Y) Leaf | Plant Biology › Plant Structure and Function | Direct |
+
+## 265. Stomata
+
+- **Focus:** Stomata are tiny openings, mostly in leaves, that let carbon dioxide in and let oxygen and water vapor out. Two guard cells open and close each one, and closing them saves water.
+- **Lesson:** [30.4 Leaves](https://openstax.org/books/biology-2e/pages/30-4-leaves), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The part headed Leaf Structure and Function.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R04-TU01 | Toss-up | What is the name for the microscopic pores on the surface of leaves and stems in plants through which gas exchange occurs? W) Stele [STEEl-ee] X) Phloem [FLOW-em] Y) Cambium [KAM-bee-um] Z) Stomata [stow-MAH-tah] | Z) Stomata | Plant Biology › Plant Structure and Function | Direct |
+| S13-R09-TU03 | Toss-up | Scientists at Oak Ridge National Lab are studying how plants respond to extreme weather events, like heat waves. In times of high ambient temperature, plants will close stomata [stow-MAH-tah] to conserve what? | Water (accept: H₂O) | Plant Biology › Plant Structure and Function | Direct |
+| S14-R17-TU05 | Toss-up | Water and gas diffuse out of plant leaves through tiny openings called what? | Stoma (accept: stomata, stomate, stomates) | Plant Biology › Plant Structure and Function | Direct |
+| S15-R08-TU10 | Toss-up | What is the term for the openings on plant leaves that allow gas exchange with the atmosphere? | Stomata (accept: stoma) | Plant Biology › Plant Structure and Function | Direct |
+
+## 266. Meristems
+
+- **Focus:** Meristems are places where plant cells keep dividing. Those at the tips of roots and shoots make the plant longer, which is called primary growth.
+- **Lesson:** [14.1 The Plant Kingdom](https://openstax.org/books/concepts-biology/pages/14-1-the-plant-kingdom), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Apical Meristems.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R15-TU11 | Toss-up | In plants, what tissue is involved in the elongation of roots and shoots? | Meristematic tissue (accept: meristems) | Plant Biology › Plant Structure and Function | Direct |
+| S13-R08-TU05 | Toss-up | In a plant, what is the term for the region of active growth that contains cells that are actively differentiating? | Meristem | Plant Biology › Plant Structure and Function | Direct |
+| S13-R04-B07 | Bonus | In a plant's root tip, what type of cell division would one expect to be nearly constantly occurring? | Mitosis | Cell Biology › Cell Division and the Cell Cycle | Body cells of plants and animals multiply by mitosis, and a root tip is one of the busiest places for it. |
+
+## 267. Lignin and wood
+
+- **Focus:** Lignin is a tough polymer that stiffens plant cell walls along with cellulose. There is much of it in wood and in sclerenchyma, a support tissue whose cells are mostly dead when mature.
+- **Lesson:** [30.2 Stems](https://openstax.org/books/biology-2e/pages/30-2-stems), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The parts headed Ground Tissue, and Secondary Growth.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R12-TU23 | Toss-up | In what type of plant ground tissue are cell walls generally impregnated with lignin? | Sclerenchyma | Plant Biology › Plant Structure and Function | Direct |
+| S13-R11-TU03 | Toss-up | What type of plant ground tissue primarily consists of cells with thick, strong cell walls that are dead at maturity? | Sclerenchyma | Plant Biology › Plant Structure and Function | Direct |
+| S15-R03-TU11 | Toss-up | Researchers at Oak Ridge National Lab are engineering soil microbes to turn plant biomass into biodegradable plastics. What structural polymer that characterizes sclerenchymal [sklair-EN-kim-mul] tissue are they attempting to process? | Lignin | Plant Biology › Plant Structure and Function | Direct |
+| S16-R01-TU04 | Toss-up | Scientists at Oak Ridge National Lab are searching for enzymes that can break down lignin. Lignin is found in the highest quantities in what plant tissue? W) Wood X) Leaf Y) Fruit Z) Seed | W) Wood | Plant Biology › Plant Structure and Function | Direct |
+| S12-R02-B07 | Bonus | Scientists in the Biosciences Division at Argonne National Lab are studying lignin, a structural polymer. Where can one find lignin? W) Animal liver cells X) Chloroplasts Y) Wood Z) Skin | Y) Wood | Plant Biology › Plant Structure and Function | Direct |
+
+## 268. The organs of a plant
+
+- **Focus:** The three main non-reproductive organs of a plant are roots, stems and leaves, while flowers and fruits are for reproduction. An organ is made of tissues, and a tissue is made of cells.
+- **Lesson:** [30.1 The Plant Body](https://openstax.org/books/biology-2e/pages/30-1-the-plant-body), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The parts headed Plant Organ Systems, and Plant Tissues.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R17-TU13 | Toss-up | Plants are comprised of three main non-reproductive organs. Which of the following choices correctly summarizes these three organs? W) Flowers, roots, stems X) Stems, roots, leaves Y) Stems, flowers, leaves Z) Roots, stems, shoots | X) Stems, roots, leaves | Plant Biology › Plant Structure and Function | Direct |
+| S11-R10-TU05 | Toss-up | Which of the following is an example of a plant with bulb stems? W) Onion X) Potato Y) Strawberry Z) Asparagus | W) Onion | Plant Biology › Plant Structure and Function | An onion bulb is a short underground stem wrapped in thick leaves. A potato is a tuber, which is a different kind of stem. |
+| S12-R15-B03 | Bonus | Identify all of the following three structures that are considered plant organs: 1) Tracheids [TRAY-kee-ids] ; 2) Roots; 3) Leaves. | 2 and 3 | Plant Biology › Plant Structure and Function | Tracheids are cells in the xylem that carry water, so they are not organs. |
+| S14-R06-B10 | Bonus | The layers of an onion that are used for storing food are adapted versions of what plant organ? | Leaf | Plant Biology › Plant Structure and Function | An onion bulb is a short stem wrapped in thick leaves that store food. |
+
+## 269. How animals communicate
+
+- **Focus:** Animals send signals with sound, sight, touch and chemicals called pheromones. Social insects such as ants and honeybees live in colonies with a queen and workers, and they use these signals to work together.
+- **Lesson:** [Ant Colony](https://askabiologist.asu.edu/explore/secrets-superorganism), Ask A Biologist, Arizona State University. Level: middle school. Type: web page.
+- **Where to look:** The parts headed Working Together, and Communication Skills.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R09-TU06 | Toss-up | Which of the following animals has been observed to communicate via a dance language, including maneuvers such as the waggle dance? W) Chimpanzee X) Peacock Y) Honeybee Z) Hyena | Y) Honeybee | Animal Biology › Animal Behavior and Development | Honeybees do a waggle dance in the hive to show the others where to find food. |
+| S14-R10-TU18 | Toss-up | Eusociality [yoo-soh-shee-AL-ih-dee] and intraspecies communication are most apparent in which of the following groups of insects? W) Flies X) Grasshoppers Y) Ants Z) Beetles | Y) Ants | Animal Biology › Animal Behavior and Development | Direct |
+| S13-R03-B02 | Bonus | What group of airborne chemicals do insects use to communicate with each other? | Pheromones | Animal Biology › Animal Behavior and Development | Direct |
+| S11-R06-B15 | Bonus | Chemoreceptors [KEE-mo-receptors] would likely be involved in sensing which of the following? W) Pheromones [FAIR-oh-moans] X) Touch Y) Pain Z) Light | W) Pheromones | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | A chemoreceptor is a sensor for chemicals, and pheromones are chemicals. |
+
+## 270. Imprinting and altruism
+
+- **Focus:** Imprinting is fast learning at a special time early in life, such as a duckling learning to follow the first thing it sees. Altruism is behavior that helps another animal at a cost to the one doing it.
+- **Lesson:** [45.7 Behavioral Biology: Proximate and Ultimate Causes of Behavior](https://openstax.org/books/biology-2e/pages/45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The parts headed Altruistic Behaviors, and Imprinting.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S15-R07-B06 | Bonus | Some birds will form a social bond with the first object they see after birth. What is the term for this type of learning? | Imprinting | Animal Biology › Animal Behavior and Development | Direct |
+| S16-R04-B02 | Bonus | Newborn salmon learn the chemical composition of the water in which they hatch so they can return to the same stream when it is time for them to spawn. This is an example of what type of learning? | Imprinting | Animal Biology › Animal Behavior and Development | Young salmon learn the smell of their home stream at a special time early in life, which is imprinting. |
+| S15-R07-B11 | Bonus | What is the evolutionary term for the type of behavior that imposes a cost on the organism that is performing it but benefits another individual? | Altruism (accept: altruistic) | Animal Biology › Animal Behavior and Development | Direct |
+
+## 271. Germ layers
+
+- **Focus:** An early embryo has three layers. The outer ectoderm forms skin and nerves, the middle mesoderm forms muscle, bone and the circulatory system, and the inner endoderm forms the lining of the gut and lungs.
+- **Lesson:** [18.2 Development and Organogenesis](https://openstax.org/books/concepts-biology/pages/18-2-development-and-organogenesis), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Early Embryonic Development, at the picture of the three layers.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R17-TU16 | Toss-up | What is the name for the outermost germ layer? | Ectoderm | Animal Biology › Animal Behavior and Development | Direct |
+| S13-R14-B04 | Bonus | In humans, what germ layer gives rise to the muscles and the circulatory system? | Mesoderm | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
+| S16-R07-B06 | Bonus | From what primary germ layer does the lens of the mammalian eye develop? | Ectoderm | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | The lens of the eye forms from the ectoderm, the same outer layer that makes the skin. |
+
+## 272. The amniotic egg
+
+- **Focus:** An amniotic egg has a yolk that feeds the embryo and membranes that protect it, so it does not need to be laid in water, and one of them, the allantois, stores waste. Reptiles, birds and mammals are amniotes, although in most mammals the embryo grows inside the mother.
+- **Lesson:** [29.4 Reptiles](https://openstax.org/books/biology-2e/pages/29-4-reptiles), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The part headed Characteristics of Amniotes.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R10-TU09 | Toss-up | What group of organisms gives birth or lays watertight eggs and includes chickens, lizards, and humans? | Amniotes | Animal Biology › Vertebrates | Direct |
+| S13-R14-TU04 | Toss-up | The reptile egg can develop on land and does not need the constant presence of water. What is the term for this type of egg? | Amniotic egg | Animal Biology › Vertebrates | Direct |
+| S13-R06-TU09 | Toss-up | What part of an egg functions to store nutrients for the developing embryo? | Yolk (accept: vitellus) | Animal Biology › Animal Behavior and Development | Direct |
+| S13-R13-B12 | Bonus | In the amniotic egg, what membrane stores waste produced by the embryo? | Allantois | Animal Biology › Vertebrates | Direct |
+
+## 273. Body symmetry
+
+- **Focus:** Radial symmetry means body parts arranged around a center, as in jellyfish, corals, sea anemones, and adult sea stars and sea urchins. Most animals have bilateral symmetry, with matching left and right sides.
+- **Lesson:** [27.2 Features Used to Classify Animals](https://openstax.org/books/biology-2e/pages/27-2-features-used-to-classify-animals), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The part headed Animal Characterization Based on Body Symmetry.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R08-TU22 | Toss-up | Which of the following does not demonstrate external radial symmetry? W) Sea anemones [ah-NEM-oh-neez] X) Jellyfish Y) Coral Z) Eels | Z) Eels | Animal Biology › Invertebrates | Direct |
+| S12-R14-TU18 | Toss-up | Which of the following organisms exhibits radial symmetry? W) Human X) Nautilus Y) Sea star Z) Fluke | Y) Sea star | Animal Biology › Invertebrates | Direct |
+| S13-R02-TU14 | Toss-up | What is the adjective for the type of external symmetry that a dragonfly demonstrates? | Bilateral | Animal Biology › Invertebrates | Direct |
+| S14-R12-TU18 | Toss-up | What is the term for the type of symmetry that characterizes the body plan of Cnidarians [nye-DARE-ee-ens]? | Radial | Animal Biology › Invertebrates | Direct |
+| S14-R01-TU22 | Toss-up | Which of the following pairs is NOT a correct matching of an organism with its external symmetry classification? W) Heliozoan [heel-ee-oh-ZOH-en] and spherical X) Crocodile and bilateral Y) Starfish and radial Z) Lobster and biradial | Z) Lobster and biradial | Animal Biology › Vertebrates | A lobster has matching left and right sides. |
+| S11-R01-B21 | Bonus | Which of the following organisms has radial symmetry? W) Sea urchin X) Sea horse Y) Sea otter Z) Sea turtle | W) Sea urchin | Animal Biology › Invertebrates | Direct |
+
+## 274. Arthropods
+
+- **Focus:** Arthropods, such as insects, spiders and shrimp, have jointed legs, a body in segments and an exoskeleton of chitin that they shed to grow (molting). Insects breathe through openings called spiracles and carry their wings on the thorax, the middle part of the body.
+- **Lesson:** [15.3 Flatworms, Nematodes, and Arthropods](https://openstax.org/books/concepts-biology/pages/15-3-flatworms-nematodes-and-arthropods), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Arthropoda and Physiological Processes of Arthropods.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R14-TU19 | Toss-up | What type of skeletons do beetles have? | Exoskeleton | Animal Biology › Invertebrates | Direct |
+| S13-R06-TU06 | Toss-up | Butterflies, spiders, and shrimp are all part of what phylum [FYE- lum] that is thought to contain the largest number of animal species? | Arthropoda (do not accept: arthropods) | Animal Biology › Invertebrates | Direct |
+| S15-R01-TU04 | Toss-up | From time to time, arthropods must shed their exoskeletons to continue growing. What is the term for this process? | Molting (accept: ecdysis) | Animal Biology › Invertebrates | Direct |
+| S13-R01-TU04 | Toss-up | Scientists at Argonne National Lab have been studying the drinking mechanisms in mosquitoes. They watched liquid flow through the proboscis [pro-BOSS-is] using synchrotron X-rays to penetrate the exoskeleton, which is made of what material? W) Chitin [KYE-tin] X) Keratin Y) Cellulose Z) Maltose | W) Chitin | Animal Biology › Invertebrates | Direct |
+| S15-R05-TU13 | Toss-up | The tracheal system in insects includes many small external openings on the sides of their bodies. What function does this system serve? W) Respiration X) Reproduction Y) Digestion Z) Locomotion | W) Respiration | Animal Biology › Invertebrates | Direct |
+| S13-R16-TU14 | Toss-up | When compared to animals, plants rank second in total numbers of species. Which of the following groups of animals is itself more diverse than plants? W) Vertebrates X) Mammals Y) Bacteria Z) Insects | Z) Insects | Animal Biology › Invertebrates | Insects have more known species than all the plants together. |
+| S13-R10-B09 | Bonus | Identify all of the following three animals that typically have an exoskeleton: 1) Lobster; 2) Tuna; 3) Ant. | 1, 3 | Animal Biology › Invertebrates | Direct |
+| S16-R03-B05 | Bonus | What is the term for the middle portion of the arthropod body to which the wings are usually attached? | Thorax | Animal Biology › Invertebrates | Direct |
+| S13-R11-B03 | Bonus | In grasshoppers, air enters and leaves their bodies through small openings on the side of their bodies called what? | Spiracles | Animal Biology › Invertebrates | Direct |
+
+## 275. Sponges and cnidarians
+
+- **Focus:** Sponges (phylum Porifera) have no true tissues. Cnidarians, such as jellyfish and corals, catch food with stinging cells called cnidocytes, and they live as attached polyps, as swimming medusas, or as both in turn.
+- **Lesson:** [15.2 Sponges and Cnidarians](https://openstax.org/books/concepts-biology/pages/15-2-sponges-and-cnidarians), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Sponges and Cnidarians.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R05-TU13 | Toss-up | Choanocytes [koh-ANNOH-sites] are a type of specialized cell associated with what animals that have no true tissues? | Sponges (accept: poriferans) | Animal Biology › Invertebrates | Direct |
+| S11-R14-B19 | Bonus | Under what phylum [FYE-lum] are jellyfish classified? | Cnidaria | Animal Biology › Invertebrates | Direct |
+| S12-R02-B14 | Bonus | Jellyfish possess specialized harpoon-like cells on their tentacles that enable them to sting. What are these cells called? | Cnidocytes (accept: nematocytes) | Animal Biology › Invertebrates | Direct |
+| S13-R11-B13 | Bonus | In the Cnidarian [nye-DARE-ee-un] life cycle, what is the term for the stage in which the organism remains attached to a surface and does not swim around? | Polyp | Animal Biology › Invertebrates | Direct |
+| S14-R13-B20 | Bonus | Corals produce a hard exoskeleton that eventually forms coral reefs. What is the chemical formula of the typical constituent of this material? | CaCO₃ | Animal Biology › Invertebrates | Coral skeletons are made of calcium carbonate, CaCO₃, the same compound as limestone. |
+| S11-R17-B16 | Bonus | What phylum [FYE-lum] contains sponges? | Porifera | Animal Biology › Invertebrates | Direct |
+
+## 276. Mollusks
+
+- **Focus:** Clams, snails, slugs, squid and octopuses are mollusks, which have soft bodies and often a shell. Many scrape up food with a tongue-like radula, but clams do not have one.
+- **Lesson:** [15.4 Mollusks and Annelids](https://openstax.org/books/concepts-biology/pages/15-4-mollusks-and-annelids), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Phylum Mollusca and Mollusk Diversity.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R06-B22 | Bonus | Identify all of the following four animals that are contained within the phylum [FYE- lum] Mollusca: 1) Clam; 2) Jellyfish; 3) Octopus; 4) Snail. | 1, 3, 4 | Animal Biology › Invertebrates | Direct |
+| S13-R12-B15 | Bonus | Mollusks possess a flexible, tongue-shaped feeding structure called what? W) Radula [RAD-yoo-lah] X) Mantle Y) Siphon Z) Viscera [VIH-sur-ah] | W) Radula | Animal Biology › Invertebrates | Direct |
+| S14-R15-B03 | Bonus | Which of the following animals is most closely related in phylogeny [fye-LAW-jen-ee] to a slug? W) Octopus X) Jellyfish Y) Earthworm Z) Beetle | W) Octopus | Animal Biology › Invertebrates | Direct |
+
+## 277. Segmented worms
+
+- **Focus:** Annelids, such as earthworms and leeches, are worms with bodies made of many repeated segments. Earthworms crawl by squeezing their muscles in waves (peristalsis), and they grind up food in a gizzard.
+- **Lesson:** [15.4 Mollusks and Annelids](https://openstax.org/books/concepts-biology/pages/15-4-mollusks-and-annelids), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Annelida, Physiological Processes of Annelida and Annelid Diversity.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R01-TU18 | Toss-up | Hirudinea [HEER-oo-din-ee-ah] is a class that contains which of the following organisms? W) Tapeworms X) Hagfish Y) Centipedes Z) Leeches | Z) Leeches | Animal Biology › Invertebrates | Hirudinea is the class name for leeches, which are annelids. |
+| S13-R13-TU21 | Toss-up | In the earthworm digestive system, what is the term for the pouch in which mechanical digestion of food occurs? | Gizzard | Animal Biology › Invertebrates | A gizzard is a strong pouch that grinds food. Earthworms and birds both have one. |
+| S12-R09-B08 | Bonus | A new organism is discovered. Dissection of the creature reveals a digestive tract, segmented body, no vertebrae , and only bilateral symmetry. What phylum [FYE-lum] should it be categorized under? W) Cnidaria [nye-DARE-ee-ah] X) Platyhelminthes [plat-ih-hell-MIN-thees] Y) Nematoda [NEE-mah-TOH-dah] Z) Annelida [anna-LEE-dah] | Z) Annelida | Animal Biology › Invertebrates | Direct |
+| S14-R08-B01 | Bonus | Which of the following animals typically moves around through propagating rhythmic contractions known as peristalsis [peh-rih-STALL-sis]? W) Shark X) Squid Y) Earthworm Z) Armadillo | Y) Earthworm | Animal Biology › Invertebrates | Peristalsis is a wave of squeezing muscles. An earthworm moves this way, segment by segment. |
+
+## 278. Chordates
+
+- **Focus:** Chordates have a notochord, a flexible rod along the back, at some stage of life. Fish, amphibians, reptiles, birds and mammals are chordates with a backbone (vertebrates), and tunicates and lancelets are chordates without one.
+- **Lesson:** [15.5 Echinoderms and Chordates](https://openstax.org/books/concepts-biology/pages/15-5-echinoderms-and-chordates), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Chordates, and Invertebrate Chordates.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R02-TU21 | Toss-up | In what phylum [FYE-lum] are ostriches classified? | Chordata | Classification and Diversity of Life › Taxonomy and Classification | Direct |
+| S12-R14-TU11 | Toss-up | The Komodo dragon is a part of what phylum [FYE-lum]? | Chordata | Classification and Diversity of Life › Taxonomy and Classification | Direct |
+| S13-R02-TU08 | Toss-up | Humans are part of what phylum [FYE- lum]? | Chordata (do not accept: chordates) | Classification and Diversity of Life › Taxonomy and Classification | Direct |
+| S16-R06-TU10 | Toss-up | What phylum are humans part of? | Chordata (accept: chordates) | Classification and Diversity of Life › Taxonomy and Classification | Direct |
+| S13-R07-TU02 | Toss-up | What is the general term for animals that lack a backbone? | Invertebrates | Animal Biology › Invertebrates | Animals without a backbone are called invertebrates. Most animals are invertebrates, and even a few chordates are. |
+
+## 279. Mammals
+
+- **Focus:** Mammals feed their young milk from mammary glands. Monotremes such as the platypus lay eggs, marsupials such as kangaroos give birth very early and often carry the young in a pouch, and in eutherians a complex placenta feeds the young until they are born.
+- **Lesson:** [15.6 Vertebrates](https://openstax.org/books/concepts-biology/pages/15-6-vertebrates), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Mammals.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R01-TU13 | Toss-up | What group of mammals lays eggs? | Monotremes | Animal Biology › Vertebrates | Direct |
+| S13-R02-TU02 | Toss-up | Mammals are named after glands that produce what substance? | Milk | Animal Biology › Vertebrates | Direct |
+| S15-R04-TU06 | Toss-up | Mammals are named for their mammary glands, which produce what substance? | Milk | Animal Biology › Vertebrates | Direct |
+| S15-R02-TU13 | Toss-up | What clade of mammals is characterized by the carrying of youth in an external pouch following live birth? | Marsupials (accept: Marsupialia) | Animal Biology › Vertebrates | Direct |
+| S12-R10-B09 | Bonus | A new vertebrate organism is discovered. It reproduces by laying an amniotic [am-nee-AWT-ik] egg. It also produces milk. Which of the following terms best classifies this animal? W) Aves [AY-veez] X) Monotrema [mono-TREH-mah] Y) Marsupialia [mar-soop-ee-AY-lee-ah] Z) Eutheria [yoo-THEER-ee-ah] | X) Monotrema | Animal Biology › Vertebrates | Direct |
+| S14-R08-B20 | Bonus | Identify all of the following three orders of mammals that form a placenta during embryonic development: 1) Monotremata [mono-TREH-mah-tah]; 2) Marsupialia [mar-soop-ee-AY-lee-ah]; 3) Eutheria [yoo-THEER-ee-ah]. | 2, 3 | Animal Biology › Vertebrates | Eutherians depend on the placenta most, but marsupials also form a simple one for a short time. |
+| S13-R13-B09 | Bonus | Identify all of the following three animals that possess a placenta: 1) Kangaroo; 2) Echidna [eh-KID-nah]; 3) Parrot. | 1 | Animal Biology › Vertebrates | A kangaroo is a marsupial, which forms a simple placenta, and an echidna lays eggs. |
+| S13-R02-B14 | Bonus | Mammals, like dogs and humans, fall into a group that possess a unique organ formed from tissues from both the mother and the embryo during pregnancy. What is the term for this organ? | Placenta | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
+
+## 280. Sharks, rays and bony fish
+
+- **Focus:** Sharks and rays (chondrichthyans) are jawed fish with skeletons of cartilage. Bony fish have skeletons of bone, and most have a gas-filled swim bladder that helps them float.
+- **Lesson:** [15.6 Vertebrates](https://openstax.org/books/concepts-biology/pages/15-6-vertebrates), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Jawless Fishes, Jawed Fishes, and Bony Fishes.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R15-TU12 | Toss-up | Sharks and rays are considered Chondrichthyans [kon-DRIK-thee-ans] due their bones being primarily composed of what substance? | Cartilage | Animal Biology › Vertebrates | Direct |
+| S13-R15-B12 | Bonus | What type of tissue is the main component of the skeletons of sharks and rays? | Cartilage | Animal Biology › Vertebrates | Direct |
+| S16-R07-B18 | Bonus | Identify all of the following three organisms that are chondrichthyans [kon-DRIK-thee-ans]: 1) Sharks; 2) Rays; 3) Hagfish. | 1, 2 | Animal Biology › Vertebrates | Hagfish also have cartilage, but they have no jaws and belong to another group. |
+| S16-R07-B12 | Bonus | Instead of lungs, many bony fish possess what homologous [ha-MAWL-uh-gus] gas-filled organ that allows for adjustment of buoyancy? | Swim bladder (accept: gas bladder, air bladder, fish maw) | Animal Biology › Vertebrates | Direct |
+
+## 281. Amphibians
+
+- **Focus:** Amphibians, such as frogs and salamanders, live both in water and on land. Many change from a swimming larva into a different adult form (metamorphosis), and they take in oxygen through their moist skin.
+- **Lesson:** [15.6 Vertebrates](https://openstax.org/books/concepts-biology/pages/15-6-vertebrates), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Amphibians.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R05-TU21 | Toss-up | Some animals, such as frogs and butterflies, undergo a process in which their larval form makes a large transformation in body shape as they become adults. What is the term for this process? | Metamorphosis | Animal Biology › Animal Behavior and Development | Butterflies do this too, when a caterpillar becomes an adult. |
+| S12-R12-TU11 | Toss-up | Having a single ventricle limits oxygen delivery for a three- chambered heart. Which of the following animals has a three-chambered heart? W) Mouse X) Eagle Y) Chimpanzee Z) Frog | Z) Frog | Animal Biology › Vertebrates | A frog's heart has two atria but only one ventricle, while birds and mammals have four chambers. |
+| S13-R09-B18 | Bonus | Which of the following groups of animals is able to respire significant amounts of oxygen from their skins? W) Fishes X) Amphibians Y) Reptiles Z) Birds | X) Amphibians | Animal Biology › Vertebrates | Direct |
+
+## 282. Taxonomic ranks and scientific names
+
+- **Focus:** From broadest to narrowest the ranks are domain, kingdom, phylum, class, order, family, genus and species. A scientific name is the genus with a capital letter and then the species with a small letter, in italics, as in Homo sapiens.
+- **Lesson:** [12.1 Organizing Life on Earth](https://openstax.org/books/concepts-biology/pages/12-1-organizing-life-on-earth), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed The Levels of Classification.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R01-TU21 | Toss-up | Which of the following taxonomic categories is the highest rank, including all of the other choices? W) Order X) Class Y) Species Z) Phylum [FYE- lum] | Z) Phylum | Classification and Diversity of Life › Taxonomy and Classification | Direct |
+| S13-R08-TU10 | Toss-up | Order the following four taxonomic ranks from the most general to the most specific: 1) Phylum [FYE- lum]; 2) Genus; 3) Class; 4) Family. | 1, 3, 4, 2 | Classification and Diversity of Life › Taxonomy and Classification | Direct |
+| S12-R03-TU02 | Toss-up | In the tri-nomen Canis lupis familiaris, Canis refers to what taxonomic rank? W) Family X) Genus Y) Species Z) Subspecies | X) Genus | Classification and Diversity of Life › Taxonomy and Classification | Direct |
+| S14-R03-TU17 | Toss-up | The binomial name for an organism refers to what two levels of taxonomy? | Genus and species (accept in any order) | Classification and Diversity of Life › Taxonomy and Classification | Direct |
+| S16-R02-TU09 | Toss-up | What taxonomic rank is shared by a group of species that are closely related, and is part of an organism's binomial name? | Genus (accept: genera) | Classification and Diversity of Life › Taxonomy and Classification | Direct |
+
+## 283. The three domains of life
+
+- **Focus:** Bacteria and Archaea are the two domains of cells without a nucleus. Eukarya holds everything whose cells have a nucleus, including animals, plants, fungi and protists.
+- **Lesson:** [12.1 Organizing Life on Earth](https://openstax.org/books/concepts-biology/pages/12-1-organizing-life-on-earth), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed The Levels of Classification and the tree diagram.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R08-TU05 | Toss-up | What domain of life is the kingdom Animalia classified under? | Eukarya | Classification and Diversity of Life › Taxonomy and Classification | Direct |
+| S13-R01-TU20 | Toss-up | Scientists at Los Alamos National Lab are studying a group of pumps associated with Gram-negative and Gram-positive organisms. These organisms are part of what domain? | Eubacteria (accept: Bacteria) | Classification and Diversity of Life › Taxonomy and Classification | The Gram stain sorts bacteria into two groups, so both kinds belong to the domain Bacteria. |
+| S13-R11-TU04 | Toss-up | Biologists at Oak Ridge National Lab were the first to identify and culture a novel oral pathogen Desulfobulbus oralis[dee-sulfoh-bulb-us or-AL-is]. In what domain of life is this Gram-negative organism found? | Bacteria (accept: eubacteria) | Classification and Diversity of Life › Taxonomy and Classification | Direct |
+| S13-R12-TU12 | Toss-up | Scientists at Pacific Northwest National Lab are studying blue-green algae, which are actually part of what domain? | Bacteria (accept: eubacteria) | Classification and Diversity of Life › Taxonomy and Classification | Blue-green algae are really cyanobacteria. They have no nucleus, so they are not true algae. |
+| S14-R03-TU10 | Toss-up | Department of Energy researchers are studying microalgae as a source of biofuels. Of what domain of life are microalgae part? | Eukaryota (accept: eukaryotes, Eukarya) | Classification and Diversity of Life › Taxonomy and Classification | Microalgae are single-celled algae, and algae have a nucleus. |
+| S16-R09-TU15 | Toss-up | Scientists at Lawrence Berkeley National Lab are studying amoebas. Of what domain are amoebas a part? | Eukaryota (accept: eukaryotes, Eukarya) | Classification and Diversity of Life › Taxonomy and Classification | An amoeba is a protist, and its cell has a nucleus. |
+
+## 284. Species and reproductive isolation
+
+- **Focus:** For living things that reproduce sexually, a species is usually defined as a group whose members can breed together and have fertile young. Differences in place, habitat, season or behavior can keep groups apart until they become separate species.
+- **Lesson:** [18.2 Formation of New Species](https://openstax.org/books/biology-2e/pages/18-2-formation-of-new-species), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The parts headed Species and the Ability to Reproduce, Allopatric Speciation, Adaptive Radiation, and Reproductive Isolation.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R14-TU11 | Toss-up | What is the most specific taxonomic rank for which individuals belonging to different categories of that rank cannot interbreed to produce fertile offspring? | Species | Classification and Diversity of Life › Taxonomy and Classification | Direct |
+| S13-R08-TU22 | Toss-up | Speciation [spee-see-AY-shun] can result in organisms that are unable to interbreed and produce viable offspring. What type of barrier is this? | Reproductive isolation | Evolution › Evidence and Patterns of Evolution | Direct |
+| S13-R13-TU12 | Toss-up | Two species of songbirds can theoretically interbreed to form viable offspring, but they have different mating songs. What type of isolation is this? | Behavioral isolation | Evolution › Evidence and Patterns of Evolution | Direct |
+| S12-R15-TU12 | Toss-up | Over hundreds of years, a population of black worms slowly stratifies into a group of ground-dwelling worms and a group of tree-dwelling worms. What type of isolation is observed here? W) Behavioral isolation X) Temporal isolation Y) Habitat isolation Z) Gametic [gah MEE-tic] isolation | Y) Habitat isolation | Evolution › Evidence and Patterns of Evolution | Direct |
+| S14-R13-B02 | Bonus | Which of the following best explains why there are no major populations of horse-donkey hybrids in the wild? W) The geographic distributions of horses and donkeys do not overlap X) Horses and donkeys have different mating rituals Y) The hybrids are sterile Z) Horse and donkey gametes [GAM-eets] cannot fuse | Y) The hybrids are sterile | Evolution › Evidence and Patterns of Evolution | Direct |
+| S16-R01-B07 | Bonus | Botanists successfully created viable offspring between two different bamboos that live in the same forest, but noticed that these two species flower during different seasons. Which of the following types of isolation is occurring? W) Behavioral X) Mechanical Y) Geographic Z) Temporal | Z) Temporal | Evolution › Evidence and Patterns of Evolution | Direct |
+| S14-R10-B21 | Bonus | Which of the following scenarios is the LEAST likely to result in allopatric [al-oh-PAT-trik] speciation? W) Two species of wolves living on either side of a now-underwater isthmus X) Two bird species living on nearby islands formed by rising sea levels Y) Two species of ground squirrels separated by a large canyon formed by an earthquake Z) Two species of fish moving back and forth across a tropical reef system | Z) Two species of fish moving back and forth across a tropical reef system | Evolution › Evidence and Patterns of Evolution | In allopatric speciation, something such as water or a canyon separates the groups. Fish that swim back and forth are not separated. |
+| S13-R07-B14 | Bonus | The Cambrian explosion was an example of what process, in which rapid speciation results in the occupation of several previously-empty niches? | Adaptive radiation | Evolution › Evidence and Patterns of Evolution | In an adaptive radiation, one group quickly splits into many species that each fill a different open role (niche). |
+
+## 285. Autotrophs and heterotrophs
+
+- **Focus:** Autotrophs make their own food, using light (photosynthesis) or energy from chemicals (chemosynthesis). Heterotrophs get their food from other living things, by eating it or, like fungi, by absorbing it.
+- **Lesson:** [20.1 Energy Flow through Ecosystems](https://openstax.org/books/concepts-biology/pages/20-1-energy-flow-through-ecosystems), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed How Organisms Acquire Energy in a Food Web.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R01-TU04 | Toss-up | A diver finds an underwater cave filled with bacteria that seem to feed on volcanic sulfur vents. What type of organisms are these? W) Heterotroph [HEH-turoh-trohf] X) Hemotroph [HEMO-trohf] Y) Chemotroph [KEEMOH-trohf] Z) Phototroph [PHOTO-trohf] | Y) Chemotroph | Classification and Diversity of Life › Microorganisms and Viruses | A chemotroph gets its energy from chemicals, here from sulfur compounds, instead of from light. |
+| S13-R14-B18 | Bonus | Identify all of the following three statements that are true of eukaryotes: 1) Fungi are heterotrophs [HEH-turoh-trohfs]; 2) Protists can be either heterotrophs or autotrophs; 3) Plants are autotrophs. | All of them | Classification and Diversity of Life › Taxonomy and Classification | Fungi absorb food, plants use light, and protists include both kinds, such as algae and amoebas. |
+| S11-R08-B03 | Bonus | What is the term for the production of usable energy directly from inorganic molecules? | Chemosynthesis | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | The word joins "chemo", meaning chemicals, with "synthesis", meaning making. |
+
+## 286. Nitrogen fixation
+
+- **Focus:** Most of the air is nitrogen gas, but plants cannot use it in that form. Bacteria in the root nodules of legumes such as soybeans turn it into ammonia that plants can use, which is called nitrogen fixation.
+- **Lesson:** [31.3 Nutritional Adaptations of Plants](https://openstax.org/books/biology-2e/pages/31-3-nutritional-adaptations-of-plants), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The part headed Nitrogen Fixation: Root and Bacteria Interactions.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R11-TU15 | Toss-up | Some plants have bacteria within their root nodules that perform nitrogen fixation. What conversion does nitrogen fixation involve? W) Nitrite to nitrate X) Nitric acid to ammonium nitrate Y) Dinitrogen to ammonia Z) Nitrate to dinitrogen | Y) Dinitrogen to ammonia | Ecology › Ecosystems, Biomes and Cycles | Direct |
+| S14-R12-TU08 | Toss-up | Rhizobium [rye-ZOH-bee-um] bacteria, which are often found in legume roots, are responsible for helping their host plant obtain what essential element? | Nitrogen | Ecology › Ecosystems, Biomes and Cycles | Direct |
+| S14-R17-TU04 | Toss-up | Scientists are using the DOE’s Environmental Molecular Sciences Laboratory to study soybean root nodules, which are one of the few locations where what gas can be reacted to form ammonia? | Nitrogen (accept: dinitrogen, N₂) | Ecology › Ecosystems, Biomes and Cycles | Direct |
+| S15-R06-TU02 | Toss-up | Root nodules are commonly found in legumes. Which of the following types of plants is an example of a legume? W) Pineapple X) Tomato Y) Maple Z) Soybean | Z) Soybean | Plant Biology › Plant Reproduction and Classification | Direct |
+| S12-R14-TU13 | Toss-up | Researchers at SLAC [slack] are developing solar-based methods of fertilizer production via the SUNCAT project. This project's goal is to create a sustainable source of fertilizer to deliver what specific element to plants? | Nitrogen | Ecology › Ecosystems, Biomes and Cycles | Factories can also turn nitrogen from the air into ammonia for fertilizer. Plants need the nitrogen to build proteins and DNA. |
+| S11-R12-B20 | Bonus | Which of the following fix nitrogen in soil? W) Evergreens X) Legumes Y) Succulents Z) Grasses | X) Legumes | Ecology › Ecosystems, Biomes and Cycles | Direct |
+
+## 287. Biomes on land
+
+- **Focus:** A biome is a large area with its own climate and typical plants. Rainfall and temperature decide which biome is found on a piece of land.
+
+| Biome | Climate | Plants |
+|---|---|---|
+| Desert | Less than 25 centimeters of rain a year | Few, and good at saving water |
+| Taiga (boreal forest) | Long cold winters | Conifers, in the largest land biome |
+| Arctic tundra | Very cold, with frozen ground | Low plants and no tall trees |
+| Tropical rainforest | Warm and wet all year | Most kinds of plants |
+| Temperate forest | Four seasons | Trees that drop their leaves |
+
+- **Lesson:** [20.3 Terrestrial Biomes](https://openstax.org/books/concepts-biology/pages/20-3-terrestrial-biomes), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Tropical Forest, Deserts, Boreal Forests, and Arctic Tundra.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R03-TU07 | Toss-up | DOE researchers are studying how global temperature increases affect the upper altitude limit of Engelmann spruce. What is the term for the upper altitude limit at which trees can grow? | Tree line | Ecology › Ecosystems, Biomes and Cycles | Above the tree line it is too cold for trees to grow. |
+| S12-R03-B17 | Bonus | What is the largest terrestrial biome, characterized by large populations of coniferous [koh-NIH-fur-us] trees? W) Chaparral [shap-ah-RAL] X) Tundra Y) Taiga [TYE-gah] Z) Tropical rainforest | Y) Taiga | Ecology › Ecosystems, Biomes and Cycles | Direct |
+| S14-R01-B01 | Bonus | What type of biome is characterized by sparse vegetation and less than 25 centimeters of rainfall a year? | Desert | Ecology › Ecosystems, Biomes and Cycles | Direct |
+| S14-R11-B19 | Bonus | Which of the following biomes would be characterized by a large proportion of coniferous trees, populations of hibernating mammals, moraine lakes, and bogs? W) Tundra X) Deciduous forest Y) Grassland Z) Taiga [TYE-gah] | Z) Taiga | Ecology › Ecosystems, Biomes and Cycles | Direct |
+| S12-R11-B13 | Bonus | Which of the following is least likely to be found in a hot desert climate? W) A plant with broad flat leaves X) A plant with few leaves Y) A plant with thick fleshy leaves Z) A plant with thin needle-like leaves | W) A plant with broad flat leaves | Plant Biology › Plant Structure and Function | Broad flat leaves lose a lot of water, so desert plants usually have few, thick or needle-like leaves. |
+
+## 288. Trophic levels
+
+- **Focus:** Producers make food, primary consumers (herbivores) eat producers, and secondary consumers eat primary consumers, with less energy left at each step. Detritivores eat dead matter and waste from every level, and decomposers such as fungi break down the rest.
+- **Lesson:** [20.1 Energy Flow through Ecosystems](https://openstax.org/books/concepts-biology/pages/20-1-energy-flow-through-ecosystems), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Food Chains and Food Webs.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R07-TU12 | Toss-up | Which of the following organisms is most likely to be a primary consumer in a lake ecosystem? W) Zooplankton [ZOH-oh-plank-ton] X) Cyanobacteria Y) Predatory fish Z) Detritus [deh-TRY-tus]-eating crayfish | W) Zooplankton | Ecology › Energy Flow and Food Webs | Zooplankton are tiny animals that mostly eat algae. |
+| S13-R03-B08 | Bonus | Microscopic zooplankton [ZOH-oh-plank-ton] can best be classified as which of the following trophic levels? W) Decomposers X) First-level carnivores Y) Herbivores Z) Tertiary [TUR-shee-ary] carnivores | Y) Herbivores | Ecology › Energy Flow and Food Webs | Zooplankton are tiny animals that mostly eat algae. |
+| S13-R08-B17 | Bonus | Identify all of the following four organisms that are usually classified as secondary consumers: 1) Mushrooms; 2) Grasshoppers; 3) Deer; 4) Spiders. | 4 | Ecology › Energy Flow and Food Webs | Spiders eat insects that eat plants. Grasshoppers and deer are primary consumers, and mushrooms are decomposers. |
+| S14-R05-B16 | Bonus | Identify all of the following three trophic levels that directly contribute energy flow to detritivores [deh-TRY-tih-vores]: 1) Primary producers; 2) Primary consumers; 3) Secondary consumers. | All | Ecology › Energy Flow and Food Webs | Living things at every level die or leave waste, and detritivores feed on all of it. |
+
+## 289. Symbiosis
+
+- **Focus:** Symbiosis is a close relationship between two species. In mutualism both benefit, in commensalism one benefits and the other is not affected, and in parasitism one benefits and the other is harmed.
+- **Lesson:** [19.4 Community Ecology](https://openstax.org/books/concepts-biology/pages/19-4-community-ecology), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Symbiosis.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R13-TU06 | Toss-up | When conducting experiments on a vine growing upon a tree, a botanist discovers that the vine’s health solely depends on the tree but the tree’s nutrients are diminished by the vine’s existence. What type of relationship is this? | Parasitism | Ecology › Populations, Communities and Interactions | Direct |
+| S14-R13-TU08 | Toss-up | When bees pollinate a flower for nectar, both of the species benefit from this interaction. What is the specific term for this type of symbiosis? | Mutualism | Ecology › Populations, Communities and Interactions | Direct |
+| S16-R04-TU11 | Toss-up | Scientists supported by the Department of Energy are studying mycorrhizae. These structures are an example of what type of symbiosis in which both organisms benefit? | Mutualism | Ecology › Populations, Communities and Interactions | In mycorrhizae the fungus brings the plant water and minerals, and the plant gives the fungus sugar. |
+| S15-R10-B13 | Bonus | Which of the following interactions is the best example of commensalism? W) A cleaner fish eats parasites from a larger fish X) An oak tree blocks the sunlight of a nearby sapling Y) A wasp lays its eggs inside of a caterpillar Z) A dung beetle eats the feces of a buffalo | Z) A dung beetle eats the feces of a buffalo | Ecology › Populations, Communities and Interactions | The beetle gets food and the buffalo is not affected. With the cleaner fish both benefit, and in the other two choices one is harmed. |
+| S13-R17-B08 | Bonus | Which of the following pairs of organisms best demonstrates the concept of mutualism? W) Hoverflies and wasps X) Mycorrhiza and plants Y) Hermit crabs and snails Z) Cows and grass | X) Mycorrhiza and plants | Ecology › Populations, Communities and Interactions | In mycorrhizae the fungus brings the plant water and minerals, and the plant gives the fungus sugar. |
+
+## 290. Mycorrhizae and lichens
+
+- **Focus:** Mycorrhizae are fungi joined with plant roots: the fungus brings water and minerals, and the plant gives sugar. A lichen is a fungus living with algae or with photosynthetic bacteria (cyanobacteria).
+- **Lesson:** [13.4 Fungi](https://openstax.org/books/concepts-biology/pages/13-4-fungi), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Importance to Ecosystems.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R06-TU16 | Toss-up | What is the term for a mutualistic association between a fungus and a photosynthetic bacteria? | Lichen | Ecology › Populations, Communities and Interactions | Direct |
+| S13-R09-TU14 | Toss-up | Colonization of plant roots by a fungus can allow increased capture of nutrients from the soil. What is the name for this symbiotic structure? | Mycorrhiza (mycorrhizae) | Ecology › Populations, Communities and Interactions | Direct |
+| S15-R04-TU05 | Toss-up | Researchers at Pacific Northwest National Lab are studying the genomes of fungi that are found living in a mutualistic relationship with algae. What is the term for this composite organism? | Lichen | Ecology › Populations, Communities and Interactions | Direct |
+| S15-R10-TU02 | Toss-up | Scientists at Lawrence Berkeley National Lab are studying how sorghum withstands arid conditions. One adaptation is that during drought, sorghum will reduce symbiotic connections with fungi that penetrate the cortical root cells of the plant. What is the term for this structure? | Mycorrhiza (accept: arbuscular mycorrhiza) | Ecology › Populations, Communities and Interactions | Direct |
+| S15-R06-B07 | Bonus | Mycorrhizae [MY-koh-RYE-zee] is an example of a mutualistic relationship between organisms from what two kingdoms? | Plantae and Fungi (accept: plants and funguses, in either order) | Ecology › Populations, Communities and Interactions | Direct |
+
+## 291. What limits a population
+
+- **Focus:** Carrying capacity is the largest population that a place can support, and it changes when food, water or space change. Disease, predation and competition limit crowded populations more (density-dependent), while weather and fires act at any density (density-independent).
+- **Lesson:** [19.2 Population Growth and Regulation](https://openstax.org/books/concepts-biology/pages/19-2-population-growth-and-regulation), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Carrying Capacity and the Logistic Model, Density-dependent Regulation, and Density-independent Regulation and Interaction with Density-dependent Factors.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R07-B17 | Bonus | Identify all of the following three factors that are examples of density-dependent limiting factors: 1) Disease; 2) Predation; 3) Natural disasters. | 1, 2 | Ecology › Populations, Communities and Interactions | Direct |
+| S15-R08-B15 | Bonus | Identify all of the following three factors that are density-dependent limiting factors to population growth: 1) Disease; 2) Predation; 3) Competition. | All | Ecology › Populations, Communities and Interactions | Direct |
+| S16-R02-B09 | Bonus | What is the term for the maximum number of individuals in a species that an environment can support? | Carrying capacity | Ecology › Populations, Communities and Interactions | Direct |
+| S16-R09-B12 | Bonus | Identify all of the following three population-limiting factors that are density-independent: 1) Climate; 2) Predation; 3) Local proclivity to wildfire. | 1, 3 | Ecology › Populations, Communities and Interactions | Direct |
+
+## 292. Communities and succession
+
+- **Focus:** A community is all the living things of different species in one place. After a fire or flood, secondary succession brings the community back faster than primary succession on bare rock, because soil and some living things remain.
+- **Lesson:** [19.4 Community Ecology](https://openstax.org/books/concepts-biology/pages/19-4-community-ecology), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The start of the page and the parts headed Predation and Herbivory, Primary Succession and Pioneer Species, and Secondary succession.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R08-TU20 | Toss-up | What is the ecological term for the consumption of one animal by another? | Predation | Ecology › Populations, Communities and Interactions | When one animal hunts and eats another, it is called predation, and it links the species in a community. |
+| S13-R17-TU08 | Toss-up | Which of the following is an example of a biotic factor? W) Soil type X) Weather Y) Insolation Z) Mushroom diversity | Z) Mushroom diversity | Ecology › Populations, Communities and Interactions | Biotic means living or once living, such as mushrooms. Soil type, weather and sunlight are abiotic, which means not living. |
+| S12-R01-B13 | Bonus | Which of the following terms best describes groups of rabbits, foxes, deer, and birds living in a temperate deciduous forest? W) Population X) Community Y) Habitat Z) Niche | X) Community | Ecology › Populations, Communities and Interactions | A population is one species, and a community is all the species together. Rabbits, foxes, deer and birds are different species. |
+| S13-R04-B14 | Bonus | What type of ecological succession typically happens after a forest fire? | Secondary succession | Ecology › Populations, Communities and Interactions | Direct |
+| S15-R05-B13 | Bonus | After a forest fire, annual plants will begin growing in the burnt area fairly quickly. Which of the following best explains why? W) Forest fires do not usually kill all of the local trees X) Forest fires expose bare rock, which is a good substrate for annual plant growth Y) As a climax community, forests cannot be destroyed Z) Forest fires do not destroy the topsoil, which supports plant growth | Z) Forest fires do not destroy the topsoil, which supports plant growth | Ecology › Populations, Communities and Interactions | Direct |
+
+## 293. Mass extinctions
+
+- **Focus:** A mass extinction is a short time in Earth's history when a large share of all species dies out. The one at the end of the Cretaceous killed the dinosaurs except for birds, and mammals then spread.
+- **Lesson:** [47.1 The Biodiversity Crisis](https://openstax.org/books/biology-2e/pages/47-1-the-biodiversity-crisis), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The parts headed Biodiversity Change through Geological Time, and The Five Mass Extinctions.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R16-TU14 | Toss-up | Mammals became dominant after a mass extinction at the end of what period? W) Devonian [deh-VOH-nee-an] X) Permian [PURR-mee-en] Y) Triassic Z) Cretaceous [creh-TAY-shus] | Z) Cretaceous | Evolution › Evidence and Patterns of Evolution | Direct |
+| S14-R08-TU01 | Toss-up | What is the term for a period of time marked with a rapid die-off of many species of organisms? | Mass extinction (accept: extinction event, biotic crisis) | Evolution › Evidence and Patterns of Evolution | Direct |
+| S16-R03-TU11 | Toss-up | In Earth's history, there have been several instances in which a sizable fraction of the species on Earth have suddenly died out. What is the term for these events? | Mass extinctions (accept: extinction event, biotic crisis) | Evolution › Evidence and Patterns of Evolution | Direct |
+| S14-R10-B06 | Bonus | Which of the following geologic periods was ended by a major mass extinction? W) Pennsylvanian X) Cretaceous [kreh-TAY-shus] Y) Jurassic Z) Silurian [sil-UR-ee-an] | X) Cretaceous | Evolution › Evidence and Patterns of Evolution | Direct |
+| S14-R02-B14 | Bonus | Which of the following is closest to the percentage of species that have lived on Earth that are now extinct? W) 10 X) 55 Y) 79 Z) 99 | Z) 99 | Evolution › Evidence and Patterns of Evolution | About 99 percent of all the species that ever lived are now extinct. |
+
+## 294. The order of life on Earth
+
+- **Focus:** In the fossil record, animals with shells become common in the Cambrian, followed in order by fish, amphibians, reptiles, mammals, birds and flowering plants. This is only the order they appeared, not a ladder from worse to better.
+- **Lesson:** [Geologic Time Scale](https://www.nps.gov/subjects/geology/time-scale.htm), National Park Service. Level: high school. Type: web page.
+- **Where to look:** The Geologic Time Scale chart for the Paleozoic and Mesozoic eras, or the same list in words under Alternative Text for Image Above.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R15-TU17 | Toss-up | During what period are the first reptiles thought to have emerged? W) Ordovician [OR-doh-VIH-shin] X) Jurassic Y) Triassic [tri-ASS-ik] Z) Carboniferous | Z) Carboniferous | Evolution › Evidence and Patterns of Evolution | The first reptiles appeared in the Carboniferous, about 320 million years ago. US geologists split it into the Mississippian and Pennsylvanian. |
+| S14-R12-B18 | Bonus | Place the following three events in the history of life on Earth in chronological order: 1) Emergence of shelled animals; 2) Emergence of fish; 3) Emergence of amphibians. | 1, 2, 3 | Evolution › Evidence and Patterns of Evolution | Direct |
+| S15-R10-B03 | Bonus | Place the following three evolutionary history events in chronological order: 1) Cambrian explosion; 2) First mammals appear; 3) First flowering plants appear. | 1, 2, 3 | Evolution › Evidence and Patterns of Evolution | Direct |
+| S14-R07-B19 | Bonus | The geologic periods where birds and flowering plants emerged are part of what era? W) Paleozoic X) Cenozoic [SEN-oh-ZOH-ik] Y) Mesozoic [MEH-zoh-ZOH-ik] Z) Phanerozoic [fah-NAIR-oh-zoh-ik] | Y) Mesozoic | Evolution › Evidence and Patterns of Evolution | Birds appeared in the Jurassic and flowering plants spread in the Cretaceous. Both periods are in the Mesozoic era. |
+| S14-R03-B12 | Bonus | Trilobites [TRY-low-bites] are thought to have emerged during what geologic period? | Cambrian | Evolution › Evidence and Patterns of Evolution | Trilobites were sea animals with hard shells that first appeared in the Cambrian. |
+| S14-R14-B01 | Bonus | The Cambrian Explosion documents the sudden increase in diversity primarily in what kingdom of life? | Animalia (accept: animals, Metazoa) | Evolution › Evidence and Patterns of Evolution | Most main groups of animals first show up as fossils in the Cambrian. |
+| S11-R02-B02 | Bonus | Stromatolites [stroh-MAT-oh-lite] have been used to study the age of which of the following? W) Earliest life forms X) Oceans Y) The Earth Z) The Solar System | W) Earliest life forms | Evolution › Evidence and Patterns of Evolution | Stromatolites are layered rocks built by mats of microbes. The oldest are about 3.5 billion years old, among the earliest signs of life. |
+
+## 295. Evidence for evolution
+
+- **Focus:** Homologous structures, such as a human hand and a cat's paw, share the same bones because they come from a shared ancestor. Vestigial structures are leftovers with little or no use now, and fossils show how living things changed over time.
+- **Lesson:** [11.3 Evidence of Evolution](https://openstax.org/books/concepts-biology/pages/11-3-evidence-of-evolution), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Fossils, and Anatomy and Embryology.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R10-TU09 | Toss-up | Archaeopteryx [ark-ee-AWP-tur-ix] was a dinosaur that is thought to be one of the first members of what modern-day class of animals? | Aves (accept: birds) | Evolution › Evidence and Patterns of Evolution | Archaeopteryx fossils have feathers like a bird, and teeth and a long bony tail like a dinosaur. |
+| S11-R06-B01 | Bonus | Which of the following pairs of structures can be considered homologous [hoe-MAWL-uh-gus]? W) Human hand and cat paw X) Butterfly wings and bat wings Y) Whale flipper and spider leg Z) Grasshopper leg and dog leg | W) Human hand and cat paw | Evolution › Evidence and Patterns of Evolution | Direct |
+| S11-R12-B23 | Bonus | What type of biological structures have no apparent function, but resemble structures that are found in the evolutionary history of an organism? | Vestigial structures | Evolution › Evidence and Patterns of Evolution | Direct |
+| S13-R08-B14 | Bonus | Which of the following groups of animals shared the most recent common ancestor with birds? W) Bats X) Lizards Y) Dinosaurs Z) Frogs | Y) Dinosaurs | Classification and Diversity of Life › Taxonomy and Classification | Fossils show that birds came from small feathered dinosaurs. |
+
+## 296. Directional selection
+
+- **Focus:** Directional selection favors one end of the range of an inherited trait, so over generations the whole population shifts that way. Stabilizing selection favors the middle instead, and disruptive (diversifying) selection favors both ends.
+- **Lesson:** [19.3 Adaptive Evolution](https://openstax.org/books/biology-2e/pages/19-3-adaptive-evolution), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The parts headed Stabilizing Selection, Directional Selection, and Diversifying Selection.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R09-TU01 | Toss-up | In a population of colorful parakeets, hunters often only kill the red parakeets because they are so easy to spot. What type of selection pressure does this illustrate? W) Directional X) Disruptive Y) Stabilizing Z) Bilateral | W) Directional | Evolution › Natural Selection and Adaptation | Hunters remove one color, so over generations the population shifts away from red. |
+| S14-R13-TU16 | Toss-up | In a population of giraffes, giraffes with longer necks are more able to reach food sources, while incurring no negative fitness effects. Which of the following types of selection will take place in this population? W) Directional X) Stabilizing Y) Disruptive Z) Neutral | W) Directional | Evolution › Natural Selection and Adaptation | Direct |
+| S13-R06-B16 | Bonus | What type of selection occurs when organisms at one end of the curve for a distribution of a certain trait have higher fitness than those at the other end? | Directional selection | Evolution › Natural Selection and Adaptation | Direct |
+
+## 297. Selection in action
+
+- **Focus:** In natural selection, individuals with inherited traits that suit their surroundings leave more offspring, as dark moths did on sooty trees, so those traits spread. In artificial selection, people choose which animals or plants breed.
+- **Lesson:** [Natural selection at work](https://evolution.berkeley.edu/evolution-101/mechanisms-the-processes-of-evolution/natural-selection-at-work/), Understanding Evolution, UC Berkeley. Level: middle school and up. Type: short web page.
+- **Where to look:** The whole short page, with the story of the peppered moth.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R09-TU16 | Toss-up | Which of the following best portrays an example of evolution by natural selection that has been directly observed in modern times? W) Seedlessness in watermelons X) Speciation of great apes Y) Domestication of cattle Z) Antibiotic resistance in bacteria | Z) Antibiotic resistance in bacteria | Evolution › Natural Selection and Adaptation | A few bacteria can survive a drug, and they pass that ability on, so resistance spreads. The other choices took place long ago or were caused by people's breeding. |
+| S13-R16-TU08 | Toss-up | Scientists at Oak Ridge National Lab are using X-ray diffraction to understand the structure of enzymes that pump antibiotics out of bacteria. Which of the following is TRUE of these enzymes? W) They do not require ATP X) They have become more widespread in response to antibiotic therapy Y) They are fibrous proteins Z) They are made of RNA | X) They have become more widespread in response to antibiotic therapy | Evolution › Natural Selection and Adaptation | Bacteria that can pump a drug out survive the treatment and leave more offspring, so the pumps become common. |
+| S13-R16-B10 | Bonus | Which of the following best explains the phenomenon of industrial melanism in moths? W) Darker moths were better camouflaged from predators and were selected for X) Moths became darker over time as more soot accumulated within their bodies Y) Increased soot caused individual moths to alter their pigment levels, which propagated to later generations Z) Moths actively changed their camouflage patterns to camouflage better | W) Darker moths were better camouflaged from predators and were selected for | Evolution › Natural Selection and Adaptation | Direct |
+| S14-R07-B11 | Bonus | Savannah River National Lab researchers are studying how to manage feral pigs. Pigs are domesticated variants of wild boar that humans purposely selected for desirable traits. What is the term for this type of selection? | Artificial (accept: selective breeding) | Evolution › Natural Selection and Adaptation | People chose which boars to breed, so this is artificial selection, also called selective breeding. |
+
+## 298. Warning colors and mimicry
+
+- **Focus:** Harmful animals often have bright warning colors, which is called aposematic coloration. In Batesian mimicry a harmless species copies a harmful one, and in Müllerian mimicry two harmful species look alike.
+- **Lesson:** [45.6 Community Ecology](https://openstax.org/books/biology-2e/pages/45-6-community-ecology), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The part headed Defense Mechanisms against Predation and Herbivory.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R04-B14 | Bonus | What type of mimicry [MIH-mik-kree] is demonstrated by the nonvenomous snake eel, which looks like the highly venomous banded sea snake? | Batesian mimicry | Evolution › Natural Selection and Adaptation | Direct |
+| S12-R07-B11 | Bonus | What type of mimicry [MIH-mik-kree] is demonstrated by the monarch and viceroy [vice-roy] butterflies, which are both poisonous and look similar? | Müllerian mimicry (accept: Müllerian) | Evolution › Natural Selection and Adaptation | Direct |
+| S14-R10-B13 | Bonus | What type of mimicry [MIH-mik-kree] involves two distasteful species resembling each other? | Müllerian | Evolution › Natural Selection and Adaptation | Direct |
+| S14-R12-B03 | Bonus | Which of the following animals best exhibits aposematic [ap-oh-seh-MAT-ik] coloration as a defense mechanism? W) Leopard X) Zebra Y) Chameleon Z) Bee | Z) Bee | Evolution › Natural Selection and Adaptation | The yellow and black stripes of a bee warn that it can sting. The other animals use color to hide or to confuse. |
+
+## 299. How blood flows through the heart
+
+- **Focus:** Blood from the body goes through the right atrium, the right ventricle and the pulmonary arteries to the lungs. It comes back with oxygen through the pulmonary veins to the left atrium, and the left ventricle pumps it through the aorta to the body.
+- **Lesson:** [How the Heart Works - How Blood Flows through the Heart](https://www.nhlbi.nih.gov/health/heart/blood-flow), National Heart, Lung, and Blood Institute. Level: middle school and up. Type: web page.
+- **Where to look:** The whole page, following the steps of blood flow.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R13-TU21 | Toss-up | Deoxygenated blood enters the human heart in what chamber? | Right atrium | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S13-R16-TU17 | Toss-up | What type of heart chamber primarily functions to receive blood from the venous system? | Atrium | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S13-R17-TU16 | Toss-up | Blood that leaves the right ventricle will most likely visit what organ before entering the left atrium? | Lung | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S14-R01-TU13 | Toss-up | What human organ system is responsible for transporting blood throughout the body? | Cardiovascular (accept: circulatory) | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | The heart, blood and blood vessels together make up the cardiovascular, or circulatory, system. |
+| S13-R05-TU06 | Toss-up | What is the predominant organ that sits within the pericardial cavity? | Heart | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | "Peri" means around and "cardi" means heart, so the pericardial cavity is the space around the heart. |
+| S11-R01-B10 | Bonus | In a human heart, through what structure does oxygenated blood first pass? W) Right Atrium X) Right Ventricle Y) Left Atrium Z) Left Ventricle | Y) Left atrium | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S11-R08-B01 | Bonus | What compartment of the heart pumps blood to the lungs? | Right ventricle | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S12-R03-B08 | Bonus | What chambers of the human heart are responsible for pumping blood out of the heart and into the rest of the body? | Ventricles (accept: left and right ventricles) | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S14-R04-B21 | Bonus | In mammals, what is the first heart chamber into which newly oxygenated blood flows? | Left atrium | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S14-R16-B09 | Bonus | Consider blood entering the human heart from the vena cava. Place the following three locations the blood will pass through in chronological order: 1) Right ventricle; 2) Pulmonary vein; 3) Left atrium. | 1, 2, 3 | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S11-R05-B09 | Bonus | Deoxygenated blood is pumped from the heart to the lungs through which part of the circulatory system? | Pulmonary arteries | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S11-R13-B06 | Bonus | How many chambers does the human heart have? | Four | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S14-R05-B03 | Bonus | In the human heart, what other chamber contracts at the same time as the left ventricle? | Right ventricle | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | The two ventricles squeeze at the same time, just after the two atria do. |
+| S14-R06-B14 | Bonus | Mammals have a double circulation, with one set of blood vessels supplying most of the body and the other set traveling to what organ? | Lungs | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S15-R09-B04 | Bonus | The primary pacemaker of the human heart is found in the wall of which of its chambers? | Right atrium | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | The pacemaker is a patch of cells, the sinoatrial node, in the wall of the right atrium. It starts each heartbeat. |
+
+## 300. Valves in the heart and veins
+
+- **Focus:** Valves in the heart and veins work like one-way doors that keep blood from flowing backward.
+- **Lesson:** [16.3 Circulatory and Respiratory Systems](https://openstax.org/books/concepts-biology/pages/16-3-circulatory-and-respiratory-systems), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed The Heart, then the part on veins under Blood Vessels.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R10-TU22 | Toss-up | If you listen to someone’s heart, the sounds you hear originate from the motion of what structures within the heart? | Valves | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | The "lub-dub" sound of a heartbeat comes from the heart valves snapping shut. |
+| S11-R06-TU01 | Toss-up | What vasculature [VASS-kyu-lah-chur] in the human circulatory system relies on valves? | Veins | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S16-R03-B17 | Bonus | The chordae tendineae [KOR-day tendin-EE-ah], which are colloquially known as the heartstrings, attach what set of structures within the heart to the heart wall? | Valves (accept: atrioventricular valves) | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | The heartstrings hold the valves between the atria and ventricles so that they do not turn inside out. |
+
+## 301. Arteries, veins and capillaries
+
+- **Focus:** Arteries carry blood away from the heart and veins carry it back, whatever amount of oxygen it holds. Gases and nutrients cross the thin walls of the tiny capillaries between them.
+
+| Vessel | Direction | Wall |
+|---|---|---|
+| Artery (the aorta is the largest) | Away from the heart | Thick |
+| Capillary | Links arteries to veins | One cell thick |
+| Vein | Back to the heart | Thinner, with valves |
+
+- **Lesson:** [16.3 Circulatory and Respiratory Systems](https://openstax.org/books/concepts-biology/pages/16-3-circulatory-and-respiratory-systems), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Blood Vessels.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R02-TU14 | Toss-up | What is the term for blood vessels that carry blood away from the heart? | Arteries | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S14-R03-TU04 | Toss-up | What is the largest artery in the human body? | Aorta | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S12-R07-TU22 | Toss-up | At what vessel level does gas exchange occur between the blood and organs? | Capillaries | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S13-R03-B12 | Bonus | You press down on your arm and feel a pulse beating. From which of the following types of blood vessels is the pulse originating? W) Vein X) Artery Y) Capillary Z) Lymphatics | X) Artery | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | A pulse is the pressure wave in an artery each time the heart pumps blood out. |
+| S16-R04-B08 | Bonus | What is the term for the microscopic blood vessels across which gas and nutrient exchange occurs? | Capillaries | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S11-R14-B07 | Bonus | What is the term for the process by which smooth muscle in the arterioles [ahr-TEER-ee-ohlz] relaxes, resulting in a larger diameter? | Vasodilation | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | "Vaso" means vessel, so vasodilation is the widening of a blood vessel. Narrowing is called vasoconstriction. |
+
+## 302. Red blood cells and hemoglobin
+
+- **Focus:** Red blood cells, or erythrocytes, carry oxygen on hemoglobin, a protein that contains iron. They form in the bone marrow and last about 120 days.
+- **Lesson:** [18.3 Erythrocytes](https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes), OpenStax Anatomy and Physiology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The parts headed Hemoglobin, Lifecycle of Erythrocytes, and Disorders of Erythrocytes.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R14-TU23 | Toss-up | In humans, what type of cells are responsible for carrying oxygen to tissues? | Erythrocytes (accept: red blood cells) | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S12-R09-TU21 | Toss-up | What molecule is responsible for carrying oxygen in the mammalian red blood cell? | Hemoglobin | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S13-R03-TU08 | Toss-up | Many people suffer from anemia because they lack what metal that is a component of hemoglobin? | Iron | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S13-R03-TU17 | Toss-up | What type of cells in mammals serves as the main carriers of oxygen within the circulatory system? | Erythrocytes (accept: red blood cells, RBC) | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S14-R03-TU21 | Toss-up | In mammals, what cells are responsible for transporting oxygen throughout the body? | Red blood cells (accept: erythrocytes) | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S15-R09-TU09 | Toss-up | Which of the following compounds stimulates the generation of red blood cells, and is banned by most major athletic organizations? W) Angiotensin [an-jee-oh-TEN-sin] X) Hemoglobin Y) Erythropoietin [eh-rith-roh-poy-EET-n] Z) Corticosteroids | Y) Erythropoietin | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Erythropoietin (EPO) is a hormone from the kidneys that tells the bone marrow to make more red blood cells. |
+| S14-R04-TU12 | Toss-up | In sickle cell disease, red blood cells become distorted into abnormal shapes because of mutations in what oxygen-carrying protein? | Hemoglobin (accept: hemoglobin-beta, beta-globin) | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
+| S11-R11-B17 | Bonus | Which of the following is closest, in days, to the average red blood cell's circulation lifetime? W) 5 X) 20 Y) 120 Z) 300 | Y) 120 | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S13-R15-B03 | Bonus | Within which of the following tissues would one find the largest number of reticulocytes [reh-TIK-yoo-loh-sites], which are immature red blood cells? W) Bone X) Heart Y) Spleen Z) Liver | W) Bone | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Red blood cells are made in the marrow inside bones, so that is where the young ones are found. |
+
+## 303. The parts of blood
+
+- **Focus:** Blood is a watery liquid called plasma that carries red cells for oxygen, white cells (leukocytes) for fighting infection and platelets for clotting. Serum is plasma without its clotting proteins.
+- **Lesson:** [40.2 Components of the Blood](https://openstax.org/books/biology-2e/pages/40-2-components-of-the-blood), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The parts headed White Blood Cells, Platelets and Coagulation Factors, and Plasma and Serum.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R14-TU15 | Toss-up | What blood cells are fragments of bone marrow cells and are responsible for clotting? | Thrombocytes (accept: platelets) | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S12-R13-TU12 | Toss-up | What happens to the population of white blood cells when a bacterial infection occurs? W) Increases X) Decreases Y) Stays the same Z) Shifts to red blood cells | W) Increases | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | The body makes and releases more white blood cells to fight an infection. |
+| S14-R04-TU16 | Toss-up | Which of the following best describes the role of most white blood cells? W) Immune response X) Clotting Y) Gas transport Z) Osmotic buffering | W) Immune response | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S13-R09-TU21 | Toss-up | Serum and plasma are derived from what substance in the body? | Blood | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S12-R08-B05 | Bonus | A hospital technician centrifuges a vial of blood and notices a very thin milky white layer between two large layers. What can be found in these layers? W) Plasma X) Red blood cells Y) Bacteria Z) Leukocytes | Z) Leukocytes | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | When blood is spun, white blood cells and platelets settle in a thin pale layer between the plasma and the red cells. |
+
+## 304. Gas exchange in the lungs
+
+- **Focus:** Air goes through the pharynx, larynx, trachea, bronchi and bronchioles to tiny sacs called alveoli. There oxygen enters the blood and carbon dioxide leaves it.
+- **Lesson:** [16.3 Circulatory and Respiratory Systems](https://openstax.org/books/concepts-biology/pages/16-3-circulatory-and-respiratory-systems), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed The Respiratory System.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R07-TU17 | Toss-up | Gas exchange in human lungs primarily occurs between a network of capillaries and what structures with increased surface area? W) Tracheae [TRAY-kee-ee] X) Bronchi [BRONK-eye] Y) Bronchioles [BRONK-ee-ohlz] Z) Alveoli [al-VEE-oh-lye] | Z) Alveoli | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S12-R09-TU06 | Toss-up | What organ system in the human body is responsible for removing carbon dioxide from the body? | Respiratory (accept: pulmonary) | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S11-R02-B19 | Bonus | In what structure of the human lung does gas exchange occur? | Alveoli (accept: alveolus) | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S14-R07-B03 | Bonus | Alveoli [al-VEE-uh-lye] are small structures that are adapted for maximizing surface area for gas exchange. In what organ are they found? | Lungs | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S15-R09-B14 | Bonus | Prematurely-born mammals have a difficult time breathing. This is because they lack what substance that coats mature lung alveoli [al-VEE-uh-lye] to reduce surface tension? | Surfactant (accept: pulmonary surfactant) | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Surfactant is a slippery coating that keeps the alveoli from sticking shut. |
+| S14-R01-B22 | Bonus | Place the following three locations in chronological order that a breath of air will pass through during human inhalation: 1) Larynx [lair-inx]; 2) Pharynx [fair-inx]; 3) Bronchi [BRONK-eye]. | 2, 1, 3 | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+
+## 305. Antibodies
+
+- **Focus:** Antibodies, also called immunoglobulins, are Y-shaped proteins released by plasma cells, which come from B cells. Each one fits a certain antigen, which is a marker on a germ or other foreign substance.
+- **Lesson:** [Antibody](https://www.genome.gov/genetics-glossary/Antibody), National Human Genome Research Institute. Level: middle school and up. Type: short web page with a recording.
+- **Where to look:** The short definition and the narration.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R05-TU01 | Toss-up | Immunoglobulins are an example of which of the following? W) Sugars X) Proteins Y) Phospholipids [faws-foe-lipids] Z) Starches | X) Proteins | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S15-R09-TU08 | Toss-up | Scientists at Lawrence Berkeley National Lab are making artificial mimics of the Y-shaped immune system proteins that the body uses to neutralize pathogens. What is the term for these proteins? | Antibodies (accept: immunoglobulins) | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S15-R05-B03 | Bonus | Which of the following is NOT a component of the innate immune system? W) Neutrophil X) Basophil Y) Natural killer cell Z) Antibody | Z) Antibody | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Innate defenses act on any germ right away. Antibodies fit one particular germ, so they belong to the adaptive immune system. |
+
+## 306. Allergies and histamine
+
+- **Focus:** An allergy is an immune reaction to a harmless substance such as pollen. In common allergies, mast cells and basophils release histamine, which causes swelling and itching, and a severe reaction of the whole body is called anaphylaxis.
+- **Lesson:** [17.4 Disruptions in the Immune System](https://openstax.org/books/concepts-biology/pages/17-4-disruptions-in-the-immune-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Allergies.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R15-TU03 | Toss-up | What is the term for a severe allergic reaction that can cause hypotension and difficulty breathing, and can be triggered by events such as bee stings or peanut exposure? | Anaphylaxis | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S14-R14-TU01 | Toss-up | Inflammation can be driven by what signaling molecule that is contained within mast cells, and whose inhibitors are commonly used as allergy medications? | Histamine (do not accept: histidine) | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S15-R03-TU02 | Toss-up | What is the general term for hypersensitivity reactions of the immune system towards harmless environmental stimuli? | Allergy | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S15-R06-TU12 | Toss-up | When basophils react to a foreign substance, they secrete a signaling molecule that causes blood vessels to dilate and leak fluid at the site of inflammation. What is this signaling molecule? W) Antigen X) Histamine Y) Lumen Z) Pepsin | X) Histamine | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Basophils are white blood cells that release histamine, as mast cells do. |
+| S11-R12-B09 | Bonus | Which of the following cell types would be most important for an allergy response? W) Neutrophils [NEW-troh-fills] X) Basophils [BAY-zoh-fils] Y) Eosinophils [ee-oh-SIN-oh-filz] Z) Monocytes | X) Basophils | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S16-R08-B13 | Bonus | In which of the following situations would it be most helpful for a patient to take an antihistamine? W) After getting a papercut X) During an allergic reaction Y) After getting scratched by a rusty nail Z) During a surgical procedure | X) During an allergic reaction | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | An antihistamine blocks histamine, which the body releases in an allergic reaction. |
+
+## 307. The lymphatic system
+
+- **Focus:** The lymphatic system is a network of vessels and organs, including the lymph nodes, tonsils and spleen. It returns extra fluid to the blood, carries fats from the small intestine and helps the immune system fight germs.
+- **Lesson:** [Components of the Lymphatic System](https://training.seer.cancer.gov/anatomy/lymphatic/components/), SEER Training, National Cancer Institute. Level: high school. Type: short web page.
+- **Where to look:** The whole short page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R06-TU17 | Toss-up | Organ transplantations do not always succeed because the body may attack and reject the donated tissue. What organ system is responsible for mounting this attack? | Immune | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | White blood cells, which gather in the lymph organs, treat a donated organ as foreign and attack it. This attack is the work of the immune system. |
+| S14-R06-B22 | Bonus | Identify all of the following three organs that are part of the lymphatic system: 1) Tonsils; 2) Spleen; 3) Bladder. | 1, 2 | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S12-R11-B15 | Bonus | Lacteals [LAK-teels] are fat-absorbing structures that are a part of what human organ system? | Lymphatic (accept: small intestine) | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Lacteals are tiny lymph vessels in the wall of the small intestine that take in fats. |
+
+## 308. The path of food
+
+- **Focus:** Waves of muscle called peristalsis push food through the pharynx, esophagus, stomach, small intestine and large intestine, in that order. The small intestine absorbs most nutrients, and the large intestine (colon) absorbs water.
+- **Lesson:** [16.2 Digestive System](https://openstax.org/books/concepts-biology/pages/16-2-digestive-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed The Human Digestive System, organ by organ.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R06-TU04 | Toss-up | Heartburn is generally caused by stomach acids flowing into which other organ? | Esophagus | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S11-R17-B22 | Bonus | In humans, what connects the pharynx to the stomach? | Esophagus | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S12-R02-B21 | Bonus | Arrange the following four sections of the gastrointestinal tract in the order traveled by ingesta: 1) Stomach; 2) Colon; 3) Esophagus; 4) Duodenum [dew-AW-den-um]. | 3, 1, 4, 2 | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S12-R07-B02 | Bonus | The duodenum [dew-AW-den-um] is a region of what organ? | Small intestine | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | The duodenum is the first part of the small intestine, just after the stomach. |
+| S13-R09-B21 | Bonus | Identify all of the following three structures that are part of the digestive tract: 1) Pharynx [fair-inx]; 2) Larynx; 3) Esophagus. | 1, 3 | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | The larynx is the voice box, which is part of the airway. |
+| S16-R06-B16 | Bonus | What is the term for the rhythmic muscle contractions that move food through the human digestive system? | Peristalsis | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S13-R09-B06 | Bonus | Which of the following is a major function of the large intestine? W) Mechanically breaking down food X) Chemically breaking down food Y) Absorbing nutrients Z) Absorbing water | Z) Absorbing water | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+
+## 309. The small intestine
+
+- **Focus:** Most nutrients are absorbed in the small intestine, which has three parts: the duodenum, jejunum and ileum. Finger-like villi, and much smaller microvilli on their cells, give it a very large surface.
+- **Lesson:** [Small & Large Intestine](https://training.seer.cancer.gov/anatomy/digestive/regions/intestine.html), SEER Training, National Cancer Institute. Level: high school. Type: short web page.
+- **Where to look:** The part headed Small Intestine.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R16-TU21 | Toss-up | What is the term for the small, fingerlike projections in the small intestine that increase the overall surface area? | Villi (accept: microvilli) | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S12-R03-TU17 | Toss-up | In what part of the digestive tract are nutrients primarily absorbed into the bloodstream? W) Stomach X) Small intestine Y) Large intestine Z) Pancreas | X) Small intestine | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S11-R17-TU22 | Toss-up | What human organ is composed of the duodenum [dew-AW-den-um], jejunum [jeh-JOO-num], and ileum [ILL-ee-um]? | Small intestine | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+
+## 310. Digestive juices and enzymes
+
+- **Focus:** Amylase in saliva starts on starch in the mouth, and pepsin in the acid of the stomach starts on protein. The pancreas then sends the small intestine more enzymes and bicarbonate, which neutralizes the acid.
+- **Lesson:** [16.2 Digestive System](https://openstax.org/books/concepts-biology/pages/16-2-digestive-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Oral Cavity, Stomach and Small Intestine.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R07-TU18 | Toss-up | In humans, chemical digestion of protein does NOT occur in which of the following areas? W) Stomach X) Small intestine Y) Brush border Z) Mouth | Z) Mouth | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S12-R05-TU20 | Toss-up | In humans, chemical digestion of sugars begins in what organ? | Mouth | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S15-R07-TU11 | Toss-up | What enzyme secreted by the stomach is responsible for the first step of protein digestion? | Pepsin (accept: pepsinogen) | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S11-R09-TU21 | Toss-up | What is the human organ that produces the majority of peptide digestion enzymes for the small intestine? | Pancreas | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S11-R11-B19 | Bonus | Digestion begins in the mouth because saliva contains salivary amylase [AM-ill-ace]. What macromolecule does amylase digest? W) Fat X) Protein Y) Starch Z) Nucleic acid | Y) Starch | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S14-R09-B07 | Bonus | Amylase [AM-il-ace] catalyzes the digestion of starch into sugars. The presence of high amounts of amylase in the blood is likely to be associated with dysfunction of which of the following organs? W) Pancreas X) Kidney Y) Brain Z) Heart | W) Pancreas | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | The pancreas makes most of the body's amylase, and a damaged pancreas leaks it into the blood. |
+| S11-R15-B21 | Bonus | What specific acid causes the human stomach to have a low pH? | Hydrochloric acid (accept: HCl) | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | The stomach makes hydrochloric acid, HCl. |
+| S11-R14-B23 | Bonus | In humans, in order to neutralize the acidic stomach juices as they enter the small intestine, what organ produces bicarbonate as a base? | Pancreas | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+
+## 311. What the liver does
+
+- **Focus:** The liver makes bile, which breaks fat into small drops, and the gallbladder stores it. The liver also makes most of the proteins in blood plasma and stores sugar as glycogen.
+- **Lesson:** [Accessory Organs](https://training.seer.cancer.gov/anatomy/digestive/regions/accessory.html), SEER Training, National Cancer Institute. Level: high school. Type: short web page.
+- **Where to look:** The parts headed Liver and Gallbladder.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R15-TU21 | Toss-up | The mixing of fats with bile salts solubilizes the fats for digestion. Where is bile stored before it enters the intestines? | Gallbladder | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S11-R13-TU22 | Toss-up | What organ produces the majority of plasma proteins? | Liver | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S13-R09-B17 | Bonus | Researchers at Pacific Northwest National Lab used new proteomics methods to study blood markers in patients with cirrhosis. Cirrhosis [sur-OH-sis] is a disease in which scar tissue is laid down in what human organ? | Liver | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Cirrhosis is scarring of the liver. |
+| S12-R02-B02 | Bonus | Which of the following organs is responsible for maintaining blood sugar 4 hours after a meal? W) Skeletal muscle X) Kidney Y) Fat Z) Liver | Z) Liver | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Between meals, the liver turns its stored glycogen back into sugar and releases it into the blood. |
+
+## 312. What the kidneys do
+
+- **Focus:** Each kidney has about a million nephrons, which filter the blood, take back useful things such as water, and leave wastes such as urea in the urine. Urine flows through the ureters to the bladder and leaves through the urethra.
+- **Lesson:** [Your Kidneys & How They Work](https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work), National Institute of Diabetes and Digestive and Kidney Diseases. Level: middle school and up. Type: web page.
+- **Where to look:** The whole page, with the parts on the glomerulus and the tubule.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R08-TU17 | Toss-up | Although urine is stored in the bladder, it is produced in what organ? | Kidney | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S13-R17-TU03 | Toss-up | The ureters connect the kidneys to what other organ? | Bladder (accept: urinary bladder) | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S14-R13-TU02 | Toss-up | Urea and uric acid are both waste products that are intended to remove what element from the body? | Nitrogen | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Urea and uric acid both carry away nitrogen, which is left over from breaking down proteins and DNA. |
+| S11-R08-B19 | Bonus | What organ in the human body is involved in filtering out extra solutes in the blood? | Kidney | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S12-R03-B22 | Bonus | Pyelonephritis [pie-eh-loh-nef-RIT-us], or inflammation of the kidney, can occur from an ascending urinary tract infection. Place the following three locations in chronological order of the route the bacteria takes: 1) Kidney; 2) Bladder; 3) Urethra [yur-EE-thrah]. | 3, 2, 1 | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | The bacteria climb in from outside, so they pass the urethra, then the bladder, then the kidney. |
+| S12-R13-B04 | Bonus | In healthy mammals, which of the following is least likely to be filtered out of the bloodstream by the glomerulus [glo-MAIR-yoo-lus]? W) Albumin [al-BYOO-min] X) Urea Y) Water Z) Potassium | W) Albumin | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Albumin is a large protein that is too big to pass through a healthy filter. |
+| S13-R12-B11 | Bonus | What organ is the end target of vasopressin [VAY-zoh-pressin], which is also known as “anti-diuretic hormone”? | Kidney | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | This hormone tells the kidneys to keep water, so the body makes less urine. |
+| S13-R14-B11 | Bonus | What is the main nitrogenous waste product secreted by humans? | Urea | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | The liver turns ammonia from protein into urea, which is less harmful. |
+
+## 313. Insulin and glucagon
+
+- **Focus:** When blood sugar is high, the pancreas releases insulin, which lets cells take sugar in. When it is low, the pancreas releases glucagon, which makes the liver release stored sugar.
+- **Lesson:** [16.4 Endocrine System](https://openstax.org/books/concepts-biology/pages/16-4-endocrine-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Endocrine Glands, at the paragraph on the pancreas.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R14-TU07 | Toss-up | What organ in humans regulates blood glucose levels? | Pancreas | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S13-R04-TU07 | Toss-up | What hormone is secreted by the beta cells of the pancreas in response to increased levels of blood sugar? | Insulin | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S14-R07-TU15 | Toss-up | In type 1 diabetes, there is a deficiency of what hormone produced by the pancreas? | Insulin | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S12-R13-TU10 | Toss-up | Scientists using the Advanced Photon Source have solved the structure of the glucagon [GLUE-kah-gon] receptor, providing a potential therapeutic target for what disease? W) Breast cancer X) Tay-Sachs [saks] disease Y) Cystic fibrosis Z) Diabetes mellitus | Z) Diabetes mellitus | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Glucagon raises blood sugar, so blocking it could help treat diabetes, a disease of high blood sugar. |
+| S11-R06-B06 | Bonus | When blood sugar levels rise, the pancreas releases what compound into the blood as a signal to the body’s cells to absorb the sugar? | Insulin | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S11-R16-B11 | Bonus | What human organ produces glucagon [GLUE-kah-gon]? | Pancreas | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S12-R10-B22 | Bonus | What cells in the pancreas are the primary producers of the hormone insulin and are attacked by the immune system in type I diabetes? | Beta islet cells (accept: islet cells, beta cells) | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Insulin comes from the beta cells of the pancreas. In type 1 diabetes, the immune system destroys them. |
+| S14-R08-B12 | Bonus | Savannah River National Lab scientists are studying immune functions in the context of hyperglycemia. This is a condition in which there is an excess of what substance in the blood? | Sugar (accept: glucose, dextrose) | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | "Hyper-" means too much and "glyc" means sugar, so hyperglycemia is too much sugar in the blood. |
+
+## 314. Hormones and glands
+
+- **Focus:** Endocrine glands, such as the thyroid and pancreas, release hormones into the blood, and the hormones act on cells that have matching receptors. Exocrine glands, such as sweat glands, use ducts instead.
+- **Lesson:** [16.4 Endocrine System](https://openstax.org/books/concepts-biology/pages/16-4-endocrine-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Hormones and Endocrine Glands.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R12-TU05 | Toss-up | What is the term for molecules that are used as endocrine-signaling agents? | Hormones | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S11-R16-TU15 | Toss-up | What organ system in the human body is responsible for coordinating activities of the body via hormones? | Endocrine | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S12-R06-TU22 | Toss-up | What general term describes glands that secrete hormones into the bloodstream? | Endocrine | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S13-R04-TU14 | Toss-up | A certain cell’s primary responsibility is to produce a hormone for the rest of the body. To what organ system does this cell most likely belong? | Endocrine | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S14-R03-TU09 | Toss-up | What human organ system produces hormones to control various functions in the body? | Endocrine | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S11-R15-TU17 | Toss-up | What type of glands are connected to the epithelium [eh-pih-THEEL-ee-um] via ducts, and include sweat glands? | Exocrine | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S13-R10-B03 | Bonus | Which of the following hormones requires iodine for its synthesis? W) Thyroid-stimulating hormone X) Thyroxine [thigh-ROX-in] Y) Luteinizing [LOO-tin-eye-zing] hormone Z) Testosterone | X) Thyroxine | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | The thyroid gland uses iodine to make thyroxine, the hormone that sets how fast the body uses energy. |
+
+## 315. Signals between cells
+
+- **Focus:** Autocrine signals act on the cell that sent them, paracrine signals on nearby cells, and endocrine signals travel in the blood to distant cells.
+- **Lesson:** [9.1 Signaling Molecules and Cellular Receptors](https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The part headed Forms of Signaling.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R11-TU05 | Toss-up | Some cells are known to secrete signaling molecules that then bind to receptors on the same cell. What is the term for this type of signaling? | Autocrine | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S15-R10-TU03 | Toss-up | Which of the following terms refers to signals that are secreted by glands into the bloodstream, and have effects on distant organs? W) Paracrine [para-krin] X) Autocrine [auto-krin] Y) Exocrine [EX-oh-krin] Z) Endocrine [EN-doh-krin] | Z) Endocrine | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S12-R12-B18 | Bonus | A macrophage [MACRO-fayj] engulfs a bacterial cell and then creates molecules that trigger itself to migrate to the lymph node. What type of signaling is this? W) Endocrine [EN-doh-krin] X) Neuroendocrine [NOOR-oh-en-doh-krin] Y) Paracrine [para-krin] Z) Autocrine [auto-krin] | Z) Autocrine | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+
+## 316. Steroid hormones
+
+- **Focus:** Steroid hormones, such as testosterone and estrogen, are made from cholesterol and share its shape of four joined rings. They do not dissolve in water, so proteins carry them in the blood.
+- **Lesson:** [37.1 Types of Hormones](https://openstax.org/books/biology-2e/pages/37-1-types-of-hormones), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The part headed Lipid-Derived Hormones.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R16-TU04 | Toss-up | Anabolic steroids, which have been controversially used as performance-enhancing drugs by athletes, are usually derivatives of what naturally-occurring hormone of similar function? | Testosterone | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S13-R17-B03 | Bonus | What class of hormones is characteristically composed of 4 carbon rings and is usually lipid-soluble? | Steroids | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S14-R16-B12 | Bonus | Which of the following best explains why estrogen in the blood is typically found attached to globular [GLAW-byoo-lur] proteins? W) It is not water-soluble X) It needs to be transported in an inactive form Y) It is quickly broken down when unbound Z) It is produced attached to these proteins | W) It is not water-soluble | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+
+## 317. Feedback loops
+
+- **Focus:** Negative feedback pushes a change back toward normal, as when sweating cools you down or insulin lowers blood sugar. Positive feedback makes a change grow until the job is done, as in childbirth and blood clotting.
+- **Lesson:** [1.5 Homeostasis](https://openstax.org/books/anatomy-and-physiology-2e/pages/1-5-homeostasis), OpenStax Anatomy and Physiology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The parts headed Negative Feedback and Positive Feedback.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R01-TU18 | Toss-up | Most metabolic pathways in biology are regulated so that the product of a pathway inhibits the enzymes in that pathway. What is this inhibition scheme called? | Negative feedback (accept: feedback inhibition) | Biomolecules and Metabolism › Enzymes | When the end product builds up, it blocks an enzyme early in its own pathway, so less is made. This is negative feedback. |
+| S13-R05-B16 | Bonus | Identify all of the following three processes that are considered negative feedback loops: 1) Blood-clotting cascade; 2) Thermoregulation; 3) Blood glucose control. | 2, 3 | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S14-R05-B12 | Bonus | During birth, oxytocin [ox-ee-TOW-sin] results in uterine contractions, which eventually results in the production of more oxytocin. Of what type of regulation is this an example? | Positive feedback (accept: positive feedback loop) | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+
+## 318. The hypothalamus
+
+- **Focus:** The hypothalamus is a small part of the brain that works like a thermostat for body temperature and helps keep conditions in the body steady (homeostasis). It controls the hormone system by sending signals to the pituitary gland.
+- **Lesson:** [16.6 Nervous System](https://openstax.org/books/concepts-biology/pages/16-6-nervous-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed The Brain, at the paragraph on the hypothalamus.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R15-TU23 | Toss-up | What region of the brain coordinates nervous-system activity with endocrine [EN-doh-krin] activity? | Hypothalamus | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S14-R16-TU21 | Toss-up | Which of the following locations functions as the thermostat of the human body? W) Hypothalamus X) Thalamus Y) Pons Z) Medulla [meh-DULL-ah] oblongata [awb-lawn-GAH-tah] | W) Hypothalamus | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S12-R11-TU21 | Toss-up | In mammals, the major thermoregulatory center is in what part of the brain? | Hypothalamus | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S16-R07-TU06 | Toss-up | Thermoregulation in mammals is primarily carried out by what part of the brain? | Hypothalamus | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S15-R02-B03 | Bonus | What part of the brain plays a major role in endocrine [EN-doh-krin] regulation, and is primarily responsible for maintaining homeostasis? W) Pons X) Cerebellum Y) Thalamus Z) Hypothalamus | Z) Hypothalamus | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S11-R14-B01 | Bonus | What part of the brain is responsible for controlling the internal environment of the body? | Hypothalamus | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S12-R17-B16 | Bonus | Which of the following structures is reponsible for maintaining homeostasis [home-ee-oh-STAY-sis] in humans? W) Cerebrum [seh-REE-brum] X) Cerebellum [sarah-BELL-um] Y) Thalamus [THAL-ah-mus] Z) Hypothalamus [high-poh-THAL-ah-mus] | Z) Hypothalamus | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+
+## 319. Fight or flight
+
+- **Focus:** In danger, the sympathetic nervous system speeds up the heart, widens the pupils and slows digestion, with help from epinephrine and norepinephrine from the adrenal glands. The parasympathetic system does the opposite when the body rests.
+- **Lesson:** [16.6 Nervous System](https://openstax.org/books/concepts-biology/pages/16-6-nervous-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed The Peripheral Nervous System, at the paragraphs on the sympathetic nervous system.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R11-TU01 | Toss-up | Which of the following portions of the nervous system controls involuntary responses during times of stress? W) Somatic X) Enteric Y) Sympathetic Z) Parasympathetic | Y) Sympathetic | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S13-R13-B04 | Bonus | What division of the autonomic nervous system can increase heart rate and stimulate adrenal glands? | Sympathetic | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S14-R15-B20 | Bonus | Identify all of the following three responses that result from sympathetic stimulation: 1) Heart rate increased; 2) Stomach contractions reduced; 3) Pupillary [PYOO-pill-air-ee] dilation [dye-LAY-shun]. | All | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S14-R14-B05 | Bonus | Epinephrine [eh-pih-NEH-frin] and norepinephrine [NOR-eh-pih-NEH-frin], which are responsible for the fight or flight response, are primarily synthesized in what organ? | Adrenal glands (accept: suprarenal glands) | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | The adrenal glands sit on top of the kidneys and release both hormones. |
+| S13-R11-B06 | Bonus | In the fight-or-flight response, there is a release of what neurotransmitter that is directly synthesized from dopamine [DOPE-ah-meen]? | Norepinephrine (accept: noradrenaline; do not accept: adrenaline, epinephrine) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The body turns dopamine into norepinephrine, and then norepinephrine into epinephrine. |
+
+## 320. Parts of a neuron
+
+- **Focus:** A neuron receives signals on its dendrites and in its cell body, which also keeps the cell alive. Its axon then carries the signal away to other neurons, muscles or glands.
+- **Lesson:** [Neuron Diagram & Types](https://askabiologist.asu.edu/neuron-anatomy), Ask A Biologist, Arizona State University. Level: middle school. Type: web page.
+- **Where to look:** The part headed Neuron Anatomy.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R13-TU19 | Toss-up | What cells are composed of a cell body, dendrites, and axons? | Neurons | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S13-R16-TU22 | Toss-up | What cell type transmits electrical impulses in the human brain? | Neurons | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S14-R07-TU19 | Toss-up | Axons and dendrites are structures found in what type of cell, which is involved in signaling? | Neuron (accept: nerve cell) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S14-R09-TU23 | Toss-up | What part of a neuron carries a nerve impulse from the cell body to other neurons or muscles? | Axon | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+
+## 321. Synapses and neurotransmitters
+
+- **Focus:** A synapse is the junction where one neuron signals the next. At most synapses, chemicals called neurotransmitters cross a tiny gap and bind to receptors, while at electrical synapses the signal passes straight through.
+- **Lesson:** [16.6 Nervous System](https://openstax.org/books/concepts-biology/pages/16-6-nervous-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed How Neurons Communicate.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R01-TU01 | Toss-up | What is the term for chemicals that are used to transmit impulses from one neuron to another? | Neurotransmitters | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S14-R04-TU21 | Toss-up | At chemical synapses, neurons can communicate with each other using what general family of chemicals? | Neurotransmitters | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S13-R14-TU18 | Toss-up | Opiates are drugs that mimic what natural chemicals in the brain? | Endorphins (accept: enkephalins) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Endorphins are the body's own painkilling messengers, and opiates act on the same receptors. |
+| S13-R11-TU06 | Toss-up | Tobacco is highly addictive because it contains what acetylcholine [ah-see-til-KOH-leen]-mimicking compound? | Nicotine | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Nicotine, the drug in tobacco, acts on receptors meant for the neurotransmitter acetylcholine. |
+| S11-R10-B20 | Bonus | What molecules diffuse across synapses [sin-AP-seez] and bind to ligand [LIH-gund] gated ion channels? | Neurotransmitters | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S11-R15-B05 | Bonus | What is the term for the junction where neurons communicate with each other? | Synapse | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S13-R02-B21 | Bonus | What is the location at which one neuron transmits an impulse to another neuron via chemical signaling? | Synapse | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S14-R04-B02 | Bonus | Sandia National Lab researchers have developed a chip that models the junction at which two neurons communicate with one another. What is the name of this junction? | Synapse | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S14-R01-B04 | Bonus | Brookhaven National Lab researchers are developing catalysts to break down sarin [SAIR-in] gas. Sarin is a poison that inhibits what neurotransmitter-related enzyme? W) Catalase [CAT-ah-lace] X) Acetyl-cholin-esterase [ah-see-til-koh-lin-ES-tur-ace] Y) ATP synthase [SIN-thase] Z) DNA polymerase [pah-LIM-er-ace] | X) Acetylcholinesterase | Biomolecules and Metabolism › Enzymes | Acetylcholinesterase breaks down the neurotransmitter acetylcholine after each signal, and sarin blocks that enzyme. |
+
+## 322. Action potentials
+
+- **Focus:** When the signals reaching a neuron pass a threshold, it fires a full electrical signal called an action potential. Below the threshold it does not fire at all, so the response is all-or-none.
+- **Lesson:** [16.6 Nervous System](https://openstax.org/books/concepts-biology/pages/16-6-nervous-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed How Neurons Communicate.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R01-TU20 | Toss-up | Researchers at Sandia National Laboratory are enhancing artificial neural networks by taking inspiration from biology. In their new system, artificial neurons transmit a yes or no status instead of a floating-point number. This corresponds to what biological function of real neurons? | Spiking (also accept: firing, action potential) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S11-R17-B02 | Bonus | Neurons have very stereotyped electro-physiological activity that behaves in an "all-or- none" pattern. What is the name of this activity? | Action potential | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S15-R09-B08 | Bonus | Researchers at Pacific Northwest National Lab are using neural networks to design energy-efficient buildings. In their neural networks, each node has a state of either 0 or 1. What biological phenomenon is the 1 state meant to represent? | Action potential (accept: spike; do not accept: impulse) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+
+## 323. Myelin and glial cells
+
+- **Focus:** Glial cells support and feed neurons, and some of them, such as Schwann cells, wrap axons in a fatty layer called myelin. Myelin makes signals travel faster, because they jump between the gaps in it.
+- **Lesson:** [Nerve Tissue](https://training.seer.cancer.gov/anatomy/nervous/tissue.html), SEER Training, National Cancer Institute. Level: high school. Type: short web page.
+- **Where to look:** The parts headed Axon and Neuroglia.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R09-TU20 | Toss-up | Most nerves in mammals are covered with a sheath of myelin [MY-ah-lin]. Which of the following is the main function of this layer? W) Sending larger impulses X) Increasing structural stability Y) Speeding up transmission Z) Protection from pathogens | Y) Speeding up transmission | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The signal jumps from gap to gap in the myelin instead of moving along every part of the axon. |
+| S11-R13-TU17 | Toss-up | What general cell type is primarily responsible for nourishing neurons? | Glia | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S11-R17-B11 | Bonus | Schwann cells are responsible for making what insulatory material in the peripheral nervous system? | Myelin | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S13-R08-B10 | Bonus | What protective sheath encasing neurons is lost in disorders such as multiple sclerosis or Charcot [shar-KOH]-Marie-Tooth disease? | Myelin | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | In these diseases the myelin around axons is damaged, so signals slow down or stop. |
+
+## 324. Reflexes
+
+- **Focus:** A reflex is a fast automatic response. In many reflexes a sensory neuron signals the spinal cord, often through an interneuron, and a motor neuron makes a muscle act before you are aware of it.
+- **Lesson:** [16.6 Nervous System](https://openstax.org/books/concepts-biology/pages/16-6-nervous-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Spinal cord.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R01-TU07 | Toss-up | What is the term for an automatic response to a stimulus, such as sneezing or blinking? | Reflex | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S12-R13-B17 | Bonus | Reflexes are mediated by what major structure in the central nervous system? | Spinal cord | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S15-R08-B10 | Bonus | Place the following three neurons in chronological order of activation during a reflex arc: 1) Interneuron; 2) Motor neuron; 3) Sensory neuron. | 3, 1, 2 | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S14-R15-B17 | Bonus | When water accidentally enters your trachea, sensory neurons send information through a reflex arc in the brain to trigger coughing. In what structure in the nervous system are the interneurons of this reflex arc located? W) Pons X) Medulla [meh-DULL-ah] Y) Cerebrum Z) Spinal cord | X) Medulla | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Some reflexes use the brainstem instead of the spinal cord. The medulla, at the bottom of the brainstem, runs the cough reflex. |
+
+## 325. Parts of the brain
+
+- **Focus:** The cerebrum, the largest part, handles thought, the senses and voluntary movement, and the cerebellum makes movement smooth and balanced. The brainstem (midbrain, pons and medulla) joins the brain to the spinal cord, and the medulla controls breathing and heart rate.
+- **Lesson:** [Parts of the Brain](https://askabiologist.asu.edu/parts-of-the-brain), Ask A Biologist, Arizona State University. Level: middle school. Type: web page.
+- **Where to look:** The descriptions of the cortex, which is the outer layer of the cerebrum, the cerebellum and the brainstem.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R02-TU05 | Toss-up | What is the largest and most prominent region of the human brain, which is thought to be responsible for voluntary activities? | Cerebrum | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The lesson describes the cortex, which is the outer layer of the cerebrum. |
+| S13-R13-TU04 | Toss-up | The pons and the medulla oblongata [awb-lawn-GAH-tah] are parts of what brain structure that connects the spinal cord to the rest of the brain? | Brainstem | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S11-R13-B01 | Bonus | What part of the brain coordinates the movements of the body and is thought to be the location of "muscle memory?" | Cerebellum | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S14-R10-B18 | Bonus | Which of the following parts of the brain is responsible for controlling heart rate and breathing? W) Cerebrum [SEH-reh-brum] X) Cerebellum [seh-reh-BELL-um] Y) Thalamus [THAL-uh-mus Z) Medulla [meh-DULL-ah] | Z) Medulla | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The medulla is the lowest part of the brainstem, and it controls breathing and heart rate. |
+| S15-R04-B11 | Bonus | The medulla [meh-DULL-ah], pons, and midbrain collectively form what structure of the brain? | Brainstem | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S13-R16-B14 | Bonus | What lobe of the cerebrum is the primary visual cortex located in? | Occipital | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The occipital lobe, at the back of the cerebrum, handles sight. |
+
+## 326. The central and peripheral nervous systems
+
+- **Focus:** The brain and spinal cord form the central nervous system, wrapped in three layers called meninges and cushioned by cerebrospinal fluid. The nerves and the clusters of nerve cells called ganglia outside them form the peripheral nervous system.
+- **Lesson:** [16.6 Nervous System](https://openstax.org/books/concepts-biology/pages/16-6-nervous-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed The Central Nervous System and The Peripheral Nervous System.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R14-TU17 | Toss-up | What part of the nervous system consists of the spinal cord and brain? | CNS (accept: central nervous system) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S15-R06-TU07 | Toss-up | What peripheral nervous system structures contain neuronal cell bodies and satellite glia, and are often considered nerve relays? | Ganglia (accept: ganglion) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S13-R13-TU17 | Toss-up | The ventricles in the brain are filled with what fluid? | CSF (accept: cerebrospinal fluid) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Cerebrospinal fluid fills the spaces inside the brain and also cushions its outside. |
+| S13-R01-B22 | Bonus | What is the adjective for the part of the human nervous system that is divided into the sensory division and the motor division? | Peripheral | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The peripheral nervous system has sensory nerves, which bring signals in, and motor nerves, which carry signals out. |
+| S13-R15-B16 | Bonus | The brain and spinal cord are wrapped in three layers of connective tissue. Collectively, these layers of connective tissue are called what? | Meninges | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+
+## 327. Alzheimer's disease
+
+- **Focus:** Alzheimer's disease is the most common cause of dementia, a loss of memory and thinking. In the brain, clumps of a protein called amyloid beta build up as plaques, but scientists do not yet fully know the cause.
+- **Lesson:** [Alzheimer's disease: MedlinePlus Genetics](https://medlineplus.gov/genetics/condition/alzheimers-disease/), MedlinePlus, National Library of Medicine. Level: middle school and up. Type: web page.
+- **Where to look:** The parts headed Description and Causes.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R01-TU04 | Toss-up | DOE researchers recently published a study showing that individuals who are overweight at midlife have an increased risk for what neurodegenerative [NOOR-oh-dee-JEN-ur-ah-tiv] disease that is commonly associated with tau fibrils and amyloid [AM-ill-oyd]-beta plaques? | Alzheimer's disease | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Tangles of another protein, called tau, are the second main sign of Alzheimer's disease in the brain. |
+| S13-R08-TU14 | Toss-up | Aggregation of tau protein and formation of beta-amyloid plaques are hallmarks of which of the following human diseases? W) Huntington's X) Parkinson's Y) Alzheimer's Z) Lou Gehrig's | Y) Alzheimer's | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Tangles of another protein, called tau, are the second main sign of Alzheimer's disease in the brain. |
+| S14-R06-TU10 | Toss-up | What disease, which is the leading cause of dementia, is characterized by the formation of beta-amyloid plaques in the brain? | Alzheimer's | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
+
+## 328. Dopamine and Parkinson's disease
+
+- **Focus:** Dopamine is a chemical messenger (neurotransmitter) that helps control movement. In Parkinson's disease, the neurons that make it, in a part of the brain called the substantia nigra, slowly die.
+- **Lesson:** [Parkinson's Disease](https://medlineplus.gov/parkinsonsdisease.html), MedlinePlus, National Library of Medicine. Level: middle school and up. Type: web page.
+- **Where to look:** The summary at the top.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R06-TU07 | Toss-up | Scientists at Brookhaven National Lab are developing technologies to detect dopamine in the brain. What disease is caused by the death of dopaminergic neurons in the substantia nigra? | Parkinson’s disease | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S14-R08-B13 | Bonus | Which of the following populations of cells is likely to be most dramatically reduced in the brain of a patient with Parkinson's disease? W) Leukocytes X) Astroglia [ass-TRAW-glee-ah] Y) Motor neurons Z) Dopaminergic [dope-ah-min-UR-jik] neurons | Z) Dopaminergic neurons | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
+| S16-R08-B04 | Bonus | Scientists supported by the Department of Energy are studying the most common catecholamine neurotransmitter in the brain. What is the name of this compound? | Dopamine | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Dopamine is the most common of the brain's catecholamines, a family that also includes norepinephrine and epinephrine. |
+
+## 329. How the eye works
+
+- **Focus:** Light passes through the clear cornea, the pupil and the lens, which focuses it on the retina at the back of the eye, and the colored iris sets the size of the pupil. The retina turns light into signals, and the optic nerve carries them to the brain.
+- **Lesson:** [How the Eyes Work](https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work), National Eye Institute. Level: middle school and up. Type: short web page.
+- **Where to look:** The whole short page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R09-TU02 | Toss-up | What layer of the eye is responsible for absorbing light and sending that information to the optic nerve? | Retina | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S12-R03-TU22 | Toss-up | What nerve in the human body is responsible for carrying signals from retinal photoreceptors to the brain? | Optic nerve | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S14-R15-TU20 | Toss-up | What muscles in the human eye control the shape of the lens? | Ciliary muscles (accept: ciliary body) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The ciliary muscles change the shape of the lens, so that the eye can focus near or far. |
+| S13-R01-B18 | Bonus | The human eye focuses light through the lens onto what photosensitive structure? | Retina | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S13-R17-B11 | Bonus | Scientists at Oak Ridge National Lab are studying new therapies for glaucoma, a disease that damages what nerve that carries visual information from the eye? | Optic nerve (accept: cranial nerve 2, CN 2) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Glaucoma damages the optic nerve, which joins the eye to the brain. |
+| S14-R08-B08 | Bonus | What structure controls the size of the pupil in the human eye? | Iris | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S13-R05-B04 | Bonus | Scientists at Oak Ridge National Lab have been studying glaucoma drugs, which are drugs designed to treat a disease of what human organ? | Eye | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Glaucoma is an eye disease that damages the optic nerve. |
+| S14-R12-B08 | Bonus | In order to fix nearsightedness, a lens must have at least one surface with what type of curvature? | Concave | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | A nearsighted eye focuses light in front of the retina. A concave lens, which curves inward, spreads the light so that it focuses farther back. |
+
+## 330. Rods, cones and color vision
+
+- **Focus:** The retina has two kinds of light-sensing cells (photoreceptors): rods work in dim light and do not see color, and cones see color in brighter light. Most people have three types of cones, for red, green and blue light.
+
+| Compare | Rods | Cones |
+|---|---|---|
+| Best in | Dim light | Bright light |
+| See color | No | Yes |
+| Types | One | Three |
+
+- **Lesson:** [How Do We See Light?](https://askabiologist.asu.edu/rods-and-cones), Ask A Biologist, Arizona State University. Level: middle school. Type: web page.
+- **Where to look:** The part headed Rods and Cones of the Human Eye.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R16-TU06 | Toss-up | How many types of cone cells are in the human eye? | Three | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S13-R12-B23 | Bonus | In the normal human eye, how many distinct types of cone cells are there? | 3 | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S15-R03-B07 | Bonus | What part of the eye contains photoreceptors and is responsible for detecting light? | Retina | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+
+## 331. How the ear works
+
+- **Focus:** Sound shakes the eardrum (tympanic membrane), then three tiny bones (malleus, incus and stapes), and then the cochlea, which turns it into nerve signals. The semicircular canals sense turning of the head and help with balance.
+- **Lesson:** [14.1 Sensory Perception](https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception), OpenStax Anatomy and Physiology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The parts headed Audition (Hearing) and Equilibrium (Balance).
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R04-TU04 | Toss-up | The semicircular canals in the ears are responsible for which of the following functions? W) Hearing X) Balance Y) Olfaction Z) Pain sensation | X) Balance | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S14-R12-TU13 | Toss-up | What organ in the inner ear serves to detect sound and translate the signal into neurological activity? | Cochlea (accept: organ of Corti, spiral organ) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S11-R10-B05 | Bonus | A biker falls and now has trouble balancing. Which of the following structures is likely damaged? W) Auditory canal X) Tympanic membrane Y) Semicircular canal Z) Cochlea [KOH-klee-ah] | Y) Semicircular canal | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S13-R03-B17 | Bonus | The malleus, incus, and stapes [STAY-peez] are small bones that play a role in which of the following functions? W) Hearing X) Balance Y) Locomotion Z) Respiration | W) Hearing | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S14-R11-B08 | Bonus | What membrane transmits sound from the external auditory canal to the middle ear? | Tympanic membrane (accept: eardrum) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S14-R01-B18 | Bonus | What structure connects the middle ear to the throat? | Eustachian tube (accept: auditory tube, pharyngotympanic tube) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The Eustachian tube joins the middle ear to the throat and keeps the air pressure even. |
+
+## 332. Three types of muscle
+
+- **Focus:** Skeletal muscle moves bones and is under voluntary control, while cardiac and smooth muscle work without conscious control. Skeletal and cardiac muscle have stripes (striated), and smooth muscle does not.
+
+| Type | Where | Voluntary? | Striped? |
+|---|---|---|---|
+| Skeletal | Attached to bones | Yes | Yes |
+| Cardiac | Only in the heart | No | Yes |
+| Smooth | Stomach, blood vessels and other organs | No | No |
+
+- **Lesson:** [Muscle Types](https://training.seer.cancer.gov/anatomy/muscular/types.html), SEER Training, National Cancer Institute. Level: high school. Type: short web page.
+- **Where to look:** The whole short page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R10-TU03 | Toss-up | Which of the three classes of muscle tissue is responsible for vasodilation [vay-zoh-dye-LAY-shun] and constriction? | Smooth | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S14-R11-TU19 | Toss-up | Which of the following locations primarily consists of smooth muscle? W) Bicep X) Stomach Y) Heart Z) Deltoid | X) Stomach | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S14-R12-TU03 | Toss-up | Other than skeletal and smooth muscle, vertebrates also possess what type of muscle characterized by high electrical conductivity? | Cardiac (accept: heart) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Cardiac muscle must pass electrical signals quickly from cell to cell, so that the heart beats as one. |
+| S12-R01-TU07 | Toss-up | In mammals, what organ is composed of cardiac muscle tissue? | Heart | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S11-R13-B17 | Bonus | Identify all of the following three types of muscle that are considered striated: 1) Smooth; 2) Cardiac; 3) Skeletal. | 2 and 3 | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S12-R08-B17 | Bonus | What type of mammalian muscle is under voluntary control? W) Smooth muscle X) Skeletal muscle Y) Cardiac muscle Z) Rough muscle | X) Skeletal muscle | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S13-R17-B13 | Bonus | Identify all of the following four structures whose musculature is primarily composed of smooth muscle: 1) Heart; 2) Stomach; 3) Artery; 4) Bicep. | 2, 3 | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S14-R13-B16 | Bonus | Identify all of the following three types of muscles that are controlled by the autonomic nervous system: 1) Skeletal; 2) Cardiac; 3) Smooth. | 2, 3 | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+
+## 333. How muscles contract
+
+- **Focus:** In units called sarcomeres, myosin pulls on actin so that the two kinds of filament slide past each other, using ATP. The filaments keep their length, but the sarcomere gets shorter.
+- **Lesson:** [16.5 Musculoskeletal System](https://openstax.org/books/concepts-biology/pages/16-5-musculoskeletal-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Skeletal Muscle Fiber Structure and Function.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R09-TU18 | Toss-up | During muscular contraction, myosin [MY-oh-sin] is cross-linked to what other protein in order to shorten the muscle filament? | Actin | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S14-R17-B22 | Bonus | What is the term for the functional units that compose skeletal myofibrils [my-oh-FYE-brils]? | Sarcomeres | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S11-R16-B21 | Bonus | What is the adjective for the type of muscle contraction that involves the muscle remaining the same length throughout the contraction? | Isometric | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | In an isometric contraction the muscle pulls but stays the same length, as when you hold a heavy bag still. "Iso-" means same, and "metric" means measure. |
+
+## 334. Types of joints
+
+- **Focus:** Synovial joints hold slippery synovial fluid, and their shape sets how they move. The hip and shoulder are ball-and-socket joints, and the knee and elbow bend like hinges.
+- **Lesson:** [38.3 Joints and Skeletal Movement](https://openstax.org/books/biology-2e/pages/38-3-joints-and-skeletal-movement), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The part headed Types of Synovial Joints.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R13-TU09 | Toss-up | The human hip is an example of what type of joint? W) Ball-and-socket X) Saddle Y) Hinge Z) Pivot | W) Ball-and-socket | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S14-R13-TU20 | Toss-up | Your knees are an example of which of the following types of joint? W) Saddle X) Ball-and-socket Y) Pivot Z) Hinge | Z) Hinge | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S12-R12-TU18 | Toss-up | What fluid bathes the inside of a joint capsule and lubricates movement? | Synovial fluid | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S12-R01-B18 | Bonus | Which of the following types of joints can be found in the knuckles of a human index finger? W) Saddle X) Pivot Y) Gliding Z) Ellipsoid | Z) Ellipsoid | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The large knuckles, where the fingers meet the hand, move two ways. Their shape is called ellipsoid or condyloid. |
+
+## 335. Cartilage and tendons
+
+- **Focus:** Tendons join muscle to bone, and ligaments join bone to bone. Cartilage cushions the ends of bones and gives the ears and nose their bendy shape.
+- **Lesson:** [4.3 Connective Tissue Supports and Protects](https://openstax.org/books/anatomy-and-physiology-2e/pages/4-3-connective-tissue-supports-and-protects), OpenStax Anatomy and Physiology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The parts headed Dense Connective Tissue and Cartilage.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R06-TU09 | Toss-up | What is the connective tissue that protects the ends of the bones and allows them to move more easily? W) Cartilage X) Tendons Y) Ligaments Z) Muscles | W) Cartilage | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S13-R10-TU09 | Toss-up | What type of tissue gives flexibility and elasticity to structures such as the ear and nose? | Cartilage | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S16-R05-TU06 | Toss-up | Scientists supported by the Department of Energy are studying the structures that connect muscle to bone. What is the name of these structures? | Tendons | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S16-R07-B15 | Bonus | Scientists supported by the Department of Energy are developing materials to serve as artificial connections between muscle and bone. What is the term for the natural version of these structures? | Tendons | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+
+## 336. Collagen
+
+- **Focus:** Collagen is the strong fiber protein in connective tissue such as tendons, skin and bone, and cells called fibroblasts make much of it. In bone, collagen keeps the bone from being brittle, and crystals that contain calcium phosphate make it hard.
+- **Lesson:** [4.3 Connective Tissue Supports and Protects](https://openstax.org/books/anatomy-and-physiology-2e/pages/4-3-connective-tissue-supports-and-protects), OpenStax Anatomy and Physiology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The parts headed Connective Tissue Fibers and Ground Substance, and Bone.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R04-TU14 | Toss-up | The structural stability of bone is due to the presence of a highly- mineralized form of what protein? | Collagen | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S11-R13-B19 | Bonus | Bones are primarily composed of calcium phosphate and what fibrous protein? | Collagen | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S12-R14-B21 | Bonus | Identify all of the following three cell types that secrete collagen: 1) Monocyte [MAWN-oh-site]; 2) Fibroblast; 3) Erythrocyte [eh-RITH-roh-site]. | 2 | Cell Biology › Cell Structure and Organelles | Direct |
+
+## 337. From egg to embryo
+
+- **Focus:** Eggs form in the ovary, and a sperm usually fertilizes the egg in the fallopian tube, also called the oviduct. The fertilized egg divides and becomes a hollow ball called a blastocyst, which attaches to the lining of the uterus (implantation).
+- **Lesson:** [18.3 Human Reproduction](https://openstax.org/books/concepts-biology/pages/18-3-human-reproduction), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Female Reproductive Anatomy, Oogenesis and Gestation.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R05-TU12 | Toss-up | In female mammals, the initiation of meiosis [my-OH-sis] only occurs in what organ? | Ovary | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
+| S16-R01-TU01 | Toss-up | What part of the mammalian female reproductive tract is responsible for making gametes [GAM-eets]? W) Ovary X) Oviduct Y) Uterine horn Z) Uterine body | W) Ovary | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
+| S11-R04-TU14 | Toss-up | Which of the following cells can be described as totipotent [tow-TIH-puh-tent]? W) IPS cell X) Bone marrow cell Y) Fibroblast stem cell Z) Zygote [ZYE-goat] | Z) Zygote | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Totipotent means able to become every kind of cell. The fertilized egg, or zygote, can do this because the whole body grows from it. |
+| S11-R07-B02 | Bonus | In what organ does the female germ cell develop? | Ovary | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
+| S14-R13-B08 | Bonus | While the Eutherian [yoo-THEER-ee-an] egg implants in the uterus, it is typically fertilized in what reproductive structure? | Fallopian tubes (accept: uterine tubes, salpinges, salpinx, ampulla) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Fertilization usually happens in the fallopian tube, which is another name for the oviduct. It is the embryo, not the unfertilized egg, that implants later. |
+| S16-R08-B01 | Bonus | What is the term for the structure that implants into the endometrium during mammalian development? W) Blastocyst X) Gastrula Y) Chorionic villus Z) Fetus | W) Blastocyst | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
 
 ## How the app uses this
 
@@ -2926,3 +5277,6 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R08-B15 | Density | Rank the following three materials in terms of increasing density: 1) Polystyrene; 2) Glass; 3) Gold. | 1, 2, 3 | Tests remembered densities of three materials, and the lesson does not list two of them. |
 | S12-R03-B13 | Solids, liquids and gases | Identify all of the following three statements that are true of the phases of matter: 1) In solids, atoms vibrate in place; 2) Boiling and evaporation are both types of vaporization; 3) A two-liter glass of ice water has the same thermal energy as a one-liter glass of ice water. | 1 and 2 | Two of its three statements are on other ideas: vaporization and thermal energy. |
 | S11-R14-TU06 | Acids give H⁺ and bases take it (Brønsted-Lowry) | Which of the following is a Bronsted base, but not an Arrhenius [ah-REE-nee-us] base? W) Sodium carbonate X) Triethylamine [try-ethil-ah-MEEN] Y) Lithium hydroxide Z) Potassium oxide | X) Triethylamine | Sodium carbonate can take an H⁺ too, so more than one choice can be right. |
+| S11-R04-B01 | Sister chromatids and centromeres | Which of the following is NOT true of sister chromatids [ CROW-mah-tids]? W) They are connected by centromeres [SEN-troh-meers] X) They are identical Y) They are diploid [DIH-ployd] Z) They contain different alleles [Ah-LEELZ] | Z) They contain different alleles | Two of the four choices look untrue, so a card could teach the wrong idea. |
+| S12-R14-B11 | Biomes on land | Identify all of the following three statements that are true of biomes: 1) Oceanic pelagic [peh-LAJ-ik] biomes [BY-ohms] are the largest biomes, by area, on the Earth; 2) In pelagic zones, there is little photosynthesis compared to deciduous [deh-SID-yoo-us] forests; 3) Intertidal zones have high oxygen levels relative to other oceanic biomes. | 1 and 3 | It is about ocean biomes, the lesson covers land, and one statement can be argued. |
+| S12-R16-B10 | Protists | Algae [AL-jee] do not have distinct organs like plants do, but brown algae possess a root-like structure used to attach to surfaces. What is the name for this structure? | Holdfast | Asks for one name, holdfast, that no other question shares. |
