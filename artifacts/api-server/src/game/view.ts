@@ -38,7 +38,7 @@ export function view(s: MatchState, now = Date.now()) {
     announcement: s.announcement, pendingAnswer: s.phase === "judging" ? (q ? withChoice(q, s.pending!.answer) : s.pending!.answer) : null,
     officialAnswer: s.phase === "judging" && q ? (q.validatedAnswer ?? q.answer) : null,
     judgeNote: s.phase === "judging" && q ? noteFor(q, s.pending!.answer) : null,
-    lastResult: s.phase === "result" && s.lastResult ? { ...s.lastResult, tried: s.events.some((e) => e.qid === s.lastResult!.questionId && e.seat !== null), study: studyAfter(s) } : null, winner: s.winner,
+    lastResult: s.phase === "result" && s.lastResult ? { ...s.lastResult, tried: s.events.some((e) => e.qid === s.lastResult!.questionId && e.seat !== null), ...studyAfter(s) } : null, winner: s.winner,
     newAchievements: s.newAchievements, moments: s.moments, log: s.log.slice(-60),
   };
 }

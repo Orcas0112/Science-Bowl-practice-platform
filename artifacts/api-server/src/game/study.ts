@@ -9,8 +9,8 @@ const concepts = raw.concepts.map((c): Concept => ({
   id: c.id, name: c.name, focus: c.focus, ...("table" in c && c.table && { table: c.table }), whereToLook: c.whereToLook, lesson: lessons.get(c.resourceId)!,
   questions: [...c.tossups, ...c.bonuses].map((q) => byId.get(q.id)).filter((q): q is Question => !!q && !q.skipScoring),
 }));
-/** The reminders on the scientific skill cards, and on those marked `showSteps`. The others were written for the reviewers, not for players, so they are not sent. */
-const tips = new Map(raw.concepts.flatMap((c) => "skill" in c || "showSteps" in c ? [...c.tossups, ...c.bonuses].flatMap((q) => "extraStep" in q && q.extraStep ? [[q.id, q.extraStep] as const] : []) : []));
+/** The reminders on the scientific skill cards, on those marked `showSteps`, and on single questions marked `showStep`. The others were written for the reviewers, not for players, so they are not sent. */
+const tips = new Map(raw.concepts.flatMap((c) => [...c.tossups, ...c.bonuses].flatMap((q) => "extraStep" in q && q.extraStep && ("skill" in c || "showSteps" in c || "showStep" in q) ? [[q.id, q.extraStep] as const] : [])));
 const conceptOf = new Map(concepts.flatMap((c) => c.questions.map((q) => [q.id, c] as const)));
 
 /** What to read about the one concept a question tests, or null when it has none. It names the answer's idea, so only for a question that is over. */

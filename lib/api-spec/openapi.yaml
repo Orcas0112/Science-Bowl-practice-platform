@@ -2788,6 +2788,10 @@
         "type": "null"
        }
       ]
+     },
+     "noStudy": {
+      "type": "boolean",
+      "description": "The player missed this question and it has no study card yet"
      }
     },
     "required": [
@@ -2803,7 +2807,8 @@
      "explanation",
      "note",
      "tried",
-     "study"
+     "study",
+     "noStudy"
     ]
    },
    "UnlockNotice": {
@@ -4354,6 +4359,10 @@
        }
       ]
      },
+     "noStudy": {
+      "type": "boolean",
+      "description": "The player missed this question and it has no study card yet"
+     },
      "sets": {
       "type": "array",
       "items": {
@@ -4400,6 +4409,7 @@
      "heardBefore",
      "printedCategory",
      "study",
+     "noStudy",
      "sets",
      "newOnConcept",
      "newInSet"
@@ -5233,7 +5243,7 @@
      },
      "tip": {
       "type": "string",
-      "description": "What this one question needs besides the card. Only on cards whose reminders were written for players"
+      "description": "What this one question needs besides the card. Only when the reminder was written for players"
      }
     },
     "required": [

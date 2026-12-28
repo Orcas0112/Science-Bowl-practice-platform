@@ -3,7 +3,7 @@
 Status: approved. The app reads the same file. Lessons opened and read on 2026-12-27.
 This page is made from `artifacts/api-server/data/study-concepts.json` by `node scripts/study-concepts-review.mjs`. Change the JSON file, not this page.
 
-337 concepts, 298 lessons, 1580 questions (808 toss-ups and 772 bonuses).
+475 concepts, 415 lessons, 2001 questions (1008 toss-ups and 993 bonuses).
 
 ## Reviews so far
 
@@ -23,15 +23,16 @@ This page is made from `artifacts/api-server/data/study-concepts.json` by `node 
 - **GPT, on General Science:** Sent four reminders for the questions on evidence and conclusions. All added.
 - **Owner:** Chose to add the 17 General Science cards after these reviews, and 3 questions to cards already in the app.
 - **GPT and AGY, on Biology:** Both reviewed the first draft of 141 cards. The draft was then rewritten: science corrections, 8 new cards, two sentences where one was not enough, small tables, and extra steps that state the missing fact and are shown to players. Claude then checked the rewritten cards against all 760 questions in a separate review, and three were corrected. GPT and AGY have not seen the rewritten text.
+- **Claude, on the remaining Physics, Energy and Chemistry questions:** 138 new cards and 52 questions added to older cards, so every scored question in these subjects without a caution mark has a card. Some cards have one question. 137 of these questions had been left out of earlier batches; the owner asked for cards for them, and each has a reminder for players. A separate fact check asked for 10 corrections, which are made here. The owner asked to build them before outside reviews. GPT and AGY have not seen these cards yet.
 
 ## Rules agreed for this and later batches
 
 - Lessons are free, need no login, come from a school, university, open textbook or government source, and are opened and read before they are used.
 - A short page on the one concept, with the formula the questions need, is better than a long chapter or an easy page without the formula.
 - The card shows "Where to look" next to the lesson, and links to the section when the page has a stable link for it.
-- Extra-step questions stay. Loose matches stay out. A concept is never widened to get more questions.
+- Extra-step questions stay. Loose matches stay out of a card, or join it with a reminder that gives the missing fact. A concept is never widened to get more questions.
 - A concept with no unseen question left still shows its card, and only hides "Try 1 new question on this concept".
-- Later batches go one subject at a time, and start with concepts that have 3 or more questions. One-off fact questions get no card.
+- Batches go one subject at a time, and start with concepts that have 3 or more questions. In Physics, Energy and Chemistry every scored question without a caution mark has a card, so some cards there have one question, and each such question has a reminder for players.
 - A card for a scientific skill may have one question or none, because the Scientific skills page shows it without a question.
 
 ## What to check
@@ -51,13 +52,13 @@ Please answer per concept: agree, change (say what), or remove.
 | Newton's second law: force, mass and acceleration | [Newton's Second Law](https://www.physicsclassroom.com/tutorial/newtons-laws/newtons-second-law/newtons-second-law) (The Physics Classroom) | S11-R11-TU20 | S11-R01-B08, S11-R10-B17, S11-R17-B10, S14-R04-B07 |
 | Work is force times distance in the direction of the force | [9.1 Work, Power, and the Work–Energy Theorem](https://openstax.org/books/physics/pages/9-1-work-power-and-the-work-energy-theorem) (OpenStax Physics) | S11-R05-TU05, S12-R02-TU22, S14-R03-TU23, S14-R16-TU05, S14-R16-TU16 | S11-R16-B07, S13-R06-B23, S14-R01-B16, S15-R07-B13 |
 | Kinetic energy: ½mv² and the square of speed | [Kinetic Energy](https://www.physicsclassroom.com/tutorial/work-and-energy/forms-of-energy/kinetic-energy) (The Physics Classroom) | S11-R17-TU04, S13-R06-TU23 | S11-R04-B17, S16-R01-B12 |
-| Conduction, convection and radiation | [Methods of Heat Transfer](https://www.physicsclassroom.com/tutorial/Thermal-Physics/heat-and-temperature/methods-of-heat-transfer) (The Physics Classroom) | S12-R10-TU05, S14-R05-TU04, S14-R11-TU22, S14-R14-TU09, S16-R02-TU02 | none |
-| Wave speed equals frequency times wavelength | [The Wave Equation](https://www.physicsclassroom.com/tutorial/vibrations-and-waves/properties-of-a-wave/wave-equation) (The Physics Classroom) | S11-R17-TU10, S13-R13-TU19, S14-R04-TU23, S14-R13-TU06 | S11-R08-B21, S11-R11-B12, S12-R02-B06, S14-R14-B13, S16-R05-B02, S16-R08-B12 |
+| Conduction, convection and radiation | [Methods of Heat Transfer](https://www.physicsclassroom.com/tutorial/Thermal-Physics/heat-and-temperature/methods-of-heat-transfer) (The Physics Classroom) | S12-R10-TU05, S14-R05-TU04, S14-R11-TU22, S14-R14-TU09, S16-R02-TU02, S11-R01-TU12 | none |
+| Wave speed equals frequency times wavelength | [The Wave Equation](https://www.physicsclassroom.com/tutorial/vibrations-and-waves/properties-of-a-wave/wave-equation) (The Physics Classroom) | S11-R17-TU10, S13-R13-TU19, S14-R04-TU23, S14-R13-TU06 | S11-R08-B21, S11-R11-B12, S12-R02-B06, S14-R14-B13, S16-R05-B02, S16-R08-B12, S11-R02-B13 |
 | Ohm's law: voltage, current and resistance | [Ohm's Law](https://www.physicsclassroom.com/tutorial/Electric-Circuits/electrical-resistance-delta-vir-relationship/ohms-law) (The Physics Classroom) | S13-R01-TU16, S13-R11-TU09, S13-R13-TU07, S14-R02-TU13 | S14-R08-B18, S16-R02-B02 |
 | Equivalent resistance of resistors in parallel | [Parallel Circuits](https://www.physicsclassroom.com/tutorial/Electric-Circuits/circuit-connections/parallel-circuits#Equivalent-Resistance) (The Physics Classroom) | S14-R07-TU20 | S14-R15-B01, S15-R08-B02 |
 | Nuclear fission splits atoms and nuclear fusion joins them | [Fission and Fusion: What is the Difference?](https://www.energy.gov/ne/articles/fission-and-fusion-what-difference) (U.S. Department of Energy) | S11-R02-TU01, S12-R04-TU04, S13-R03-TU07, S11-R10-TU10 | S11-R02-B11, S16-R03-B10 |
-| Photovoltaic cells turn light directly into electricity | [Photovoltaics and electricity](https://www.eia.gov/energyexplained/solar/photovoltaics-and-electricity.php) (U.S. Energy Information Administration) | S12-R11-TU23, S14-R05-TU23 | S16-R02-B14 |
-| Hydrogen fuel cells make electricity and water | [Use of hydrogen](https://www.eia.gov/energyexplained/hydrogen/use-of-hydrogen.php) (U.S. Energy Information Administration) | S12-R02-TU16 | S11-R11-B01 |
+| Photovoltaic cells turn light directly into electricity | [Photovoltaics and electricity](https://www.eia.gov/energyexplained/solar/photovoltaics-and-electricity.php) (U.S. Energy Information Administration) | S12-R11-TU23, S14-R05-TU23, S12-R07-TU04 | S16-R02-B14 |
+| Hydrogen fuel cells make electricity and water | [Use of hydrogen](https://www.eia.gov/energyexplained/hydrogen/use-of-hydrogen.php) (U.S. Energy Information Administration) | S12-R02-TU16, S12-R05-TU04, S13-R05-TU07 | S11-R11-B01, S11-R15-B02 |
 | Displacement is the straight line from start to finish | [Distance and Displacement](https://www.physicsclassroom.com/tutorial/1d-kinematics/language-of-kinematics/distance-and-displacement) (The Physics Classroom) | S11-R08-TU21, S14-R15-TU15 | S11-R01-B05, S12-R05-B22 |
 | Velocity is speed with a direction | [Speed and Velocity](https://www.physicsclassroom.com/tutorial/1d-kinematics/language-of-kinematics/speed-and-velocity) (The Physics Classroom) | S11-R15-TU04, S12-R04-TU03, S12-R11-TU05, S14-R08-TU09 | S12-R04-B17, S13-R08-B23, S14-R03-B19 |
 | Average speed is distance divided by time | [Speed and Velocity](https://www.physicsclassroom.com/tutorial/1d-kinematics/language-of-kinematics/speed-and-velocity) (The Physics Classroom) | S12-R06-TU03, S14-R07-TU16, S16-R08-TU18, S16-R09-TU11 | S11-R13-B11, S11-R15-B04 |
@@ -72,7 +73,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Inertia: objects resist changes in motion | [Inertia and Mass](https://www.physicsclassroom.com/tutorial/newtons-laws/newtons-first-law/inertia-and-mass) (The Physics Classroom) | S12-R05-TU01, S13-R04-TU10, S14-R17-TU21, S16-R05-TU08 | none |
 | Friction depends on the normal force | [Types of Forces](https://www.physicsclassroom.com/tutorial/newtons-laws/forces-and-its-representation/types-of-forces) (The Physics Classroom) | S13-R08-TU20, S14-R11-TU15 | S11-R06-B16, S12-R15-B04, S14-R02-B18, S14-R04-B20, S14-R10-B05 |
 | Centripetal force points to the center of the circle | [The Centripetal Force Requirement](https://www.physicsclassroom.com/tutorial/circular-and-satellite-motion/circular-motion/centripetal-force-requirement) (The Physics Classroom) | S11-R16-TU07, S13-R06-TU17, S14-R03-TU07, S16-R06-TU03 | S11-R12-B21 |
-| Objects in orbit still feel gravity and are always falling | [Weightlessness in Orbit](https://www.physicsclassroom.com/tutorial/circular-and-satellite-motion/satellite-motion/weightlessness-in-orbit) (The Physics Classroom) | S15-R03-TU14 | S13-R09-B05, S14-R11-B10 |
+| Objects in orbit still feel gravity and are always falling | [Weightlessness in Orbit](https://www.physicsclassroom.com/tutorial/circular-and-satellite-motion/satellite-motion/weightlessness-in-orbit) (The Physics Classroom) | S15-R03-TU14 | S13-R09-B05, S14-R11-B10, S14-R05-B04 |
 | Gravity depends on both masses and on the distance squared | [Newton's Law of Universal Gravitation](https://www.physicsclassroom.com/tutorial/circular-and-satellite-motion/universal-gravitation/newtons-law-of-universal-gravitation) (The Physics Classroom) | S13-R12-TU19, S13-R16-TU23, S15-R10-TU05, S16-R07-TU17 | none |
 | Kepler's laws of planetary motion | [Kepler's Three Laws](https://www.physicsclassroom.com/tutorial/circular-and-satellite-motion/satellite-motion/keplers-three-laws) (The Physics Classroom) | S16-R03-TU16 | S11-R02-B08, S11-R15-B12, S14-R14-B06 |
 | Hooke's law: spring force equals spring constant times stretch | [Motion of a Mass on a Spring](https://www.physicsclassroom.com/tutorial/vibrations-and-waves/vibrations/motion-of-a-mass-on-a-spring) (The Physics Classroom) | S14-R04-TU20 | S11-R08-B08, S14-R01-B12 |
@@ -94,7 +95,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Transverse and longitudinal waves | [Categories of Waves](https://www.physicsclassroom.com/tutorial/vibrations-and-waves/nature-of-a-wave/categories-of-waves) (The Physics Classroom) | S15-R04-TU13, S16-R06-TU15 | S12-R14-B07, S14-R09-B12, S15-R06-B14 |
 | Interference: overlapping waves add together | [Interference of Waves](https://www.physicsclassroom.com/tutorial/vibrations-and-waves/behaviors-of-waves/interference-of-waves) (The Physics Classroom) | S13-R09-TU05, S14-R05-TU09 | S16-R06-B15 |
 | Refraction: waves bend when their speed changes | [The Cause of Refraction](https://www.physicsclassroom.com/tutorial/refraction-and-lenses/refraction/cause-of-refraction) (The Physics Classroom) | S11-R10-TU21, S11-R11-TU12, S13-R05-TU19, S16-R04-TU01 | S14-R12-B22 |
-| Order of the electromagnetic spectrum | [The Electromagnetic Spectrum: Introduction](https://imagine.gsfc.nasa.gov/science/toolbox/emspectrum1.html) (NASA's Imagine the Universe!) | S11-R05-TU11, S11-R07-TU06, S11-R09-TU16, S11-R10-TU12, S12-R12-TU19, S14-R01-TU12, S14-R01-TU16, S14-R02-TU04 | S12-R10-B05, S13-R07-B08, S14-R04-B05, S14-R11-B15, S15-R05-B10, S16-R06-B03 |
+| Order of the electromagnetic spectrum | [The Electromagnetic Spectrum: Introduction](https://imagine.gsfc.nasa.gov/science/toolbox/emspectrum1.html) (NASA's Imagine the Universe!) | S11-R05-TU11, S11-R07-TU06, S11-R09-TU16, S11-R10-TU12, S12-R12-TU19, S14-R01-TU12, S14-R01-TU16, S14-R02-TU04 | S12-R10-B05, S13-R07-B08, S14-R04-B05, S14-R11-B15, S15-R05-B10, S16-R06-B03, S13-R13-B19 |
 | Moving charges make magnetic fields | [Magnetic Field of a Current-Carrying Wire](https://www.physicsclassroom.com/tutorial/magnetic-fields-and-electromagnetism/electromagnetism/magnetic-field-of-a-current-carrying-wire) (The Physics Classroom) | S14-R14-TU06 | S12-R16-B20, S14-R02-B22 |
 | Magnetic fields bend the path of moving charges only | [Force on a Moving Charge](https://www.physicsclassroom.com/tutorial/magnetic-fields-and-electromagnetism/magnetism-and-moving-charges/force-on-a-moving-charge) (The Physics Classroom) | none | S11-R06-B21, S11-R09-B10, S11-R09-B11 |
 | Coulomb's law: electric force, charge and distance | [Inverse Square Law](https://www.physicsclassroom.com/tutorial/static-electricity/electric-force/inverse-square-law) (The Physics Classroom) | S13-R11-TU23, S16-R07-TU11 | S12-R13-B03, S13-R11-B23 |
@@ -108,40 +109,40 @@ Please answer per concept: agree, change (say what), or remove.
 | A barometer measures air pressure | [Pressure in a Fluid](https://www.physicsclassroom.com/tutorial/fluids/pressure/pressure-in-a-fluid) (The Physics Classroom) | S12-R12-TU08, S13-R02-TU06, S14-R08-TU15 | S15-R08-B12 |
 | Pressure, volume and temperature of a gas | [Combined Gas Law](https://www.physicsclassroom.com/tutorial/gases-and-gas-laws/gas-laws/combined-gas-law) (The Physics Classroom) | none | S11-R17-B17, S12-R07-B15, S16-R07-B05, S15-R10-B05 |
 | Adiabatic and isobaric processes | [15.2 The First Law of Thermodynamics and Some Simple Processes](https://openstax.org/books/college-physics-2e/pages/15-2-the-first-law-of-thermodynamics-and-some-simple-processes) (OpenStax College Physics 2e) | S15-R10-TU15, S14-R06-TU07 | S11-R01-B12, S11-R05-B17 |
-| Change between Celsius and Fahrenheit | [11.1 Temperature and Thermal Energy](https://openstax.org/books/physics/pages/11-1-temperature-and-thermal-energy) (OpenStax Physics) | none | S12-R09-B22, S13-R05-B15, S14-R08-B15, S14-R16-B23, S12-R08-B08, S14-R04-B03 |
+| Change between Celsius and Fahrenheit | [11.1 Temperature and Thermal Energy](https://openstax.org/books/physics/pages/11-1-temperature-and-thermal-energy) (OpenStax Physics) | none | S12-R09-B22, S13-R05-B15, S14-R08-B15, S14-R16-B23, S12-R08-B08, S14-R04-B03, S13-R09-B11 |
 | The seven SI base units | [SI Units](https://www.nist.gov/pml/owm/metric-si/si-units) (National Institute of Standards and Technology) | S14-R10-TU16, S16-R03-TU10, S16-R04-TU15 | S11-R03-B17, S14-R12-B19 |
 | Derived SI units with their own names | [NIST Guide to the SI, Chapter 4](https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes) (National Institute of Standards and Technology) | S11-R02-TU13, S13-R08-TU12, S13-R09-TU01, S16-R04-TU13 | S14-R01-B06, S14-R16-B20, S11-R03-B01 |
 | Accuracy and precision | [1.3 The Language of Physics: Physical Quantities and Units](https://openstax.org/books/physics/pages/1-3-the-language-of-physics-physical-quantities-and-units) (OpenStax Physics) | S14-R09-TU08 | S13-R04-B10, S14-R02-B11 |
-| Alpha, beta and gamma radiation | [Nuclear Decay Processes](https://www.physicsclassroom.com/tutorial/nuclear-chemistry-and-radiation/nuclear-radiation/radioactive-decay) (The Physics Classroom) | S11-R04-TU13, S11-R06-TU11 | S13-R14-B20, S13-R02-B07 |
+| Alpha, beta and gamma radiation | [Nuclear Decay Processes](https://www.physicsclassroom.com/tutorial/nuclear-chemistry-and-radiation/nuclear-radiation/radioactive-decay) (The Physics Classroom) | S11-R04-TU13, S11-R06-TU11, S11-R03-TU09 | S13-R14-B20, S13-R02-B07, S13-R11-B17 |
 | Alpha decay takes away 2 protons and 2 neutrons | [Nuclear Decay Processes](https://www.physicsclassroom.com/tutorial/nuclear-chemistry-and-radiation/nuclear-radiation/radioactive-decay) (The Physics Classroom) | S14-R05-TU07 | S11-R05-B14, S14-R08-B04, S14-R17-B12 |
-| Beta-minus decay turns a neutron into a proton | [Nuclear Decay Processes](https://www.physicsclassroom.com/tutorial/nuclear-chemistry-and-radiation/nuclear-radiation/radioactive-decay) (The Physics Classroom) | none | S11-R01-B16, S13-R02-B06, S14-R08-B09, S14-R15-B09, S16-R02-B08 |
+| Beta-minus decay turns a neutron into a proton | [Nuclear Decay Processes](https://www.physicsclassroom.com/tutorial/nuclear-chemistry-and-radiation/nuclear-radiation/radioactive-decay) (The Physics Classroom) | none | S11-R01-B16, S13-R02-B06, S14-R08-B09, S14-R15-B09, S16-R02-B08, S11-R09-B05 |
 | Protons and neutrons are made of quarks | [DOE Explains...Protons](https://www.energy.gov/science/doe-explainsprotons) (U.S. Department of Energy) | S11-R03-TU17, S14-R05-TU01 | S12-R03-B06 |
 | The strong force holds quarks and nuclei together | [DOE Explains...The Strong Force](https://www.energy.gov/science/doe-explainsthe-strong-force) (U.S. Department of Energy) | S11-R15-TU14, S16-R08-TU10 | S11-R02-B20, S12-R06-B05, S13-R07-B13, S14-R04-B11, S14-R17-B04 |
-| Neutrinos: tiny, neutral and hard to stop | [DOE Explains...Neutrinos](https://www.energy.gov/science/doe-explainsneutrinos) (U.S. Department of Energy) | S12-R05-TU07, S12-R06-TU15, S14-R14-TU03, S14-R15-TU13, S16-R07-TU09, S12-R08-TU07 | none |
+| Neutrinos: tiny, neutral and hard to stop | [DOE Explains...Neutrinos](https://www.energy.gov/science/doe-explainsneutrinos) (U.S. Department of Energy) | S12-R05-TU07, S12-R06-TU15, S14-R14-TU03, S14-R15-TU13, S16-R07-TU09, S12-R08-TU07 | S13-R15-B07, S15-R08-B09 |
 | Antimatter: each particle has an opposite twin | [23.2 Quarks](https://openstax.org/books/physics/pages/23-2-quarks) (OpenStax Physics) | S14-R13-TU09 | S11-R07-B12, S13-R02-B16, S13-R16-B01, S16-R05-B12 |
-| Mesons are a quark and an antiquark | [23.2 Quarks](https://openstax.org/books/physics/pages/23-2-quarks) (OpenStax Physics) | S14-R07-TU01 | S14-R14-B10, S16-R07-B03 |
-| Bosons and fermions, the two kinds of particles | [DOE Explains...Bosons and Fermions](https://www.energy.gov/science/doe-explainsbosons-and-fermions) (U.S. Department of Energy) | S15-R08-TU09 | S15-R06-B01, S15-R09-B13 |
+| Mesons are a quark and an antiquark | [23.2 Quarks](https://openstax.org/books/physics/pages/23-2-quarks) (OpenStax Physics) | S14-R07-TU01, S16-R03-TU02, S16-R05-TU18 | S14-R14-B10, S16-R07-B03 |
+| Bosons and fermions, the two kinds of particles | [DOE Explains...Bosons and Fermions](https://www.energy.gov/science/doe-explainsbosons-and-fermions) (U.S. Department of Energy) | S15-R08-TU09 | S15-R06-B01, S15-R09-B13, S12-R12-B12 |
 | Photoelectric effect: light knocks electrons out of metal | [21.2 Einstein and the Photoelectric Effect](https://openstax.org/books/physics/pages/21-2-einstein-and-the-photoelectric-effect) (OpenStax Physics) | S13-R05-TU22, S16-R01-TU12 | S11-R03-B15 |
-| Planck and the light from hot objects | [21.1 Planck and Quantum Nature of Light](https://openstax.org/books/physics/pages/21-1-planck-and-quantum-nature-of-light) (OpenStax Physics) | S13-R08-TU23 | S11-R10-B19, S14-R03-B05 |
-| Electron spin is plus or minus one half | [6.3 Development of Quantum Theory](https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory) (OpenStax Chemistry 2e) | S14-R03-TU05 | S16-R01-B16, S16-R07-B17 |
-| X-rays show where atoms are in crystals and proteins | [DOE Explains...Light Sources](https://www.energy.gov/science/doe-explainslight-sources) (U.S. Department of Energy) | S12-R10-TU01, S13-R04-TU08, S14-R05-TU10, S16-R09-TU17, S12-R15-TU23 | S12-R13-B05, S12-R15-B07, S13-R06-B15 |
+| Planck and the light from hot objects | [21.1 Planck and Quantum Nature of Light](https://openstax.org/books/physics/pages/21-1-planck-and-quantum-nature-of-light) (OpenStax Physics) | S13-R08-TU23, S15-R05-TU15 | S11-R10-B19, S14-R03-B05 |
+| Electron spin is plus or minus one half | [6.3 Development of Quantum Theory](https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory) (OpenStax Chemistry 2e) | S14-R03-TU05, S12-R09-TU17 | S16-R01-B16, S16-R07-B17, S16-R04-B11 |
+| X-rays show where atoms are in crystals and proteins | [DOE Explains...Light Sources](https://www.energy.gov/science/doe-explainslight-sources) (U.S. Department of Energy) | S12-R10-TU01, S13-R04-TU08, S14-R05-TU10, S16-R09-TU17, S12-R15-TU23, S14-R17-TU12 | S12-R13-B05, S12-R15-B07, S13-R06-B15 |
 | Superconductors have no resistance when very cold | [DOE Explains...Superconductivity](https://www.energy.gov/science/doe-explainssuperconductivity) (U.S. Department of Energy) | S13-R10-TU07, S13-R13-TU14 | S11-R08-B18 |
 | Graphene is a sheet of carbon one atom thick | [The Nobel Prize in Physics 2010: Popular Information](https://www.nobelprize.org/prizes/physics/2010/popular-information/) (The Nobel Prize) | S12-R08-TU04, S11-R16-TU17 | S12-R08-B07, S13-R01-B20, S15-R04-B15, S13-R06-B10 |
-| Potential energy: stored energy | [Forms of energy](https://www.eia.gov/energyexplained/what-is-energy/forms-of-energy.php) (U.S. Energy Information Administration) | S11-R05-TU18 | S11-R01-B13, S11-R06-B14 |
+| Potential energy: stored energy | [Forms of energy](https://www.eia.gov/energyexplained/what-is-energy/forms-of-energy.php) (U.S. Energy Information Administration) | S11-R05-TU18, S12-R01-TU12 | S11-R01-B13, S11-R06-B14 |
 | Temperature and moving particles | [Thermometers as Speedometers](https://www.physicsclassroom.com/tutorial/Thermal-Physics/heat-and-temperature/thermometers-as-speedometers) (The Physics Classroom) | S13-R12-TU04 | S13-R02-B04, S11-R04-B06, S15-R09-B01 |
-| Energy, power and kilowatt-hours | [Measuring electricity](https://www.eia.gov/energyexplained/electricity/measuring-electricity.php) (U.S. Energy Information Administration) | none | S11-R08-B16, S11-R17-B01, S11-R06-B02 |
-| What burning a fuel makes | [Where greenhouse gases come from](https://www.eia.gov/energyexplained/energy-and-the-environment/where-greenhouse-gases-come-from.php) (U.S. Energy Information Administration) | S13-R01-TU10, S12-R07-TU13, S14-R10-TU12 | S11-R05-B02, S12-R06-B07 |
+| Energy, power and kilowatt-hours | [Measuring electricity](https://www.eia.gov/energyexplained/electricity/measuring-electricity.php) (U.S. Energy Information Administration) | none | S11-R08-B16, S11-R17-B01, S11-R06-B02, S11-R06-B07 |
+| What burning a fuel makes | [Where greenhouse gases come from](https://www.eia.gov/energyexplained/energy-and-the-environment/where-greenhouse-gases-come-from.php) (U.S. Energy Information Administration) | S13-R01-TU10, S12-R07-TU13, S14-R10-TU12, S11-R01-TU13, S12-R10-TU18, S13-R02-TU11, S13-R07-TU05 | S11-R05-B02, S12-R06-B07 |
 | Air pollution from burning fuels | [Coal and the environment](https://www.eia.gov/energyexplained/coal/coal-and-the-environment.php) (U.S. Energy Information Administration) | S11-R14-TU10, S12-R05-TU12 | S11-R05-B18 |
-| Carbon capture and sequestration | [DOE Explains...Carbon Sequestration](https://www.energy.gov/science/doe-explainscarbon-sequestration) (U.S. Department of Energy) | S11-R09-TU02, S13-R02-TU04, S12-R16-TU01 | none |
-| Natural gas is mostly methane | [Natural gas explained](https://www.eia.gov/energyexplained/natural-gas/) (U.S. Energy Information Administration) | S11-R17-TU01, S15-R03-TU01 | S14-R05-B07 |
-| Hydraulic fracturing and shale | [Where our natural gas comes from](https://www.eia.gov/energyexplained/natural-gas/where-our-natural-gas-comes-from.php) (U.S. Energy Information Administration) | S11-R12-TU10, S12-R02-TU07, S12-R04-TU12 | none |
+| Carbon capture and sequestration | [DOE Explains...Carbon Sequestration](https://www.energy.gov/science/doe-explainscarbon-sequestration) (U.S. Department of Energy) | S11-R09-TU02, S13-R02-TU04, S12-R16-TU01 | S11-R14-B10, S12-R02-B04 |
+| Natural gas is mostly methane | [Natural gas explained](https://www.eia.gov/energyexplained/natural-gas/) (U.S. Energy Information Administration) | S11-R17-TU01, S15-R03-TU01, S12-R13-TU05, S13-R16-TU01 | S14-R05-B07, S11-R12-B07 |
+| Hydraulic fracturing and shale | [Where our natural gas comes from](https://www.eia.gov/energyexplained/natural-gas/where-our-natural-gas-comes-from.php) (U.S. Energy Information Administration) | S11-R12-TU10, S12-R02-TU07, S12-R04-TU12, S12-R08-TU11 | none |
 | How coal forms and its types | [Coal explained](https://www.eia.gov/energyexplained/coal/) (U.S. Energy Information Administration) | S11-R06-TU02 | S11-R08-B02, S11-R13-B09 |
 | Ethanol fuel | [Ethanol](https://www.eia.gov/energyexplained/biofuels/ethanol.php) (U.S. Energy Information Administration) | S11-R08-TU02, S12-R01-TU20, S13-R07-TU04 | none |
 | Inside a nuclear reactor | [NUCLEAR 101: How Does a Nuclear Reactor Work?](https://www.energy.gov/ne/articles/nuclear-101-how-does-nuclear-reactor-work) (U.S. Department of Energy) | none | S11-R10-B03, S12-R05-B07, S14-R14-B12 |
 | Concentrating solar power | [Solar thermal power plants](https://www.eia.gov/energyexplained/solar/solar-thermal-power-plants.php) (U.S. Energy Information Administration) | S12-R02-TU04 | S11-R07-B11, S13-R11-B04 |
 | Solar cells are made of silicon | [Solar Photovoltaic Cell Basics](https://www.energy.gov/cmei/systems/solar-photovoltaic-cell-basics) (U.S. Department of Energy) | S11-R03-TU11, S14-R07-TU04, S16-R07-TU03 | none |
-| Baseload and intermittent power | [Electricity generation, capacity, and sales in the United States](https://www.eia.gov/energyexplained/electricity/electricity-in-the-us-generation-capacity-and-sales.php) (U.S. Energy Information Administration) | S11-R04-TU06, S11-R12-TU07, S13-R10-TU18 | none |
-| Dry cells and rechargeable batteries | [17.5 Batteries and Fuel Cells](https://openstax.org/books/chemistry-2e/pages/17-5-batteries-and-fuel-cells) (OpenStax Chemistry 2e) | none | S11-R10-B10, S12-R09-B17, S12-R16-B12, S12-R09-B12 |
+| Baseload and intermittent power | [Electricity generation, capacity, and sales in the United States](https://www.eia.gov/energyexplained/electricity/electricity-in-the-us-generation-capacity-and-sales.php) (U.S. Energy Information Administration) | S11-R04-TU06, S11-R12-TU07, S13-R10-TU18 | S11-R16-B08 |
+| Dry cells and rechargeable batteries | [17.5 Batteries and Fuel Cells](https://openstax.org/books/chemistry-2e/pages/17-5-batteries-and-fuel-cells) (OpenStax Chemistry 2e) | S12-R15-TU07 | S11-R10-B10, S12-R09-B17, S12-R16-B12, S12-R09-B12, S11-R07-B16, S12-R17-B18 |
 | Lithium-ion batteries in cars and electronics | [Batteries for Electric Vehicles](https://afdc.energy.gov/vehicles/electric-batteries) (U.S. Department of Energy) | none | S11-R02-B01, S13-R09-B03, S16-R01-B10 |
 | What lithium-ion batteries are made of | [Lithium-Ion Battery](https://www.cei.washington.edu/research/energy-storage/lithium-ion-battery/) (University of Washington Clean Energy Institute) | S12-R10-TU07, S15-R08-TU14 | S15-R06-B06 |
 | Machine learning and neural networks | [Machine learning, explained](https://mitsloan.mit.edu/ideas-made-to-matter/machine-learning-explained) (MIT Sloan) | S15-R10-TU07 | S14-R15-B05, S16-R05-B06 |
@@ -170,53 +171,53 @@ Please answer per concept: agree, change (say what), or remove.
 | Lone pairs in Lewis diagrams | [Lewis Electron Dot Structures](https://www.physicsclassroom.com/tutorial/chemical-bonding-and-molecular-shape/covalent-bonding/lewis-electron-dot-structures) (The Physics Classroom) | S11-R16-TU13, S12-R08-TU15, S15-R09-TU06 | S11-R14-B06, S12-R10-B10 |
 | Shapes of molecules (VSEPR) | [Advanced VSEPR](https://www.physicsclassroom.com/tutorial/chemical-bonding-and-molecular-shape/molecular-shape/advanced-vsepr) (The Physics Classroom) | S11-R12-TU21, S11-R15-TU23, S15-R05-TU10 | S15-R04-B13, S16-R03-B12, S13-R12-B22 |
 | Polar molecules | [Polar Molecules](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/09%3A_Covalent_Bonding/9.17%3A_Polar_Molecules) (CK-12 on LibreTexts) | S13-R08-TU15 | S12-R13-B07, S13-R13-B23, S14-R11-B02, S15-R07-B08, S12-R12-B22 |
-| Hydrogen bonds | [Hydrogen Bonding](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/09%3A_Covalent_Bonding/9.19%3A_Hydrogen_Bonding) (CK-12 on LibreTexts) | S11-R07-TU09, S13-R02-TU22, S12-R10-TU14 | S14-R10-B17, S14-R13-B09 |
+| Hydrogen bonds | [Hydrogen Bonding](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/09%3A_Covalent_Bonding/9.19%3A_Hydrogen_Bonding) (CK-12 on LibreTexts) | S11-R07-TU09, S13-R02-TU22, S12-R10-TU14 | S14-R10-B17, S14-R13-B09, S11-R16-B19 |
 | Counting atoms in a formula | [2.4 Chemical Formulas](https://openstax.org/books/chemistry-2e/pages/2-4-chemical-formulas) (OpenStax Chemistry 2e) | S13-R16-TU02, S11-R17-TU21 | S11-R03-B19 |
 | Writing formulas for ionic compounds | [Formulas for Binary Ionic Compounds](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/07%3A_Chemical_Nomenclature/7.08%3A_Formulas_for_Binary_Ionic_Compounds) (CK-12 on LibreTexts) | S13-R02-TU16, S12-R14-TU17 | S16-R03-B06, S13-R17-B04, S14-R10-B04, S16-R01-B02 |
 | Naming compounds | [2.7 Chemical Nomenclature](https://openstax.org/books/chemistry-2e/pages/2-7-chemical-nomenclature) (OpenStax Chemistry 2e) | S11-R02-TU05, S11-R14-TU11, S12-R05-TU19 | S12-R01-B09, S11-R13-B02 |
 | Oxidation numbers | [Assigning Oxidation Numbers](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/22%3A_Oxidation-Reduction_Reactions/22.06%3A_Assigning_Oxidation_Numbers) (CK-12 on LibreTexts) | S16-R07-TU15, S14-R13-TU07, S14-R10-TU17 | S11-R16-B13, S12-R07-B20, S13-R12-B12, S16-R09-B13, S13-R03-B03, S16-R08-B14, S12-R09-B11, S13-R04-B12, S11-R17-B21, S16-R04-B17 |
-| Empirical formulas | [Empirical Formula](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/07%3A_Chemical_Nomenclature/7.02%3A_Empirical_Formula) (CK-12 on LibreTexts) | S13-R04-TU13 | S11-R14-B11, S14-R03-B23, S12-R11-B04 |
+| Empirical formulas | [Empirical Formula](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/07%3A_Chemical_Nomenclature/7.02%3A_Empirical_Formula) (CK-12 on LibreTexts) | S13-R04-TU13 | S11-R14-B11, S14-R03-B23, S12-R11-B04, S13-R17-B23 |
 | Molar mass | [Molar Mass](https://www.physicsclassroom.com/tutorial/mole/quantitative-analysis-of-compounds/molar-mass) (The Physics Classroom) | S13-R15-TU09 | S12-R06-B17, S12-R14-B02, S14-R10-B01, S16-R01-B08, S13-R11-B16, S15-R08-B07, S13-R01-B06 |
 | Mole ratios from an equation | [Mole Ratios](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/12%3A_Stoichiometry/12.02%3A_Mole_Ratios) (CK-12 on LibreTexts) | S11-R03-TU19 | S12-R08-B12, S12-R14-B17, S14-R13-B17, S15-R01-B06, S15-R05-B05 |
-| Reactants and products | [Reactants and Products](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.17%3A_Reactants_and_Products) (CK-12 on LibreTexts) | S12-R05-TU11, S13-R06-TU03 | S13-R16-B02 |
+| Reactants and products | [Reactants and Products](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.17%3A_Reactants_and_Products) (CK-12 on LibreTexts) | S12-R05-TU11, S13-R06-TU03 | S13-R16-B02, S12-R04-B08 |
 | Balancing equations | [Balancing Equations](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/11%3A_Chemical_Reactions/11.03%3A_Balancing_Equations) (CK-12 on LibreTexts) | S14-R17-TU17 | S12-R16-B16, S13-R05-B01, S13-R01-B12, S13-R09-B22 |
 | Oxidation and reduction | [Oxidation and Reduction](https://www.physicsclassroom.com/tutorial/electrochemistry/redox-reactions/oxidation-and-reduction) (The Physics Classroom) | S13-R07-TU15, S16-R06-TU11, S13-R05-TU15 | S13-R12-B09 |
 | Which reactions are redox reactions | [Identifying Reaction Types](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/22%3A_Oxidation-Reduction_Reactions/22.08%3A_Identifying_Reaction_Types) (CK-12 on LibreTexts) | S11-R12-TU17, S12-R17-TU18 | S13-R14-B02, S12-R01-B20 |
 | Cathode, anode and electroplating | [Electrolysis and Its Applications](https://www.physicsclassroom.com/tutorial/electrochemistry/electrolytic-cells/electrolysis-and-its-applications) (The Physics Classroom) | S16-R05-TU10 | S13-R11-B10, S13-R11-B20 |
-| The activity series of metals | [Activity Series](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/11%3A_Chemical_Reactions/11.08%3A_Activity_Series) (CK-12 on LibreTexts) | S11-R10-TU19 | S15-R10-B10, S16-R05-B18 |
-| Activation energy | [The Collision Model of Reactions](https://www.physicsclassroom.com/tutorial/kinetics-and-equilibrium/kinetics-of-reactions/collision-model-of-reactions) (The Physics Classroom) | S12-R10-TU23, S13-R17-TU04, S14-R14-TU15, S12-R16-TU08, S13-R15-TU13 | none |
-| Catalysts | [DOE Explains...Catalysts](https://www.energy.gov/science/doe-explainscatalysts) (U.S. Department of Energy) | S13-R08-TU07, S14-R17-TU09, S13-R16-TU12 | S15-R03-B14 |
+| The activity series of metals | [Activity Series](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/11%3A_Chemical_Reactions/11.08%3A_Activity_Series) (CK-12 on LibreTexts) | S11-R10-TU19 | S15-R10-B10, S16-R05-B18, S15-R09-B06 |
+| Activation energy | [The Collision Model of Reactions](https://www.physicsclassroom.com/tutorial/kinetics-and-equilibrium/kinetics-of-reactions/collision-model-of-reactions) (The Physics Classroom) | S12-R10-TU23, S13-R17-TU04, S14-R14-TU15, S12-R16-TU08, S13-R15-TU13, S12-R12-TU12 | none |
+| Catalysts | [DOE Explains...Catalysts](https://www.energy.gov/science/doe-explainscatalysts) (U.S. Department of Energy) | S13-R08-TU07, S14-R17-TU09, S13-R16-TU12 | S15-R03-B14, S12-R17-B11 |
 | What changes the speed of a reaction | [Factors Affecting Reaction Rates](https://www.physicsclassroom.com/tutorial/kinetics-and-equilibrium/kinetics-of-reactions/factors-affecting-reaction-rates) (The Physics Classroom) | none | S12-R08-B20, S16-R07-B01, S12-R03-B07, S12-R15-B10 |
 | Exothermic and endothermic | [Exothermic and Endothermic Processes](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/17%3A_Thermochemistry/17.03%3A_Exothermic_and_Endothermic_Processes) (CK-12 on LibreTexts) | S11-R08-TU16, S12-R06-TU14, S14-R03-TU03, S16-R05-TU04 | none |
 | Specific heat | [5.1 Energy Basics](https://openstax.org/books/chemistry-2e/pages/5-1-energy-basics) (OpenStax Chemistry 2e) | none | S14-R04-B13, S13-R14-B07, S15-R06-B09 |
 | Enthalpy and Hess's law | [5.3 Enthalpy](https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy) (OpenStax Chemistry 2e) | S16-R06-TU05 | S16-R07-B07, S11-R14-B17 |
-| Density | [Density](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/03%3A_Measurements/3.11%3A_Density) (CK-12 on LibreTexts) | S14-R02-TU06, S15-R04-TU03, S16-R01-TU02 | S12-R04-B03, S14-R15-B08, S13-R06-B07 |
+| Density | [Density](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/03%3A_Measurements/3.11%3A_Density) (CK-12 on LibreTexts) | S14-R02-TU06, S15-R04-TU03, S16-R01-TU02 | S12-R04-B03, S14-R15-B08, S13-R06-B07, S13-R08-B15 |
 | Extensive and intensive properties | [Extensive and Intensive Properties](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.04%3A_Extensive_and_Intensive_Properties) (CK-12 on LibreTexts) | S11-R02-TU20, S14-R09-TU21 | S15-R01-B01 |
-| Physical and chemical changes | [Chemical and Physical Changes](https://www.physicsclassroom.com/tutorial/matter/properties-of-matter/physical-chemical-changes) (The Physics Classroom) | S12-R04-TU13, S13-R08-TU01, S14-R05-TU13 | S11-R06-B11, S13-R15-B04 |
+| Physical and chemical changes | [Chemical and Physical Changes](https://www.physicsclassroom.com/tutorial/matter/properties-of-matter/physical-chemical-changes) (The Physics Classroom) | S12-R04-TU13, S13-R08-TU01, S14-R05-TU13, S14-R10-TU08 | S11-R06-B11, S13-R15-B04 |
 | Solids, liquids and gases | [States of Matter](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.05%3A_States_of_Matter) (CK-12 on LibreTexts) | S14-R16-TU13, S11-R08-TU08 | S12-R05-B01, S12-R01-B12 |
 | Names of the changes of state | [Boiling and Melting](https://www.physicsclassroom.com/tutorial/solids-liquids-and-intermolecular-forces/properties-of-liquids/boiling-and-melting) (The Physics Classroom) | S11-R13-TU02, S11-R13-TU20, S12-R07-TU05, S14-R13-TU12, S13-R14-TU02, S13-R11-TU05 | none |
 | Heat in changes of state | [Heats of Fusion and Solidification](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/17%3A_Thermochemistry/17.10%3A_Heats_of_Fusion_and_Solidification) (CK-12 on LibreTexts) | S11-R11-TU03, S13-R11-TU20, S13-R03-TU10 | S12-R06-B14, S13-R09-B01 |
 | The triple point | [10.4 Phase Diagrams](https://openstax.org/books/chemistry-2e/pages/10-4-phase-diagrams) (OpenStax Chemistry 2e) | S11-R14-TU17, S13-R14-TU23, S15-R09-TU11 | none |
-| Amorphous solids | [Amorphous Solids](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/13%3A_States_of_Matter/13.17%3A_Amorphous_Solids) (CK-12 on LibreTexts) | S12-R07-TU15, S13-R12-TU22, S14-R17-TU14 | S13-R16-B08 |
+| Amorphous solids | [Amorphous Solids](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/13%3A_States_of_Matter/13.17%3A_Amorphous_Solids) (CK-12 on LibreTexts) | S12-R07-TU15, S13-R12-TU22, S14-R17-TU14 | S13-R16-B08, S14-R05-B10, S16-R09-B03 |
 | Homogeneous and heterogeneous mixtures | [Mixture](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.07%3A_Mixture) (CK-12 on LibreTexts) | S16-R02-TU10, S16-R05-TU16 | S13-R08-B01, S12-R06-B03 |
-| Colloids | [Colloids](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/15%3A_Water/15.11%3A_Colloids) (CK-12 on LibreTexts) | S12-R03-TU04, S14-R11-TU02, S16-R09-TU03 | S12-R01-B04, S13-R03-B04 |
-| Separating mixtures | [Separating Mixtures](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.10%3A_Separating_Mixtures) (CK-12 on LibreTexts) | S12-R06-TU17, S12-R09-TU15, S12-R14-TU23 | S13-R02-B11 |
+| Colloids | [Colloids](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/15%3A_Water/15.11%3A_Colloids) (CK-12 on LibreTexts) | S12-R03-TU04, S14-R11-TU02, S16-R09-TU03, S14-R07-TU11 | S12-R01-B04, S13-R03-B04 |
+| Separating mixtures | [Separating Mixtures](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/02%3A_Matter_and_Change/2.10%3A_Separating_Mixtures) (CK-12 on LibreTexts) | S12-R06-TU17, S12-R09-TU15, S12-R14-TU23, S12-R03-TU18 | S13-R02-B11 |
 | Alloys | [Alloys](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/08%3A_Ionic_and_Metallic_Bonding/8.12%3A_Alloys) (CK-12 on LibreTexts) | none | S12-R03-B03, S13-R03-B18, S13-R05-B07 |
 | Boyle's law: pressure and volume | [Boyle's Law](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/14%3A_The_Behavior_of_Gases/14.03%3A_Boyle's_Law) (CK-12 on LibreTexts) | S13-R15-TU04 | S13-R01-B09, S12-R08-B15 |
 | Avogadro's law and molar volume | [Avogadro's Hypothesis and Molar Volume](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/10%3A_The_Mole/10.06%3A_Avogadro's_Hypothesis_and_Molar_Volume) (CK-12 on LibreTexts) | S13-R09-TU22 | S13-R04-B13, S11-R12-B08 |
 | Solutes and solvents | [What is a Solution?](https://www.physicsclassroom.com/tutorial/solutions/model-of-solutions/what-is-a-solution) (The Physics Classroom) | S12-R03-TU13, S13-R05-TU01, S12-R16-TU23, S14-R16-TU20 | S14-R04-B23 |
 | Molarity and dilution | [3.3 Molarity](https://openstax.org/books/chemistry-2e/pages/3-3-molarity) (OpenStax Chemistry 2e) | S14-R14-TU20 | S13-R12-B16, S14-R12-B04 |
-| The pH scale | [The pH Scale](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.09%3A_The_pH_Scale) (CK-12 on LibreTexts) | S12-R06-TU07, S12-R07-TU08, S14-R04-TU17, S13-R10-TU05, S13-R01-TU06, S11-R01-TU16 | S12-R03-B10, S16-R04-B03 |
+| The pH scale | [The pH Scale](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.09%3A_The_pH_Scale) (CK-12 on LibreTexts) | S12-R06-TU07, S12-R07-TU08, S14-R04-TU17, S13-R10-TU05, S13-R01-TU06, S11-R01-TU16, S12-R14-TU05 | S12-R03-B10, S16-R04-B03 |
 | pH goes in steps of ten | [The pH Scale](https://www.physicsclassroom.com/tutorial/acids-and-bases/acids-and-bases-in-aqueous-solutions/ph-scale) (The Physics Classroom) | S14-R10-TU20, S13-R12-TU03, S15-R02-TU10 | S13-R10-B14, S13-R16-B16 |
 | Strong and weak acids | [Strong and Weak Acids and Acid Ionization Constant](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.12%3A_Strong_and_Weak_Acids_and_Acid_Ionization_Constant_(K_texta)) (CK-12 on LibreTexts) | S11-R10-TU06 | S11-R13-B20, S12-R10-B23, S16-R02-B06 |
 | Neutralization | [Neutralization Reaction and Net Ionic Equations for Neutralization Reactions](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.16%3A_Neutralization_Reaction_and_Net_Ionic_Equations_for_Neutralization_Reactions) (CK-12 on LibreTexts) | S12-R15-TU17, S13-R03-TU03, S15-R01-TU06, S16-R01-TU08 | S15-R03-B09 |
 | Acids give H⁺ and bases take it (Brønsted-Lowry) | [Brønsted-Lowry Acid-Base Reactions](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/21%3A_Acids_and_Bases/21.06%3A_Brnsted-Lowry_Acid-Base_Reactions) (CK-12 on LibreTexts) | S16-R09-TU13, S12-R16-TU05 | S16-R04-B09 |
-| Alkanes: methane, ethane, propane, butane | [Straight-Chain Alkanes](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.02%3A_Straight-Chain_Alkanes) (CK-12 on LibreTexts) | S12-R17-TU23, S14-R15-TU19, S12-R08-TU12 | S13-R06-B14 |
+| Alkanes: methane, ethane, propane, butane | [Straight-Chain Alkanes](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.02%3A_Straight-Chain_Alkanes) (CK-12 on LibreTexts) | S12-R17-TU23, S14-R15-TU19, S12-R08-TU12 | S13-R06-B14, S12-R13-B23 |
 | Alkenes have a carbon-carbon double bond | [Alkenes and Alkynes](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.04%3A_Alkenes_and_Alkynes) (CK-12 on LibreTexts) | S14-R11-TU03 | S12-R09-B05, S14-R14-B15, S13-R14-B08 |
 | Isomers | [Isomers](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.05%3A_Isomers) (CK-12 on LibreTexts) | S12-R07-TU20, S13-R11-TU16, S15-R08-TU07 | S14-R08-B07 |
 | Alcohols have an -OH group | [Alcohols](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.09%3A_Alcohols) (CK-12 on LibreTexts) | S13-R13-TU10 | S12-R07-B08, S12-R14-B20 |
 | Amines contain nitrogen | [Amines](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.14%3A_Amines) (CK-12 on LibreTexts) | S13-R17-TU23, S15-R06-TU09 | S12-R11-B20 |
-| Carboxylic acids have a -COOH group | [Carboxylic Acids](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.12%3A_Carboxylic_Acids) (CK-12 on LibreTexts) | S12-R10-TU10, S16-R09-TU07, S12-R03-TU21 | S14-R05-B20, S15-R02-B12 |
+| Carboxylic acids have a -COOH group | [Carboxylic Acids](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.12%3A_Carboxylic_Acids) (CK-12 on LibreTexts) | S12-R10-TU10, S16-R09-TU07, S12-R03-TU21, S16-R06-TU01 | S14-R05-B20, S15-R02-B12 |
 | Esters come from an acid and an alcohol | [Condensation Reactions](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.18%3A_Condensation_Reactions) (CK-12 on LibreTexts) | S15-R10-TU10 | S16-R09-B07, S15-R10-B07 |
 | Polymers are long chains of small units | [Polymerization - Addition Polymers](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.19%3A_Polymerization_-_Addition_Polymers) (CK-12 on LibreTexts) | S14-R04-TU07, S14-R12-TU07 | S13-R13-B03 |
 | Planning a fair test | [Fair tests: A do-it-yourself guide](https://undsci.berkeley.edu/fair-tests-a-do-it-yourself-guide/) (Understanding Science, UC Berkeley) | none | none |
@@ -385,6 +386,144 @@ Please answer per concept: agree, change (say what), or remove.
 | Cartilage and tendons | [4.3 Connective Tissue Supports and Protects](https://openstax.org/books/anatomy-and-physiology-2e/pages/4-3-connective-tissue-supports-and-protects) (OpenStax Anatomy and Physiology 2e) | S11-R06-TU09, S13-R10-TU09, S16-R05-TU06 | S16-R07-B15 |
 | Collagen | [4.3 Connective Tissue Supports and Protects](https://openstax.org/books/anatomy-and-physiology-2e/pages/4-3-connective-tissue-supports-and-protects) (OpenStax Anatomy and Physiology 2e) | S12-R04-TU14 | S11-R13-B19, S12-R14-B21 |
 | From egg to embryo | [18.3 Human Reproduction](https://openstax.org/books/concepts-biology/pages/18-3-human-reproduction) (OpenStax Concepts of Biology) | S14-R05-TU12, S16-R01-TU01, S11-R04-TU14 | S11-R07-B02, S14-R13-B08, S16-R08-B01 |
+| Energy sources and forms | [Sources of energy](https://www.eia.gov/energyexplained/what-is-energy/sources-of-energy.php) (U.S. Energy Information Administration) | S11-R05-TU02, S11-R11-TU09, S11-R04-TU16 | none |
+| Energy use in the United States | [U.S. energy facts explained](https://www.eia.gov/energyexplained/us-energy-facts/) (U.S. Energy Information Administration) | S11-R06-TU14, S11-R14-TU12, S11-R15-TU02 | S11-R02-B16, S11-R03-B11, S11-R14-B12 |
+| How homes use energy | [Energy use in homes](https://www.eia.gov/energyexplained/use-of-energy/homes.php) (U.S. Energy Information Administration) | S11-R13-TU12 | S11-R14-B05, S11-R09-B07 |
+| Appliance power and efficiency | [Energy efficiency and conservation](https://www.eia.gov/energyexplained/use-of-energy/efficiency-and-conservation.php) (U.S. Energy Information Administration) | S11-R01-TU01, S11-R09-TU07 | S11-R11-B07, S11-R09-B02, S11-R03-B18 |
+| Heat pumps and dehumidifiers | [Geothermal heat pumps](https://www.eia.gov/energyexplained/geothermal/geothermal-heat-pumps.php) (U.S. Energy Information Administration) | S11-R11-TU01 | S11-R15-B09 |
+| Which way to face the Sun | [Where solar is found and used](https://www.eia.gov/energyexplained/solar/where-solar-is-found.php) (U.S. Energy Information Administration) | S11-R13-TU04 | S11-R07-B03 |
+| Electric, hybrid and gasoline cars | [Electric Vehicles](https://afdc.energy.gov/vehicles/electric) (U.S. Department of Energy, Alternative Fuels Data Center) | none | S11-R12-B04, S11-R17-B12 |
+| Octane and cetane numbers | [Octane in depth](https://www.eia.gov/energyexplained/gasoline/octane-in-depth.php) (U.S. Energy Information Administration) | S11-R17-TU07, S12-R11-TU04 | none |
+| Refining crude oil | [The refining process](https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php) (U.S. Energy Information Administration) | S11-R03-TU18 | S11-R04-B16, S11-R12-B10 |
+| What coal is used for | [Use of coal](https://www.eia.gov/energyexplained/coal/use-of-coal.php) (U.S. Energy Information Administration) | none | S11-R04-B08, S11-R10-B08 |
+| Where coal is found | [How much coal is left](https://www.eia.gov/energyexplained/coal/how-much-coal-is-left.php) (U.S. Energy Information Administration) | S11-R10-TU08, S11-R08-TU09, S11-R04-TU08 | none |
+| How hydrogen is made | [Hydrogen production](https://www.eia.gov/energyexplained/hydrogen/production-of-hydrogen.php) (U.S. Energy Information Administration) | S12-R06-TU10, S11-R16-TU10 | none |
+| Biofuels from plants | [Biodiesel, renewable diesel, and other biofuels](https://www.eia.gov/energyexplained/biofuels/biodiesel-rd-other-basics.php) (U.S. Energy Information Administration) | S11-R05-TU08, S12-R06-TU05 | S13-R10-B01, S12-R10-B07 |
+| Energy from biomass and waste | [Biomass explained](https://www.eia.gov/energyexplained/biomass/) (U.S. Energy Information Administration) | S11-R10-TU03, S11-R11-TU07 | S11-R13-B04, S12-R05-B04 |
+| Geothermal power | [Geothermal power plants](https://www.eia.gov/energyexplained/geothermal/geothermal-power-plants.php) (U.S. Energy Information Administration) | S11-R03-TU01, S11-R07-TU11, S11-R16-TU08 | none |
+| Power from wind turbines | [Types of wind turbines](https://www.eia.gov/energyexplained/wind/types-of-wind-turbines.php) (U.S. Energy Information Administration) | S12-R16-TU12 | S11-R17-B07, S11-R11-B09, S11-R01-B14 |
+| Tidal power | [Tidal power](https://www.eia.gov/energyexplained/hydropower/tidal-power.php) (U.S. Energy Information Administration) | S11-R15-TU09 | none |
+| How efficient power plants are | [What Is CHP?](https://www.epa.gov/chp/what-chp) (U.S. Environmental Protection Agency) | S11-R02-TU16, S11-R15-TU07, S11-R07-TU16 | none |
+| Nuclear fuel and its waste | [The nuclear fuel cycle](https://www.eia.gov/energyexplained/nuclear/the-nuclear-fuel-cycle.php) (U.S. Energy Information Administration) | none | S11-R13-B12, S12-R10-B18, S12-R14-B13, S13-R17-B01 |
+| Nuclear power for spacecraft | [Radioisotope Power Systems](https://science.nasa.gov/planetary-science/programs/radioisotope-power-systems/) (NASA) | none | S11-R16-B10 |
+| Tokamaks and fusion | [DOE Explains...Tokamaks](https://www.energy.gov/science/doe-explainstokamaks) (U.S. Department of Energy) | none | S14-R10-B12, S15-R07-B15 |
+| How lithium-ion and sodium-ion batteries work | [Lithium-Ion Battery](https://www.cei.washington.edu/research/energy-storage/lithium-ion-battery/) (University of Washington Clean Energy Institute) | S12-R09-TU12, S12-R13-TU14, S12-R17-TU11, S15-R07-TU15 | S12-R04-B12, S15-R03-B01 |
+| What the national labs are known for | [DOE Explains...Particle Accelerators](https://www.energy.gov/science/doe-explainsparticle-accelerators) (U.S. Department of Energy) | S13-R14-TU05 | S11-R16-B01, S12-R02-B16, S12-R04-B04, S12-R05-B12, S12-R06-B15, S12-R10-B01 |
+| Turning carbon dioxide into fuels | [DOE Explains...Catalysts](https://www.energy.gov/science/doe-explainscatalysts) (U.S. Department of Energy) | S12-R15-TU01, S15-R04-TU15 | S14-R11-B11 |
+| Circuits and their parts | [19.2 Series Circuits](https://openstax.org/books/physics/pages/19-2-series-circuits) (OpenStax Physics) | S12-R17-TU21, S14-R06-TU16, S14-R08-TU18, S16-R08-TU06 | none |
+| Generators and alternating current | [20.2 Motors, Generators, and Transformers](https://openstax.org/books/physics/pages/20-2-motors-generators-and-transformers) (OpenStax Physics) | none | S12-R12-B19, S14-R12-B16, S14-R17-B21 |
+| Static electricity and charge | [18.1 Electrical Charges, Conservation of Charge, and Transfer of Charge](https://openstax.org/books/physics/pages/18-1-electrical-charges-conservation-of-charge-and-transfer-of-charge) (OpenStax Physics) | S13-R04-TU17, S14-R05-TU20, S11-R17-TU14 | S13-R15-B09, S14-R16-B16 |
+| Electric potential of a point charge | [18.4 Electric Potential](https://openstax.org/books/physics/pages/18-4-electric-potential) (OpenStax Physics) | none | S11-R11-B20 |
+| Magnets and their poles | [20.1 Magnetic Fields, Field Lines, and Force](https://openstax.org/books/physics/pages/20-1-magnetic-fields-field-lines-and-force) (OpenStax Physics) | S11-R04-TU17, S13-R07-TU20, S14-R08-TU12, S13-R04-TU12, S16-R03-TU08, S14-R16-TU15 | none |
+| Kinds of magnetic materials | [12.7 Magnetism in Matter](https://openstax.org/books/university-physics-volume-2/pages/12-7-magnetism-in-matter) (OpenStax University Physics) | S15-R10-TU12 | S12-R14-B23, S13-R05-B12, S14-R13-B13 |
+| Forms of energy and how they change | [Forms of energy](https://www.eia.gov/energyexplained/what-is-energy/forms-of-energy.php) (U.S. Energy Information Administration) | S12-R05-TU15, S13-R02-TU13, S11-R12-TU14 | S11-R08-B15, S12-R05-B11, S12-R07-B05, S14-R10-B20 |
+| What infrared, ultraviolet and X-rays do | [15.1 The Electromagnetic Spectrum](https://openstax.org/books/physics/pages/15-1-the-electromagnetic-spectrum) (OpenStax Physics) | S12-R01-TU10, S13-R07-TU13, S13-R09-TU17, S14-R04-TU02, S15-R08-TU04 | none |
+| What light is and how fast it goes | [10.1 Postulates of Special Relativity](https://openstax.org/books/physics/pages/10-1-postulates-of-special-relativity) (OpenStax Physics) | S11-R01-TU08 | S13-R06-B05, S14-R06-B07, S16-R03-B16 |
+| Seeing inside things | [22.5 Medical Applications of Radioactivity: Diagnostic Imaging and Radiation](https://openstax.org/books/physics/pages/22-5-medical-applications-of-radioactivity-diagnostic-imaging-and-radiation) (OpenStax Physics) | none | S12-R11-B10, S12-R17-B06, S14-R01-B20 |
+| CCD camera sensors | [The Nobel Prize in Physics 2009: Popular Information](https://www.nobelprize.org/prizes/physics/2009/popular-information/) (The Nobel Prize) | S11-R08-TU06 | S14-R14-B03 |
+| Colors from tiny patterns | [Opals](https://www.webexhibits.org/causesofcolor/15F.html) (WebExhibits, Causes of Color) | S11-R14-TU05 | S15-R05-B07 |
+| Polarized light and liquid crystals | [1.7 Polarization](https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization) (OpenStax University Physics) | none | S12-R01-B10, S14-R07-B09 |
+| Conductors, semiconductors and diodes | [9.7 Semiconductor Devices](https://openstax.org/books/university-physics-volume-3/pages/9-7-semiconductor-devices) (OpenStax University Physics) | S14-R15-TU08, S16-R05-TU12, S15-R09-TU13 | S14-R05-B23 |
+| Fluorescence and quantum dots | [The Nobel Prize in Chemistry 2023: Popular Information](https://www.nobelprize.org/prizes/chemistry/2023/popular-information/) (The Nobel Prize) | S15-R05-TU12 | S14-R15-B13, S16-R09-B15 |
+| Very low temperatures | [Heike Kamerlingh Onnes: Facts](https://www.nobelprize.org/prizes/physics/1913/onnes/facts/) (The Nobel Prize) | S11-R02-TU08, S15-R07-TU10 | S13-R17-B06 |
+| Piezoelectric materials | [17.7 Ultrasound](https://openstax.org/books/college-physics-2e/pages/17-7-ultrasound) (OpenStax College Physics 2e) | none | S15-R08-B04 |
+| Surface tension | [11.8 Cohesion and Adhesion in Liquids: Surface Tension and Capillary Action](https://openstax.org/books/college-physics-2e/pages/11-8-cohesion-and-adhesion-in-liquids-surface-tension-and-capillary-action) (OpenStax College Physics 2e) | S12-R09-TU01, S14-R02-TU22 | none |
+| Viscosity and turbulence | [12.4 Viscosity and Laminar Flow; Poiseuille’s Law](https://openstax.org/books/college-physics-2e/pages/12-4-viscosity-and-laminar-flow-poiseuilles-law) (OpenStax College Physics 2e) | S13-R12-TU09 | S14-R08-B02 |
+| Plasma | [1.2 Phases and Classification of Matter](https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter) (OpenStax Chemistry 2e) | S13-R04-TU04 | S13-R03-B07 |
+| How fluids flow | [12.1 Flow Rate and Its Relation to Velocity](https://openstax.org/books/college-physics-2e/pages/12-1-flow-rate-and-its-relation-to-velocity) (OpenStax College Physics 2e) | S11-R13-TU18, S16-R09-TU05 | S13-R01-B04 |
+| Pascal's principle | [11.5 Pascal’s Principle](https://openstax.org/books/college-physics-2e/pages/11-5-pascals-principle) (OpenStax College Physics 2e) | none | S14-R09-B08 |
+| Thermal expansion | [13.2 Thermal Expansion of Solids and Liquids](https://openstax.org/books/college-physics-2e/pages/13-2-thermal-expansion-of-solids-and-liquids) (OpenStax College Physics 2e) | S15-R01-TU08 | S16-R04-B07 |
+| Working with units | [1.6 Mathematical Treatment of Measurement Results](https://openstax.org/books/chemistry-2e/pages/1-6-mathematical-treatment-of-measurement-results) (OpenStax Chemistry 2e) | S14-R11-TU18 | S11-R12-B14, S13-R03-B13 |
+| Vectors and scalars | [5.1 Vector Addition and Subtraction: Graphical Methods](https://openstax.org/books/physics/pages/5-1-vector-addition-and-subtraction-graphical-methods) (OpenStax Physics) | S11-R16-TU03 | S12-R07-B23 |
+| Scientific models | [1.2 The Scientific Methods](https://openstax.org/books/physics/pages/1-2-the-scientific-methods) (OpenStax Physics) | S13-R07-TU08 | none |
+| Acceleration in a circle | [6.2 Uniform Circular Motion](https://openstax.org/books/physics/pages/6-2-uniform-circular-motion) (OpenStax Physics) | none | S12-R12-B03, S14-R07-B06 |
+| Net force | [4.3 Newton's Second Law of Motion](https://openstax.org/books/physics/pages/4-3-newtons-second-law-of-motion) (OpenStax Physics) | S11-R14-TU13, S16-R01-TU06 | S13-R08-B12, S14-R02-B13 |
+| Contact forces and forces at a distance | [4.1 Force](https://openstax.org/books/physics/pages/4-1-force) (OpenStax Physics) | S16-R03-TU04 | S12-R06-B23, S12-R09-B01, S14-R08-B21 |
+| The period of a pendulum | [16.4 The Simple Pendulum](https://openstax.org/books/college-physics-2e/pages/16-4-the-simple-pendulum) (OpenStax College Physics 2e) | none | S11-R04-B09 |
+| Simple machines and levers | [9.3 Simple Machines](https://openstax.org/books/physics/pages/9-3-simple-machines) (OpenStax Physics) | S12-R02-TU13, S14-R09-TU04 | S12-R08-B23, S14-R06-B11 |
+| Center of mass | [9.6 Center of Mass](https://openstax.org/books/university-physics-volume-1/pages/9-6-center-of-mass) (OpenStax University Physics) | S16-R08-TU12 | S11-R15-B14 |
+| Spinning and angular speed | [6.1 Angle of Rotation and Angular Velocity](https://openstax.org/books/physics/pages/6-1-angle-of-rotation-and-angular-velocity) (OpenStax Physics) | none | S13-R16-B20, S14-R09-B04, S16-R05-B14, S14-R06-B02 |
+| Rolling down a ramp | [11.1 Rolling Motion](https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion) (OpenStax University Physics) | none | S15-R09-B11 |
+| Work done by a changing force | [7.1 Work](https://openstax.org/books/university-physics-volume-1/pages/7-1-work) (OpenStax University Physics) | none | S12-R13-B19, S14-R15-B23 |
+| Scattering of light | [Why Is the Sky Blue?](https://spaceplace.nasa.gov/blue-sky/en/) (NASA Space Place) | none | S12-R01-B06, S12-R12-B09 |
+| Waves that act like particles | [21.3 The Dual Nature of Light](https://openstax.org/books/physics/pages/21-3-the-dual-nature-of-light) (OpenStax Physics) | none | S11-R12-B17, S14-R17-B03, S15-R06-B04 |
+| Quantum tunneling | [7.6 The Quantum Tunneling of Particles through Potential Barriers](https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers) (OpenStax University Physics) | S11-R07-TU12 | none |
+| Qubits | [DOE Explains...Quantum Computing](https://www.energy.gov/science/doe-explainsquantum-computing) (U.S. Department of Energy) | none | S15-R01-B03, S14-R09-B10 |
+| Electrons and their lowest energy | [22.1 The Structure of the Atom](https://openstax.org/books/physics/pages/22-1-the-structure-of-the-atom) (OpenStax Physics) | S15-R03-TU06 | S15-R01-B13 |
+| Phase changes | [11.3 Phase Change and Latent Heat](https://openstax.org/books/physics/pages/11-3-phase-change-and-latent-heat) (OpenStax Physics) | S15-R02-TU07 | S11-R07-B09, S16-R05-B08 |
+| The nucleus and its size | [10.1 Properties of Nuclei](https://openstax.org/books/university-physics-volume-3/pages/10-1-properties-of-nuclei) (OpenStax University Physics) | S14-R12-TU19, S16-R06-TU09 | none |
+| Half-life | [22.3 Half Life and Radiometric Dating](https://openstax.org/books/physics/pages/22-3-half-life-and-radiometric-dating) (OpenStax Physics) | S11-R04-TU19 | S11-R13-B16 |
+| What happens to nuclei in fission and fusion | [22.4 Nuclear Fission and Fusion](https://openstax.org/books/physics/pages/22-4-nuclear-fission-and-fusion) (OpenStax Physics) | S15-R06-TU14 | S11-R16-B17 |
+| Particle accelerators | [DOE Explains...Particle Accelerators](https://www.energy.gov/science/doe-explainsparticle-accelerators) (U.S. Department of Energy) | S16-R09-TU09 | S11-R05-B05, S12-R14-B08 |
+| The four fundamental forces | [23.1 The Four Fundamental Forces](https://openstax.org/books/physics/pages/23-1-the-four-fundamental-forces) (OpenStax Physics) | S13-R14-TU13 | S13-R07-B20, S12-R08-B11 |
+| Muons | [DOE Explains...Muons](https://www.energy.gov/science/doe-explainsmuons) (U.S. Department of Energy) | none | S13-R15-B10 |
+| Einstein's relativity | [DOE Explains...Relativity](https://www.energy.gov/science/doe-explainsrelativity) (U.S. Department of Energy) | S11-R17-TU17, S15-R07-TU03 | S12-R12-B04, S13-R15-B17 |
+| Heat capacity | [11.2 Heat, Specific Heat, and Heat Transfer](https://openstax.org/books/physics/pages/11-2-heat-specific-heat-and-heat-transfer) (OpenStax Physics) | none | S13-R06-B17 |
+| Entropy and heat engines | [12.4 Applications of Thermodynamics: Heat Engines, Heat Pumps, and Refrigerators](https://openstax.org/books/physics/pages/12-4-applications-of-thermodynamics-heat-engines-heat-pumps-and-refrigerators) (OpenStax Physics) | S11-R16-TU19 | S13-R17-B21, S15-R05-B15 |
+| Mixing colors of light | [Color Addition](https://www.physicsclassroom.com/tutorial/light-waves-and-colors/physics-of-color/color-addition) (The Physics Classroom) | S14-R10-TU01, S14-R14-TU12 | none |
+| Mirrors and reflection | [16.1 Reflection](https://openstax.org/books/physics/pages/16-1-reflection) (OpenStax Physics) | S11-R05-TU17, S12-R16-TU20, S12-R17-TU04, S14-R07-TU06, S11-R03-TU04 | none |
+| Convex and concave lenses | [16.3 Lenses](https://openstax.org/books/physics/pages/16-3-lenses) (OpenStax Physics) | S14-R10-TU05 | S14-R07-B20 |
+| Light at a boundary | [16.2 Refraction](https://openstax.org/books/physics/pages/16-2-refraction) (OpenStax Physics) | S11-R09-TU10 | S13-R12-B19 |
+| Pitch and frequency | [14.1 Speed of Sound, Frequency, and Wavelength](https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength) (OpenStax Physics) | S14-R07-TU23 | S12-R10-B19, S16-R09-B11 |
+| Pipes closed at one end | [14.4 Sound Interference and Resonance](https://openstax.org/books/physics/pages/14-4-sound-interference-and-resonance) (OpenStax Physics) | none | S14-R13-B06, S16-R09-B17 |
+| Resonance and beats | [14.4 Sound Interference and Resonance](https://openstax.org/books/physics/pages/14-4-sound-interference-and-resonance) (OpenStax Physics) | S12-R14-TU07, S13-R10-TU23 | S14-R11-B18 |
+| Standing waves | [13.3 Wave Interaction: Superposition and Interference](https://openstax.org/books/physics/pages/13-3-wave-interaction-superposition-and-interference) (OpenStax Physics) | S12-R13-TU19, S13-R04-TU20 | none |
+| The Doppler effect | [14.3 Doppler Effect and Sonic Booms](https://openstax.org/books/physics/pages/14-3-doppler-effect-and-sonic-booms) (OpenStax Physics) | S12-R03-TU06 | S14-R16-B05 |
+| Diffraction and path difference | [17.1 Understanding Diffraction and Interference](https://openstax.org/books/physics/pages/17-1-understanding-diffraction-and-interference) (OpenStax Physics) | S11-R13-TU11, S14-R11-TU10, S14-R17-TU03 | none |
+| How big an atom is | [2.3 Atomic Structure and Symbolism](https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism) (OpenStax Chemistry 2e) | S12-R05-TU22, S13-R09-TU11, S14-R02-TU18 | none |
+| Quantum numbers and orbitals | [6.3 Development of Quantum Theory](https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory) (OpenStax Chemistry 2e) | S14-R12-TU22 | S14-R13-B03, S14-R16-B03 |
+| The colors that things absorb | [19.3 Spectroscopic and Magnetic Properties of Coordination Compounds](https://openstax.org/books/chemistry-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds) (OpenStax Chemistry 2e) | S13-R12-TU08 | S15-R01-B08 |
+| Forces between molecules | [10.2 Properties of Liquids](https://openstax.org/books/chemistry-2e/pages/10-2-properties-of-liquids) (OpenStax Chemistry 2e) | S13-R10-TU19, S14-R01-TU04 | S12-R04-B13 |
+| Sigma and pi bonds | [8.3 Multiple Bonds](https://openstax.org/books/chemistry-2e/pages/8-3-multiple-bonds) (OpenStax Chemistry 2e) | S14-R13-TU21, S16-R04-TU09 | S11-R12-B06, S13-R14-B23 |
+| Hybrid orbitals | [8.2 Hybrid Atomic Orbitals](https://openstax.org/books/chemistry-2e/pages/8-2-hybrid-atomic-orbitals) (OpenStax Chemistry 2e) | S14-R12-TU12 | S16-R07-B13, S16-R09-B09 |
+| Kinds of solids | [10.5 The Solid State of Matter](https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter) (OpenStax Chemistry 2e) | S11-R12-TU08, S11-R13-TU16, S15-R07-TU08 | S12-R09-B15, S13-R11-B05 |
+| Unit cells | [10.6 Lattice Structures in Crystalline Solids](https://openstax.org/books/chemistry-2e/pages/10-6-lattice-structures-in-crystalline-solids) (OpenStax Chemistry 2e) | none | S15-R05-B02, S15-R07-B10 |
+| How strong bonds are | [7.5 Strengths of Ionic and Covalent Bonds](https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds) (OpenStax Chemistry 2e) | S16-R07-TU07 | S13-R14-B17 |
+| Lewis acids and bases | [15.2 Lewis Acids and Bases](https://openstax.org/books/chemistry-2e/pages/15-2-lewis-acids-and-bases) (OpenStax Chemistry 2e) | S12-R13-TU15, S16-R08-TU08 | none |
+| Resonance and formal charge | [7.4 Formal Charges and Resonance](https://openstax.org/books/chemistry-2e/pages/7-4-formal-charges-and-resonance) (OpenStax Chemistry 2e) | none | S11-R11-B14, S12-R13-B15 |
+| How many bonds an atom makes | [7.3 Lewis Symbols and Structures](https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures) (OpenStax Chemistry 2e) | none | S13-R15-B13, S15-R01-B11, S15-R02-B15 |
+| Elements and diatomic molecules | [1.2 Phases and Classification of Matter](https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter) (OpenStax Chemistry 2e) | S14-R01-TU06 | S13-R07-B05 |
+| Types of reactions | [Identifying Reaction Types](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/22%3A_Oxidation-Reduction_Reactions/22.08%3A_Identifying_Reaction_Types) (CK-12 on LibreTexts) | S16-R02-TU16 | S15-R02-B10 |
+| Spectator ions | [4.1 Writing and Balancing Chemical Equations](https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations) (OpenStax Chemistry 2e) | S13-R13-TU15 | none |
+| Balancing by counting electrons | [4.2 Classifying Chemical Reactions](https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions) (OpenStax Chemistry 2e) | none | S11-R07-B20, S13-R15-B01 |
+| The hydrogen electrode | [17.3 Electrode and Cell Potentials](https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials) (OpenStax Chemistry 2e) | S11-R15-TU12 | none |
+| What stays the same in a reaction | [1.2 Phases and Classification of Matter](https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter) (OpenStax Chemistry 2e) | none | S13-R04-B03 |
+| Common names and formulas | [2.7 Chemical Nomenclature](https://openstax.org/books/chemistry-2e/pages/2-7-chemical-nomenclature) (OpenStax Chemistry 2e) | S11-R07-TU03, S12-R01-TU16, S16-R02-TU04, S13-R04-TU03 | none |
+| Elements hidden in material names | [2.7 Chemical Nomenclature](https://openstax.org/books/chemistry-2e/pages/2-7-chemical-nomenclature) (OpenStax Chemistry 2e) | S14-R01-TU10, S15-R01-TU03 | S14-R09-B03, S14-R01-B10, S14-R02-B16 |
+| Laws named for gases | [9.2 Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law](https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law) (OpenStax Chemistry 2e) | none | S13-R17-B18, S14-R03-B07 |
+| Ideal gases and mixtures of gases | [9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions](https://openstax.org/books/chemistry-2e/pages/9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions) (OpenStax Chemistry 2e) | S13-R14-TU20, S13-R16-TU16 | S13-R13-B15 |
+| Energy of gas particles | [9.5 The Kinetic-Molecular Theory](https://openstax.org/books/chemistry-2e/pages/9-5-the-kinetic-molecular-theory) (OpenStax Chemistry 2e) | S16-R04-TU03 | S15-R07-B03 |
+| Absolute zero and kelvins | [1.4 Measurements](https://openstax.org/books/chemistry-2e/pages/1-4-measurements) (OpenStax Chemistry 2e) | S13-R13-TU03 | S16-R02-B10 |
+| Mass spectrometry | [2.3 Atomic Structure and Symbolism](https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism) (OpenStax Chemistry 2e) | none | S14-R12-B12, S16-R08-B08 |
+| Free radicals | [7.3 Lewis Symbols and Structures](https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures) (OpenStax Chemistry 2e) | none | S12-R15-B01 |
+| Chelation | [19.2 Coordination Chemistry of Transition Metals](https://openstax.org/books/chemistry-2e/pages/19-2-coordination-chemistry-of-transition-metals) (OpenStax Chemistry 2e) | S14-R13-TU13 | none |
+| Measuring heat with a calorimeter | [5.2 Calorimetry](https://openstax.org/books/chemistry-2e/pages/5-2-calorimetry) (OpenStax Chemistry 2e) | S12-R17-TU09 | S11-R15-B23 |
+| Numbers that have no units | [3.1 Formula Mass and the Mole Concept](https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept) (OpenStax Chemistry 2e) | S13-R12-TU16 | none |
+| Never mix bleach and ammonia | [Bleach Mixing Dangers](https://doh.wa.gov/community-and-environment/contaminants/bleach-mixing-dangers) (Washington State Department of Health) | S13-R15-TU21 | none |
+| Measuring carbon-14 | [22.3 Half Life and Radiometric Dating](https://openstax.org/books/physics/pages/22-3-half-life-and-radiometric-dating) (OpenStax Physics) | S12-R12-TU09 | none |
+| Making ammonia | [18.7 Occurrence, Preparation, and Properties of Nitrogen](https://openstax.org/books/chemistry-2e/pages/18-7-occurrence-preparation-and-properties-of-nitrogen) (OpenStax Chemistry 2e) | S13-R10-TU01, S11-R08-TU15 | S12-R16-B23 |
+| Materials that survive great heat | [10.5 The Solid State of Matter](https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter) (OpenStax Chemistry 2e) | S16-R08-TU04 | S16-R06-B01, S16-R07-B09 |
+| Metals and their ores | [18.2 Occurrence and Preparation of the Representative Metals](https://openstax.org/books/chemistry-2e/pages/18-2-occurrence-and-preparation-of-the-representative-metals) (OpenStax Chemistry 2e) | S12-R07-TU09, S12-R15-TU13 | S16-R08-B10 |
+| Metal-organic frameworks | [The Nobel Prize in Chemistry 2025: Popular Information](https://www.nobelprize.org/prizes/chemistry/2025/popular-information/) (The Nobel Prize) | none | S12-R16-B01 |
+| What organic compounds contain | [20.1 Hydrocarbons](https://openstax.org/books/chemistry-2e/pages/20-1-hydrocarbons) (OpenStax Chemistry 2e) | S14-R06-TU11 | S12-R03-B21, S12-R04-B10, S14-R07-B01, S16-R09-B01 |
+| Functional groups | [2.3 Carbon](https://openstax.org/books/biology-2e/pages/2-3-carbon) (OpenStax Biology 2e) | S11-R14-TU21, S12-R14-TU20 | S14-R06-B08, S16-R06-B11, S14-R12-B07 |
+| Benzene and aromatic compounds | [20.1 Hydrocarbons](https://openstax.org/books/chemistry-2e/pages/20-1-hydrocarbons) (OpenStax Chemistry 2e) | none | S12-R15-B09, S14-R12-B02 |
+| Mirror-image molecules | [2.3 Carbon](https://openstax.org/books/biology-2e/pages/2-3-carbon) (OpenStax Biology 2e) | S16-R07-TU01 | S13-R10-B23 |
+| Biopolymers and nylon | [20.4 Amines and Amides](https://openstax.org/books/chemistry-2e/pages/20-4-amines-and-amides) (OpenStax Chemistry 2e) | none | S12-R14-B05, S16-R06-B07, S16-R08-B02 |
+| Signs of an acid | [14.7 Acid-Base Titrations](https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations) (OpenStax Chemistry 2e) | S12-R04-TU10, S12-R12-TU22 | S16-R03-B18 |
+| Weak bases | [14.3 Relative Strengths of Acids and Bases](https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases) (OpenStax Chemistry 2e) | S11-R14-TU06, S11-R12-TU06 | S11-R05-B19 |
+| Acids with more than one hydrogen | [14.5 Polyprotic Acids](https://openstax.org/books/chemistry-2e/pages/14-5-polyprotic-acids) (OpenStax Chemistry 2e) | S12-R09-TU11 | none |
+| What dissolves in water | [11.3 Solubility](https://openstax.org/books/chemistry-2e/pages/11-3-solubility) (OpenStax Chemistry 2e) | S12-R11-TU20 | S14-R10-B16, S15-R04-B08 |
+| Salt and freezing | [11.4 Colligative Properties](https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties) (OpenStax Chemistry 2e) | S12-R08-TU20 | none |
+| Order in the periodic table | [2.5 The Periodic Table](https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table) (OpenStax Chemistry 2e) | S11-R08-TU18, S11-R11-TU14 | S15-R02-B05, S11-R15-B07 |
+| Alkali and alkaline earth metals | [18.1 Periodicity](https://openstax.org/books/chemistry-2e/pages/18-1-periodicity) (OpenStax Chemistry 2e) | S11-R16-TU01 | S13-R14-B05 |
+| Sizes of ions | [6.5 Periodic Variations in Element Properties](https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties) (OpenStax Chemistry 2e) | S12-R02-TU18 | S13-R07-B15 |
+| Chemical equilibrium | [13.2 Equilibrium Constants](https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants) (OpenStax Chemistry 2e) | S16-R08-TU14 | S13-R15-B21, S11-R14-B21 |
+| Slowing reactions down | [6.5 Enzymes](https://openstax.org/books/biology-2e/pages/6-5-enzymes) (OpenStax Biology 2e) | S12-R15-TU09, S14-R15-TU23 | none |
+| Entropy | [16.2 Entropy](https://openstax.org/books/chemistry-2e/pages/16-2-entropy) (OpenStax Chemistry 2e) | S14-R09-TU15 | S16-R06-B05 |
+| Gibbs free energy | [16.4 Free Energy](https://openstax.org/books/chemistry-2e/pages/16-4-free-energy) (OpenStax Chemistry 2e) | none | S14-R14-B09, S16-R05-B04 |
+| Work done on a gas | [5.3 Enthalpy](https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy) (OpenStax Chemistry 2e) | none | S13-R02-B18 |
+| Melting, boiling and room temperature | [10.3 Phase Transitions](https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions) (OpenStax Chemistry 2e) | S11-R11-TU18 | S12-R03-B13, S12-R05-B19, S14-R06-B20, S11-R10-B12 |
 
 ## 1. Newton's second law: force, mass and acceleration
 
@@ -444,6 +583,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R11-TU22 | Toss-up | What type of heat transfer BEST describes the heat that the Sun transmits to the Earth? | Radiation | Thermal Physics › Heat Transfer | Direct |
 | S14-R14-TU09 | Toss-up | When a pot of water heats on the stovetop, the hot water at the bottom rises to the top, causing cold water to settle to the bottom to replace it. Of what process is this an example? | Convection | Thermal Physics › Heat Transfer | Direct |
 | S16-R02-TU02 | Toss-up | Which of the following modes of heat transfer is responsible for the heating of Earth’s surface by the sun? W) Radiation X) Evaporation Y) Conduction Z) Convection | W) Radiation | Thermal Physics › Heat Transfer | Direct |
+| S11-R01-TU12 | Toss-up | Which of the following materials is the best thermal conductor? W) Glass X) A sheet of plastic Y) A block of aluminum Z) An air mattress | Y) A block of aluminum | Thermal Physics › Heat Transfer | Metals such as aluminum conduct heat well because their electrons move freely. Air, plastic and glass are poor conductors. |
 
 ## 5. Wave speed equals frequency times wavelength
 
@@ -463,6 +603,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R14-B13 | Bonus | Scientists at Los Alamos National Lab are using terahertz radiation for short-range communication. Which of the following is closest to the wavelength of this terahertz radiation? W) 1 millimeter X) 1 decimeter Y) 1 meter Z) 1 decameter | W) 1 millimeter | Waves, Sound and Optics › Wave Properties | The speed of light must be remembered, and that tera means 10¹². |
 | S16-R05-B02 | Bonus | A wave has a wavelength of 2 meters and a frequency of 6 hertz. In meters per second, what is its speed? | 12 | Waves, Sound and Optics › Wave Properties | Direct |
 | S16-R08-B12 | Bonus | In meters to two significant figures, what is the wavelength of a sound wave produced by a 225-hertz tuning fork? | 1.5 | Waves, Sound and Optics › Wave Properties | The speed of sound must be remembered. |
+| S11-R02-B13 | Bonus | Which of the following is most closely related to the frequency of a wave? W) Amplitude X) Wavelength Y) Crest Z) Trough | X) Wavelength | Waves, Sound and Optics › Wave Properties | At a fixed wave speed, a higher frequency means a shorter wavelength. Amplitude does not depend on frequency. |
 
 ## 6. Ohm's law: voltage, current and resistance
 
@@ -516,6 +657,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R11-TU23 | Toss-up | What is the general term for devices that transform radiant energy into electrical energy, such as solar panels? | Photovoltaic | Energy Sources and Power Generation › Renewable Energy | Direct |
 | S14-R05-TU23 | Toss-up | What is the term for a device that converts radiant energy directly into electrical energy? | Photovoltaic | Energy Sources and Power Generation › Renewable Energy | Direct |
+| S12-R07-TU04 | Toss-up | Scientists at the National Renewable Energy Laboratory will test small, energy dense inverters for the Little Box Challenge. These devices convert direct current power produced by solar panels to what type of current that can be used in homes and business? | Alternating current (accept: AC) | Storage, Delivery and End Use › Electricity Grid and Transmission | Solar panels make direct current, and an inverter changes it to the alternating current used in homes. |
 | S16-R02-B14 | Bonus | A photovoltaic cell converts between two different kinds of energy. Which of the following are the input and output forms of energy, respectively? W) Electric, chemical X) Chemical, thermal Y) Mechanical, radiant Z) Radiant, electric | Z) Radiant, electric | Energy Science and Technology › Energy Resources and Power Generation | Direct |
 
 ## 10. Hydrogen fuel cells make electricity and water
@@ -527,7 +669,10 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S12-R02-TU16 | Toss-up | Scientists at Argonne National Laboratory are working to enhance the performance and durability of polymer-electrolyte-membrane fuel cells, while simultaneously reducing their cost. These fuel cells produce electricity through the reaction of hydrogen and oxygen. What is the only chemical that these fuel cells emit? | Water | Energy Sources and Power Generation › Renewable Energy | Direct |
+| S12-R05-TU04 | Toss-up | Scientists working at Ames Laboratory have devised a way to increase the catalytic activity of nanoparticles in fuel cell applications. What quantity related to the particles did scientists focus on increasing? W) Number X) Length Y) Surface area Z) Volume | Y) Surface area | Energy Data, Policy and Research › DOE National Laboratory Research | Reactions happen on the surface of a catalyst, so more surface area makes it work faster. |
+| S13-R05-TU07 | Toss-up | Ames National Lab scientists are developing nanoparticles that replace the catalyst in fuel cells. This catalyst is composed of what expensive element? W) Iron X) Platinum Y) Palladium [pah-LAY-dee-um] Z) Zinc | X) Platinum | Energy Sources and Power Generation › Renewable Energy | The usual catalyst in fuel cells is platinum, an expensive metal. |
 | S11-R11-B01 | Bonus | What is the name of the device that uses hydrogen as a fuel and creates an electric current with the main waste product being water? | Hydrogen fuel cell (accept: fuel cell) | Energy Sources and Power Generation › Renewable Energy | Direct |
+| S11-R15-B02 | Bonus | Which of the following CANNOT be readily used as a source of energy in a fuel cell? W) Methane X) Oxygen Y) Methanol Z) Hydrogen | X) Oxygen | Energy Sources and Power Generation › Renewable Energy | Oxygen takes part in the reaction, but it is not a fuel. Hydrogen, methane and methanol can be the fuel. |
 
 ## 11. Displacement is the straight line from start to finish
 
@@ -742,6 +887,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R03-TU14 | Toss-up | What force provides the centripetal acceleration needed to keep a satellite in circular orbit about a planet? | Gravity (accept: gravitational) | Mechanics › Circular Motion and Gravitation | Direct |
 | S13-R09-B05 | Bonus | Identify all of the following three statements that are true of the astronauts aboard the International Space Station: 1) They are massless; 2) They are in free-fall; 3) They experience Earth's gravity. | 2 and 3 | Mechanics › Circular Motion and Gravitation | Direct |
 | S14-R11-B10 | Bonus | Consider a spaceship that is orbiting the Earth. Identify all of the following three statements that are TRUE: 1) The spaceship experiences no net gravitational force; 2) The spaceship experiences no net acceleration; 3) The spaceship’s velocity is changing. | 3 | Mechanics › Circular Motion and Gravitation | Direct |
+| S14-R05-B04 | Bonus | Identify all of the following three statements that are true regarding astronauts in low Earth orbit: 1) Their mass is nearly zero; 2) Their weight is nearly zero; 3) They experience no gravitational force from the Earth. | 2 | Mechanics › Forces and Newton's Laws | Here weight means what a scale would read, which is nearly zero in orbit. Gravity itself is still about 90 percent as strong as on the ground. |
 
 ## 26. Gravity depends on both masses and on the distance squared
 
@@ -1033,6 +1179,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R11-B15 | Bonus | Rank the following three ranges of the electromagnetic spectrum in terms of increasing wavelength: 1) X rays; 2) Radio waves; 3) Visible light. | 1, 3, 2 | Waves, Sound and Optics › Electromagnetic Spectrum | Direct |
 | S15-R05-B10 | Bonus | Rank the following three regions of the electromagnetic spectrum in terms of increasing frequency: 1) Infrared; 2) Radio; 3) Gamma. | 2, 1, 3 | Waves, Sound and Optics › Electromagnetic Spectrum | Direct |
 | S16-R06-B03 | Bonus | Rank the following three regions of the electromagnetic spectrum in order of increasing energy: 1) Infrared; 2) Gamma; 3) Ultraviolet. | 1, 3, 2 | Waves, Sound and Optics › Electromagnetic Spectrum | Direct |
+| S13-R13-B19 | Bonus | In a light wave at a given position, the electric field oscillates proportionally to the function cosine of open parenthesis w times t close parenthesis, where t is given in seconds. To which of the following quantities does w best correspond? W) Color X) Brightness Y) Speed Z) Duration of light pulse | W) Color | Waves, Sound and Optics › Wave Properties | The letter w stands for the frequency of the wave, and the frequency of light decides its color. |
 
 ## 48. Moving charges make magnetic fields
 
@@ -1224,6 +1371,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R16-B23 | Bonus | What is the value of 86 degrees Fahrenheit in degrees Celsius? | 30 | Thermal Physics › Temperature and Temperature Scales | Direct |
 | S12-R08-B08 | Bonus | To the nearest whole number, what temperature in degrees Celsius is equivalent to 125 degrees Fahrenheit? | 52 | Algebra › Linear Equations and Inequalities | Direct |
 | S14-R04-B03 | Bonus | To the nearest whole number, what temperature in degrees Celsius is equivalent to 117 degrees Fahrenheit? | 47 | Algebra › Linear Equations and Inequalities | Direct |
+| S13-R09-B11 | Bonus | You take an object and reduce its absolute temperature in half. To the nearest degree Celsius, what temperature will the object approach if you repeatedly perform this procedure? | –273 | Thermal Physics › Temperature and Temperature Scales | Halving the absolute temperature again and again brings it close to absolute zero, 0 kelvins, which is −273 °C. |
 
 ## 62. The seven SI base units
 
@@ -1277,8 +1425,10 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R04-TU13 | Toss-up | An alpha particle is the nucleus of an atom of what element? | Helium | Modern Physics › Nuclear Physics and Radioactivity | Direct |
 | S11-R06-TU11 | Toss-up | What type of radiation is associated with the release of very high energy photons? | Gamma | Modern Physics › Nuclear Physics and Radioactivity | Direct |
+| S11-R03-TU09 | Toss-up | Which of the following is an example of a radiation detector? W) Geiger [GYE-gur] counter X) Anemometer Y) LCR meter Z) Refractometer | W) Geiger counter | Modern Physics › Nuclear Physics and Radioactivity | A Geiger counter clicks when radiation passes through it. An anemometer measures wind. |
 | S13-R14-B20 | Bonus | Identify all of the following three types of radioactive decay that involve the emission of charged particles: 1) Alpha; 2) Beta; 3) Gamma. | 1, 2 | Modern Physics › Nuclear Physics and Radioactivity | Direct |
 | S13-R02-B07 | Bonus | Jefferson Lab researchers are imaging alpha particles to better understand the nucleus of what element? | Helium (accept: He) | Organic, Biological and Nuclear Chemistry › Nuclear Chemistry | Direct |
+| S13-R11-B17 | Bonus | Researchers at Ames Lab are using the Mossbauer effect to study metals. In this effect, a nucleus absorbs what particle without experiencing any recoil? | Photon | Modern Physics › Nuclear Physics and Radioactivity | The particle absorbed is a photon, in this case a gamma ray, which is a photon from a nucleus. |
 
 ## 66. Alpha decay takes away 2 protons and 2 neutrons
 
@@ -1306,6 +1456,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R08-B09 | Bonus | Identify all of the following three types of radioactivity that when emitted by an atom, results in a change in its atomic number but NOT a change in its atomic mass number: 1) Alpha; 2) Beta; 3) Gamma. | 2 | Modern Physics › Nuclear Physics and Radioactivity | Direct |
 | S14-R15-B09 | Bonus | Scientists at Idaho National Lab are developing fission reactors that use molten chloride salts as a coolant. This coolant is typically enriched in chlorine-37 because chlorine-35 can absorb a neutron and then undergo beta minus decay into what element? | Argon | Modern Physics › Nuclear Physics and Radioactivity | The atom takes in a neutron first. |
 | S16-R02-B08 | Bonus | Which of the following types of decay occurs when a neutron is converted into a proton and an electron? W) Alpha X) Beta Y) Gamma Z) Delta | X) Beta | Modern Physics › Nuclear Physics and Radioactivity | Direct |
+| S11-R09-B05 | Bonus | An atom of what element is produced when an atom of krypton-81 undergoes an electron capture? | Bromine | Modern Physics › Nuclear Physics and Radioactivity | In electron capture a proton takes in an electron and becomes a neutron, so the atomic number goes down by 1, from krypton, 36, to bromine, 35. |
 
 ## 68. Protons and neutrons are made of quarks
 
@@ -1349,6 +1500,8 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R15-TU13 | Toss-up | Researchers at Fermi National Accelerator Facility are constructing DUNE, the Deep Underground Neutrino Experiment. In this experiment, neutrinos will travel 800 miles before being detected. How will the neutrinos travel the 800 miles? W) Neutrinos will travel through underground electrical wiring X) Neutrinos will be routed over land by a series of superconducting magnets Y) Neutrinos will be fired through an 800 mile linear accelerator Z) Neutrinos will be fired underground and pass through Earth | Z) Neutrinos will be fired underground and pass through Earth | Modern Physics › Particle Physics and Fundamental Forces | Direct |
 | S16-R07-TU09 | Toss-up | Scientists at the Thomas Jefferson National Accelerator Facility are studying a particle decay process that involves neutrino oscillations [OSS-ih-LAY-shuns]. Which of the following could physicists infer when they discovered neutrino oscillations? W) Neutrinos are sterile X) Neutrinos have mass Y) Neutrinos are baryons Z) Neutrinos are tachyons [TAK-ee-ons] | X) Neutrinos have mass | Modern Physics › Particle Physics and Fundamental Forces | Changing type is only possible with mass. |
 | S12-R08-TU07 | Toss-up | Researchers at Brookhaven National Lab, through the Daya [DIE-ah] Bay collaboration, are studying the particles that carry away about 5 percent of the energy released when uranium atoms in a fission reactor split. What particles are they studying? | Neutrinos (accept: antineutrinos) | Energy Sources and Power Generation › Nuclear Energy | The lesson, not the sentence, says that fission reactors make neutrinos. |
+| S13-R15-B07 | Bonus | The ICARUS [IH-kah-rus] detector is moving to Fermilab from its previous home in CERN. The detector is filled with 760 tonnes of liquid argon to detect what class of particles? | Neutrinos (accept: sterile neutrinos) | Modern Physics › Particle Physics and Fundamental Forces | The ICARUS detector looks for neutrinos. They hardly ever hit anything, so the detector must be very big. |
+| S15-R08-B09 | Bonus | As a part of the DUNE collaboration, Fermilab scientists are searching for neutrinos that only interact with other matter via gravity. What is the term for these neutrinos? | Sterile neutrinos (accept: inert neutrinos) | Modern Physics › Particle Physics and Fundamental Forces | Ordinary neutrinos also feel the weak force. Ones that feel only gravity are called sterile neutrinos, and they have not been found so far. |
 
 ## 71. Antimatter: each particle has an opposite twin
 
@@ -1373,6 +1526,8 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S14-R07-TU01 | Toss-up | Scientists at Brookhaven National Lab are studying hadrons that are made of a quark and an antiquark. What is the term for these hadrons? | Mesons | Modern Physics › Particle Physics and Fundamental Forces | Direct |
+| S16-R03-TU02 | Toss-up | Scientists at SLAC National Accelerator Laboratory are studying particles called tetraquarks. How many constituent quarks are in a tetraquark? | 4 | Modern Physics › Particle Physics and Fundamental Forces | Tetra means four, so a tetraquark has 4 quarks, counting antiquarks too. |
+| S16-R05-TU18 | Toss-up | Scientists at Brookhaven National Lab are studying particles called neutral pions. Which of the following best explains why they are called neutral? W) They do not interact with other particles X) They have zero mass Y) They form from the decay of neutrons Z) They have no net electric charge | Z) They have no net electric charge | Modern Physics › Particle Physics and Fundamental Forces | Neutral means no net electric charge. Pions also come with positive and negative charge. |
 | S14-R14-B10 | Bonus | Scientists at Brookhaven National Lab are studying the physical properties of B mesons and their antiparticles. Which of the following pairs of quarks would make up a meson that has negative electric charge? W) Up, anti-bottom X) Down, anti-bottom Y) Anti-strange, bottom Z) Anti-charm, bottom | Z) Anti-charm, bottom | Modern Physics › Particle Physics and Fundamental Forces | The quark charges must be added. |
 | S16-R07-B03 | Bonus | Scientists at the Thomas Jefferson National Accelerator Facility are studying pions [PIE-ons]. Pions are formed from what two flavors of quarks? | Up and down (accept in either order) | Modern Physics › Particle Physics and Fundamental Forces | Direct |
 
@@ -1387,6 +1542,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R08-TU09 | Toss-up | Scientists at Oak Ridge National Lab are part of a collaboration to study quark-gluon plasma. Which of the following statements is true of gluons? W) They are leptons X) They are fermions Y) They are bosons Z) They are mesons | Y) They are bosons | Modern Physics › Particle Physics and Fundamental Forces | Direct |
 | S15-R06-B01 | Bonus | Scientists supported by the Department of Energy are studying matter whose properties can be described using the Dirac [dih-RAHK] equation. In that sense, this matter is similar to which of the following elementary particles? W) Photon X) Up quark Y) Gluon Z) W boson | X) Up quark | Modern Physics › Particle Physics and Fundamental Forces | The student must know that the Dirac equation describes fermions. |
 | S15-R09-B13 | Bonus | Scientists at Brookhaven National Lab are studying gases composed of bosons. Which of the following is an example of a boson? W) Proton X) Neutron Y) Photon Z) Up quark | Y) Photon | Modern Physics › Particle Physics and Fundamental Forces | Direct |
+| S12-R12-B12 | Bonus | Scientists at Los Alamos National Lab recently discovered that optical phonons [FOH-nawns] in some 2D lattices condense into what phase of ultracold matter composed of particles with integer spins? | Bose-Einstein condensate | Modern Physics › Atomic and Quantum Physics | Particles with whole-number spin are bosons. Near absolute zero they can all share one state, called a Bose-Einstein condensate. |
 
 ## 74. Photoelectric effect: light knocks electrons out of metal
 
@@ -1409,6 +1565,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S13-R08-TU23 | Toss-up | One of the first successes of quantum mechanics was the resolution of the ultraviolet catastrophe, an inconsistency in the classical model of the spectrum of what type of object? | Blackbody | Modern Physics › Atomic and Quantum Physics | Direct |
+| S15-R05-TU15 | Toss-up | For an incandescent lightbulb, if the temperature of the coil were doubled, by what value would the peak frequency of emission be multiplied? | 2 | Thermal Physics › Heat Transfer | The peak frequency goes up in step with the kelvin temperature, so twice the temperature gives twice the frequency. |
 | S11-R10-B19 | Bonus | What scientist is famous for the deduction that blackbody radiation must be quantized? | Max Planck (accept: Planck) | Modern Physics › Atomic and Quantum Physics | Direct |
 | S14-R03-B05 | Bonus | Scientists at Lawrence Berkeley National Lab are studying the thermal emissions of certain materials. What law of quantum physics describes the spectral density of thermal emissions of black body materials? | Planck’s law (accept: Planck’s) | Modern Physics › Atomic and Quantum Physics | Direct |
 
@@ -1421,8 +1578,10 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S14-R03-TU05 | Toss-up | Researchers at Oak Ridge National Lab are studying the spin of electrons in chromium iodide. What is the value of the spin quantum number of the electron? | 1/2 | Modern Physics › Atomic and Quantum Physics | Direct |
+| S12-R09-TU17 | Toss-up | Researchers at Argonne National Lab are developing spintronic materials that rely on manipulating the spin of what subatomic particles? | Electrons | Energy Science and Technology › Physics in Research and Technology | Spintronics uses the spin of electrons as well as their charge. |
 | S16-R01-B16 | Bonus | Scientists at SLAC National Accelerator Lab are studying particles with different values of quantum mechanical spin. Identify all of the following three values that are possible values for the spin quantum number of an electron: 1) Negative one-half; 2) Zero; 3) One-half. | 1, 3 | Modern Physics › Atomic and Quantum Physics | Direct |
 | S16-R07-B17 | Bonus | Two electrons within the same orbital of an atom must have opposite spins. Which of the following principles most directly explains this phenomenon? W) Aufbau [AUWF-bouw] principle X) Uncertainty principle Y) Hund's rule Z) Pauli exclusion principle | Z) Pauli exclusion principle | Modern Physics › Atomic and Quantum Physics | Direct |
+| S16-R04-B11 | Bonus | Scientists at Brookhaven National Laboratory are studying spintronic devices. Which of the following is a difference between electronics, which relies on electric charge, and spintronics, which relies on the quantum-mechanical spin of electrons? W) Spintronics can only be used in quantum computers X) Electronics produces less heat than spintronics Y) Electrons do not need to move for spintronics Z) Spintronic devices must be superconducting | Y) Electrons do not need to move for spintronics | Energy Science and Technology › Physics in Research and Technology | Spin can pass along from one electron to the next while the electrons stay in place, so less heat is made. |
 
 ## 77. X-rays show where atoms are in crystals and proteins
 
@@ -1437,6 +1596,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R05-TU10 | Toss-up | Researchers at SLAC [slack] National Accelerator Lab are improving the intensity of their Linac Coherent Light Source, or LCLS, laser, that they currently use to determine the structures of biological molecules and crystals. This laser operates in what region of the electromagnetic spectrum? | X-ray | Waves, Sound and Optics › Light and Color Phenomena | Direct |
 | S16-R09-TU17 | Toss-up | X-ray diffraction is a technique typically used to study the structure of what phase of matter? W) Plasma X) Solid Y) Liquid Z) Gas | X) Solid | Energy Science and Technology › Physics in Research and Technology | Direct |
 | S12-R15-TU23 | Toss-up | What method for identifying protein structures involves the interpretation of diffraction patterns of proteins in the solid state? | X-ray crystallography (accept: X-ray diffraction; do not accept: X-ray) | Biological Inquiry and Tools › Methods, Tools and History of Biology | Direct |
+| S14-R17-TU12 | Toss-up | Scientists at Lawrence Berkeley National Lab have made inorganic crystals of germanium sulfide that are arranged in a helical stack of thin sheets. How did they determine the structure of these crystals? W) By shooting a beam of neutrons at the crystals X) By accelerating charged particles and beaming the emitted radiation toward the crystals Y) By using an electron microscope with ultra-relativistic electron beams Z) By using a tiny probe to visualize the surface of the crystals | X) By accelerating charged particles and beaming the emitted radiation toward the crystals | Energy Science and Technology › Physics in Research and Technology | A light source speeds up electrons until they give off bright X-rays, and those X-rays show where the atoms are. |
 | S12-R13-B05 | Bonus | DOE scientists have been studying pathogenicity in bacteria, which is known to be correlated with DNA supercoiling. To visualize the DNA coiling with HU proteins, the researchers used light from what range of the electromagnetic spectrum? | X-ray | Energy Science and Technology › Physics in Research and Technology | Direct |
 | S12-R15-B07 | Bonus | Scientists at Argonne National Lab have been using Bragg coherent diffraction imaging to probe the structures of nanometer-sized crystals. What part of the electromagnetic spectrum is used for this imaging? W) X-ray X) Ultraviolet Y) Visible Z) Infrared | W) X-ray | Energy Science and Technology › Physics in Research and Technology | Direct |
 | S13-R06-B15 | Bonus | Scientists at SLAC National Lab use brilliant, ultrafast pulses produced by the Linac Coherent Light Source, or LCLS, to perform mix-and-inject serial crystallography. From what portion of the electromagnetic spectrum do these pulses originate? | X-ray | Waves, Sound and Optics › Electromagnetic Spectrum | Direct |
@@ -1477,6 +1637,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S11-R05-TU18 | Toss-up | When a ball rolls downhill, the gravitational potential energy of the ball is transformed into what type of energy? W) Kinetic X) Thermal Y) Chemical Z) Atomic | W) Kinetic | Energy Fundamentals › Forms, Units and Conversion of Energy | Direct |
+| S12-R01-TU12 | Toss-up | Which of the following energy transformations occurs in your muscles when you jump into the air? W) Thermal to kinetic X) Chemical to kinetic Y) Kinetic to chemical Z) Thermal to potential | X) Chemical to kinetic | Energy Fundamentals › Forms, Units and Conversion of Energy | Muscles use chemical energy from food and change it to kinetic energy, the energy of motion. |
 | S11-R01-B13 | Bonus | As a spring is compressed, which of the following best describes what happens to the amount of elastic potential energy stored in the spring? W) It increases X) It decreases Y) It is unchanged Z) It decreases, then increases | W) It increases | Energy Fundamentals › Forms, Units and Conversion of Energy | Direct |
 | S11-R06-B14 | Bonus | Which of the following types of energy is associated with the reservoir behind a dam? W) Kinetic X) Chemical Y) Electrical Z) Potential | Z) Potential | Energy Fundamentals › Forms, Units and Conversion of Energy | Direct |
 
@@ -1504,6 +1665,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R08-B16 | Bonus | What quantity is equal to the product of power and time? | Energy | Energy Fundamentals › Forms, Units and Conversion of Energy | Direct |
 | S11-R17-B01 | Bonus | What would be the cost, in cents, if you use a 2000-watt heater for two hours and electricity costs 10 cents per kilowatt-hour? | 40 | Energy Fundamentals › Forms, Units and Conversion of Energy | Multiply the kilowatt-hours by the price. |
 | S11-R06-B02 | Bonus | Identify all of the following four units that are commonly used for energy: 1) Kilowatt-hour; 2) British thermal unit; 3) Joule [jool]; 4) Horsepower. | 1, 2, 3 | Energy Fundamentals › Forms, Units and Conversion of Energy | The lesson covers watts and kilowatt-hours; the sentence above gives the other units. |
+| S11-R06-B07 | Bonus | What unit of heat energy equals 100,000 BTUs? | Therm | Energy Fundamentals › Forms, Units and Conversion of Energy | One therm is 100,000 British thermal units. It is used to measure natural gas. |
 
 ## 83. What burning a fuel makes
 
@@ -1516,6 +1678,10 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R01-TU10 | Toss-up | Researchers at the National Energy Technology Lab have recovered pressurized ocean cores from the Gulf of Mexico that contain methane hydrates. When the methane that is extracted from these cores is fully combusted in oxygen to drive a heat engine, what are the two end products? | Carbon dioxide and water (accept: carbon dioxide and steam, CO₂ and H₂O) | Energy Sources and Power Generation › Fossil Fuels | Direct |
 | S12-R07-TU13 | Toss-up | Which of the following energy sources used in power plants contributes the least to the plants’ carbon dioxide emissions? W) Natural gas X) Oil Y) Biofuel Z) Wind | Z) Wind | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | Wind power burns no fuel. |
 | S14-R10-TU12 | Toss-up | Researchers at Brookhaven National Lab have developed a new catalyst for the combustion of ethanol in fuel cells. Other than high-energy electrons that can be used for power, what are the two primary chemical products of this reaction? | Carbon dioxide and water (accept in any order; accept: CO₂ for carbon dioxide and H₂O for water) | Energy Sources and Power Generation › Renewable Energy | The fuel is ethanol in a fuel cell, but the products are the same. |
+| S11-R01-TU13 | Toss-up | What is the term for the process of burning a fuel? W) Conduction X) Combustion Y) Explosion Z) Transformation | X) Combustion | Energy Fundamentals › Forms, Units and Conversion of Energy | The process of burning a fuel is called combustion. It joins the fuel with oxygen and gives off heat. |
+| S12-R10-TU18 | Toss-up | At the Environmental Molecular Sciences Laboratory, part of the Pacific Northwest National Laboratory, scientists are examining the formation of soot using jet fuel. How is soot formed? W) Complete combustion of hydrocarbon fuels X) Partial combustion of hydrocarbon fuels Y) Wildfires Z) Release of methane by livestock | X) Partial combustion of hydrocarbon fuels | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | With too little oxygen a fuel burns only partly, and some of its carbon is left as soot. |
+| S13-R02-TU11 | Toss-up | Which of the following substances is most likely to be able to combust? W) Octane X) Silicon dioxide Y) Sodium chloride Z) Iron three oxide | W) Octane | Chemical Reactions › Equations and Reaction Types | Octane is a hydrocarbon in gasoline, so it burns. Sand, salt and rust do not. |
+| S13-R07-TU05 | Toss-up | When hydrocarbons are burned with insufficient oxygen, what toxic byproduct is formed? | Carbon monoxide | Chemical Reactions › Equations and Reaction Types | Too little oxygen gives carbon monoxide, CO, in place of carbon dioxide, CO₂. |
 | S11-R05-B02 | Bonus | Burning fossil fuels is the primary source of emissions for which of the following greenhouse gases? W) Carbon dioxide X) Fluorinate [FLOOR-in-ate] gases Y) Methane Z) Nitrous oxide | W) Carbon dioxide | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | Direct |
 | S12-R06-B07 | Bonus | The complete combustion of methane results in the formation of water and what other molecule? | Carbon dioxide (accept: CO₂) | Chemical Reactions › Equations and Reaction Types | Direct |
 
@@ -1542,6 +1708,8 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R09-TU02 | Toss-up | It is estimated that up to 350 billion tons of carbon dioxide could be stored around the world in un-mineable coal beds. What is the term for processes that secure carbon dioxide and prevent its emission into the atmosphere? W) Carbon corralling X) Carbon isolation Y) Carbon sequestration Z) Carbon seclusion | Y) Carbon sequestration | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | Direct |
 | S13-R02-TU04 | Toss-up | Scientists at the National Energy Technology Lab are studying the use of anhydrous, nonvolatile solvents for carbon capture. What specific compound is being captured? | Carbon dioxide (accept: CO₂) | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | Direct |
 | S12-R16-TU01 | Toss-up | Researchers at Oak Ridge National Lab found that exposing a solution of guanidine [GWAH-nih-deen] to air resulted in the formation of carbonate crystals, indicating absorption of what atmospheric compound? | Carbon dioxide (accept: CO₂) | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | The crystals contain carbonate, which forms from carbon dioxide. |
+| S11-R14-B10 | Bonus | Humans introduce 30 billion tons of carbon dioxide into the atmosphere each year. DOE National Lab scientists have found that plants and oceans can absorb carbon dioxide and convert it to which of the following types of rock? W) Limestone X) Granite Y) Igneous [IG-nee-us] Z) Quartz | W) Limestone | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | Sea animals and some plants use carbon dioxide to make calcium carbonate, which becomes limestone. |
+| S12-R02-B04 | Bonus | Researchers at Lawrence Berkeley National Lab are examining organic carbon in soil as a potential source of greenhouse gases. Which of the following best describes their finding? W) Soil carbon cannot be converted to carbon dioxide X) Organisms release more carbon dioxide in cold soil than in warm soil Y) Organisms release more carbon dioxide in warm soil than in cold soil Z) Soil is a relatively static carbon sink | Y) Organisms release more carbon dioxide in warm soil than in cold soil | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | Microbes break down soil carbon faster when it is warm, so warm soil gives off more carbon dioxide. |
 
 ## 86. Natural gas is mostly methane
 
@@ -1553,7 +1721,10 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R17-TU01 | Toss-up | What hydrocarbon is the primary constituent of natural gas? | Methane | Energy Sources and Power Generation › Fossil Fuels | Direct |
 | S15-R03-TU01 | Toss-up | Researchers at Brookhaven National Lab are working with Cu-H mordenite catalysts to oxidize what molecule that is present in natural gas into methyl alcohol? | Methane | Energy Sources and Power Generation › Fossil Fuels | Methyl alcohol, like methane, has one carbon atom. |
+| S12-R13-TU05 | Toss-up | Rice paddies are flooded fields. Due to microscopic organisms in this swampy environment, rice paddies contribute nearly 20% of all global emissions of what greenhouse gas? | Methane (accept: CH₄) | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | Microbes in flooded soil without oxygen make methane, which is also the main part of natural gas. |
+| S13-R16-TU01 | Toss-up | Scientists at the National Energy Technology Lab recovered cores from the ocean floor that contain exotic ices. Under the high pressure of the ocean floor, these ices are composed of a molecular cage that traps what combustible gas? | Methane (accept: natural gas, CH₄) | Energy Sources and Power Generation › Fossil Fuels | These ices are methane hydrates, in which a cage of water molecules traps methane. |
 | S14-R05-B07 | Bonus | Scientists at Savannah River National Lab are using the multi-component potential theory of adsorption to model the purification of a raw, gaseous mixture normally composed of ethane and methane. What is the common name for this mixture when it is retrieved from underground sources? | Natural gas | Energy Sources and Power Generation › Fossil Fuels | Direct |
+| S11-R12-B07 | Bonus | One benefit to storing carbon dioxide in a deep coal seam is the potential capture of what valuable resource, produced when the carbon dioxide displaces it? W) Methanol X) Propane Y) Octane Z) Methane | Z) Methane | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | Coal seams hold methane, and carbon dioxide pumped in sticks to the coal and pushes the methane out. |
 
 ## 87. Hydraulic fracturing and shale
 
@@ -1566,6 +1737,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R12-TU10 | Toss-up | Hydraulic fracturing is used to release natural gas and oil from what type of geological formation? W) Limestone X) Shale Y) Granite Z) Peat | X) Shale | Energy Sources and Power Generation › Fossil Fuels | Direct |
 | S12-R02-TU07 | Toss-up | What two fossil fuels are produced via hydraulic fracturing of sedimentary rock? | Oil and natural gas (accept: petroleum for oil, methane for natural gas) | Energy Sources and Power Generation › Fossil Fuels | Direct |
 | S12-R04-TU12 | Toss-up | Scientists at Lawrence Berkeley National Laboratory have built an observatory to study how rocks fracture, a process that influences greenhouse gas emissions, impacts groundwater, and induces seismicity[size-MIH-sih-tee]. In particular, this research is most relevant to the harvesting of what energy resource? W) Shale gas X) Crude oil Y) Geothermal energy Z) Cellulosic [sell-yoo-LOW-sik] ethanol | W) Shale gas | Energy Sources and Power Generation › Fossil Fuels | Direct |
+| S12-R08-TU11 | Toss-up | Analysts at Los Alamos National Laboratory have shown how to minimize environmental impacts by refracturing shale gas wells. Which of the following is not an environmental benefit of refracturing? W) Fewer wells need to be drilled X) Natural gas is more efficiently removed from each well Y) Carbon dioxide is deposited in a form of carbon sequestration Z) Natural gas does not release harmful byproducts | Z) Natural gas does not release harmful byproducts | Energy Sources and Power Generation › Fossil Fuels | The false statement is the one that says natural gas makes no harmful byproducts. Burning it gives off carbon dioxide, and leaks release methane. |
 
 ## 88. How coal forms and its types
 
@@ -1638,6 +1810,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R04-TU06 | Toss-up | What role is fission-based nuclear power used for in the energy production and distribution grid? W) Baseload X) Peak Y) Arbitrage Z) Peak shaving | W) Baseload | Storage, Delivery and End Use › Electricity Grid and Transmission | Direct |
 | S11-R12-TU07 | Toss-up | Which of the following types of electricity generation would be WORST for providing baseload power? W) Wind X) Hydroelectric Y) Biomass Z) Coal | W) Wind | Storage, Delivery and End Use › Electricity Grid and Transmission | Direct |
 | S13-R10-TU18 | Toss-up | Nuclear power plants in the United States typically either generate power at their full rated capacity, or not at all, even though they have the capability to vary power output. Researchers at Argonne National Lab recently conducted a study that demonstrated the benefits of varying power output to help grid operators rebalance supply and demand in response to unexpected power events. Which of the following alternative energy sources, if attached to the grid, would be most likely to result in unplanned surpluses or shortfalls? W) Biofuel X) Geothermal Y) Wind Z) Biomass | Y) Wind | Storage, Delivery and End Use › Electricity Grid and Transmission | Direct |
+| S11-R16-B08 | Bonus | The capacity factor for a power plant is defined as the amount of electric energy generated over a given time period, divided by the amount of electric energy that would have been generated had that plant operated at 100% for the entire time period. Which of the following would be a typical capacity factor for a solar photovoltaic [photo-vawl-TAY-ik] power plant? W) 5% X) 20% Y) 50% Z) 80% | X) 20% | Energy Sources and Power Generation › Renewable Energy | The Sun does not shine at night or strongly on every day, so a solar plant's capacity factor is only about 20 percent. |
 
 ## 94. Dry cells and rechargeable batteries
 
@@ -1647,10 +1820,13 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
+| S12-R15-TU07 | Toss-up | What is the oxidant in a zinc-air battery? | Oxygen | Storage, Delivery and End Use › Energy Storage | In a zinc-air battery, zinc is oxidized by oxygen from the air, so oxygen is the oxidant. |
 | S11-R10-B10 | Bonus | What are the chemical compounds used as the anode [ANN-ode] and cathode [CATH-ode], respectively, of a standard alkaline AA battery? | Anode: zinc; cathode: manganese oxide (accept: zinc and manganese oxide, in that order) | Storage, Delivery and End Use › Energy Storage | Figure 17.10 shows zinc and manganese dioxide (MnO₂), which is a manganese oxide. |
 | S12-R09-B17 | Bonus | In a Leclanche [lah-KLAN-shay] zinc-carbon battery, an oxide of what transition metal reacts at the positive electrode? | Manganese | Storage, Delivery and End Use › Energy Storage | A Leclanché cell is a zinc-carbon dry cell. |
 | S12-R16-B12 | Bonus | Identify all of the following three terms that apply to a Leclanche [lah- KLAN-shay] zinc-carbon battery: 1) Secondary cell; 2) Dry cell; 3) Rechargeable. | 2 | Storage, Delivery and End Use › Energy Storage | A cell that cannot be recharged is a primary cell, not a secondary cell. |
 | S12-R09-B12 | Bonus | Identify all of the following three types of batteries that are rechargeable: 1) Alkaline; 2) Nickel-cadmium; 3) Nickel-hydride. | 2 and 3 | Storage, Delivery and End Use › Energy Storage | The lesson covers nickel-cadmium but not nickel-metal hydride. |
+| S11-R07-B16 | Bonus | Short Answer What were the two metal components of the first battery designed by Alesandro Volta? | Zinc and silver (do not accept: zinc and copper) | Storage, Delivery and End Use › Energy Storage | Volta's first battery was a stack of zinc and silver discs with wet cloth or card between them. Many later versions used copper, but the first one used silver. |
+| S12-R17-B18 | Bonus | Alkaline dry cells are a commonly-used type of voltaic cell. What is the electrolyte in an alkaline dry cell? | Potassium hydroxide | Chemical Reactions › Oxidation-Reduction and Electrochemistry | Alkaline means basic. The electrolyte, which lets ions move inside the battery, is a base called potassium hydroxide, KOH. |
 
 ## 95. Lithium-ion batteries in cars and electronics
 
@@ -2037,6 +2213,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R10-TU14 | Toss-up | For water, rank the following three phases of matter in terms of increasing distance between individual particles: 1) Gas; 2) Liquid; 3) Solid. | 2, 3, 1 | Matter and Its Properties › States of Matter and Phase Changes | Hydrogen bonds hold ice in an open pattern with gaps, so its molecules are farther apart than in liquid water. |
 | S14-R10-B17 | Bonus | Researchers at Lawrence Livermore National Lab recently studied a new phase of water ice in the lab. What type of bond is responsible for holding together adjacent water molecules in normal water ice? W) Hydrogen bond X) Covalent bond Y) Ionic bond Z) Metallic bond | W) Hydrogen bond | Chemical Bonding and Molecular Structure › Intermolecular Forces | Direct |
 | S14-R13-B09 | Bonus | Identify all of the following three substances that can form hydrogen bonds: 1) Ammonia; 2) Argon; 3) Hydrogen bromide. | 1 | Chemical Bonding and Molecular Structure › Intermolecular Forces | Direct |
+| S11-R16-B19 | Bonus | The strongest known hydrogen bond occurs between the fluoride ion and what molecule? | HF (accept: hydrogen fluoride) | Chemical Bonding and Molecular Structure › Intermolecular Forces | The strongest known hydrogen bond joins a fluoride ion, F⁻, to hydrogen fluoride, HF. |
 
 ## 124. Counting atoms in a formula
 
@@ -2113,6 +2290,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R14-B11 | Bonus | What is the empirical formula of glucose? | CH₂O | Formulas, Nomenclature and the Mole › The Mole and Stoichiometry | Direct |
 | S14-R03-B23 | Bonus | What is the empirical [em-PEER-ih-kul] formula for hydrogen peroxide? | HO (accept: OH) | Formulas, Nomenclature and the Mole › The Mole and Stoichiometry | Hydrogen peroxide is H₂O₂. |
 | S12-R11-B04 | Bonus | Scientists at Pacific Northwest National Lab are studying a new generation of catalysts that accelerate the polymerization [pawl-ih-mer-eh-ZAY-shun] of ethylene [ETH-il-een] to form plastic water bottles, windshield glass, and other modern polymers. What is the empirical formula of the polymer product polyethylene? | CH₂ | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Polyethylene is made from ethylene, C₂H₄. |
+| S13-R17-B23 | Bonus | Identify all of the following three types of compounds whose molecular formula is always the same as its empirical formula: 1) Ionic; 2) Molecular covalent; 3) Metallic. | None of them | Formulas, Nomenclature and the Mole › The Mole and Stoichiometry | Ionic compounds and metals have no separate molecules to give a molecular formula, and covalent ones often differ, as glucose, C₆H₁₂O₆, and CH₂O show. So the answer is none. |
 
 ## 129. Molar mass
 
@@ -2157,6 +2335,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R05-TU11 | Toss-up | What is the general term for the substances that are used up in a chemical reaction? | Reactants | Chemical Reactions › Equations and Reaction Types | Direct |
 | S13-R06-TU03 | Toss-up | What is the term for the substances that are mixed together at the beginning of a chemical reaction and are consumed? | Reactants | Chemical Reactions › Equations and Reaction Types | Direct |
 | S13-R16-B02 | Bonus | Which of the following chemical formulas best describes the following statement: "Methanol is converted to formaldehyde by reaction with oxygen?" W) NH₂Cl liquid yields NH₂Cl aqueous X) C₁₆H₃₀O₂ plus H₂ yields C₁₆H₃₂O₂ Y) CH₄O plus O₂ yields CH₂O plus H₂O Z) CaO plus H₂O yields Ca(OH)₂ | Y) CH₄O plus O₂ yields CH₂O plus H₂O | Chemical Reactions › Equations and Reaction Types | Match the names to formulas: methanol is CH₄O and formaldehyde is CH₂O. |
+| S12-R04-B08 | Bonus | Scientists at SLAC [slack] are developing low-cost water-purification devices that generate hydrogen peroxide using solar energy, oxygen, and what other molecule? | Water (accept: H₂O) | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | Hydrogen peroxide is H₂O₂. Oxygen gas has no hydrogen, so the hydrogen must come from water, H₂O. |
 
 ## 132. Balancing equations
 
@@ -2221,6 +2400,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R10-TU19 | Toss-up | A piece of zinc is in a beaker of water. As you add hydrochloric acid to the beaker you see small gas bubbles forming around the zinc. What is this gas? W) Chlorine gas X) Water vapor Y) Hydrogen gas Z) Oxygen gas | Y) Hydrogen gas | Chemical Reactions › Equations and Reaction Types | Direct |
 | S15-R10-B10 | Bonus | Rank the following three metals in order of most spontaneous to least spontaneous of oxidization of the metal: 1) Calcium; 2) Mercury; 3) Zinc. | 1, 3, 2 | Chemical Reactions › Oxidation-Reduction and Electrochemistry | Direct |
 | S16-R05-B18 | Bonus | Scientists at Brookhaven National Lab are researching metallic catalysts that accelerate the water-gas shift reaction. What nickel-group metal, which has the lowest reactivity on the reactivity series, is the catalyst they are studying? | Platinum | The Periodic Table › Groups, Families and Element Identity | Nickel, palladium and platinum share a column of the periodic table. |
+| S15-R09-B06 | Bonus | Rank the following three metal oxides in order of increasing exothermicity of formation: 1) Silver; 2) Lead; 3) Magnesium. | 1, 2, 3 | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | A more reactive metal gives off more heat when it joins oxygen: silver the least, then lead, then magnesium. |
 
 ## 137. Activation energy
 
@@ -2235,6 +2415,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R14-TU15 | Toss-up | What is the term for the energy required to start a chemical reaction and form the transition state? | Activation energy | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | Direct |
 | S12-R16-TU08 | Toss-up | DOE researchers have been studying metastable materials, such as diamond. These materials are not thermodynamically stable but take a long time to be converted to more stable forms. Which of the following best explains why? W) The products have higher delta G values X) The products have lower delta G values Y) The activation energy for conversion is very high Z) The activation energy for conversion is very low | Y) The activation energy for conversion is very high | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | Direct |
 | S13-R15-TU13 | Toss-up | When plotting the energy of the components of a slow reaction, such as the conversion of diamond into graphite, versus the reaction progress, which of the following best represents the shape of the curve? W) Linearly upward X) Linearly downward Y) A trough in the middle Z) A peak in the middle | Z) A peak in the middle | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | Direct |
+| S12-R12-TU12 | Toss-up | Researchers at Argonne National Lab Chemical Sciences and Engineering Division are studying the decomposition of H₂CO into H₂ and CO. If they are specifically examining the hydrogen-carbon bond stretching and breaking, what type of structure are they examining? W) Product X) Second order Y) Transition state Z) Intermediate | Y) Transition state | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | At the top of the energy hill, bonds are partly broken and partly made. This is the transition state. |
 
 ## 138. Catalysts
 
@@ -2248,6 +2429,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R17-TU09 | Toss-up | Scientists at SLAC [slack] National Accelerator Lab are studying substances that accelerate chemical reactions without being consumed. What is the term for such substances? | Catalysts | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | Direct |
 | S13-R16-TU12 | Toss-up | Computational scientists at Oak Ridge National Lab are studying transition states in chemical reactions. What class of substances are thought to exert their main effect by binding and stabilizing transition states of chemical reactions? | Catalysts (accept: enzymes) | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | The transition state is the top of the energy hill. |
 | S15-R03-B14 | Bonus | What is the term for a substance that speeds up a chemical reaction without being consumed? | Catalyst | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | Direct |
+| S12-R17-B11 | Bonus | DOE researchers are studying the conducting properties of nanowires made of a metal oxide that is also commonly used for the industrial production of sulfuric acid. What is the name of this metal oxide? | Vanadium pentoxide (accept: V₂O₅, vanadia, vanadium(V) oxide) | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | Vanadium pentoxide, V₂O₅, is the catalyst used to make sulfuric acid. |
 
 ## 139. What changes the speed of a reaction
 
@@ -2313,6 +2495,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R04-B03 | Bonus | A solid composed of an unknown material has a mass of 10 grams and a volume of 4.6 centimeters cubed. To two significant figures and in grams per centimeters cubed, what is the density of this solid? | 2.2 | Matter and Its Properties › Physical and Chemical Properties and Changes | Direct |
 | S14-R15-B08 | Bonus | Identify all of the following three changes that would increase the density of a sample, given that all else is held equal: 1) Increasing its mass; 2) Increasing its volume; 3) Decreasing its volume. | 1, 3 | Matter and Its Properties › Physical and Chemical Properties and Changes | Direct |
 | S13-R06-B07 | Bonus | An aspiring science student has a quantity of an unknown liquid in an unmarked, irregularly-shaped container. If a hydrometer [high-DRAW-meh-tur] reads 1.0 after being placed in the liquid, what other physical property of the liquid could be used to obtain the volume of liquid in the container? W) Temperature X) Mass Y) Color Z) Boiling point | X) Mass | Matter and Its Properties › Physical and Chemical Properties and Changes | The hydrometer gives the density, so mass gives the volume. |
+| S13-R08-B15 | Bonus | Rank the following three materials in terms of increasing density: 1) Polystyrene; 2) Glass; 3) Gold. | 1, 2, 3 | Matter and Its Properties › Physical and Chemical Properties and Changes | In grams per cubic centimeter, polystyrene is about 1 or less, glass about 2.5 and gold about 19. |
 
 ## 144. Extensive and intensive properties
 
@@ -2337,6 +2520,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R04-TU13 | Toss-up | Which of the following is an example of a chemical change? W) Cutting a piece of paper X) Boiling water Y) Dissolving table salt in water Z) Burning toast | Z) Burning toast | Matter and Its Properties › Physical and Chemical Properties and Changes | Direct |
 | S13-R08-TU01 | Toss-up | Which of the following is NOT an example of a physical change? W) Water vapor condensing X) Magnetizing an iron nail Y) Filing a piece of iron Z) Iron rusting | Z) Iron rusting | Matter and Its Properties › Physical and Chemical Properties and Changes | Direct |
 | S14-R05-TU13 | Toss-up | What is the general term for a process that results in a chemical change? | Chemical reaction | Matter and Its Properties › Physical and Chemical Properties and Changes | Direct |
+| S14-R10-TU08 | Toss-up | Which of the following transformations is NOT a chemical change? W) Dissolving a salt in water X) Vaporizing a drop of ethanol Y) Mixing solutions of magnesium sulfate and barium nitrate Z) Heating calcium carbonate until it expels a gas | X) Vaporizing a drop of ethanol | Matter and Its Properties › Physical and Chemical Properties and Changes | Ethanol vapor is still ethanol, so vaporizing is physical. This question counts dissolving a salt as chemical because its ions separate, but many books call it physical. |
 | S11-R06-B11 | Bonus | Identify all of the following three actions that can cause a physical change: 1) Boiling water; 2) Frying an egg; 3) Cutting a banana. | 1 and 3 | Matter and Its Properties › Physical and Chemical Properties and Changes | Direct |
 | S13-R15-B04 | Bonus | Identify all of the following three observations that indicate a chemical change occurred in a reaction: 1) A phase change; 2) A color change; 3) Gas is evolved. | 2, 3 | Matter and Its Properties › Physical and Chemical Properties and Changes | Direct |
 
@@ -2406,6 +2590,8 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R12-TU22 | Toss-up | What is the name given to a solid, like polyethylene, if it lacks the long-range ordering seen in crystals? | Amorphous | Matter and Its Properties › States of Matter and Phase Changes | Direct |
 | S14-R17-TU14 | Toss-up | What type of solid does not have a crystal structure, such as glass and plastic? | Amorphous | Matter and Its Properties › States of Matter and Phase Changes | Direct |
 | S13-R16-B08 | Bonus | Scientists at SLAC have been using machine learning to predict new metallic compounds that are amorphous. Which of the following materials is amorphous? W) Diamond X) Snowflake Y) Glass Z) Table salt | Y) Glass | Matter and Its Properties › States of Matter and Phase Changes | Direct |
+| S14-R05-B10 | Bonus | Researchers at SLAC [slack] National Accelerator Lab are studying phase- change materials, which are used in the RAM of computers and smartphones. These materials change from a glassy phase to a crystalline phase with a thermal pulse, and then lock in that phase at a lower temperature. While the crystalline phase is ordered, what term best describes the glassy phase because it is a solid material that lacks long range order? | Amorphous | Energy Science and Technology › Physics in Research and Technology | Glassy and amorphous both mean solid but without long, regular order. |
+| S16-R09-B03 | Bonus | Scientists at Lawrence Berkeley National Lab are studying metals that do not have a defined crystalline structure. What is the adjective for this type of metal? | Amorphous (accept: glassy) | Energy Science and Technology › Physics in Research and Technology | A metal without a crystal pattern is an amorphous metal, also called metallic glass. It forms when the melted metal cools very fast. |
 
 ## 151. Homogeneous and heterogeneous mixtures
 
@@ -2431,6 +2617,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R03-TU04 | Toss-up | Argonne National Lab scientists are studying a class of mixtures in which one substance is uniformly distributed, but not dissolved, in another substance. What is the name for this general class of mixtures? | Colloid | Matter and Its Properties › Mixtures, Pure Substances and Separation | Direct |
 | S14-R11-TU02 | Toss-up | When light is shined through a mixture made by suspending colloidal [kaw-LOY-dul] nanoparticles in water, the light is scattered. What is the name of this effect? | Tyndall effect | Matter and Its Properties › Mixtures, Pure Substances and Separation | Direct |
 | S16-R09-TU03 | Toss-up | Scientists at Brookhaven National Lab are researching how atmospheric reactions can generate solid particulates, which form a homogeneous mixture with the surrounding air. What is the term for this class of colloids? | Aerosol (accept: solid aerosol) | Matter and Its Properties › Mixtures, Pure Substances and Separation | Bits of solid in air are a solid aerosol; see the table. |
+| S14-R07-TU11 | Toss-up | Pacific Northwest National Lab scientists are studying aerosols. Aerosols are an example of what type of mixture in which the solute and solvent are of different phases? | Suspension (accept: heterogeneous) | Matter and Its Properties › Mixtures, Pure Substances and Separation | The official answer is suspension. An aerosol is tiny solid or liquid bits spread through a gas, and many books call it a colloid. |
 | S12-R01-B04 | Bonus | Argonne National Lab researchers are studying colloids using high- powered microscopes. Which of the following is an example of a colloid? W) Energy drink X) Salt water Y) Soda Z) Milk | Z) Milk | Matter and Its Properties › Mixtures, Pure Substances and Separation | Direct |
 | S13-R03-B04 | Bonus | Scientists at Savannah River National Lab are researching novel methods to store hydrogen gas. One such method is a physical storage process in which gas is adsorbed onto glass microbeads. This adsorption creates a heterogenous [hetero-JEE-nee-us] mixture of hydrogen and glass that is NOT a solution, but does display the Tyndall effect. What is the general name for this type of mixture? | Colloid | Matter and Its Properties › Mixtures, Pure Substances and Separation | Use the clue that it shows the Tyndall effect. |
 
@@ -2445,6 +2632,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R06-TU17 | Toss-up | Which of the following purification techniques is most appropriate for separating a mixture of sand and water? W) Distillation X) Filtration Y) Extraction Z) Recrystallization | X) Filtration | Matter and Its Properties › Mixtures, Pure Substances and Separation | Direct |
 | S12-R09-TU15 | Toss-up | Which of the following processes can best be used to separate a mixture of miscible liquids? W) Distillation X) Filtration Y) Sedimentation Z) Centrifugation | W) Distillation | Matter and Its Properties › Mixtures, Pure Substances and Separation | Direct |
 | S12-R14-TU23 | Toss-up | Which of the following separation techniques utilizes a moving phase and a stationary phase to separate the components of a mixture? W) Distillation X) Chromatography Y) Reverse osmosis Z) Filtration | X) Chromatography | Matter and Its Properties › Mixtures, Pure Substances and Separation | The solution that flows is the moving phase and the medium is the stationary phase. |
+| S12-R03-TU18 | Toss-up | Reverse osmosis, capacitive deionization [dee-eye-on-ih-ZAY-shun], and forward osmosis are all examples of what process that makes seawater drinkable? | Desalination | Matter and Its Properties › Mixtures, Pure Substances and Separation | Taking the salt out of seawater is desalination. |
 | S13-R02-B11 | Bonus | A chemist might use filter paper and a funnel when she wants to do which of the following separations? W) Liquid-liquid X) Solid-liquid Y) Solid-solid Z) Liquid-gas | X) Solid-liquid | Matter and Its Properties › Mixtures, Pure Substances and Separation | Direct |
 
 ## 154. Alloys
@@ -2523,6 +2711,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R10-TU05 | Toss-up | The pH scale can be used to quantify which of the following properties of a solution? W) Saturation X) Basicity [bay-SIH-sid-ee] Y) Boiling point Z) Osmolarity [oz-mow-LAIR-it-ee] | X) Basicity | Solutions, Acids and Bases › Acids, Bases and pH | Rule out the choices that have nothing to do with acids and bases. |
 | S13-R01-TU06 | Toss-up | Which of the following substances has a pH value that is less than 7? W) Vinegar X) Sodium bicarbonate Y) Soapy water Z) Ammonia | W) Vinegar | Solutions, Acids and Bases › Acids, Bases and pH | Vinegar is an acid. |
 | S11-R01-TU16 | Toss-up | Which of the following has the highest pH? W) Sea water X) Lemon juice Y) Baking soda Z) Chlorine bleach | Z) Chlorine bleach | Solutions, Acids and Bases › Acids, Bases and pH | Bleach is a stronger base than baking soda. |
+| S12-R14-TU05 | Toss-up | Researchers at the Joint BioEnergy Institute are studying ionic liquids as a solvent to break down cellulose before biofuel production. They recently demonstrated that carbon dioxide can be used to lower the cost of the process by reversibly controlling what aspect of the solvent? | pH (accept: acidity or basicity) | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | Carbon dioxide forms a weak acid in a liquid, so adding or removing it changes the pH. |
 | S12-R03-B10 | Bonus | Rank the following three substances in increasing order of pH: 1) Milk; 2) Vinegar; 3) Ammonia. | 2, 1, 3 | Solutions, Acids and Bases › Acids, Bases and pH | Milk is close to 7, just on the acid side. |
 | S16-R04-B03 | Bonus | Identify all of the following three substances that are more acidic than distilled water: 1) Lemon juice; 2) Milk; 3) Ammonia. | 1, 2 | Solutions, Acids and Bases › Acids, Bases and pH | Milk is close to 7, just on the acid side. |
 
@@ -2591,6 +2780,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R15-TU19 | Toss-up | Rank the following three hydrocarbons in order of increasing number of carbon atoms: 1) Ethane; 2) Propane; 3) Butane. | 1, 2, 3 | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
 | S12-R08-TU12 | Toss-up | Hydrocarbons are primarily composed of what two elements? | Carbon and hydrogen (in any order) | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
 | S13-R06-B14 | Bonus | Rank the following four hydrocarbons in order of increasing number of carbon atoms: 1) Ethane; 2) Butane; 3) Propane; 4) Methane. | 4, 1, 3, 2 | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
+| S12-R13-B23 | Bonus | Order the following four substances by increasing length of the alkanes that typically compose them: 1) Kerosene; 2) Asphalt; 3) Natural gas; 4) Gasoline. | 3, 4, 1, 2 | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Natural gas has 1 or 2 carbons, gasoline about 4 to 12, kerosene about 10 to 16, and asphalt has the longest chains. |
 
 ## 165. Alkenes have a carbon-carbon double bond
 
@@ -2653,6 +2843,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R10-TU10 | Toss-up | What two-carbon carboxylic acid is the main solute in vinegar? | Acetic acid (accept: ethanoic acid) | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
 | S16-R09-TU07 | Toss-up | The organic molecule found in vinegar is an example of what class of organic molecule? W) Amine X) Hydrocarbon Y) Carboxylic acid Z) Alcohol | Y) Carboxylic acid | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
 | S12-R03-TU21 | Toss-up | Amino acids all contain an amine group and what other group? W) Hydroxyl X) Ketone Y) Aldehyde Z) Carboxyl | Z) Carboxyl | Organic, Biological and Nuclear Chemistry › Biochemistry (Chemical Perspective) | Every amino acid has an amine group and a carboxyl group. |
+| S16-R06-TU01 | Toss-up | Scientists at Oak Ridge National Lab are researching methods to program bacteria to convert citric acid into itaconic acid, which involves the loss of a carboxyl group. What gas is produced as a byproduct of this reaction? | Carbon dioxide (accept: CO₂) | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | When a -COOH group breaks off, its carbon and oxygens leave as carbon dioxide, CO₂. |
 | S14-R05-B20 | Bonus | The carboxyl functional group is MOST associated with which of the following classes of molecules? W) Alcohols X) Amines [ah-MEENS] Y) Ketones Z) Organic acids | Z) Organic acids | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Direct |
 | S15-R02-B12 | Bonus | Argonne National Lab researchers are observing how amino acids adhere to copper surfaces. Adhesion occurs because copper atoms bind to what negatively-charged functional group found in all amino acids? | Carboxyl (accept: carboxylate, carboxylic acid) | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | A carboxyl group that has lost its H⁺ is negatively charged and is called carboxylate. |
 
@@ -5119,164 +5310,1711 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R13-B08 | Bonus | While the Eutherian [yoo-THEER-ee-an] egg implants in the uterus, it is typically fertilized in what reproductive structure? | Fallopian tubes (accept: uterine tubes, salpinges, salpinx, ampulla) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Fertilization usually happens in the fallopian tube, which is another name for the oviduct. It is the embryo, not the unfertilized egg, that implants later. |
 | S16-R08-B01 | Bonus | What is the term for the structure that implants into the endometrium during mammalian development? W) Blastocyst X) Gastrula Y) Chorionic villus Z) Fetus | W) Blastocyst | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
 
+## 338. Energy sources and forms
+
+- **Focus:** A primary source, such as coal, sunlight or uranium, is found in nature, while electricity is secondary because it is made from another source. Renewable sources are replaced naturally, but fossil fuels and uranium are not.
+- **Lesson:** [Sources of energy](https://www.eia.gov/energyexplained/what-is-energy/sources-of-energy.php), U.S. Energy Information Administration. Level: high school. Type: web page.
+- **Where to look:** The parts headed Nonrenewable energy and Renewable energy.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R05-TU02 | Toss-up | Which of the following is not a primary energy source? W) Electricity X) Solar radiation Y) Wind Z) Coal | W) Electricity | Energy Fundamentals › Forms, Units and Conversion of Energy | Electricity must be made from another source, such as coal or wind, so it is a secondary source. |
+| S11-R11-TU09 | Toss-up | Which of the following energy sources is nonrenewable? W) Solar X) Wind Y) Uranium Z) Geothermal | Y) Uranium | Energy Fundamentals › Forms, Units and Conversion of Energy | Uranium is dug out of the ground and is not replaced, so it is nonrenewable, even though it is not a fossil fuel. |
+| S11-R04-TU16 | Toss-up | Which of the following is not a form of energy? W) Petroleum X) Nuclear Y) Chemical Z) Thermal | W) Petroleum | Energy Fundamentals › Forms, Units and Conversion of Energy | Petroleum is a source of energy. The form of energy stored in it is chemical energy. |
+
+## 339. Energy use in the United States
+
+- **Focus:** Most energy used in the United States comes from nonrenewable sources, with petroleum first and natural gas second. Factories (industry) and transportation use the most, and homes and businesses use less.
+- **Lesson:** [U.S. energy facts explained](https://www.eia.gov/energyexplained/us-energy-facts/), U.S. Energy Information Administration. Level: high school. Type: web page.
+- **Where to look:** The parts headed The energy mix and Energy consumption by sector.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R06-TU14 | Toss-up | Which of the following is closest to the percentage of the energy used in the United States that comes from non-renewable sources? W) 60 X) 70 Y) 80 Z) 90 | Z) 90 | Energy Data, Policy and Research › Energy Data and Policy | About 90 percent comes from nonrenewable sources: oil, natural gas, coal and nuclear energy. |
+| S11-R14-TU12 | Toss-up | According to the U.S. Energy Information Administration, which of the following industrial sectors is responsible for the largest total energy use in the United States? W) Chemical production X) Steel making Y) Cement making Z) Petroleum refining | Z) Petroleum refining | Energy Data, Policy and Research › Energy Data and Policy | The official answer is petroleum refining, from older government data. Making chemicals is also one of the largest uses. |
+| S11-R15-TU02 | Toss-up | From 1973 to 2008, the percentage of the world's electricity produced by natural gas almost doubled. In the same period, the percentage produced by another fuel source dropped from 25% to 5%. What fuel source is this? | Oil | Energy Data, Policy and Research › Energy Data and Policy | After oil prices jumped in the 1970s, power plants burned much less oil, so its share fell from 25 percent to 5 percent. |
+| S11-R02-B16 | Bonus | What does the acronym OPEC stand for? | Organization of Petroleum Exporting Countries | Energy Data, Policy and Research › Energy Data and Policy | OPEC is the Organization of the Petroleum Exporting Countries, a group of countries that sell oil. |
+| S11-R03-B11 | Bonus | What nonrenewable fuel source represents the largest percentage of US energy consumption? | Petroleum (accept: oil) | Energy Data, Policy and Research › Energy Data and Policy | Petroleum, or oil, is the largest source, mainly because cars, trucks and planes run on it. |
+| S11-R14-B12 | Bonus | Rank the following sectors by total annual energy consumption in the U.S., from least amount of energy consumed to greatest: 1) Residential; 2) Transportation; 3) Commercial; 4) Industrial. | 3, 1, 2, 4 (commercial, residential, transportation, industrial) | Energy Data, Policy and Research › Energy Data and Policy | From least to most, the order is commercial, residential, transportation, industrial. |
+
+## 340. How homes use energy
+
+- **Focus:** Heating rooms takes the largest share of energy in an average American home. Water heating, air conditioning, lights and appliances share the rest.
+- **Lesson:** [Energy use in homes](https://www.eia.gov/energyexplained/use-of-energy/homes.php), U.S. Energy Information Administration. Level: high school. Type: web page.
+- **Where to look:** The parts headed More than half of energy use in homes is for heating and air conditioning and Many factors affect the amount of energy a household uses.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R13-TU12 | Toss-up | According to the U.S. Energy Information Administration, which of the following encompasses the least portion of energy usage in the modern American home? W) Air conditioning X) Electronics, lighting, and appliances Y) Space heating Z) Water heating | W) Air conditioning | Storage, Delivery and End Use › Energy Use in Buildings and Transportation | Averaged over the whole country and year, air conditioning was the smallest of these four uses in the data behind this question. Its share is larger in newer data. |
+| S11-R14-B05 | Bonus | In the modern American home, what represents the largest portion of energy usage? W) Refrigeration X) Electronics Y) Lighting Z) Heating | Z) Heating | Storage, Delivery and End Use › Energy Use in Buildings and Transportation | Heating is the largest use, well ahead of refrigerators, lights and electronics. |
+| S11-R09-B07 | Bonus | According to the US Energy Information Administration, in cents per kilowatt-hour, which of the following is closest to the average cost of electricity for an American household in 2014? W) 2 X) 6 Y) 12 Z) 16 | Y) 12 | Energy Data, Policy and Research › Energy Data and Policy | The average price in 2014 was about 12 cents per kilowatt-hour. It is higher today. |
+
+## 341. Appliance power and efficiency
+
+- **Focus:** Devices that make heat, such as hair dryers and dishwashers, usually need the most power, about 1,000 watts or more. An efficient device does the same job with less energy, as an LED does by wasting less energy as heat.
+- **Lesson:** [Energy efficiency and conservation](https://www.eia.gov/energyexplained/use-of-energy/efficiency-and-conservation.php), U.S. Energy Information Administration. Level: high school. Type: web page.
+- **Where to look:** The part headed Energy efficiency and conservation.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R01-TU01 | Toss-up | Which of the following appliances typically uses the most electricity per unit time? W) Vacuum cleaner X) Hair dryer Y) 60-watt incandescent light bulb Z) Desktop computer in active mode | X) Hair dryer | Storage, Delivery and End Use › Energy Use in Buildings and Transportation | A hair dryer uses about 1,000 to 1,800 watts because it makes heat, more than the vacuum cleaner, computer or bulb. |
+| S11-R09-TU07 | Toss-up | You installed a brand new Energy Star-rated range in your kitchen, and you discover that it has an induction cooktop. Which of the following cookware materials would best function on an induction cooktop? W) Cast iron X) Anodized [ANN-oh-dized] aluminum Y) Copper Z) Non-magnetic stainless steel | W) Cast iron | Storage, Delivery and End Use › Energy Use in Buildings and Transportation | An induction cooktop uses a changing magnetic field, so the pan must be magnetic, such as cast iron. |
+| S11-R11-B07 | Bonus | Which of the following is closest to the power required to run a dishwasher? W) 1 microwatt X) 1 watt Y) 100 watts Z) 1000 watts | Z) 1000 watts | Storage, Delivery and End Use › Energy Use in Buildings and Transportation | A dishwasher heats water, so it needs about 1,000 watts, which is 1 kilowatt. |
+| S11-R09-B02 | Bonus | Order the following three types of light bulb from least to most efficient: 1) LED; 2) Fluorescent; 3) Incandescent. | 3, 2, 1 | Storage, Delivery and End Use › Energy Use in Buildings and Transportation | An incandescent bulb wastes most of its energy as heat, a fluorescent bulb wastes less, and an LED wastes the least. |
+| S11-R03-B18 | Bonus | Government agencies and utilities offer various incentives to encourage people to improve the energy efficiency of buildings and vehicles. Which of the following is NOT a typical incentive? W) Tax credits X) Loans or loan guarantees Y) Hardware installation Z) Rebates | Y) Hardware installation | Energy Data, Policy and Research › Energy Data and Policy | Tax credits, loans and rebates all help people pay. Installing the equipment for you is not a usual incentive. |
+
+## 342. Heat pumps and dehumidifiers
+
+- **Focus:** A heat pump does not make heat, but moves it from one place to another, using the air, the ground or water as its source. A refrigerator and a dehumidifier move heat in the same way, with a cold coil called an evaporator.
+- **Lesson:** [Geothermal heat pumps](https://www.eia.gov/energyexplained/geothermal/geothermal-heat-pumps.php), U.S. Energy Information Administration. Level: high school. Type: web page.
+- **Where to look:** The part headed Geothermal heat pumps transfer heat into or out of buildings.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R11-TU01 | Toss-up | Which of the following is not a type of heat pump? W) Air-to-air X) Radiant Y) Geothermal Z) Water source | X) Radiant | Storage, Delivery and End Use › Energy Use in Buildings and Transportation | Heat pumps are named for where the heat comes from: air, ground (geothermal) or water. Radiant describes a way that heat travels. |
+| S11-R15-B09 | Bonus | Which of the following changes will NOT increase the efficiency of a dehumidifier? W) A higher temperature evaporator X) Higher surface area of the coils Y) A higher coefficient of performance on the compressor Z) Better fan bearings | W) A higher temperature evaporator | Storage, Delivery and End Use › Energy Use in Buildings and Transportation | Water from the air condenses on the cold evaporator, so a warmer evaporator collects less water. |
+
+## 343. Which way to face the Sun
+
+- **Focus:** North of the tropics the Sun is in the southern half of the sky at midday, so a surface facing south gets the most sunlight over a day. The Sun is in the west in the late afternoon.
+- **Lesson:** [Where solar is found and used](https://www.eia.gov/energyexplained/solar/where-solar-is-found.php), U.S. Energy Information Administration. Level: high school. Type: web page.
+- **Where to look:** The part headed Solar energy resources vary by location.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R13-TU04 | Toss-up | What cardinal direction should solar panels face, if a power utility’s primary goal is to combat peak electricity demand? | West | Energy Sources and Power Generation › Renewable Energy | People use the most electricity in the late afternoon, when the Sun is in the west, so panels facing west help the most then. |
+| S11-R07-B03 | Bonus | To maximize solar energy absorption in the northern hemisphere, the front of a building constructed for passive solar should face what direction? W) North X) South Y) East Z) West | X) South | Storage, Delivery and End Use › Energy Use in Buildings and Transportation | In the Northern Hemisphere, windows that face south take in the most sunlight, which warms the building. |
+
+## 344. Electric, hybrid and gasoline cars
+
+- **Focus:** A hybrid has a small battery charged by its engine and brakes, a plug-in hybrid has a bigger one that can be charged from an outlet, and an all-electric car runs only on its battery. Gasoline cars lose most of their fuel's energy as heat.
+- **Lesson:** [Electric Vehicles](https://afdc.energy.gov/vehicles/electric), U.S. Department of Energy, Alternative Fuels Data Center. Level: high school. Type: web page.
+- **Where to look:** The parts headed All-Electric Vehicles, Plug-In Hybrid Electric Vehicles, and Hybrid Electric Vehicles.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R12-B04 | Bonus | Electric vehicles convert about 60% of the electrical energy from the grid to power at the wheels. In a gasoline-powered vehicle, which of the following is closest to the percentage of the energy stored in gasoline that is converted to energy at the wheels? W) 5 X) 10 Y) 20 Z) 50 | Y) 20 | Storage, Delivery and End Use › Energy Use in Buildings and Transportation | Only about 20 percent of the energy in gasoline reaches the wheels, and most of the rest is lost as heat. |
+| S11-R17-B12 | Bonus | Rank the following types of vehicles in terms of increasing reliance on a battery to drive the vehicle: 1) Plug-in hybrid; 2) Clean diesel; 3) All-electric; 4) Hybrid | 2, 4, 1, 3 (accept: clean diesel, hybrid, plug-in hybrid, all-electric) | Storage, Delivery and End Use › Energy Use in Buildings and Transportation | From least to most battery use, the order is clean diesel, hybrid, plug-in hybrid, all-electric. |
+
+## 345. Octane and cetane numbers
+
+- **Focus:** The octane number rates gasoline by how well it resists knocking, which is when some fuel ignites by itself instead of from the spark. The cetane number rates diesel fuel by how quickly it ignites.
+- **Lesson:** [Octane in depth](https://www.eia.gov/energyexplained/gasoline/octane-in-depth.php), U.S. Energy Information Administration. Level: high school. Type: web page.
+- **Where to look:** The part headed What is octane?
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R17-TU07 | Toss-up | By definition, what is the octane number of heptane? | Zero | Storage, Delivery and End Use › Energy Use in Buildings and Transportation | The octane scale gives heptane 0 because it knocks very easily, and isooctane 100. |
+| S12-R11-TU04 | Toss-up | What is the name for the value that is used to rate the performance of diesel fuels? | Cetane number (accept: cetane rating, CN) | Storage, Delivery and End Use › Energy Use in Buildings and Transportation | Diesel is rated by its cetane number, and gasoline by its octane number. |
+
+## 346. Refining crude oil
+
+- **Focus:** A refinery heats crude oil and separates it by boiling point, which is called distillation. Small molecules, as in propane and gasoline, boil first and rise, while big ones, as in asphalt, stay at the bottom.
+- **Lesson:** [The refining process](https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php), U.S. Energy Information Administration. Level: high school. Type: web page.
+- **Where to look:** The parts headed Separation and Conversion.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R03-TU18 | Toss-up | Which industrial process is used to separate the many components of crude oil into useful petroleum products? W) Absorption X) Membrane diffusion Y) Refrigeration Z) Distillation | Z) Distillation | Energy Sources and Power Generation › Fossil Fuels | Distillation separates the parts of crude oil because each part boils at a different temperature. |
+| S11-R04-B16 | Bonus | Identify all of the following four products that can be produced from the processing and refinement of petroleum: 1) Asphalt; 2) Paraffin; 3) Kerosene; 4) Propane. | All (1, 2, 3, 4) | Energy Sources and Power Generation › Fossil Fuels | Asphalt, paraffin wax, kerosene and propane all come from petroleum. |
+| S11-R12-B10 | Bonus | Typically, gasoline contains hydrocarbons that contain a number of carbon atoms per molecule in which of the following ranges? W) From 4 to 12 inclusive X) From 13 to 18 inclusive Y) From 19 to 26 inclusive Z) From 27 to 32 inclusive | W) From 4 to 12 inclusive | Energy Sources and Power Generation › Fossil Fuels | Gasoline molecules have about 4 to 12 carbon atoms, and heavier fuels have more. |
+
+## 347. What coal is used for
+
+- **Focus:** Most coal is burned to make electricity, and some is baked into coke, which is used to turn iron ore into iron for steel. Coal can also be turned into a gas that contains hydrogen and carbon monoxide.
+- **Lesson:** [Use of coal](https://www.eia.gov/energyexplained/coal/use-of-coal.php), U.S. Energy Information Administration. Level: high school. Type: web page.
+- **Where to look:** The parts headed Coal use for electricity generation, Coal use by industry, and Converting coal into gas and liquids.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R04-B08 | Bonus | Coal is primarily used to generate electricity. Which of the following is the second largest use of coal? W) Heating homes X) Running factories Y) Fueling trains Z) Smelting and steelmaking | Z) Smelting and steelmaking | Energy Sources and Power Generation › Fossil Fuels | After electricity, the second largest use of coal is smelting and making steel. |
+| S11-R10-B08 | Bonus | Which product of coal gasification can be used for power production? W) Hydrogen sulfide X) Oxygen Y) Carbon dioxide Z) Hydrogen | Z) Hydrogen | Energy Sources and Power Generation › Fossil Fuels | Coal gasification makes hydrogen and carbon monoxide, and the hydrogen can be burned to make power. |
+
+## 348. Where coal is found
+
+- **Focus:** The United States has the largest coal reserves, but China mines the most coal each year. Coal reserves are the coal still in the ground that can be mined.
+- **Lesson:** [How much coal is left](https://www.eia.gov/energyexplained/coal/how-much-coal-is-left.php), U.S. Energy Information Administration. Level: high school. Type: web page.
+- **Where to look:** The parts headed How much coal is in the United States? and What is the amount of world coal reserves?
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R10-TU08 | Toss-up | Which country has the largest proven coal reserves? W) China X) India Y) Russia Z) United States | Z) United States | Energy Sources and Power Generation › Fossil Fuels | The United States has the largest proven reserves, more than Russia, China or India. |
+| S11-R08-TU09 | Toss-up | While the United States has the largest known coal reserves on Earth, what country produces the most coal annually, accounting for roughly half of the coal produced worldwide? | China | Energy Data, Policy and Research › Energy Data and Policy | China mines about half of the world's coal each year. |
+| S11-R04-TU08 | Toss-up | In which of the following states would you not expect to find a coal mine? W) Nevada X) Illinois Y) Louisiana Z) North Dakota | W) Nevada | Energy Sources and Power Generation › Fossil Fuels | Nevada is the one state on this list without coal mines. Illinois, Louisiana and North Dakota have mined coal. |
+
+## 349. How hydrogen is made
+
+- **Focus:** In steam reforming, hot steam reacts with methane from natural gas to make hydrogen and carbon monoxide. In the water-gas shift reaction, that carbon monoxide reacts with more steam to make carbon dioxide and more hydrogen.
+- **Lesson:** [Hydrogen production](https://www.eia.gov/energyexplained/hydrogen/production-of-hydrogen.php), U.S. Energy Information Administration. Level: high school. Type: web page.
+- **Where to look:** The parts headed Steam-methane reforming and Electrolysis.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R06-TU10 | Toss-up | Steam reforming is a process used to produce hydrogen gas. What molecule is used as a fuel for steam reforming? | Methane | Energy Sources and Power Generation › Renewable Energy | Steam reforming starts with methane, CH₄, which is the main part of natural gas. |
+| S11-R16-TU10 | Toss-up | In the water-gas shift reaction, what gas reacts with water? | Carbon monoxide | Energy Sources and Power Generation › Renewable Energy | The water-gas shift reaction is CO + H₂O → CO₂ + H₂, so the gas that reacts with water is carbon monoxide. |
+
+## 350. Biofuels from plants
+
+- **Focus:** Ethanol is made by fermenting sugar from crops such as corn and sugarcane, and is mixed with gasoline. Biodiesel is made from vegetable oils, such as soybean oil, and from animal fats.
+- **Lesson:** [Biodiesel, renewable diesel, and other biofuels](https://www.eia.gov/energyexplained/biofuels/biodiesel-rd-other-basics.php), U.S. Energy Information Administration. Level: high school. Type: web page.
+- **Where to look:** The parts headed Biodiesel is one of the first biofuels and Renewable diesel and other biofuels.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R05-TU08 | Toss-up | Which of the following crops is NOT used widely in the western hemisphere as a biofuel feedstock? W) Sugarcane X) Corn Y) Wheat Z) Soybeans | Y) Wheat | Energy Sources and Power Generation › Renewable Energy | Sugarcane and corn are used for ethanol and soybeans for biodiesel. Wheat is not widely used for fuel in the Americas. |
+| S12-R06-TU05 | Toss-up | What type of vehicle fuel consists of long chain alkyl [AL-keel] esters that are produced from biomass? | Biodiesel | Energy Sources and Power Generation › Renewable Energy | Long chain alkyl esters made from plant oils or fats are biodiesel. |
+| S13-R10-B01 | Bonus | DOE researchers at Idaho National Lab are developing practical methods to reduce the cost of biodiesel production. From which of the following stocks is biodiesel made? W) Corn X) Wheat Y) Vegetable oil Z) Algae | Y) Vegetable oil | Energy Sources and Power Generation › Renewable Energy | Most biodiesel is made from vegetable oil. Corn and wheat are used for ethanol, and fuel from algae is still mostly experimental. |
+| S12-R10-B07 | Bonus | Bioethanol is often treated with molecular [moh-LEK-yoo-lur] sieves [sivs] or zeolites before it is mixed with gasoline to make E10. What substance is being removed from the ethanol during this treatment? | Water (accept: H₂O) | Energy Sources and Power Generation › Renewable Energy | Fermentation leaves water in the ethanol, and molecular sieves trap that water before the ethanol is mixed with gasoline. |
+
+## 351. Energy from biomass and waste
+
+- **Focus:** Biomass is material from plants and animals, and wood is its oldest and best known fuel. It can be burned, turned into liquid or gas fuel, or heated without oxygen, which is called pyrolysis.
+- **Lesson:** [Biomass explained](https://www.eia.gov/energyexplained/biomass/), U.S. Energy Information Administration. Level: high school. Type: web page.
+- **Where to look:** The parts headed Biomass—renewable energy from plants and animals and Biomass can be converted to energy in different ways.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R10-TU03 | Toss-up | Until the mid-1800s, biomass provided a significant portion of US energy needs. Which of the following is closest to the percentage of US energy usage that was provided by biomass before 1850? W) 10 X) 30 Y) 60 Z) 90 | Z) 90 | Energy Sources and Power Generation › Renewable Energy | Before 1850 wood supplied about 90 percent of the energy used in the United States. |
+| S11-R11-TU07 | Toss-up | The largest portion of biomass fuel in the United States is made from which of the following? W) Methane X) Biochar Y) Biogas Z) Wood | Z) Wood | Energy Sources and Power Generation › Renewable Energy | Wood is the largest biomass fuel in this list. |
+| S11-R13-B04 | Bonus | Waste-to-energy plants generally cost more to operate than coal-fired plants. What benefit do they provide? W) Fewer sulfur emissions X) Fewer nitrogen emissions Y) More efficient burning Z) Reducing landfill disposal | Z) Reducing landfill disposal | Energy Sources and Power Generation › Renewable Energy | Waste-to-energy plants burn trash, so much less of it goes to landfills. |
+| S12-R05-B04 | Bonus | What reaction, in which the starting material is decomposed in the presence of high temperatures without oxygen, is used to make biochar? | Pyrolysis | Energy Sources and Power Generation › Renewable Energy | Pyrolysis breaks material down with high heat and no oxygen, and the solid carbon left is biochar. |
+
+## 352. Geothermal power
+
+- **Focus:** Geothermal power uses heat from inside the Earth, and in the United States most of it is in the western states. The three kinds of plants are dry steam, flash steam and binary cycle.
+- **Lesson:** [Geothermal power plants](https://www.eia.gov/energyexplained/geothermal/geothermal-power-plants.php), U.S. Energy Information Administration. Level: high school. Type: web page.
+- **Where to look:** The parts headed Dry steam plants, Flash steam plants, and Binary-cycle power plants.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R03-TU01 | Toss-up | What state has the largest geothermal power generation capacity? W) Arizona X) California Y) Idaho Z) Utah | X) California | Energy Sources and Power Generation › Renewable Energy | California makes the most geothermal electricity, much of it at a field called The Geysers. |
+| S11-R07-TU11 | Toss-up | Which of the following areas of the United States has the most potential for geothermal energy? W) Northeast X) Southeast Y) Northwest Z) Southwest | Y) Northwest | Energy Sources and Power Generation › Renewable Energy | The official answer is the Northwest, where volcanoes bring heat close to the surface. |
+| S11-R16-TU08 | Toss-up | What is the most common type of geothermal plant? | Flash steam | Energy Sources and Power Generation › Renewable Energy | Flash steam plants are the most common. Hot water under pressure turns into steam when its pressure drops. |
+
+## 353. Power from wind turbines
+
+- **Focus:** The power in wind goes with the cube of its speed, so twice the wind speed gives eight times the power. Taller towers, longer blades and windy places, such as the sea, give more power.
+- **Lesson:** [Types of wind turbines](https://www.eia.gov/energyexplained/wind/types-of-wind-turbines.php), U.S. Energy Information Administration. Level: high school. Type: web page.
+- **Where to look:** The part headed Horizontal-axis turbines are similar to propeller airplane engines.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R16-TU12 | Toss-up | Which of the following is not a contributor to increased power generation from a wind turbine? W) Greater hub height X) Onshore location Y) Greater rotor diameter Z) Offshore location | X) Onshore location | Energy Sources and Power Generation › Renewable Energy | Wind is usually stronger and steadier over the sea, so an onshore place is not what raises the power. |
+| S11-R17-B07 | Bonus | If a wind turbine produces 400 kilowatts of electrical power at one wind speed, how much power, in kilowatts, will be produced if the wind speed decreases to one-half the original value? W) 20 X) 50 Y) 100 Z) 200 | X) 50 | Energy Sources and Power Generation › Renewable Energy | Half the wind speed gives ½ × ½ × ½, or 1/8, of the power, and 400 ÷ 8 is 50 kilowatts. |
+| S11-R11-B09 | Bonus | According to the American Wind Energy Association, wind energy is currently on pace to meet which of the following percentages of U.S. electricity production by 2020? W) 5 X) 10 Y) 15 Z) 20 | X) 10 | Energy Sources and Power Generation › Renewable Energy | The forecast in this question was about 10 percent of electricity by 2020. |
+| S11-R01-B14 | Bonus | Which of the following is not a potential environmental concern related to concentrating solar plants? W) Generation of high temperatures X) Wildlife strikes with turbines Y) Use of large land areas Z) Use of water for cooling | X) Wildlife strikes with turbines | Energy Sources and Power Generation › Renewable Energy | Birds and bats hit wind turbines. A solar plant uses mirrors to collect sunlight and has no wind turbine blades. |
+
+## 354. Tidal power
+
+- **Focus:** A tidal barrage is like a dam across a bay, and water flowing through it as the tide rises or falls turns turbines. The largest one is Sihwa Lake in South Korea.
+- **Lesson:** [Tidal power](https://www.eia.gov/energyexplained/hydropower/tidal-power.php), U.S. Energy Information Administration. Level: high school. Type: web page.
+- **Where to look:** The part headed Tidal barrages.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R15-TU09 | Toss-up | Six tidal barrage power plants are currently operating throughout the world. Which of the following nations leads the world in installed tidal energy capacity? W) South Korea X) China Y) Canada Z) Russia | W) South Korea | Energy Sources and Power Generation › Renewable Energy | South Korea leads because its Sihwa Lake plant, at 254 megawatts, is the largest tidal plant. |
+
+## 355. How efficient power plants are
+
+- **Focus:** Efficiency is useful energy out divided by energy in, and a usual steam turbine plant turns only about one third of its heat into electricity. Combined heat and power, or cogeneration, also uses the leftover heat, for example to warm buildings.
+- **Lesson:** [What Is CHP?](https://www.epa.gov/chp/what-chp), U.S. Environmental Protection Agency. Level: high school. Type: web page.
+- **Where to look:** The part headed Combined Heat and Power: Frequently Asked Questions.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R02-TU16 | Toss-up | Which of the following percentages is closest to the typical efficiency of a steam turbine for electricity generation? W) 10 X) 35 Y) 60 Z) 85 | X) 35 | Energy Fundamentals › Forms, Units and Conversion of Energy | A steam turbine plant is about 35 percent efficient, and most of the other energy leaves as waste heat. |
+| S11-R15-TU07 | Toss-up | What technology incorporates both electricity production and use of waste thermal energy to provide system efficiencies above 70%? | Combined heat and power (accept: CHP, cogeneration) | Energy Fundamentals › Forms, Units and Conversion of Energy | Combined heat and power, also called CHP or cogeneration, makes electricity and also uses the waste heat. |
+| S11-R07-TU16 | Toss-up | Today's nuclear power reactors convert about 4 percent of the potential energy in their fuel to make electricity. A new class of fuel being developed at DOE National Labs may increase this amount to 20 percent. In doing so, by what factor would the efficiency of the process be multiplied? | 5 | Energy Fundamentals › Forms, Units and Conversion of Energy | Going from 4 percent to 20 percent multiplies the efficiency by 20 ÷ 4, which is 5. |
+
+## 356. Nuclear fuel and its waste
+
+- **Focus:** Reactor fuel is made of uranium dioxide pellets stacked inside metal tubes called cladding. Used fuel stays very radioactive, and in the United States most of it is kept at the power plants.
+- **Lesson:** [The nuclear fuel cycle](https://www.eia.gov/energyexplained/nuclear/the-nuclear-fuel-cycle.php), U.S. Energy Information Administration. Level: high school. Type: web page.
+- **Where to look:** The parts headed Uranium reconversion and nuclear fuel fabrication, At the reactor, and Interim storage and final disposal in the United States.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R13-B12 | Bonus | In the U.S., where is most high-level nuclear waste presently stored? W) Yucca Mountain X) The Grand Canyon Y) On-site at nuclear reactors Z) In breeder reactors | Y) On-site at nuclear reactors | Energy Sources and Power Generation › Nuclear Energy | The United States has no permanent place for used nuclear fuel, so it stays at the reactor sites. |
+| S12-R10-B18 | Bonus | When uranium is inside a nuclear fuel rod, it is a compound in the form of black pellets. What is its chemical formula? | UO₂ | Energy Sources and Power Generation › Nuclear Energy | The black pellets are uranium dioxide, UO₂, which has one uranium atom and two oxygen atoms. |
+| S12-R14-B13 | Bonus | Scientists at SLAC [slack] are developing methods to extract uranium from the largest reservoir of uranium, which is also completely untapped. Where is this untapped uranium most likely to be found? | Oceans (accept: sea water) | Energy Sources and Power Generation › Nuclear Energy | The oceans hold far more uranium than all the known deposits on land, but it is spread very thin. |
+| S13-R17-B01 | Bonus | Scientists at Oak Ridge National Lab have designed a fuel rod cladding alloy made of iron, chromium, and aluminum to replace current zirconium alloys. Which of the following is the best description of the functionality of the fuel rod cladding? W) Maximal absorption of neutrons X) Minimal absorption of neutrons Y) Low thermal conductivity Z) Low melting temperature | X) Minimal absorption of neutrons | Energy Sources and Power Generation › Nuclear Energy | Neutrons keep the chain reaction going, so the cladding should absorb as few of them as possible. |
+
+## 357. Nuclear power for spacecraft
+
+- **Focus:** A radioisotope thermoelectric generator turns the heat of radioactive decay into electricity with no moving parts. NASA uses plutonium-238 for it because it gives off steady heat for many years.
+- **Lesson:** [Radioisotope Power Systems](https://science.nasa.gov/planetary-science/programs/radioisotope-power-systems/), NASA. Level: high school. Type: web page.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R16-B10 | Bonus | The radioisotope thermoelectric generators used by NASA to power spacecraft primarily use what radioactive element as a heat source? | Plutonium | Energy Sources and Power Generation › Nuclear Energy | The heat comes from the radioactive decay of plutonium-238, not from splitting uranium atoms. |
+
+## 358. Tokamaks and fusion
+
+- **Focus:** Fusion needs matter so hot that it becomes plasma, a gas of charged particles. A tokamak is a machine shaped like a donut that holds the plasma in place with magnetic fields.
+- **Lesson:** [DOE Explains...Tokamaks](https://www.energy.gov/science/doe-explainstokamaks), U.S. Department of Energy. Level: high school. Type: web page.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R10-B12 | Bonus | Researchers at Oak Ridge National Lab are developing methods to prevent damage to tokamaks [TOH-kah-maks] during operation. For what application are tokamaks designed? W) Containment of antimatter X) Generation of high-pressure environments Y) Creation of high-intensity ion beams Z) Sustained nuclear fusion | Z) Sustained nuclear fusion | Energy Sources and Power Generation › Nuclear Energy | A tokamak is built to keep nuclear fusion going by holding hot plasma with magnetic fields. |
+| S15-R07-B15 | Bonus | Scientists at the DIII-D [D3D] National Fusion Facility are studying nuclear fusion. In what state of matter is the substance they are fusing? | Plasma | Energy Sources and Power Generation › Nuclear Energy | At fusion temperatures, electrons are pulled away from atoms, so the fuel is a plasma. |
+
+## 359. How lithium-ion and sodium-ion batteries work
+
+- **Focus:** In these rechargeable batteries, ions move between a carbon anode and a metal oxide cathode, slipping between the layers of the material, which is called intercalation. Sodium-ion batteries work in the same way with cheaper sodium but usually store less energy for their weight.
+- **Lesson:** [Lithium-Ion Battery](https://www.cei.washington.edu/research/energy-storage/lithium-ion-battery/), University of Washington Clean Energy Institute. Level: high school and up; only the named parts are needed. Type: web page.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R09-TU12 | Toss-up | Scientists at Oak Ridge National Lab are developing the next generation of lithium ion batteries. Identify all of the following three statements that are TRUE of these batteries: 1) They are rechargeable; 2) They use intercalation reactions; 3) The lithium ions are the charge carriers. | All (accept: 1, 2, and 3) | Storage, Delivery and End Use › Energy Storage | All three are true: the battery is rechargeable, lithium ions carry the charge, and they slip in and out of the electrodes by intercalation. |
+| S12-R13-TU14 | Toss-up | Researchers at Brookhaven National Lab are developing sodium-ion batteries as a potential replacement for lithium-ion batteries. However, like lithium-ion batteries, they lose capacity over hundreds of charge cycles. Which of the following best explains the reason for loss in capacity? W) Sodium ions get oxidized to sodium metal over time X) Sodium ions escape the battery enclosure during recharging Y) Irreversible side reactions occur slowly over time Z) Sodium ions get reduced to sodium metal over time | Y) Irreversible side reactions occur slowly over time | Storage, Delivery and End Use › Energy Storage | Unwanted side reactions that cannot be reversed slowly use up material, so the battery holds less charge over time. |
+| S12-R17-TU11 | Toss-up | DOE scientists are studying nanowires as a potential high-surface area conductor in lithium-ion batteries. The high surface area makes these materials most suitable for what part of the battery? W) Cathode X) Cladding Y) Salt bridge Z) Electrolyte | W) Cathode | Storage, Delivery and End Use › Energy Storage | The ions react at the surface of an electrode, and of these choices only the cathode is an electrode. |
+| S15-R07-TU15 | Toss-up | Scientists at Pacific Northwest National Lab are developing sodium-ion batteries. Identify all of the following three statements that are true of these batteries: 1) Relative to lithium-ion batteries, they have a lower cost of raw materials; 2) Relative to lead-acid batteries, they have a high energy density; 3) Relative to lithium-ion batteries, they are much more efficient. | 1, 2 | Storage, Delivery and End Use › Energy Storage | Sodium is cheaper than lithium, and these batteries hold more energy for their weight than lead-acid ones. They are not much more efficient than lithium-ion batteries. |
+| S12-R04-B12 | Bonus | Researchers at Lawrence Berkeley National Lab have been studying dendrite formation, a process that limits rechargeable battery life, in next-generation lithium manganese nickel oxide cathodes. These dendrites are primarily composed of what element? | Lithium | Storage, Delivery and End Use › Energy Storage | Dendrites are tiny metal needles of lithium that can grow while the battery charges and can cause a short circuit. |
+| S15-R03-B01 | Bonus | Scientists at Pacific Northwest National Lab are developing sodium-ion batteries. What element is the anode in this battery made of? | Carbon | Storage, Delivery and End Use › Energy Storage | The anode of a sodium-ion battery is usually hard carbon, because sodium does not fit well into ordinary graphite. |
+
+## 360. What the national labs are known for
+
+- **Focus:** Many United States national labs have large machines that scientists share. Match the machine to its lab.
+
+| Machine | National lab | What it does |
+|---|---|---|
+| Advanced Photon Source | Argonne | Bright X-rays |
+| Advanced Light Source | Lawrence Berkeley | Bright X-rays and ultraviolet |
+| Relativistic Heavy Ion Collider (closed in 2026) | Brookhaven | Made quark-gluon plasma |
+| Tevatron (closed in 2011) | Fermilab | Found the top quark |
+| High Flux Isotope Reactor | Oak Ridge | Neutrons and rare isotopes |
+| Electron beam accelerator (CEBAF) | Jefferson Lab | Fast electrons |
+
+- **Lesson:** [DOE Explains...Particle Accelerators](https://www.energy.gov/science/doe-explainsparticle-accelerators), U.S. Department of Energy. Level: high school. Type: web page.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R14-TU05 | Toss-up | Researchers at Thomas Jefferson National Accelerator Facility recently completed the 12 giga-electron-volt upgrade of the Continuous Electron Beam Accelerator Facility. To which of the following does the 12 giga-electron-volts best correspond? W) Number of electrons in the beam X) Charge of the electrons Y) Potential energy of the electrons Z) Kinetic energy of the electrons | Z) Kinetic energy of the electrons | Energy Data, Policy and Research › DOE National Laboratory Research | An electron-volt is a unit of energy, and the beam's electrons have it as energy of motion, which is kinetic energy. |
+| S11-R16-B01 | Bonus | Oak Ridge National Lab operates the High Flux Isotope Reactor, which can produce rare radioisotopes. What particles have a high flux in this reactor? | Neutrons | Energy Data, Policy and Research › DOE National Laboratory Research | Flux means how many particles pass through an area each second. This reactor makes a very high flux of neutrons. |
+| S12-R02-B16 | Bonus | Ames Lab scientists used high-energy x-rays produced at Argonne National Lab to characterize a novel group of rare-earth solids. What user facility at Argonne National Lab was used to produce these bright x-rays? | Advanced Photon Source (accept: APS) | Energy Data, Policy and Research › DOE National Laboratory Research | The X-ray source at Argonne is the Advanced Photon Source. X-rays are made of photons. |
+| S12-R04-B04 | Bonus | Scientists across the nation use the Advanced Light Source to study the structures of various samples. At what national lab is this facility located? | Lawrence Berkeley National Lab (accept: LBNL) | Energy Data, Policy and Research › DOE National Laboratory Research | The Advanced Light Source is at Lawrence Berkeley National Lab in California. |
+| S12-R05-B12 | Bonus | Researchers at Brookhaven National Lab are studying quark-gluon plasma. What user facility at BNL are they using to produce this type of matter? | Relativistic Heavy Ion Collider (accept: RHIC) | Energy Data, Policy and Research › DOE National Laboratory Research | The Relativistic Heavy Ion Collider, or RHIC, at Brookhaven smashed heavy ions together to make quark-gluon plasma. |
+| S12-R06-B15 | Bonus | The top quark was first discovered at what particle accelerator located at Fermilab? | Tevatron | Energy Data, Policy and Research › DOE National Laboratory Research | The top quark was found in 1995 at the Tevatron, the accelerator at Fermilab. |
+| S12-R10-B01 | Bonus | The first nuclear-generated electricity in the United States was located at what DOE lab? | Argonne National Lab (accept: ANL) | Energy Data, Policy and Research › DOE National Laboratory Research | An Argonne reactor in Idaho, called EBR-I, first made electricity from nuclear energy in 1951. |
+
+## 361. Turning carbon dioxide into fuels
+
+- **Focus:** Scientists use catalysts to change carbon dioxide into useful chemicals, such as carbon monoxide, methane, formic acid and ethanol. This is called reduction, because the carbon gains electrons.
+- **Lesson:** [DOE Explains...Catalysts](https://www.energy.gov/science/doe-explainscatalysts), U.S. Department of Energy. Level: general readers. Type: short web page.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R15-TU01 | Toss-up | Researchers at Lawrence Berkeley National Lab have developed covalent [koh-VAY-lent] organic frameworks capable of partially reducing CO₂ to what compound used in the production of fuels, pharmaceuticals, and plastics? | Carbon monoxide (accept: CO) | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | Partial reduction takes away one oxygen, so CO₂ becomes carbon monoxide, CO. |
+| S15-R04-TU15 | Toss-up | Brookhaven National Lab researchers are working on a reactor that can reduce a notable greenhouse gas into compounds such as formic acid, ethanol, and acetic acid. Which greenhouse gas are they attempting to reduce? | Carbon dioxide (accept: CO₂) | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | Formic acid, ethanol and acetic acid all contain carbon, and the greenhouse gas that supplies it is carbon dioxide. |
+| S14-R11-B11 | Bonus | Scientists supported by the Department of Energy who are studying enzymes that reduce nitrogen to ammonia have found that they can also be used to reduce carbon dioxide to what fuel-relevant, single carbon molecule? | Methane (accept: CH₄) | Energy Data, Policy and Research › DOE National Laboratory Research | The fuel with one carbon atom is methane, CH₄, the main part of natural gas. |
+
+## 362. Circuits and their parts
+
+- **Focus:** A series circuit has one path for the current, and a parallel circuit has two or more. Current is measured with an ammeter and voltage with a voltmeter.
+- **Lesson:** [19.2 Series Circuits](https://openstax.org/books/physics/pages/19-2-series-circuits), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Electric Circuits and Resistors and Resistors in Series and Equivalent Resistance.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R17-TU21 | Toss-up | What is the general term for a circuit that only has one linear path for the electric current to travel through? | Series | Electricity and Magnetism › DC Circuits | One path only means a series circuit, so a break anywhere stops the current everywhere. |
+| S14-R06-TU16 | Toss-up | In a circuit diagram, two parallel lines of equal length with a gap in between represents which of the following circuit components? W) Battery X) Inductor Y) Capacitor Z) Resistor | Y) Capacitor | Electricity and Magnetism › DC Circuits | Two equal parallel lines stand for the two plates of a capacitor. A battery has one long line and one short line. |
+| S14-R08-TU18 | Toss-up | Galvanometers [GAL-van-AW-meh-tur] and ammeters are used to most directly measure which of the following quantities? W) Current X) Voltage Y) Resistance Z) Power | W) Current | Electricity and Magnetism › DC Circuits | Ammeters measure current in amperes, and a galvanometer detects small currents. |
+| S16-R08-TU06 | Toss-up | Which of the following best describes the difference between resistance and resistivity? W) They are synonymous X) Resistivity is intrinsic, while resistance is extrinsic Y) Resistivity is used for fluids, and resistance is used for solids Z) Superconductors have zero resistance but nonzero resistivity | X) Resistivity is intrinsic, while resistance is extrinsic | Electricity and Magnetism › DC Circuits | Resistivity belongs to the material itself, while resistance also depends on the length and thickness of the object. |
+
+## 363. Generators and alternating current
+
+- **Focus:** Faraday's law says that a changing magnetic field makes an electric field, which can push a current through a wire. A generator spins a loop in a magnetic field, so its current keeps changing direction, which is called alternating current.
+- **Lesson:** [20.2 Motors, Generators, and Transformers](https://openstax.org/books/physics/pages/20-2-motors-generators-and-transformers), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Electric Motors, Generators, and Transformers.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R12-B19 | Bonus | Identify all of the following three statements that are true of electrical devices: 1) Transformers convert alternating current to direct current; 2) Household electrical outlets provide alternating current; 3) Batteries produce direct current. | 2 and 3 | Electricity and Magnetism › Electric Power and Household Electricity | Outlets give alternating current and batteries give direct current. A transformer changes the voltage, not AC into DC. |
+| S14-R12-B16 | Bonus | What type of current is produced by a generator that produces electricity by spinning a loop of wire in a magnetic field? | Alternating current (accept: AC) | Electricity and Magnetism › Electromagnetic Induction and Devices | Each half turn reverses the current, so a spinning loop makes alternating current, or AC. |
+| S14-R17-B21 | Bonus | Faraday's law of induction most directly states which of the following relationships? W) A static magnetic field generates an electric field X) A static electric field generates a magnetic field Y) A changing magnetic field generates an electric field Z) A changing electric field generates a magnetic field | Y) A changing magnetic field generates an electric field | Electricity and Magnetism › Electromagnetic Induction and Devices | In Faraday's law, a changing magnetic field makes an electric field. A steady magnetic field does not. |
+
+## 364. Static electricity and charge
+
+- **Focus:** Like charges repel and opposite charges attract. Rubbing moves electrons from one object to another, because protons stay in the nucleus.
+- **Lesson:** [18.1 Electrical Charges, Conservation of Charge, and Transfer of Charge](https://openstax.org/books/physics/pages/18-1-electrical-charges-conservation-of-charge-and-transfer-of-charge), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Electric Charge, Like and Unlike Charges, and Conservation of Charge.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R04-TU17 | Toss-up | Your friend rubs a balloon on your head and your hair sticks to the balloon due to static electricity. This occurs because which of the following particles has been exchanged between your hair and the balloon? W) Electrons X) Protons Y) Neutrons Z) Quarks | W) Electrons | Electricity and Magnetism › Electrostatics | Only electrons move easily between objects, so rubbing charges the hair and the balloon by moving electrons. |
+| S14-R05-TU20 | Toss-up | What is the term for the electric configuration of an object composed of a positive charge separated by a distance to a negative charge of equal magnitude? | Dipole (accept: electric dipole moment) | Electricity and Magnetism › Electrostatics | A dipole is two equal and opposite charges a small distance apart. |
+| S11-R17-TU14 | Toss-up | What scientist first measured the charge of the electron in his famous oil drop experiment? | Robert Millikan | Measurement and Scientific Reasoning › Scientific Method, Graphs and Dimensional Analysis | Millikan balanced tiny charged oil drops in an electric field to find the charge of one electron. |
+| S13-R15-B09 | Bonus | Andrew has two conducting spheres, A and B, that are in contact with each other. He brings a negatively-charged rod close to sphere A and immediately separates the two spheres. Which of the following best describes the resulting charges on the spheres once the rod has been removed? W) Both spheres are negative X) Sphere A is positive, while sphere B is negative Y) Sphere A is negative, while sphere B is positive Z) Both spheres are positive | X) Sphere A is positive, while sphere B is negative | Electricity and Magnetism › Electrostatics | The negative rod pushes electrons from sphere A into sphere B. Separating the spheres then leaves A positive and B negative. |
+| S14-R16-B16 | Bonus | Maggie has two charges of unknown sign and magnitude. She brings them together and finds that they repel each other. Identify all of the following three statements that are reasonable conclusions based on this observation: 1) The charges are both negative; 2) The magnitude of the charges is the same; 3) The charges have opposite signs. | None of them | Electricity and Magnetism › Electrostatics | Repelling shows only that the signs are the same. It does not show which sign or how big the charges are. |
+
+## 365. Electric potential of a point charge
+
+- **Focus:** The electric potential of a point charge, measured in volts, is divided by 2 when the distance is multiplied by 2. The force is different, because it is divided by the distance squared.
+- **Lesson:** [18.4 Electric Potential](https://openstax.org/books/physics/pages/18-4-electric-potential), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Electric Potential.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R11-B20 | Bonus | A single, charged particle is placed at the origin. The resulting potential at point (0, 2) is V. What is the potential at point (0, 4)? | V/2 | Electricity and Magnetism › Electrostatics | The distance goes from 2 to 4, which is twice as far, so the potential is half, V/2. |
+
+## 366. Magnets and their poles
+
+- **Focus:** Every magnet has a north and a south pole, and opposite poles attract while like poles repel. The force gets weaker as the magnets move apart.
+- **Lesson:** [20.1 Magnetic Fields, Field Lines, and Force](https://openstax.org/books/physics/pages/20-1-magnetic-fields-field-lines-and-force), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Magnets and Magnetization and Magnetic Fields.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R04-TU17 | Toss-up | Which of the following is NOT true about magnets? W) As two magnets move apart, the repelling force increases X) Opposite poles attract each other Y) If you break a magnet you have two new magnets Z) Compasses are affected by magnetic fields | W) As two magnets move apart, the repelling force increases | Electricity and Magnetism › Magnetism | The force between magnets gets weaker, not stronger, as they move apart. |
+| S13-R07-TU20 | Toss-up | If you break a bar magnet with a north pole and a south pole in half between the poles, which of the following will result? W) One north magnet and one south magnet X) Two demagnetized objects Y) Randomly magnetized objects Z) Two smaller magnets, each with a north and south pole | Z) Two smaller magnets, each with a north and south pole | Electricity and Magnetism › Magnetism | Cutting a magnet never separates the poles. Each piece has its own north and south pole. |
+| S14-R08-TU12 | Toss-up | Brookhaven National Lab researchers are using quadrupole magnets to focus electron beams. How many ordinary bar magnets are assembled to form a quadrupole? | Four | Electricity and Magnetism › Magnetism | Quad means four, so a quadrupole can be built from four bar magnets. |
+| S13-R04-TU12 | Toss-up | Scientists at Fermi National Accelerator Lab have been developing a next-generation lens to replace octupole magnets that are used to focus proton beams in particle accelerators. These magnets are a circular arrangement of how many magnets? | Eight | Modern Physics › Particle Physics and Fundamental Forces | Octo means eight, so an octupole has eight magnets in a circle. |
+| S16-R03-TU08 | Toss-up | Scientists at Princeton Plasma Physics Lab are studying B fields in plasma. What is the more common term for a B field? W) Electric field X) Magnetic field Y) Strong field Z) Weak field | X) Magnetic field | Electricity and Magnetism › Magnetism | The letter B is the symbol for the magnetic field, and E is the symbol for the electric field. |
+| S14-R16-TU15 | Toss-up | Researchers at SLAC [slack] National Accelerator Facility are using the Linac Coherent Light Source to demagnetize a magnet extremely quickly. Which of the following processes would also likely demagnetize a magnet? W) Attaching the magnet to a 9-volt battery X) Running an alternating current through the magnet Y) Submerging the magnet in aqueous solution Z) Cooling the magnet with liquid nitrogen | X) Running an alternating current through the magnet | Electricity and Magnetism › Magnetism | Alternating current makes a magnetic field that keeps flipping, which mixes up the lined-up parts of the magnet. |
+
+## 367. Kinds of magnetic materials
+
+- **Focus:** A material's magnetism depends on how the tiny magnets of its electrons line up. Iron, cobalt and nickel are ferromagnetic at room temperature.
+
+| Type | In a magnetic field | Example |
+|---|---|---|
+| Ferromagnetic | Strongly attracted, can stay magnetic | Iron |
+| Paramagnetic | Weakly attracted | Aluminum |
+| Diamagnetic | Weakly repelled | Copper |
+| Antiferromagnetic | Neighbors point opposite ways and cancel | Manganese oxide |
+
+- **Lesson:** [12.7 Magnetism in Matter](https://openstax.org/books/university-physics-volume-2/pages/12-7-magnetism-in-matter), OpenStax University Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Paramagnetic Materials, Diamagnetic Materials, and Ferromagnetic Materials.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S15-R10-TU12 | Toss-up | Scientists at Lawrence Berkeley National Lab are studying materials in which neighboring spins are aligned in opposite directions. What is the term for the type of magnetism these materials demonstrate? | Antiferromagnetism | Electricity and Magnetism › Magnetism | Neighbors that point in opposite directions cancel out, which is antiferromagnetism. |
+| S12-R14-B23 | Bonus | Certain substances such as bismuth, antimony, tin, and copper are repelled by magnetic fields. What is this property called? | Diamagnetism | Electricity and Magnetism › Magnetism | Being weakly repelled by a magnetic field is diamagnetism. |
+| S13-R05-B12 | Bonus | Researchers at Oak Ridge National Lab are studying ferromagnetic materials like bismuth manganese chromates. What is the lightest element on the periodic table that is ferromagnetic in its standard state? | Iron | Electricity and Magnetism › Magnetism | Iron, cobalt and nickel are elements 26, 27 and 28, so iron is the lightest. |
+| S14-R13-B13 | Bonus | Scientists at Argonne National Lab are studying the structure of the most magnetic mineral on Earth, magnetite. Magnetite most directly owes its magnetism to what element in its structure? | Iron | Electricity and Magnetism › Magnetism | Magnetite is an iron oxide, Fe₃O₄, and its iron makes it magnetic. |
+
+## 368. Forms of energy and how they change
+
+- **Focus:** Moving objects have kinetic energy, stored energy is potential energy, and light carries radiant energy. Mechanical energy is kinetic plus potential energy, and friction changes it into heat.
+- **Lesson:** [Forms of energy](https://www.eia.gov/energyexplained/what-is-energy/forms-of-energy.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R05-TU15 | Toss-up | Which of the following types of energy transformation occurs in a lightbulb? W) Kinetic to electrical X) Electrical to kinetic Y) Electrical to radiant Z) Electrical to chemical | Y) Electrical to radiant | Energy Science and Technology › Energy Forms and Conversions | A bulb changes electrical energy into light, which is radiant energy, and some heat. |
+| S13-R02-TU13 | Toss-up | What type of energy is associated with an object's motion? | Kinetic energy | Energy Science and Technology › Energy Forms and Conversions | Kinetic energy is the energy of motion. |
+| S11-R12-TU14 | Toss-up | In mechanics, what name is given to the useful quantity that is equal to the sum of the kinetic energy and the potential energy of an object? | Total energy (accept: Mechanical energy, Total mechanical energy) | Mechanics › Work, Energy and Power | Kinetic plus potential energy is the total mechanical energy. |
+| S11-R08-B15 | Bonus | Friction converts mechanical energy into what other form of energy? | Heat | Energy Science and Technology › Energy Forms and Conversions | Rub your hands together and they warm up, because friction changes mechanical energy into heat. |
+| S12-R05-B11 | Bonus | Identify all of the following three statements that are true of energy: 1) Energy from the Sun reaches the Earth via conduction; 2) Car engines convert chemical energy to both thermal and mechanical energy; 3) Absolute zero is the value zero on the Celsius scale. | 2 | Energy Science and Technology › Energy Forms and Conversions | Sunlight crosses empty space by radiation, not conduction, and absolute zero is about −273 °C. Only the statement about car engines is true. |
+| S12-R07-B05 | Bonus | Identify all of the following three statements that are true of energy: 1) Kinetic energy depends on speed; 2) Objects must be moving to have energy; 3) Thermal energy depends on temperature. | 1 and 3 | Energy Science and Technology › Energy Forms and Conversions | An object at rest can still have potential or thermal energy, so statement 2 is false. |
+| S14-R10-B20 | Bonus | All objects that have a temperature above absolute zero release some energy by emitting photons. What is the term for this type of energy? | Radiant (accept: radiation) | Energy Science and Technology › Energy Forms and Conversions | Photons carry radiant energy, so energy given off as photons is radiation. |
+
+## 369. What infrared, ultraviolet and X-rays do
+
+- **Focus:** Each region of the spectrum has its own range of wavelengths and its own uses. Shorter wavelengths carry more energy in each photon.
+
+| Region | Typical wavelength | Known for |
+|---|---|---|
+| Infrared | About 700 nanometers to 1 millimeter | Heat cameras, molecule vibrations |
+| Visible | About 400 to 700 nanometers | What eyes see |
+| Ultraviolet | About 10 to 400 nanometers | Sunburn, UVA, UVB and UVC |
+| X-ray | About 0.01 to 10 nanometers | Pictures of bones and crystals |
+
+- **Lesson:** [15.1 The Electromagnetic Spectrum](https://openstax.org/books/physics/pages/15-1-the-electromagnetic-spectrum), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed The Electromagnetic Spectrum and Characteristics of Electromagnetic Radiation.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R01-TU10 | Toss-up | SunStop is a flexible film developed at the National Renewable Energy Lab that is capable of preventing what form of energy from entering a building through its windows? W) Acoustic waves X) Infrared light Y) Gamma radiation Z) Electricity | X) Infrared light | Energy Science and Technology › Energy Storage and Efficiency | Infrared light carries much of the Sun's heat, so blocking it keeps a building cooler. |
+| S13-R07-TU13 | Toss-up | Thermal imaging is being used by scientists at the Pacific Northwest National Laboratory to track bats and birds near windfarms. Thermal imaging captures light from what part of the electromagnetic spectrum? | Infrared | Waves, Sound and Optics › Electromagnetic Spectrum | Warm animals give off infrared light, and a thermal camera detects it. |
+| S13-R09-TU17 | Toss-up | Scientists at SLAC National Accelerator Laboratory are using new imaging modalities [moh-DAHL-ih-teez] to study DNA damage. In particular, they are studying damage to DNA caused by what region of the EM spectrum that is divided into A, B, and C ranges? W) Infrared X) Visible Y) Ultraviolet Z) X-ray | Y) Ultraviolet | Waves, Sound and Optics › Electromagnetic Spectrum | Ultraviolet light is divided into UVA, UVB and UVC, and it can damage DNA. |
+| S14-R04-TU02 | Toss-up | Researchers at Lawrence Livermore National Lab are working to develop new reflective optics for use with X-ray imaging. Which of the following wavelengths would be considered X-ray? W) 4 micrometers X) 400 nanometers Y) 40 nanometers Z) 4 nanometers | Z) 4 nanometers | Waves, Sound and Optics › Electromagnetic Spectrum | X-rays have wavelengths of about 0.01 to 10 nanometers, so 4 nanometers fits. The other choices are longer. |
+| S15-R08-TU04 | Toss-up | Scientists supported by the Department of Energy are studying vibrational energy levels in molecules. What region of the electromagnetic spectrum are they using to probe these energy levels? W) Visible X) Ultraviolet Y) Radio Z) Infrared | Z) Infrared | Waves, Sound and Optics › Electromagnetic Spectrum | Molecules vibrate at the same frequencies as infrared light, so they absorb it. |
+
+## 370. What light is and how fast it goes
+
+- **Focus:** Light is a wave of electric and magnetic fields that travels at about 300,000 kilometers per second in empty space. Nothing with mass can go that fast.
+- **Lesson:** [10.1 Postulates of Special Relativity](https://openstax.org/books/physics/pages/10-1-postulates-of-special-relativity), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed The Speed of Light and Einstein’s Postulates.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R01-TU08 | Toss-up | The length of a meter was re-defined in 1983 to be based on what physical quantity? W) A wavelength of krypton-86 radiation X) The distance light travels in a specific fraction of a second in a vacuum Y) The length of a one-kilogram bar of iridium [ih-RID-ee-um] Z) A specific fraction of the length of the meridian through Paris from the North Pole to the Equator | X) The distance light travels in a specific fraction of a second in a vacuum | Measurement and Scientific Reasoning › SI Units and Prefixes | A meter is how far light goes in a vacuum in 1/299,792,458 of a second. |
+| S13-R06-B05 | Bonus | Fermi National Accelerator Lab is now in the possession of the ICARUS [IH-kah-rus] neutrino detector. Results from this detector were important in showing that neutrinos could not travel superluminally [super-LOO-min-uh-lee], which means they cannot travel faster than what? | Light (accept: speed of light, photons) | Waves, Sound and Optics › Electromagnetic Spectrum | Superluminal means faster than light, and neutrinos cannot do that. |
+| S14-R06-B07 | Bonus | Identify all of the following three quantities that are components of a light wave: 1) Electric field; 2) Magnetic field; 3) Charged particle. | 1, 2 | Waves, Sound and Optics › Electromagnetic Spectrum | Light is an electric field and a magnetic field that oscillate together. It has no charged particle in it. |
+| S16-R03-B16 | Bonus | Which of the following is closest to the speed of light in kilometers per second? W) 100,000 X) 200,000 Y) 300,000 Z) 400,000 | Y) 300,000 | Waves, Sound and Optics › Electromagnetic Spectrum | Light travels 300,000,000 meters each second, which is 300,000 kilometers. |
+
+## 371. Seeing inside things
+
+- **Focus:** A PET scan uses a radioactive material that gives off positrons, and other scans use the gamma rays from technetium-99m. Tomography joins many flat pictures into one three-dimensional picture.
+- **Lesson:** [22.5 Medical Applications of Radioactivity: Diagnostic Imaging and Radiation](https://openstax.org/books/physics/pages/22-5-medical-applications-of-radioactivity-diagnostic-imaging-and-radiation), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Medical Applications of Nuclear Physics.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R11-B10 | Bonus | Researchers at Princeton Plasma Physics Lab recently developed a device that can manufacture on demand technetium-99m [tek-NEE-shee-um 99 M], a radioactive isotope with a half-life of 6 hours. For what purpose will this technetium isotope be used? W) Research into nuclear shell structure X) Source for high-energy X-rays Y) Medical diagnostics Z) Research into CP violation in the weak force | Y) Medical diagnostics | Modern Physics › Nuclear Physics and Radioactivity | Technetium-99m gives off gamma rays that doctors can photograph, and its short half-life means it is soon gone from the body. |
+| S12-R17-B06 | Bonus | Researchers at Lawrence Berkeley National Lab are using x-ray imaging to understand the 3D structure of plant transport systems. What is the name for the general class of techniques they are using in which many 2D images are combined to form a 3D reconstruction? | Tomography | Energy Science and Technology › Physics in Research and Technology | Joining many 2D images into a 3D one is called tomography. The T in CT stands for it. |
+| S14-R01-B20 | Bonus | Scientists at Jefferson Lab are studying plants with PET imaging. What does PET stand for? | Positron emission tomography | Energy Science and Technology › Physics in Research and Technology | PET stands for positron emission tomography. A positron is the antiparticle of an electron. |
+
+## 372. CCD camera sensors
+
+- **Focus:** A charge-coupled device, or CCD, is a light sensor used in cameras. Light knocks electrons loose in each of its tiny squares, and counting them makes the picture.
+- **Lesson:** [The Nobel Prize in Physics 2009: Popular Information](https://www.nobelprize.org/prizes/physics/2009/popular-information/), The Nobel Prize. Level: high school. Type: web page.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R08-TU06 | Toss-up | Of the following choices, where would one most likely find a charge-coupled device? W) Mass spectrometer [spek-TRAW-meter] X) Camera Y) Multimeter [multi-meter] Z) Motor | X) Camera | Energy Science and Technology › Physics in Research and Technology | A charge-coupled device is the light sensor in a digital camera. |
+| S14-R14-B03 | Bonus | Lawrence Berkeley National Lab researchers are developing new techniques to visualize chemical reactions. In their experimental setup, laser light passes through a sample and contacts a device called a CCD. Which of the following roles does the CCD play? W) Lens X) Diffraction grating Y) Camera Z) Shutter | Y) Camera | Energy Science and Technology › Physics in Research and Technology | The CCD catches the laser light and records the picture, so it works as the camera. |
+
+## 373. Colors from tiny patterns
+
+- **Focus:** A photonic crystal has a tiny repeating pattern, about as small as a wavelength of light, that reflects only some colors. Opals and butterfly wings shine this way, and their colors change with the angle.
+- **Lesson:** [Opals](https://www.webexhibits.org/causesofcolor/15F.html), WebExhibits, Causes of Color. Level: high school. Type: web page.
+- **Where to look:** The part headed Opals.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R14-TU05 | Toss-up | Butterflies, lizards, and gemstones all use complex structures to create iridescent displays that humans find attractive. Scientists at Argonne National Lab used X-rays to discover how these microscopic structures work. What is the name of these structures? | Photonic crystals | Energy Science and Technology › Physics in Research and Technology | These repeating patterns that control light are called photonic crystals. |
+| S15-R05-B07 | Bonus | Scientists at Argonne National Lab are building synthetic photonic crystals. Which of the following is an example of a natural photonic crystal? W) Diamond X) Corundum Y) Iridescent opal Z) Ruby | Y) Iridescent opal | Energy Science and Technology › Physics in Research and Technology | An opal is made of tiny spheres of silica in a regular pattern. Rubies get their color from atoms of chromium instead. |
+
+## 374. Polarized light and liquid crystals
+
+- **Focus:** In polarized light the electric field points along one direction only, while direct sunlight is unpolarized. Digital clocks and LCD screens use liquid crystals and polarizing filters to block or pass light.
+- **Lesson:** [1.7 Polarization](https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization), OpenStax University Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Polarization by Reflection and Liquid Crystals and Other Polarization Effects in Materials.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R01-B10 | Bonus | Scientists at Argonne National Lab are studying liquid crystals that can be found in which of the following devices? W) Car engine X) External hard drive Y) Digital clock Z) Headphones | Y) Digital clock | Energy Science and Technology › Physics in Research and Technology | Liquid crystals make the numbers on many digital clocks. LCD means liquid crystal display. |
+| S14-R07-B09 | Bonus | Identify all of the following three types of light that are generally unpolarized: 1) Glare from a road surface; 2) Direct sunlight; 3) LCD laptop display. | 2 | Waves, Sound and Optics › Light and Color Phenomena | Reflection from a road polarizes glare, and an LCD screen gives off polarized light. Only direct sunlight is unpolarized. |
+
+## 375. Conductors, semiconductors and diodes
+
+- **Focus:** In a solid, electrons fill a valence band, and electrons that reach the higher conduction band can carry current. A semiconductor can be made P-type or N-type, and joining the two makes a diode, which lets current go only one way.
+- **Lesson:** [9.7 Semiconductor Devices](https://openstax.org/books/university-physics-volume-3/pages/9-7-semiconductor-devices), OpenStax University Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Diodes and Junction Transistor.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R15-TU08 | Toss-up | P-type and N-type are varieties of what types of materials that make up electrical circuits? | Semiconductor | Energy Science and Technology › Physics in Research and Technology | P-type semiconductors have extra positive holes, and N-type ones have extra negative electrons. |
+| S16-R05-TU12 | Toss-up | Scientists supported by the Department of Energy are studying the two bands closest to the Fermi level. One of these bands is called the valence band, while the other band is called what? | Conduction band | Energy Science and Technology › Physics in Research and Technology | The valence band is normally filled, and the band above it, where electrons can move, is the conduction band. |
+| S15-R09-TU13 | Toss-up | Scientists supported by the Department of Energy are studying electron transfer reactions in organic molecules. These molecules are typically used as what? W) Molecular wires X) Catalysts Y) Deposition substrates Z) Polymers | W) Molecular wires | Energy Science and Technology › Physics in Research and Technology | Molecules that pass electrons along can work as very tiny wires, called molecular wires. |
+| S14-R05-B23 | Bonus | What solid-state electrical component only allows current to flow in one direction? | Diode | Energy Science and Technology › Physics in Research and Technology | A diode lets current through in only one direction. |
+
+## 376. Fluorescence and quantum dots
+
+- **Focus:** In fluorescence a material absorbs light and gives off light of lower energy. Quantum dots are crystals only a few nanometers wide, and their size decides the color they glow.
+- **Lesson:** [The Nobel Prize in Chemistry 2023: Popular Information](https://www.nobelprize.org/prizes/chemistry/2023/popular-information/), The Nobel Prize. Level: high school. Type: web page.
+- **Where to look:** The part headed Size matters on the nanoscale.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S15-R05-TU12 | Toss-up | Scientists at Los Alamos National Lab are studying nanocrystalline materials that fluoresce when exposed to a wide range of wavelengths of light. What is the term for these materials? | Quantum dots | Energy Science and Technology › Physics in Research and Technology | Tiny crystals, or nanocrystals, that fluoresce are quantum dots. |
+| S14-R15-B13 | Bonus | Researchers supported by the Department of Energy are developing quantum dots that emit visible light. In order to do this, they are irradiated with what type of light? W) Ultraviolet X) Infrared Y) Microwave Z) Radio | W) Ultraviolet | Energy Science and Technology › Physics in Research and Technology | The light going in must have more energy than the visible light coming out, so ultraviolet is used. |
+| S16-R09-B15 | Bonus | Scientists at Pacific Northwest National Lab are studying fluorescent crystals that, when they are in close proximity to a donor chromophore, can transfer energy through dipole-dipole coupling. What is the term for this phenomenon? | FRET (accept: Förster resonance energy transfer, fluorescence resonance energy transfer) | Modern Physics › Atomic and Quantum Physics | FRET stands for Förster resonance energy transfer. Energy passes from a donor to a nearby acceptor without giving off light in between. |
+
+## 377. Very low temperatures
+
+- **Focus:** Helium becomes a liquid at about 4 kelvins, colder than any other gas. Below about 2 kelvins ordinary helium becomes a superfluid, which flows without friction.
+- **Lesson:** [Heike Kamerlingh Onnes: Facts](https://www.nobelprize.org/prizes/physics/1913/onnes/facts/), The Nobel Prize. Level: high school. Type: web page.
+- **Where to look:** The part headed Work.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R02-TU08 | Toss-up | The liquefaction of what gas was recognized with the 1913 Nobel Prize in Physics? | Helium | Measurement and Scientific Reasoning › Scientific Method, Graphs and Dimensional Analysis | Heike Kamerlingh Onnes won the prize in 1913 after making liquid helium for the first time. |
+| S15-R07-TU10 | Toss-up | Scientists supported by the Department of Energy are studying superfluidity, a phenomenon first observed by cooling what noble gas to nearly absolute zero? | Helium | Energy Science and Technology › Physics in Research and Technology | Superfluidity was first seen in helium, near absolute zero. |
+| S13-R17-B06 | Bonus | Researchers at Ames Laboratory recently filed for two patents for a new type of refrigeration technology that could save as much as 30% in energy usage, since, rather than using a heat engine, it uses materials that cool in response to external magnetic fields. What is the term for this type of material? | Caloric (accept: magnetocaloric) | Energy Science and Technology › Physics in Research and Technology | Caloric materials change temperature when a field changes. Magnetocaloric ones respond to a magnetic field. |
+
+## 378. Piezoelectric materials
+
+- **Focus:** A piezoelectric material makes a voltage when it is squeezed, and it changes shape when a voltage is applied. Quartz crystals and some ceramics do this, and they are used to make ultrasound.
+- **Lesson:** [17.7 Ultrasound](https://openstax.org/books/college-physics-2e/pages/17-7-ultrasound), OpenStax College Physics 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Characteristics of Ultrasound.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S15-R08-B04 | Bonus | Scientists supported by the Department of Energy are studying piezoelectricity, which is a phenomenon typically demonstrated by what type of material? W) Liquids X) Gases Y) Ceramics Z) Plasmas | Y) Ceramics | Energy Science and Technology › Physics in Research and Technology | Many piezoelectric parts are made of ceramics. The effect needs a solid whose charges shift when it is squeezed. |
+
+## 379. Surface tension
+
+- **Focus:** Molecules in a liquid pull on each other, so the surface acts like a thin stretched skin. This surface tension can hold up small, light things, even some that are denser than water.
+- **Lesson:** [11.8 Cohesion and Adhesion in Liquids: Surface Tension and Capillary Action](https://openstax.org/books/college-physics-2e/pages/11-8-cohesion-and-adhesion-in-liquids-surface-tension-and-capillary-action), OpenStax College Physics 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Cohesion and Adhesion in Liquids and Surface Tension.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R09-TU01 | Toss-up | What property of a fluid would enable a metal wire to float on the surface? W) Viscosity X) Temperature Y) Surface tension Z) Compressibility | Y) Surface tension | Fluids and Properties of Matter › Mechanical Properties of Matter | The wire is denser than water, but surface tension holds it up if it is laid down gently. |
+| S14-R02-TU22 | Toss-up | The ability of a water strider to float and travel on the water surface is an example of what property? W) Viscosity X) Tensile strength Y) Capillary action Z) Surface tension | Z) Surface tension | Fluids and Properties of Matter › Mechanical Properties of Matter | The water strider stands on the stretched surface without breaking it, which is surface tension. |
+
+## 380. Viscosity and turbulence
+
+- **Focus:** Viscosity is the friction between layers of a fluid, so honey has more of it than water. Smooth flow in layers is laminar, and rough, swirling flow is turbulent.
+- **Lesson:** [12.4 Viscosity and Laminar Flow; Poiseuille’s Law](https://openstax.org/books/college-physics-2e/pages/12-4-viscosity-and-laminar-flow-poiseuilles-law), OpenStax College Physics 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Laminar Flow and Viscosity.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R12-TU09 | Toss-up | Researchers at Princeton Plasma Physics Lab are attempting to understand fluid flow in the non-laminar regime. This regime of flow, in which fluid velocity and pressure change chaotically, is called what? | Turbulence | Fluids and Properties of Matter › Mechanical Properties of Matter | Laminar flow is smooth. Flow that changes chaotically is turbulence. |
+| S14-R08-B02 | Bonus | Which of the following quantities measures the amount of friction between two layers of a fluid moving at different velocities? W) Ram pressure X) Surface tension Y) Refraction Z) Viscosity | Z) Viscosity | Fluids and Properties of Matter › Mechanical Properties of Matter | Friction between layers of a fluid is viscosity. |
+
+## 381. Plasma
+
+- **Focus:** Plasma is a gas in which electrons have been pulled away from atoms, so it is full of charged particles. Stars and lightning are made of plasma, and magnetic fields can move it.
+- **Lesson:** [1.2 Phases and Classification of Matter](https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R04-TU04 | Toss-up | Scientists at SLAC National Accelerator Lab used energetic X-rays to punch electrons out of water molecules. The water goes through a phase transition from liquid to an electrically charged gas, also known as what? | Plasma | Fluids and Properties of Matter › Mechanical Properties of Matter | Taking electrons out of the molecules leaves an electrically charged gas, which is plasma. |
+| S13-R03-B07 | Bonus | Scientists at Princeton Plasma Physics Lab are studying magnetic reconnection, a process that can occur in what phase of matter? | Plasma | Fluids and Properties of Matter › Mechanical Properties of Matter | Magnetic reconnection needs charged particles that move with magnetic fields, so it happens in plasma. |
+
+## 382. How fluids flow
+
+- **Focus:** Water can hardly be squeezed, so the same volume must pass every part of a pipe each second. It therefore moves faster where the pipe is narrow and slower where it is wide.
+- **Lesson:** [12.1 Flow Rate and Its Relation to Velocity](https://openstax.org/books/college-physics-2e/pages/12-1-flow-rate-and-its-relation-to-velocity), OpenStax College Physics 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R13-TU18 | Toss-up | If the diameter of a tube through which a fluid is traveling increases, what happens to the speed of that fluid? | It decreases | Fluids and Properties of Matter › Pressure | A wider tube has more room, so the fluid slows down. |
+| S16-R09-TU05 | Toss-up | Which of the following characteristics of water best explains why the flow from a faucet gets narrower as it falls? W) High density X) Incompressibility Y) Cohesion Z) Surface tension | X) Incompressibility | Fluids and Properties of Matter › Pressure | Gravity speeds the water up as it falls. Because water cannot be squeezed, a faster stream must be thinner. |
+| S13-R01-B04 | Bonus | Researchers at Los Alamos National Lab are using direct numerical simulations to study the interaction of shock waves with fluid flow. Which of the following equations or sets of equations is most relevant in modeling the motion of fluids like water? W) Schrodinger [SHROH-dinger] equation X) Maxwell’s equations Y) Einstein field equations Z) Euler equations | Z) Euler equations | Fluids and Properties of Matter › Pressure | The Euler equations describe how fluids move. Schrödinger's equation is for quantum particles, Maxwell's for electricity and magnetism, and Einstein's for gravity. |
+
+## 383. Pascal's principle
+
+- **Focus:** Pressure put on an enclosed fluid is passed on equally to every part of it. In a hydraulic lift, force divided by area is therefore the same on both pistons.
+- **Lesson:** [11.5 Pascal’s Principle](https://openstax.org/books/college-physics-2e/pages/11-5-pascals-principle), OpenStax College Physics 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Application of Pascal’s Principle.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R09-B08 | Bonus | Alison has two vertical pistons with areas of 10 meters squared and 300 meters squared, respectively, that are connected via a liquid-filled tube. If she wants to exert an upward force of 4,500 newtons on the larger piston, then, in newtons, how much force should she exert downward on the smaller piston? | 150 | Fluids and Properties of Matter › Pressure | The small piston has 10 ÷ 300, or 1/30, of the area, so it needs 1/30 of the force, and 4,500 ÷ 30 is 150 newtons. |
+
+## 384. Thermal expansion
+
+- **Focus:** Most materials expand when they are heated and shrink when they are cooled. Water is unusual, because it is densest at about 4 °C and expands as it cools from there to freezing.
+- **Lesson:** [13.2 Thermal Expansion of Solids and Liquids](https://openstax.org/books/college-physics-2e/pages/13-2-thermal-expansion-of-solids-and-liquids), OpenStax College Physics 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Thermal Expansion in Two and Three Dimensions.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S15-R01-TU08 | Toss-up | Brookhaven National Lab scientists are investigating materials that decrease in volume when heated, instead of increasing in volume. What is the term for the physical effect where the volume of a material is dependent on temperature? | Thermal expansion (accept: thermal contraction) | Thermal Physics › Temperature and Temperature Scales | A change of volume with temperature is called thermal expansion, or thermal contraction when the material shrinks. |
+| S16-R04-B07 | Bonus | Consider a plot showing the temperature of water on the x-axis and its density on the y-axis. At what temperature, in degrees Celsius, does the diagram have a local maximum? W) 0 X) 4 Y) 32 Z) 100 | X) 4 | Fluids and Properties of Matter › Density and Buoyancy | Water is densest at 4 °C, so that is where the graph of density has its peak. |
+
+## 385. Working with units
+
+- **Focus:** Put the units into a formula and multiply or cancel them just like numbers. This shows whether a unit fits a quantity and how to change one unit into another.
+- **Lesson:** [1.6 Mathematical Treatment of Measurement Results](https://openstax.org/books/chemistry-2e/pages/1-6-mathematical-treatment-of-measurement-results), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Conversion Factors and Dimensional Analysis.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R11-TU18 | Toss-up | Angular momentum can be expressed in which of the following combinations of SI units? W) Kilogram meters per second X) Kilogram meters squared per second Y) Kilogram seconds Z) Kilograms per meter second | X) Kilogram meters squared per second | Measurement and Scientific Reasoning › Scientific Method, Graphs and Dimensional Analysis | Angular momentum is mass × speed × radius, so its unit is kilogram × meter per second × meter. |
+| S11-R12-B14 | Bonus | Identify all of the following three units that could be used to measure acceleration: 1) Meters per second squared; 2) Newtons per kilogram; 3) Kilometers per hour. | 1 and 2 | Measurement and Scientific Reasoning › Scientific Method, Graphs and Dimensional Analysis | Force is mass times acceleration, so newtons per kilogram is also a unit of acceleration. Kilometers per hour is a speed. |
+| S13-R03-B13 | Bonus | To two significant figures, how many grams are in 4 pounds of gold? | 1800 | Measurement and Scientific Reasoning › SI Units and Prefixes | One pound is about 454 grams, so 4 pounds is about 1,816 grams, which rounds to 1,800. |
+
+## 386. Vectors and scalars
+
+- **Focus:** A vector has a size and a direction, such as velocity, force or weight. A scalar has only a size, such as mass, time or temperature.
+- **Lesson:** [5.1 Vector Addition and Subtraction: Graphical Methods](https://openstax.org/books/physics/pages/5-1-vector-addition-and-subtraction-graphical-methods), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed The Graphical Method of Vector Addition and Subtraction.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R16-TU03 | Toss-up | By definition, what is the magnitude of a unit vector? | One | Measurement and Scientific Reasoning › Scientific Method, Graphs and Dimensional Analysis | Unit means one. A unit vector has size 1 and only shows a direction. |
+| S12-R07-B23 | Bonus | Identify all of the following three quantities that are vector quantities: 1) Mass; 2) Weight; 3) Velocity. | 2 and 3 | Measurement and Scientific Reasoning › Scientific Method, Graphs and Dimensional Analysis | Weight is a force that points down and velocity has a direction, so both are vectors. Mass has no direction. |
+
+## 387. Scientific models
+
+- **Focus:** A model is a simpler picture of something in nature that helps people explain it and make predictions. Scientists change a model when new evidence does not fit it.
+- **Lesson:** [1.2 The Scientific Methods](https://openstax.org/books/physics/pages/1-2-the-scientific-methods), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Modeling.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R07-TU08 | Toss-up | Models are frequently employed in science. Which of the following is not true of scientific models? W) They cannot be changed once formalized X) They are patterned after items or events in the natural world Y) They facilitate communication Z) They offer a means of testing predictions | W) They cannot be changed once formalized | Measurement and Scientific Reasoning › Scientific Method, Graphs and Dimensional Analysis | Models can always be changed when new evidence appears, so the statement that they cannot be changed is false. |
+
+## 388. Acceleration in a circle
+
+- **Focus:** Centripetal acceleration is the speed squared divided by the radius, and it points toward the center. A rider who turns with the object feels pushed outward, and that push is called the centrifugal force.
+- **Lesson:** [6.2 Uniform Circular Motion](https://openstax.org/books/physics/pages/6-2-uniform-circular-motion), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Centripetal Acceleration and Centripetal Force.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R12-B03 | Bonus | An object remains in uniform circular motion while having its velocity doubled and its radius of revolution tripled. By what factor is its centripetal acceleration multiplied? | 4/3 | Mechanics › Circular Motion and Gravitation | Twice the speed gives 4 times the acceleration, and 3 times the radius divides it by 3, so the answer is 4/3. |
+| S14-R07-B06 | Bonus | When a roller coaster executes a loop-de-loop, riders do not feel like they are falling out of the seat. From a rider’s reference frame, which of the following best explains this? W) The outward-directed centrifugal force counteracts gravity X) The outward-directed centripetal force counteracts gravity Y) The inward-directed centrifugal force counteracts gravity Z) The inward-directed centripetal force counteracts gravity | W) The outward-directed centrifugal force counteracts gravity | Mechanics › Circular Motion and Gravitation | The question asks how it looks to the rider, who feels an outward centrifugal force. Seen from the ground, the only push from the track is inward. |
+
+## 389. Net force
+
+- **Focus:** Forces in the same direction add and forces in opposite directions subtract, and what is left is the net force. The net force divided by the mass gives the acceleration, and it is zero when things are in equilibrium.
+- **Lesson:** [4.3 Newton's Second Law of Motion](https://openstax.org/books/physics/pages/4-3-newtons-second-law-of-motion), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Applying Newton’s Second Law.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R14-TU13 | Toss-up | In a game of tug of war, the left team pulls with 200 newtons of force while the right team pulls with 183 newtons of force. What is the magnitude, in newtons, of the resultant pull on the rope exerted by both teams? | 17 | Mechanics › Forces and Newton's Laws | The teams pull in opposite directions, so subtract: 200 − 183 = 17 newtons. |
+| S16-R01-TU06 | Toss-up | Which of the following best describes why objects dropped in a vacuum on Earth will all fall with the same acceleration? W) The balance of air resistance with gravity imposes a terminal velocity X) Gravitational force does not depend on mass Y) Buoyancy balances the force of gravity Z) Gravitational force is proportional to mass while acceleration is inversely proportional to mass | Z) Gravitational force is proportional to mass while acceleration is inversely proportional to mass | Mechanics › Forces and Newton's Laws | Twice the mass has twice the gravity pulling on it but is twice as hard to accelerate, so the mass cancels out. |
+| S13-R08-B12 | Bonus | Andrew is standing in the middle of a scaffolding hanging from a cable at each end such that the tension in each cable is 500 newtons. Andrew takes a step to the left such that the right cable now has a tension of 330 newtons and the scaffolding remains at mechanical equilibrium. In newtons, what is the new tension in the left cable? | 670 | Mechanics › Torque, Rotation and Equilibrium | The two cables must hold up the same total weight, 500 + 500 = 1,000 newtons, so the left one holds 1,000 − 330 = 670. |
+| S14-R02-B13 | Bonus | A 6-kilogram quadcopter has four rotors, each of which exerts 20 newtons of upward thrust. Given that the quadcopter starts at rest, how long, to the nearest second, will it take to reach a height of 30 meters by flying directly upwards? | 4 | Mechanics › Forces and Newton's Laws | The net force is 80 − 59 = 21 newtons, so the acceleration is about 3.5 meters per second squared. Distance is ½ × acceleration × time², which gives about 4 seconds. |
+
+## 390. Contact forces and forces at a distance
+
+- **Focus:** Contact forces, such as tension, friction and the normal force, need touching, while gravity and magnetism act at a distance. A free-body diagram shows every force on one object as an arrow.
+- **Lesson:** [4.1 Force](https://openstax.org/books/physics/pages/4-1-force), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Defining Force and Dynamics and Free-Body Diagrams and Examples of Forces.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R03-TU04 | Toss-up | Which of the following types of quantities appears in a free-body diagram? W) Energy X) Force Y) Momentum Z) Acceleration | X) Force | Mechanics › Forces and Newton's Laws | The arrows in a free-body diagram are forces only. |
+| S12-R06-B23 | Bonus | Identify all of the following three statements that are true of forces: 1) An object in orbit around the Earth is no longer experiencing Earth's gravity; 2) If an object is at rest, there are no forces acting upon it; 3) Forces can only be applied via contact. | None | Mechanics › Forces and Newton's Laws | Gravity keeps objects in orbit, an object at rest can have forces that balance, and gravity needs no contact. All three statements are false. |
+| S12-R09-B01 | Bonus | Identify all of the following three forces that can be considered contact forces: 1) Magnetism; 2) Tension; 3) Gravity. | 2 | Mechanics › Forces and Newton's Laws | Tension pulls through a rope that touches the object. Magnetism and gravity act without touching. |
+| S14-R08-B21 | Bonus | Consider a table resting on the surface of the Earth. Which of the four fundamental forces is responsible for resisting the pull of the gravitational force on the table? | Electromagnetic (accept: EM) | Modern Physics › Particle Physics and Fundamental Forces | The atoms of the table and the ground push each other apart because of their electric charges, so the force is electromagnetic. |
+
+## 391. The period of a pendulum
+
+- **Focus:** For small swings, the time a pendulum takes to go back and forth depends only on its length and on gravity. A heavier bob does not change it.
+- **Lesson:** [16.4 The Simple Pendulum](https://openstax.org/books/college-physics-2e/pages/16-4-the-simple-pendulum), OpenStax College Physics 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R04-B09 | Bonus | Identify all of the following three quantities that, when changed, would affect the period of a pendulum: 1) Mass of the bob; 2) Density of the bob; 3) Length of the string. | 3 (accept: Length of the string) | Mechanics › Oscillations and Springs | Only the length of the string matters here. The bob's mass and density do not change the period. |
+
+## 392. Simple machines and levers
+
+- **Focus:** A simple machine changes the size or direction of a force, but it never gives out more work than is put in. Efficiency is the output work divided by the input work, as a percentage.
+
+| Lever class | What is in the middle | Examples |
+|---|---|---|
+| First | Fulcrum (pivot) | Seesaw, scissors |
+| Second | Load | Wheelbarrow |
+| Third | Effort (your push) | Tweezers |
+
+- **Lesson:** [9.3 Simple Machines](https://openstax.org/books/physics/pages/9-3-simple-machines), OpenStax Physics. Level: high school. Type: textbook section.
+- **Where to look:** The parts headed Simple Machines and Efficiency of a Lever.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R02-TU13 | Toss-up | For a machine, what is the term for the percentage of the input energy that can be used for output work? | Efficiency | Mechanics › Simple Machines and Mechanical Advantage | The percentage of input energy that becomes useful work is the efficiency. |
+| S14-R09-TU04 | Toss-up | What type of simple machine is a knife? | Inclined plane (accept: wedge) | Mechanics › Simple Machines and Mechanical Advantage | A knife blade is a wedge, which is two inclined planes back to back. |
+| S12-R08-B23 | Bonus | Identify all of the following three statements that are true of work and machines: 1) Power is a measure of the rate at which work is done; 2) A wedge is a combination of inclined planes; 3) Mechanical advantage is always greater than or equal to one. | 1 and 2 | Mechanics › Simple Machines and Mechanical Advantage | A machine that trades force for distance or speed, such as tweezers, has a mechanical advantage below one, so statement 3 is false. |
+| S14-R06-B11 | Bonus | Which of the following is an example of a class three lever? W) Wheelbarrow X) Scissors Y) Seesaw Z) Tweezers | Z) Tweezers | Mechanics › Simple Machines and Mechanical Advantage | With tweezers you squeeze in the middle, between the pivot and the tips, so they are a third class lever. |
+
+## 393. Center of mass
+
+- **Focus:** The center of mass is the average position of all the mass in a system. If no outside force acts and it starts at rest, it stays in the same place, however the parts move.
+- **Lesson:** [9.6 Center of Mass](https://openstax.org/books/university-physics-volume-1/pages/9-6-center-of-mass), OpenStax University Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Internal and External Forces.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R08-TU12 | Toss-up | A 80-kilogram man is standing on the left end of a 200-kilogram rowboat, which is floating in calm water. He then walks 1 meter to the other side of the rowboat. To the nearest centimeter, by what distance does the center of mass of the man and rowboat move while the man walks? | 0 | Mechanics › Torque, Rotation and Equilibrium | The man and the boat push only on each other. The boat slides back as he walks, so the center of mass moves 0 centimeters. |
+| S11-R15-B14 | Bonus | A 10-pound mass and a 100-pound mass are coupled by a compressed massless spring and rest motionless on a frictionless surface. After the spring is released you measure the speed of the 100-pound weight to be 1 foot per second. What would you measure as the speed, in feet per second, of the center of mass of the 10-pound and 100-pound system? | 0 | Mechanics › Torque, Rotation and Equilibrium | The spring is inside the system, so the center of mass stays still and its speed is 0. |
+
+## 394. Spinning and angular speed
+
+- **Focus:** One full turn is 2π radians, or about 6.28. Every point on a spinning object has the same angular speed, but its speed along the circle is the angular speed times its distance from the center.
+- **Lesson:** [6.1 Angle of Rotation and Angular Velocity](https://openstax.org/books/physics/pages/6-1-angle-of-rotation-and-angular-velocity), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Angular Velocity and Relationship between Angular Velocity and Speed.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R16-B20 | Bonus | To the nearest whole radian per second, what is the angular speed of an object that makes a complete uniform circular revolution every second? | 6 | Mechanics › Torque, Rotation and Equilibrium | One turn each second is 2π, or about 6.28, radians per second, which rounds to 6. |
+| S14-R09-B04 | Bonus | A torque [tork] applied by the brakes on a bicycle wheel that was initially spinning at 6 radians per second causes it to spin to a halt in a half of a second. To the nearest revolution per second squared, what was the magnitude of the angular acceleration of the wheel in this time? | 2 | Mechanics › Torque, Rotation and Equilibrium | Dividing 6 radians per second by 0.5 seconds gives 12 radians per second squared. One revolution is 6.28 radians, so that is about 2 revolutions per second squared. |
+| S16-R05-B14 | Bonus | Vince is standing halfway between the center and the outer edge of a merry-go-round, while Jan is standing at the outer edge. By what factor must Vince’s tangential speed be multiplied to get Jan’s tangential speed? | 2 | Mechanics › Torque, Rotation and Equilibrium | Jan is twice as far from the center as Vince, so Jan moves twice as fast. |
+| S14-R06-B02 | Bonus | On a rolling bicycle wheel, which of the following parts of the wheel has the highest instantaneous speed relative to the ground? W) The center of the wheel X) The bottom of the wheel Y) The top of the wheel Z) The forward-most edge of the wheel | Y) The top of the wheel | Mechanics › Torque, Rotation and Equilibrium | The bottom of a rolling wheel is still for an instant, the center moves at the bicycle's speed, and the top moves at twice that speed. |
+
+## 395. Rolling down a ramp
+
+- **Focus:** Moment of inertia tells how hard it is to make something spin, and it is bigger when the mass is farther from the center. The object with the most of it for its mass and size rolls down a ramp the slowest.
+- **Lesson:** [11.1 Rolling Motion](https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion), OpenStax University Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Rolling Down an Inclined Plane.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S15-R09-B11 | Bonus | The following three objects with equal mass and radius are placed on an inclined plane in such a way that they will roll down the plane. Rank them by increasing acceleration as they roll down the incline: 1) Hoop; 2) Solid cylinder; 3) Solid sphere. | 1, 2, 3 | Mechanics › Torque, Rotation and Equilibrium | A hoop has all its mass at the rim, so it is slowest. A solid sphere has its mass closest to the center, so it is fastest. |
+
+## 396. Work done by a changing force
+
+- **Focus:** Work is the area under a graph of force against distance. For a spring this gives ½ × spring constant × stretch², so twice the stretch needs four times the energy in total.
+- **Lesson:** [7.1 Work](https://openstax.org/books/university-physics-volume-1/pages/7-1-work), OpenStax University Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Work Done by Forces that Vary.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R13-B19 | Bonus | On a graph of force versus displacement, what quantity is best represented by the area underneath the curve? | Work | Mechanics › Work, Energy and Power | Force times distance is work, and that is the area under the curve. |
+| S14-R15-B23 | Bonus | It takes 6 joules of energy to stretch a Hookean [HOOK-ee-en] spring from its equilibrium position to a displacement of 40 centimeters. How many additional joules of energy will it require to stretch it from 40 centimeters to 80 centimeters away from equilibrium? | 18 | Mechanics › Work, Energy and Power | Stretching to 80 centimeters is twice as far as 40, so it takes 4 × 6 = 24 joules in total, and 24 − 6 = 18 more. |
+
+## 397. Scattering of light
+
+- **Focus:** Small particles bounce blue light around more than red light, which makes the sky blue and sunsets red. Larger drops, as in clouds, scatter all colors about equally and look white.
+- **Lesson:** [Why Is the Sky Blue?](https://spaceplace.nasa.gov/blue-sky/en/), NASA Space Place. Level: high school. Type: web page.
+- **Where to look:** The part headed What makes a red sunset?
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R01-B06 | Bonus | Which of the following best explains why clouds appear white, but liquid water is transparent? W) Interference X) Radiation Y) Scattering Z) Diffraction | Y) Scattering | Waves, Sound and Optics › Light and Color Phenomena | A cloud is many tiny drops that scatter all colors of light, so it looks white. |
+| S12-R12-B09 | Bonus | Scientists at Lawrence Berkeley National Lab recently published a study on the distribution of dust in the Milky Way. Which of the following best explains how they can detect the dust? W) Interstellar dust easily scatters red light, so stars seen through it appear bluer than expected X) Interstellar dust easily scatters blue light, so stars seen through it appear redder than expected Y) The dust generates photons Z) The gravitational effects of the dust are measurable | X) Interstellar dust easily scatters blue light, so stars seen through it appear redder than expected | Modern Physics › Astrophysics and Cosmology | Dust scatters blue light away, so more of the red light from a star gets through. |
+
+## 398. Waves that act like particles
+
+- **Focus:** Light has momentum even though it has no mass, and matter has a wavelength. That wavelength, named for de Broglie, is Planck's constant divided by momentum, so more momentum means a shorter wavelength.
+- **Lesson:** [21.3 The Dual Nature of Light](https://openstax.org/books/physics/pages/21-3-the-dual-nature-of-light), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Photon Momentum and Particle-Wave Duality.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R12-B17 | Bonus | A very light weight black film is hung by a thin thread in a vacuum chamber. You shine a laser beam onto the surface of the black film and you notice the film is deflected away from the laser and hangs at a slight angle relative to the vertical. This observation shows that light has which of the following? W) Momentum X) Electrical charge Y) Polarization Z) Mass | W) Momentum | Modern Physics › Atomic and Quantum Physics | The film moves because light carries momentum and pushes on it. |
+| S14-R17-B03 | Bonus | In general, an object's de Broglie [da-BROY] wavelength is inversely proportional to which of the following of its properties? W) Color X) Acceleration Y) Momentum Z) Impulse | Y) Momentum | Modern Physics › Atomic and Quantum Physics | The de Broglie wavelength is Planck's constant divided by momentum. |
+| S15-R06-B04 | Bonus | Rank the following three objects in terms of increasing de Broglie [da-BROY] wavelength: 1) one-kilogram block moving at one meter per second; 2) 10-kilogram block moving at one meter per second; 3) one-kilogram block traveling at 5 meters per second | 2, 3, 1 | Modern Physics › Atomic and Quantum Physics | The momenta are 1, 10 and 5, and the biggest momentum has the shortest wavelength, so the order is 2, 3, 1. |
+
+## 399. Quantum tunneling
+
+- **Focus:** In quantum tunneling a particle passes through an energy barrier that it does not have enough energy to climb over. It works because a particle also acts like a wave.
+- **Lesson:** [7.6 The Quantum Tunneling of Particles through Potential Barriers](https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers), OpenStax University Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Tunneling and Potential Energy.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R07-TU12 | Toss-up | Which of the following best describes quantum tunneling? W) A particle crosses a potential barrier without surmounting it X) A particle rests at equilibrium in a potential well Y) A particle switches quantum numbers spontaneously Z) A particle disobeys the exclusion principle | W) A particle crosses a potential barrier without surmounting it | Modern Physics › Atomic and Quantum Physics | The particle crosses the barrier without going over the top of it. |
+
+## 400. Qubits
+
+- **Focus:** An ordinary bit is either 0 or 1. A qubit, or quantum bit, can be in a mix of both at once, which is called superposition.
+- **Lesson:** [DOE Explains...Quantum Computing](https://www.energy.gov/science/doe-explainsquantum-computing), U.S. Department of Energy. Level: high school. Type: web page.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S15-R01-B03 | Bonus | Researchers at Fermi National Accelerator Lab are designing a new kind of qubit [Q-bit]. Which of the following best describes the difference between a qubit and a classical bit? W) Qubits use quantum tunneling to move data more quickly X) Qubits can exist in a superposition of classical states Y) Qubits exploit quantum interference to become more energy efficient than classical bits Z) Qubits use quantum decoherence to simulate multiple classical bits | X) Qubits can exist in a superposition of classical states | Modern Physics › Atomic and Quantum Physics | A qubit can be in a superposition, or mix, of 0 and 1, and an ordinary bit cannot. |
+| S14-R09-B10 | Bonus | Researchers at Sandia National Lab are working to build a quantum computer that will be available to many scientists to use. What is the term for the basic unit of information storage in a quantum computer? | Qubit (accept: quantum bit) | Energy Data, Policy and Research › DOE National Laboratory Research | Qubit is short for quantum bit, the basic unit of information in a quantum computer. |
+
+## 401. Electrons and their lowest energy
+
+- **Focus:** Electrons in an atom can have only certain energies, and the lowest one is called the ground state. Quantum chemistry programs calculate where the electrons are and how much energy they have.
+- **Lesson:** [22.1 The Structure of the Atom](https://openstax.org/books/physics/pages/22-1-the-structure-of-the-atom), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Bohr’s Explanation of the Hydrogen Spectrum.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S15-R03-TU06 | Toss-up | Ames Lab researchers are studying crystals on a spherical surface and quantum mechanical behavior of electrons in their lowest-energy state. What is the term for this state? | Ground state | Modern Physics › Atomic and Quantum Physics | The lowest energy state is the ground state, and any higher one is an excited state. |
+| S15-R01-B13 | Bonus | Scientists at Pacific Northwest National Lab are developing NWChem, a computational chemistry software capable of Hartree-Fock, DFT, and TD-DFT calculations. These calculations are primarily concerned with the behavior of what subatomic particle? | Electron | Modern Physics › Atomic and Quantum Physics | Hartree-Fock and DFT, density functional theory, both calculate how electrons behave in molecules. |
+
+## 402. Phase changes
+
+- **Focus:** In a phase change, matter goes from one state to another, such as from liquid to gas. Boiling happens all through the liquid, while evaporation happens only at the surface.
+- **Lesson:** [11.3 Phase Change and Latent Heat](https://openstax.org/books/physics/pages/11-3-phase-change-and-latent-heat), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Phase Changes.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S15-R02-TU07 | Toss-up | Ames Lab scientists are studying a quantum mechanical effect in NaVOPO₄, in which its magnetic behavior qualitatively changes after passing a critical threshold, analogous to changes between states of matter. What is the general term for these transitions? | Phase transition (accept: phase, phase change) | Modern Physics › Atomic and Quantum Physics | A sudden change in how a material behaves is a phase transition. It can be a change in magnetism as well as melting or boiling. |
+| S11-R07-B09 | Bonus | A beaker of water is placed in a vacuum chamber and the chamber evacuated. Which of the following will NOT happen? W) The water begins to boil X) The water heats up Y) The water cools down Z) The water freezes | X) The water heats up | Thermal Physics › Specific Heat and Phase Changes | At low pressure water boils without being heated. The fastest molecules leave and take energy with them, so the rest cools and can freeze. |
+| S16-R05-B08 | Bonus | What phase change is characterized by evaporation below the surface of a liquid? | Boiling | Thermal Physics › Specific Heat and Phase Changes | Bubbles that form below the surface mean boiling. Evaporation happens only at the surface. |
+
+## 403. The nucleus and its size
+
+- **Focus:** A nucleus is about 10⁻¹⁵ to 10⁻¹⁴ meters wide, and a whole atom is about 10⁻¹⁰ meters wide. The particles in it are called nucleons: positive protons and neutral neutrons.
+- **Lesson:** [10.1 Properties of Nuclei](https://openstax.org/books/university-physics-volume-3/pages/10-1-properties-of-nuclei), OpenStax University Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Nuclear Size.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R12-TU19 | Toss-up | Which of the following is closest to the diameter, in meters, of the nucleus of a zinc atom? W) 10⁻⁸ X) 10⁻¹⁰ Y) 10⁻¹² Z) 10⁻¹⁴ | Z) 10⁻¹⁴ | Modern Physics › Atomic and Quantum Physics | An atom is about 10⁻¹⁰ meters wide, and a nucleus is about 10,000 times smaller, or 10⁻¹⁴ meters. |
+| S16-R06-TU09 | Toss-up | What is the term for the positively charged nucleon? | Proton | Modern Physics › Particle Physics and Fundamental Forces | Nucleons are protons and neutrons, and the proton is the positive one. |
+
+## 404. Half-life
+
+- **Focus:** After each half-life, half of the radioactive atoms that were left have decayed. The part that remains goes ½, ¼, ⅛ and so on.
+- **Lesson:** [22.3 Half Life and Radiometric Dating](https://openstax.org/books/physics/pages/22-3-half-life-and-radiometric-dating), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Half-Life and the Rate of Radioactive Decay.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R04-TU19 | Toss-up | Over some period of time, a radioactive isotope decays until only 1/8 of the original element is present. How many half-lives passed during this time period? | 3 | Modern Physics › Nuclear Physics and Radioactivity | Half of a half of a half is 1/8, so 3 half-lives have passed. |
+| S11-R13-B16 | Bonus | If an isotope undergoes first-order radioactive decay with a half-life of 5 years, how long will it take, in years, until only 12.5% of the isotope remains? | 15 | Modern Physics › Nuclear Physics and Radioactivity | Going 100, 50, 25, 12.5 percent takes 3 half-lives, and 3 × 5 = 15 years. |
+
+## 405. What happens to nuclei in fission and fusion
+
+- **Focus:** Fission splits a heavy nucleus and fusion joins light ones, and the total number of protons and neutrons stays the same in both. Nuclei are all positive, so they must be pushed very close before they can fuse.
+- **Lesson:** [22.4 Nuclear Fission and Fusion](https://openstax.org/books/physics/pages/22-4-nuclear-fission-and-fusion), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Nuclear Fission and Nuclear Fusion.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S15-R06-TU14 | Toss-up | An example of a fission reaction is the addition of a neutron to uranium-235, producing krypton-92, three neutrons, and an isotope of barium. What is the mass number of the barium isotope? | 141 | Modern Physics › Nuclear Physics and Radioactivity | Add the mass numbers on each side: 1 + 235 = 236, and 236 − 92 − 3 = 141. |
+| S11-R16-B17 | Bonus | In order for nuclear fusion to occur, the repulsion from what fundamental force must be overcome? | Electromagnetic | Modern Physics › Nuclear Physics and Radioactivity | Two positive nuclei repel each other, and that push is the electromagnetic force. |
+
+## 406. Particle accelerators
+
+- **Focus:** A particle accelerator speeds up tiny particles, and in a collider they smash together so scientists can study what comes out. The Large Hadron Collider at CERN found the Higgs boson in 2012.
+- **Lesson:** [DOE Explains...Particle Accelerators](https://www.energy.gov/science/doe-explainsparticle-accelerators), U.S. Department of Energy. Level: high school. Type: web page.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R09-TU09 | Toss-up | Scientists at Brookhaven National Laboratory are planning to use the High Luminosity Large Hadron Collider to study the Higgs boson. In this context, which of the following best describes the meaning of luminosity? W) Particle beam energy X) Rate of photon production Y) Rate of particle collisions Z) Radioactivity exposure risk | Y) Rate of particle collisions | Modern Physics › Particle Physics and Fundamental Forces | Luminosity tells how many collisions can happen each second. More collisions give more chances to see rare particles. |
+| S11-R05-B05 | Bonus | What particle accelerator was responsible for the detection of the Higgs boson [BOH-sawn]? | Large Hadron Collider (accept: LHC) | Modern Physics › Particle Physics and Fundamental Forces | The Higgs boson was found at the Large Hadron Collider, or LHC, in Europe. |
+| S12-R14-B08 | Bonus | Scientists on the Dzero [dee-zero] experiment at Fermilab announced that they have discovered the decay pathways that result in the creation of what quark, the heaviest one known? | Top quark | Modern Physics › Particle Physics and Fundamental Forces | The top quark is the heaviest of the six quarks. Fermilab found it in 1995. |
+
+## 407. The four fundamental forces
+
+- **Focus:** The four forces are gravity, electromagnetism, the strong force and the weak force. Gravity only attracts, while electric and magnetic forces can attract or repel.
+- **Lesson:** [23.1 The Four Fundamental Forces](https://openstax.org/books/physics/pages/23-1-the-four-fundamental-forces), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Understanding the Four Forces.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R14-TU13 | Toss-up | Fermi National Lab scientists demonstrated the accuracy of a theory called quantum chromodynamics, which is primarily relevant to the interactions of what fundamental force? | Strong (accept: strong nuclear) | Modern Physics › Particle Physics and Fundamental Forces | Chromo means color. Quantum chromodynamics is the theory of the strong force between quarks and gluons. |
+| S13-R07-B20 | Bonus | Identify all of the following three statements that are true of BOTH gravitational forces and electromagnetic forces: 1) They decrease with distance squared; 2) They can be shielded by oppositely-charged bodies; 3) They are always attractive forces. | 1 | Modern Physics › Particle Physics and Fundamental Forces | Both forces fall with the distance squared. Gravity cannot be shielded, and electric forces can also repel. |
+| S12-R08-B11 | Bonus | At the Fermilab Tevatron [TEHV-ah-trawn], one of the most common types of collisions resulting in the creation of top quarks resulted in the creation of a top-quark-anti-top-quark pair. What fundamental force mediates the creation of this quark-anti-quark pair? | Strong (accept: strong nuclear) | Modern Physics › Particle Physics and Fundamental Forces | Quarks feel the strong force, and gluons, which carry it, can turn into a quark and its antiquark. |
+
+## 408. Muons
+
+- **Focus:** A muon is like an electron but about 207 times heavier, and it lasts only about two millionths of a second. Both are leptons, a group of basic particles.
+- **Lesson:** [DOE Explains...Muons](https://www.energy.gov/science/doe-explainsmuons), U.S. Department of Energy. Level: high school. Type: web page.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R15-B10 | Bonus | Researchers at Los Alamos National Lab are trying to use muons to study fracture patterns in materials. Muons are most related to what subatomic particle that can be found in hydrogen atoms? | Electron | Modern Physics › Particle Physics and Fundamental Forces | Muons have the same charge as electrons and belong to the same group, the leptons. |
+
+## 409. Einstein's relativity
+
+- **Focus:** Special relativity says that a moving clock runs slow and a moving object looks shorter along its motion. General relativity says that gravity is the bending of space and time by mass.
+- **Lesson:** [DOE Explains...Relativity](https://www.energy.gov/science/doe-explainsrelativity), U.S. Department of Energy. Level: high school. Type: web page.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R17-TU17 | Toss-up | What specific theory, proposed by Einstein, describes how masses warp space- time? | General relativity (do not accept: special relativity, relativity) | Modern Physics › Relativity | Mass bending space and time is general relativity. Special relativity is about very fast motion. |
+| S15-R07-TU03 | Toss-up | What theory, proposed by Einstein, explains gravity in terms of the properties of space and time? | General theory of relativity (accept: general relativity; do not accept: theory of relativity, special theory of relativity) | Modern Physics › Relativity | The theory that explains gravity is general relativity. Special relativity does not include gravity. |
+| S12-R12-B04 | Bonus | Scientists at SLAC [slack] are working on improving the sensitivity of what interferometer [inter-feer-AW-meh-ter] that was responsible for the first detection of gravitational waves? | Laser Interferometer Gravitational-Wave Observatory (accept: LIGO, aLIGO) | Modern Physics › Relativity | LIGO stands for Laser Interferometer Gravitational-Wave Observatory. It first detected gravitational waves in 2015. |
+| S13-R15-B17 | Bonus | Consider a spaceship that is moving at a relativistic velocity towards an observer. Identify all of the following three effects that will be observed: 1) Time intervals in the spaceship’s frame are dilated; 2) Length of the spaceship in the direction of motion is increased; 3) The color of the spaceship appears more red. | 1 | Modern Physics › Relativity | Time is stretched, but length gets shorter, not longer. Light from a ship coming toward you looks bluer, not redder. |
+
+## 410. Heat capacity
+
+- **Focus:** Heat capacity is the energy needed to warm a whole object by one degree. It equals the mass times the specific heat, so big objects usually have more of it.
+- **Lesson:** [11.2 Heat, Specific Heat, and Heat Transfer](https://openstax.org/books/physics/pages/11-2-heat-specific-heat-and-heat-transfer), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Heat Transfer, Specific Heat, and Heat Capacity.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R06-B17 | Bonus | Rank the following three entities in order of increasing heat capacity: 1) Earth's atmosphere; 2) A liter of water; 3) An iron nail. | 3, 2, 1 | Thermal Physics › Specific Heat and Phase Changes | An iron nail is tiny, a liter of water is 1 kilogram, and the whole atmosphere is enormous, so the order is 3, 2, 1. |
+
+## 411. Entropy and heat engines
+
+- **Focus:** The second law of thermodynamics says that the total entropy, or spreading out, of an isolated system never goes down. It also means that no heat engine can turn all of its heat into work.
+- **Lesson:** [12.4 Applications of Thermodynamics: Heat Engines, Heat Pumps, and Refrigerators](https://openstax.org/books/physics/pages/12-4-applications-of-thermodynamics-heat-engines-heat-pumps-and-refrigerators), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Heat Engines, Heat Pumps, and Refrigerators and Thermal Efficiency.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R16-TU19 | Toss-up | What is the name of the thermodynamic law that describes why the isothermal mixing of two ideal gases is spontaneous? | Second law of thermodynamics (accept: the law of entropy or second) | Thermal Physics › Thermodynamics | Mixing spreads the gases out, so entropy goes up, and the second law says that such changes happen by themselves. |
+| S13-R17-B21 | Bonus | Which of the following constants relates the temperature of a particle to its most probable energy? W) Planck’s constant X) Newton’s constant Y) Avogadro’s constant Z) Boltzmann’s constant | Z) Boltzmann’s constant | Thermal Physics › Thermodynamics | Boltzmann's constant links temperature with the energy of one particle. |
+| S15-R05-B15 | Bonus | A certain engine operates from a hot reservoir with a temperature of 500 kelvins and a cold sink with a temperature of 300 kelvins. As a percentage, what is the Carnot [CAR-noh] efficiency of this engine? | 40% | Thermal Physics › Thermodynamics | The best possible efficiency is 1 − cold ÷ hot in kelvins, and 1 − 300 ÷ 500 is 0.4, or 40 percent. |
+
+## 412. Mixing colors of light
+
+- **Focus:** Red, green and blue are the primary colors of light. Red and green make yellow, green and blue make cyan, blue and red make magenta, and all three make white.
+- **Lesson:** [Color Addition](https://www.physicsclassroom.com/tutorial/light-waves-and-colors/physics-of-color/color-addition), The Physics Classroom. Level: high school. Type: web page.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R10-TU01 | Toss-up | In the RGB additive color system, what color is complementary to green? | Magenta | Waves, Sound and Optics › Light and Color Phenomena | Complementary colors add up to white. Green needs red and blue, which together make magenta. |
+| S14-R14-TU12 | Toss-up | What color of light is produced when red and green light overlap? | Yellow | Waves, Sound and Optics › Light and Color Phenomena | Red light and green light overlap to make yellow light. Paint mixes in a different way. |
+
+## 413. Mirrors and reflection
+
+- **Focus:** Light leaves a mirror at the same angle at which it arrives, measured from the normal, a line straight out of the surface. A concave mirror curves inward and brings parallel rays to its focal point, and a convex mirror curves outward.
+- **Lesson:** [16.1 Reflection](https://openstax.org/books/physics/pages/16-1-reflection), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Characteristics of Mirrors and Concave and Convex Mirrors.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R05-TU17 | Toss-up | Which of the following describes the image formed by a plane mirror? W) Real and upright X) Real and vertically inverted Y) Virtual and upright Z) Virtual and vertically inverted | Y) Virtual and upright | Waves, Sound and Optics › Reflection and Mirrors | A flat mirror shows an upright image that seems to be behind the glass, where no light really meets, so it is virtual. |
+| S12-R16-TU20 | Toss-up | For a concave mirror, what is the term for the point through which all rays parallel to the optical axis are reflected? | Focal point | Waves, Sound and Optics › Reflection and Mirrors | Parallel rays reflect from a concave mirror and meet at the focal point. |
+| S12-R17-TU04 | Toss-up | Which of the following types of mirrors is curved outward? W) Plane X) Concave Y) Parabolic Z) Convex | Z) Convex | Waves, Sound and Optics › Reflection and Mirrors | A convex mirror bulges outward. Concave curves in like a cave. |
+| S14-R07-TU06 | Toss-up | A ray of light hits a mirror at an incidence angle of 30 degrees relative to the normal. In degrees, what is the angle of reflection relative to the normal? | 30 | Waves, Sound and Optics › Reflection and Mirrors | The angle of reflection equals the angle of incidence, so it is also 30 degrees. |
+| S11-R03-TU04 | Toss-up | Which of the following instruments does not primarily rely on a lens? W) Refracting telescope X) Reflecting telescope Y) Binocular Z) Monocular | X) Reflecting telescope | Waves, Sound and Optics › Refraction and Lenses | A reflecting telescope collects light with a curved mirror, and a refracting telescope uses a lens. |
+
+## 414. Convex and concave lenses
+
+- **Focus:** A lens that is thicker in the middle is convex and brings light rays together. A lens that is thinner in the middle is concave and spreads them apart.
+- **Lesson:** [16.3 Lenses](https://openstax.org/books/physics/pages/16-3-lenses), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Characteristics of Lenses.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R10-TU05 | Toss-up | Which of the following criteria is most important in determining if a lens is converging or diverging? W) Its composition X) The thickness of its center compared to its edges Y) Its index of refraction Z) The angle of incident light | X) The thickness of its center compared to its edges | Waves, Sound and Optics › Refraction and Lenses | Compare the middle with the edges: thicker in the middle converges, thinner in the middle diverges. |
+| S14-R07-B20 | Bonus | A microscope lens used to focus light emitted by a sample onto the user’s eyes is most likely to have what type of curvature? | Convex (accept: biconvex) | Waves, Sound and Optics › Refraction and Lenses | Focusing light means bringing the rays together, which a convex lens does. |
+
+## 415. Light at a boundary
+
+- **Focus:** Light bends when it passes into a new material because it follows the path that takes the least time. If it goes from a slower material into a faster one at too large an angle, past the critical angle, it all reflects back inside.
+- **Lesson:** [16.2 Refraction](https://openstax.org/books/physics/pages/16-2-refraction), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed The Law of Refraction.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R09-TU10 | Toss-up | What will occur if a wave strikes a medium boundary at an angle greater than the critical angle? W) Refraction X) Diffraction Y) Dispersion Z) Reflection | Z) Reflection | Waves, Sound and Optics › Refraction and Lenses | Past the critical angle nothing gets through, so the wave reflects. This is total internal reflection. |
+| S13-R12-B19 | Bonus | Based on Fermat’s principle, refraction is a consequence of light taking a path that minimizes what quantity? | Time (accept: optical length; do not accept: length) | Waves, Sound and Optics › Refraction and Lenses | Fermat's principle says that light takes the path of least time, which is not always the shortest path. |
+
+## 416. Pitch and frequency
+
+- **Focus:** Sound needs a material to travel through, and its pitch, how high or low it seems, goes up with frequency. A string has a higher frequency when it is shorter, lighter or tighter.
+- **Lesson:** [14.1 Speed of Sound, Frequency, and Wavelength](https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Properties of Sound Waves.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R07-TU23 | Toss-up | The pitch of a sound wave most directly corresponds to what physical property of the sound wave? | Frequency (accept: wavelength) | Waves, Sound and Optics › Sound | High pitch means high frequency. Loudness goes with amplitude instead. |
+| S12-R10-B19 | Bonus | Identify all of the following three statements that are true of waves: 1) Light cannot travel through a vacuum; 2) Sound cannot travel through a vacuum; 3) Sound waves travel faster than light waves. | 2 | Waves, Sound and Optics › Sound | Sound needs a material to travel through, but light does not, and light is much faster. Only statement 2 is true. |
+| S16-R09-B11 | Bonus | Elizabeth is trying to tune her violin. If she doubles the tension of a string, then, to two significant figures, by what factor will the pitch of the fundamental frequency of that string be multiplied? | 1.4 | Waves, Sound and Optics › Sound | A string's frequency goes with the square root of its tension, and √2 is about 1.4. |
+
+## 417. Pipes closed at one end
+
+- **Focus:** In a pipe closed at one end, the lowest note has a wavelength 4 times the length of the pipe. Its frequency is the speed of sound, about 340 meters per second, divided by that wavelength.
+- **Lesson:** [14.4 Sound Interference and Resonance](https://openstax.org/books/physics/pages/14-4-sound-interference-and-resonance), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Open-Pipe and Closed-Pipe Resonators.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R13-B06 | Bonus | A 17-meter organ pipe is open at only one end. In hertz, what is the frequency of the fundamental mode? | 5 | Waves, Sound and Optics › Sound | The wavelength is 4 × 17 = 68 meters, and 340 ÷ 68 = 5 hertz. |
+| S16-R09-B17 | Bonus | A three-meter pipe is closed at one end and open at the other. In meters, what is the wavelength of the lowest-frequency standing wave that could form in this pipe? | 12 | Waves, Sound and Optics › Wave Properties | The longest wavelength is 4 × 3 = 12 meters. |
+
+## 418. Resonance and beats
+
+- **Focus:** Everything that swings or vibrates has a natural frequency, and pushing it at that frequency makes the motion grow, which is called resonance. Two notes that are close in frequency make a beat, whose frequency is the difference between them.
+- **Lesson:** [14.4 Sound Interference and Resonance](https://openstax.org/books/physics/pages/14-4-sound-interference-and-resonance), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Resonance and Beats.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R14-TU07 | Toss-up | For a given system, what is the term for the frequency at which a forced oscillation onto a system will result in maximal energy delivered? | Resonant | Waves, Sound and Optics › Wave Properties | Energy goes in best at the resonant frequency, which matches the system's natural one. |
+| S13-R10-TU23 | Toss-up | When pushing a friend on a swing, there is a natural frequency that you can apply to the pushes so that your friend achieves maximal height. What is the adjective for this frequency? | Resonant | Waves, Sound and Optics › Wave Properties | Pushing the swing in time with its natural frequency is resonance, so the word is resonant. |
+| S14-R11-B18 | Bonus | Andrew is tuning the A string on his violin by comparing the sound it makes to that of a tuning fork that emits a 440 hertz frequency. If his violin string is 437 hertz, then, in hertz, what beat frequency will he hear when both sounds are played together? | 3 | Waves, Sound and Optics › Wave Properties | The beat frequency is the difference: 440 − 437 = 3 hertz. |
+
+## 419. Standing waves
+
+- **Focus:** A standing wave forms when two equal waves travel in opposite directions, and it seems to stay in place. Its nodes do not move, and its antinodes move the most.
+- **Lesson:** [13.3 Wave Interaction: Superposition and Interference](https://openstax.org/books/physics/pages/13-3-wave-interaction-superposition-and-interference), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Standing Waves.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R13-TU19 | Toss-up | What type of wave is composed of two equally-sized waves that move in opposite directions and interfere continuously with each other? | Standing | Waves, Sound and Optics › Wave Properties | Two equal waves going opposite ways make a standing wave. |
+| S13-R04-TU20 | Toss-up | For a standing wave, what is the term for points of maximum displacement? | Antinodes | Waves, Sound and Optics › Wave Properties | Points of the most movement are antinodes, and points that stay still are nodes. |
+
+## 420. The Doppler effect
+
+- **Focus:** When a sound source and a listener move toward each other the pitch sounds higher, and when they move apart it sounds lower. For a source coming toward you, multiply its frequency by the speed of sound divided by the speed of sound minus the source's speed.
+- **Lesson:** [14.3 Doppler Effect and Sonic Booms](https://openstax.org/books/physics/pages/14-3-doppler-effect-and-sonic-booms), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed The Doppler Effect of Sound Waves.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R03-TU06 | Toss-up | What effect occurs when the observer of a sound wave is moving relative to the source of the sound? | Doppler effect (accept: Doppler shift) | Waves, Sound and Optics › Wave Properties | A change in pitch because of motion is the Doppler effect. |
+| S14-R16-B05 | Bonus | A screeching hawk is flying directly toward you with a speed of 40 meters per second. What is the ratio of the frequency of the screech you hear to its original frequency? | 17/15 (accept: 1 2/15) | Waves, Sound and Optics › Wave Properties | With sound at 340 meters per second, the ratio is 340 ÷ (340 − 40), which is 340/300, or 17/15. |
+
+## 421. Diffraction and path difference
+
+- **Focus:** Diffraction is the bending of waves around edges and through gaps. Two waves cancel when one has traveled ½, 1½ or 2½ wavelengths farther than the other.
+- **Lesson:** [17.1 Understanding Diffraction and Interference](https://openstax.org/books/physics/pages/17-1-understanding-diffraction-and-interference), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Diffraction and Interference.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R13-TU11 | Toss-up | The third minimum in a double slit interference pattern occurs when the waves have a path difference of how many wavelengths? | 2.5 (accept: 5/2) | Waves, Sound and Optics › Wave Properties | The dark places come at 0.5, 1.5 and 2.5 wavelengths, so the third one is 2.5. |
+| S14-R11-TU10 | Toss-up | Two beams of light with wavelengths of 500 nanometers are projected onto the same point. For these beams to destructively interfere, what is the minimal path length difference, in nanometers, between the beams? | 250 | Waves, Sound and Optics › Wave Properties | Half of the 500 nanometer wavelength is 250 nanometers, which is the smallest difference that cancels. |
+| S14-R17-TU03 | Toss-up | What term describes the tendency of waves to bend around obstacles? | Diffraction (do not accept: refraction) | Waves, Sound and Optics › Wave Properties | Bending around an obstacle is diffraction. Refraction is bending on entering a new material. |
+
+## 422. How big an atom is
+
+- **Focus:** An atom is about 10⁻¹⁰ meters wide, and almost all of its mass is in a tiny nucleus of protons and neutrons. Protons decide which element it is, and neutrons add mass without adding charge.
+- **Lesson:** [2.3 Atomic Structure and Symbolism](https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Composition of an Atom.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R05-TU22 | Toss-up | Democritus [dih-MOCK-ri-tuss] was an early Greek philosopher whose theories about matter gave what particle its name? | Atom | Atomic Structure › Atomic Models and History | Atom comes from a Greek word that means cannot be cut. |
+| S13-R09-TU11 | Toss-up | Which of the following is closest to the distance, in meters, between the electron and proton in the neutral hydrogen atom? W) 10⁻¹⁶ X) 10⁻¹³ Y) 10⁻¹⁰ Z) 10⁻⁷ | Y) 10⁻¹⁰ | Atomic Structure › Atomic Models and History | In hydrogen the electron is about 10⁻¹⁰ meters from the proton, which is about the size of the atom. |
+| S14-R02-TU18 | Toss-up | After bombarding gold foil with alpha particles, Rutherford noticed that the gold atoms were heavier, but still behaved chemically like gold. What particle did his student, James Chadwick, suggest had been added to the gold? | Neutron | Atomic Structure › Atomic Models and History | A neutron adds mass but no charge, so the atom is heavier but still acts like gold. |
+
+## 423. Quantum numbers and orbitals
+
+- **Focus:** The number n names the energy level, and l names the orbital shape, from 0 up to n − 1: 0 is s, 1 is p, 2 is d and 3 is f. The number m names the direction and runs from −l to +l.
+- **Lesson:** [6.3 Development of Quantum Theory](https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory), OpenStax Chemistry 2e. Level: college, only the named part is needed. Type: textbook section.
+- **Where to look:** The part headed Understanding Quantum Theory of Electrons in Atoms.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R12-TU22 | Toss-up | Which of the following triples of quantum numbers n, l, m are NOT allowed? W) 2, 1, –1 X) 2, 0, 0 Y) 1, 0, –1 Z) 3, 2, 0 | Y) 1, 0, −1 | Atomic Structure › Electron Arrangement | When l is 0, m can only be 0, so 1, 0, −1 is not allowed. |
+| S14-R13-B03 | Bonus | Argonne National Lab scientists are using machine learning to predict the structures of molecules that can behave as carbon-based wires. Given that metal wires transport electrons via d-orbitals, what orbitals are these organic wires expected to use to transport electrons? W) s X) p Y) d Z) f | X) p | Atomic Structure › Electron Arrangement | Carbon's outer electrons are in s and p orbitals, and electrons move along the chain through overlapping p orbitals. |
+| S14-R16-B03 | Bonus | SLAC [slack] National Accelerator Lab scientists are studying trimethylamine [try-methil-ah-MEEN] with photo-dissociation [photo-disso-see-AY-shun] spectroscopy. When they excite trimethylamine with 200 nanometer light, which of the following atomic orbitals is the excited electron most likely to occupy? W) 6p X) 1s Y) 3p Z) 2p | Y) 3p | Atomic Structure › Electron Arrangement | Nitrogen's outer electrons start in level 2. This light lifts one to the next level, into 3p. |
+
+## 424. The colors that things absorb
+
+- **Focus:** Something looks colored because it absorbs some colors of light and the rest reach your eyes. The color you see is the complement of the color absorbed, so a blue substance absorbs orange.
+- **Lesson:** [19.3 Spectroscopic and Magnetic Properties of Coordination Compounds](https://openstax.org/books/chemistry-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Colors of Transition Metal Complexes.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R12-TU08 | Toss-up | Solvated electrons appear a vibrant blue in solution. Which of the following colors of light is being absorbed? W) Violet X) Orange Y) Green Z) Blue | X) Orange | Atomic Structure › Electron Arrangement | Blue and orange are complementary, so something that looks blue is absorbing orange. |
+| S15-R01-B08 | Bonus | Brookhaven National Lab is researching how to tether catalysts to chromophores for artificial photosynthesis. Which of the following is most similar in function to a chromophore? W) Enzyme X) Fuel Y) Solvent Z) Dye | Z) Dye | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | A chromophore is the part of a molecule that absorbs light and gives it color, as a dye does. |
+
+## 425. Forces between molecules
+
+- **Focus:** Molecules that pull on each other strongly make a liquid thick, or viscous, and slow to evaporate. Cohesion is sticking to the same kind of molecule, and adhesion is sticking to a different kind.
+- **Lesson:** [10.2 Properties of Liquids](https://openstax.org/books/chemistry-2e/pages/10-2-properties-of-liquids), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R10-TU19 | Toss-up | Which of the following substances likely has the strongest odor? W) NaCl X) Cu Y) NH₃ Z) SiO₂ | Y) NH₃ | Chemical Bonding and Molecular Structure › Intermolecular Forces | To smell something, its molecules must reach your nose. Ammonia, NH₃, is a gas, and the others are solids. |
+| S14-R01-TU04 | Toss-up | Researchers at the National Energy Technology Lab are developing membranes that absorb carbon dioxide. Which of the following terms most accurately describes dissimilar molecules sticking to one another? W) Cohesion X) Fusion Y) Adhesion Z) Erosion | Y) Adhesion | Chemical Bonding and Molecular Structure › Intermolecular Forces | Different molecules sticking together is adhesion. Molecules of the same kind sticking together is cohesion. |
+| S12-R04-B13 | Bonus | Rank the following three substances in order of increasing viscosity: 1) Honey; 2) Cold water; 3) Hot water. | 3, 2, 1 | Chemical Bonding and Molecular Structure › Intermolecular Forces | Honey is thickest, and water gets thinner as it warms, so the order is hot water, cold water, honey. |
+
+## 426. Sigma and pi bonds
+
+- **Focus:** A single bond is one sigma bond, a double bond is one sigma and one pi, and a triple bond is one sigma and two pi. When atoms bond, their orbitals join into lower energy bonding orbitals and higher energy antibonding ones.
+- **Lesson:** [8.3 Multiple Bonds](https://openstax.org/books/chemistry-2e/pages/8-3-multiple-bonds), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R13-TU21 | Toss-up | How many single and double bonds, respectively, are found in one molecule of rhombic sulfur? | 8 and 0 | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Rhombic sulfur is S₈, a ring of 8 atoms joined by 8 single bonds. |
+| S16-R04-TU09 | Toss-up | Benzene’s stability can be ascribed to delocalized electrons in what type of molecular orbital? | Pi | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Benzene's electrons are spread around the ring in pi orbitals above and below it. |
+| S11-R12-B06 | Bonus | In molecular orbital theory, what type of orbital is always lower in energy than the atomic orbitals from which it is composed? | Bonding orbital | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | The bonding orbital is lower in energy than the atomic orbitals, which is why the bond holds. |
+| S13-R14-B23 | Bonus | What are the total numbers of sigma and pi [pie] bonds, respectively, in one molecule of carbon dioxide? | 2 sigma and 2 pi | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Carbon dioxide, O=C=O, has two double bonds, and each has one sigma and one pi. |
+
+## 427. Hybrid orbitals
+
+- **Focus:** Count the atoms joined to a carbon atom to find its hybridization. Each carbon in graphite, and in a nanotube, which is a rolled sheet of the same pattern, is joined to three others.
+
+| Joined to | Hybridization | Share of s | Example |
+|---|---|---|---|
+| 4 atoms | sp³ | 25 percent | Ethane, diamond |
+| 3 atoms | sp² | 33 percent | Ethene, graphite |
+| 2 atoms | sp | 50 percent | Ethyne |
+
+- **Lesson:** [8.2 Hybrid Atomic Orbitals](https://openstax.org/books/chemistry-2e/pages/8-2-hybrid-atomic-orbitals), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed sp Hybridization, sp2 Hybridization, and sp3 Hybridization.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R12-TU12 | Toss-up | Scientists at Oak Ridge National Lab are using carbon nanotubes to remove salt from water. What is the VSEPR [VESS-pur] hybridization of the carbon atoms in these nanotubes? | sp² | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Each carbon in a nanotube is joined to three others, so it is sp². |
+| S16-R07-B13 | Bonus | Which of the following molecules contains carbon-carbon bonds with the most s-character? W) Ethane X) Ethene Y) Ethyne [ETH-eye-n] Z) Propane | Y) Ethyne | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Ethyne has a triple bond, so its carbons are sp, which is half s. Ethene is 33 percent and ethane 25 percent. |
+| S16-R09-B09 | Bonus | Scientists at Brookhaven National Lab are developing new anodes for lithium-ion batteries. The traditional anodes are made of carbon in what VSEPR hybridization state? | sp² | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | The usual carbon anode is graphite, where each carbon is joined to three others, so it is sp². |
+
+## 428. Kinds of solids
+
+- **Focus:** What holds a solid together decides how it behaves. In a metal the outer electrons move freely through the whole piece, which makes it shiny, bendable and a good conductor.
+
+| Solid | Held together by | Usually |
+|---|---|---|
+| Ionic (salt) | Pull between ions | Hard and brittle |
+| Metallic (copper) | Shared moving electrons | Bends without breaking |
+| Network covalent (diamond) | Covalent bonds all through | Very hard, high melting point |
+| Molecular (ice) | Weak pulls between molecules | Soft, low melting point |
+
+- **Lesson:** [10.5 The Solid State of Matter](https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Ionic Solids, Metallic Solids, Covalent Network Solid, and Molecular Solid.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R12-TU08 | Toss-up | What is the term for the relationship between graphite and diamond? | Allotrope | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Diamond and graphite are both pure carbon with different structures, which makes them allotropes. |
+| S11-R13-TU16 | Toss-up | What is responsible for the luster, conductivity and ductility [duk-TIL-ih-tee] of metals? W) The metallic bond X) The density of the metal Y) The position on the periodic table Z) The number of protons in the metal | W) The metallic bond | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | In the metallic bond electrons move freely, which explains the shine, the conducting and the bending. |
+| S15-R07-TU08 | Toss-up | Which of the following substances possesses network covalent bonding? W) Solid gold X) Graphite Y) Sodium chloride Z) Brass | X) Graphite | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | In graphite, covalent bonds join the carbon atoms into large sheets. Gold and brass are metallic, and salt is ionic. |
+| S12-R09-B15 | Bonus | Identify all of the following three statements that are true: 1) Water molecules are dipoles; 2) All bonds involve the sharing of electrons between two atoms; 3) In conducting metals, certain electrons can move freely throughout the metal. | 1 and 3 | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | In an ionic bond electrons are transferred, not shared, so statement 2 is false. |
+| S13-R11-B05 | Bonus | Which of the following pairs of types of solids and their properties is NOT correctly matched? W) Ionic solid, brittle X) Metallic solid, malleable Y) Network covalent solid, malleable Z) Molecular covalent solid, soft | Y) Network covalent solid, malleable | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Network covalent solids such as diamond are hard and do not bend, so they are not malleable. |
+
+## 429. Unit cells
+
+- **Focus:** A unit cell is the smallest repeating block of a crystal. An atom at a corner counts as ⅛, one on a face as ½ and one in the center as 1.
+- **Lesson:** [10.6 Lattice Structures in Crystalline Solids](https://openstax.org/books/chemistry-2e/pages/10-6-lattice-structures-in-crystalline-solids), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Unit Cells of Metals.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S15-R05-B02 | Bonus | Scientists at Lawrence Livermore National Lab are studying the BCC crystal structure of metallic iron. When iron forms at ambient temperatures, how many iron atoms are there in this unit cell? | 2 | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Body-centered cubic has 8 corners × ⅛, which is 1, plus 1 in the center, so 2 atoms. |
+| S15-R07-B10 | Bonus | Scientists at Argonne National Lab are studying fcc crystal structures. In the fcc lattice, how many lattice points are there per unit cell? | 4 | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Face-centered cubic has 8 corners × ⅛, which is 1, plus 6 faces × ½, which is 3, so 4 points. |
+
+## 430. How strong bonds are
+
+- **Focus:** Between the same two atoms, a triple bond is stronger than a double bond, and a double bond is stronger than a single one. More bond energy means that the bond is harder to break.
+- **Lesson:** [7.5 Strengths of Ionic and Covalent Bonds](https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Bond Strength: Covalent Bonds.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R07-TU07 | Toss-up | Based on their bond-dissociation energies, which of the following bonds is strongest? W) C triple bond C X) H single bond F Y) N triple bond N Z) C triple bond N | Y) N≡N | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | The triple bond in nitrogen gas, N₂, takes about 945 kilojoules per mole to break, the most of these four. |
+| S13-R14-B17 | Bonus | Rank the following three bonds in order of increasing bond strength: 1) Carbon-carbon single bond; 2) Oxygen-hydrogen single bond; 3) Carbon-hydrogen single bond. | 1, 3, 2 | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | In kilojoules per mole the bonds are about 345 for C-C, 415 for C-H and 460 for O-H. |
+
+## 431. Lewis acids and bases
+
+- **Focus:** A Lewis base gives a pair of electrons and a Lewis acid accepts it. The bond they make is called a dative, or coordinate covalent, bond, because both electrons came from one side.
+- **Lesson:** [15.2 Lewis Acids and Bases](https://openstax.org/books/chemistry-2e/pages/15-2-lewis-acids-and-bases), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R13-TU15 | Toss-up | According to the Lewis theory of acids and bases, a base is a species that can donate what? | Electrons (accept: electron pair) | Solutions, Acids and Bases › Acids, Bases and pH | A Lewis base donates an electron pair. A Brønsted base accepts an H⁺. |
+| S16-R08-TU08 | Toss-up | What type of bond is formed in the reaction of a Lewis acid with a Lewis base? W) Ionic X) Hydrogen Y) Dative Z) Nonpolar covalent | Y) Dative | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Both electrons in the new bond come from the base, so it is a dative bond. |
+
+## 432. Resonance and formal charge
+
+- **Focus:** Some molecules need more than one Lewis structure, and the real molecule is one blend of them, not something that switches between them. Formal charge is an atom's valence electrons, minus its unshared electrons, minus its bonds.
+- **Lesson:** [7.4 Formal Charges and Resonance](https://openstax.org/books/chemistry-2e/pages/7-4-formal-charges-and-resonance), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Calculating Formal Charge and Resonance.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R11-B14 | Bonus | Which of the following statements is true regarding resonance? W) A molecule will equilibrate through its resonance structures X) All resonance structures contribute equally Y) The nitrate ion has three valid resonance structures Z) Sigma bonds are most often involved in resonance | Y) The nitrate ion has three valid resonance structures | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Nitrate has three structures because the double bond can be drawn to any of its three oxygens. |
+| S12-R13-B15 | Bonus | What is the formal charge on the central nitrogen atom in nitrous oxide, which has the formula N₂O? | +1 (accept: 1) | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | The central nitrogen has 5 valence electrons, 4 bonds and no unshared electrons, so 5 − 4 = +1. |
+
+## 433. How many bonds an atom makes
+
+- **Focus:** With no charge, hydrogen makes 1 bond, oxygen 2, nitrogen 3 and carbon 4. These numbers fill each atom's outer energy level.
+- **Lesson:** [7.3 Lewis Symbols and Structures](https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed The Octet Rule and Double and Triple Bonds.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R15-B13 | Bonus | Identify all of the following three statements that are true of the bonding ability of elements with no formal charge: 1) Hydrogen typically makes two bonds; 2) Oxygen typically makes two bonds; 3) Nitrogen typically makes four bonds. | 2 | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Hydrogen makes 1 bond, oxygen 2 and nitrogen 3, so only the oxygen statement is true. |
+| S15-R01-B11 | Bonus | In most organic compounds, how many covalent bonds does nitrogen make to other atoms? | Three | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Nitrogen has 5 outer electrons and needs 3 more, so it makes three bonds. |
+| S15-R02-B15 | Bonus | How many double bonds are present in one molecule of butyl-amine [BYOO-til-ah-MEEN]? | Zero | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | The butyl group and the amine group have only single bonds, so there are no double bonds. |
+
+## 434. Elements and diatomic molecules
+
+- **Focus:** An element is made of only one kind of atom, and a compound is made of two or more kinds joined together. A diatomic molecule has exactly two atoms, which can be the same or different.
+- **Lesson:** [1.2 Phases and Classification of Matter](https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Classifying Matter and Atoms and Molecules.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R01-TU06 | Toss-up | What is the term for matter that is made of only one kind of atom? | Element | Matter and Its Properties › Mixtures, Pure Substances and Separation | Matter with only one kind of atom is an element. |
+| S13-R07-B05 | Bonus | Identify all of the following three molecules that are diatomic: 1) Chlorine; 2) Water; 3) Hydrochloric acid. | 1, 3 | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Cl₂ and HCl have two atoms each. Water, H₂O, has three. |
+
+## 435. Types of reactions
+
+- **Focus:** Synthesis joins substances into one, decomposition breaks one apart, single replacement swaps one element, and double replacement swaps partners between two compounds. Combustion is burning in oxygen.
+- **Lesson:** [Identifying Reaction Types](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/22%3A_Oxidation-Reduction_Reactions/22.08%3A_Identifying_Reaction_Types), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
+- **Where to look:** The part headed Identifying Reaction Types.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R02-TU16 | Toss-up | What type of reaction is Na₂S + 2HCl yields 2NaCl + H₂S an example of? W) Double replacement X) Single replacement Y) Decomposition Z) Combustion | W) Double replacement | Chemical Reactions › Equations and Reaction Types | Sodium and hydrogen trade partners, so this is a double replacement reaction. |
+| S15-R02-B10 | Bonus | Identify all of the following three reactions that are synthesis reactions: 1) Hydrogen gas plus bromine gas yield hydrobromic acid; 2) Calcium bromide plus chlorine gas yields calcium chloride and bromine; 3) Solid tin plus oxygen gas yields tin oxide. | 1, 3 | Chemical Reactions › Equations and Reaction Types | In a synthesis reaction several substances make one product. Reaction 2 swaps bromine for chlorine, so it is single replacement. |
+
+## 436. Spectator ions
+
+- **Focus:** A full ionic equation shows every dissolved ion. Ions that are the same on both sides take no part and are called spectator ions, and leaving them out gives the net ionic equation.
+- **Lesson:** [4.1 Writing and Balancing Chemical Equations](https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Equations for Ionic Reactions.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R13-TU15 | Toss-up | In an ionic equation, what is the term for ions that are present on both sides of the equation and do not participate in the reaction? | Spectator ions | Chemical Reactions › Equations and Reaction Types | Spectators only watch, and spectator ions are there but do not react. |
+
+## 437. Balancing by counting electrons
+
+- **Focus:** In a redox reaction, the electrons given away must equal the electrons taken in. Write each half on its own, and then multiply so the electrons match.
+- **Lesson:** [4.2 Classifying Chemical Reactions](https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Balancing Redox Reactions via the Half-Reaction Method.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R07-B20 | Bonus | For the redox reaction of tin(II) and iron(III) to produce tin(IV) and iron(II), the sum of the coefficients of the balanced reaction is: W) 0 X) 4 Y) 6 Z) 10 | Y) 6 | Chemical Reactions › Oxidation-Reduction and Electrochemistry | Tin gives 2 electrons and each iron takes 1, so Sn²⁺ + 2Fe³⁺ → Sn⁴⁺ + 2Fe²⁺, and 1 + 2 + 1 + 2 = 6. |
+| S13-R15-B01 | Bonus | Chemists at SLAC National Accelerator Laboratory have developed a copper catalyst that converts carbon dioxide to ethanol in an acidic environment. How many electrons are needed to reduce two molecules of carbon dioxide to ethanol in an acidic solution? | 12 | Chemical Reactions › Oxidation-Reduction and Electrochemistry | Each carbon goes from +4 in carbon dioxide to −2 in ethanol, which is 6 electrons, so two carbons need 12. |
+
+## 438. The hydrogen electrode
+
+- **Focus:** Voltage is always measured between two electrodes, so one had to be chosen as zero. Chemists chose the standard hydrogen electrode, and all others are compared with it.
+- **Lesson:** [17.3 Electrode and Cell Potentials](https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R15-TU12 | Toss-up | In electrochemistry, what electrode potential is defined as 0 volts? | Hydrogen electrode (accept: standard hydrogen electrode or hydrogen) | Chemical Reactions › Oxidation-Reduction and Electrochemistry | The standard hydrogen electrode is set at exactly 0 volts. |
+
+## 439. What stays the same in a reaction
+
+- **Focus:** Mass and energy are conserved in every chemical reaction, and so is the number of each kind of atom. The number of molecules can change, and the total entropy usually goes up.
+- **Lesson:** [1.2 Phases and Classification of Matter](https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R04-B03 | Bonus | Identify all of the following four quantities that are conserved during the electrolysis of water: 1) Moles of reagents [ree-AY-jents]; 2) Mass; 3) Energy; 4) Entropy. | 2, 3 | Chemical Reactions › Oxidation-Reduction and Electrochemistry | Two molecules of water make three molecules of gas, 2H₂O → 2H₂ + O₂, so moles are not conserved, but mass and energy are. |
+
+## 440. Common names and formulas
+
+- **Focus:** Many everyday substances have a common name as well as a chemical one. Learn these with their formulas.
+
+| Common name | Chemical name | Formula |
+|---|---|---|
+| Baking soda | Sodium bicarbonate | NaHCO₃ |
+| Dry ice | Solid carbon dioxide | CO₂ |
+| Ammonia | Ammonia | NH₃ |
+| Table salt | Sodium chloride | NaCl |
+
+- **Lesson:** [2.7 Chemical Nomenclature](https://openstax.org/books/chemistry-2e/pages/2-7-chemical-nomenclature), OpenStax Chemistry 2e. Level: first-year college; only the named part is needed. Type: textbook section.
+- **Where to look:** The part headed Ionic Compounds in Your Cabinets.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R07-TU03 | Toss-up | New research at Lawrence Livermore National Lab captures carbon dioxide and converts it to sodium bicarbonate. What is the more common name of sodium bicarbonate? | Baking soda | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Sodium bicarbonate is baking soda. Baking powder is a mixture that contains it. |
+| S12-R01-TU16 | Toss-up | Dry ice is the solid form of what molecule? | Carbon dioxide (accept: CO₂) | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Dry ice is frozen carbon dioxide. It turns straight into gas without melting. |
+| S16-R02-TU04 | Toss-up | What is the chemical formula of ammonia? | NH₃ | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Ammonia has one nitrogen and three hydrogens, NH₃. The ammonium ion is NH₄⁺. |
+| S13-R04-TU03 | Toss-up | What is the chemical symbol for the element chlorine? | Cl | The Periodic Table › Groups, Families and Element Identity | The symbol for chlorine is Cl. Its first letter is a capital and its second is small. |
+
+## 441. Elements hidden in material names
+
+- **Focus:** A name that ends in -ide often has two elements, and names such as oxide, cobaltite and cuprate tell you that oxygen is there. Some symbols come from Latin, such as Au for gold and Cu for copper.
+- **Lesson:** [2.7 Chemical Nomenclature](https://openstax.org/books/chemistry-2e/pages/2-7-chemical-nomenclature), OpenStax Chemistry 2e. Level: first-year college; only the named part is needed. Type: textbook section.
+- **Where to look:** The parts headed Ionic Compounds and Molecular (Covalent) Compounds.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R01-TU10 | Toss-up | DOE-funded researchers are studying the crystalline properties of a potential solar cell material, boron arsenide. What is the chemical formula of boron arsenide? | BAs | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Boron is B and arsenic is As. They join one to one, so boron arsenide is BAs. |
+| S15-R01-TU03 | Toss-up | Ames Lab researchers are determining the physical properties of AuNPs [A. U. N. P’s]. What metallic element are these nanoparticles made of? | Gold | The Periodic Table › Groups, Families and Element Identity | Au is the symbol for gold, from its Latin name, aurum. NP stands for nanoparticle. |
+| S14-R09-B03 | Bonus | Oak Ridge National Lab researchers are studying the behavior of lanthanum [LAN-tha-num] cobaltite [KOH-ball-tite], which is a material made of lanthanum, cobalt, and what other element? | Oxygen (accept: O) | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | The ending -ite in cobaltite shows that it contains oxygen. The formula is LaCoO₃. |
+| S14-R01-B10 | Bonus | Researchers at Brookhaven National Lab are seeking to better understand high-temperature superconductors made from cuprates [KYU-prayts]. What two elements comprise cuprates? | Copper and oxygen | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | Cuprates are built from layers of copper and oxygen. |
+| S14-R02-B16 | Bonus | Researchers at Brookhaven National Lab are studying electron-hole pairing in the material lanthanum [LAN-tha-num] barium copper oxide, or LBCO. What is the only non- metallic element that is present in this ceramic compound? | Oxygen | The Periodic Table › Groups, Families and Element Identity | Lanthanum, barium and copper are metals, so the only nonmetal is oxygen. |
+
+## 442. Laws named for gases
+
+- **Focus:** Each gas law holds one thing constant and links two others. Temperatures must be in kelvins.
+
+| Law | Stays constant | Links |
+|---|---|---|
+| Boyle's | Temperature | Pressure and volume |
+| Charles's | Pressure | Volume and temperature |
+| Gay-Lussac's | Volume | Pressure and temperature |
+
+- **Lesson:** [9.2 Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law](https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Pressure and Temperature: Amontons’s Law and Volume and Temperature: Charles’s Law.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R17-B18 | Bonus | Gay-Lussac's [LOO-saks] Law would be most useful for determining temperature changes of a gas in which of the following situations? W) Within a sealed soda can X) Within a cloud Y) Within a teapot Z) Within a balloon as it is filled | W) Within a sealed soda can | Gases › Gas Laws and Kinetic Molecular Theory | Gay-Lussac's law needs a constant volume, and a sealed can cannot grow like a balloon or a cloud. |
+| S14-R03-B07 | Bonus | Identify all of the following three gas laws that make the assumption that the pressure of a system is kept constant: 1) Boyle's; 2) Charles's; 3) Gay-Lussac's [LOO-sax]. | 2 | Gases › Gas Laws and Kinetic Molecular Theory | Only Charles's law keeps the pressure constant. Boyle's keeps temperature constant and Gay-Lussac's keeps volume constant. |
+
+## 443. Ideal gases and mixtures of gases
+
+- **Focus:** In the ideal gas law, PV = nRT, n is the number of moles, and R is the same for every gas. In a mixture, the pressures of the separate gases add up to the total pressure, which is Dalton's law.
+- **Lesson:** [9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions](https://openstax.org/books/chemistry-2e/pages/9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed The Pressure of a Mixture of Gases: Dalton’s Law.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R14-TU20 | Toss-up | Which of the following is true about a mixture of gasses? W) The sum of the partial pressures of each gas is equal to the total pressure X) The sum of the temperatures of each gas is equal to the total temperature Y) The total volume is equal to the largest partial volume Z) The total number of moles is equal to the total volume multiplied by the sum of the moles of each gas | W) The sum of the partial pressures of each gas is equal to the total pressure | Gases › Gas Laws and Kinetic Molecular Theory | Dalton's law says that the partial pressures add up to the total pressure. |
+| S13-R16-TU16 | Toss-up | Which of the following real gases would behave most like an ideal gas at room temperature and pressure? W) Hydrogen X) Water Y) Propane Z) Ammonia | W) Hydrogen | Gases › Gas Laws and Kinetic Molecular Theory | Small molecules that hardly pull on each other are closest to ideal, and hydrogen is the smallest here. |
+| S13-R13-B15 | Bonus | Given the pressure, volume, and temperature of a gas sample, the ideal gas constant allows you to determine what about that gas sample? W) Chemical identity X) Number of molecules Y) Mass per molecule Z) Root-mean-square velocity | X) Number of molecules | Gases › Gas Laws and Kinetic Molecular Theory | With P, V and T known, PV = nRT gives n, the number of moles, and so the number of molecules. It does not tell which gas it is. |
+
+## 444. Energy of gas particles
+
+- **Focus:** Particles in a gas do not all move at the same speed, and the spread of speeds is the Maxwell-Boltzmann distribution. Their average kinetic energy depends only on the temperature in kelvins.
+- **Lesson:** [9.5 The Kinetic-Molecular Theory](https://openstax.org/books/chemistry-2e/pages/9-5-the-kinetic-molecular-theory), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Molecular Speeds and Kinetic Energy.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R04-TU03 | Toss-up | The kinetic energies of particles in a gas tend to exhibit what distribution? | Maxwell-Boltzmann (accept: Boltzmann) | Gases › Gas Laws and Kinetic Molecular Theory | The spread of energies in a gas is the Maxwell-Boltzmann distribution. |
+| S15-R07-B03 | Bonus | In an ideal monatomic gas, which of the following is closest to the average energy per particle, in units of Boltzmann’s constant times temperature? W) 1 X) 3/2 Y) 2 Z) 5/2 | X) 3/2 | Gases › Gas Laws and Kinetic Molecular Theory | A single atom can move in 3 directions, and each adds ½, so the average energy is 3/2 of Boltzmann's constant times temperature. |
+
+## 445. Absolute zero and kelvins
+
+- **Focus:** Absolute zero is the lowest possible temperature, 0 kelvins or about −273 °C. A kelvin is the same size as a Celsius degree, so add 273 to change Celsius to kelvins.
+- **Lesson:** [1.4 Measurements](https://openstax.org/books/chemistry-2e/pages/1-4-measurements), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Temperature.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R13-TU03 | Toss-up | What temperature scale defines the zero point as absolute zero and defines one unit of temperature as the same size as one Celsius degree? | Kelvin | Gases › Gas Laws and Kinetic Molecular Theory | The Kelvin scale starts at absolute zero. The Rankine scale does too, but it uses degrees the size of Fahrenheit ones. |
+| S16-R02-B10 | Bonus | To the nearest degree Celsius, what temperature is absolute zero? | −273 | Gases › Gas Laws and Kinetic Molecular Theory | Absolute zero is −273.15 °C, which rounds to −273. |
+
+## 446. Mass spectrometry
+
+- **Focus:** A mass spectrometer turns molecules into ions and sorts them by mass divided by charge. The parent peak is the whole molecule, and a gap between peaks shows the mass of the piece that broke off.
+- **Lesson:** [2.3 Atomic Structure and Symbolism](https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Atomic Mass.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R12-B12 | Bonus | In order to study post-translational modifications on proteins, Pacific Northwest National Lab researchers are employing a technique that involves two steps of mass spectrometry, in which ions are fragmented between the two mass spectrometry stages. What is the general term for this type of mass spectrometry? | MS/MS (accept: MS squared, tandem mass spectrometry) | Laboratory Methods and Applied Chemistry › Laboratory Equipment, Safety and Analysis | Two rounds of mass spectrometry in a row are called tandem mass spectrometry, or MS/MS. |
+| S16-R08-B08 | Bonus | The mass spectrum for a compound has a parent peak at 80 M over Z and another peak at 65 M over Z. This indicates that what species is present in the compound? W) Hydroxyl X) Carboxyl Y) Acetyl Z) Methyl | Z) Methyl | Laboratory Methods and Applied Chemistry › Laboratory Equipment, Safety and Analysis | 80 − 65 = 15, and a methyl group, CH₃, weighs 12 + 3 = 15. |
+
+## 447. Free radicals
+
+- **Focus:** Electrons usually come in pairs. A free radical has an unpaired electron, which makes it very reactive.
+- **Lesson:** [7.3 Lewis Symbols and Structures](https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Odd-electron Molecules.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R15-B01 | Bonus | Researchers at Ames Lab are examining flexible solar cells using electron paramagnetic resonance, a technique that allows examinations of unpaired electrons. Which of the following structures can be studied using this technique? W) Free radicals X) Nitrogen gas Y) Glucose Z) Alkanes | W) Free radicals | Laboratory Methods and Applied Chemistry › Laboratory Equipment, Safety and Analysis | This method detects unpaired electrons, which free radicals have. All the electrons in nitrogen gas, glucose and alkanes are paired. |
+
+## 448. Chelation
+
+- **Focus:** A molecule that grips one metal ion in two or more places is said to chelate it. Hemoglobin holds iron this way, and chlorophyll holds magnesium.
+- **Lesson:** [19.2 Coordination Chemistry of Transition Metals](https://openstax.org/books/chemistry-2e/pages/19-2-coordination-chemistry-of-transition-metals), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Coordination Complexes in Nature and Technology.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R13-TU13 | Toss-up | Scientists at SLAC [slack] National Accelerator Lab determined the coat color of a mouse fossil via x-ray fluorescence imaging. The organic pigments in the fossil have long since degraded, so they inferred the distribution of pigments by observing the distribution of what entities that are chelated [KEE-lated] by the pigments? W) Collagens X) Metal ions Y) ATP Z) Mitochondria | X) Metal ions | Laboratory Methods and Applied Chemistry › Laboratory Equipment, Safety and Analysis | Chelate means to hold a metal ion. The pigments are gone, but the metal ions stayed and X-rays can find them. |
+
+## 449. Measuring heat with a calorimeter
+
+- **Focus:** A calorimeter measures heat by the temperature change it causes. Heat equals mass times specific heat times temperature change, and a reaction that warms the water has a negative enthalpy change.
+- **Lesson:** [5.2 Calorimetry](https://openstax.org/books/chemistry-2e/pages/5-2-calorimetry), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R17-TU09 | Toss-up | What instrument is used to measure the heat capacity of a material? | Calorimeter | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | A calorimeter measures heat. A thermometer measures only temperature. |
+| S11-R15-B23 | Bonus | A scientist dissolves 1 mole of a certain acid in 100 grams of water at 25 degrees Celsius and finds that the temperature increases by 7 degrees. In kilojoules [kill-oh-jools] per mole to two significant figures, what is the enthalpy [EN-thul-pee] of dissolution of the acid? | −2.9 | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | The water gains 100 × 4.18 × 7, or about 2,900 joules. The acid gave off that heat, so the answer is −2.9 kilojoules per mole. |
+
+## 450. Numbers that have no units
+
+- **Focus:** A quantity is dimensionless when it is only a number, with no unit such as meters or grams. Counts and ratios are dimensionless.
+- **Lesson:** [3.1 Formula Mass and the Mole Concept](https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed The Mole.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R12-TU16 | Toss-up | Which of the following quantities is dimensionless? W) The volume of an internal combustion engine X) The perimeter of the Earth Y) The number of molecules in 1 gram of water Z) The mass of one mole of sodium atoms | Y) The number of molecules in one gram of water | Laboratory Methods and Applied Chemistry › Laboratory Equipment, Safety and Analysis | A number of molecules is only a count. Volume, length and mass all need units. |
+
+## 451. Never mix bleach and ammonia
+
+- **Focus:** Mixing bleach with ammonia makes chloramine, a poisonous gas. Bleach contains sodium hypochlorite, NaOCl.
+- **Lesson:** [Bleach Mixing Dangers](https://doh.wa.gov/community-and-environment/contaminants/bleach-mixing-dangers), Washington State Department of Health. Level: high school. Type: web page.
+- **Where to look:** The part headed Mixing Bleach and Ammonia.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R15-TU21 | Toss-up | Bleach and ammonia, when mixed, form the dangerously toxic gas chloramine, or NH₂Cl. What strong base is also formed as a byproduct of this reaction? | Sodium hydroxide (accept: NaOH) | Laboratory Methods and Applied Chemistry › Laboratory Equipment, Safety and Analysis | The equation is NaOCl + NH₃ → NH₂Cl + NaOH, so the strong base is sodium hydroxide. |
+
+## 452. Measuring carbon-14
+
+- **Focus:** Living things keep taking in carbon-14, a radioactive isotope, and after they die it slowly decays. Measuring how much is left tells the age of the sample.
+- **Lesson:** [22.3 Half Life and Radiometric Dating](https://openstax.org/books/physics/pages/22-3-half-life-and-radiometric-dating), OpenStax Physics. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Radiometric Dating.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R12-TU09 | Toss-up | Scientists at Lawrence Livermore National Laboratory have developed a laser-based tabletop device to measure carbon-14 concentrations. Biological samples must be homogenized, dried, and combusted before they are measured. In what compound does the spectrometer measure the carbon-14 abundance? | Carbon dioxide (accept: CO₂) | Laboratory Methods and Applied Chemistry › Laboratory Equipment, Safety and Analysis | Burning the sample joins its carbon with oxygen, so the carbon-14 is measured in carbon dioxide. |
+
+## 453. Making ammonia
+
+- **Focus:** The Haber process makes ammonia from nitrogen and hydrogen gas, N₂ + 3H₂ → 2NH₃, using an iron catalyst, high pressure and heat. Most of the ammonia is used for fertilizer.
+- **Lesson:** [18.7 Occurrence, Preparation, and Properties of Nitrogen](https://openstax.org/books/chemistry-2e/pages/18-7-occurrence-preparation-and-properties-of-nitrogen), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R10-TU01 | Toss-up | Scientists at Oak Ridge National Lab have developed a method to use nanoscale spikes of carbon atoms to reduce gaseous nitrogen to what colorless, pungent gas important in the manufacturing of fertilizer? | Ammonia | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | The pungent gas used to make fertilizer is ammonia, NH₃, which is nitrogen joined with hydrogen. |
+| S11-R08-TU15 | Toss-up | Which of the following does not affect the reaction rate of the Haber synthesis of ammonia? W) Physical state of the reactants X) Humidity Y) Temperature Z) Concentration | X) Humidity | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | The gases react inside a sealed reactor, so the humidity of the air outside does not matter. Temperature, concentration and physical state all change the rate. |
+| S12-R16-B23 | Bonus | What catalyzed process is used to create ammonia from hydrogen and nitrogen gas? | Haber process (accept: Haber-Bosch) | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | Ammonia from nitrogen and hydrogen is made by the Haber, or Haber-Bosch, process. |
+
+## 454. Materials that survive great heat
+
+- **Focus:** Refractory materials stay solid and strong at very high temperatures. Many are metal oxides, such as alumina and hafnia, whose strong bonds also make them unreactive and poor conductors of electricity.
+- **Lesson:** [10.5 The Solid State of Matter](https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Ionic Solids.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R08-TU04 | Toss-up | Argonne National Lab scientists are utilizing lasers and levitation to improve the creation of refractory oxides such as hafnium (IV) oxide. These refractory materials are useful because of which of their properties? W) Heat resistance X) Extensive malleability Y) High electrical conductivity Z) High neutron cross section | W) Heat resistance | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | Refractory means able to resist heat. |
+| S16-R06-B01 | Bonus | Scientists at Argonne National Lab are using density functional theory to model the properties of hafnia, also known as hafnium dioxide. Identify all of the following three properties that this compound is expected to have: 1) Low melting point; 2) High electrical conductivity; 3) Chemically inert. | 3 | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | Hafnia is a refractory oxide, so it has a high melting point, does not conduct well and hardly reacts. |
+| S16-R07-B09 | Bonus | Argonne National Lab scientists are using machine learning to understand the behavior of heat-resistant materials at very high temperatures. Place the following three materials in increasing order of melting point: 1) Stainless steel; 2) Alumina; 3) Cast iron. | 3, 1, 2 | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | Cast iron melts at about 1,200 °C, stainless steel at about 1,450 °C and alumina at about 2,070 °C. |
+
+## 455. Metals and their ores
+
+- **Focus:** Most metals are found joined to other elements in ores, often as oxides or sulfides. Very reactive metals, such as aluminum, are separated with electricity.
+- **Lesson:** [18.2 Occurrence and Preparation of the Representative Metals](https://openstax.org/books/chemistry-2e/pages/18-2-occurrence-and-preparation-of-the-representative-metals), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed The Preparation of Aluminum.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R07-TU09 | Toss-up | Scientists at Argonne National Lab are studying green rust as a potential stabilizing element for radionuclides. What is the major metal center in green rust? | Iron | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | Rust is made of iron compounds, and green rust is another iron compound. |
+| S12-R15-TU13 | Toss-up | Galena, pyrite, and cinnabar are all metal ores that contain what nonmetal element? | Sulfur | The Periodic Table › Groups, Families and Element Identity | Galena is lead sulfide, pyrite is iron sulfide and cinnabar is mercury sulfide, so all contain sulfur. |
+| S16-R08-B10 | Bonus | Scientists supported by the Department of Energy are making batteries based on the metal produced by the Hall-Heroult process. What is this metal? | Aluminum (accept: Al) | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | The Hall-Héroult process uses electricity to get aluminum from its oxide. |
+
+## 456. Metal-organic frameworks
+
+- **Focus:** A metal-organic framework, or MOF, is a crystal of metal ions joined by carbon-based links, with large empty spaces inside. Those spaces can trap gases, water or pollutants.
+- **Lesson:** [The Nobel Prize in Chemistry 2025: Popular Information](https://www.nobelprize.org/prizes/chemistry/2025/popular-information/), The Nobel Prize. Level: high school. Type: web page.
+- **Where to look:** The part headed They have created new rooms for chemistry.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R16-B01 | Bonus | Researchers at Lawrence Berkley National Lab are using the Advanced Light Source to study how a group of highly porous organic materials can capture heavy metal cations [CAT-eye- onz] and sequester them away. What is the term for this large group of compounds? | Metal-organic frameworks (accept: MOFs) | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | Highly porous materials that join metals with organic links are metal-organic frameworks, or MOFs. |
+
+## 457. What organic compounds contain
+
+- **Focus:** Organic chemistry is the study of carbon compounds, most of which also have hydrogen, and many have oxygen or nitrogen. A simple carbohydrate has two hydrogens for each oxygen, as in glucose, C₆H₁₂O₆.
+- **Lesson:** [20.1 Hydrocarbons](https://openstax.org/books/chemistry-2e/pages/20-1-hydrocarbons), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R06-TU11 | Toss-up | Organic chemistry is a field of chemistry primarily devoted to studying compounds containing what element? | Carbon | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Organic chemistry is about compounds that contain carbon. |
+| S12-R03-B21 | Bonus | Identify all of the following three compounds that consist of only carbon, hydrogen, and oxygen: 1) Glucose; 2) Ethanol; 3) Acetic acid. | All | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Glucose is C₆H₁₂O₆, ethanol is C₂H₆O and acetic acid is C₂H₄O₂, so all three have only these elements. |
+| S12-R04-B10 | Bonus | A carbohydrate contains 15 oxygen atoms. How many hydrogen atoms does it contain? | 30 | Organic, Biological and Nuclear Chemistry › Biochemistry (Chemical Perspective) | There are twice as many hydrogens as oxygens, so 15 × 2 = 30. |
+| S14-R07-B01 | Bonus | Scientists at Oak Ridge National Lab are using neutron spallation to study the structure of chocolate, which contains theobromine [theo-BROH-meen], also known as xantheose [ZAN-the-ohs]. Identify all of the following three elements that are in theobromine: 1) Nitrogen; 2) Carbon; 3) Bromine. | 1, 2 | Matter and Its Properties › Mixtures, Pure Substances and Separation | Theobromine is C₇H₈N₄O₂, so it has no bromine. Its name comes from the cacao tree, Theobroma. |
+| S16-R09-B01 | Bonus | Identify all of the following three elements that can commonly be found in coal: 1) Carbon; 2) Oxygen; 3) Sulfur. | All | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | Coal comes from ancient plants, so it has carbon, hydrogen, oxygen and nitrogen, and often sulfur. |
+
+## 458. Functional groups
+
+- **Focus:** A functional group is a small group of atoms that gives a molecule its behavior. Learn the atoms in each one.
+
+| Group | Atoms | Found in |
+|---|---|---|
+| Methyl | -CH₃ | Toluene |
+| Ether | C-O-C | Methoxyethane |
+| Amine | -NH₂ | Butylamine |
+| Amide | -CO-N | Proteins, nylon |
+| Nitro | -NO₂ | TNT |
+| Acetyl | -CO-CH₃ | N-acetylglucosamine |
+
+- **Lesson:** [2.3 Carbon](https://openstax.org/books/biology-2e/pages/2-3-carbon), OpenStax Biology 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Functional Groups.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R14-TU21 | Toss-up | Which of the following nitrogen-containing functional groups also contains oxygen? W) Amide [AM-ide] X) Amine [ah-MEEN] Y) Imine [IH-meen] Z) Nitrile [NYE-trial] | W) Amide | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | An amide has a C=O next to its nitrogen. Amines, imines and nitriles have no oxygen. |
+| S12-R14-TU20 | Toss-up | The explosive power of TNT is due to the presence of what functional group? | Nitro (accept: NO₂) | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | TNT is trinitrotoluene, so it has three nitro groups, NO₂. |
+| S14-R06-B08 | Bonus | Savannah River National Lab researchers are analyzing the toxic effects of mercury compounds such as CH₃Hg⁺. In this ion, what functional group is attached to the mercury atom? | Methyl | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | CH₃ is the methyl group, and this ion is methylmercury. |
+| S16-R06-B11 | Bonus | Methoxyethane is an example of what class of organic molecule? W) Alkane X) Alkyne Y) Ketone Z) Ether | Z) Ether | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Methoxy means CH₃-O-, so an oxygen sits between two carbon groups, which makes an ether. |
+| S14-R12-B07 | Bonus | Scientists at Lawrence Berkeley Lab are studying the binding properties of N-acetylglucosamine [N-ah-setil-glue-KOH-sah-meen]. This is a sugar in which an acetyl group has been attached to what element in glucosamine? | Nitrogen (accept: N) | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | The N at the start of N-acetyl shows that the group is attached to nitrogen. |
+
+## 459. Benzene and aromatic compounds
+
+- **Focus:** Benzene, C₆H₆, is a flat ring of six carbons that share some electrons all around the ring, and compounds built on it are called aromatic. Benzene with a methyl group attached is toluene.
+- **Lesson:** [20.1 Hydrocarbons](https://openstax.org/books/chemistry-2e/pages/20-1-hydrocarbons), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Aromatic Hydrocarbons.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R15-B09 | Bonus | Identify all of the following three molecules that are aromatic: 1) Benzene; 2) Cyclohexane; 3) Hexane. | 1 | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Cyclohexane is a ring, but it has only single bonds, and hexane is a chain. Only benzene is aromatic. |
+| S14-R12-B02 | Bonus | Scientists at the Joint Genome Institute reported that a group of microbes can synthesize methyl benzene. What is the preferred IUPAC name for this compound? | Toluene | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Methylbenzene is called toluene, and the naming rules accept that name. |
+
+## 460. Mirror-image molecules
+
+- **Focus:** Something is chiral if it does not match its mirror image, like a left hand and a right hand. Two mirror-image molecules are enantiomers, and an equal mixture of both is a racemic mixture.
+- **Lesson:** [2.3 Carbon](https://openstax.org/books/biology-2e/pages/2-3-carbon), OpenStax Biology 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Enantiomers.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R07-TU01 | Toss-up | What is the term for a 50/50 mixture of enantiomers [en-AN-tee-oh-murs]? | Racemic mixture (accept: racemate) | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Half of each enantiomer is a racemic mixture, or racemate. |
+| S13-R10-B23 | Bonus | Identify all of the following three objects that are chiral: 1) Human hands; 2) Soda can; 3) Shoe. | 1, 3 | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | A left hand or shoe cannot be turned into a right one. A plain can looks the same in a mirror. |
+
+## 461. Biopolymers and nylon
+
+- **Focus:** In a condensation polymer, a small molecule such as water comes off each time two units join. Proteins, DNA and nylon are made this way, while polyethylene is made by adding units without losing anything.
+- **Lesson:** [20.4 Amines and Amides](https://openstax.org/books/chemistry-2e/pages/20-4-amines-and-amides), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Kevlar.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R14-B05 | Bonus | In 2015, scientists at the National Renewable Energy Lab devised a process to derive adipic [ah-DIP-ik] acid from lignin. Adipic acid is used to make what material? W) Nylon X) Plastic Y) Fiberglass Z) Acrylic | W) Nylon | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Adipic acid joins with a diamine, a molecule with two amine groups, to make nylon. |
+| S16-R06-B07 | Bonus | Scientists supported by the Department of Energy are studying biopolymers. Identify all of the following three molecules that are examples of biopolymers: 1) Silk; 2) DNA; 3) Polyethylene. | 1, 2 | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Silk is a protein and DNA is in living things, so both are biopolymers. Polyethylene is made in factories. |
+| S16-R08-B02 | Bonus | Biopolymers are, in general, what type of polymer? W) Polyamide X) Condensation Y) Polyether Z) Thermal | X) Condensation | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Water comes off as living things join the units, so most biopolymers are condensation polymers. |
+
+## 462. Signs of an acid
+
+- **Focus:** Acids taste sour and bases taste bitter, but never taste a chemical to find out. An indicator changes color with pH, and pH paper goes from red in strong acid, through green at neutral, to blue or purple in strong base.
+- **Lesson:** [14.7 Acid-Base Titrations](https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Acid-Base Indicators.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R04-TU10 | Toss-up | Kate sips some juice and notices that it is sour. What can she reasonably hypothesize about the juice? W) It likely contains an acid X) It likely contains a base Y) It would likely neutralize with acetic acid Z) It would likely neutralize with muriatic acid | W) It likely contains an acid | Solutions, Acids and Bases › Acids, Bases and pH | A sour taste, as in lemons, is a sign of an acid. |
+| S12-R12-TU22 | Toss-up | What is the general term for compounds used in titrations that react with acids or bases to produce a color change? | Indicators | Solutions, Acids and Bases › Acids, Bases and pH | A compound that changes color with acid or base is an indicator, such as phenolphthalein. |
+| S16-R03-B18 | Bonus | You dip a piece of pH paper into a one-molar solution of hydrochloric acid. What color does it turn? W) Yellow X) Indigo Y) Red Z) Green | Y) Red | Solutions, Acids and Bases › Acids, Bases and pH | Hydrochloric acid is a strong acid with a pH near 0, so pH paper turns red. |
+
+## 463. Weak bases
+
+- **Focus:** A weak base takes only some H⁺ ions from water, such as an amine or the acetate ion. An Arrhenius base has OH⁻ to give, and a Brønsted base accepts H⁺.
+- **Lesson:** [14.3 Relative Strengths of Acids and Bases](https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R14-TU06 | Toss-up | Which of the following is a Bronsted base, but not an Arrhenius [ah-REE-nee-us] base? W) Sodium carbonate X) Triethylamine [try-ethil-ah-MEEN] Y) Lithium hydroxide Z) Potassium oxide | X) Triethylamine | Solutions, Acids and Bases › Acids, Bases and pH | Triethylamine has no OH⁻ in its formula and no metal, but its nitrogen can accept an H⁺. The question counts the other three as Arrhenius bases. |
+| S11-R12-TU06 | Toss-up | Which of the following will produce ions when dissolved in water? W) Ethylene [ETH-il-een] X) Ethylamine [ethel-ah-MEEN] Y) Ethanol Z) Ethyne [ETH-eye-n] | X) Ethylamine | Solutions, Acids and Bases › Solutions and Solubility | Ethylamine is a weak base. It takes H⁺ from water, which makes two ions, one positive and one OH⁻. |
+| S11-R05-B19 | Bonus | A chemist is trying to pick a weak base for performing a titration. Which of the following could she choose? W) Potassium hydroxide X) Potassium chloride Y) Potassium acetate Z) Sodium chloride | Y) Potassium acetate | Solutions, Acids and Bases › Acids, Bases and pH | Acetate comes from a weak acid, so it can take back an H⁺, which makes it a weak base. Chloride cannot, and KOH is a strong base. |
+
+## 464. Acids with more than one hydrogen
+
+- **Focus:** An acid is named for how many H⁺ ions each molecule can give: monoprotic for one, diprotic for two and triprotic for three. They come off one at a time, and each is harder to remove than the last.
+- **Lesson:** [14.5 Polyprotic Acids](https://openstax.org/books/chemistry-2e/pages/14-5-polyprotic-acids), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R09-TU11 | Toss-up | What is the term for an acid that possesses three acidic hydrogens, such as phosphoric acid? | Triprotic | Solutions, Acids and Bases › Acids, Bases and pH | Phosphoric acid, H₃PO₄, can give three H⁺ ions, so it is triprotic. |
+
+## 465. What dissolves in water
+
+- **Focus:** Water dissolves many ionic and polar substances, while oils do not mix with it. Most solids, such as sugar, dissolve better in hot water, but a few, such as calcium carbonate, dissolve less.
+- **Lesson:** [11.3 Solubility](https://openstax.org/books/chemistry-2e/pages/11-3-solubility), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Solutions of Solids in Liquids.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R11-TU20 | Toss-up | Which of the following compounds will be most soluble in water at 50 degrees Celsius? W) Sucrose X) Calcium carbonate Y) Vegetable oil Z) Benzene | W) Sucrose | Solutions, Acids and Bases › Solutions and Solubility | Sucrose, or sugar, is polar and dissolves well. Oil and benzene are nonpolar, and calcium carbonate hardly dissolves. |
+| S14-R10-B16 | Bonus | Identify all of the following three statements that are true of water solubility: 1) Increasing the temperature increases solubility of sugar; 2) Increasing the temperature increases the rate of dissolving of sugar; 3) Increasing the temperature increases the solubility of calcium carbonate. | 1, 2 | Solutions, Acids and Bases › Solutions and Solubility | Heat helps sugar dissolve faster and in larger amounts, but calcium carbonate dissolves less in hot water. |
+| S15-R04-B08 | Bonus | Identify all of the following three ionic compounds that are readily soluble in water: 1) Lithium phosphate; 2) Silver nitrate; 3) Calcium hydroxide. | 2 | Solutions, Acids and Bases › Solutions and Solubility | All nitrates dissolve in water. Most phosphates do not, and calcium hydroxide dissolves only a little. |
+
+## 466. Salt and freezing
+
+- **Focus:** Dissolving something in water lowers its freezing point, so salt makes ice melt below 0 °C. Melting takes in heat, which makes the salty ice water colder than plain ice.
+- **Lesson:** [11.4 Colligative Properties](https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Freezing Point Depression.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R08-TU20 | Toss-up | When making homemade ice cream, salt is added to crushed ice surrounding the cream mixture. Which of the following does NOT occur when the salt is added to the ice? W) The freezing temperature of the cream mixture is lowered X) The freezing temperature of the ice is lowered Y) The temperature of the system is lowered Z) Some of the ice is melted | W) The freezing temperature of the cream mixture is lowered | Solutions, Acids and Bases › Solutions and Solubility | The salt goes only into the ice, not into the cream, so the cream's own freezing point stays the same. |
+
+## 467. Order in the periodic table
+
+- **Focus:** Elements are in order of atomic number, left to right and then down, and mass nearly always goes up the same way. The two rows drawn below the table belong inside it, 57 to 71 in row 6 and 89 to 103 in row 7.
+- **Lesson:** [2.5 The Periodic Table](https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table), OpenStax Chemistry 2e. Level: first-year college; only the named part is needed. Type: textbook section.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R08-TU18 | Toss-up | Which of the following elements has the highest atomic number? W) Hydrogen X) Lawrencium [lah-REN-see-um] Y) Gold Z) Californium [cal-ih-FOR-nee-um] | X) Lawrencium | The Periodic Table › Groups, Families and Element Identity | Lawrencium is 103, californium 98, gold 79 and hydrogen 1. |
+| S11-R11-TU14 | Toss-up | Which of the following elements has the lowest atomic number? W) Tantalum [TANT-tah-lum] X) Fermium [FUR-mee-um] Y) Thallium [THAL-yum] Z) Dysprosium [dis-PRO-zee-um] | Z) Dysprosium | The Periodic Table › Groups, Families and Element Identity | Dysprosium is 66, tantalum 73, thallium 81 and fermium 100. Dysprosium is in the row drawn below the table, but it belongs before tantalum. |
+| S15-R02-B05 | Bonus | Rank the following three elements in terms of increasing atomic mass: 1) Cesium; 2) Copper; 3) Lithium. | 3, 2, 1 | The Periodic Table › Periodic Trends | Lithium is about 7, copper about 64 and cesium about 133. |
+| S11-R15-B07 | Bonus | The super-heavy synthetic element 116 was jointly discovered by scientists in Russia and a US Department of Energy National Laboratory. What is the IUPAC name for this element? | Livermorium | The Periodic Table › Groups, Families and Element Identity | Element 116 is livermorium, named for the Lawrence Livermore National Laboratory in California. |
+
+## 468. Alkali and alkaline earth metals
+
+- **Focus:** Group 1 is the alkali metals, such as sodium and potassium, and group 2 is the alkaline earth metals, such as beryllium and magnesium. A hydride is hydrogen joined to a metal.
+- **Lesson:** [18.1 Periodicity](https://openstax.org/books/chemistry-2e/pages/18-1-periodicity), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Group 1: The Alkali Metals and Group 2: The Alkaline Earth Metals.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R16-TU01 | Toss-up | What alkaline earth metal, commonly used in X-ray-transparent windows, is lighter than aluminum but stiffer than steel? | Beryllium | The Periodic Table › Groups, Families and Element Identity | Beryllium is in group 2 and has only 4 electrons in each atom, so X-rays pass through it easily. |
+| S13-R14-B05 | Bonus | Ames National Lab scientists have developed a method for cheaply synthesizing materials, such as sodium hydride and potassium hydride. These can be classified as which of the following? W) Strong acids X) Strong ligands Y) Alkali metal hydrides Z) Rare earth hydrides | Y) Alkali metal hydrides | The Periodic Table › Groups, Families and Element Identity | Sodium and potassium are alkali metals, and hydride means joined with hydrogen. |
+
+## 469. Sizes of ions
+
+- **Focus:** An atom that gains electrons gets bigger, because the electrons push each other apart. An atom that loses electrons gets smaller, and group 1 metals such as potassium lose their one outer electron easily.
+- **Lesson:** [6.5 Periodic Variations in Element Properties](https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Variation in Ionic Radii and Variation in Ionization Energies.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R02-TU18 | Toss-up | Which of the following explains the size of a chloride ion compared to that of a chlorine atom? W) Chloride is smaller because it has fewer electrons X) Chloride is smaller because it has more electrons Y) Chloride is larger because it has fewer electrons Z) Chloride is larger because it has more electrons | Z) Chloride is larger because it has more electrons | The Periodic Table › Periodic Trends | A chloride ion has one more electron than a chlorine atom, so its electrons spread out and it is larger. |
+| S13-R07-B15 | Bonus | Which of the following species could most easily lose an electron? W) Ar X) Mg²⁺ Y) O²⁻ [Oh two-minus] Z) K | Z) K | The Periodic Table › Periodic Trends | Potassium loses its one outer electron easily. Argon and Mg²⁺ have full outer levels that hold on tightly. The official answer is K. |
+
+## 470. Chemical equilibrium
+
+- **Focus:** At equilibrium the forward and reverse reactions go at the same rate, so the amounts stay the same. The equilibrium constant is the products multiplied together, divided by the reactants, each raised to its number in the equation.
+- **Lesson:** [13.2 Equilibrium Constants](https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R08-TU14 | Toss-up | What is the term for the state at which the rate of the forward reaction is equal to the rate of the reverse reaction? | Equilibrium (accept: dynamic equilibrium) | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | Equal rates in both directions mean dynamic equilibrium. Both reactions are still going on. |
+| S13-R15-B21 | Bonus | Consider the reaction of A and B to yield 2C. In a reaction chamber, pure C is released and allowed to come to equilibrium. If the equilibrium constant is 625 and at equilibrium, there are 0.25 moles of C, then how many moles of A are there? | 0.01 | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | A and B are equal, so 0.25² ÷ A² = 625. Taking square roots gives 0.25 ÷ A = 25, so A is 0.01. |
+| S11-R14-B21 | Bonus | Phosphorus pentachloride [penta-KLOOR-ide] gas is in a container in which it is in equilibrium with liquid phosphorous trichloride [try-KLOOR-ide] and chlorine gas. Which of the following statements would be true if the pressure inside the container were doubled by adding argon gas, holding the temperature constant? W) The amount of chlorine gas would increase X) The amount of chlorine gas would decrease Y) The amount of chlorine gas would remain the same Z) Solid phosphorus argonite [AR-gah-nite] would form | Y) The amount of chlorine gas would remain the same | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | Argon does not react. At constant volume the concentrations of the other gases stay the same, so nothing shifts. |
+
+## 471. Slowing reactions down
+
+- **Focus:** An inhibitor makes a reaction slower, and a catalyst makes it faster. Food preservatives and many medicines are inhibitors.
+- **Lesson:** [6.5 Enzymes](https://openstax.org/books/biology-2e/pages/6-5-enzymes), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The part headed Molecular Regulation of Enzymes.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R15-TU09 | Toss-up | What is the term for a substance that slows down a chemical reaction? | Inhibitor | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | To inhibit means to hold back, so the substance is an inhibitor. |
+| S14-R15-TU23 | Toss-up | What is the term for a substance that, upon addition to a reaction, causes the rate to decrease? | Inhibitor | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | A substance that lowers the rate is an inhibitor, the opposite of a catalyst. |
+
+## 472. Entropy
+
+- **Focus:** Entropy counts how many ways the particles and their energy can be arranged. It is low for solids, higher for liquids and much higher for gases, and bigger molecules usually have more.
+- **Lesson:** [16.2 Entropy](https://openstax.org/books/chemistry-2e/pages/16-2-entropy), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Entropy and Microstates and Predicting the Sign of ΔS.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R09-TU15 | Toss-up | What state function has a low value for crystalline solids and a high value for gases, and quantifies the number of different ways a system can be arranged at a given energy? | Entropy | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | The number of ways a system can be arranged is its entropy. |
+| S16-R06-B05 | Bonus | Rank the following three substances in order of increasing absolute entropy at STP: 1) Ethane; 2) Water; 3) Graphite. | 3, 2, 1 | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | Graphite is a solid, water a liquid and ethane a gas, so the order is 3, 2, 1. |
+
+## 473. Gibbs free energy
+
+- **Focus:** The change in Gibbs free energy is the enthalpy change minus kelvin temperature times the entropy change, ΔG = ΔH − TΔS. A reaction can happen by itself when ΔG is negative.
+- **Lesson:** [16.4 Free Energy](https://openstax.org/books/chemistry-2e/pages/16-4-free-energy), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed What’s “Free” about ΔG?
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R14-B09 | Bonus | What is the state function that quantifies the spontaneity of a chemical reaction and equals enthalpy minus the product of temperature and entropy? | Gibbs free energy | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | Enthalpy minus temperature times entropy is the Gibbs free energy, G. |
+| S16-R05-B04 | Bonus | Consider a chemical reaction with a standard enthalpy change of 10 kilojoules per mole and a standard entropy change of 10 joules per mole kelvin. When is this reaction spontaneous? W) At all temperatures X) Above 1000 kelvins Y) Below 1000 kelvins Z) Never | X) Above 1000 kelvins | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | Change 10 kilojoules to 10,000 joules. ΔG is zero at 10,000 ÷ 10 = 1,000 kelvins and negative above that. |
+
+## 474. Work done on a gas
+
+- **Focus:** When a constant outside pressure squeezes a gas, the work done is the pressure times the change in volume. Squeezing adds energy to the gas.
+- **Lesson:** [5.3 Enthalpy](https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy), OpenStax Chemistry 2e. Level: first-year college; only the named part is needed. Type: textbook section.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R02-B18 | Bonus | When filling up a bicycle tire, Zoe presses down on her pump, compressing it from 4 liters to 3.5 liters by applying a constant external pressure of 1.2 atmospheres. In liter-atmospheres, what is the magnitude of the work Zoe did on the gas inside the pump? | 0.6 (accept: 3/5) | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | The volume changes by 4 − 3.5 = 0.5 liters, and 1.2 × 0.5 = 0.6 liter-atmospheres. |
+
+## 475. Melting, boiling and room temperature
+
+- **Focus:** A pure substance melts and freezes at the same temperature, and its temperature stays the same while it melts or boils. Evaporation and boiling both turn liquid into gas, and evaporation can happen at any temperature.
+- **Lesson:** [10.3 Phase Transitions](https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Boiling Points and Melting and Freezing.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R11-TU18 | Toss-up | Which of the following is true about liquids in general? W) Their volume shrinks when becoming a solid X) They form droplets due to viscosity [vis-CAW-sih-tee] Y) They are more densely packed than solids Z) They always efficiently conduct electricity | W) Their volume shrinks when becoming a solid | Matter and Its Properties › States of Matter and Phase Changes | Most liquids shrink when they freeze because their particles pack closer. Water is a famous exception, because ice takes up more space. |
+| S12-R03-B13 | Bonus | Identify all of the following three statements that are true of the phases of matter: 1) In solids, atoms vibrate in place; 2) Boiling and evaporation are both types of vaporization; 3) A two-liter glass of ice water has the same thermal energy as a one-liter glass of ice water. | 1 and 2 | Matter and Its Properties › States of Matter and Phase Changes | More ice water holds more thermal energy, even at the same temperature, so statement 3 is false. |
+| S12-R05-B19 | Bonus | Identify all of the following three statements that are true for heating or cooling a substance in a closed system: 1) The freezing point of a liquid is the same temperature as the melting point of the corresponding solid; 2) At the boiling point, a heated liquid will continue to rise in temperature until completely converted into a gas; 3) Condensation only occurs at the boiling point temperature. | 1 | Matter and Its Properties › States of Matter and Phase Changes | Temperature stays the same during boiling, and water can condense below its boiling point, as dew does. Only statement 1 is true. |
+| S14-R06-B20 | Bonus | Identify all of the following three substances that are liquid at room temperature: 1) Mercury; 2) Methane; 3) Ammonia. | 1 | Matter and Its Properties › States of Matter and Phase Changes | Mercury is the only metal that is liquid at room temperature. Methane and ammonia are gases. |
+| S11-R10-B12 | Bonus | What two elements are liquids at standard room temperature and pressure? | Mercury and bromine | The Periodic Table › Groups, Families and Element Identity | Mercury and bromine are the only two elements that are liquid at standard room temperature and pressure. |
+
 ## How the app uses this
 
 - The card appears only for a question that is over and was the player's own miss: an incorrect answer, or a no buzz with no human teammate. The server decides this (`missed` and `studyAfter` in `artifacts/api-server/src/game/attempts.ts`).
-- It shows on the answer screen of a session, in the review at its end, and in My Progress. A question that is not in this file has no card. The card starts closed, with only the concept name showing.
+- It shows on the answer screen of a session, in the review at its end, and in My Progress. A question that is not in this file has no card, and the place says "0 lessons for this question". The card starts closed, showing the concept name and what is inside: the lesson, a comparison table, a note for this question.
 - "Try 1 new question on this concept" asks one unseen question on the same concept, from the sets chosen for the session with the miss. When those have none left, it takes one from another set and says which. The review and My Progress show it only while there is one. "Practice similar questions" still goes by subtopic and topic.
 
 ## Questions left out on purpose
 
 | Question | Nearest concept | Text | Answer | Why it is out |
 |---|---|---|---|---|
-| S14-R02-B13 | Newton's second law: force, mass and acceleration | A 6-kilogram quadcopter has four rotors, each of which exerts 20 newtons of upward thrust. Given that the quadcopter starts at rest, how long, to the nearest second, will it take to reach a height of 30 meters by flying directly upwards? | 4 | Needs net force against gravity and then distance from acceleration; too many ideas for this card. |
-| S12-R13-B19 | Work is force times distance in the direction of the force | On a graph of force versus displacement, what quantity is best represented by the area underneath the curve? | Work | Tests reading work from a graph, which this lesson does not show. |
-| S11-R01-TU12 | Conduction, convection and radiation | Which of the following materials is the best thermal conductor? W) Glass X) A sheet of plastic Y) A block of aluminum Z) An air mattress | Y) A block of aluminum | Tests which material conducts heat best, not the type of heat transfer. |
-| S11-R02-B13 | Wave speed equals frequency times wavelength | Which of the following is most closely related to the frequency of a wave? W) Amplitude X) Wavelength Y) Crest Z) Trough | X) Wavelength | Only asks what frequency is related to; no calculation or equation is tested. |
-| S16-R08-TU06 | Ohm's law: voltage, current and resistance | Which of the following best describes the difference between resistance and resistivity? W) They are synonymous X) Resistivity is intrinsic, while resistance is extrinsic Y) Resistivity is used for fluids, and resistance is used for solids Z) Superconductors have zero resistance but nonzero resistivity | X) Resistivity is intrinsic, while resistance is extrinsic | Tests resistance against resistivity. |
-| S14-R10-B12 | Nuclear fission splits atoms and nuclear fusion joins them | Researchers at Oak Ridge National Lab are developing methods to prevent damage to tokamaks [TOH-kah-maks] during operation. For what application are tokamaks designed? W) Containment of antimatter X) Generation of high-pressure environments Y) Creation of high-intensity ion beams Z) Sustained nuclear fusion | Z) Sustained nuclear fusion | Tests what a tokamak is; the lesson does not mention it. |
-| S11-R15-B02 | Hydrogen fuel cells make electricity and water | Which of the following CANNOT be readily used as a source of energy in a fuel cell? W) Methane X) Oxygen Y) Methanol Z) Hydrogen | X) Oxygen | Covers several fuels, not only hydrogen. |
 | S16-R02-TU05 | Nuclear fission splits atoms and nuclear fusion joins them | Which of the following nuclear reactions is the dominant source of energy in the Sun? W) Fission X) Fusion Y) Alpha decay Z) Beta decay | X) Fusion | Good match, but its subject is Earth and Space Science, outside this first draft. |
 | S12-R01-TU08 | Nuclear fission splits atoms and nuclear fusion joins them | What process occurs within the core of the Sun to produce heavy elements and energy from light elements? | Fusion | Good match, but its subject is Earth and Space Science, outside this first draft. |
-| S14-R05-B04 | Objects in orbit still feel gravity and are always falling | Identify all of the following three statements that are true regarding astronauts in low Earth orbit: 1) Their mass is nearly zero; 2) Their weight is nearly zero; 3) They experience no gravitational force from the Earth. | 2 | The official answer says that the weight of astronauts in low orbit is nearly zero. The lesson, and S13-R09-B05, say that gravity still pulls on them. A card would confuse the student. |
 | S11-R09-B16 | The seven SI base units | What is the SI unit for luminosity [loo-min-AW-sih-tee]? | Candela | It asks for the unit of luminosity but the answer, candela, is the unit of luminous intensity. Please check the question. |
 | S11-R09-B14 | Order of the electromagnetic spectrum | A green light looks blue when seen in the reflection from the surface of a piece of non-absorbing glass. What color does the light appear when looking through the glass? | Yellow | The answer treats green light as blue plus yellow, which is not how colors of light add. Please check the question. |
-| S12-R06-B23 | Objects in orbit still feel gravity and are always falling | Identify all of the following three statements that are true of forces: 1) An object in orbit around the Earth is no longer experiencing Earth's gravity; 2) If an object is at rest, there are no forces acting upon it; 3) Forces can only be applied via contact. | None | Three different ideas about forces, and only one is about orbits. |
-| S14-R07-B06 | Centripetal force points to the center of the circle | When a roller coaster executes a loop-de-loop, riders do not feel like they are falling out of the seat. From a rider’s reference frame, which of the following best explains this? W) The outward-directed centrifugal force counteracts gravity X) The outward-directed centripetal force counteracts gravity Y) The inward-directed centrifugal force counteracts gravity Z) The inward-directed centripetal force counteracts gravity | W) The outward-directed centrifugal force counteracts gravity | The answer is the centrifugal force felt by the rider, which the lesson does not teach. |
-| S12-R12-B03 | Centripetal force points to the center of the circle | An object remains in uniform circular motion while having its velocity doubled and its radius of revolution tripled. By what factor is its centripetal acceleration multiplied? | 4/3 | Needs acceleration = speed squared divided by radius, which is on another page. |
-| S11-R04-B09 | Hooke's law: spring force equals spring constant times stretch | Identify all of the following three quantities that, when changed, would affect the period of a pendulum: 1) Mass of the bob; 2) Density of the bob; 3) Length of the string. | 3 (accept: Length of the string) | About pendulums, not springs. |
-| S14-R15-B23 | Hooke's law: spring force equals spring constant times stretch | It takes 6 joules of energy to stretch a Hookean [HOOK-ee-en] spring from its equilibrium position to a displacement of 40 centimeters. How many additional joules of energy will it require to stretch it from 40 centimeters to 80 centimeters away from equilibrium? | 18 | Needs the energy of a spring, not its force. |
-| S16-R01-TU06 | Terminal velocity: air resistance balances weight | Which of the following best describes why objects dropped in a vacuum on Earth will all fall with the same acceleration? W) The balance of air resistance with gravity imposes a terminal velocity X) Gravitational force does not depend on mass Y) Buoyancy balances the force of gravity Z) Gravitational force is proportional to mass while acceleration is inversely proportional to mass | Z) Gravitational force is proportional to mass while acceleration is inversely proportional to mass | About falling without air. |
-| S11-R15-B14 | Total momentum is the same before and after a collision | A 10-pound mass and a 100-pound mass are coupled by a compressed massless spring and rest motionless on a frictionless surface. After the spring is released you measure the speed of the 100-pound weight to be 1 foot per second. What would you measure as the speed, in feet per second, of the center of mass of the 10-pound and 100-pound system? | 0 | About the center of mass staying still. Only 2 questions share that idea. |
-| S16-R08-TU12 | Total momentum is the same before and after a collision | A 80-kilogram man is standing on the left end of a 200-kilogram rowboat, which is floating in calm water. He then walks 1 meter to the other side of the rowboat. To the nearest centimeter, by what distance does the center of mass of the man and rowboat move while the man walks? | 0 | About the center of mass staying still. Only 2 questions share that idea. |
 | S15-R04-TU08 | Gravitational potential energy: mass × 9.8 × height | David has two ramps with the same height but at different angles to the horizontal. He places identical marbles at the tops of the ramps and allows them to roll down. Which of the following quantities will be the same for the two marbles? W) Time taken to roll down the ramp X) Velocity at the bottom of the ramp Y) Acceleration along the ramp Z) Position along the ramp after one second | X) Velocity at the bottom of the ramp | Needs energy to change from potential to kinetic. |
-| S11-R12-TU14 | Gravitational potential energy: mass × 9.8 × height | In mechanics, what name is given to the useful quantity that is equal to the sum of the kinetic energy and the potential energy of an object? | Total energy (accept: Mechanical energy, Total mechanical energy) | About total mechanical energy. |
-| S12-R08-B23 | Mechanical advantage of simple machines | Identify all of the following three statements that are true of work and machines: 1) Power is a measure of the rate at which work is done; 2) A wedge is a combination of inclined planes; 3) Mechanical advantage is always greater than or equal to one. | 1 and 2 | Three different ideas in one question. |
-| S12-R02-TU13 | Mechanical advantage of simple machines | For a machine, what is the term for the percentage of the input energy that can be used for output work? | Efficiency | About efficiency. |
-| S13-R16-B20 | Torque changes angular momentum | To the nearest whole radian per second, what is the angular speed of an object that makes a complete uniform circular revolution every second? | 6 | About angular speed. The questions on spinning motion each need another formula. |
-| S14-R09-B04 | Torque changes angular momentum | A torque [tork] applied by the brakes on a bicycle wheel that was initially spinning at 6 radians per second causes it to spin to a halt in a half of a second. To the nearest revolution per second squared, what was the magnitude of the angular acceleration of the wheel in this time? | 2 | About angular acceleration. |
-| S16-R05-B14 | Torque changes angular momentum | Vince is standing halfway between the center and the outer edge of a merry-go-round, while Jan is standing at the outer edge. By what factor must Vince’s tangential speed be multiplied to get Jan’s tangential speed? | 2 | About angular and tangential speed. |
-| S12-R10-B19 | Sound is faster in warm air, and faster in solids than in liquids and gases | Identify all of the following three statements that are true of waves: 1) Light cannot travel through a vacuum; 2) Sound cannot travel through a vacuum; 3) Sound waves travel faster than light waves. | 2 | About traveling through a vacuum. |
-| S14-R13-B06 | Harmonics of a string are whole-number multiples of the lowest frequency | A 17-meter organ pipe is open at only one end. In hertz, what is the frequency of the fundamental mode? | 5 | About a pipe closed at one end. Only 2 questions share that idea. |
-| S16-R09-B17 | Harmonics of a string are whole-number multiples of the lowest frequency | A three-meter pipe is closed at one end and open at the other. In meters, what is the wavelength of the lowest-frequency standing wave that could form in this pipe? | 12 | About a pipe closed at one end. Only 2 questions share that idea. |
-| S16-R09-B11 | Harmonics of a string are whole-number multiples of the lowest frequency | Elizabeth is trying to tune her violin. If she doubles the tension of a string, then, to two significant figures, by what factor will the pitch of the fundamental frequency of that string be multiplied? | 1.4 | About the tension of the string. |
-| S14-R07-TU23 | Amplitude tells how much energy a wave carries | The pitch of a sound wave most directly corresponds to what physical property of the sound wave? | Frequency (accept: wavelength) | About pitch, which is frequency. |
-| S11-R13-TU11 | Interference: overlapping waves add together | The third minimum in a double slit interference pattern occurs when the waves have a path difference of how many wavelengths? | 2.5 (accept: 5/2) | Needs the path difference in wavelengths. Only 2 questions share that idea. |
-| S14-R11-TU10 | Interference: overlapping waves add together | Two beams of light with wavelengths of 500 nanometers are projected onto the same point. For these beams to destructively interfere, what is the minimal path length difference, in nanometers, between the beams? | 250 | Needs the path difference in wavelengths. Only 2 questions share that idea. |
-| S14-R17-TU03 | Refraction: waves bend when their speed changes | What term describes the tendency of waves to bend around obstacles? | Diffraction (do not accept: refraction) | About diffraction. |
-| S13-R12-B19 | Refraction: waves bend when their speed changes | Based on Fermat’s principle, refraction is a consequence of light taking a path that minimizes what quantity? | Time (accept: optical length; do not accept: length) | About Fermat's principle. |
-| S11-R09-TU10 | Refraction: waves bend when their speed changes | What will occur if a wave strikes a medium boundary at an angle greater than the critical angle? W) Refraction X) Diffraction Y) Dispersion Z) Reflection | Z) Reflection | About total internal reflection. |
-| S14-R04-TU02 | Order of the electromagnetic spectrum | Researchers at Lawrence Livermore National Lab are working to develop new reflective optics for use with X-ray imaging. Which of the following wavelengths would be considered X-ray? W) 4 micrometers X) 400 nanometers Y) 40 nanometers Z) 4 nanometers | Z) 4 nanometers | Needs the size of an X-ray wave in nanometers, which the lesson does not give. |
-| S13-R07-TU13 | Order of the electromagnetic spectrum | Thermal imaging is being used by scientists at the Pacific Northwest National Laboratory to track bats and birds near windfarms. Thermal imaging captures light from what part of the electromagnetic spectrum? | Infrared | About what thermal cameras see, not the order of the spectrum. |
-| S15-R08-TU04 | Order of the electromagnetic spectrum | Scientists supported by the Department of Energy are studying vibrational energy levels in molecules. What region of the electromagnetic spectrum are they using to probe these energy levels? W) Visible X) Ultraviolet Y) Radio Z) Infrared | Z) Infrared | About molecule vibrations. |
-| S14-R10-TU01 | Order of the electromagnetic spectrum | In the RGB additive color system, what color is complementary to green? | Magenta | About mixing colors of light. Only 2 usable questions share that idea. |
-| S14-R14-TU12 | Order of the electromagnetic spectrum | What color of light is produced when red and green light overlap? | Yellow | About mixing colors of light. Only 2 usable questions share that idea. |
-| S11-R04-TU17 | Moving charges make magnetic fields | Which of the following is NOT true about magnets? W) As two magnets move apart, the repelling force increases X) Opposite poles attract each other Y) If you break a magnet you have two new magnets Z) Compasses are affected by magnetic fields | W) As two magnets move apart, the repelling force increases | About the poles of a magnet. Only 2 questions share that idea. |
-| S13-R07-TU20 | Moving charges make magnetic fields | If you break a bar magnet with a north pole and a south pole in half between the poles, which of the following will result? W) One north magnet and one south magnet X) Two demagnetized objects Y) Randomly magnetized objects Z) Two smaller magnets, each with a north and south pole | Z) Two smaller magnets, each with a north and south pole | About the poles of a magnet. Only 2 questions share that idea. |
-| S11-R11-B20 | Coulomb's law: electric force, charge and distance | A single, charged particle is placed at the origin. The resulting potential at point (0, 2) is V. What is the potential at point (0, 4)? | V/2 | About electric potential, which falls with distance, not distance squared. |
-| S14-R16-B16 | Coulomb's law: electric force, charge and distance | Maggie has two charges of unknown sign and magnitude. She brings them together and finds that they repel each other. Identify all of the following three statements that are reasonable conclusions based on this observation: 1) The charges are both negative; 2) The magnitude of the charges is the same; 3) The charges have opposite signs. | None of them | About which charges repel. |
-| S13-R07-B20 | Coulomb's law: electric force, charge and distance | Identify all of the following three statements that are true of BOTH gravitational forces and electromagnetic forces: 1) They decrease with distance squared; 2) They can be shielded by oppositely-charged bodies; 3) They are always attractive forces. | 1 | Compares gravity with electric forces. |
-| S14-R12-B16 | Transformers change voltage with the number of turns | What type of current is produced by a generator that produces electricity by spinning a loop of wire in a magnetic field? | Alternating current (accept: AC) | About generators and alternating current. |
-| S12-R12-B19 | Transformers change voltage with the number of turns | Identify all of the following three statements that are true of electrical devices: 1) Transformers convert alternating current to direct current; 2) Household electrical outlets provide alternating current; 3) Batteries produce direct current. | 2 and 3 | Three different ideas about electrical devices. |
-| S14-R09-B08 | Pressure is force divided by area | Alison has two vertical pistons with areas of 10 meters squared and 300 meters squared, respectively, that are connected via a liquid-filled tube. If she wants to exert an upward force of 4,500 newtons on the larger piston, then, in newtons, how much force should she exert downward on the smaller piston? | 150 | About Pascal's principle with two pistons. |
-| S11-R13-TU18 | Pressure is force divided by area | If the diameter of a tube through which a fluid is traveling increases, what happens to the speed of that fluid? | It decreases | About moving fluids. Only 2 questions share that idea. |
-| S16-R09-TU05 | Pressure is force divided by area | Which of the following characteristics of water best explains why the flow from a faucet gets narrower as it falls? W) High density X) Incompressibility Y) Cohesion Z) Surface tension | X) Incompressibility | About moving fluids. Only 2 questions share that idea. |
-| S16-R04-B07 | Floating depends on density compared with water | Consider a plot showing the temperature of water on the x-axis and its density on the y-axis. At what temperature, in degrees Celsius, does the diagram have a local maximum? W) 0 X) 4 Y) 32 Z) 100 | X) 4 | About water being densest at 4 degrees Celsius. |
-| S13-R09-B11 | Change between Celsius and Fahrenheit | You take an object and reduce its absolute temperature in half. To the nearest degree Celsius, what temperature will the object approach if you repeatedly perform this procedure? | –273 | About absolute zero. |
-| S11-R04-TU19 | Beta-minus decay turns a neutron into a proton | Over some period of time, a radioactive isotope decays until only 1/8 of the original element is present. How many half-lives passed during this time period? | 3 | About half-life. A good concept, but only 2 questions share it in Physics. |
-| S11-R13-B16 | Beta-minus decay turns a neutron into a proton | If an isotope undergoes first-order radioactive decay with a half-life of 5 years, how long will it take, in years, until only 12.5% of the isotope remains? | 15 | About half-life. A good concept, but only 2 questions share it in Physics. |
-| S11-R09-B05 | Beta-minus decay turns a neutron into a proton | An atom of what element is produced when an atom of krypton-81 undergoes an electron capture? | Bromine | About electron capture. |
-| S16-R06-TU09 | Protons and neutrons are made of quarks | What is the term for the positively charged nucleon? | Proton | Only asks which nucleon is positive. |
-| S16-R03-TU02 | Mesons are a quark and an antiquark | Scientists at SLAC National Accelerator Laboratory are studying particles called tetraquarks. How many constituent quarks are in a tetraquark? | 4 | About tetraquarks. |
-| S16-R05-TU18 | Mesons are a quark and an antiquark | Scientists at Brookhaven National Lab are studying particles called neutral pions. Which of the following best explains why they are called neutral? W) They do not interact with other particles X) They have zero mass Y) They form from the decay of neutrons Z) They have no net electric charge | Z) They have no net electric charge | Only asks what neutral means. |
-| S15-R08-B09 | Neutrinos: tiny, neutral and hard to stop | As a part of the DUNE collaboration, Fermilab scientists are searching for neutrinos that only interact with other matter via gravity. What is the term for these neutrinos? | Sterile neutrinos (accept: inert neutrinos) | About sterile neutrinos, which the lesson does not explain. |
 | S14-R12-TU10 | Photoelectric effect: light knocks electrons out of metal | Ejecting electrons from the ground state of a metal atom typically requires light from which of the following regions of the electromagnetic spectrum? W) Radio X) X-ray Y) Infrared Z) Visible | X) X-ray | About knocking out inner electrons with X-rays. |
-| S15-R05-TU15 | Planck and the light from hot objects | For an incandescent lightbulb, if the temperature of the coil were doubled, by what value would the peak frequency of emission be multiplied? | 2 | Needs a different law: the peak frequency grows with temperature. |
-| S12-R09-TU17 | Electron spin is plus or minus one half | Researchers at Argonne National Lab are developing spintronic materials that rely on manipulating the spin of what subatomic particles? | Electrons | About spintronics. Only 2 questions share that idea. |
-| S16-R04-B11 | Electron spin is plus or minus one half | Scientists at Brookhaven National Laboratory are studying spintronic devices. Which of the following is a difference between electronics, which relies on electric charge, and spintronics, which relies on the quantum-mechanical spin of electrons? W) Spintronics can only be used in quantum computers X) Electronics produces less heat than spintronics Y) Electrons do not need to move for spintronics Z) Spintronic devices must be superconducting | Y) Electrons do not need to move for spintronics | About spintronics. Only 2 questions share that idea. |
-| S14-R11-TU18 | Torque changes angular momentum | Angular momentum can be expressed in which of the following combinations of SI units? W) Kilogram meters per second X) Kilogram meters squared per second Y) Kilogram seconds Z) Kilograms per meter second | X) Kilogram meters squared per second | Only asks for the unit of angular momentum. |
-| S14-R06-TU16 | Capacitors store charge and energy between two plates | In a circuit diagram, two parallel lines of equal length with a gap in between represents which of the following circuit components? W) Battery X) Inductor Y) Capacitor Z) Resistor | Y) Capacitor | Only asks for the symbol in a circuit diagram. |
-| S13-R14-TU13 | The strong force holds quarks and nuclei together | Fermi National Lab scientists demonstrated the accuracy of a theory called quantum chromodynamics, which is primarily relevant to the interactions of what fundamental force? | Strong (accept: strong nuclear) | Asks which force the theory called quantum chromodynamics is about, not what the force does. |
-| S12-R08-B11 | The strong force holds quarks and nuclei together | At the Fermilab Tevatron [TEHV-ah-trawn], one of the most common types of collisions resulting in the creation of top quarks resulted in the creation of a top-quark-anti-top-quark pair. What fundamental force mediates the creation of this quark-anti-quark pair? | Strong (accept: strong nuclear) | About making a pair of top quarks, which the lesson does not teach. |
-| S13-R15-B07 | Neutrinos: tiny, neutral and hard to stop | The ICARUS [IH-kah-rus] detector is moving to Fermilab from its previous home in CERN. The detector is filled with 760 tonnes of liquid argon to detect what class of particles? | Neutrinos (accept: sterile neutrinos) | Asks what the ICARUS detector looks for, which is a fact about the detector. |
-| S14-R17-TU12 | X-rays show where atoms are in crystals and proteins | Scientists at Lawrence Berkeley National Lab have made inorganic crystals of germanium sulfide that are arranged in a helical stack of thin sheets. How did they determine the structure of these crystals? W) By shooting a beam of neutrons at the crystals X) By accelerating charged particles and beaming the emitted radiation toward the crystals Y) By using an electron microscope with ultra-relativistic electron beams Z) By using a tiny probe to visualize the surface of the crystals | X) By accelerating charged particles and beaming the emitted radiation toward the crystals | About how the X-rays are made, not what they show. |
-| S13-R17-B01 | Inside a nuclear reactor | Scientists at Oak Ridge National Lab have designed a fuel rod cladding alloy made of iron, chromium, and aluminum to replace current zirconium alloys. Which of the following is the best description of the functionality of the fuel rod cladding? W) Maximal absorption of neutrons X) Minimal absorption of neutrons Y) Low thermal conductivity Z) Low melting temperature | X) Minimal absorption of neutrons | Tests why the metal tube around the fuel should absorb few neutrons, which the lesson does not cover. |
-| S12-R01-TU12 | Potential energy: stored energy | Which of the following energy transformations occurs in your muscles when you jump into the air? W) Thermal to kinetic X) Chemical to kinetic Y) Kinetic to chemical Z) Thermal to potential | X) Chemical to kinetic | Tests chemical energy in muscles, not stored energy of position. |
-| S11-R04-TU16 | Potential energy: stored energy | Which of the following is not a form of energy? W) Petroleum X) Nuclear Y) Chemical Z) Thermal | W) Petroleum | Asks which item in a list is not a form of energy. |
-| S12-R10-TU18 | What burning a fuel makes | At the Environmental Molecular Sciences Laboratory, part of the Pacific Northwest National Laboratory, scientists are examining the formation of soot using jet fuel. How is soot formed? W) Complete combustion of hydrocarbon fuels X) Partial combustion of hydrocarbon fuels Y) Wildfires Z) Release of methane by livestock | X) Partial combustion of hydrocarbon fuels | Tests incomplete burning, which makes soot; the lesson covers complete burning only. |
-| S12-R13-TU05 | What burning a fuel makes | Rice paddies are flooded fields. Due to microscopic organisms in this swampy environment, rice paddies contribute nearly 20% of all global emissions of what greenhouse gas? | Methane (accept: CH₄) | The methane comes from living things in flooded fields, not from burning. |
-| S11-R12-B07 | Carbon capture and sequestration | One benefit to storing carbon dioxide in a deep coal seam is the potential capture of what valuable resource, produced when the carbon dioxide displaces it? W) Methanol X) Propane Y) Octane Z) Methane | Z) Methane | Tests that carbon dioxide pushes methane out of coal; the lesson does not cover it. |
-| S12-R02-B04 | Carbon capture and sequestration | Researchers at Lawrence Berkeley National Lab are examining organic carbon in soil as a potential source of greenhouse gases. Which of the following best describes their finding? W) Soil carbon cannot be converted to carbon dioxide X) Organisms release more carbon dioxide in cold soil than in warm soil Y) Organisms release more carbon dioxide in warm soil than in cold soil Z) Soil is a relatively static carbon sink | Y) Organisms release more carbon dioxide in warm soil than in cold soil | Tests how warm soil changes carbon release. |
-| S15-R04-TU15 | Carbon capture and sequestration | Brookhaven National Lab researchers are working on a reactor that can reduce a notable greenhouse gas into compounds such as formic acid, ethanol, and acetic acid. Which greenhouse gas are they attempting to reduce? | Carbon dioxide (accept: CO₂) | Turns carbon dioxide into other chemicals and does not store it. |
-| S12-R06-TU10 | Natural gas is mostly methane | Steam reforming is a process used to produce hydrogen gas. What molecule is used as a fuel for steam reforming? | Methane | Tests how hydrogen is made; only two questions fit that idea. |
-| S12-R08-TU11 | Hydraulic fracturing and shale | Analysts at Los Alamos National Laboratory have shown how to minimize environmental impacts by refracturing shale gas wells. Which of the following is not an environmental benefit of refracturing? W) Fewer wells need to be drilled X) Natural gas is more efficiently removed from each well Y) Carbon dioxide is deposited in a form of carbon sequestration Z) Natural gas does not release harmful byproducts | Z) Natural gas does not release harmful byproducts | Asks for a false statement about refracturing, which the lesson does not cover. |
-| S11-R10-B08 | How coal forms and its types | Which product of coal gasification can be used for power production? W) Hydrogen sulfide X) Oxygen Y) Carbon dioxide Z) Hydrogen | Z) Hydrogen | Tests coal gasification, which the lesson does not cover. |
-| S11-R05-TU08 | Ethanol fuel | Which of the following crops is NOT used widely in the western hemisphere as a biofuel feedstock? W) Sugarcane X) Corn Y) Wheat Z) Soybeans | Y) Wheat | Covers all biofuel crops, including soybeans for biodiesel. |
-| S12-R10-B07 | Ethanol fuel | Bioethanol is often treated with molecular [moh-LEK-yoo-lur] sieves [sivs] or zeolites before it is mixed with gasoline to make E10. What substance is being removed from the ethanol during this treatment? | Water (accept: H₂O) | Tests drying the ethanol, which the lesson does not cover. |
-| S12-R10-B18 | Inside a nuclear reactor | When uranium is inside a nuclear fuel rod, it is a compound in the form of black pellets. What is its chemical formula? | UO₂ | Asks for a chemical formula, UO₂, which the lesson does not give. |
-| S11-R01-B14 | Concentrating solar power | Which of the following is not a potential environmental concern related to concentrating solar plants? W) Generation of high temperatures X) Wildlife strikes with turbines Y) Use of large land areas Z) Use of water for cooling | X) Wildlife strikes with turbines | Tests environmental effects, and the answer is about wind turbines. |
-| S12-R07-TU04 | Solar cells are made of silicon | Scientists at the National Renewable Energy Laboratory will test small, energy dense inverters for the Little Box Challenge. These devices convert direct current power produced by solar panels to what type of current that can be used in homes and business? | Alternating current (accept: AC) | Tests what an inverter does. |
-| S12-R09-TU12 | Lithium-ion batteries in cars and electronics | Scientists at Oak Ridge National Lab are developing the next generation of lithium ion batteries. Identify all of the following three statements that are TRUE of these batteries: 1) They are rechargeable; 2) They use intercalation reactions; 3) The lithium ions are the charge carriers. | All (accept: 1, 2, and 3) | One statement is about intercalation, which the lesson does not cover. |
-| S12-R04-B12 | What lithium-ion batteries are made of | Researchers at Lawrence Berkeley National Lab have been studying dendrite formation, a process that limits rechargeable battery life, in next-generation lithium manganese nickel oxide cathodes. These dendrites are primarily composed of what element? | Lithium | Tests dendrites, which the lesson does not cover. |
-| S12-R17-TU11 | What lithium-ion batteries are made of | DOE scientists are studying nanowires as a potential high-surface area conductor in lithium-ion batteries. The high surface area makes these materials most suitable for what part of the battery? W) Cathode X) Cladding Y) Salt bridge Z) Electrolyte | W) Cathode | Tests surface area, and the bank notes that nanowires are also used for the anode. |
 | S14-R02-TU16 | Machine learning and neural networks | Scientists at Lawrence Berkeley National Lab are using deep learning systems with transfer learning, where a network trained for one purpose is adapted for use in a similar purpose. Suppose we train a network to recognize the handwritten letter S. This network can be most easily transferred to recognize what handwritten number? | 5 | Tests transfer learning, which the lesson does not cover. |
-| S13-R09-TU11 | How the parts of the atom were found | Which of the following is closest to the distance, in meters, between the electron and proton in the neutral hydrogen atom? W) 10⁻¹⁶ X) 10⁻¹³ Y) 10⁻¹⁰ Z) 10⁻⁷ | Y) 10⁻¹⁰ | Asks for the size of a hydrogen atom. |
-| S12-R05-TU22 | How the parts of the atom were found | Democritus [dih-MOCK-ri-tuss] was an early Greek philosopher whose theories about matter gave what particle its name? | Atom | Asks where the word atom comes from, not how its parts were found. |
 | S13-R15-TU10 | Ions have gained or lost electrons | The effect of physiological ions binding to G protein-coupled receptors that transmit information is being studied by researchers at Los Alamos National Laboratory using nuclear magnetic resonance. Which of the following could NOT be an ion they are studying? W) Calcium X) Magnesium Y) Zinc Z) Sulfur | Z) Sulfur | The bank marks it with a caution, because sulfur does form an ion. |
-| S14-R12-TU22 | How electrons fill orbitals | Which of the following triples of quantum numbers n, l, m are NOT allowed? W) 2, 1, –1 X) 2, 0, 0 Y) 1, 0, –1 Z) 3, 2, 0 | Y) 1, 0, −1 | Tests quantum numbers, which the lesson does not cover. |
-| S12-R02-TU18 | The size of atoms | Which of the following explains the size of a chloride ion compared to that of a chlorine atom? W) Chloride is smaller because it has fewer electrons X) Chloride is smaller because it has more electrons Y) Chloride is larger because it has fewer electrons Z) Chloride is larger because it has more electrons | Z) Chloride is larger because it has more electrons | Tests the size of an ion, which the lesson does not cover; only this question fits that idea. |
-| S11-R16-B19 | Hydrogen bonds | The strongest known hydrogen bond occurs between the fluoride ion and what molecule? | HF (accept: hydrogen fluoride) | Asks for one record, the strongest hydrogen bond. |
-| S11-R13-TU16 | Ionic bonds | What is responsible for the luster, conductivity and ductility [duk-TIL-ih-tee] of metals? W) The metallic bond X) The density of the metal Y) The position on the periodic table Z) The number of protons in the metal | W) The metallic bond | Tests the metallic bond; only two questions fit that idea. |
-| S12-R09-B15 | Polar molecules | Identify all of the following three statements that are true: 1) Water molecules are dipoles; 2) All bonds involve the sharing of electrons between two atoms; 3) In conducting metals, certain electrons can move freely throughout the metal. | 1 and 3 | Three statements on three ideas: polar water, shared electrons and metals. |
-| S13-R15-B13 | Covalent bonds | Identify all of the following three statements that are true of the bonding ability of elements with no formal charge: 1) Hydrogen typically makes two bonds; 2) Oxygen typically makes two bonds; 3) Nitrogen typically makes four bonds. | 2 | Tests how many bonds an atom makes; only two questions fit that idea. |
-| S15-R01-B11 | Covalent bonds | In most organic compounds, how many covalent bonds does nitrogen make to other atoms? | Three | Tests how many bonds an atom makes; only two questions fit that idea. |
-| S16-R08-TU08 | Covalent bonds | What type of bond is formed in the reaction of a Lewis acid with a Lewis base? W) Ionic X) Hydrogen Y) Dative Z) Nonpolar covalent | Y) Dative | Tests the name of the bond between a Lewis acid and base. |
-| S14-R01-TU10 | Writing formulas for ionic compounds | DOE-funded researchers are studying the crystalline properties of a potential solar cell material, boron arsenide. What is the chemical formula of boron arsenide? | BAs | Boron arsenide is not made of ions, so the method only gives the answer by luck. |
 | S16-R06-TU17 | Writing formulas for ionic compounds | What is the empirical formula of ammonium sulfate? | (NH₄)SO₄ | The bank marks it with a caution: its official answer has a mistake. |
-| S13-R17-B23 | Empirical formulas | Identify all of the following three types of compounds whose molecular formula is always the same as its empirical formula: 1) Ionic; 2) Molecular covalent; 3) Metallic. | None of them | The lesson does not say which kinds of compounds always match. |
 | S11-R04-TU05 | Empirical formulas | For which of the following molecules would elemental analysis give you the molecular formula? W) C₃H₆O₉ X) SiO₂ Y) C₆H₁₄ Z) H₈O₈ | X) SiO₂ | The bank marks it with a caution. |
-| S11-R07-B20 | Balancing equations | For the redox reaction of tin(II) and iron(III) to produce tin(IV) and iron(II), the sum of the coefficients of the balanced reaction is: W) 0 X) 4 Y) 6 Z) 10 | Y) 6 | Needs the charges to balance too, which the lesson does not cover. |
-| S13-R15-B01 | Oxidation and reduction | Chemists at SLAC National Accelerator Laboratory have developed a copper catalyst that converts carbon dioxide to ethanol in an acidic environment. How many electrons are needed to reduce two molecules of carbon dioxide to ethanol in an acidic solution? | 12 | Needs a full half-reaction for ethanol; too many steps for this card. |
-| S15-R02-B10 | Which reactions are redox reactions | Identify all of the following three reactions that are synthesis reactions: 1) Hydrogen gas plus bromine gas yield hydrobromic acid; 2) Calcium bromide plus chlorine gas yields calcium chloride and bromine; 3) Solid tin plus oxygen gas yields tin oxide. | 1, 3 | Tests synthesis reactions; only two questions fit reaction types. |
-| S16-R02-TU16 | Which reactions are redox reactions | What type of reaction is Na₂S + 2HCl yields 2NaCl + H₂S an example of? W) Double replacement X) Single replacement Y) Decomposition Z) Combustion | W) Double replacement | Tests double replacement; only two questions fit reaction types. |
-| S11-R15-TU12 | Cathode, anode and electroplating | In electrochemistry, what electrode potential is defined as 0 volts? | Hydrogen electrode (accept: standard hydrogen electrode or hydrogen) | Tests the hydrogen electrode, which is zero by definition. |
-| S12-R15-TU09 | Catalysts | What is the term for a substance that slows down a chemical reaction? | Inhibitor | Tests inhibitors, which the lesson does not cover; only two questions fit that idea. |
-| S14-R15-TU23 | Catalysts | What is the term for a substance that, upon addition to a reaction, causes the rate to decrease? | Inhibitor | Tests inhibitors, which the lesson does not cover; only two questions fit that idea. |
-| S12-R12-TU12 | Activation energy | Researchers at Argonne National Lab Chemical Sciences and Engineering Division are studying the decomposition of H₂CO into H₂ and CO. If they are specifically examining the hydrogen-carbon bond stretching and breaking, what type of structure are they examining? W) Product X) Second order Y) Transition state Z) Intermediate | Y) Transition state | Asks for the name of the structure at the top of the hill, the transition state. |
-| S11-R15-B23 | Specific heat | A scientist dissolves 1 mole of a certain acid in 100 grams of water at 25 degrees Celsius and finds that the temperature increases by 7 degrees. In kilojoules [kill-oh-jools] per mole to two significant figures, what is the enthalpy [EN-thul-pee] of dissolution of the acid? | −2.9 | Also needs the heat for each mole and its sign; too many steps for this card. |
-| S12-R17-TU09 | Specific heat | What instrument is used to measure the heat capacity of a material? | Calorimeter | Asks for the name of an instrument. |
-| S12-R05-B19 | Heat in changes of state | Identify all of the following three statements that are true for heating or cooling a substance in a closed system: 1) The freezing point of a liquid is the same temperature as the melting point of the corresponding solid; 2) At the boiling point, a heated liquid will continue to rise in temperature until completely converted into a gas; 3) Condensation only occurs at the boiling point temperature. | 1 | Its three statements are about temperature during a change, not heat in or out. |
-| S14-R10-TU08 | Physical and chemical changes | Which of the following transformations is NOT a chemical change? W) Dissolving a salt in water X) Vaporizing a drop of ethanol Y) Mixing solutions of magnesium sulfate and barium nitrate Z) Heating calcium carbonate until it expels a gas | X) Vaporizing a drop of ethanol | It counts dissolving a salt as a chemical change, but S12-R04-TU13 on this card counts it as physical. |
-| S11-R11-TU18 | Solids, liquids and gases | Which of the following is true about liquids in general? W) Their volume shrinks when becoming a solid X) They form droplets due to viscosity [vis-CAW-sih-tee] Y) They are more densely packed than solids Z) They always efficiently conduct electricity | W) Their volume shrinks when becoming a solid | The answer has a famous exception, water, so the card could confuse. |
-| S12-R01-TU16 | Names of the changes of state | Dry ice is the solid form of what molecule? | Carbon dioxide (accept: CO₂) | Asks what dry ice is made of. |
-| S14-R07-TU11 | Colloids | Pacific Northwest National Lab scientists are studying aerosols. Aerosols are an example of what type of mixture in which the solute and solvent are of different phases? | Suspension (accept: heterogeneous) | Its official answer calls an aerosol a suspension, but the lesson calls it a colloid. |
-| S13-R17-B18 | Boyle's law: pressure and volume | Gay-Lussac's [LOO-saks] Law would be most useful for determining temperature changes of a gas in which of the following situations? W) Within a sealed soda can X) Within a cloud Y) Within a teapot Z) Within a balloon as it is filled | W) Within a sealed soda can | Tests the law for constant volume; too few questions for a card of its own. |
-| S14-R03-B07 | Boyle's law: pressure and volume | Identify all of the following three gas laws that make the assumption that the pressure of a system is kept constant: 1) Boyle's; 2) Charles's; 3) Gay-Lussac's [LOO-sax]. | 2 | Tests the names of three gas laws; too few questions for a card of its own. |
-| S13-R13-B15 | Avogadro's law and molar volume | Given the pressure, volume, and temperature of a gas sample, the ideal gas constant allows you to determine what about that gas sample? W) Chemical identity X) Number of molecules Y) Mass per molecule Z) Root-mean-square velocity | X) Number of molecules | Tests what the ideal gas constant is for, which the lesson does not cover. |
-| S12-R11-TU20 | Solutes and solvents | Which of the following compounds will be most soluble in water at 50 degrees Celsius? W) Sucrose X) Calcium carbonate Y) Vegetable oil Z) Benzene | W) Sucrose | Tests what dissolves in water; the three solubility questions need three different rules. |
-| S14-R10-B16 | Solutes and solvents | Identify all of the following three statements that are true of water solubility: 1) Increasing the temperature increases solubility of sugar; 2) Increasing the temperature increases the rate of dissolving of sugar; 3) Increasing the temperature increases the solubility of calcium carbonate. | 1, 2 | Tests solubility and temperature; the three solubility questions need three different rules. |
-| S15-R04-B08 | Solutes and solvents | Identify all of the following three ionic compounds that are readily soluble in water: 1) Lithium phosphate; 2) Silver nitrate; 3) Calcium hydroxide. | 2 | Tests solubility rules; the three solubility questions need three different rules. |
-| S16-R03-B18 | The pH scale | You dip a piece of pH paper into a one-molar solution of hydrochloric acid. What color does it turn? W) Yellow X) Indigo Y) Red Z) Green | Y) Red | Tests the colors of pH paper, which the lesson does not cover. |
-| S12-R04-TU10 | The pH scale | Kate sips some juice and notices that it is sour. What can she reasonably hypothesize about the juice? W) It likely contains an acid X) It likely contains a base Y) It would likely neutralize with acetic acid Z) It would likely neutralize with muriatic acid | W) It likely contains an acid | Tests that acids taste sour, which the lesson does not cover. |
-| S11-R05-B19 | Strong and weak acids | A chemist is trying to pick a weak base for performing a titration. Which of the following could she choose? W) Potassium hydroxide X) Potassium chloride Y) Potassium acetate Z) Sodium chloride | Y) Potassium acetate | Tests that a salt can be a weak base, which the lesson does not cover. |
-| S12-R13-TU15 | Acids give H⁺ and bases take it (Brønsted-Lowry) | According to the Lewis theory of acids and bases, a base is a species that can donate what? | Electrons (accept: electron pair) | Tests the Lewis definition, which is a different idea; only two questions fit it. |
 | S12-R15-B17 | Alkenes have a carbon-carbon double bond | Identify all of the following three terms that can always be used to describe a compound with a carbon-carbon double bond: 1) Saturated; 2) Alkene; 3) Polymer. | 2 | The bank marks it with a caution. |
-| S11-R14-TU21 | Amines contain nitrogen | Which of the following nitrogen-containing functional groups also contains oxygen? W) Amide [AM-ide] X) Amine [ah-MEEN] Y) Imine [IH-meen] Z) Nitrile [NYE-trial] | W) Amide | Tests amides, which the lesson does not cover. |
-| S16-R06-TU01 | Carboxylic acids have a -COOH group | Scientists at Oak Ridge National Lab are researching methods to program bacteria to convert citric acid into itaconic acid, which involves the loss of a carboxyl group. What gas is produced as a byproduct of this reaction? | Carbon dioxide (accept: CO₂) | Tests which gas comes off when the group is lost, which the lesson does not cover. |
-| S16-R06-B11 | Alcohols have an -OH group | Methoxyethane is an example of what class of organic molecule? W) Alkane X) Alkyne Y) Ketone Z) Ether | Z) Ether | Tests ethers; only this question fits. |
-| S16-R06-B07 | Polymers are long chains of small units | Scientists supported by the Department of Energy are studying biopolymers. Identify all of the following three molecules that are examples of biopolymers: 1) Silk; 2) DNA; 3) Polyethylene. | 1, 2 | Tests natural polymers, which the lesson does not cover. |
-| S16-R08-B02 | Polymers are long chains of small units | Biopolymers are, in general, what type of polymer? W) Polyamide X) Condensation Y) Polyether Z) Thermal | X) Condensation | Tests condensation polymers; the lesson only names them. |
-| S12-R14-B05 | Polymers are long chains of small units | In 2015, scientists at the National Renewable Energy Lab devised a process to derive adipic [ah-DIP-ik] acid from lignin. Adipic acid is used to make what material? W) Nylon X) Plastic Y) Fiberglass Z) Acrylic | W) Nylon | Tests what nylon is made from, which is a condensation polymer. |
-| S14-R02-TU18 | How the parts of the atom were found | After bombarding gold foil with alpha particles, Rutherford noticed that the gold atoms were heavier, but still behaved chemically like gold. What particle did his student, James Chadwick, suggest had been added to the gold? | Neutron | Its story does not match history: Chadwick found the neutron in radiation from beryllium, not in gold that had become heavier. |
-| S13-R07-B15 | Ionization energy | Which of the following species could most easily lose an electron? W) Ar X) Mg²⁺ Y) O²⁻ [Oh two-minus] Z) K | Z) K | It compares atoms with ions, and an oxide ion with a 2− charge also loses an electron easily, so the usual trend does not settle it. |
-| S14-R12-TU12 | Shapes of molecules (VSEPR) | Scientists at Oak Ridge National Lab are using carbon nanotubes to remove salt from water. What is the VSEPR [VESS-pur] hybridization of the carbon atoms in these nanotubes? | sp² | Needs the structure of a nanotube, which the hybrid orbital lesson does not give. |
-| S16-R09-B09 | Shapes of molecules (VSEPR) | Scientists at Brookhaven National Lab are developing new anodes for lithium-ion batteries. The traditional anodes are made of carbon in what VSEPR hybridization state? | sp² | Needs to know that the anodes are graphite and how graphite is built, which the hybrid orbital lesson does not give. |
-| S16-R07-B13 | Shapes of molecules (VSEPR) | Which of the following molecules contains carbon-carbon bonds with the most s-character? W) Ethane X) Ethene Y) Ethyne [ETH-eye-n] Z) Propane | Y) Ethyne | Needs the share of s in each kind of hybrid orbital, which the lesson does not compare. |
-| S12-R16-B23 | Catalysts | What catalyzed process is used to create ammonia from hydrogen and nitrogen gas? | Haber process (accept: Haber-Bosch) | Asks for the name of the Haber process; only this question needs it. |
-| S11-R08-TU15 | What changes the speed of a reaction | Which of the following does not affect the reaction rate of the Haber synthesis of ammonia? W) Physical state of the reactants X) Humidity Y) Temperature Z) Concentration | X) Humidity | Its answer, humidity, is not something the lesson discusses, and the reaction is one special process. |
-| S13-R08-B15 | Density | Rank the following three materials in terms of increasing density: 1) Polystyrene; 2) Glass; 3) Gold. | 1, 2, 3 | Tests remembered densities of three materials, and the lesson does not list two of them. |
-| S12-R03-B13 | Solids, liquids and gases | Identify all of the following three statements that are true of the phases of matter: 1) In solids, atoms vibrate in place; 2) Boiling and evaporation are both types of vaporization; 3) A two-liter glass of ice water has the same thermal energy as a one-liter glass of ice water. | 1 and 2 | Two of its three statements are on other ideas: vaporization and thermal energy. |
-| S11-R14-TU06 | Acids give H⁺ and bases take it (Brønsted-Lowry) | Which of the following is a Bronsted base, but not an Arrhenius [ah-REE-nee-us] base? W) Sodium carbonate X) Triethylamine [try-ethil-ah-MEEN] Y) Lithium hydroxide Z) Potassium oxide | X) Triethylamine | Sodium carbonate can take an H⁺ too, so more than one choice can be right. |
 | S11-R04-B01 | Sister chromatids and centromeres | Which of the following is NOT true of sister chromatids [ CROW-mah-tids]? W) They are connected by centromeres [SEN-troh-meers] X) They are identical Y) They are diploid [DIH-ployd] Z) They contain different alleles [Ah-LEELZ] | Z) They contain different alleles | Two of the four choices look untrue, so a card could teach the wrong idea. |
 | S12-R14-B11 | Biomes on land | Identify all of the following three statements that are true of biomes: 1) Oceanic pelagic [peh-LAJ-ik] biomes [BY-ohms] are the largest biomes, by area, on the Earth; 2) In pelagic zones, there is little photosynthesis compared to deciduous [deh-SID-yoo-us] forests; 3) Intertidal zones have high oxygen levels relative to other oceanic biomes. | 1 and 3 | It is about ocean biomes, the lesson covers land, and one statement can be argued. |
 | S12-R16-B10 | Protists | Algae [AL-jee] do not have distinct organs like plants do, but brown algae possess a root-like structure used to attach to surfaces. What is the name for this structure? | Holdfast | Asks for one name, holdfast, that no other question shares. |

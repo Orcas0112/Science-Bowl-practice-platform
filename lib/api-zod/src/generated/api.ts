@@ -86,7 +86,7 @@ export const ListSkillsResponseItem = zod.object({
   "publisher": zod.string(),
   "url": zod.string()
 }),
-  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were written for players')
+  "tip": zod.string().optional().describe('What this one question needs besides the card. Only when the reminder was written for players')
 }).describe('What to read about the one concept a missed question tests'))
 }).describe('A scientific skill that questions from several subjects need')
 export const ListSkillsResponse = zod.array(ListSkillsResponseItem)
@@ -731,8 +731,9 @@ export const CreateMatchResponse = zod.object({
   "publisher": zod.string(),
   "url": zod.string()
 }),
-  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were written for players')
-}).describe('What to read about the one concept a missed question tests'),zod.null()])
+  "tip": zod.string().optional().describe('What this one question needs besides the card. Only when the reminder was written for players')
+}).describe('What to read about the one concept a missed question tests'),zod.null()]),
+  "noStudy": zod.boolean().describe('The player missed this question and it has no study card yet')
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -899,8 +900,9 @@ export const GetMatchResponse = zod.object({
   "publisher": zod.string(),
   "url": zod.string()
 }),
-  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were written for players')
-}).describe('What to read about the one concept a missed question tests'),zod.null()])
+  "tip": zod.string().optional().describe('What this one question needs besides the card. Only when the reminder was written for players')
+}).describe('What to read about the one concept a missed question tests'),zod.null()]),
+  "noStudy": zod.boolean().describe('The player missed this question and it has no study card yet')
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -1079,8 +1081,9 @@ export const MatchActionResponse = zod.object({
   "publisher": zod.string(),
   "url": zod.string()
 }),
-  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were written for players')
-}).describe('What to read about the one concept a missed question tests'),zod.null()])
+  "tip": zod.string().optional().describe('What this one question needs besides the card. Only when the reminder was written for players')
+}).describe('What to read about the one concept a missed question tests'),zod.null()]),
+  "noStudy": zod.boolean().describe('The player missed this question and it has no study card yet')
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -1356,8 +1359,9 @@ export const CreateRoomResponse = zod.object({
   "publisher": zod.string(),
   "url": zod.string()
 }),
-  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were written for players')
-}).describe('What to read about the one concept a missed question tests'),zod.null()])
+  "tip": zod.string().optional().describe('What this one question needs besides the card. Only when the reminder was written for players')
+}).describe('What to read about the one concept a missed question tests'),zod.null()]),
+  "noStudy": zod.boolean().describe('The player missed this question and it has no study card yet')
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -1618,8 +1622,9 @@ export const JoinRoomResponse = zod.object({
   "publisher": zod.string(),
   "url": zod.string()
 }),
-  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were written for players')
-}).describe('What to read about the one concept a missed question tests'),zod.null()])
+  "tip": zod.string().optional().describe('What this one question needs besides the card. Only when the reminder was written for players')
+}).describe('What to read about the one concept a missed question tests'),zod.null()]),
+  "noStudy": zod.boolean().describe('The player missed this question and it has no study card yet')
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -1916,8 +1921,9 @@ export const RoomActionResponse = zod.object({
   "publisher": zod.string(),
   "url": zod.string()
 }),
-  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were written for players')
-}).describe('What to read about the one concept a missed question tests'),zod.null()])
+  "tip": zod.string().optional().describe('What this one question needs besides the card. Only when the reminder was written for players')
+}).describe('What to read about the one concept a missed question tests'),zod.null()]),
+  "noStudy": zod.boolean().describe('The player missed this question and it has no study card yet')
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -2178,8 +2184,9 @@ export const SyncRoomResponse = zod.object({
   "publisher": zod.string(),
   "url": zod.string()
 }),
-  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were written for players')
-}).describe('What to read about the one concept a missed question tests'),zod.null()])
+  "tip": zod.string().optional().describe('What this one question needs besides the card. Only when the reminder was written for players')
+}).describe('What to read about the one concept a missed question tests'),zod.null()]),
+  "noStudy": zod.boolean().describe('The player missed this question and it has no study card yet')
 }),zod.null()]),
   "winner": zod.string().nullable(),
   "newAchievements": zod.array(zod.object({
@@ -2401,8 +2408,9 @@ export const ListAttemptsResponse = zod.object({
   "publisher": zod.string(),
   "url": zod.string()
 }),
-  "tip": zod.string().optional().describe('What this one question needs besides the card. Only on cards whose reminders were written for players')
+  "tip": zod.string().optional().describe('What this one question needs besides the card. Only when the reminder was written for players')
 }).describe('What to read about the one concept a missed question tests'),zod.null()]),
+  "noStudy": zod.boolean().describe('The player missed this question and it has no study card yet'),
   "sets": zod.array(zod.int()).describe('The sets chosen for that session; empty means all'),
   "newOnConcept": zod.int().describe('Questions on the same concept, from those sets, that the player has not heard'),
   "newInSet": zod.int().nullable().describe('Once those sets have none left: another set with a new question on the same concept')

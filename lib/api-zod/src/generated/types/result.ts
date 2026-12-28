@@ -29,4 +29,6 @@ export interface Result {
   /** Someone answered this question */
   tried: boolean;
   study: StudyConcept | null;
+  /** The player missed this question and it has no study card yet */
+  noStudy: boolean;
 }
