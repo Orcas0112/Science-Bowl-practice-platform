@@ -69,6 +69,10 @@
   {
    "by": "Claude, on the remaining Physics, Energy and Chemistry questions",
    "result": "138 new cards and 52 questions added to older cards, so every scored question in these subjects without a caution mark has a card. Some cards have one question. 137 of these questions had been left out of earlier batches; the owner asked for cards for them, and each has a reminder for players. A separate fact check asked for 10 corrections, which are made here. The owner asked to build them before outside reviews. GPT and AGY have not seen these cards yet."
+  },
+  {
+   "by": "Claude, on the remaining Biology questions",
+   "result": "31 new cards and 39 questions added to older cards, so every scored Biology question without a caution mark has a card, with a reminder for players. Three of them had been left out on purpose; their reminders say what is unusual about the question. The owner asked to build them before outside reviews. GPT and AGY have not seen these cards yet."
   }
  ],
  "resources": [
@@ -3389,6 +3393,230 @@
    "title": "10.3 Phase Transitions",
    "publisher": "OpenStax Chemistry 2e",
    "url": "https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "animal-super-senses",
+   "title": "Are Bats Blind?",
+   "publisher": "Ask A Biologist, Arizona State University",
+   "url": "https://askabiologist.asu.edu/echolocation",
+   "level": "High school",
+   "type": "web page"
+  },
+  {
+   "id": "b2-34-1-digestive-systems",
+   "title": "34.1 Digestive Systems",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/34-1-digestive-systems",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "b2-33-3-homeostasis",
+   "title": "33.3 Homeostasis",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/33-3-homeostasis",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "day-and-night-animals",
+   "title": "Animals of Canyonlands",
+   "publisher": "U.S. National Park Service",
+   "url": "https://www.nps.gov/cany/learn/nature/animals.htm",
+   "level": "High school",
+   "type": "web page"
+  },
+  {
+   "id": "b2-29-5-birds",
+   "title": "29.5 Birds",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/29-5-birds",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "a2-2-1-elements-and-atoms-the-building-blocks-of-matter",
+   "title": "2.1 Elements and Atoms: The Building Blocks of Matter",
+   "publisher": "OpenStax Anatomy and Physiology 2e",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/2-1-elements-and-atoms-the-building-blocks-of-matter",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "enzyme-names",
+   "title": "26.10 Enzymes and Coenzymes",
+   "publisher": "OpenStax Organic Chemistry",
+   "url": "https://openstax.org/books/organic-chemistry/pages/26-10-enzymes-and-coenzymes",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "b2-4-2-prokaryotic-cells",
+   "title": "4.2 Prokaryotic Cells",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "sterilizing-with-steam",
+   "title": "13.2 Using Physical Methods to Control Microorganisms",
+   "publisher": "OpenStax Microbiology",
+   "url": "https://openstax.org/books/microbiology/pages/13-2-using-physical-methods-to-control-microorganisms",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "fluorescence-microscopes",
+   "title": "2.3 Instruments of Microscopy",
+   "publisher": "OpenStax Microbiology",
+   "url": "https://openstax.org/books/microbiology/pages/2-3-instruments-of-microscopy",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "b2-1-1-the-science-of-biology",
+   "title": "1.1 The Science of Biology",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/1-1-the-science-of-biology",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "b2-21-3-prevention-and-treatment-of-viral-infections",
+   "title": "21.3 Prevention and Treatment of Viral Infections",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/21-3-prevention-and-treatment-of-viral-infections",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "ocean-zones",
+   "title": "20.4 Aquatic and Marine Biomes",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/20-4-aquatic-and-marine-biomes",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "b2-45-1-population-demography",
+   "title": "45.1 Population Demography",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/45-1-population-demography",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "index-fossils",
+   "title": "Geologic Time: Index Fossils",
+   "publisher": "U.S. Geological Survey",
+   "url": "https://pubs.usgs.gov/gip/geotime/fossils.html",
+   "level": "High school",
+   "type": "web page"
+  },
+  {
+   "id": "genetic-drift",
+   "title": "11.2 Mechanisms of Evolution",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/11-2-mechanisms-of-evolution",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "b2-12-3-laws-of-inheritance",
+   "title": "12.3 Laws of Inheritance",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "b2-17-1-biotechnology",
+   "title": "17.1 Biotechnology",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/17-1-biotechnology",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "crispr",
+   "title": "CRISPR",
+   "publisher": "National Human Genome Research Institute",
+   "url": "https://www.genome.gov/genetics-glossary/CRISPR",
+   "level": "High school",
+   "type": "web page"
+  },
+  {
+   "id": "b2-17-5-genomics-and-proteomics",
+   "title": "17.5 Genomics and Proteomics",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/17-5-genomics-and-proteomics",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "large-organs",
+   "title": "Skin Conditions",
+   "publisher": "MedlinePlus",
+   "url": "https://medlineplus.gov/skinconditions.html",
+   "level": "High school",
+   "type": "web page"
+  },
+  {
+   "id": "a2-11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+   "title": "11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+   "publisher": "OpenStax Anatomy and Physiology 2e",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "b2-36-1-sensory-processes",
+   "title": "36.1 Sensory Processes",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/36-1-sensory-processes",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "birth-defects",
+   "title": "Birth Defects",
+   "publisher": "MedlinePlus",
+   "url": "https://medlineplus.gov/birthdefects.html",
+   "level": "High school",
+   "type": "web page"
+  },
+  {
+   "id": "diseases-from-animals",
+   "title": "16.3 Modes of Disease Transmission",
+   "publisher": "OpenStax Microbiology",
+   "url": "https://openstax.org/books/microbiology/pages/16-3-modes-of-disease-transmission",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "fluoride-and-teeth",
+   "title": "Fluoride",
+   "publisher": "National Institute of Dental and Craniofacial Research",
+   "url": "https://www.nidcr.nih.gov/health-info/fluoride",
+   "level": "High school",
+   "type": "web page"
+  },
+  {
+   "id": "b2-32-2-pollination-and-fertilization",
+   "title": "32.2 Pollination and Fertilization",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/32-2-pollination-and-fertilization",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "b2-30-6-plant-sensory-systems-and-responses",
+   "title": "30.6 Plant Sensory Systems and Responses",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/30-6-plant-sensory-systems-and-responses",
    "level": "High school",
    "type": "open textbook section"
   }
@@ -8057,6 +8285,11 @@
     },
     {
      "id": "S16-R06-TU04"
+    },
+    {
+     "id": "S14-R06-TU14",
+     "extraStep": "The healthy people are the control group. Comparing the two groups shows whether the exposure is more common in people with the disease.",
+     "showStep": true
     }
    ],
    "bonuses": []
@@ -8450,6 +8683,11 @@
     },
     {
      "id": "S14-R14-TU08"
+    },
+    {
+     "id": "S14-R04-TU05",
+     "extraStep": "Glyco means sugar, so a glycoprotein is a protein with sugars attached, and a copy of one is covered with sugars too.",
+     "showStep": true
     }
    ],
    "bonuses": [
@@ -8472,6 +8710,11 @@
    "tossups": [
     {
      "id": "S12-R08-TU17"
+    },
+    {
+     "id": "S15-R05-TU08",
+     "extraStep": "A fatty acid is one long chain of carbon atoms, not many repeating units. Protein, DNA and starch are all polymers.",
+     "showStep": true
     }
    ],
    "bonuses": [
@@ -8556,6 +8799,16 @@
     {
      "id": "S12-R07-B22",
      "extraStep": "The amino acid cysteine has a sulfur atom, and two of these sulfurs can bond to make a disulfide bridge."
+    },
+    {
+     "id": "S12-R17-B01",
+     "extraStep": "X-ray crystallography shows the shape of a protein, but first the protein must form a crystal, and some never do.",
+     "showStep": true
+    },
+    {
+     "id": "S12-R16-B04",
+     "extraStep": "Arginine has a charge, so water is attracted to it. Isoleucine and valine are hydrophobic, which means they do not mix with water.",
+     "showStep": true
     }
    ]
   },
@@ -8923,6 +9176,11 @@
     {
      "id": "S12-R07-TU11",
      "extraStep": "Breaking a large molecule into smaller ones is catabolic. Anabolic reactions build larger molecules."
+    },
+    {
+     "id": "S13-R12-TU05",
+     "extraStep": "Obligate means must, and an aerobe uses oxygen. An obligate aerobe cannot live without oxygen.",
+     "showStep": true
     }
    ],
    "bonuses": [
@@ -9205,6 +9463,11 @@
     },
     {
      "id": "S12-R02-TU02"
+    },
+    {
+     "id": "S13-R15-TU16",
+     "extraStep": "Cell sap is the liquid in the large vacuole. Anthocyanins dissolve in it and look red, purple or blue, while carotenoids are orange and yellow and do not dissolve in water.",
+     "showStep": true
     }
    ],
    "bonuses": [
@@ -9241,7 +9504,13 @@
      "id": "S13-R06-TU22"
     }
    ],
-   "bonuses": []
+   "bonuses": [
+    {
+     "id": "S12-R11-B03",
+     "extraStep": "Eukaryotic ribosomes are larger (80S), while those of bacteria and archaea are about the same size (70S). Bacteria start proteins with a form of methionine.",
+     "showStep": true
+    }
+   ]
   },
   {
    "id": "nucleus-and-nucleolus",
@@ -9420,6 +9689,11 @@
     {
      "id": "S12-R08-TU14",
      "extraStep": "Exactly halfway there are only fatty acid tails, which are chains of carbon and hydrogen. The phosphorus and oxygen are near the two surfaces."
+    },
+    {
+     "id": "S16-R07-TU18",
+     "extraStep": "Integrins are proteins that pass through the membrane and hold, or integrate, the cell with the material around it.",
+     "showStep": true
     }
    ],
    "bonuses": []
@@ -9490,6 +9764,11 @@
     {
      "id": "S12-R16-B22",
      "extraStep": "Aquaporins are protein channels for water. The hormone puts more of them in the kidney, so more water goes back into the blood."
+    },
+    {
+     "id": "S14-R11-B04",
+     "extraStep": "The body fluids of a squid are about as salty as sea water. Trout, eagles and humans keep theirs much less salty.",
+     "showStep": true
     }
    ]
   },
@@ -9753,6 +10032,11 @@
     {
      "id": "S14-R15-B12",
      "extraStep": "The kinetochore is a group of proteins on the centromere, and the spindle fibers attach there."
+    },
+    {
+     "id": "S11-R04-B01",
+     "extraStep": "Sister chromatids are copies of the same DNA, so they carry the same alleles, not different ones. Choice Y is loosely worded, because diploid describes a cell.",
+     "showStep": true
     }
    ]
   },
@@ -9998,6 +10282,11 @@
     },
     {
      "id": "S14-R02-TU02"
+    },
+    {
+     "id": "S11-R07-TU08",
+     "extraStep": "DNA and RNA are nucleic acids, and ATP is a nucleotide, the kind of unit they are built from. DNR is not one of these molecules.",
+     "showStep": true
     }
    ],
    "bonuses": [
@@ -10062,6 +10351,11 @@
     {
      "id": "S12-R14-TU14",
      "extraStep": "Bacteria often group genes that work together into units called operons, and E. coli is a bacterium."
+    },
+    {
+     "id": "S15-R09-TU14",
+     "extraStep": "A proteasome is like a paper shredder for proteins. Ubiquitin marks a protein so that the proteasome breaks it down.",
+     "showStep": true
     }
    ],
    "bonuses": [
@@ -10261,6 +10555,11 @@
     {
      "id": "S15-R01-TU14",
      "extraStep": "Mutation is the general name for any change in the DNA sequence, whatever caused it."
+    },
+    {
+     "id": "S11-R02-TU14",
+     "extraStep": "Alkylating agents attach small carbon groups to DNA. The damage causes mutations and can kill the cell.",
+     "showStep": true
     }
    ],
    "bonuses": [
@@ -10280,6 +10579,11 @@
     {
      "id": "S16-R08-B07",
      "extraStep": "A single nucleotide polymorphism, or SNP, is one place in the DNA where people commonly have different bases."
+    },
+    {
+     "id": "S12-R16-B08",
+     "extraStep": "The molecule 2-thiopyridone is similar to the bases in DNA, so it helps show how ultraviolet light damages DNA.",
+     "showStep": true
     }
    ]
   },
@@ -10367,6 +10671,11 @@
     {
      "id": "S15-R05-TU02",
      "extraStep": "SARS, MERS and COVID-19 are all caused by coronaviruses, which are named for the crown of spikes on their surface."
+    },
+    {
+     "id": "S11-R15-TU13",
+     "extraStep": "Tobacco mosaic virus makes spots on tobacco leaves. It was the first virus discovered and the first to be purified.",
+     "showStep": true
     }
    ],
    "bonuses": [
@@ -10482,6 +10791,11 @@
     {
      "id": "S11-R15-B17",
      "extraStep": "Many fungi have a stage with two separate nuclei in each cell, which is called a dikaryon."
+    },
+    {
+     "id": "S13-R09-B08",
+     "extraStep": "Yeast is a sac fungus, in the phylum Ascomycota. Mushrooms are in Basidiomycota.",
+     "showStep": true
     }
    ]
   },
@@ -10511,6 +10825,11 @@
     },
     {
      "id": "S14-R04-B08"
+    },
+    {
+     "id": "S12-R16-B10",
+     "extraStep": "A holdfast holds kelp fast, or firmly, to a rock. Unlike a root, it does not take in water for the rest of the body.",
+     "showStep": true
     }
    ]
   },
@@ -10793,6 +11112,11 @@
     },
     {
      "id": "S12-R17-TU16"
+    },
+    {
+     "id": "S14-R16-TU10",
+     "extraStep": "Peppers are in the nightshade family, and capsaicin makes them hot. Penicillin comes from a mold, and taxol comes from yew trees.",
+     "showStep": true
     }
    ],
    "bonuses": [
@@ -10802,6 +11126,11 @@
     {
      "id": "S13-R13-B21",
      "extraStep": "Monocots, such as grasses, have parallel leaf veins, fibrous roots and scattered vascular bundles. Dicots have branching veins and usually one main root."
+    },
+    {
+     "id": "S14-R16-B10",
+     "extraStep": "Eucalyptus trees have flowers, so they are angiosperms, they are dicots, and their leaves make eucalyptus oil. All three are true.",
+     "showStep": true
     }
    ]
   },
@@ -11004,6 +11333,11 @@
     {
      "id": "S16-R07-B06",
      "extraStep": "The lens of the eye forms from the ectoderm, the same outer layer that makes the skin."
+    },
+    {
+     "id": "S13-R12-B05",
+     "extraStep": "The blastopore is the first opening in an early embryo. In protostomes it becomes the mouth, because proto means first and stome means mouth. In deuterostomes, such as people, it becomes the anus.",
+     "showStep": true
     }
    ]
   },
@@ -11099,6 +11433,21 @@
     },
     {
      "id": "S13-R11-B03"
+    },
+    {
+     "id": "S12-R08-B22",
+     "extraStep": "Spiders push silk out through small organs called spinnerets at the back end of the body.",
+     "showStep": true
+    },
+    {
+     "id": "S11-R11-B21",
+     "extraStep": "The brown recluse has a dangerous bite, though deaths are very rare. The other three are not dangerous to most people.",
+     "showStep": true
+    },
+    {
+     "id": "S14-R07-B04",
+     "extraStep": "Macro means big enough to see, and invertebrates have no backbone. A mayfly is an insect, and the others have backbones.",
+     "showStep": true
     }
    ]
   },
@@ -11112,6 +11461,11 @@
    "tossups": [
     {
      "id": "S13-R05-TU13"
+    },
+    {
+     "id": "S16-R04-TU02",
+     "extraStep": "A sessile animal, such as a sponge or barnacle, stays in one place, so many of them filter food out of the water.",
+     "showStep": true
     }
    ],
    "bonuses": [
@@ -11315,9 +11669,25 @@
     },
     {
      "id": "S16-R02-TU09"
+    },
+    {
+     "id": "S11-R10-TU09",
+     "extraStep": "Extant means still living. Our species, Homo sapiens, is the only one left in its genus.",
+     "showStep": true
+    },
+    {
+     "id": "S13-R12-TU23",
+     "extraStep": "The brown bear is Ursus arctos, so its genus is Ursus.",
+     "showStep": true
     }
    ],
-   "bonuses": []
+   "bonuses": [
+    {
+     "id": "S13-R14-B14",
+     "extraStep": "The great apes and humans are the family Hominidae. Names of animal families end in -idae.",
+     "showStep": true
+    }
+   ]
   },
   {
    "id": "three-domains",
@@ -11350,7 +11720,13 @@
      "extraStep": "An amoeba is a protist, and its cell has a nucleus."
     }
    ],
-   "bonuses": []
+   "bonuses": [
+    {
+     "id": "S12-R11-B17",
+     "extraStep": "Prokaryotes, the bacteria and archaea, have been changing for over 3 billion years and have far more kinds of genes than plants, animals or fungi.",
+     "showStep": true
+    }
+   ]
   },
   {
    "id": "species-and-reproductive-isolation",
@@ -11782,6 +12158,11 @@
     {
      "id": "S14-R07-B11",
      "extraStep": "People chose which boars to breed, so this is artificial selection, also called selective breeding."
+    },
+    {
+     "id": "S14-R14-B17",
+     "extraStep": "A thin, pointed beak works like tweezers for picking up insects. Large seeds need a thick, strong beak.",
+     "showStep": true
     }
    ]
   },
@@ -12030,6 +12411,11 @@
     },
     {
      "id": "S12-R09-TU06"
+    },
+    {
+     "id": "S16-R05-TU09",
+     "extraStep": "Under deep water, extra nitrogen from the air dissolves in the blood. If a diver comes up too fast, it forms bubbles, like opening a bottle of soda.",
+     "showStep": true
     }
    ],
    "bonuses": [
@@ -12067,6 +12453,11 @@
     {
      "id": "S15-R05-B03",
      "extraStep": "Innate defenses act on any germ right away. Antibodies fit one particular germ, so they belong to the adaptive immune system."
+    },
+    {
+     "id": "S15-R10-B08",
+     "extraStep": "Antigen-presenting cells cut a germ's proteins into short pieces, called peptides, and hold them out for T cells to check.",
+     "showStep": true
     }
    ]
   },
@@ -12135,6 +12526,11 @@
    "tossups": [
     {
      "id": "S14-R06-TU04"
+    },
+    {
+     "id": "S12-R02-TU08",
+     "extraStep": "The bacteria and other tiny living things in the gut are called the gut microbiome. They help break down food.",
+     "showStep": true
     }
    ],
    "bonuses": [
@@ -12376,6 +12772,11 @@
    "bonuses": [
     {
      "id": "S12-R12-B18"
+    },
+    {
+     "id": "S12-R17-B03",
+     "extraStep": "GPCR stands for G protein-coupled receptor, the largest family of receptors. The chain crosses the cell membrane seven times.",
+     "showStep": true
     }
    ]
   },
@@ -12419,6 +12820,11 @@
     },
     {
      "id": "S14-R05-B12"
+    },
+    {
+     "id": "S12-R14-B18",
+     "extraStep": "Baro means pressure. Baroreceptors sense blood pressure. Most are in large arteries near the heart and in the neck, and they signal the brain.",
+     "showStep": true
     }
    ]
   },
@@ -12635,6 +13041,16 @@
     },
     {
      "id": "S13-R13-TU04"
+    },
+    {
+     "id": "S13-R09-TU08",
+     "extraStep": "In a stroke, blood stops reaching part of the brain, and brain cells soon die without oxygen.",
+     "showStep": true
+    },
+    {
+     "id": "S13-R15-TU01",
+     "extraStep": "The prefrontal cortex, just behind the forehead, handles planning, reasoning and working memory.",
+     "showStep": true
     }
    ],
    "bonuses": [
@@ -12651,6 +13067,16 @@
     {
      "id": "S13-R16-B14",
      "extraStep": "The occipital lobe, at the back of the cerebrum, handles sight."
+    },
+    {
+     "id": "S15-R04-B05",
+     "extraStep": "The brain is only about 2 percent of the body's mass, but it uses about 20 to 25 percent of the oxygen.",
+     "showStep": true
+    },
+    {
+     "id": "S15-R05-B12",
+     "extraStep": "Plastic means able to be shaped. The brain changes its connections as you learn, which is called plasticity.",
+     "showStep": true
     }
    ]
   },
@@ -16346,6 +16772,630 @@
      "extraStep": "Mercury and bromine are the only two elements that are liquid at standard room temperature and pressure."
     }
    ]
+  },
+  {
+   "id": "animal-super-senses",
+   "name": "Finding the way with special senses",
+   "focus": "Some animals sense things that people cannot. Bats and dolphins send out sounds and listen for the echoes, which is called echolocation, and some birds can sense Earth's magnetic field.",
+   "resourceId": "animal-super-senses",
+   "whereToLook": "The part headed What is Echolocation?",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S14-R02-B02",
+     "extraStep": "Making a sound and using its echo to find things is echolocation. Echo is part of the word."
+    },
+    {
+     "id": "S14-R09-B16",
+     "extraStep": "Iron can be magnetic, so it could help birds sense Earth's magnetic field like a compass."
+    }
+   ]
+  },
+  {
+   "id": "teeth-and-stomachs",
+   "name": "Teeth and stomachs fit the food",
+   "focus": "Meat eaters have sharp canine teeth for tearing, and plant eaters have flat teeth for grinding. Ruminants, such as cows, sheep and deer, digest tough plants in a stomach with four parts.",
+   "resourceId": "b2-34-1-digestive-systems",
+   "whereToLook": "The parts headed Herbivores, Omnivores, and Carnivores and Ruminants.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R15-TU19",
+     "extraStep": "Canines are the long pointed teeth. They are easy to see in dogs, whose scientific name begins with Canis."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R13-B22",
+     "extraStep": "The four parts are the rumen, reticulum, omasum and abomasum."
+    },
+    {
+     "id": "S12-R15-B16",
+     "extraStep": "Homo means same, and dont means tooth, so an animal whose teeth are all alike is a homodont. Heterodonts, such as people, have different kinds. Diphyodonts grow only two sets."
+    }
+   ]
+  },
+  {
+   "id": "body-heat-and-metabolism",
+   "name": "Body heat and energy use",
+   "focus": "Endotherms, such as mammals and birds, make their own body heat, while ectotherms, such as most fish, reptiles and insects, depend on their surroundings. The speed at which an animal uses energy is its metabolic rate.",
+   "resourceId": "b2-33-3-homeostasis",
+   "whereToLook": "The parts headed Endotherms and Ectotherms and Heat Conservation and Dissipation.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S11-R04-B11",
+     "extraStep": "An otter is a mammal, so it makes its own heat. Fish, turtles and beetles are ectotherms."
+    },
+    {
+     "id": "S12-R04-B02",
+     "extraStep": "Brown fat burns energy to make heat, which keeps babies warm. Ordinary white fat stores energy."
+    },
+    {
+     "id": "S14-R06-B04",
+     "extraStep": "Cells use oxygen to release energy, so oxygen used per hour shows how fast energy is used. This is the metabolic rate."
+    }
+   ]
+  },
+  {
+   "id": "day-and-night-animals",
+   "name": "Animals of the day and the night",
+   "focus": "Diurnal animals are active in the day, nocturnal animals at night, and crepuscular animals at dawn and dusk. In a hot desert, many animals are nocturnal to stay out of the heat.",
+   "resourceId": "day-and-night-animals",
+   "whereToLook": "The main text of the page.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S16-R09-TU18",
+     "extraStep": "Diurnal comes from the Latin word for day. Nocturnal animals are active at night, and crepuscular animals at dawn and dusk."
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "birds",
+   "name": "Birds",
+   "focus": "Birds have feathers, hollow bones and a high body temperature. Contour feathers give a smooth shape for flight, while soft down feathers trap air to keep in heat.",
+   "resourceId": "b2-29-5-birds",
+   "whereToLook": "The part headed Characteristics of Birds.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S16-R09-B18",
+     "extraStep": "Down feathers are fluffy, so they hold a layer of still air, which keeps in heat."
+    },
+    {
+     "id": "S11-R15-B13",
+     "extraStep": "Most birds have one opening, the cloaca, for waste and for reproduction. Mating birds press these openings together."
+    },
+    {
+     "id": "S13-R10-B22",
+     "extraStep": "Sea birds drink salt water, and these glands take the extra salt out of their blood."
+    }
+   ]
+  },
+  {
+   "id": "elements-in-the-body",
+   "name": "What living things are made of",
+   "focus": "Oxygen, carbon, hydrogen and nitrogen make up about 96 percent of the mass of the human body. Much of the oxygen and hydrogen is in water, the most common molecule in cells.",
+   "resourceId": "a2-2-1-elements-and-atoms-the-building-blocks-of-matter",
+   "whereToLook": "The part headed Elements and Compounds.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R04-TU02",
+     "extraStep": "Dry weight leaves out the water, which holds most of the oxygen. The molecules that remain are built on carbon, so carbon is the largest part."
+    },
+    {
+     "id": "S15-R03-TU12",
+     "extraStep": "The cytosol is the liquid inside a cell, and it is mostly water."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R05-B20",
+     "extraStep": "The top four are oxygen, carbon, hydrogen and nitrogen."
+    }
+   ]
+  },
+  {
+   "id": "enzyme-names",
+   "name": "What enzyme names tell you",
+   "focus": "Most enzyme names end in -ase, and the first part tells what the enzyme does or what it works on. Enzymes are sorted into large groups by the kind of reaction they help.",
+   "resourceId": "enzyme-names",
+   "whereToLook": "The main text of the page.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R13-TU17",
+     "extraStep": "The phosphate only moves from carbon 6 to carbon 1 of the same molecule, so this is a rearrangement by an isomerase."
+    },
+    {
+     "id": "S12-R15-TU10",
+     "extraStep": "Lysozyme, found in tears and saliva, cuts the sugar chains of peptidoglycan in bacterial cell walls. Peptidase is tempting, but it cuts the bonds between amino acids."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R01-B07",
+     "extraStep": "Hydro means water, and a hydrolase uses water to split its substrate. A lyase usually breaks bonds without water."
+    }
+   ],
+   "table": [
+    [
+     "Group",
+     "What it does"
+    ],
+    [
+     "Hydrolase",
+     "Splits a molecule by adding water"
+    ],
+    [
+     "Lyase",
+     "Breaks a bond without using water"
+    ],
+    [
+     "Isomerase",
+     "Rearranges the atoms in one molecule"
+    ],
+    [
+     "Transferase",
+     "Moves a group from one molecule to another"
+    ],
+    [
+     "Ligase",
+     "Joins two molecules"
+    ],
+    [
+     "Oxidoreductase",
+     "Moves electrons"
+    ]
+   ]
+  },
+  {
+   "id": "sizes-of-cells",
+   "name": "How big cells are",
+   "focus": "Most bacteria are about 1 to 5 micrometers long, and most plant and animal cells are about 10 to 100 micrometers wide. A micrometer is one thousandth of a millimeter.",
+   "resourceId": "b2-4-2-prokaryotic-cells",
+   "whereToLook": "The part headed Cell Size.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S11-R09-B01",
+     "extraStep": "In micrometers, E. coli is about 2 long, a human X chromosome about 7, a skin cell about 30, and an amoeba several hundred."
+    }
+   ]
+  },
+  {
+   "id": "model-organisms",
+   "name": "Model organisms",
+   "focus": "A model organism is a living thing that many scientists study because it is easy to grow and has young quickly. Examples are gut bacteria, yeast, fruit flies, roundworms and mice.",
+   "resourceId": "bio-17-3-whole-genome-sequencing",
+   "whereToLook": "The part headed Use of Whole-Genome Sequences of Model Organisms.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R16-TU17",
+     "extraStep": "Homo habilis is an extinct relative of humans, so nobody can grow it in a lab. The others are a fruit fly, a mouse and a worm."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R09-B03",
+     "extraStep": "The best-known bacterial model is E. coli, and the E stands for its genus, Escherichia."
+    }
+   ]
+  },
+  {
+   "id": "sterilizing-with-steam",
+   "name": "Autoclaves",
+   "focus": "To sterilize something is to kill every living thing on it, even tough bacterial spores. An autoclave does this with steam under high pressure, which can get hotter than boiling water, about 121 °C.",
+   "resourceId": "sterilizing-with-steam",
+   "whereToLook": "The part headed Autoclaves.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S11-R16-B04",
+     "extraStep": "The machine that sterilizes with hot steam under pressure is an autoclave."
+    }
+   ]
+  },
+  {
+   "id": "fluorescence-microscopes",
+   "name": "Microscopes that use glowing dyes",
+   "focus": "In fluorescence microscopy, dyes stick to parts of a cell and glow when light shines on them. A confocal microscope scans with a laser, and a pinhole blocks blurry light from other depths.",
+   "resourceId": "fluorescence-microscopes",
+   "whereToLook": "The parts headed Fluorescence Microscopes and Confocal Microscopes.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S14-R05-B01",
+     "extraStep": "Fluorescein is a dye that takes in light and gives off green light, so this is fluorescence microscopy."
+    },
+    {
+     "id": "S12-R14-B04",
+     "extraStep": "A laser and a pinhole that blocks light from other depths are the signs of a confocal microscope."
+    }
+   ]
+  },
+  {
+   "id": "qualitative-and-quantitative-data",
+   "name": "Words or numbers as data",
+   "focus": "Quantitative data are numbers, such as a length or a temperature. Qualitative data describe something without numbers, such as a color or a smell.",
+   "resourceId": "b2-1-1-the-science-of-biology",
+   "whereToLook": "The main text of the page.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S12-R13-B09",
+     "extraStep": "Slowly is a description. The other two give numbers, 99 degrees and 40 pounds, so they are quantitative."
+    }
+   ]
+  },
+  {
+   "id": "flu-virus-proteins",
+   "name": "The H and N in flu names",
+   "focus": "Flu viruses are named for two proteins on their surface, as in H5N1. Hemagglutinin (H) lets the virus get into a cell, and neuraminidase (N) lets new viruses get out.",
+   "resourceId": "b2-21-3-prevention-and-treatment-of-viral-infections",
+   "whereToLook": "The part headed Vaccines and Antiviral Drugs for Treatment.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S13-R13-B14",
+     "extraStep": "H is hemagglutinin and N is neuraminidase. Its name ends in -ase because it is an enzyme."
+    },
+    {
+     "id": "S14-R17-B05",
+     "extraStep": "Neuraminidase cuts new viruses loose from the cell. When a drug blocks it, they stay stuck and cannot spread."
+    }
+   ]
+  },
+  {
+   "id": "ocean-zones",
+   "name": "Zones of the ocean",
+   "focus": "The pelagic zone is all the open water of the ocean, and the benthic zone is the ocean bottom. The intertidal zone is the strip of shore that is covered at high tide and dry at low tide.",
+   "resourceId": "ocean-zones",
+   "whereToLook": "The part headed Ocean.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S12-R14-B11",
+     "extraStep": "Open ocean covers most of Earth, and waves mix air into the intertidal zone. Statement 2 can be argued, but the official answer counts it false, since tiny ocean algae do a large share of Earth's photosynthesis."
+    }
+   ]
+  },
+  {
+   "id": "mark-and-recapture",
+   "name": "Counting animals by tagging",
+   "focus": "To estimate a population, scientists catch and tag some animals, let them go, and later catch a second group. The population is about the first catch times the second catch, divided by the number in the second catch that have tags.",
+   "resourceId": "b2-45-1-population-demography",
+   "whereToLook": "The part headed Population Research Methods.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S14-R17-B16",
+     "extraStep": "200 × 60 ÷ 15 = 800. Another way is that 15 of 60 is one fourth, so the 200 tagged birds are one fourth of all of them."
+    }
+   ]
+  },
+  {
+   "id": "index-fossils",
+   "name": "Index fossils",
+   "focus": "An index fossil comes from a living thing that spread over much of the world but lasted only a short time. Rocks that hold the same index fossil are about the same age.",
+   "resourceId": "index-fossils",
+   "whereToLook": "The part headed Index Fossils.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R04-TU22",
+     "extraStep": "A wide area and a short time are the two signs of an index fossil."
+    },
+    {
+     "id": "S14-R17-TU11",
+     "extraStep": "Think of the index of a book. An index fossil points to the right time in Earth's history."
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "genetic-drift",
+   "name": "Genetic drift: founders and bottlenecks",
+   "focus": "Genetic drift is a change in how common alleles are because of chance, and it is strongest in small populations. In a bottleneck most of a population dies, while in the founder effect a few individuals start a new population somewhere else.",
+   "resourceId": "genetic-drift",
+   "whereToLook": "The part headed Genetic Drift.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R04-TU18",
+     "extraStep": "A few individuals moved away and started, or founded, a new population, so this is the founder effect."
+    },
+    {
+     "id": "S15-R10-TU13",
+     "extraStep": "The population becomes very small, like the narrow neck of a bottle, and then grows again. This is the bottleneck effect."
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "epistasis",
+   "name": "One gene can hide another",
+   "focus": "In epistasis, one gene hides or changes the effect of a different gene. In some mice, for example, one gene can stop all fur color, whatever the color gene says.",
+   "resourceId": "b2-12-3-laws-of-inheritance",
+   "whereToLook": "The part headed Epistasis.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R17-TU08",
+     "extraStep": "Gene X controls whether the effect of gene Z shows. One gene acting on another is epistasis."
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "finding-dna-with-probes",
+   "name": "Finding DNA with probes",
+   "focus": "A probe is a short piece of DNA or RNA with a label that glows or can be seen. It sticks, or hybridizes, only to a strand with matching bases, which shows that the sequence is there.",
+   "resourceId": "b2-17-1-biotechnology",
+   "whereToLook": "The part headed Hybridization, Southern Blotting, and Northern Blotting.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R12-TU20",
+     "extraStep": "A Southern blot finds DNA, a Northern blot finds RNA and a Western blot finds protein."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R03-B14",
+     "extraStep": "To hybridize is to pair up matching bases, which nucleic acids do. This chip finds DNA from bacteria."
+    }
+   ]
+  },
+  {
+   "id": "crispr",
+   "name": "Editing genes with CRISPR",
+   "focus": "CRISPR/Cas9 is a tool that lets scientists edit a genome. A guide RNA leads the Cas9 enzyme to a chosen place in the DNA, where it cuts, and the DNA can then be changed.",
+   "resourceId": "crispr",
+   "whereToLook": "The main text of the page.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R12-TU02",
+     "extraStep": "CRISPR/Cas9 cuts DNA at a chosen place so that genes can be changed, which is genome editing."
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "the-omes",
+   "name": "Genome, proteome and metabolome",
+   "focus": "Words ending in -ome mean the complete set of something. The genome is all the DNA, the proteome is all the proteins, and the metabolome is all the small molecules made or used by the body.",
+   "resourceId": "b2-17-5-genomics-and-proteomics",
+   "whereToLook": "The main text of the page.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S15-R07-B05",
+     "extraStep": "Estrogen, a hormone, and glutamate, an amino acid, are small molecules. Myosin is a large protein, so it belongs to the proteome."
+    }
+   ]
+  },
+  {
+   "id": "large-organs",
+   "name": "The largest organs",
+   "focus": "The skin is the largest organ of the body, about one sixth of its mass, and with the hair and nails it forms the integumentary system. Inside the body, the largest solid organ is the liver.",
+   "resourceId": "large-organs",
+   "whereToLook": "The part headed What does your skin do?",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R15-TU03",
+     "extraStep": "Together the lungs are about 1 kilogram. Both kidneys are about 300 grams, the spleen about 150 and the pancreas about 100."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R05-B21",
+     "extraStep": "The integumentary system is the skin, hair, nails and glands of the skin, and the skin is the largest part."
+    }
+   ]
+  },
+  {
+   "id": "arm-nerves-and-muscles",
+   "name": "Muscles and nerves of the arm",
+   "focus": "The biceps on the front of the upper arm bends the elbow, and the triceps on the back straightens it. The ulnar nerve passes the elbow, and the median nerve goes through the carpal tunnel in the wrist.",
+   "resourceId": "a2-11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+   "whereToLook": "The parts headed Muscles That Move the Forearm and Muscles of the Arm That Move the Wrists, Hands, and Fingers.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R13-TU09",
+     "extraStep": "The carpal bones are in the wrist. Swelling there presses on the median nerve."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R10-B09",
+     "extraStep": "Extension means straightening. The triceps straightens the elbow."
+    },
+    {
+     "id": "S12-R16-B14",
+     "extraStep": "The funny bone is not a bone. The ulnar nerve runs just under the skin at the elbow, so a bump there makes the arm tingle."
+    }
+   ]
+  },
+  {
+   "id": "from-stimulus-to-sense",
+   "name": "How a sense works",
+   "focus": "Every sense works in the same order: a receptor meets a stimulus, turns it into a nerve signal (transduction), and sends it to the brain (transmission), which makes sense of it (perception). Receptors for smell are high inside the nose.",
+   "resourceId": "b2-36-1-sensory-processes",
+   "whereToLook": "The parts headed Reception, Transduction, and Perception.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R04-TU02",
+     "extraStep": "Olfactory means having to do with smell, so these receptors are in the nose."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R16-B04",
+     "extraStep": "The stimulus comes first, transduction turns it into a signal, transmission sends it to the brain, and interpretation is last."
+    }
+   ]
+  },
+  {
+   "id": "birth-defects",
+   "name": "What can harm a baby before birth",
+   "focus": "Some infections, medicines and other substances can harm a baby while it is developing, and these are called teratogens. Alcohol, some medicines and the Zika virus are examples.",
+   "resourceId": "birth-defects",
+   "whereToLook": "The part headed What causes birth defects?",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S12-R04-B22",
+     "extraStep": "Micro means small, and cephal means head, so microcephaly is a smaller head than normal."
+    },
+    {
+     "id": "S12-R06-B16",
+     "extraStep": "The drug was thalidomide. It comes in two mirror-image forms, called isomers, and one was linked to babies being born with very short or missing arms and legs."
+    }
+   ]
+  },
+  {
+   "id": "diseases-from-animals",
+   "name": "Diseases that come from animals",
+   "focus": "A zoonotic disease passes from animals to people, by a bite, by touch, by food or through an insect such as a flea. Rabies, plague and Ebola are examples.",
+   "resourceId": "diseases-from-animals",
+   "whereToLook": "The part headed Reservoirs and Carriers.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R10-TU16",
+     "extraStep": "Fleas carry bubonic plague from rats to people. Measles and chicken pox pass from person to person, and cholera comes from dirty water."
+    },
+    {
+     "id": "S13-R15-TU07",
+     "extraStep": "Ebola virus causes a deadly hemorrhagic fever, which means a fever with bleeding, and it probably lives in fruit bats."
+    },
+    {
+     "id": "S12-R11-TU13",
+     "extraStep": "Trichinosis comes from tiny worms in undercooked meat, most often pork."
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "fluoride-and-teeth",
+   "name": "Fluoride and teeth",
+   "focus": "Fluoride makes the hard outer layer of teeth, called enamel, stronger and helps prevent cavities. It is in most toothpaste and in much tap water.",
+   "resourceId": "fluoride-and-teeth",
+   "whereToLook": "The part headed Overview.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S14-R04-B04",
+     "extraStep": "Fluoride is the ion of the element fluorine. The question asks for the element, so the answer is fluorine."
+    }
+   ]
+  },
+  {
+   "id": "seeds",
+   "name": "Seeds: food, travel and sprouting",
+   "focus": "A seed holds a young plant (embryo), stored food and a tough coat. Endosperm is stored food, and in many dicots it moves into the seed leaves, called cotyledons, before the seed is ripe.",
+   "resourceId": "b2-32-2-pollination-and-fertilization",
+   "whereToLook": "The parts headed Development of the Seed, Seed Germination, and Fruit and Seed Dispersal.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R16-TU04",
+     "extraStep": "The official answer is endosperm, the tissue that stores starch for the embryo. In some dicots, such as beans, the cotyledons have already taken in this food."
+    },
+    {
+     "id": "S14-R17-TU16",
+     "extraStep": "Tiny barbs catch in fur like hooks, so animals carry the seeds away."
+    },
+    {
+     "id": "S15-R05-TU03",
+     "extraStep": "A sprouting seed needs oxygen for respiration, so restricting respiration would not help. Water, light, warmth and a scratched coat can all help a seed start."
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "plants-in-dry-and-salty-places",
+   "name": "Plants in dry and salty places",
+   "focus": "Succulents, such as cactus and aloe, store water in thick stems or leaves. Halophytes are plants that can live in salty soil or water, such as in a salt marsh.",
+   "resourceId": "bio-30-4-leaves",
+   "whereToLook": "The parts headed Leaf Adaptations and Plant Adaptations in Resource-Deficient Environments.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R14-TU01",
+     "extraStep": "Eucalyptus is a tree with tough, leathery leaves that are not built to store water. The other plants store water in thick stems or leaves."
+    },
+    {
+     "id": "S15-R04-TU11",
+     "extraStep": "Halo means salt here and phyte means plant, so halophytes live with salt."
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "parts-of-a-leaf",
+   "name": "Parts of a leaf",
+   "focus": "A leaf is attached to the stem at a node. Under its upper surface is the palisade mesophyll, tightly packed cells with many chloroplasts, and below that is the loose spongy mesophyll.",
+   "resourceId": "bio-30-4-leaves",
+   "whereToLook": "The parts headed Leaf Arrangement and Leaf Structure and Function.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S13-R01-B01",
+     "extraStep": "The point where a leaf joins is a node, and the piece of stem between two nodes is an internode."
+    },
+    {
+     "id": "S13-R09-B14",
+     "extraStep": "The palisade cells are near the top of the leaf, get the most light and have the most chloroplasts."
+    }
+   ]
+  },
+  {
+   "id": "plant-touch-and-ripening",
+   "name": "How plants respond and ripen",
+   "focus": "A tropism is growth toward or away from something: phototropism for light, gravitropism for gravity and thigmotropism for touch. Plant hormones also control growth, and the gas ethylene makes fruit ripen.",
+   "resourceId": "b2-30-6-plant-sensory-systems-and-responses",
+   "whereToLook": "The parts headed Ethylene and Plant Responses to Wind and Touch.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R14-TU21",
+     "extraStep": "Thigmo means touch. The vine feels the branch and curls around it."
+    },
+    {
+     "id": "S16-R08-TU07",
+     "extraStep": "Ethylene is the plant hormone that is a gas. Fruit can be shipped green and then ripened with it."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R16-B23",
+     "extraStep": "Thigmo means touch, so growth in response to touch is thigmotropism."
+    }
+   ]
   }
  ],
  "heldOut": [
@@ -16403,21 +17453,6 @@
    "questionId": "S12-R15-B17",
    "nearestConcept": "alkenes",
    "reason": "The bank marks it with a caution."
-  },
-  {
-   "questionId": "S11-R04-B01",
-   "nearestConcept": "sister-chromatids-and-centromeres",
-   "reason": "Two of the four choices look untrue, so a card could teach the wrong idea."
-  },
-  {
-   "questionId": "S12-R14-B11",
-   "nearestConcept": "biomes",
-   "reason": "It is about ocean biomes, the lesson covers land, and one statement can be argued."
-  },
-  {
-   "questionId": "S12-R16-B10",
-   "nearestConcept": "protists",
-   "reason": "Asks for one name, holdfast, that no other question shares."
   }
  ]
 }

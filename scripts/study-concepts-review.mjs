@@ -63,7 +63,7 @@ ${draft.reviews.map((r) => `- **${r.by}:** ${r.result}`).join("\n")}
 - The card shows "Where to look" next to the lesson, and links to the section when the page has a stable link for it.
 - Extra-step questions stay. Loose matches stay out of a card, or join it with a reminder that gives the missing fact. A concept is never widened to get more questions.
 - A concept with no unseen question left still shows its card, and only hides "Try 1 new question on this concept".
-- Batches go one subject at a time, and start with concepts that have 3 or more questions. In Physics, Energy and Chemistry every scored question without a caution mark has a card, so some cards there have one question, and each such question has a reminder for players.
+- Batches go one subject at a time, and start with concepts that have 3 or more questions. In Physics, Energy, Chemistry and Biology every scored question without a caution mark has a card, so some cards there have one question, and each such question has a reminder for players.
 - A card for a scientific skill may have one question or none, because the Scientific skills page shows it without a question.
 
 ## What to check
