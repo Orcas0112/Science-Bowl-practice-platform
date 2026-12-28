@@ -3,7 +3,7 @@
 Status: approved. The app reads the same file. Lessons opened and read on 2026-12-27.
 This page is made from `artifacts/api-server/data/study-concepts.json` by `node scripts/study-concepts-review.mjs`. Change the JSON file, not this page.
 
-729 concepts, 609 lessons, 2899 questions (1453 toss-ups and 1446 bonuses).
+730 concepts, 610 lessons, 2899 questions (1453 toss-ups and 1446 bonuses).
 
 ## Reviews so far
 
@@ -289,7 +289,8 @@ Please answer per concept: agree, change (say what), or remove.
 | DNA bases and base pairs | [9.1 The Structure of DNA](https://openstax.org/books/concepts-biology/pages/9-1-the-structure-of-dna) (OpenStax Concepts of Biology) | S14-R10-TU04, S15-R04-TU01, S16-R04-TU05, S11-R10-TU22 | S12-R03-B02, S12-R11-B21, S11-R05-B06 |
 | Genes and nucleic acids | [Gene](https://www.genome.gov/genetics-glossary/Gene) (National Human Genome Research Institute) | S14-R01-TU18, S14-R02-TU02, S11-R07-TU08 | S12-R04-B18 |
 | DNA replication | [9.2 DNA Replication](https://openstax.org/books/concepts-biology/pages/9-2-dna-replication) (OpenStax Concepts of Biology) | S11-R17-TU02, S16-R01-TU07 | S11-R15-B11, S12-R12-B23, S13-R04-B08, S15-R02-B08 |
-| How cells control their genes | [9.5 How Genes Are Regulated](https://openstax.org/books/concepts-biology/pages/9-5-how-genes-are-regulated) (OpenStax Concepts of Biology) | S12-R12-TU04, S14-R17-TU22, S15-R08-TU05, S12-R14-TU14, S15-R09-TU14 | S12-R17-B08, S14-R02-B21, S15-R01-B09 |
+| How cells control their genes | [9.5 How Genes Are Regulated](https://openstax.org/books/concepts-biology/pages/9-5-how-genes-are-regulated) (OpenStax Concepts of Biology) | S12-R12-TU04, S14-R17-TU22, S15-R08-TU05, S12-R14-TU14 | S12-R17-B08, S14-R02-B21, S15-R01-B09 |
+| How cells break down proteins | [16.6 Eukaryotic Translational and Post-translational Gene Regulation](https://openstax.org/books/biology-2e/pages/16-6-eukaryotic-translational-and-post-translational-gene-regulation) (OpenStax Biology 2e) | S15-R09-TU14 | none |
 | Alleles, genotype and phenotype | [8.2 Laws of Inheritance](https://openstax.org/books/concepts-biology/pages/8-2-laws-of-inheritance) (OpenStax Concepts of Biology) | S12-R05-TU06, S12-R12-TU15, S13-R05-TU20, S14-R07-TU03, S12-R05-TU10 | none |
 | Punnett squares | [8.2 Laws of Inheritance](https://openstax.org/books/concepts-biology/pages/8-2-laws-of-inheritance) (OpenStax Concepts of Biology) | S11-R02-TU02, S12-R09-TU08 | S11-R07-B04, S13-R07-B22, S15-R05-B08, S14-R14-B08, S14-R16-B21 |
 | Codominance and incomplete dominance | [8.3 Extensions of the Laws of Inheritance](https://openstax.org/books/concepts-biology/pages/8-3-extensions-of-the-laws-of-inheritance) (OpenStax Concepts of Biology) | none | S12-R06-B06, S13-R05-B13, S14-R01-B13 |
@@ -919,7 +920,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 10. Hydrogen fuel cells make electricity and water
 
-- **Focus:** Remember what goes in, hydrogen and oxygen, and what comes out: electricity, water and a little heat.
+- **Focus:** Remember what goes in, hydrogen and oxygen, and what comes out: electricity, water and heat.
 - **Lesson:** [Use of hydrogen](https://www.eia.gov/energyexplained/hydrogen/use-of-hydrogen.php), U.S. Energy Information Administration. Level: general readers. Type: web page.
 - **Where to look:** "Hydrogen fuel cells produce electricity": the first paragraph and the fuel cell diagram.
 
@@ -1173,7 +1174,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R02-B08 | Bonus | What scientist used the data collected by Tycho Brahe [TEE-koh BRAH-hay] in order to formulate empirical laws regarding the motion of the planets? | Johannes Kepler (accept: Kepler) | Mechanics › Circular Motion and Gravitation | Direct |
 | S11-R15-B12 | Bonus | A star has two planets, one with an orbital period of 500 days, and the second with an orbital period of 1000 days. If the first is located 1 AU from the star, what is the distance, in AU, of the second planet? | ∛4 | Mechanics › Circular Motion and Gravitation | Needs a cube root. |
 | S14-R14-B06 | Bonus | While observing exoplanets, an astronomer notes that planet A orbits a star with a semimajor axis of 4 AU, and has an orbital period of 5 years. If planet B orbits the same star at a semimajor axis of 16 AU, then, in years, what is its orbital period? | 40 | Mechanics › Circular Motion and Gravitation | Direct |
-| S12-R14-B16 | Bonus | In Kepler's model of planetary motion, the orbital period of a planet is proportional to what power of the planet's average distance from the Sun? | 1.5 | Astronomy and Space Science › Space Exploration and Observation | Period squared equals distance cubed. Taking the square root gives distance to the power 3 divided by 2, or 1.5. |
+| S12-R14-B16 | Bonus | In Kepler's model of planetary motion, the orbital period of a planet is proportional to what power of the planet's average distance from the Sun? | 1.5 | Astronomy and Space Science › Space Exploration and Observation | Period squared goes with distance cubed. Taking the square root gives distance to the power 3 divided by 2, or 1.5. |
 | S11-R16-B16 | Bonus | Which of the planets of the Solar System has the longest orbital period? | Neptune | Astronomy and Space Science › The Solar System | The farther out, the longer the trip. Neptune is the farthest planet and takes 165 years. |
 
 ## 28. Hooke's law: spring force equals spring constant times stretch
@@ -1440,7 +1441,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R11-B15 | Bonus | Rank the following three ranges of the electromagnetic spectrum in terms of increasing wavelength: 1) X rays; 2) Radio waves; 3) Visible light. | 1, 3, 2 | Waves, Sound and Optics › Electromagnetic Spectrum | Direct |
 | S15-R05-B10 | Bonus | Rank the following three regions of the electromagnetic spectrum in terms of increasing frequency: 1) Infrared; 2) Radio; 3) Gamma. | 2, 1, 3 | Waves, Sound and Optics › Electromagnetic Spectrum | Direct |
 | S16-R06-B03 | Bonus | Rank the following three regions of the electromagnetic spectrum in order of increasing energy: 1) Infrared; 2) Gamma; 3) Ultraviolet. | 1, 3, 2 | Waves, Sound and Optics › Electromagnetic Spectrum | Direct |
-| S13-R13-B19 | Bonus | In a light wave at a given position, the electric field oscillates proportionally to the function cosine of open parenthesis w times t close parenthesis, where t is given in seconds. To which of the following quantities does w best correspond? W) Color X) Brightness Y) Speed Z) Duration of light pulse | W) Color | Waves, Sound and Optics › Wave Properties | The letter w stands for the frequency of the wave, and the frequency of light decides its color. |
+| S13-R13-B19 | Bonus | In a light wave at a given position, the electric field oscillates proportionally to the function cosine of open parenthesis w times t close parenthesis, where t is given in seconds. To which of the following quantities does w best correspond? W) Color X) Brightness Y) Speed Z) Duration of light pulse | W) Color | Waves, Sound and Optics › Wave Properties | The letter w tells how fast the wave cycles, because it is 2π times the frequency. The frequency of light decides its color. |
 
 ## 48. Moving charges make magnetic fields
 
@@ -1969,7 +1970,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R09-TU02 | Toss-up | It is estimated that up to 350 billion tons of carbon dioxide could be stored around the world in un-mineable coal beds. What is the term for processes that secure carbon dioxide and prevent its emission into the atmosphere? W) Carbon corralling X) Carbon isolation Y) Carbon sequestration Z) Carbon seclusion | Y) Carbon sequestration | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | Direct |
 | S13-R02-TU04 | Toss-up | Scientists at the National Energy Technology Lab are studying the use of anhydrous, nonvolatile solvents for carbon capture. What specific compound is being captured? | Carbon dioxide (accept: CO₂) | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | Direct |
 | S12-R16-TU01 | Toss-up | Researchers at Oak Ridge National Lab found that exposing a solution of guanidine [GWAH-nih-deen] to air resulted in the formation of carbonate crystals, indicating absorption of what atmospheric compound? | Carbon dioxide (accept: CO₂) | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | The crystals contain carbonate, which forms from carbon dioxide. |
-| S11-R14-B10 | Bonus | Humans introduce 30 billion tons of carbon dioxide into the atmosphere each year. DOE National Lab scientists have found that plants and oceans can absorb carbon dioxide and convert it to which of the following types of rock? W) Limestone X) Granite Y) Igneous [IG-nee-us] Z) Quartz | W) Limestone | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | Sea animals and some plants use carbon dioxide to make calcium carbonate, which becomes limestone. |
+| S11-R14-B10 | Bonus | Humans introduce 30 billion tons of carbon dioxide into the atmosphere each year. DOE National Lab scientists have found that plants and oceans can absorb carbon dioxide and convert it to which of the following types of rock? W) Limestone X) Granite Y) Igneous [IG-nee-us] Z) Quartz | W) Limestone | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | Sea animals and some ocean algae use carbon dioxide to make calcium carbonate, which becomes limestone. |
 | S12-R02-B04 | Bonus | Researchers at Lawrence Berkeley National Lab are examining organic carbon in soil as a potential source of greenhouse gases. Which of the following best describes their finding? W) Soil carbon cannot be converted to carbon dioxide X) Organisms release more carbon dioxide in cold soil than in warm soil Y) Organisms release more carbon dioxide in warm soil than in cold soil Z) Soil is a relatively static carbon sink | Y) Organisms release more carbon dioxide in warm soil than in cold soil | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | Microbes break down soil carbon faster when it is warm, so warm soil gives off more carbon dioxide. |
 
 ## 86. Natural gas is mostly methane
@@ -2463,7 +2464,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 123. Hydrogen bonds
 
-- **Focus:** A hydrogen bond is a pull between molecules, from a hydrogen joined to nitrogen, oxygen or fluorine toward a lone pair on a nearby molecule, and it holds water molecules together.
+- **Focus:** A hydrogen bond is a pull between molecules, or between parts of one big molecule, from a hydrogen joined to nitrogen, oxygen or fluorine toward a lone pair nearby, and it holds water molecules together.
 - **Lesson:** [Hydrogen Bonding](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/09%3A_Covalent_Bonding/9.19%3A_Hydrogen_Bonding), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
 - **Where to look:** "Hydrogen Bonding", including the part on ice.
 
@@ -2661,7 +2662,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R10-TU19 | Toss-up | A piece of zinc is in a beaker of water. As you add hydrochloric acid to the beaker you see small gas bubbles forming around the zinc. What is this gas? W) Chlorine gas X) Water vapor Y) Hydrogen gas Z) Oxygen gas | Y) Hydrogen gas | Chemical Reactions › Equations and Reaction Types | Direct |
 | S15-R10-B10 | Bonus | Rank the following three metals in order of most spontaneous to least spontaneous of oxidization of the metal: 1) Calcium; 2) Mercury; 3) Zinc. | 1, 3, 2 | Chemical Reactions › Oxidation-Reduction and Electrochemistry | Direct |
 | S16-R05-B18 | Bonus | Scientists at Brookhaven National Lab are researching metallic catalysts that accelerate the water-gas shift reaction. What nickel-group metal, which has the lowest reactivity on the reactivity series, is the catalyst they are studying? | Platinum | The Periodic Table › Groups, Families and Element Identity | Nickel, palladium and platinum share a column of the periodic table. |
-| S15-R09-B06 | Bonus | Rank the following three metal oxides in order of increasing exothermicity of formation: 1) Silver; 2) Lead; 3) Magnesium. | 1, 2, 3 | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | A more reactive metal gives off more heat when it joins oxygen: silver the least, then lead, then magnesium. |
+| S15-R09-B06 | Bonus | Rank the following three metal oxides in order of increasing exothermicity of formation: 1) Silver; 2) Lead; 3) Magnesium. | 1, 2, 3 | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | For these three metals, the more reactive one gives off more heat when it joins oxygen: silver the least, then lead, then magnesium. |
 
 ## 137. Activation energy
 
@@ -2972,7 +2973,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R10-TU05 | Toss-up | The pH scale can be used to quantify which of the following properties of a solution? W) Saturation X) Basicity [bay-SIH-sid-ee] Y) Boiling point Z) Osmolarity [oz-mow-LAIR-it-ee] | X) Basicity | Solutions, Acids and Bases › Acids, Bases and pH | Rule out the choices that have nothing to do with acids and bases. |
 | S13-R01-TU06 | Toss-up | Which of the following substances has a pH value that is less than 7? W) Vinegar X) Sodium bicarbonate Y) Soapy water Z) Ammonia | W) Vinegar | Solutions, Acids and Bases › Acids, Bases and pH | Vinegar is an acid. |
 | S11-R01-TU16 | Toss-up | Which of the following has the highest pH? W) Sea water X) Lemon juice Y) Baking soda Z) Chlorine bleach | Z) Chlorine bleach | Solutions, Acids and Bases › Acids, Bases and pH | Bleach is a stronger base than baking soda. |
-| S12-R14-TU05 | Toss-up | Researchers at the Joint BioEnergy Institute are studying ionic liquids as a solvent to break down cellulose before biofuel production. They recently demonstrated that carbon dioxide can be used to lower the cost of the process by reversibly controlling what aspect of the solvent? | pH (accept: acidity or basicity) | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | Carbon dioxide forms a weak acid in a liquid, so adding or removing it changes the pH. |
+| S12-R14-TU05 | Toss-up | Researchers at the Joint BioEnergy Institute are studying ionic liquids as a solvent to break down cellulose before biofuel production. They recently demonstrated that carbon dioxide can be used to lower the cost of the process by reversibly controlling what aspect of the solvent? | pH (accept: acidity or basicity) | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | Carbon dioxide can form a weak acid in this solvent, so adding or removing it changes the pH. |
 | S12-R03-B10 | Bonus | Rank the following three substances in increasing order of pH: 1) Milk; 2) Vinegar; 3) Ammonia. | 2, 1, 3 | Solutions, Acids and Bases › Acids, Bases and pH | Milk is close to 7, just on the acid side. |
 | S16-R04-B03 | Bonus | Identify all of the following three substances that are more acidic than distilled water: 1) Lemon juice; 2) Milk; 3) Ammonia. | 1, 2 | Solutions, Acids and Bases › Acids, Bases and pH | Milk is close to 7, just on the acid side. |
 
@@ -3165,7 +3166,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R12-TU11 | Toss-up | What is the term for a treatment that has no active effect, but rather is used as a control during therapeutic trials? | Placebo | Biological Inquiry and Tools › Methods, Tools and History of Biology | Direct |
 | S16-R06-TU04 | Toss-up | In a clinical trial, a pharmacologically- inactive substance is often given as a substitute for an active substance to match as closely as possible the experience of a comparison group with that of a treatment group. This inactive substance is more commonly known as what? | Placebo | Biological Inquiry and Tools › Methods, Tools and History of Biology | Direct |
-| S14-R06-TU14 | Toss-up | When retrospectively associating a disease with an exposure, it is not enough to look at people with the disease. What is the term for the group of healthy individuals that the study must also investigate? | Control | Biological Inquiry and Tools › Methods, Tools and History of Biology | The healthy people are the control group. Comparing the two groups shows whether the exposure is more common in people with the disease. |
+| S14-R06-TU14 | Toss-up | When retrospectively associating a disease with an exposure, it is not enough to look at people with the disease. What is the term for the group of healthy individuals that the study must also investigate? | Control | Biological Inquiry and Tools › Methods, Tools and History of Biology | The healthy people are the control group. Comparing the two groups shows whether the exposure is more common in people with the disease. Nobody is treated here, because scientists look back at the past of two groups. |
 
 ## 175. Metric prefixes
 
@@ -4002,7 +4003,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R10-TU13 | Toss-up | Which of the following terms is used to describe the extra copy of a chromosome synthesized during S phase prior to mitosis? W) Homologous [ha-MAWL-uh-gus] chromosome X) Sister chromatid Y) Centromere [SEN-troh-meer] Z) Mitotic [my-TAW-dik] spindle | X) Sister chromatid | Cell Biology › Cell Division and the Cell Cycle | The cell copies each chromosome in S phase, and the two identical copies that stay joined are sister chromatids. |
 | S14-R11-TU11 | Toss-up | Scientists at the Joint Genome Institute are studying the specialized DNA sequence that links sister chromatids. What is the name of this sequence? | Centromere | Cell Biology › Cell Division and the Cell Cycle | Direct |
 | S14-R15-B12 | Bonus | Identify all of the following three statements that are true regarding mitosis: 1) Spindle microtubules undergo crosslinking during cytokinesis [sigh-toh-kin-EE-sis]; 2) Sister chromatids are held together at the centromere [SEN-troh-meer]; 3) Spindle fibers attach to the kinetochore [kin-EHT-oh-core] complexes on chromatids. | 2, 3 | Cell Biology › Cell Division and the Cell Cycle | The kinetochore is a group of proteins on the centromere, and the spindle fibers attach there. |
-| S11-R04-B01 | Bonus | Which of the following is NOT true of sister chromatids [ CROW-mah-tids]? W) They are connected by centromeres [SEN-troh-meers] X) They are identical Y) They are diploid [DIH-ployd] Z) They contain different alleles [Ah-LEELZ] | Z) They contain different alleles | Cell Biology › Cell Division and the Cell Cycle | Sister chromatids are copies of the same DNA, so they carry the same alleles, not different ones. Choice Y is loosely worded, because diploid describes a cell. |
+| S11-R04-B01 | Bonus | Which of the following is NOT true of sister chromatids [ CROW-mah-tids]? W) They are connected by centromeres [SEN-troh-meers] X) They are identical Y) They are diploid [DIH-ployd] Z) They contain different alleles [Ah-LEELZ] | Z) They contain different alleles | Cell Biology › Cell Division and the Cell Cycle | Sister chromatids are copies of the same DNA, so they carry the same alleles, not different ones. Choice Y is not right either, because diploid describes a whole cell. The official answer is Z. |
 
 ## 229. DNA packing: chromatin and histones
 
@@ -4120,7 +4121,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S14-R01-TU18 | Toss-up | The information that encodes a protein sequence is located in what group of macromolecules, of which DNA and RNA are examples? | Nucleic acids | Biomolecules and Metabolism › Biological Macromolecules | Direct |
 | S14-R02-TU02 | Toss-up | What is the term for a region of DNA that encodes all of the information for a specific protein? | Gene | Genetics and Heredity › DNA and Gene Expression | Direct |
-| S11-R07-TU08 | Toss-up | Which of the following is NOT a nucleic [new-CLAY-ik] acid? W) DNA X) RNA Y) ATP Z) DNR | Z) DNR | Biomolecules and Metabolism › Biological Macromolecules | DNA and RNA are nucleic acids, and ATP is a nucleotide, the kind of unit they are built from. DNR is not one of these molecules. |
+| S11-R07-TU08 | Toss-up | Which of the following is NOT a nucleic [new-CLAY-ik] acid? W) DNA X) RNA Y) ATP Z) DNR | Z) DNR | Biomolecules and Metabolism › Biological Macromolecules | DNA and RNA are nucleic acids. ATP is only one building block, so it is not truly a nucleic acid either. The official answer is DNR, which is not one of these molecules. |
 | S12-R04-B18 | Bonus | You are looking at a cytological [sigh-toh-LAW-jih-kul] map of a chromosome, which has several points indicated on it. To what do each of these points correspond? | Gene (accept: location of a gene, locus, loci) | Cell Biology › Cell Division and the Cell Cycle | The place of a gene on a chromosome is called its locus, and a chromosome map marks each one. |
 
 ## 237. DNA replication
@@ -4150,12 +4151,21 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R17-TU22 | Toss-up | The same region of DNA results in different mRNA transcripts, depending on the organ in which the gene is expressed. This is an example of what form of RNA processing? | Splicing (accept: alternative splicing) | Genetics and Heredity › DNA and Gene Expression | Direct |
 | S15-R08-TU05 | Toss-up | What gene elements are removed from mRNA through the process of splicing? W) Poly-A tails X) Promoters Y) Exons Z) Introns | Z) Introns | Genetics and Heredity › DNA and Gene Expression | Direct |
 | S12-R14-TU14 | Toss-up | Which of the following organisms has most of its genes organized into operons? W) Human X) Bird Y) E. coli Z) Yeast | Y) E. coli | Genetics and Heredity › DNA and Gene Expression | Bacteria often group genes that work together into units called operons, and E. coli is a bacterium. |
-| S15-R09-TU14 | Toss-up | Ubiquitin [you-BIH-kwih-tin] tags can be used to direct proteins to a proteasome [PRO-tee-uh-zohm]. What happens to the protein there? W) It is sent to the nucleus X) It is degraded Y) It is secreted Z) It is post-translationally modified | X) It is degraded | Cell Biology › Cell Structure and Organelles | A proteasome is like a paper shredder for proteins. Ubiquitin marks a protein so that the proteasome breaks it down. |
 | S12-R17-B08 | Bonus | Signaling pathways that affect gene expression work by modulating the activity of what DNA-binding proteins? | Transcription factors | Genetics and Heredity › DNA and Gene Expression | Direct |
 | S14-R02-B21 | Bonus | Which of the following statements best describes the histone code? W) DNA transcription is regulated by chemical modifications of histone tails X) Chromatin is tightly coiled around histone proteins forming nucleosomes Y) The number of histone proteins per cell correlates directly with transcriptional activity Z) Histone euchromatin is characterized by highly repetitive sequences | W) DNA transcription is regulated by chemical modifications of histone tails | Genetics and Heredity › DNA and Gene Expression | Chemical tags on histone tails can loosen or tighten the DNA wrapped around them. |
 | S15-R01-B09 | Bonus | In a multicellular organism, cells in different tissues have very different functions. Identify all of the following three features that are typically different between two such cells: 1) DNA sequence; 2) Transcriptomic [trans-krip-TOH-mik] profile; 3) Proteomic [pro-tee-OH-mik] profile. | 2, 3 | Genetics and Heredity › DNA and Gene Expression | The transcriptome is all the RNA in a cell, and the proteome is all its protein. |
 
-## 239. Alleles, genotype and phenotype
+## 239. How cells break down proteins
+
+- **Focus:** Cells tag a protein they no longer need with a small protein called ubiquitin. The tag sends it to the proteasome, which breaks it down so that its parts can be used again.
+- **Lesson:** [16.6 Eukaryotic Translational and Post-translational Gene Regulation](https://openstax.org/books/biology-2e/pages/16-6-eukaryotic-translational-and-post-translational-gene-regulation), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The part headed Chemical Modifications, Protein Activity, and Longevity.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S15-R09-TU14 | Toss-up | Ubiquitin [you-BIH-kwih-tin] tags can be used to direct proteins to a proteasome [PRO-tee-uh-zohm]. What happens to the protein there? W) It is sent to the nucleus X) It is degraded Y) It is secreted Z) It is post-translationally modified | X) It is degraded | Cell Biology › Cell Structure and Organelles | A proteasome is like a paper shredder for proteins. Ubiquitin marks a protein so that the proteasome breaks it down. |
+
+## 240. Alleles, genotype and phenotype
 
 - **Focus:** Alleles are versions of the same gene, and you inherit two, one from each parent. The pair you have is your genotype, and the trait that can be observed is your phenotype.
 
@@ -4176,7 +4186,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R07-TU03 | Toss-up | What is the term for an organism that possesses two copies of the same allele for a given gene? | Homozygous | Genetics and Heredity › Mendelian Inheritance | Direct |
 | S12-R05-TU10 | Toss-up | What term describes an observable trait or traits of an organism? | Phenotype | Genetics and Heredity › Mendelian Inheritance | Direct |
 
-## 240. Punnett squares
+## 241. Punnett squares
 
 - **Focus:** A Punnett square shows the chance of each genotype, not a promise. For two heterozygous parents the chances are 1/4 homozygous dominant, 1/2 heterozygous and 1/4 homozygous recessive, so 3/4 show the dominant trait.
 - **Lesson:** [8.2 Laws of Inheritance](https://openstax.org/books/concepts-biology/pages/8-2-laws-of-inheritance), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4192,7 +4202,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R14-B08 | Bonus | For pea plants, yellow seed color is dominant to green seed color. Identify all of the following three statements that are ALWAYS true if you breed two yellow-seeded plants: 1) All of the offspring will have yellow seeds; 2) None of the offspring will have green seeds; 3) Some of the offspring will have intermediate yellowish-green seeds. | None | Genetics and Heredity › Mendelian Inheritance | A yellow pea plant can be homozygous or heterozygous, and "always" must hold for both. |
 | S14-R16-B21 | Bonus | Consider the cross of two plants, one of which has red flowers and one of which has white flowers. Given that 50% of their offspring have white flowers and 50% have red flowers and assuming complete dominance and independent assortment, identify all of the following three statements that can be concluded from this cross: 1) The red flower trait is dominant to the white flower trait; 2) One of the plants is homozygous [homo-ZYE-gus] for the trait that it possesses; 3) The white- flowered plant is heterozygous [hetero-ZYE-gus] for the trait that it possesses. | 2 | Genetics and Heredity › Mendelian Inheritance | A half-and-half result means one parent is heterozygous, but it does not show which one. |
 
-## 241. Codominance and incomplete dominance
+## 242. Codominance and incomplete dominance
 
 - **Focus:** In codominance both alleles show fully, as in AB blood. In incomplete dominance the trait is in between, as in pink flowers from red and white parents, but the alleles themselves do not mix.
 - **Lesson:** [8.3 Extensions of the Laws of Inheritance](https://openstax.org/books/concepts-biology/pages/8-3-extensions-of-the-laws-of-inheritance), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4204,7 +4214,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R05-B13 | Bonus | A biologist crosses a plant with red flowers with a plant with white flowers. The offspring plants all have pink flowers. What type of genetic interaction is being demonstrated here? | Incomplete dominance | Genetics and Heredity › Mendelian Inheritance | Direct |
 | S14-R01-B13 | Bonus | What is the term for the genetic interaction in which two alleles are both equally expressed, resulting in a phenotype such as AB blood type that has properties of both traits? | Codominance (do not accept: incomplete dominance) | Genetics and Heredity › Mendelian Inheritance | Direct |
 
-## 242. ABO blood types
+## 243. ABO blood types
 
 - **Focus:** For red blood cells and the ABO types alone, type O can be given to everyone, and people with type AB can receive every type, but people with type O can receive only O. With the Rh factor counted too, O negative is the universal donor and AB positive the universal receiver.
 - **Lesson:** [Blood typing: MedlinePlus Medical Encyclopedia](https://medlineplus.gov/ency/article/003345.htm), MedlinePlus, National Library of Medicine. Level: middle school and up. Type: web page.
@@ -4216,7 +4226,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R11-B21 | Bonus | What blood type is considered to be the universal receiver? | AB (accept: AB+) | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
 | S14-R05-B19 | Bonus | When only considering the ABO blood group, identify all of the following three types of blood that a person with blood type O could safely receive: 1) A; 2) B; 3) AB. | None | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
 
-## 243. Sex-linked traits
+## 244. Sex-linked traits
 
 - **Focus:** Red-green color blindness and hemophilia are recessive traits carried on the X chromosome. Males have only one X, so one changed copy is enough, while females usually need two.
 - **Lesson:** [Sex Linked](https://www.genome.gov/genetics-glossary/Sex-Linked), National Human Genome Research Institute. Level: middle school and up. Type: short web page with a recording.
@@ -4228,7 +4238,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R09-B14 | Bonus | Hemophilia is an X-chromosome-linked recessive trait. Which of the following percentages is the probability that the daughter of a male with the disease and a female carrier is a hemophiliac? W) 0 X) 25 Y) 50 Z) 100 | Y) 50 | Genetics and Heredity › Mendelian Inheritance | The daughter always gets the changed X from her father. Half of the time she also gets the changed X from her carrier mother, so the chance is 50 percent. |
 | S14-R06-B17 | Bonus | The most common form of color blindness results in the difficulty of distinguishing what two primary colors? | Red and green (accept in any order) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 
-## 244. Mendel's laws
+## 245. Mendel's laws
 
 - **Focus:** The law of segregation says that the two alleles of a gene separate into different gametes. The law of independent assortment says that alleles of different genes sort separately, unless the genes sit close together on one chromosome.
 - **Lesson:** [8.2 Laws of Inheritance](https://openstax.org/books/concepts-biology/pages/8-2-laws-of-inheritance), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4240,7 +4250,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R10-B13 | Bonus | The haploidy [HAP-loy-dee] of gametes [GAM-eets] supports which of Gregor Mendel's laws? W) Law of independent assortment X) Law of dominance Y) Law of segregation of alleles [ah-LEELZ] Z) Law of meiosis [my-OH-sis] | Y) Law of segregation of alleles | Genetics and Heredity › Mendelian Inheritance | Each haploid gamete holds only one allele of each gene. |
 | S14-R02-B08 | Bonus | What law of genetics states that the alleles for one trait separate independently of the alleles for another trait? | Law of independent assortment | Genetics and Heredity › Mendelian Inheritance | Direct |
 
-## 245. Types of mutation
+## 246. Types of mutation
 
 - **Focus:** Swapping one base can change one amino acid (missense), make an early stop (nonsense) or change nothing (silent). Adding or removing bases shifts every codon after that point (frameshift) unless the number is a multiple of three, so it often does great harm.
 - **Lesson:** [What kinds of gene variants are possible?: MedlinePlus Genetics](https://medlineplus.gov/genetics/understanding/mutationsanddisorders/possiblemutations/), MedlinePlus, National Library of Medicine. Level: middle school and up. Type: web page.
@@ -4258,7 +4268,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R08-B07 | Bonus | Individuals with a thymine at position 478 in the MC1R gene will have red hair and freckles, whereas other individuals may have a cytosine at this nucleotide position. What is the term for such genetic variants that are determined by one base change? | Single nucleotide polymorphism (accept: SNP, "snip") | Genetics and Heredity › Mutations, Disorders and Biotechnology | A single nucleotide polymorphism, or SNP, is one place in the DNA where people commonly have different bases. |
 | S12-R16-B08 | Bonus | Scientists at SLAC [slack] are studying excited state proton transfers by using light produced in the Linac [LIH-nak] Coherent Light Source to excite molecules of 2-thiopyridone [two-thigh-oh-PEER-id-own]. Their observations are most relevant to what system? W) DNA damage by ultraviolet light X) Lightfastness of textile dyes Y) Buffering by organic bases Z) Acidity of superacids | W) DNA damage by ultraviolet light | Biological Inquiry and Tools › Methods, Tools and History of Biology | The molecule 2-thiopyridone is similar to the bases in DNA, so it helps show how ultraviolet light damages DNA. |
 
-## 246. Dominant and recessive disorders
+## 247. Dominant and recessive disorders
 
 - **Focus:** One changed copy of a gene is enough to cause a dominant disorder such as Huntington's disease. A recessive disorder such as cystic fibrosis or sickle cell disease appears only when both copies are changed.
 - **Lesson:** [What are the different ways a genetic condition can be inherited?: MedlinePlus Genetics](https://medlineplus.gov/genetics/understanding/inheritance/inheritancepatterns/), MedlinePlus, National Library of Medicine. Level: middle school and up. Type: web page.
@@ -4270,7 +4280,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R04-B03 | Bonus | Which of the following human diseases is dominant? W) Red-green color blindness X) Cystic fibrosis Y) Hemophilia Z) Huntington's disease | Z) Huntington's disease | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
 | S13-R15-B19 | Bonus | Identify all of the following three diseases that are recessive: 1) Albinism [AL-beh-nih-zim]; 2) Phenylketonuria [fennel-keetoh-nur-EE-a]; 3) Tay-Sachs [TAY-saks] disease. | All of them | Genetics and Heredity › Mutations, Disorders and Biotechnology | Albinism, phenylketonuria and Tay-Sachs disease all appear only when both gene copies fail to make a working protein. |
 
-## 247. Restriction enzymes and plasmids
+## 248. Restriction enzymes and plasmids
 
 - **Focus:** Bacteria make restriction enzymes to defend against foreign DNA, and each one cuts DNA at a specific base sequence. Scientists use them to put genes into plasmids, which are small rings of bacterial DNA.
 - **Lesson:** [10.1 Cloning and Genetic Engineering](https://openstax.org/books/concepts-biology/pages/10-1-cloning-and-genetic-engineering), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4283,7 +4293,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R14-TU05 | Toss-up | Plasmids that are used in laboratory methods typically originate from which of the following groups of organisms? W) Bacteria X) Flies Y) Mice Z) Plants | W) Bacteria | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
 | S16-R05-B03 | Bonus | What bacterial enzymes recognize specific DNA sequences and introduce a double-stranded break? | Restriction enzymes (accept: restriction endonucleases) | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
 
-## 248. DNA sequencing
+## 249. DNA sequencing
 
 - **Focus:** DNA sequencing finds the order of the bases. Shotgun sequencing breaks DNA into overlapping pieces, sequences each one and fits them back together, and annotation then notes what each part does.
 - **Lesson:** [17.3 Whole-Genome Sequencing](https://openstax.org/books/biology-2e/pages/17-3-whole-genome-sequencing), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -4295,7 +4305,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R12-TU23 | Toss-up | Sequencing in the Human Genome Project involved a process of first fragmenting DNA into many overlapping segments, sequencing each fragment, then piecing everything back together. What is the term for this approach to sequencing? | Shotgun | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
 | S12-R11-TU10 | Toss-up | Argonne National Lab researchers are developing techniques to better annotate genomes [JEE-nomes] of organisms. In this case, to what does annotation refer? W) Adding information about the functions of different sequences X) Adding information about similar genes in other organisms Y) Converting the genome to amino acid code Z) Converting the genome to RNA code | W) Adding information about the functions of different sequences | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
 
-## 249. What a virus is
+## 250. What a virus is
 
 - **Focus:** A virus is not a cell: it is DNA or RNA inside a protein coat called a capsid. It has no ribosomes of its own, so it can copy itself only by using a living host cell.
 - **Lesson:** [Virus](https://www.genome.gov/genetics-glossary/Virus), National Human Genome Research Institute. Level: middle school and up. Type: short web page with a recording.
@@ -4306,12 +4316,12 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R03-TU02 | Toss-up | Which of the following is true of virus genomes [ JEE-nomes]? W) They are always composed of DNA X) They are always circular Y) They may be composed of either DNA or RNA Z) They are diploid | Y) They may be composed of either DNA or RNA | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
 | S14-R08-TU07 | Toss-up | Scientists at the Joint Genome Institute are studying infectious agents best described as simple protein coats surrounding a DNA or RNA payload. What are these infectious agents known as? | Viruses | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
 | S15-R05-TU02 | Toss-up | Researchers at Argonne National Lab are studying the protein Nsp15, which is found in the viruses that cause SARS, MERS, and COVID-19. What subfamily are these viruses part of? | Coronavirus (accept: Orthocoronavirinae) | Classification and Diversity of Life › Microorganisms and Viruses | SARS, MERS and COVID-19 are all caused by coronaviruses, which are named for the crown of spikes on their surface. |
-| S11-R15-TU13 | Toss-up | In 1933, the first virus was isolated from an extract from its host. What virus was this? | Tobacco mosaic virus | Classification and Diversity of Life › Microorganisms and Viruses | Tobacco mosaic virus makes spots on tobacco leaves. It was the first virus discovered and the first to be purified. |
+| S11-R15-TU13 | Toss-up | In 1933, the first virus was isolated from an extract from its host. What virus was this? | Tobacco mosaic virus | Classification and Diversity of Life › Microorganisms and Viruses | Tobacco mosaic virus makes spots on tobacco leaves. It was the first virus discovered and the first to be purified. Wendell Stanley purified it in 1935, not 1933. |
 | S13-R04-B22 | Bonus | What group of pathogens possesses nucleic acids but not ribosomes? | Viruses | Classification and Diversity of Life › Microorganisms and Viruses | Bacteria, protists, fungi and animals all make their own ribosomes. A virus has DNA or RNA but must use the ribosomes of its host. |
 | S13-R07-B04 | Bonus | Scientists from Lawrence Berkeley National Lab participated in a collaboration to identify the capsid of what type of infectious agent? | Virus | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
 | S15-R09-B03 | Bonus | Scientists at Pacific Northwest National Lab are studying coronavirus, which contains what type of genome? W) dsRNA X) ssRNA Y) dsDNA Z) ssDNA | X) ssRNA | Classification and Diversity of Life › Microorganisms and Viruses | Coronaviruses carry their genes as one strand of RNA, which is written ssRNA. |
 
-## 250. Bacteriophages
+## 251. Bacteriophages
 
 - **Focus:** Bacteriophages are viruses that infect bacteria. In the lytic cycle they burst the cell to spread, and in the lysogenic cycle their DNA joins the bacterial DNA and is called a prophage.
 - **Lesson:** [21.2 Virus Infections and Hosts](https://openstax.org/books/biology-2e/pages/21-2-virus-infections-and-hosts), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -4326,7 +4336,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R13-B17 | Bonus | A phage can incorporate its DNA into the bacterial chromosome in the lysogenic cycle of infection. What is the term for the viral DNA that is embedded in the host DNA? | Prophage (accept: provirus) | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
 | S15-R09-B09 | Bonus | Andrew synthesizes some bacteriophage viral particles that contain biomolecules labeled with both phosphorus-32 and sulfur-35. He then infects some unlabeled bacteria with the viral particles. Which of the following observations would he NOT be able to make after the infection? W) The original viral particles still contain sulfur-35-labeled molecules X) The bacteria contain sulfur-35-labeled molecules Y) The bacteria contain phosphorus-32-labeled molecules Z) If the bacteria are allowed to produce more viral particles, they will contain phosphorus-32-labeled molecules | X) The bacteria contain sulfur-35-labeled molecules | Genetics and Heredity › DNA and Gene Expression | Phosphorus is in DNA and sulfur is in protein, and only the DNA of the virus enters the bacterium. |
 
-## 251. Retroviruses and HIV
+## 252. Retroviruses and HIV
 
 - **Focus:** Retroviruses carry RNA and use the enzyme reverse transcriptase to copy it into DNA inside the host cell. HIV, the virus that causes AIDS, is a retrovirus.
 - **Lesson:** [17.1 Viruses](https://openstax.org/books/concepts-biology/pages/17-1-viruses), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4340,7 +4350,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R17-TU20 | Toss-up | AIDS is a human syndrome caused by what virus? | HIV (accept: human immunodeficiency virus) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
 | S14-R09-B02 | Bonus | What retroviral [retro-viral] enzyme catalyzes the formation of DNA from a viral RNA template? | Reverse transcriptase | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
 
-## 252. Fungi
+## 253. Fungi
 
 - **Focus:** Fungi, such as mushrooms, molds and yeast, digest food outside their bodies and absorb it, so they are heterotrophs and have no chlorophyll. Their cell walls are made of chitin.
 - **Lesson:** [13.4 Fungi](https://openstax.org/books/concepts-biology/pages/13-4-fungi), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4357,9 +4367,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R03-B12 | Bonus | What biopolymer is the primary constituent of the cell wall of fungi? | Chitin | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
 | S16-R06-B10 | Bonus | What polysaccharide is the major component of the fungal cell wall? | Chitin | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
 | S11-R15-B17 | Bonus | Of plants, animals and fungi [fun-ji], which kingdom contains organisms that produce two-nucleus reproductive cells called a dikaryons [dye-KAIR-ee-uns]? | Fungi | Classification and Diversity of Life › Microorganisms and Viruses | Many fungi have a stage with two separate nuclei in each cell, which is called a dikaryon. |
-| S13-R09-B08 | Bonus | To what phylum [FYE- lum] does baker's yeast belong? W) Ascomycota [az-koh-my-KOH-dah] X) Basidiomycota [bah-sid-ee-oh-my-KAW-dah] Y) Zygomycota [zye-go-my-KAW-dah] Z) Glomeromycota [glo-mair-oh-my-KAW-dah] | W) Ascomycota | Classification and Diversity of Life › Microorganisms and Viruses | Yeast is a sac fungus, in the phylum Ascomycota. Mushrooms are in Basidiomycota. |
+| S13-R09-B08 | Bonus | To what phylum [FYE- lum] does baker's yeast belong? W) Ascomycota [az-koh-my-KOH-dah] X) Basidiomycota [bah-sid-ee-oh-my-KAW-dah] Y) Zygomycota [zye-go-my-KAW-dah] Z) Glomeromycota [glo-mair-oh-my-KAW-dah] | W) Ascomycota | Classification and Diversity of Life › Microorganisms and Viruses | Baker's yeast is a sac fungus, in the phylum Ascomycota. Mushrooms are in Basidiomycota. |
 
-## 253. Protists
+## 254. Protists
 
 - **Focus:** Protist is a handy name for eukaryotes that are not plants, animals or fungi, and it is not one related family. Diatoms, kelp and dinoflagellates are protists, and they do much of the photosynthesis in the ocean.
 - **Lesson:** [13.3 Protists](https://openstax.org/books/concepts-biology/pages/13-3-protists), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4374,7 +4384,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R04-B08 | Bonus | Which of the following groups of organisms is responsible for most of the photosynthetic activity in the oceans? W) Plants X) Protists Y) Cyanobacteria Z) Proteobacteria | X) Protists | Ecology › Ecosystems, Biomes and Cycles | Direct |
 | S12-R16-B10 | Bonus | Algae [AL-jee] do not have distinct organs like plants do, but brown algae possess a root-like structure used to attach to surfaces. What is the name for this structure? | Holdfast | Classification and Diversity of Life › Microorganisms and Viruses | A holdfast holds kelp fast, or firmly, to a rock. Unlike a root, it does not take in water for the rest of the body. |
 
-## 254. Archaea
+## 255. Archaea
 
 - **Focus:** Archaea are single cells without a nucleus, like bacteria, but their cell walls have no peptidoglycan. Many live in ordinary places, and some are extremophiles that live in very hot, salty or acidic ones.
 - **Lesson:** [13.1 Prokaryotic Diversity](https://openstax.org/books/concepts-biology/pages/13-1-prokaryotic-diversity), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4388,7 +4398,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R01-B15 | Bonus | Which of the following is NOT a difference between archaeans and eubacteria? W) Archaeans have a nucleus, while eubacteria do not X) Eubacteria have peptidoglycan [peptihdo-GLY-can] in their cell walls, while Archaeans do not Y) Archaeans can have introns, while eubacteria do not Z) Archaeans have several different RNA polymerases [paw-LIM-er-aces], while eubacteria have just one | W) Archaeans have a nucleus, while eubacteria do not | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
 | S13-R08-B22 | Bonus | Identify all of the following three statements that are true of Archaeans: 1) They have cell walls containing peptidoglycan [peptihdo-GLY-can]; 2) They are unicellular; 3) They can be autotrophs. | 2, 3 | Classification and Diversity of Life › Microorganisms and Viruses | Archaea are single cells with no peptidoglycan. Some make their own food from chemicals, so they are autotrophs. |
 
-## 255. Binary fission and asexual reproduction
+## 256. Binary fission and asexual reproduction
 
 - **Focus:** In asexual reproduction one parent makes offspring with the same DNA. Bacteria do this by binary fission, in which a cell copies its DNA and splits in two, so new differences come mostly from mutations.
 - **Lesson:** [6.4 Prokaryotic Cell Division](https://openstax.org/books/concepts-biology/pages/6-4-prokaryotic-cell-division), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4402,7 +4412,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R04-B02 | Bonus | What is the term for the process by which bacteria divide into two cells? | Binary fission | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
 | S14-R09-B20 | Bonus | Most bacteria undergo a form of asexual reproduction in which the cells divide into two. What is the term for this type of reproduction? | Fission (accept: binary fission; do not accept: mitosis) | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
 
-## 256. Bacteria shapes and endospores
+## 257. Bacteria shapes and endospores
 
 - **Focus:** Many bacteria are round (cocci), rod-shaped (bacilli) or spiral. When conditions are bad, some kinds form an endospore, a tough resting cell that can survive heat, drying and chemicals until things improve.
 - **Lesson:** [3.3 Unique Characteristics of Prokaryotic Cells](https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells), OpenStax Microbiology. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -4414,7 +4424,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R11-TU21 | Toss-up | In certain adverse conditions, a bacterium will form an internal structure around its DNA that enables it to remain dormant for years while waiting for the environment to become more favorable. What is the term for this structure? | Endospore | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
 | S14-R03-B21 | Bonus | Which of the following structures would likely be the most resistant to heat denaturation? W) Bovine serum albumin X) Jellyfish-derived GFP Y) Bacterial endospore Z) Hepatitis B DNA | Y) Bacterial endospore | Classification and Diversity of Life › Microorganisms and Viruses | Heat makes most proteins and DNA lose their shape, but an endospore is built to survive it. |
 
-## 257. The Gram stain and bacterial cell walls
+## 258. The Gram stain and bacterial cell walls
 
 - **Focus:** Gram-positive bacteria have a thick layer of peptidoglycan in their cell walls and stain purple. Gram-negative bacteria have a thin layer and an extra outer membrane, and they stain pink.
 - **Lesson:** [2.4 Staining Microscopic Specimens](https://openstax.org/books/microbiology/pages/2-4-staining-microscopic-specimens), OpenStax Microbiology. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -4427,7 +4437,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R05-TU03 | Toss-up | Penicillin is able to inhibit bacterial growth without harming human cells because it targets what bacterial structure that animal cells lack? | Cell wall | Classification and Diversity of Life › Microorganisms and Viruses | Penicillin stops bacteria from building peptidoglycan, the main material in their cell walls. Animal cells have no cell wall. |
 | S12-R15-B19 | Bonus | Gram-positive bacteria are so named because they show up purple under a Gram stain. What polymer in their cell wall causes them to turn purple? | Peptidoglycan | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
 
-## 258. Antibiotics work on bacteria, not viruses
+## 259. Antibiotics work on bacteria, not viruses
 
 - **Focus:** Antibiotics kill bacteria or stop their growth, often by attacking their cell walls or their ribosomes. They do not work on viruses, which cause colds and flu.
 - **Lesson:** [Antibiotics: MedlinePlus](https://medlineplus.gov/antibiotics.html), MedlinePlus, National Library of Medicine. Level: middle school and up. Type: web page.
@@ -4441,7 +4451,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R08-B13 | Bonus | Many antibiotics inhibit bacterial protein synthesis, but not eukaryotic [YOU-care-ee-AW-tic] protein synthesis. Which of the following best explains why? W) The antibiotics cut up bacterial mRNA, but not eukaryotic mRNA X) Eukaryotes [YOU-care-ee-oats] have enzymes to destroy the antibiotics, but bacteria do not Y) Eukaryotes can export the antibiotics, preventing them from damaging the cell Z) The antibiotics affect bacterial but not eukaryotic ribosomes | Z) The antibiotics affect bacterial but not eukaryotic ribosomes | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | The ribosomes of bacteria differ from those of our cells. |
 | S14-R11-B03 | Bonus | Scientists at the Joint BioEnergy Institute are studying the synthesis of macrolides, which are protein synthesis inhibitors. These molecules are often used for which of the following purposes? W) Lubricants X) Antibiotics Y) Antivirals Z) Lactamases [LACK-tah-mases] | X) Antibiotics | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Many drugs that stop bacteria do so by blocking their ribosomes. |
 
-## 259. Vaccines
+## 260. Vaccines
 
 - **Focus:** A vaccine teaches the immune system to recognize a germ, so that it can respond fast if the real germ arrives. When most people are immune, a germ that spreads from person to person has trouble reaching the rest, which is called herd or community immunity.
 - **Lesson:** [Vaccines](https://medlineplus.gov/vaccines.html), MedlinePlus, National Library of Medicine. Level: middle school and up. Type: web page.
@@ -4453,7 +4463,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R05-TU07 | Toss-up | Scientists at Lawrence Livermore National Lab are developing a preparation to generate active immunity in people against the bacterium that causes rabbit fever. What is the term for this type of preparation? | Vaccine (accept: vaccination) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
 | S16-R01-TU16 | Toss-up | Brookhaven National Lab scientists are developing mathematical models of COVID-19 transmission in society. The goal of mass vaccination is to achieve what threshold, at which the immunized population is sufficiently large to shield the susceptible population? | Herd immunity | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
 
-## 260. Which germs cause which diseases
+## 261. Which germs cause which diseases
 
 - **Focus:** Four main kinds of germs make people sick: bacteria, viruses, fungi and parasites. Antibiotics work only on the bacteria, so it matters which kind causes a disease.
 
@@ -4475,7 +4485,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R15-B07 | Bonus | Identify all of the following three diseases that are caused by fungi: 1) Yeast infection; 2) Tuberculosis; 3) Ringworm. | 1, 3 | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Ringworm is a skin infection caused by a fungus, not a worm. Tuberculosis is caused by bacteria. |
 | S13-R15-B23 | Bonus | Identify all of the following three diseases that are caused by protists: 1) African sleeping sickness; 2) Botulism; 3) Zika. | 1 | Classification and Diversity of Life › Microorganisms and Viruses | African sleeping sickness is caused by a protist spread by the tsetse fly. Botulism comes from bacteria, and Zika is a virus. |
 
-## 261. Plants with and without vascular tissue
+## 262. Plants with and without vascular tissue
 
 - **Focus:** Mosses, liverworts and hornworts (bryophytes) have no vascular tissue, so they stay small. Ferns, conifers and flowering plants have it, and of these only ferns spread by spores instead of seeds.
 - **Lesson:** [14.1 The Plant Kingdom](https://openstax.org/books/concepts-biology/pages/14-1-the-plant-kingdom), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4490,7 +4500,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R02-B02 | Bonus | Scientists at the Joint Genome Institute are studying the genomes of mosses. These plants are part of what plant division? | Bryophyta (accept: bryophytes) | Plant Biology › Plant Reproduction and Classification | Direct |
 | S15-R03-B02 | Bonus | Which of the following types of plants is considered non-vascular? W) Fern X) Moss Y) Oak Z) Conifer | X) Moss | Plant Biology › Plant Reproduction and Classification | Direct |
 
-## 262. Gymnosperms
+## 263. Gymnosperms
 
 - **Focus:** Gymnosperms, such as pines, sequoias and ginkgos, make seeds that are not enclosed in a fruit. Conifers carry theirs in cones: male cones make pollen, and female cones hold the seeds.
 - **Lesson:** [14.3 Seed Plants: Gymnosperms](https://openstax.org/books/concepts-biology/pages/14-3-seed-plants-gymnosperms), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4502,9 +4512,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R05-B10 | Bonus | Which of the following is an example of a gymnosperm? W) Corn X) Ginkgo Y) Broccoli Z) Daffodil | X) Ginkgo | Plant Biology › Plant Reproduction and Classification | Direct |
 | S14-R04-B12 | Bonus | Conifers typically have two main types of cones, one that is the familiar-looking ovulate [AW-vyoo-late] cone, and the other which produces what? | Pollen | Plant Biology › Plant Reproduction and Classification | Direct |
 
-## 263. Flowering plants
+## 264. Flowering plants
 
-- **Focus:** Flowering plants (angiosperms) grow their seeds inside fruits and have more species than any other plant group. In a flower, the stamen makes pollen on top of a filament, and the pistil has a stigma on top of a tube called the style.
+- **Focus:** Flowering plants (angiosperms) grow their seeds inside fruits and have more species than any other plant group. In a flower, the stamen makes pollen in the anther, which sits on top of a filament, and the pistil has a stigma on top of a tube called the style.
 - **Lesson:** [14.4 Seed Plants: Angiosperms](https://openstax.org/books/concepts-biology/pages/14-4-seed-plants-angiosperms), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
 - **Where to look:** The start of the page and the parts headed Flowers, and Diversity of Angiosperms.
 
@@ -4519,7 +4529,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R13-B21 | Bonus | Identify all of the following three features that are characteristic of monocots: 1) Branched venation in leaves; 2) Fibrous roots; 3) Scattered vascular bundles in stem. | 2, 3 | Plant Biology › Plant Reproduction and Classification | Monocots, such as grasses, have parallel leaf veins, fibrous roots and scattered vascular bundles. Dicots have branching veins and usually one main root. |
 | S14-R16-B10 | Bonus | Scientists at the Joint Genome Institute are studying the compounds made by the eucalyptus tree. Identify all of the following three statements that are true of the eucalyptus: 1) It is an angiosperm; 2) It is a dicot [DIE-cot]; 3) It produces oil. | All | Plant Biology › Plant Reproduction and Classification | Eucalyptus trees have flowers, so they are angiosperms, they are dicots, and their leaves make eucalyptus oil. All three are true. |
 
-## 264. Xylem and phloem
+## 265. Xylem and phloem
 
 - **Focus:** Xylem carries water and minerals up from the roots. Phloem carries sugar up or down, from where it is made or stored (a source, such as a summer leaf) to where it is needed (a sink, such as a root, flower or fruit).
 - **Lesson:** [30.5 Transport of Water and Solutes in Plants](https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -4535,7 +4545,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R03-B09 | Bonus | During the summer, identify all of the following three plant structures that will typically act as net sugar sources: 1) Leaves; 2) Fruits; 3) Roots. | 1 | Plant Biology › Plant Structure and Function | Direct |
 | S15-R02-B13 | Bonus | During the summer months, which of the following plant structures is NOT a sugar sink? W) Flower X) Root Y) Leaf Z) Fruit | Y) Leaf | Plant Biology › Plant Structure and Function | Direct |
 
-## 265. Stomata
+## 266. Stomata
 
 - **Focus:** Stomata are tiny openings, mostly in leaves, that let carbon dioxide in and let oxygen and water vapor out. Two guard cells open and close each one, and closing them saves water.
 - **Lesson:** [30.4 Leaves](https://openstax.org/books/biology-2e/pages/30-4-leaves), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -4548,7 +4558,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R17-TU05 | Toss-up | Water and gas diffuse out of plant leaves through tiny openings called what? | Stoma (accept: stomata, stomate, stomates) | Plant Biology › Plant Structure and Function | Direct |
 | S15-R08-TU10 | Toss-up | What is the term for the openings on plant leaves that allow gas exchange with the atmosphere? | Stomata (accept: stoma) | Plant Biology › Plant Structure and Function | Direct |
 
-## 266. Meristems
+## 267. Meristems
 
 - **Focus:** Meristems are places where plant cells keep dividing. Those at the tips of roots and shoots make the plant longer, which is called primary growth.
 - **Lesson:** [14.1 The Plant Kingdom](https://openstax.org/books/concepts-biology/pages/14-1-the-plant-kingdom), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4560,7 +4570,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R08-TU05 | Toss-up | In a plant, what is the term for the region of active growth that contains cells that are actively differentiating? | Meristem | Plant Biology › Plant Structure and Function | Direct |
 | S13-R04-B07 | Bonus | In a plant's root tip, what type of cell division would one expect to be nearly constantly occurring? | Mitosis | Cell Biology › Cell Division and the Cell Cycle | Body cells of plants and animals multiply by mitosis, and a root tip is one of the busiest places for it. |
 
-## 267. Lignin and wood
+## 268. Lignin and wood
 
 - **Focus:** Lignin is a tough polymer that stiffens plant cell walls along with cellulose. There is much of it in wood and in sclerenchyma, a support tissue whose cells are mostly dead when mature.
 - **Lesson:** [30.2 Stems](https://openstax.org/books/biology-2e/pages/30-2-stems), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -4574,7 +4584,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R01-TU04 | Toss-up | Scientists at Oak Ridge National Lab are searching for enzymes that can break down lignin. Lignin is found in the highest quantities in what plant tissue? W) Wood X) Leaf Y) Fruit Z) Seed | W) Wood | Plant Biology › Plant Structure and Function | Direct |
 | S12-R02-B07 | Bonus | Scientists in the Biosciences Division at Argonne National Lab are studying lignin, a structural polymer. Where can one find lignin? W) Animal liver cells X) Chloroplasts Y) Wood Z) Skin | Y) Wood | Plant Biology › Plant Structure and Function | Direct |
 
-## 268. The organs of a plant
+## 269. The organs of a plant
 
 - **Focus:** The three main non-reproductive organs of a plant are roots, stems and leaves, while flowers and fruits are for reproduction. An organ is made of tissues, and a tissue is made of cells.
 - **Lesson:** [30.1 The Plant Body](https://openstax.org/books/biology-2e/pages/30-1-the-plant-body), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -4587,7 +4597,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R15-B03 | Bonus | Identify all of the following three structures that are considered plant organs: 1) Tracheids [TRAY-kee-ids] ; 2) Roots; 3) Leaves. | 2 and 3 | Plant Biology › Plant Structure and Function | Tracheids are cells in the xylem that carry water, so they are not organs. |
 | S14-R06-B10 | Bonus | The layers of an onion that are used for storing food are adapted versions of what plant organ? | Leaf | Plant Biology › Plant Structure and Function | An onion bulb is a short stem wrapped in thick leaves that store food. |
 
-## 269. How animals communicate
+## 270. How animals communicate
 
 - **Focus:** Animals send signals with sound, sight, touch and chemicals called pheromones. Social insects such as ants and honeybees live in colonies with a queen and workers, and they use these signals to work together.
 - **Lesson:** [Ant Colony](https://askabiologist.asu.edu/explore/secrets-superorganism), Ask A Biologist, Arizona State University. Level: middle school. Type: web page.
@@ -4600,7 +4610,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R03-B02 | Bonus | What group of airborne chemicals do insects use to communicate with each other? | Pheromones | Animal Biology › Animal Behavior and Development | Direct |
 | S11-R06-B15 | Bonus | Chemoreceptors [KEE-mo-receptors] would likely be involved in sensing which of the following? W) Pheromones [FAIR-oh-moans] X) Touch Y) Pain Z) Light | W) Pheromones | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | A chemoreceptor is a sensor for chemicals, and pheromones are chemicals. |
 
-## 270. Imprinting and altruism
+## 271. Imprinting and altruism
 
 - **Focus:** Imprinting is fast learning at a special time early in life, such as a duckling learning to follow the first thing it sees. Altruism is behavior that helps another animal at a cost to the one doing it.
 - **Lesson:** [45.7 Behavioral Biology: Proximate and Ultimate Causes of Behavior](https://openstax.org/books/biology-2e/pages/45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -4612,9 +4622,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R04-B02 | Bonus | Newborn salmon learn the chemical composition of the water in which they hatch so they can return to the same stream when it is time for them to spawn. This is an example of what type of learning? | Imprinting | Animal Biology › Animal Behavior and Development | Young salmon learn the smell of their home stream at a special time early in life, which is imprinting. |
 | S15-R07-B11 | Bonus | What is the evolutionary term for the type of behavior that imposes a cost on the organism that is performing it but benefits another individual? | Altruism (accept: altruistic) | Animal Biology › Animal Behavior and Development | Direct |
 
-## 271. Germ layers
+## 272. Germ layers
 
-- **Focus:** An early embryo has three layers. The outer ectoderm forms skin and nerves, the middle mesoderm forms muscle, bone and the circulatory system, and the inner endoderm forms the lining of the gut and lungs.
+- **Focus:** An early embryo has three layers. The outer ectoderm forms the outer layer of skin and the nerves, the middle mesoderm forms muscle, bone and the circulatory system, and the inner endoderm forms the lining of the gut and lungs.
 - **Lesson:** [18.2 Development and Organogenesis](https://openstax.org/books/concepts-biology/pages/18-2-development-and-organogenesis), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
 - **Where to look:** The part headed Early Embryonic Development, at the picture of the three layers.
 
@@ -4625,7 +4635,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R07-B06 | Bonus | From what primary germ layer does the lens of the mammalian eye develop? | Ectoderm | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | The lens of the eye forms from the ectoderm, the same outer layer that makes the skin. |
 | S13-R12-B05 | Bonus | What is the term for an organism whose mouth develops from the blastopore? | Protostome | Animal Biology › Animal Behavior and Development | The blastopore is the first opening in an early embryo. In protostomes it becomes the mouth, because proto means first and stome means mouth. In deuterostomes, such as people, it becomes the anus. |
 
-## 272. The amniotic egg
+## 273. The amniotic egg
 
 - **Focus:** An amniotic egg has a yolk that feeds the embryo and membranes that protect it, so it does not need to be laid in water, and one of them, the allantois, stores waste. Reptiles, birds and mammals are amniotes, although in most mammals the embryo grows inside the mother.
 - **Lesson:** [29.4 Reptiles](https://openstax.org/books/biology-2e/pages/29-4-reptiles), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -4638,7 +4648,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R06-TU09 | Toss-up | What part of an egg functions to store nutrients for the developing embryo? | Yolk (accept: vitellus) | Animal Biology › Animal Behavior and Development | Direct |
 | S13-R13-B12 | Bonus | In the amniotic egg, what membrane stores waste produced by the embryo? | Allantois | Animal Biology › Vertebrates | Direct |
 
-## 273. Body symmetry
+## 274. Body symmetry
 
 - **Focus:** Radial symmetry means body parts arranged around a center, as in jellyfish, corals, sea anemones, and adult sea stars and sea urchins. Most animals have bilateral symmetry, with matching left and right sides.
 - **Lesson:** [27.2 Features Used to Classify Animals](https://openstax.org/books/biology-2e/pages/27-2-features-used-to-classify-animals), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -4653,7 +4663,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R01-TU22 | Toss-up | Which of the following pairs is NOT a correct matching of an organism with its external symmetry classification? W) Heliozoan [heel-ee-oh-ZOH-en] and spherical X) Crocodile and bilateral Y) Starfish and radial Z) Lobster and biradial | Z) Lobster and biradial | Animal Biology › Vertebrates | A lobster has matching left and right sides. |
 | S11-R01-B21 | Bonus | Which of the following organisms has radial symmetry? W) Sea urchin X) Sea horse Y) Sea otter Z) Sea turtle | W) Sea urchin | Animal Biology › Invertebrates | Direct |
 
-## 274. Arthropods
+## 275. Arthropods
 
 - **Focus:** Arthropods, such as insects, spiders and shrimp, have jointed legs, a body in segments and an exoskeleton of chitin that they shed to grow (molting). Insects breathe through openings called spiracles and carry their wings on the thorax, the middle part of the body.
 - **Lesson:** [15.3 Flatworms, Nematodes, and Arthropods](https://openstax.org/books/concepts-biology/pages/15-3-flatworms-nematodes-and-arthropods), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4674,7 +4684,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R11-B21 | Bonus | Which of the following North American spiders' bite could be fatal to humans? W) Golden garden spider X) Fisher spider Y) Tarantula Z) Brown recluse | Z) Brown recluse | Animal Biology › Invertebrates | The brown recluse has a dangerous bite, though deaths are very rare. The other three are not dangerous to most people. |
 | S14-R07-B04 | Bonus | Savannah River National Lab scientists are studying the diversity of macroinvertebrates in local streams. Which of the following animals is a macroinvertebrate they are studying? W) Lamprey X) Mayfly Y) Beaver trout Z) Bullfrog | X) Mayfly | Animal Biology › Invertebrates | Macro means big enough to see, and invertebrates have no backbone. A mayfly is an insect, and the others have backbones. |
 
-## 275. Sponges and cnidarians
+## 276. Sponges and cnidarians
 
 - **Focus:** Sponges (phylum Porifera) have no true tissues. Cnidarians, such as jellyfish and corals, catch food with stinging cells called cnidocytes, and they live as attached polyps, as swimming medusas, or as both in turn.
 - **Lesson:** [15.2 Sponges and Cnidarians](https://openstax.org/books/concepts-biology/pages/15-2-sponges-and-cnidarians), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4690,7 +4700,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R13-B20 | Bonus | Corals produce a hard exoskeleton that eventually forms coral reefs. What is the chemical formula of the typical constituent of this material? | CaCO₃ | Animal Biology › Invertebrates | Coral skeletons are made of calcium carbonate, CaCO₃, the same compound as limestone. |
 | S11-R17-B16 | Bonus | What phylum [FYE-lum] contains sponges? | Porifera | Animal Biology › Invertebrates | Direct |
 
-## 276. Mollusks
+## 277. Mollusks
 
 - **Focus:** Clams, snails, slugs, squid and octopuses are mollusks, which have soft bodies and often a shell. Many scrape up food with a tongue-like radula, but clams do not have one.
 - **Lesson:** [15.4 Mollusks and Annelids](https://openstax.org/books/concepts-biology/pages/15-4-mollusks-and-annelids), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4702,7 +4712,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R12-B15 | Bonus | Mollusks possess a flexible, tongue-shaped feeding structure called what? W) Radula [RAD-yoo-lah] X) Mantle Y) Siphon Z) Viscera [VIH-sur-ah] | W) Radula | Animal Biology › Invertebrates | Direct |
 | S14-R15-B03 | Bonus | Which of the following animals is most closely related in phylogeny [fye-LAW-jen-ee] to a slug? W) Octopus X) Jellyfish Y) Earthworm Z) Beetle | W) Octopus | Animal Biology › Invertebrates | Direct |
 
-## 277. Segmented worms
+## 278. Segmented worms
 
 - **Focus:** Annelids, such as earthworms and leeches, are worms with bodies made of many repeated segments. Earthworms crawl by squeezing their muscles in waves (peristalsis), and they grind up food in a gizzard.
 - **Lesson:** [15.4 Mollusks and Annelids](https://openstax.org/books/concepts-biology/pages/15-4-mollusks-and-annelids), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4715,7 +4725,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R09-B08 | Bonus | A new organism is discovered. Dissection of the creature reveals a digestive tract, segmented body, no vertebrae , and only bilateral symmetry. What phylum [FYE-lum] should it be categorized under? W) Cnidaria [nye-DARE-ee-ah] X) Platyhelminthes [plat-ih-hell-MIN-thees] Y) Nematoda [NEE-mah-TOH-dah] Z) Annelida [anna-LEE-dah] | Z) Annelida | Animal Biology › Invertebrates | Direct |
 | S14-R08-B01 | Bonus | Which of the following animals typically moves around through propagating rhythmic contractions known as peristalsis [peh-rih-STALL-sis]? W) Shark X) Squid Y) Earthworm Z) Armadillo | Y) Earthworm | Animal Biology › Invertebrates | Peristalsis is a wave of squeezing muscles. An earthworm moves this way, segment by segment. |
 
-## 278. Chordates
+## 279. Chordates
 
 - **Focus:** Chordates have a notochord, a flexible rod along the back, at some stage of life. Fish, amphibians, reptiles, birds and mammals are chordates with a backbone (vertebrates), and tunicates and lancelets are chordates without one.
 - **Lesson:** [15.5 Echinoderms and Chordates](https://openstax.org/books/concepts-biology/pages/15-5-echinoderms-and-chordates), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4729,7 +4739,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R06-TU10 | Toss-up | What phylum are humans part of? | Chordata (accept: chordates) | Classification and Diversity of Life › Taxonomy and Classification | Direct |
 | S13-R07-TU02 | Toss-up | What is the general term for animals that lack a backbone? | Invertebrates | Animal Biology › Invertebrates | Animals without a backbone are called invertebrates. Most animals are invertebrates, and even a few chordates are. |
 
-## 279. Mammals
+## 280. Mammals
 
 - **Focus:** Mammals feed their young milk from mammary glands. Monotremes such as the platypus lay eggs, marsupials such as kangaroos give birth very early and often carry the young in a pouch, and in eutherians a complex placenta feeds the young until they are born.
 - **Lesson:** [15.6 Vertebrates](https://openstax.org/books/concepts-biology/pages/15-6-vertebrates), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4746,7 +4756,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R13-B09 | Bonus | Identify all of the following three animals that possess a placenta: 1) Kangaroo; 2) Echidna [eh-KID-nah]; 3) Parrot. | 1 | Animal Biology › Vertebrates | A kangaroo is a marsupial, which forms a simple placenta, and an echidna lays eggs. |
 | S13-R02-B14 | Bonus | Mammals, like dogs and humans, fall into a group that possess a unique organ formed from tissues from both the mother and the embryo during pregnancy. What is the term for this organ? | Placenta | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
 
-## 280. Sharks, rays and bony fish
+## 281. Sharks, rays and bony fish
 
 - **Focus:** Sharks and rays (chondrichthyans) are jawed fish with skeletons of cartilage. Bony fish have skeletons of bone, and most have a gas-filled swim bladder that helps them float.
 - **Lesson:** [15.6 Vertebrates](https://openstax.org/books/concepts-biology/pages/15-6-vertebrates), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4759,7 +4769,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R07-B18 | Bonus | Identify all of the following three organisms that are chondrichthyans [kon-DRIK-thee-ans]: 1) Sharks; 2) Rays; 3) Hagfish. | 1, 2 | Animal Biology › Vertebrates | Hagfish also have cartilage, but they have no jaws and belong to another group. |
 | S16-R07-B12 | Bonus | Instead of lungs, many bony fish possess what homologous [ha-MAWL-uh-gus] gas-filled organ that allows for adjustment of buoyancy? | Swim bladder (accept: gas bladder, air bladder, fish maw) | Animal Biology › Vertebrates | Direct |
 
-## 281. Amphibians
+## 282. Amphibians
 
 - **Focus:** Amphibians, such as frogs and salamanders, live both in water and on land. Many change from a swimming larva into a different adult form (metamorphosis), and they take in oxygen through their moist skin.
 - **Lesson:** [15.6 Vertebrates](https://openstax.org/books/concepts-biology/pages/15-6-vertebrates), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4771,7 +4781,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R12-TU11 | Toss-up | Having a single ventricle limits oxygen delivery for a three- chambered heart. Which of the following animals has a three-chambered heart? W) Mouse X) Eagle Y) Chimpanzee Z) Frog | Z) Frog | Animal Biology › Vertebrates | A frog's heart has two atria but only one ventricle, while birds and mammals have four chambers. |
 | S13-R09-B18 | Bonus | Which of the following groups of animals is able to respire significant amounts of oxygen from their skins? W) Fishes X) Amphibians Y) Reptiles Z) Birds | X) Amphibians | Animal Biology › Vertebrates | Direct |
 
-## 282. Taxonomic ranks and scientific names
+## 283. Taxonomic ranks and scientific names
 
 - **Focus:** From broadest to narrowest the ranks are domain, kingdom, phylum, class, order, family, genus and species. A scientific name is the genus with a capital letter and then the species with a small letter, in italics, as in Homo sapiens.
 - **Lesson:** [12.1 Organizing Life on Earth](https://openstax.org/books/concepts-biology/pages/12-1-organizing-life-on-earth), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4788,7 +4798,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R12-TU23 | Toss-up | To what genus do brown bears belong? | Ursus | Classification and Diversity of Life › Taxonomy and Classification | The brown bear is Ursus arctos, so its genus is Ursus. |
 | S13-R14-B14 | Bonus | Humans are part of what taxonomic family? | Hominidae | Classification and Diversity of Life › Taxonomy and Classification | The great apes and humans are the family Hominidae. Names of animal families end in -idae. |
 
-## 283. The three domains of life
+## 284. The three domains of life
 
 - **Focus:** Bacteria and Archaea are the two domains of cells without a nucleus. Eukarya holds everything whose cells have a nucleus, including animals, plants, fungi and protists.
 - **Lesson:** [12.1 Organizing Life on Earth](https://openstax.org/books/concepts-biology/pages/12-1-organizing-life-on-earth), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4804,7 +4814,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R09-TU15 | Toss-up | Scientists at Lawrence Berkeley National Lab are studying amoebas. Of what domain are amoebas a part? | Eukaryota (accept: eukaryotes, Eukarya) | Classification and Diversity of Life › Taxonomy and Classification | An amoeba is a protist, and its cell has a nucleus. |
 | S12-R11-B17 | Bonus | Researchers at Argonne National Lab are developing tools to assign functions to sequence data that are being generated at a faster and faster pace. Most of the diversity in these data comes from what classification of organisms? W) Animals X) Prokaryotes [PRO-care-ee-oats] Y) Plants Z) Fungi [fun-ji] | X) Prokaryotes | Classification and Diversity of Life › Microorganisms and Viruses | Prokaryotes, the bacteria and archaea, have been changing for over 3 billion years and have far more kinds of genes than plants, animals or fungi. |
 
-## 284. Species and reproductive isolation
+## 285. Species and reproductive isolation
 
 - **Focus:** For living things that reproduce sexually, a species is usually defined as a group whose members can breed together and have fertile young. Differences in place, habitat, season or behavior can keep groups apart until they become separate species.
 - **Lesson:** [18.2 Formation of New Species](https://openstax.org/books/biology-2e/pages/18-2-formation-of-new-species), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -4821,7 +4831,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R10-B21 | Bonus | Which of the following scenarios is the LEAST likely to result in allopatric [al-oh-PAT-trik] speciation? W) Two species of wolves living on either side of a now-underwater isthmus X) Two bird species living on nearby islands formed by rising sea levels Y) Two species of ground squirrels separated by a large canyon formed by an earthquake Z) Two species of fish moving back and forth across a tropical reef system | Z) Two species of fish moving back and forth across a tropical reef system | Evolution › Evidence and Patterns of Evolution | In allopatric speciation, something such as water or a canyon separates the groups. Fish that swim back and forth are not separated. |
 | S13-R07-B14 | Bonus | The Cambrian explosion was an example of what process, in which rapid speciation results in the occupation of several previously-empty niches? | Adaptive radiation | Evolution › Evidence and Patterns of Evolution | In an adaptive radiation, one group quickly splits into many species that each fill a different open role (niche). |
 
-## 285. Autotrophs and heterotrophs
+## 286. Autotrophs and heterotrophs
 
 - **Focus:** Autotrophs make their own food, using light (photosynthesis) or energy from chemicals (chemosynthesis). Heterotrophs get their food from other living things, by eating it or, like fungi, by absorbing it.
 - **Lesson:** [20.1 Energy Flow through Ecosystems](https://openstax.org/books/concepts-biology/pages/20-1-energy-flow-through-ecosystems), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4833,7 +4843,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R14-B18 | Bonus | Identify all of the following three statements that are true of eukaryotes: 1) Fungi are heterotrophs [HEH-turoh-trohfs]; 2) Protists can be either heterotrophs or autotrophs; 3) Plants are autotrophs. | All of them | Classification and Diversity of Life › Taxonomy and Classification | Fungi absorb food, plants use light, and protists include both kinds, such as algae and amoebas. |
 | S11-R08-B03 | Bonus | What is the term for the production of usable energy directly from inorganic molecules? | Chemosynthesis | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | The word joins "chemo", meaning chemicals, with "synthesis", meaning making. |
 
-## 286. Nitrogen fixation
+## 287. Nitrogen fixation
 
 - **Focus:** Most of the air is nitrogen gas, but plants cannot use it in that form. Bacteria in the root nodules of legumes such as soybeans turn it into ammonia that plants can use, which is called nitrogen fixation.
 - **Lesson:** [31.3 Nutritional Adaptations of Plants](https://openstax.org/books/biology-2e/pages/31-3-nutritional-adaptations-of-plants), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -4848,7 +4858,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R14-TU13 | Toss-up | Researchers at SLAC [slack] are developing solar-based methods of fertilizer production via the SUNCAT project. This project's goal is to create a sustainable source of fertilizer to deliver what specific element to plants? | Nitrogen | Ecology › Ecosystems, Biomes and Cycles | Factories can also turn nitrogen from the air into ammonia for fertilizer. Plants need the nitrogen to build proteins and DNA. |
 | S11-R12-B20 | Bonus | Which of the following fix nitrogen in soil? W) Evergreens X) Legumes Y) Succulents Z) Grasses | X) Legumes | Ecology › Ecosystems, Biomes and Cycles | Direct |
 
-## 287. Biomes on land
+## 288. Biomes on land
 
 - **Focus:** A biome is a large area with its own climate and typical plants. Rainfall and temperature decide which biome is found on a piece of land.
 
@@ -4871,7 +4881,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R11-B19 | Bonus | Which of the following biomes would be characterized by a large proportion of coniferous trees, populations of hibernating mammals, moraine lakes, and bogs? W) Tundra X) Deciduous forest Y) Grassland Z) Taiga [TYE-gah] | Z) Taiga | Ecology › Ecosystems, Biomes and Cycles | Direct |
 | S12-R11-B13 | Bonus | Which of the following is least likely to be found in a hot desert climate? W) A plant with broad flat leaves X) A plant with few leaves Y) A plant with thick fleshy leaves Z) A plant with thin needle-like leaves | W) A plant with broad flat leaves | Plant Biology › Plant Structure and Function | Broad flat leaves lose a lot of water, so desert plants usually have few, thick or needle-like leaves. |
 
-## 288. Trophic levels
+## 289. Trophic levels
 
 - **Focus:** Producers make food, primary consumers (herbivores) eat producers, and secondary consumers eat primary consumers, with less energy left at each step. Detritivores eat dead matter and waste from every level, and decomposers such as fungi break down the rest.
 - **Lesson:** [20.1 Energy Flow through Ecosystems](https://openstax.org/books/concepts-biology/pages/20-1-energy-flow-through-ecosystems), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4884,7 +4894,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R08-B17 | Bonus | Identify all of the following four organisms that are usually classified as secondary consumers: 1) Mushrooms; 2) Grasshoppers; 3) Deer; 4) Spiders. | 4 | Ecology › Energy Flow and Food Webs | Spiders eat insects that eat plants. Grasshoppers and deer are primary consumers, and mushrooms are decomposers. |
 | S14-R05-B16 | Bonus | Identify all of the following three trophic levels that directly contribute energy flow to detritivores [deh-TRY-tih-vores]: 1) Primary producers; 2) Primary consumers; 3) Secondary consumers. | All | Ecology › Energy Flow and Food Webs | Living things at every level die or leave waste, and detritivores feed on all of it. |
 
-## 289. Symbiosis
+## 290. Symbiosis
 
 - **Focus:** Symbiosis is a close relationship between two species. In mutualism both benefit, in commensalism one benefits and the other is not affected, and in parasitism one benefits and the other is harmed.
 - **Lesson:** [19.4 Community Ecology](https://openstax.org/books/concepts-biology/pages/19-4-community-ecology), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4898,7 +4908,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R10-B13 | Bonus | Which of the following interactions is the best example of commensalism? W) A cleaner fish eats parasites from a larger fish X) An oak tree blocks the sunlight of a nearby sapling Y) A wasp lays its eggs inside of a caterpillar Z) A dung beetle eats the feces of a buffalo | Z) A dung beetle eats the feces of a buffalo | Ecology › Populations, Communities and Interactions | The beetle gets food and the buffalo is not affected. With the cleaner fish both benefit, and in the other two choices one is harmed. |
 | S13-R17-B08 | Bonus | Which of the following pairs of organisms best demonstrates the concept of mutualism? W) Hoverflies and wasps X) Mycorrhiza and plants Y) Hermit crabs and snails Z) Cows and grass | X) Mycorrhiza and plants | Ecology › Populations, Communities and Interactions | In mycorrhizae the fungus brings the plant water and minerals, and the plant gives the fungus sugar. |
 
-## 290. Mycorrhizae and lichens
+## 291. Mycorrhizae and lichens
 
 - **Focus:** Mycorrhizae are fungi joined with plant roots: the fungus brings water and minerals, and the plant gives sugar. A lichen is a fungus living with algae or with photosynthetic bacteria (cyanobacteria).
 - **Lesson:** [13.4 Fungi](https://openstax.org/books/concepts-biology/pages/13-4-fungi), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4912,7 +4922,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R10-TU02 | Toss-up | Scientists at Lawrence Berkeley National Lab are studying how sorghum withstands arid conditions. One adaptation is that during drought, sorghum will reduce symbiotic connections with fungi that penetrate the cortical root cells of the plant. What is the term for this structure? | Mycorrhiza (accept: arbuscular mycorrhiza) | Ecology › Populations, Communities and Interactions | Direct |
 | S15-R06-B07 | Bonus | Mycorrhizae [MY-koh-RYE-zee] is an example of a mutualistic relationship between organisms from what two kingdoms? | Plantae and Fungi (accept: plants and funguses, in either order) | Ecology › Populations, Communities and Interactions | Direct |
 
-## 291. What limits a population
+## 292. What limits a population
 
 - **Focus:** Carrying capacity is the largest population that a place can support, and it changes when food, water or space change. Disease, predation and competition limit crowded populations more (density-dependent), while weather and fires act at any density (density-independent).
 - **Lesson:** [19.2 Population Growth and Regulation](https://openstax.org/books/concepts-biology/pages/19-2-population-growth-and-regulation), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4925,7 +4935,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R02-B09 | Bonus | What is the term for the maximum number of individuals in a species that an environment can support? | Carrying capacity | Ecology › Populations, Communities and Interactions | Direct |
 | S16-R09-B12 | Bonus | Identify all of the following three population-limiting factors that are density-independent: 1) Climate; 2) Predation; 3) Local proclivity to wildfire. | 1, 3 | Ecology › Populations, Communities and Interactions | Direct |
 
-## 292. Communities and succession
+## 293. Communities and succession
 
 - **Focus:** A community is all the living things of different species in one place. After a fire or flood, secondary succession brings the community back faster than primary succession on bare rock, because soil and some living things remain.
 - **Lesson:** [19.4 Community Ecology](https://openstax.org/books/concepts-biology/pages/19-4-community-ecology), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4939,7 +4949,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R04-B14 | Bonus | What type of ecological succession typically happens after a forest fire? | Secondary succession | Ecology › Populations, Communities and Interactions | Direct |
 | S15-R05-B13 | Bonus | After a forest fire, annual plants will begin growing in the burnt area fairly quickly. Which of the following best explains why? W) Forest fires do not usually kill all of the local trees X) Forest fires expose bare rock, which is a good substrate for annual plant growth Y) As a climax community, forests cannot be destroyed Z) Forest fires do not destroy the topsoil, which supports plant growth | Z) Forest fires do not destroy the topsoil, which supports plant growth | Ecology › Populations, Communities and Interactions | Direct |
 
-## 293. Mass extinctions
+## 294. Mass extinctions
 
 - **Focus:** A mass extinction is a short time in Earth's history when a large share of all species dies out. The one at the end of the Cretaceous killed the dinosaurs except for birds, and mammals then spread.
 - **Lesson:** [47.1 The Biodiversity Crisis](https://openstax.org/books/biology-2e/pages/47-1-the-biodiversity-crisis), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -4954,10 +4964,10 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R09-TU23 | Toss-up | Which of the following is not one of the Big-Five mass extinctions? W) End Permian [PURR-mee-en] X) Late Devonian [deh-VOH-nee-an] Y) Mid Carboniferous [car-bon-IH-fur-us] Z) Ordovician [OR-doh-VIH-shin]-Silurian [sihl-UR-ee-an] | Y) Mid Carboniferous | Geology and Solid Earth › Geologic Time and Fossils | The big five came in the Ordovician, Devonian, Permian, Triassic and Cretaceous. None came in the middle of the Carboniferous. |
 | S14-R10-B06 | Bonus | Which of the following geologic periods was ended by a major mass extinction? W) Pennsylvanian X) Cretaceous [kreh-TAY-shus] Y) Jurassic Z) Silurian [sil-UR-ee-an] | X) Cretaceous | Evolution › Evidence and Patterns of Evolution | Direct |
 | S14-R02-B14 | Bonus | Which of the following is closest to the percentage of species that have lived on Earth that are now extinct? W) 10 X) 55 Y) 79 Z) 99 | Z) 99 | Evolution › Evidence and Patterns of Evolution | Species die out all the time, not only in mass extinctions. Over billions of years that adds up to about 99 percent of all that ever lived. |
-| S14-R17-B18 | Bonus | Evidence of the asteroid impact that created the Chicxulub [CHIK-soo-loob] crater can be found in the enrichment of what element in the K-Pg boundary rock layer? | Iridium (accept: Ir) | Geology and Solid Earth › Geologic Time and Fossils | Iridium is rare in Earth's crust but common in asteroids. A thin layer rich in iridium shows that an asteroid hit. |
+| S14-R17-B18 | Bonus | Evidence of the asteroid impact that created the Chicxulub [CHIK-soo-loob] crater can be found in the enrichment of what element in the K-Pg boundary rock layer? | Iridium (accept: Ir) | Geology and Solid Earth › Geologic Time and Fossils | Iridium is rare in Earth's crust but much more common in asteroids. A thin layer rich in iridium shows that an asteroid hit. |
 | S12-R13-B14 | Bonus | Argonne National Lab researchers are studying iridium [ih-RID-ee-um] oxide nanoparticles as a catalyst for the water-splitting reaction. Which of the following has the highest concentration of iridium? W) Meteorites X) Earth's crust Y) Earth's mantle Z) Earth's lithosphere | W) Meteorites | Geology and Solid Earth › Geologic Time and Fossils | Most of Earth's iridium sank to the core with iron, so little is left in the crust and mantle. Many meteorites never lost theirs, and iron ones are pieces of metal cores. |
 
-## 294. The order of life on Earth
+## 295. The order of life on Earth
 
 - **Focus:** In the fossil record, animals with shells become common in the Cambrian, followed in order by fish, amphibians, reptiles, mammals, birds and flowering plants. This is only the order they appeared, not a ladder from worse to better.
 - **Lesson:** [Geologic Time Scale](https://www.nps.gov/subjects/geology/time-scale.htm), National Park Service. Level: high school. Type: web page.
@@ -4973,7 +4983,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R14-B01 | Bonus | The Cambrian Explosion documents the sudden increase in diversity primarily in what kingdom of life? | Animalia (accept: animals, Metazoa) | Evolution › Evidence and Patterns of Evolution | Most main groups of animals first show up as fossils in the Cambrian. |
 | S11-R02-B02 | Bonus | Stromatolites [stroh-MAT-oh-lite] have been used to study the age of which of the following? W) Earliest life forms X) Oceans Y) The Earth Z) The Solar System | W) Earliest life forms | Evolution › Evidence and Patterns of Evolution | Stromatolites are layered rocks built by mats of microbes. The oldest are about 3.5 billion years old, among the earliest signs of life. |
 
-## 295. Evidence for evolution
+## 296. Evidence for evolution
 
 - **Focus:** Homologous structures, such as a human hand and a cat's paw, share the same bones because they come from a shared ancestor. Vestigial structures are leftovers with little or no use now, and fossils show how living things changed over time.
 - **Lesson:** [11.3 Evidence of Evolution](https://openstax.org/books/concepts-biology/pages/11-3-evidence-of-evolution), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -4986,7 +4996,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R12-B23 | Bonus | What type of biological structures have no apparent function, but resemble structures that are found in the evolutionary history of an organism? | Vestigial structures | Evolution › Evidence and Patterns of Evolution | Direct |
 | S13-R08-B14 | Bonus | Which of the following groups of animals shared the most recent common ancestor with birds? W) Bats X) Lizards Y) Dinosaurs Z) Frogs | Y) Dinosaurs | Classification and Diversity of Life › Taxonomy and Classification | Fossils show that birds came from small feathered dinosaurs. |
 
-## 296. Directional selection
+## 297. Directional selection
 
 - **Focus:** Directional selection favors one end of the range of an inherited trait, so over generations the whole population shifts that way. Stabilizing selection favors the middle instead, and disruptive (diversifying) selection favors both ends.
 - **Lesson:** [19.3 Adaptive Evolution](https://openstax.org/books/biology-2e/pages/19-3-adaptive-evolution), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -4998,7 +5008,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R13-TU16 | Toss-up | In a population of giraffes, giraffes with longer necks are more able to reach food sources, while incurring no negative fitness effects. Which of the following types of selection will take place in this population? W) Directional X) Stabilizing Y) Disruptive Z) Neutral | W) Directional | Evolution › Natural Selection and Adaptation | Direct |
 | S13-R06-B16 | Bonus | What type of selection occurs when organisms at one end of the curve for a distribution of a certain trait have higher fitness than those at the other end? | Directional selection | Evolution › Natural Selection and Adaptation | Direct |
 
-## 297. Selection in action
+## 298. Selection in action
 
 - **Focus:** In natural selection, individuals with inherited traits that suit their surroundings leave more offspring, as dark moths did on sooty trees, so those traits spread. In artificial selection, people choose which animals or plants breed.
 - **Lesson:** [Natural selection at work](https://evolution.berkeley.edu/evolution-101/mechanisms-the-processes-of-evolution/natural-selection-at-work/), Understanding Evolution, UC Berkeley. Level: middle school and up. Type: short web page.
@@ -5012,7 +5022,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R07-B11 | Bonus | Savannah River National Lab researchers are studying how to manage feral pigs. Pigs are domesticated variants of wild boar that humans purposely selected for desirable traits. What is the term for this type of selection? | Artificial (accept: selective breeding) | Evolution › Natural Selection and Adaptation | People chose which boars to breed, so this is artificial selection, also called selective breeding. |
 | S14-R14-B17 | Bonus | One of the types of finches Darwin observed is the warbler finch, which has a long, sharp, and narrow beak. What type of food does the warbler finch primarily consume? W) Cactuses X) Large seeds Y) Insects Z) Flower nectar | Y) Insects | Evolution › Natural Selection and Adaptation | A thin, pointed beak works like tweezers for picking up insects. Large seeds need a thick, strong beak. |
 
-## 298. Warning colors and mimicry
+## 299. Warning colors and mimicry
 
 - **Focus:** Harmful animals often have bright warning colors, which is called aposematic coloration. In Batesian mimicry a harmless species copies a harmful one, and in Müllerian mimicry two harmful species look alike.
 - **Lesson:** [45.6 Community Ecology](https://openstax.org/books/biology-2e/pages/45-6-community-ecology), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -5025,7 +5035,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R10-B13 | Bonus | What type of mimicry [MIH-mik-kree] involves two distasteful species resembling each other? | Müllerian | Evolution › Natural Selection and Adaptation | Direct |
 | S14-R12-B03 | Bonus | Which of the following animals best exhibits aposematic [ap-oh-seh-MAT-ik] coloration as a defense mechanism? W) Leopard X) Zebra Y) Chameleon Z) Bee | Z) Bee | Evolution › Natural Selection and Adaptation | The yellow and black stripes of a bee warn that it can sting. The other animals use color to hide or to confuse. |
 
-## 299. How blood flows through the heart
+## 300. How blood flows through the heart
 
 - **Focus:** Blood from the body goes through the right atrium, the right ventricle and the pulmonary arteries to the lungs. It comes back with oxygen through the pulmonary veins to the left atrium, and the left ventricle pumps it through the aorta to the body.
 - **Lesson:** [How the Heart Works - How Blood Flows through the Heart](https://www.nhlbi.nih.gov/health/heart/blood-flow), National Heart, Lung, and Blood Institute. Level: middle school and up. Type: web page.
@@ -5049,7 +5059,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R06-B14 | Bonus | Mammals have a double circulation, with one set of blood vessels supplying most of the body and the other set traveling to what organ? | Lungs | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
 | S15-R09-B04 | Bonus | The primary pacemaker of the human heart is found in the wall of which of its chambers? | Right atrium | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | The pacemaker is a patch of cells, the sinoatrial node, in the wall of the right atrium. It starts each heartbeat. |
 
-## 300. Valves in the heart and veins
+## 301. Valves in the heart and veins
 
 - **Focus:** Valves in the heart and veins work like one-way doors that keep blood from flowing backward.
 - **Lesson:** [16.3 Circulatory and Respiratory Systems](https://openstax.org/books/concepts-biology/pages/16-3-circulatory-and-respiratory-systems), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -5061,7 +5071,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R06-TU01 | Toss-up | What vasculature [VASS-kyu-lah-chur] in the human circulatory system relies on valves? | Veins | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
 | S16-R03-B17 | Bonus | The chordae tendineae [KOR-day tendin-EE-ah], which are colloquially known as the heartstrings, attach what set of structures within the heart to the heart wall? | Valves (accept: atrioventricular valves) | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | The heartstrings hold the valves between the atria and ventricles so that they do not turn inside out. |
 
-## 301. Arteries, veins and capillaries
+## 302. Arteries, veins and capillaries
 
 - **Focus:** Arteries carry blood away from the heart and veins carry it back, whatever amount of oxygen it holds. Gases and nutrients cross the thin walls of the tiny capillaries between them.
 
@@ -5083,7 +5093,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R04-B08 | Bonus | What is the term for the microscopic blood vessels across which gas and nutrient exchange occurs? | Capillaries | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
 | S11-R14-B07 | Bonus | What is the term for the process by which smooth muscle in the arterioles [ahr-TEER-ee-ohlz] relaxes, resulting in a larger diameter? | Vasodilation | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | "Vaso" means vessel, so vasodilation is the widening of a blood vessel. Narrowing is called vasoconstriction. |
 
-## 302. Red blood cells and hemoglobin
+## 303. Red blood cells and hemoglobin
 
 - **Focus:** Red blood cells, or erythrocytes, carry oxygen on hemoglobin, a protein that contains iron. They form in the bone marrow and last about 120 days.
 - **Lesson:** [18.3 Erythrocytes](https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes), OpenStax Anatomy and Physiology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -5101,7 +5111,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R11-B17 | Bonus | Which of the following is closest, in days, to the average red blood cell's circulation lifetime? W) 5 X) 20 Y) 120 Z) 300 | Y) 120 | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
 | S13-R15-B03 | Bonus | Within which of the following tissues would one find the largest number of reticulocytes [reh-TIK-yoo-loh-sites], which are immature red blood cells? W) Bone X) Heart Y) Spleen Z) Liver | W) Bone | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Red blood cells are made in the marrow inside bones, so that is where the young ones are found. |
 
-## 303. The parts of blood
+## 304. The parts of blood
 
 - **Focus:** Blood is a watery liquid called plasma that carries red cells for oxygen, white cells (leukocytes) for fighting infection and platelets for clotting. Serum is plasma without its clotting proteins.
 - **Lesson:** [40.2 Components of the Blood](https://openstax.org/books/biology-2e/pages/40-2-components-of-the-blood), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -5115,7 +5125,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R09-TU21 | Toss-up | Serum and plasma are derived from what substance in the body? | Blood | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
 | S12-R08-B05 | Bonus | A hospital technician centrifuges a vial of blood and notices a very thin milky white layer between two large layers. What can be found in these layers? W) Plasma X) Red blood cells Y) Bacteria Z) Leukocytes | Z) Leukocytes | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | When blood is spun, white blood cells and platelets settle in a thin pale layer between the plasma and the red cells. |
 
-## 304. Gas exchange in the lungs
+## 305. Gas exchange in the lungs
 
 - **Focus:** Air goes through the pharynx, larynx, trachea, bronchi and bronchioles to tiny sacs called alveoli. There oxygen enters the blood and carbon dioxide leaves it.
 - **Lesson:** [16.3 Circulatory and Respiratory Systems](https://openstax.org/books/concepts-biology/pages/16-3-circulatory-and-respiratory-systems), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -5131,7 +5141,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R09-B14 | Bonus | Prematurely-born mammals have a difficult time breathing. This is because they lack what substance that coats mature lung alveoli [al-VEE-uh-lye] to reduce surface tension? | Surfactant (accept: pulmonary surfactant) | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Surfactant is a slippery coating that keeps the alveoli from sticking shut. |
 | S14-R01-B22 | Bonus | Place the following three locations in chronological order that a breath of air will pass through during human inhalation: 1) Larynx [lair-inx]; 2) Pharynx [fair-inx]; 3) Bronchi [BRONK-eye]. | 2, 1, 3 | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
 
-## 305. Antibodies
+## 306. Antibodies
 
 - **Focus:** Antibodies, also called immunoglobulins, are Y-shaped proteins released by plasma cells, which come from B cells. Each one fits a certain antigen, which is a marker on a germ or other foreign substance.
 - **Lesson:** [Antibody](https://www.genome.gov/genetics-glossary/Antibody), National Human Genome Research Institute. Level: middle school and up. Type: short web page with a recording.
@@ -5144,7 +5154,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R05-B03 | Bonus | Which of the following is NOT a component of the innate immune system? W) Neutrophil X) Basophil Y) Natural killer cell Z) Antibody | Z) Antibody | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Innate defenses act on any germ right away. Antibodies fit one particular germ, so they belong to the adaptive immune system. |
 | S15-R10-B08 | Bonus | Which of the following best characterizes the material that is presented by antigen-presenting cells to T cells? W) Short peptides X) Protein domains Y) RNA sequences Z) DNA sequences | W) Short peptides | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Antigen-presenting cells cut a germ's proteins into short pieces, called peptides, and hold them out for T cells to check. |
 
-## 306. Allergies and histamine
+## 307. Allergies and histamine
 
 - **Focus:** An allergy is an immune reaction to a harmless substance such as pollen. In common allergies, mast cells and basophils release histamine, which causes swelling and itching, and a severe reaction of the whole body is called anaphylaxis.
 - **Lesson:** [17.4 Disruptions in the Immune System](https://openstax.org/books/concepts-biology/pages/17-4-disruptions-in-the-immune-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -5159,7 +5169,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R12-B09 | Bonus | Which of the following cell types would be most important for an allergy response? W) Neutrophils [NEW-troh-fills] X) Basophils [BAY-zoh-fils] Y) Eosinophils [ee-oh-SIN-oh-filz] Z) Monocytes | X) Basophils | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
 | S16-R08-B13 | Bonus | In which of the following situations would it be most helpful for a patient to take an antihistamine? W) After getting a papercut X) During an allergic reaction Y) After getting scratched by a rusty nail Z) During a surgical procedure | X) During an allergic reaction | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | An antihistamine blocks histamine, which the body releases in an allergic reaction. |
 
-## 307. The lymphatic system
+## 308. The lymphatic system
 
 - **Focus:** The lymphatic system is a network of vessels and organs, including the lymph nodes, tonsils and spleen. It returns extra fluid to the blood, carries fats from the small intestine and helps the immune system fight germs.
 - **Lesson:** [Components of the Lymphatic System](https://training.seer.cancer.gov/anatomy/lymphatic/components/), SEER Training, National Cancer Institute. Level: high school. Type: short web page.
@@ -5171,7 +5181,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R06-B22 | Bonus | Identify all of the following three organs that are part of the lymphatic system: 1) Tonsils; 2) Spleen; 3) Bladder. | 1, 2 | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
 | S12-R11-B15 | Bonus | Lacteals [LAK-teels] are fat-absorbing structures that are a part of what human organ system? | Lymphatic (accept: small intestine) | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Lacteals are tiny lymph vessels in the wall of the small intestine that take in fats. |
 
-## 308. The path of food
+## 309. The path of food
 
 - **Focus:** Waves of muscle called peristalsis push food through the pharynx, esophagus, stomach, small intestine and large intestine, in that order. The small intestine absorbs most nutrients, and the large intestine (colon) absorbs water.
 - **Lesson:** [16.2 Digestive System](https://openstax.org/books/concepts-biology/pages/16-2-digestive-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -5188,7 +5198,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R06-B16 | Bonus | What is the term for the rhythmic muscle contractions that move food through the human digestive system? | Peristalsis | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
 | S13-R09-B06 | Bonus | Which of the following is a major function of the large intestine? W) Mechanically breaking down food X) Chemically breaking down food Y) Absorbing nutrients Z) Absorbing water | Z) Absorbing water | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
 
-## 309. The small intestine
+## 310. The small intestine
 
 - **Focus:** Most nutrients are absorbed in the small intestine, which has three parts: the duodenum, jejunum and ileum. Finger-like villi, and much smaller microvilli on their cells, give it a very large surface.
 - **Lesson:** [Small & Large Intestine](https://training.seer.cancer.gov/anatomy/digestive/regions/intestine.html), SEER Training, National Cancer Institute. Level: high school. Type: short web page.
@@ -5200,7 +5210,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R03-TU17 | Toss-up | In what part of the digestive tract are nutrients primarily absorbed into the bloodstream? W) Stomach X) Small intestine Y) Large intestine Z) Pancreas | X) Small intestine | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
 | S11-R17-TU22 | Toss-up | What human organ is composed of the duodenum [dew-AW-den-um], jejunum [jeh-JOO-num], and ileum [ILL-ee-um]? | Small intestine | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
 
-## 310. Digestive juices and enzymes
+## 311. Digestive juices and enzymes
 
 - **Focus:** Amylase in saliva starts on starch in the mouth, and pepsin in the acid of the stomach starts on protein. The pancreas then sends the small intestine more enzymes and bicarbonate, which neutralizes the acid.
 - **Lesson:** [16.2 Digestive System](https://openstax.org/books/concepts-biology/pages/16-2-digestive-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -5217,7 +5227,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R15-B21 | Bonus | What specific acid causes the human stomach to have a low pH? | Hydrochloric acid (accept: HCl) | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | The stomach makes hydrochloric acid, HCl. |
 | S11-R14-B23 | Bonus | In humans, in order to neutralize the acidic stomach juices as they enter the small intestine, what organ produces bicarbonate as a base? | Pancreas | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
 
-## 311. What the liver does
+## 312. What the liver does
 
 - **Focus:** The liver makes bile, which breaks fat into small drops, and the gallbladder stores it. The liver also makes most of the proteins in blood plasma and stores sugar as glycogen.
 - **Lesson:** [Accessory Organs](https://training.seer.cancer.gov/anatomy/digestive/regions/accessory.html), SEER Training, National Cancer Institute. Level: high school. Type: short web page.
@@ -5230,7 +5240,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R09-B17 | Bonus | Researchers at Pacific Northwest National Lab used new proteomics methods to study blood markers in patients with cirrhosis. Cirrhosis [sur-OH-sis] is a disease in which scar tissue is laid down in what human organ? | Liver | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Heavy alcohol use or a long hepatitis infection can harm the liver for years. Scar tissue then takes the place of healthy cells, and this is cirrhosis. |
 | S12-R02-B02 | Bonus | Which of the following organs is responsible for maintaining blood sugar 4 hours after a meal? W) Skeletal muscle X) Kidney Y) Fat Z) Liver | Z) Liver | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Between meals, the liver turns its stored glycogen back into sugar and releases it into the blood. |
 
-## 312. What the kidneys do
+## 313. What the kidneys do
 
 - **Focus:** Each kidney has about a million nephrons, which filter the blood, take back useful things such as water, and leave wastes such as urea in the urine. Urine flows through the ureters to the bladder and leaves through the urethra.
 - **Lesson:** [Your Kidneys & How They Work](https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work), National Institute of Diabetes and Digestive and Kidney Diseases. Level: middle school and up. Type: web page.
@@ -5247,7 +5257,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R12-B11 | Bonus | What organ is the end target of vasopressin [VAY-zoh-pressin], which is also known as “anti-diuretic hormone”? | Kidney | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | This hormone tells the kidneys to keep water, so the body makes less urine. |
 | S13-R14-B11 | Bonus | What is the main nitrogenous waste product secreted by humans? | Urea | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | The liver turns ammonia from protein into urea, which is less harmful. |
 
-## 313. Insulin and glucagon
+## 314. Insulin and glucagon
 
 - **Focus:** When blood sugar is high, the pancreas releases insulin, which lets cells take sugar in. When it is low, the pancreas releases glucagon, which makes the liver release stored sugar.
 - **Lesson:** [16.4 Endocrine System](https://openstax.org/books/concepts-biology/pages/16-4-endocrine-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -5264,7 +5274,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R10-B22 | Bonus | What cells in the pancreas are the primary producers of the hormone insulin and are attacked by the immune system in type I diabetes? | Beta islet cells (accept: islet cells, beta cells) | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Insulin comes from the beta cells of the pancreas. In type 1 diabetes, the immune system destroys them. |
 | S14-R08-B12 | Bonus | Savannah River National Lab scientists are studying immune functions in the context of hyperglycemia. This is a condition in which there is an excess of what substance in the blood? | Sugar (accept: glucose, dextrose) | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | "Hyper-" means too much and "glyc" means sugar, so hyperglycemia is too much sugar in the blood. |
 
-## 314. Hormones and glands
+## 315. Hormones and glands
 
 - **Focus:** Endocrine glands, such as the thyroid and pancreas, release hormones into the blood, and the hormones act on cells that have matching receptors. Exocrine glands, such as sweat glands, use ducts instead.
 - **Lesson:** [16.4 Endocrine System](https://openstax.org/books/concepts-biology/pages/16-4-endocrine-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -5280,7 +5290,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R15-TU17 | Toss-up | What type of glands are connected to the epithelium [eh-pih-THEEL-ee-um] via ducts, and include sweat glands? | Exocrine | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
 | S13-R10-B03 | Bonus | Which of the following hormones requires iodine for its synthesis? W) Thyroid-stimulating hormone X) Thyroxine [thigh-ROX-in] Y) Luteinizing [LOO-tin-eye-zing] hormone Z) Testosterone | X) Thyroxine | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | The thyroid gland uses iodine to make thyroxine, the hormone that sets how fast the body uses energy. |
 
-## 315. Signals between cells
+## 316. Signals between cells
 
 - **Focus:** Autocrine signals act on the cell that sent them, paracrine signals on nearby cells, and endocrine signals travel in the blood to distant cells.
 - **Lesson:** [9.1 Signaling Molecules and Cellular Receptors](https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -5293,7 +5303,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R12-B18 | Bonus | A macrophage [MACRO-fayj] engulfs a bacterial cell and then creates molecules that trigger itself to migrate to the lymph node. What type of signaling is this? W) Endocrine [EN-doh-krin] X) Neuroendocrine [NOOR-oh-en-doh-krin] Y) Paracrine [para-krin] Z) Autocrine [auto-krin] | Z) Autocrine | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
 | S12-R17-B03 | Bonus | What type of cellular receptor is the most common and is characterized by 7 alpha helices [HEEL-ih-seez]? W) Tyrosine [TIE-row-seen] kinase [KYE-nayse] X) Repressors Y) CAR Z) GPCR | Z) GPCR | Cell Biology › Membranes and Transport | GPCR stands for G protein-coupled receptor, the largest family of receptors. The chain crosses the cell membrane seven times. |
 
-## 316. Steroid hormones
+## 317. Steroid hormones
 
 - **Focus:** Steroid hormones, such as testosterone and estrogen, are made from cholesterol and share its shape of four joined rings. They do not dissolve in water, so proteins carry them in the blood.
 - **Lesson:** [37.1 Types of Hormones](https://openstax.org/books/biology-2e/pages/37-1-types-of-hormones), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -5305,7 +5315,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R17-B03 | Bonus | What class of hormones is characteristically composed of 4 carbon rings and is usually lipid-soluble? | Steroids | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
 | S14-R16-B12 | Bonus | Which of the following best explains why estrogen in the blood is typically found attached to globular [GLAW-byoo-lur] proteins? W) It is not water-soluble X) It needs to be transported in an inactive form Y) It is quickly broken down when unbound Z) It is produced attached to these proteins | W) It is not water-soluble | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
 
-## 317. Feedback loops
+## 318. Feedback loops
 
 - **Focus:** Negative feedback pushes a change back toward normal, as when sweating cools you down or insulin lowers blood sugar. Positive feedback makes a change grow until the job is done, as in childbirth and blood clotting.
 - **Lesson:** [1.5 Homeostasis](https://openstax.org/books/anatomy-and-physiology-2e/pages/1-5-homeostasis), OpenStax Anatomy and Physiology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -5318,7 +5328,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R05-B12 | Bonus | During birth, oxytocin [ox-ee-TOW-sin] results in uterine contractions, which eventually results in the production of more oxytocin. Of what type of regulation is this an example? | Positive feedback (accept: positive feedback loop) | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
 | S12-R14-B18 | Bonus | Baroreceptors in the human brain are responsible for monitoring which of the following quantities? W) CSF acidity X) Position and stretching of smooth muscles Y) Blood pressure Z) Relative position of the head with respect to gravity | Y) Blood pressure | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Baro means pressure. Baroreceptors sense blood pressure. Most are in large arteries near the heart and in the neck, and they signal the brain. |
 
-## 318. The hypothalamus
+## 319. The hypothalamus
 
 - **Focus:** The hypothalamus is a small part of the brain that works like a thermostat for body temperature and helps keep conditions in the body steady (homeostasis). It controls the hormone system by sending signals to the pituitary gland.
 - **Lesson:** [16.6 Nervous System](https://openstax.org/books/concepts-biology/pages/16-6-nervous-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -5334,7 +5344,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R14-B01 | Bonus | What part of the brain is responsible for controlling the internal environment of the body? | Hypothalamus | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 | S12-R17-B16 | Bonus | Which of the following structures is reponsible for maintaining homeostasis [home-ee-oh-STAY-sis] in humans? W) Cerebrum [seh-REE-brum] X) Cerebellum [sarah-BELL-um] Y) Thalamus [THAL-ah-mus] Z) Hypothalamus [high-poh-THAL-ah-mus] | Z) Hypothalamus | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 
-## 319. Fight or flight
+## 320. Fight or flight
 
 - **Focus:** In danger, the sympathetic nervous system speeds up the heart, widens the pupils and slows digestion, with help from epinephrine and norepinephrine from the adrenal glands. The parasympathetic system does the opposite when the body rests.
 - **Lesson:** [16.6 Nervous System](https://openstax.org/books/concepts-biology/pages/16-6-nervous-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -5348,7 +5358,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R14-B05 | Bonus | Epinephrine [eh-pih-NEH-frin] and norepinephrine [NOR-eh-pih-NEH-frin], which are responsible for the fight or flight response, are primarily synthesized in what organ? | Adrenal glands (accept: suprarenal glands) | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | The adrenal glands sit on top of the kidneys and release both hormones. |
 | S13-R11-B06 | Bonus | In the fight-or-flight response, there is a release of what neurotransmitter that is directly synthesized from dopamine [DOPE-ah-meen]? | Norepinephrine (accept: noradrenaline; do not accept: adrenaline, epinephrine) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The body turns dopamine into norepinephrine, and then norepinephrine into epinephrine. |
 
-## 320. Parts of a neuron
+## 321. Parts of a neuron
 
 - **Focus:** A neuron receives signals on its dendrites and in its cell body, which also keeps the cell alive. Its axon then carries the signal away to other neurons, muscles or glands.
 - **Lesson:** [Neuron Diagram & Types](https://askabiologist.asu.edu/neuron-anatomy), Ask A Biologist, Arizona State University. Level: middle school. Type: web page.
@@ -5361,7 +5371,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R07-TU19 | Toss-up | Axons and dendrites are structures found in what type of cell, which is involved in signaling? | Neuron (accept: nerve cell) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 | S14-R09-TU23 | Toss-up | What part of a neuron carries a nerve impulse from the cell body to other neurons or muscles? | Axon | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 
-## 321. Synapses and neurotransmitters
+## 322. Synapses and neurotransmitters
 
 - **Focus:** A synapse is the junction where one neuron signals the next. At most synapses, chemicals called neurotransmitters cross a tiny gap and bind to receptors, while at electrical synapses the signal passes straight through.
 - **Lesson:** [16.6 Nervous System](https://openstax.org/books/concepts-biology/pages/16-6-nervous-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -5379,7 +5389,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R04-B02 | Bonus | Sandia National Lab researchers have developed a chip that models the junction at which two neurons communicate with one another. What is the name of this junction? | Synapse | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 | S14-R01-B04 | Bonus | Brookhaven National Lab researchers are developing catalysts to break down sarin [SAIR-in] gas. Sarin is a poison that inhibits what neurotransmitter-related enzyme? W) Catalase [CAT-ah-lace] X) Acetyl-cholin-esterase [ah-see-til-koh-lin-ES-tur-ace] Y) ATP synthase [SIN-thase] Z) DNA polymerase [pah-LIM-er-ace] | X) Acetylcholinesterase | Biomolecules and Metabolism › Enzymes | Acetylcholinesterase breaks down the neurotransmitter acetylcholine after each signal, and sarin blocks that enzyme. |
 
-## 322. Action potentials
+## 323. Action potentials
 
 - **Focus:** When the signals reaching a neuron pass a threshold, it fires a full electrical signal called an action potential. Below the threshold it does not fire at all, so the response is all-or-none.
 - **Lesson:** [16.6 Nervous System](https://openstax.org/books/concepts-biology/pages/16-6-nervous-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -5391,7 +5401,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R17-B02 | Bonus | Neurons have very stereotyped electro-physiological activity that behaves in an "all-or- none" pattern. What is the name of this activity? | Action potential | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 | S15-R09-B08 | Bonus | Researchers at Pacific Northwest National Lab are using neural networks to design energy-efficient buildings. In their neural networks, each node has a state of either 0 or 1. What biological phenomenon is the 1 state meant to represent? | Action potential (accept: spike; do not accept: impulse) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 
-## 323. Myelin and glial cells
+## 324. Myelin and glial cells
 
 - **Focus:** Glial cells support and feed neurons, and some of them, such as Schwann cells, wrap axons in a fatty layer called myelin. Myelin makes signals travel faster, because they jump between the gaps in it.
 - **Lesson:** [Nerve Tissue](https://training.seer.cancer.gov/anatomy/nervous/tissue.html), SEER Training, National Cancer Institute. Level: high school. Type: short web page.
@@ -5404,7 +5414,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R17-B11 | Bonus | Schwann cells are responsible for making what insulatory material in the peripheral nervous system? | Myelin | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 | S13-R08-B10 | Bonus | What protective sheath encasing neurons is lost in disorders such as multiple sclerosis or Charcot [shar-KOH]-Marie-Tooth disease? | Myelin | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | In these diseases the myelin around axons is damaged, so signals slow down or stop. |
 
-## 324. Reflexes
+## 325. Reflexes
 
 - **Focus:** A reflex is a fast automatic response. In many reflexes a sensory neuron signals the spinal cord, often through an interneuron, and a motor neuron makes a muscle act before you are aware of it.
 - **Lesson:** [16.6 Nervous System](https://openstax.org/books/concepts-biology/pages/16-6-nervous-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -5417,7 +5427,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R08-B10 | Bonus | Place the following three neurons in chronological order of activation during a reflex arc: 1) Interneuron; 2) Motor neuron; 3) Sensory neuron. | 3, 1, 2 | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 | S14-R15-B17 | Bonus | When water accidentally enters your trachea, sensory neurons send information through a reflex arc in the brain to trigger coughing. In what structure in the nervous system are the interneurons of this reflex arc located? W) Pons X) Medulla [meh-DULL-ah] Y) Cerebrum Z) Spinal cord | X) Medulla | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Some reflexes use the brainstem instead of the spinal cord. The medulla, at the bottom of the brainstem, runs the cough reflex. |
 
-## 325. Parts of the brain
+## 326. Parts of the brain
 
 - **Focus:** The cerebrum, the largest part, handles thought, the senses and voluntary movement, and the cerebellum makes movement smooth and balanced. The brainstem (midbrain, pons and medulla) joins the brain to the spinal cord, and the medulla controls breathing and heart rate.
 - **Lesson:** [Parts of the Brain](https://askabiologist.asu.edu/parts-of-the-brain), Ask A Biologist, Arizona State University. Level: middle school. Type: web page.
@@ -5427,7 +5437,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R02-TU05 | Toss-up | What is the largest and most prominent region of the human brain, which is thought to be responsible for voluntary activities? | Cerebrum | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The lesson describes the cortex, which is the outer layer of the cerebrum. |
 | S13-R13-TU04 | Toss-up | The pons and the medulla oblongata [awb-lawn-GAH-tah] are parts of what brain structure that connects the spinal cord to the rest of the brain? | Brainstem | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
-| S13-R09-TU08 | Toss-up | A stroke is most commonly caused when blood flow is cut off in what organ in the body? | Brain | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | In a stroke, blood stops reaching part of the brain, and brain cells soon die without oxygen. |
+| S13-R09-TU08 | Toss-up | A stroke is most commonly caused when blood flow is cut off in what organ in the body? | Brain | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | In most strokes, blood stops reaching part of the brain, and brain cells soon die without oxygen. |
 | S13-R15-TU01 | Toss-up | Scientists at Sandia National Lab are testing to see if electrical stimulation can improve working memory and reasoning skills. What cortex of the brain are they stimulating? W) Parietal [pah-RYE-eht-ul] X) Occipital [aw-SIP-it-ul] Y) Prefrontal Z) Temporal | Y) Prefrontal | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The prefrontal cortex, just behind the forehead, handles planning, reasoning and working memory. |
 | S11-R13-B01 | Bonus | What part of the brain coordinates the movements of the body and is thought to be the location of "muscle memory?" | Cerebellum | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 | S14-R10-B18 | Bonus | Which of the following parts of the brain is responsible for controlling heart rate and breathing? W) Cerebrum [SEH-reh-brum] X) Cerebellum [seh-reh-BELL-um] Y) Thalamus [THAL-uh-mus Z) Medulla [meh-DULL-ah] | Z) Medulla | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The medulla is the lowest part of the brainstem, and it controls breathing and heart rate. |
@@ -5436,7 +5446,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R04-B05 | Bonus | Argonne National Lab researchers are studying how to biosynthesize gold nanoparticles within hypoxic tissues. The main organ they are studying accounts for 25% of the body’s oxygen demand but only 2% of the body’s mass. What organ is this? | Brain | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The brain is only about 2 percent of the body's mass, but it uses about 20 to 25 percent of the oxygen. |
 | S15-R05-B12 | Bonus | Scientists at Lawrence Berkeley National Lab are studying the processes by which the brain continuously reshapes itself throughout life. What is the term for this process? | Plasticity (accept: neuroplasticity, neural plasticity) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Plastic means able to be shaped. The brain changes its connections as you learn, which is called plasticity. |
 
-## 326. The central and peripheral nervous systems
+## 327. The central and peripheral nervous systems
 
 - **Focus:** The brain and spinal cord form the central nervous system, wrapped in three layers called meninges and cushioned by cerebrospinal fluid. The nerves and the clusters of nerve cells called ganglia outside them form the peripheral nervous system.
 - **Lesson:** [16.6 Nervous System](https://openstax.org/books/concepts-biology/pages/16-6-nervous-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -5450,7 +5460,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R01-B22 | Bonus | What is the adjective for the part of the human nervous system that is divided into the sensory division and the motor division? | Peripheral | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The peripheral nervous system has sensory nerves, which bring signals in, and motor nerves, which carry signals out. |
 | S13-R15-B16 | Bonus | The brain and spinal cord are wrapped in three layers of connective tissue. Collectively, these layers of connective tissue are called what? | Meninges | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 
-## 327. Alzheimer's disease
+## 328. Alzheimer's disease
 
 - **Focus:** Alzheimer's disease is the most common cause of dementia, a loss of memory and thinking. In the brain, clumps of a protein called amyloid beta build up as plaques, but scientists do not yet fully know the cause.
 - **Lesson:** [Alzheimer's disease: MedlinePlus Genetics](https://medlineplus.gov/genetics/condition/alzheimers-disease/), MedlinePlus, National Library of Medicine. Level: middle school and up. Type: web page.
@@ -5462,7 +5472,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R08-TU14 | Toss-up | Aggregation of tau protein and formation of beta-amyloid plaques are hallmarks of which of the following human diseases? W) Huntington's X) Parkinson's Y) Alzheimer's Z) Lou Gehrig's | Y) Alzheimer's | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Tangles of another protein, called tau, are the second main sign of Alzheimer's disease in the brain. |
 | S14-R06-TU10 | Toss-up | What disease, which is the leading cause of dementia, is characterized by the formation of beta-amyloid plaques in the brain? | Alzheimer's | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
 
-## 328. Dopamine and Parkinson's disease
+## 329. Dopamine and Parkinson's disease
 
 - **Focus:** Dopamine is a chemical messenger (neurotransmitter) that helps control movement. In Parkinson's disease, the neurons that make it, in a part of the brain called the substantia nigra, slowly die.
 - **Lesson:** [Parkinson's Disease](https://medlineplus.gov/parkinsonsdisease.html), MedlinePlus, National Library of Medicine. Level: middle school and up. Type: web page.
@@ -5474,7 +5484,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R08-B13 | Bonus | Which of the following populations of cells is likely to be most dramatically reduced in the brain of a patient with Parkinson's disease? W) Leukocytes X) Astroglia [ass-TRAW-glee-ah] Y) Motor neurons Z) Dopaminergic [dope-ah-min-UR-jik] neurons | Z) Dopaminergic neurons | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
 | S16-R08-B04 | Bonus | Scientists supported by the Department of Energy are studying the most common catecholamine neurotransmitter in the brain. What is the name of this compound? | Dopamine | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Dopamine is the most common of the brain's catecholamines, a family that also includes norepinephrine and epinephrine. |
 
-## 329. How the eye works
+## 330. How the eye works
 
 - **Focus:** Light passes through the clear cornea, the pupil and the lens, which focuses it on the retina at the back of the eye, and the colored iris sets the size of the pupil. The retina turns light into signals, and the optic nerve carries them to the brain.
 - **Lesson:** [How the Eyes Work](https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work), National Eye Institute. Level: middle school and up. Type: short web page.
@@ -5491,7 +5501,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R05-B04 | Bonus | Scientists at Oak Ridge National Lab have been studying glaucoma drugs, which are drugs designed to treat a disease of what human organ? | Eye | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Glaucoma is an eye disease that damages the optic nerve. |
 | S14-R12-B08 | Bonus | In order to fix nearsightedness, a lens must have at least one surface with what type of curvature? | Concave | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | A nearsighted eye focuses light in front of the retina. A concave lens, which curves inward, spreads the light so that it focuses farther back. |
 
-## 330. Rods, cones and color vision
+## 331. Rods, cones and color vision
 
 - **Focus:** The retina has two kinds of light-sensing cells (photoreceptors): rods work in dim light and do not see color, and cones see color in brighter light. Most people have three types of cones, for red, green and blue light.
 
@@ -5510,7 +5520,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R12-B23 | Bonus | In the normal human eye, how many distinct types of cone cells are there? | 3 | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 | S15-R03-B07 | Bonus | What part of the eye contains photoreceptors and is responsible for detecting light? | Retina | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 
-## 331. How the ear works
+## 332. How the ear works
 
 - **Focus:** Sound shakes the eardrum (tympanic membrane), then three tiny bones (malleus, incus and stapes), and then the cochlea, which turns it into nerve signals. The semicircular canals sense turning of the head and help with balance.
 - **Lesson:** [14.1 Sensory Perception](https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception), OpenStax Anatomy and Physiology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -5525,7 +5535,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R11-B08 | Bonus | What membrane transmits sound from the external auditory canal to the middle ear? | Tympanic membrane (accept: eardrum) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 | S14-R01-B18 | Bonus | What structure connects the middle ear to the throat? | Eustachian tube (accept: auditory tube, pharyngotympanic tube) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The Eustachian tube joins the middle ear to the throat and keeps the air pressure even. |
 
-## 332. Three types of muscle
+## 333. Three types of muscle
 
 - **Focus:** Skeletal muscle moves bones and is under voluntary control, while cardiac and smooth muscle work without conscious control. Skeletal and cardiac muscle have stripes (striated), and smooth muscle does not.
 
@@ -5549,7 +5559,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R17-B13 | Bonus | Identify all of the following four structures whose musculature is primarily composed of smooth muscle: 1) Heart; 2) Stomach; 3) Artery; 4) Bicep. | 2, 3 | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 | S14-R13-B16 | Bonus | Identify all of the following three types of muscles that are controlled by the autonomic nervous system: 1) Skeletal; 2) Cardiac; 3) Smooth. | 2, 3 | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 
-## 333. How muscles contract
+## 334. How muscles contract
 
 - **Focus:** In units called sarcomeres, myosin pulls on actin so that the two kinds of filament slide past each other, using ATP. The filaments keep their length, but the sarcomere gets shorter.
 - **Lesson:** [16.5 Musculoskeletal System](https://openstax.org/books/concepts-biology/pages/16-5-musculoskeletal-system), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -5561,7 +5571,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R17-B22 | Bonus | What is the term for the functional units that compose skeletal myofibrils [my-oh-FYE-brils]? | Sarcomeres | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 | S11-R16-B21 | Bonus | What is the adjective for the type of muscle contraction that involves the muscle remaining the same length throughout the contraction? | Isometric | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | In an isometric contraction the muscle pulls but stays the same length, as when you hold a heavy bag still. "Iso-" means same, and "metric" means measure. |
 
-## 334. Types of joints
+## 335. Types of joints
 
 - **Focus:** Synovial joints hold slippery synovial fluid, and their shape sets how they move. The hip and shoulder are ball-and-socket joints, and the knee and elbow bend like hinges.
 - **Lesson:** [38.3 Joints and Skeletal Movement](https://openstax.org/books/biology-2e/pages/38-3-joints-and-skeletal-movement), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -5574,7 +5584,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R12-TU18 | Toss-up | What fluid bathes the inside of a joint capsule and lubricates movement? | Synovial fluid | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 | S12-R01-B18 | Bonus | Which of the following types of joints can be found in the knuckles of a human index finger? W) Saddle X) Pivot Y) Gliding Z) Ellipsoid | Z) Ellipsoid | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The large knuckles, where the fingers meet the hand, move two ways. Their shape is called ellipsoid or condyloid. |
 
-## 335. Cartilage and tendons
+## 336. Cartilage and tendons
 
 - **Focus:** Tendons join muscle to bone, and ligaments join bone to bone. Cartilage cushions the ends of bones and gives the ears and nose their bendy shape.
 - **Lesson:** [4.3 Connective Tissue Supports and Protects](https://openstax.org/books/anatomy-and-physiology-2e/pages/4-3-connective-tissue-supports-and-protects), OpenStax Anatomy and Physiology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -5587,7 +5597,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R05-TU06 | Toss-up | Scientists supported by the Department of Energy are studying the structures that connect muscle to bone. What is the name of these structures? | Tendons | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 | S16-R07-B15 | Bonus | Scientists supported by the Department of Energy are developing materials to serve as artificial connections between muscle and bone. What is the term for the natural version of these structures? | Tendons | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 
-## 336. Collagen
+## 337. Collagen
 
 - **Focus:** Collagen is the strong fiber protein in connective tissue such as tendons, skin and bone, and cells called fibroblasts make much of it. In bone, collagen keeps the bone from being brittle, and crystals that contain calcium phosphate make it hard.
 - **Lesson:** [4.3 Connective Tissue Supports and Protects](https://openstax.org/books/anatomy-and-physiology-2e/pages/4-3-connective-tissue-supports-and-protects), OpenStax Anatomy and Physiology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -5599,7 +5609,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R13-B19 | Bonus | Bones are primarily composed of calcium phosphate and what fibrous protein? | Collagen | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 | S12-R14-B21 | Bonus | Identify all of the following three cell types that secrete collagen: 1) Monocyte [MAWN-oh-site]; 2) Fibroblast; 3) Erythrocyte [eh-RITH-roh-site]. | 2 | Cell Biology › Cell Structure and Organelles | Direct |
 
-## 337. From egg to embryo
+## 338. From egg to embryo
 
 - **Focus:** Eggs form in the ovary, and a sperm usually fertilizes the egg in the fallopian tube, also called the oviduct. The fertilized egg divides and becomes a hollow ball called a blastocyst, which attaches to the lining of the uterus (implantation).
 - **Lesson:** [18.3 Human Reproduction](https://openstax.org/books/concepts-biology/pages/18-3-human-reproduction), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -5614,7 +5624,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R13-B08 | Bonus | While the Eutherian [yoo-THEER-ee-an] egg implants in the uterus, it is typically fertilized in what reproductive structure? | Fallopian tubes (accept: uterine tubes, salpinges, salpinx, ampulla) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Fertilization usually happens in the fallopian tube, which is another name for the oviduct. It is the embryo, not the unfertilized egg, that implants later. |
 | S16-R08-B01 | Bonus | What is the term for the structure that implants into the endometrium during mammalian development? W) Blastocyst X) Gastrula Y) Chorionic villus Z) Fetus | W) Blastocyst | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
 
-## 338. Energy sources and forms
+## 339. Energy sources and forms
 
 - **Focus:** A primary source, such as coal, sunlight or uranium, is found in nature, while electricity is secondary because it is made from another source. Renewable sources are replaced naturally, but fossil fuels and uranium are not.
 - **Lesson:** [Sources of energy](https://www.eia.gov/energyexplained/what-is-energy/sources-of-energy.php), U.S. Energy Information Administration. Level: high school. Type: web page.
@@ -5626,7 +5636,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R11-TU09 | Toss-up | Which of the following energy sources is nonrenewable? W) Solar X) Wind Y) Uranium Z) Geothermal | Y) Uranium | Energy Fundamentals › Forms, Units and Conversion of Energy | Uranium is dug out of the ground and is not replaced, so it is nonrenewable, even though it is not a fossil fuel. |
 | S11-R04-TU16 | Toss-up | Which of the following is not a form of energy? W) Petroleum X) Nuclear Y) Chemical Z) Thermal | W) Petroleum | Energy Fundamentals › Forms, Units and Conversion of Energy | Petroleum is a source of energy. The form of energy stored in it is chemical energy. |
 
-## 339. Energy use in the United States
+## 340. Energy use in the United States
 
 - **Focus:** Most energy used in the United States comes from nonrenewable sources, with petroleum first and natural gas second. Factories (industry) and transportation use the most, and homes and businesses use less.
 - **Lesson:** [U.S. energy facts explained](https://www.eia.gov/energyexplained/us-energy-facts/), U.S. Energy Information Administration. Level: high school. Type: web page.
@@ -5635,13 +5645,13 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S11-R06-TU14 | Toss-up | Which of the following is closest to the percentage of the energy used in the United States that comes from non-renewable sources? W) 60 X) 70 Y) 80 Z) 90 | Z) 90 | Energy Data, Policy and Research › Energy Data and Policy | About 90 percent comes from nonrenewable sources: oil, natural gas, coal and nuclear energy. |
-| S11-R14-TU12 | Toss-up | According to the U.S. Energy Information Administration, which of the following industrial sectors is responsible for the largest total energy use in the United States? W) Chemical production X) Steel making Y) Cement making Z) Petroleum refining | Z) Petroleum refining | Energy Data, Policy and Research › Energy Data and Policy | The official answer is petroleum refining, from older government data. Making chemicals is also one of the largest uses. |
+| S11-R14-TU12 | Toss-up | According to the U.S. Energy Information Administration, which of the following industrial sectors is responsible for the largest total energy use in the United States? W) Chemical production X) Steel making Y) Cement making Z) Petroleum refining | Z) Petroleum refining | Energy Data, Policy and Research › Energy Data and Policy | The official answer is petroleum refining, from older government data. In the 2022 survey, making chemicals used the most. |
 | S11-R15-TU02 | Toss-up | From 1973 to 2008, the percentage of the world's electricity produced by natural gas almost doubled. In the same period, the percentage produced by another fuel source dropped from 25% to 5%. What fuel source is this? | Oil | Energy Data, Policy and Research › Energy Data and Policy | After oil prices jumped in the 1970s, power plants burned much less oil, so its share fell from 25 percent to 5 percent. |
 | S11-R02-B16 | Bonus | What does the acronym OPEC stand for? | Organization of Petroleum Exporting Countries | Energy Data, Policy and Research › Energy Data and Policy | OPEC is the Organization of the Petroleum Exporting Countries, a group of countries that sell oil. |
 | S11-R03-B11 | Bonus | What nonrenewable fuel source represents the largest percentage of US energy consumption? | Petroleum (accept: oil) | Energy Data, Policy and Research › Energy Data and Policy | Petroleum, or oil, is the largest source, mainly because cars, trucks and planes run on it. |
 | S11-R14-B12 | Bonus | Rank the following sectors by total annual energy consumption in the U.S., from least amount of energy consumed to greatest: 1) Residential; 2) Transportation; 3) Commercial; 4) Industrial. | 3, 1, 2, 4 (commercial, residential, transportation, industrial) | Energy Data, Policy and Research › Energy Data and Policy | Factories use the most and moving people and goods comes second. Homes use more than shops and offices. |
 
-## 340. How homes use energy
+## 341. How homes use energy
 
 - **Focus:** Heating rooms takes the largest share of energy in an average American home. Water heating, air conditioning, lights and appliances share the rest.
 - **Lesson:** [Energy use in homes](https://www.eia.gov/energyexplained/use-of-energy/homes.php), U.S. Energy Information Administration. Level: high school. Type: web page.
@@ -5653,7 +5663,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R14-B05 | Bonus | In the modern American home, what represents the largest portion of energy usage? W) Refrigeration X) Electronics Y) Lighting Z) Heating | Z) Heating | Storage, Delivery and End Use › Energy Use in Buildings and Transportation | Heating is the largest use, well ahead of refrigerators, lights and electronics. |
 | S11-R09-B07 | Bonus | According to the US Energy Information Administration, in cents per kilowatt-hour, which of the following is closest to the average cost of electricity for an American household in 2014? W) 2 X) 6 Y) 12 Z) 16 | Y) 12 | Energy Data, Policy and Research › Energy Data and Policy | The average price in 2014 was about 12 cents per kilowatt-hour. It is higher today. |
 
-## 341. Appliance power and efficiency
+## 342. Appliance power and efficiency
 
 - **Focus:** Devices that make heat, such as hair dryers and dishwashers, usually need the most power, about 1,000 watts or more. An efficient device does the same job with less energy, as an LED does by wasting less energy as heat.
 - **Lesson:** [Energy efficiency and conservation](https://www.eia.gov/energyexplained/use-of-energy/efficiency-and-conservation.php), U.S. Energy Information Administration. Level: high school. Type: web page.
@@ -5667,7 +5677,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R09-B02 | Bonus | Order the following three types of light bulb from least to most efficient: 1) LED; 2) Fluorescent; 3) Incandescent. | 3, 2, 1 | Storage, Delivery and End Use › Energy Use in Buildings and Transportation | An incandescent bulb wastes most of its energy as heat, a fluorescent bulb wastes less, and an LED wastes the least. |
 | S11-R03-B18 | Bonus | Government agencies and utilities offer various incentives to encourage people to improve the energy efficiency of buildings and vehicles. Which of the following is NOT a typical incentive? W) Tax credits X) Loans or loan guarantees Y) Hardware installation Z) Rebates | Y) Hardware installation | Energy Data, Policy and Research › Energy Data and Policy | Tax credits, loans and rebates all help people pay. Installing the equipment for you is not a usual incentive. |
 
-## 342. Heat pumps and dehumidifiers
+## 343. Heat pumps and dehumidifiers
 
 - **Focus:** A heat pump does not make heat, but moves it from one place to another, using the air, the ground or water as its source. A refrigerator and a dehumidifier move heat in the same way, with a cold coil called an evaporator.
 - **Lesson:** [Geothermal heat pumps](https://www.eia.gov/energyexplained/geothermal/geothermal-heat-pumps.php), U.S. Energy Information Administration. Level: high school. Type: web page.
@@ -5678,7 +5688,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R11-TU01 | Toss-up | Which of the following is not a type of heat pump? W) Air-to-air X) Radiant Y) Geothermal Z) Water source | X) Radiant | Storage, Delivery and End Use › Energy Use in Buildings and Transportation | Heat pumps are named for where the heat comes from: air, ground (geothermal) or water. Radiant describes a way that heat travels. |
 | S11-R15-B09 | Bonus | Which of the following changes will NOT increase the efficiency of a dehumidifier? W) A higher temperature evaporator X) Higher surface area of the coils Y) A higher coefficient of performance on the compressor Z) Better fan bearings | W) A higher temperature evaporator | Storage, Delivery and End Use › Energy Use in Buildings and Transportation | Water from the air condenses on the cold evaporator, so a warmer evaporator collects less water. |
 
-## 343. Which way to face the Sun
+## 344. Which way to face the Sun
 
 - **Focus:** North of the tropics the Sun is in the southern half of the sky at midday, so a surface facing south gets the most sunlight over a day. The Sun is in the west in the late afternoon.
 - **Lesson:** [Where solar is found and used](https://www.eia.gov/energyexplained/solar/where-solar-is-found.php), U.S. Energy Information Administration. Level: high school. Type: web page.
@@ -5689,7 +5699,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R13-TU04 | Toss-up | What cardinal direction should solar panels face, if a power utility’s primary goal is to combat peak electricity demand? | West | Energy Sources and Power Generation › Renewable Energy | People use the most electricity in the late afternoon, when the Sun is in the west, so panels facing west help the most then. |
 | S11-R07-B03 | Bonus | To maximize solar energy absorption in the northern hemisphere, the front of a building constructed for passive solar should face what direction? W) North X) South Y) East Z) West | X) South | Storage, Delivery and End Use › Energy Use in Buildings and Transportation | In the Northern Hemisphere, windows that face south take in the most sunlight, which warms the building. |
 
-## 344. Electric, hybrid and gasoline cars
+## 345. Electric, hybrid and gasoline cars
 
 - **Focus:** A hybrid has a small battery charged by its engine and brakes, a plug-in hybrid has a bigger one that can be charged from an outlet, and an all-electric car runs only on its battery. Gasoline cars lose most of their fuel's energy as heat.
 - **Lesson:** [Electric Vehicles](https://afdc.energy.gov/vehicles/electric), U.S. Department of Energy, Alternative Fuels Data Center. Level: high school. Type: web page.
@@ -5700,7 +5710,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R12-B04 | Bonus | Electric vehicles convert about 60% of the electrical energy from the grid to power at the wheels. In a gasoline-powered vehicle, which of the following is closest to the percentage of the energy stored in gasoline that is converted to energy at the wheels? W) 5 X) 10 Y) 20 Z) 50 | Y) 20 | Storage, Delivery and End Use › Energy Use in Buildings and Transportation | Only about 20 percent of the energy in gasoline reaches the wheels, and most of the rest is lost as heat. |
 | S11-R17-B12 | Bonus | Rank the following types of vehicles in terms of increasing reliance on a battery to drive the vehicle: 1) Plug-in hybrid; 2) Clean diesel; 3) All-electric; 4) Hybrid | 2, 4, 1, 3 (accept: clean diesel, hybrid, plug-in hybrid, all-electric) | Storage, Delivery and End Use › Energy Use in Buildings and Transportation | From least to most battery use, the order is clean diesel, hybrid, plug-in hybrid, all-electric. |
 
-## 345. Octane and cetane numbers
+## 346. Octane and cetane numbers
 
 - **Focus:** The octane number rates gasoline by how well it resists knocking, which is when some fuel ignites by itself instead of from the spark. The cetane number rates diesel fuel by how quickly it ignites.
 - **Lesson:** [Octane in depth](https://www.eia.gov/energyexplained/gasoline/octane-in-depth.php), U.S. Energy Information Administration. Level: high school. Type: web page.
@@ -5711,7 +5721,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R17-TU07 | Toss-up | By definition, what is the octane number of heptane? | Zero | Storage, Delivery and End Use › Energy Use in Buildings and Transportation | The octane scale gives heptane 0 because it knocks very easily, and isooctane 100. |
 | S12-R11-TU04 | Toss-up | What is the name for the value that is used to rate the performance of diesel fuels? | Cetane number (accept: cetane rating, CN) | Storage, Delivery and End Use › Energy Use in Buildings and Transportation | Diesel is rated by its cetane number, and gasoline by its octane number. |
 
-## 346. Refining crude oil
+## 347. Refining crude oil
 
 - **Focus:** A refinery heats crude oil and separates it by boiling point, which is called distillation. Small molecules, as in propane and gasoline, boil first and rise, while big ones, as in asphalt, stay at the bottom.
 - **Lesson:** [The refining process](https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php), U.S. Energy Information Administration. Level: high school. Type: web page.
@@ -5723,7 +5733,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R04-B16 | Bonus | Identify all of the following four products that can be produced from the processing and refinement of petroleum: 1) Asphalt; 2) Paraffin; 3) Kerosene; 4) Propane. | All (1, 2, 3, 4) | Energy Sources and Power Generation › Fossil Fuels | Asphalt, paraffin wax, kerosene and propane all come from petroleum. |
 | S11-R12-B10 | Bonus | Typically, gasoline contains hydrocarbons that contain a number of carbon atoms per molecule in which of the following ranges? W) From 4 to 12 inclusive X) From 13 to 18 inclusive Y) From 19 to 26 inclusive Z) From 27 to 32 inclusive | W) From 4 to 12 inclusive | Energy Sources and Power Generation › Fossil Fuels | Gasoline molecules have about 4 to 12 carbon atoms, and heavier fuels have more. |
 
-## 347. What coal is used for
+## 348. What coal is used for
 
 - **Focus:** Most coal is burned to make electricity, and some is baked into coke, which is used to turn iron ore into iron for steel. Coal can also be turned into a gas that contains hydrogen and carbon monoxide.
 - **Lesson:** [Use of coal](https://www.eia.gov/energyexplained/coal/use-of-coal.php), U.S. Energy Information Administration. Level: high school. Type: web page.
@@ -5734,7 +5744,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R04-B08 | Bonus | Coal is primarily used to generate electricity. Which of the following is the second largest use of coal? W) Heating homes X) Running factories Y) Fueling trains Z) Smelting and steelmaking | Z) Smelting and steelmaking | Energy Sources and Power Generation › Fossil Fuels | After electricity, the second largest use of coal is smelting and making steel. |
 | S11-R10-B08 | Bonus | Which product of coal gasification can be used for power production? W) Hydrogen sulfide X) Oxygen Y) Carbon dioxide Z) Hydrogen | Z) Hydrogen | Energy Sources and Power Generation › Fossil Fuels | Coal gasification makes hydrogen and carbon monoxide, and the hydrogen can be burned to make power. |
 
-## 348. Where coal is found
+## 349. Where coal is found
 
 - **Focus:** The United States has the largest coal reserves, but China mines the most coal each year. Coal reserves are the coal still in the ground that can be mined.
 - **Lesson:** [How much coal is left](https://www.eia.gov/energyexplained/coal/how-much-coal-is-left.php), U.S. Energy Information Administration. Level: high school. Type: web page.
@@ -5746,7 +5756,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R08-TU09 | Toss-up | While the United States has the largest known coal reserves on Earth, what country produces the most coal annually, accounting for roughly half of the coal produced worldwide? | China | Energy Data, Policy and Research › Energy Data and Policy | China mines about half of the world's coal each year. |
 | S11-R04-TU08 | Toss-up | In which of the following states would you not expect to find a coal mine? W) Nevada X) Illinois Y) Louisiana Z) North Dakota | W) Nevada | Energy Sources and Power Generation › Fossil Fuels | Nevada is the one state on this list without coal mines. Illinois, Louisiana and North Dakota have mined coal. |
 
-## 349. How hydrogen is made
+## 350. How hydrogen is made
 
 - **Focus:** In steam reforming, hot steam reacts with methane from natural gas to make hydrogen and carbon monoxide. In the water-gas shift reaction, that carbon monoxide reacts with more steam to make carbon dioxide and more hydrogen.
 - **Lesson:** [Hydrogen production](https://www.eia.gov/energyexplained/hydrogen/production-of-hydrogen.php), U.S. Energy Information Administration. Level: high school. Type: web page.
@@ -5757,7 +5767,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R06-TU10 | Toss-up | Steam reforming is a process used to produce hydrogen gas. What molecule is used as a fuel for steam reforming? | Methane | Energy Sources and Power Generation › Renewable Energy | Steam reforming starts with methane, CH₄, which is the main part of natural gas. |
 | S11-R16-TU10 | Toss-up | In the water-gas shift reaction, what gas reacts with water? | Carbon monoxide | Energy Sources and Power Generation › Renewable Energy | The water-gas shift reaction is CO + H₂O → CO₂ + H₂, so the gas that reacts with water is carbon monoxide. |
 
-## 350. Biofuels from plants
+## 351. Biofuels from plants
 
 - **Focus:** Ethanol is made by fermenting sugar from crops such as corn and sugarcane, and is mixed with gasoline. Biodiesel is made from vegetable oils, such as soybean oil, and from animal fats.
 - **Lesson:** [Biodiesel, renewable diesel, and other biofuels](https://www.eia.gov/energyexplained/biofuels/biodiesel-rd-other-basics.php), U.S. Energy Information Administration. Level: high school. Type: web page.
@@ -5770,7 +5780,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R10-B01 | Bonus | DOE researchers at Idaho National Lab are developing practical methods to reduce the cost of biodiesel production. From which of the following stocks is biodiesel made? W) Corn X) Wheat Y) Vegetable oil Z) Algae | Y) Vegetable oil | Energy Sources and Power Generation › Renewable Energy | Most biodiesel is made from vegetable oil. Corn and wheat are used for ethanol, and fuel from algae is still mostly experimental. |
 | S12-R10-B07 | Bonus | Bioethanol is often treated with molecular [moh-LEK-yoo-lur] sieves [sivs] or zeolites before it is mixed with gasoline to make E10. What substance is being removed from the ethanol during this treatment? | Water (accept: H₂O) | Energy Sources and Power Generation › Renewable Energy | Fermentation leaves water in the ethanol, and molecular sieves trap that water before the ethanol is mixed with gasoline. |
 
-## 351. Energy from biomass and waste
+## 352. Energy from biomass and waste
 
 - **Focus:** Biomass is material from plants and animals, and wood is its oldest and best known fuel. It can be burned, turned into liquid or gas fuel, or heated without oxygen, which is called pyrolysis.
 - **Lesson:** [Biomass explained](https://www.eia.gov/energyexplained/biomass/), U.S. Energy Information Administration. Level: high school. Type: web page.
@@ -5783,7 +5793,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R13-B04 | Bonus | Waste-to-energy plants generally cost more to operate than coal-fired plants. What benefit do they provide? W) Fewer sulfur emissions X) Fewer nitrogen emissions Y) More efficient burning Z) Reducing landfill disposal | Z) Reducing landfill disposal | Energy Sources and Power Generation › Renewable Energy | Waste-to-energy plants burn trash, so much less of it goes to landfills. |
 | S12-R05-B04 | Bonus | What reaction, in which the starting material is decomposed in the presence of high temperatures without oxygen, is used to make biochar? | Pyrolysis | Energy Sources and Power Generation › Renewable Energy | Pyrolysis breaks material down with high heat and no oxygen, and the solid carbon left is biochar. |
 
-## 352. Geothermal power
+## 353. Geothermal power
 
 - **Focus:** Geothermal power uses heat from inside the Earth, and in the United States most of it is in the western states. The three kinds of plants are dry steam, flash steam and binary cycle.
 - **Lesson:** [Geothermal power plants](https://www.eia.gov/energyexplained/geothermal/geothermal-power-plants.php), U.S. Energy Information Administration. Level: high school. Type: web page.
@@ -5795,7 +5805,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R07-TU11 | Toss-up | Which of the following areas of the United States has the most potential for geothermal energy? W) Northeast X) Southeast Y) Northwest Z) Southwest | Y) Northwest | Energy Sources and Power Generation › Renewable Energy | The official answer is the Northwest, where volcanoes bring heat close to the surface. |
 | S11-R16-TU08 | Toss-up | What is the most common type of geothermal plant? | Flash steam | Energy Sources and Power Generation › Renewable Energy | Flash steam plants are the most common. Hot water under pressure turns into steam when its pressure drops. |
 
-## 353. Power from wind turbines
+## 354. Power from wind turbines
 
 - **Focus:** The power in wind goes with the cube of its speed, so twice the wind speed gives eight times the power. Taller towers, longer blades and windy places, such as the sea, give more power.
 - **Lesson:** [Types of wind turbines](https://www.eia.gov/energyexplained/wind/types-of-wind-turbines.php), U.S. Energy Information Administration. Level: high school. Type: web page.
@@ -5808,7 +5818,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R11-B09 | Bonus | According to the American Wind Energy Association, wind energy is currently on pace to meet which of the following percentages of U.S. electricity production by 2020? W) 5 X) 10 Y) 15 Z) 20 | X) 10 | Energy Sources and Power Generation › Renewable Energy | The forecast in this question was about 10 percent of electricity by 2020. |
 | S11-R01-B14 | Bonus | Which of the following is not a potential environmental concern related to concentrating solar plants? W) Generation of high temperatures X) Wildlife strikes with turbines Y) Use of large land areas Z) Use of water for cooling | X) Wildlife strikes with turbines | Energy Sources and Power Generation › Renewable Energy | Birds and bats hit wind turbines. A solar plant uses mirrors to collect sunlight and has no wind turbine blades. |
 
-## 354. Tidal power
+## 355. Tidal power
 
 - **Focus:** A tidal barrage is like a dam across a bay, and water flowing through it as the tide rises or falls turns turbines. The largest one is Sihwa Lake in South Korea.
 - **Lesson:** [Tidal power](https://www.eia.gov/energyexplained/hydropower/tidal-power.php), U.S. Energy Information Administration. Level: high school. Type: web page.
@@ -5818,7 +5828,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R15-TU09 | Toss-up | Six tidal barrage power plants are currently operating throughout the world. Which of the following nations leads the world in installed tidal energy capacity? W) South Korea X) China Y) Canada Z) Russia | W) South Korea | Energy Sources and Power Generation › Renewable Energy | South Korea leads because its Sihwa Lake plant, at 254 megawatts, is the largest tidal plant. |
 
-## 355. How efficient power plants are
+## 356. How efficient power plants are
 
 - **Focus:** Efficiency is useful energy out divided by energy in, and a usual steam turbine plant turns only about one third of its heat into electricity. Combined heat and power, or cogeneration, also uses the leftover heat, for example to warm buildings.
 - **Lesson:** [What Is CHP?](https://www.epa.gov/chp/what-chp), U.S. Environmental Protection Agency. Level: high school. Type: web page.
@@ -5830,7 +5840,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R15-TU07 | Toss-up | What technology incorporates both electricity production and use of waste thermal energy to provide system efficiencies above 70%? | Combined heat and power (accept: CHP, cogeneration) | Energy Fundamentals › Forms, Units and Conversion of Energy | Combined heat and power, also called CHP or cogeneration, makes electricity and also uses the waste heat. |
 | S11-R07-TU16 | Toss-up | Today's nuclear power reactors convert about 4 percent of the potential energy in their fuel to make electricity. A new class of fuel being developed at DOE National Labs may increase this amount to 20 percent. In doing so, by what factor would the efficiency of the process be multiplied? | 5 | Energy Fundamentals › Forms, Units and Conversion of Energy | Going from 4 percent to 20 percent multiplies the efficiency by 20 ÷ 4, which is 5. |
 
-## 356. Nuclear fuel and its waste
+## 357. Nuclear fuel and its waste
 
 - **Focus:** Reactor fuel is made of uranium dioxide pellets stacked inside metal tubes called cladding. Used fuel stays very radioactive, and in the United States most of it is kept at the power plants.
 - **Lesson:** [The nuclear fuel cycle](https://www.eia.gov/energyexplained/nuclear/the-nuclear-fuel-cycle.php), U.S. Energy Information Administration. Level: high school. Type: web page.
@@ -5843,7 +5853,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R14-B13 | Bonus | Scientists at SLAC [slack] are developing methods to extract uranium from the largest reservoir of uranium, which is also completely untapped. Where is this untapped uranium most likely to be found? | Oceans (accept: sea water) | Energy Sources and Power Generation › Nuclear Energy | The oceans hold far more uranium than all the known deposits on land, but it is spread very thin. |
 | S13-R17-B01 | Bonus | Scientists at Oak Ridge National Lab have designed a fuel rod cladding alloy made of iron, chromium, and aluminum to replace current zirconium alloys. Which of the following is the best description of the functionality of the fuel rod cladding? W) Maximal absorption of neutrons X) Minimal absorption of neutrons Y) Low thermal conductivity Z) Low melting temperature | X) Minimal absorption of neutrons | Energy Sources and Power Generation › Nuclear Energy | Neutrons keep the chain reaction going, so the cladding should absorb as few of them as possible. |
 
-## 357. Nuclear power for spacecraft
+## 358. Nuclear power for spacecraft
 
 - **Focus:** A radioisotope thermoelectric generator turns the heat of radioactive decay into electricity with no moving parts. NASA uses plutonium-238 for it because it gives off steady heat for many years.
 - **Lesson:** [Radioisotope Power Systems](https://science.nasa.gov/planetary-science/programs/radioisotope-power-systems/), NASA. Level: high school. Type: web page.
@@ -5853,7 +5863,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R16-B10 | Bonus | The radioisotope thermoelectric generators used by NASA to power spacecraft primarily use what radioactive element as a heat source? | Plutonium | Energy Sources and Power Generation › Nuclear Energy | The heat comes from the radioactive decay of plutonium-238, not from splitting uranium atoms. |
 
-## 358. Tokamaks and fusion
+## 359. Tokamaks and fusion
 
 - **Focus:** Fusion needs matter so hot that it becomes plasma, a gas of charged particles. A tokamak is a machine shaped like a donut that holds the plasma in place with magnetic fields.
 - **Lesson:** [DOE Explains...Tokamaks](https://www.energy.gov/science/doe-explainstokamaks), U.S. Department of Energy. Level: high school. Type: web page.
@@ -5864,7 +5874,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R10-B12 | Bonus | Researchers at Oak Ridge National Lab are developing methods to prevent damage to tokamaks [TOH-kah-maks] during operation. For what application are tokamaks designed? W) Containment of antimatter X) Generation of high-pressure environments Y) Creation of high-intensity ion beams Z) Sustained nuclear fusion | Z) Sustained nuclear fusion | Energy Sources and Power Generation › Nuclear Energy | A tokamak is built to keep nuclear fusion going by holding hot plasma with magnetic fields. |
 | S15-R07-B15 | Bonus | Scientists at the DIII-D [D3D] National Fusion Facility are studying nuclear fusion. In what state of matter is the substance they are fusing? | Plasma | Energy Sources and Power Generation › Nuclear Energy | At fusion temperatures, electrons are pulled away from atoms, so the fuel is a plasma. |
 
-## 359. How lithium-ion and sodium-ion batteries work
+## 360. How lithium-ion and sodium-ion batteries work
 
 - **Focus:** In these rechargeable batteries, ions move between a carbon anode and a metal oxide cathode, slipping between the layers of the material, which is called intercalation. Sodium-ion batteries work in the same way with cheaper sodium but usually store less energy for their weight.
 - **Lesson:** [Lithium-Ion Battery](https://www.cei.washington.edu/research/energy-storage/lithium-ion-battery/), University of Washington Clean Energy Institute. Level: high school and up; only the named parts are needed. Type: web page.
@@ -5879,7 +5889,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R04-B12 | Bonus | Researchers at Lawrence Berkeley National Lab have been studying dendrite formation, a process that limits rechargeable battery life, in next-generation lithium manganese nickel oxide cathodes. These dendrites are primarily composed of what element? | Lithium | Storage, Delivery and End Use › Energy Storage | Dendrites are tiny metal needles of lithium that can grow while the battery charges and can cause a short circuit. |
 | S15-R03-B01 | Bonus | Scientists at Pacific Northwest National Lab are developing sodium-ion batteries. What element is the anode in this battery made of? | Carbon | Storage, Delivery and End Use › Energy Storage | The anode of a sodium-ion battery is usually hard carbon, because sodium does not fit well into ordinary graphite. |
 
-## 360. What the national labs are known for
+## 361. What the national labs are known for
 
 - **Focus:** Many United States national labs have large machines that scientists share. Match the machine to its lab.
 
@@ -5905,7 +5915,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R06-B15 | Bonus | The top quark was first discovered at what particle accelerator located at Fermilab? | Tevatron | Energy Data, Policy and Research › DOE National Laboratory Research | The top quark was found in 1995 at the Tevatron, the accelerator at Fermilab. |
 | S12-R10-B01 | Bonus | The first nuclear-generated electricity in the United States was located at what DOE lab? | Argonne National Lab (accept: ANL) | Energy Data, Policy and Research › DOE National Laboratory Research | An Argonne reactor in Idaho, called EBR-I, first made electricity from nuclear energy in 1951. |
 
-## 361. Turning carbon dioxide into fuels
+## 362. Turning carbon dioxide into fuels
 
 - **Focus:** Scientists use catalysts to change carbon dioxide into useful chemicals, such as carbon monoxide, methane, formic acid and ethanol. This is called reduction, because the carbon gains electrons.
 - **Lesson:** [DOE Explains...Catalysts](https://www.energy.gov/science/doe-explainscatalysts), U.S. Department of Energy. Level: general readers. Type: short web page.
@@ -5917,7 +5927,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R04-TU15 | Toss-up | Brookhaven National Lab researchers are working on a reactor that can reduce a notable greenhouse gas into compounds such as formic acid, ethanol, and acetic acid. Which greenhouse gas are they attempting to reduce? | Carbon dioxide (accept: CO₂) | Emissions, Waste and Environmental Impacts › Emissions and Climate Impacts | Formic acid, ethanol and acetic acid all contain carbon, and the greenhouse gas that supplies it is carbon dioxide. |
 | S14-R11-B11 | Bonus | Scientists supported by the Department of Energy who are studying enzymes that reduce nitrogen to ammonia have found that they can also be used to reduce carbon dioxide to what fuel-relevant, single carbon molecule? | Methane (accept: CH₄) | Energy Data, Policy and Research › DOE National Laboratory Research | The fuel with one carbon atom is methane, CH₄, the main part of natural gas. |
 
-## 362. Circuits and their parts
+## 363. Circuits and their parts
 
 - **Focus:** A series circuit has one path for the current, and a parallel circuit has two or more. Current is measured with an ammeter and voltage with a voltmeter.
 - **Lesson:** [19.2 Series Circuits](https://openstax.org/books/physics/pages/19-2-series-circuits), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -5930,7 +5940,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R08-TU18 | Toss-up | Galvanometers [GAL-van-AW-meh-tur] and ammeters are used to most directly measure which of the following quantities? W) Current X) Voltage Y) Resistance Z) Power | W) Current | Electricity and Magnetism › DC Circuits | Ammeters measure current in amperes, and a galvanometer detects small currents. |
 | S16-R08-TU06 | Toss-up | Which of the following best describes the difference between resistance and resistivity? W) They are synonymous X) Resistivity is intrinsic, while resistance is extrinsic Y) Resistivity is used for fluids, and resistance is used for solids Z) Superconductors have zero resistance but nonzero resistivity | X) Resistivity is intrinsic, while resistance is extrinsic | Electricity and Magnetism › DC Circuits | Resistivity belongs to the material itself, while resistance also depends on the length and thickness of the object. |
 
-## 363. Generators and alternating current
+## 364. Generators and alternating current
 
 - **Focus:** Faraday's law says that a changing magnetic field makes an electric field, which can push a current through a wire. A generator spins a loop in a magnetic field, so its current keeps changing direction, which is called alternating current.
 - **Lesson:** [20.2 Motors, Generators, and Transformers](https://openstax.org/books/physics/pages/20-2-motors-generators-and-transformers), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -5942,7 +5952,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R12-B16 | Bonus | What type of current is produced by a generator that produces electricity by spinning a loop of wire in a magnetic field? | Alternating current (accept: AC) | Electricity and Magnetism › Electromagnetic Induction and Devices | Each half turn reverses the current, so a spinning loop makes alternating current, or AC. |
 | S14-R17-B21 | Bonus | Faraday's law of induction most directly states which of the following relationships? W) A static magnetic field generates an electric field X) A static electric field generates a magnetic field Y) A changing magnetic field generates an electric field Z) A changing electric field generates a magnetic field | Y) A changing magnetic field generates an electric field | Electricity and Magnetism › Electromagnetic Induction and Devices | In Faraday's law, a changing magnetic field makes an electric field. A steady magnetic field does not. |
 
-## 364. Static electricity and charge
+## 365. Static electricity and charge
 
 - **Focus:** Like charges repel and opposite charges attract. Rubbing moves electrons from one object to another, because protons stay in the nucleus.
 - **Lesson:** [18.1 Electrical Charges, Conservation of Charge, and Transfer of Charge](https://openstax.org/books/physics/pages/18-1-electrical-charges-conservation-of-charge-and-transfer-of-charge), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -5956,7 +5966,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R15-B09 | Bonus | Andrew has two conducting spheres, A and B, that are in contact with each other. He brings a negatively-charged rod close to sphere A and immediately separates the two spheres. Which of the following best describes the resulting charges on the spheres once the rod has been removed? W) Both spheres are negative X) Sphere A is positive, while sphere B is negative Y) Sphere A is negative, while sphere B is positive Z) Both spheres are positive | X) Sphere A is positive, while sphere B is negative | Electricity and Magnetism › Electrostatics | The negative rod pushes electrons from sphere A into sphere B. Separating the spheres then leaves A positive and B negative. |
 | S14-R16-B16 | Bonus | Maggie has two charges of unknown sign and magnitude. She brings them together and finds that they repel each other. Identify all of the following three statements that are reasonable conclusions based on this observation: 1) The charges are both negative; 2) The magnitude of the charges is the same; 3) The charges have opposite signs. | None of them | Electricity and Magnetism › Electrostatics | Repelling shows only that the signs are the same. It does not show which sign or how big the charges are. |
 
-## 365. Electric potential of a point charge
+## 366. Electric potential of a point charge
 
 - **Focus:** The electric potential of a point charge, measured in volts, is divided by 2 when the distance is multiplied by 2. The force is different, because it is divided by the distance squared.
 - **Lesson:** [18.4 Electric Potential](https://openstax.org/books/physics/pages/18-4-electric-potential), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -5966,7 +5976,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R11-B20 | Bonus | A single, charged particle is placed at the origin. The resulting potential at point (0, 2) is V. What is the potential at point (0, 4)? | V/2 | Electricity and Magnetism › Electrostatics | The distance goes from 2 to 4, which is twice as far, so the potential is half, V/2. |
 
-## 366. Magnets and their poles
+## 367. Magnets and their poles
 
 - **Focus:** Every magnet has a north and a south pole, and opposite poles attract while like poles repel. The force gets weaker as the magnets move apart.
 - **Lesson:** [20.1 Magnetic Fields, Field Lines, and Force](https://openstax.org/books/physics/pages/20-1-magnetic-fields-field-lines-and-force), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -5981,7 +5991,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R03-TU08 | Toss-up | Scientists at Princeton Plasma Physics Lab are studying B fields in plasma. What is the more common term for a B field? W) Electric field X) Magnetic field Y) Strong field Z) Weak field | X) Magnetic field | Electricity and Magnetism › Magnetism | The letter B is the symbol for the magnetic field, and E is the symbol for the electric field. |
 | S14-R16-TU15 | Toss-up | Researchers at SLAC [slack] National Accelerator Facility are using the Linac Coherent Light Source to demagnetize a magnet extremely quickly. Which of the following processes would also likely demagnetize a magnet? W) Attaching the magnet to a 9-volt battery X) Running an alternating current through the magnet Y) Submerging the magnet in aqueous solution Z) Cooling the magnet with liquid nitrogen | X) Running an alternating current through the magnet | Electricity and Magnetism › Magnetism | Alternating current makes a magnetic field that keeps flipping, which mixes up the lined-up parts of the magnet. |
 
-## 367. Kinds of magnetic materials
+## 368. Kinds of magnetic materials
 
 - **Focus:** A material's magnetism depends on how the tiny magnets of its electrons line up. Iron, cobalt and nickel are ferromagnetic at room temperature.
 
@@ -5990,7 +6000,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Ferromagnetic | Strongly attracted, can stay magnetic | Iron |
 | Paramagnetic | Weakly attracted | Aluminum |
 | Diamagnetic | Weakly repelled | Copper |
-| Antiferromagnetic | Neighbors point opposite ways and cancel | Manganese oxide |
+| Antiferromagnetic | Neighbors point opposite ways and cancel | Manganese oxide, when very cold |
 
 - **Lesson:** [12.7 Magnetism in Matter](https://openstax.org/books/university-physics-volume-2/pages/12-7-magnetism-in-matter), OpenStax University Physics. Level: high school. Type: open textbook section.
 - **Where to look:** The parts headed Paramagnetic Materials, Diamagnetic Materials, and Ferromagnetic Materials.
@@ -6002,7 +6012,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R05-B12 | Bonus | Researchers at Oak Ridge National Lab are studying ferromagnetic materials like bismuth manganese chromates. What is the lightest element on the periodic table that is ferromagnetic in its standard state? | Iron | Electricity and Magnetism › Magnetism | Iron, cobalt and nickel are elements 26, 27 and 28, so iron is the lightest. |
 | S14-R13-B13 | Bonus | Scientists at Argonne National Lab are studying the structure of the most magnetic mineral on Earth, magnetite. Magnetite most directly owes its magnetism to what element in its structure? | Iron | Electricity and Magnetism › Magnetism | Magnetite is an iron oxide, Fe₃O₄, and its iron makes it magnetic. |
 
-## 368. Forms of energy and how they change
+## 369. Forms of energy and how they change
 
 - **Focus:** Moving objects have kinetic energy, stored energy is potential energy, and light carries radiant energy. Mechanical energy is kinetic plus potential energy, and friction changes it into heat.
 - **Lesson:** [Forms of energy](https://www.eia.gov/energyexplained/what-is-energy/forms-of-energy.php), U.S. Energy Information Administration. Level: general readers. Type: short web page.
@@ -6018,7 +6028,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R07-B05 | Bonus | Identify all of the following three statements that are true of energy: 1) Kinetic energy depends on speed; 2) Objects must be moving to have energy; 3) Thermal energy depends on temperature. | 1 and 3 | Energy Science and Technology › Energy Forms and Conversions | An object at rest can still have potential or thermal energy, so statement 2 is false. |
 | S14-R10-B20 | Bonus | All objects that have a temperature above absolute zero release some energy by emitting photons. What is the term for this type of energy? | Radiant (accept: radiation) | Energy Science and Technology › Energy Forms and Conversions | Photons carry radiant energy, so energy given off as photons is radiation. |
 
-## 369. What infrared, ultraviolet and X-rays do
+## 370. What infrared, ultraviolet and X-rays do
 
 - **Focus:** Each region of the spectrum has its own range of wavelengths and its own uses. Shorter wavelengths carry more energy in each photon.
 
@@ -6040,7 +6050,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R04-TU02 | Toss-up | Researchers at Lawrence Livermore National Lab are working to develop new reflective optics for use with X-ray imaging. Which of the following wavelengths would be considered X-ray? W) 4 micrometers X) 400 nanometers Y) 40 nanometers Z) 4 nanometers | Z) 4 nanometers | Waves, Sound and Optics › Electromagnetic Spectrum | X-rays have wavelengths of about 0.01 to 10 nanometers, so 4 nanometers fits. The other choices are longer. |
 | S15-R08-TU04 | Toss-up | Scientists supported by the Department of Energy are studying vibrational energy levels in molecules. What region of the electromagnetic spectrum are they using to probe these energy levels? W) Visible X) Ultraviolet Y) Radio Z) Infrared | Z) Infrared | Waves, Sound and Optics › Electromagnetic Spectrum | Molecules vibrate at the same frequencies as infrared light, so they absorb it. |
 
-## 370. What light is and how fast it goes
+## 371. What light is and how fast it goes
 
 - **Focus:** Light is a wave of electric and magnetic fields that travels at about 300,000 kilometers per second in empty space. Nothing with mass can go that fast.
 - **Lesson:** [10.1 Postulates of Special Relativity](https://openstax.org/books/physics/pages/10-1-postulates-of-special-relativity), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -6053,7 +6063,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R06-B07 | Bonus | Identify all of the following three quantities that are components of a light wave: 1) Electric field; 2) Magnetic field; 3) Charged particle. | 1, 2 | Waves, Sound and Optics › Electromagnetic Spectrum | Light is an electric field and a magnetic field that oscillate together. It has no charged particle in it. |
 | S16-R03-B16 | Bonus | Which of the following is closest to the speed of light in kilometers per second? W) 100,000 X) 200,000 Y) 300,000 Z) 400,000 | Y) 300,000 | Waves, Sound and Optics › Electromagnetic Spectrum | Light travels 300,000,000 meters each second, which is 300,000 kilometers. |
 
-## 371. Seeing inside things
+## 372. Seeing inside things
 
 - **Focus:** A PET scan uses a radioactive material that gives off positrons, and other scans use the gamma rays from technetium-99m. Tomography joins many flat pictures into one three-dimensional picture.
 - **Lesson:** [22.5 Medical Applications of Radioactivity: Diagnostic Imaging and Radiation](https://openstax.org/books/physics/pages/22-5-medical-applications-of-radioactivity-diagnostic-imaging-and-radiation), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -6061,11 +6071,11 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S12-R11-B10 | Bonus | Researchers at Princeton Plasma Physics Lab recently developed a device that can manufacture on demand technetium-99m [tek-NEE-shee-um 99 M], a radioactive isotope with a half-life of 6 hours. For what purpose will this technetium isotope be used? W) Research into nuclear shell structure X) Source for high-energy X-rays Y) Medical diagnostics Z) Research into CP violation in the weak force | Y) Medical diagnostics | Modern Physics › Nuclear Physics and Radioactivity | Technetium-99m gives off gamma rays that doctors can photograph, and its short half-life means it is soon gone from the body. |
+| S12-R11-B10 | Bonus | Researchers at Princeton Plasma Physics Lab recently developed a device that can manufacture on demand technetium-99m [tek-NEE-shee-um 99 M], a radioactive isotope with a half-life of 6 hours. For what purpose will this technetium isotope be used? W) Research into nuclear shell structure X) Source for high-energy X-rays Y) Medical diagnostics Z) Research into CP violation in the weak force | Y) Medical diagnostics | Modern Physics › Nuclear Physics and Radioactivity | Technetium-99m gives off gamma rays that doctors can photograph. Its half-life is only 6 hours, so most of it is gone within a day. |
 | S12-R17-B06 | Bonus | Researchers at Lawrence Berkeley National Lab are using x-ray imaging to understand the 3D structure of plant transport systems. What is the name for the general class of techniques they are using in which many 2D images are combined to form a 3D reconstruction? | Tomography | Energy Science and Technology › Physics in Research and Technology | Joining many 2D images into a 3D one is called tomography. The T in CT stands for it. |
 | S14-R01-B20 | Bonus | Scientists at Jefferson Lab are studying plants with PET imaging. What does PET stand for? | Positron emission tomography | Energy Science and Technology › Physics in Research and Technology | PET stands for positron emission tomography. A positron is the antiparticle of an electron. |
 
-## 372. CCD camera sensors
+## 373. CCD camera sensors
 
 - **Focus:** A charge-coupled device, or CCD, is a light sensor used in cameras. Light knocks electrons loose in each of its tiny squares, and counting them makes the picture.
 - **Lesson:** [The Nobel Prize in Physics 2009: Popular Information](https://www.nobelprize.org/prizes/physics/2009/popular-information/), The Nobel Prize. Level: high school. Type: web page.
@@ -6076,7 +6086,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R08-TU06 | Toss-up | Of the following choices, where would one most likely find a charge-coupled device? W) Mass spectrometer [spek-TRAW-meter] X) Camera Y) Multimeter [multi-meter] Z) Motor | X) Camera | Energy Science and Technology › Physics in Research and Technology | A charge-coupled device is the light sensor in a digital camera. |
 | S14-R14-B03 | Bonus | Lawrence Berkeley National Lab researchers are developing new techniques to visualize chemical reactions. In their experimental setup, laser light passes through a sample and contacts a device called a CCD. Which of the following roles does the CCD play? W) Lens X) Diffraction grating Y) Camera Z) Shutter | Y) Camera | Energy Science and Technology › Physics in Research and Technology | The CCD catches the laser light and records the picture, so it works as the camera. |
 
-## 373. Colors from tiny patterns
+## 374. Colors from tiny patterns
 
 - **Focus:** A photonic crystal has a tiny repeating pattern, about as small as a wavelength of light, that reflects only some colors. Opals and butterfly wings shine this way, and their colors change with the angle.
 - **Lesson:** [Opals](https://www.webexhibits.org/causesofcolor/15F.html), WebExhibits, Causes of Color. Level: high school. Type: web page.
@@ -6087,7 +6097,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R14-TU05 | Toss-up | Butterflies, lizards, and gemstones all use complex structures to create iridescent displays that humans find attractive. Scientists at Argonne National Lab used X-rays to discover how these microscopic structures work. What is the name of these structures? | Photonic crystals | Energy Science and Technology › Physics in Research and Technology | These repeating patterns that control light are called photonic crystals. |
 | S15-R05-B07 | Bonus | Scientists at Argonne National Lab are building synthetic photonic crystals. Which of the following is an example of a natural photonic crystal? W) Diamond X) Corundum Y) Iridescent opal Z) Ruby | Y) Iridescent opal | Energy Science and Technology › Physics in Research and Technology | An opal is made of tiny spheres of silica in a regular pattern. Rubies get their color from atoms of chromium instead. |
 
-## 374. Polarized light and liquid crystals
+## 375. Polarized light and liquid crystals
 
 - **Focus:** In polarized light the electric field points along one direction only, while direct sunlight is unpolarized. Digital clocks and LCD screens use liquid crystals and polarizing filters to block or pass light.
 - **Lesson:** [1.7 Polarization](https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization), OpenStax University Physics. Level: high school. Type: open textbook section.
@@ -6098,7 +6108,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R01-B10 | Bonus | Scientists at Argonne National Lab are studying liquid crystals that can be found in which of the following devices? W) Car engine X) External hard drive Y) Digital clock Z) Headphones | Y) Digital clock | Energy Science and Technology › Physics in Research and Technology | Liquid crystals make the numbers on many digital clocks. LCD means liquid crystal display. |
 | S14-R07-B09 | Bonus | Identify all of the following three types of light that are generally unpolarized: 1) Glare from a road surface; 2) Direct sunlight; 3) LCD laptop display. | 2 | Waves, Sound and Optics › Light and Color Phenomena | Reflection from a road polarizes glare, and an LCD screen gives off polarized light. Only direct sunlight is unpolarized. |
 
-## 375. Conductors, semiconductors and diodes
+## 376. Conductors, semiconductors and diodes
 
 - **Focus:** In a solid, electrons fill a valence band, and electrons that reach the higher conduction band can carry current. A semiconductor can be made P-type or N-type, and joining the two makes a diode, which lets current go only one way.
 - **Lesson:** [9.7 Semiconductor Devices](https://openstax.org/books/university-physics-volume-3/pages/9-7-semiconductor-devices), OpenStax University Physics. Level: high school. Type: open textbook section.
@@ -6111,7 +6121,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R09-TU13 | Toss-up | Scientists supported by the Department of Energy are studying electron transfer reactions in organic molecules. These molecules are typically used as what? W) Molecular wires X) Catalysts Y) Deposition substrates Z) Polymers | W) Molecular wires | Energy Science and Technology › Physics in Research and Technology | Molecules that pass electrons along can work as very tiny wires, called molecular wires. |
 | S14-R05-B23 | Bonus | What solid-state electrical component only allows current to flow in one direction? | Diode | Energy Science and Technology › Physics in Research and Technology | A diode lets current through in only one direction. |
 
-## 376. Fluorescence and quantum dots
+## 377. Fluorescence and quantum dots
 
 - **Focus:** In fluorescence a material absorbs light and gives off light of lower energy. Quantum dots are crystals only a few nanometers wide, and their size decides the color they glow.
 - **Lesson:** [The Nobel Prize in Chemistry 2023: Popular Information](https://www.nobelprize.org/prizes/chemistry/2023/popular-information/), The Nobel Prize. Level: high school. Type: web page.
@@ -6123,7 +6133,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R15-B13 | Bonus | Researchers supported by the Department of Energy are developing quantum dots that emit visible light. In order to do this, they are irradiated with what type of light? W) Ultraviolet X) Infrared Y) Microwave Z) Radio | W) Ultraviolet | Energy Science and Technology › Physics in Research and Technology | The light going in must have more energy than the visible light coming out, so ultraviolet is used. |
 | S16-R09-B15 | Bonus | Scientists at Pacific Northwest National Lab are studying fluorescent crystals that, when they are in close proximity to a donor chromophore, can transfer energy through dipole-dipole coupling. What is the term for this phenomenon? | FRET (accept: Förster resonance energy transfer, fluorescence resonance energy transfer) | Modern Physics › Atomic and Quantum Physics | FRET stands for Förster resonance energy transfer. Energy passes from a donor to a nearby acceptor without giving off light in between. |
 
-## 377. Very low temperatures
+## 378. Very low temperatures
 
 - **Focus:** Helium becomes a liquid at about 4 kelvins, colder than any other gas. Below about 2 kelvins ordinary helium becomes a superfluid, which flows without friction.
 - **Lesson:** [Heike Kamerlingh Onnes: Facts](https://www.nobelprize.org/prizes/physics/1913/onnes/facts/), The Nobel Prize. Level: high school. Type: web page.
@@ -6135,7 +6145,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R07-TU10 | Toss-up | Scientists supported by the Department of Energy are studying superfluidity, a phenomenon first observed by cooling what noble gas to nearly absolute zero? | Helium | Energy Science and Technology › Physics in Research and Technology | Helium stays liquid even near absolute zero, when every other gas has frozen solid. Below about 2 kelvins it flows with no friction. |
 | S13-R17-B06 | Bonus | Researchers at Ames Laboratory recently filed for two patents for a new type of refrigeration technology that could save as much as 30% in energy usage, since, rather than using a heat engine, it uses materials that cool in response to external magnetic fields. What is the term for this type of material? | Caloric (accept: magnetocaloric) | Energy Science and Technology › Physics in Research and Technology | Caloric materials change temperature when a field changes. Magnetocaloric ones respond to a magnetic field. |
 
-## 378. Piezoelectric materials
+## 379. Piezoelectric materials
 
 - **Focus:** A piezoelectric material makes a voltage when it is squeezed, and it changes shape when a voltage is applied. Quartz crystals and some ceramics do this, and they are used to make ultrasound.
 - **Lesson:** [17.7 Ultrasound](https://openstax.org/books/college-physics-2e/pages/17-7-ultrasound), OpenStax College Physics 2e. Level: high school. Type: open textbook section.
@@ -6145,7 +6155,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S15-R08-B04 | Bonus | Scientists supported by the Department of Energy are studying piezoelectricity, which is a phenomenon typically demonstrated by what type of material? W) Liquids X) Gases Y) Ceramics Z) Plasmas | Y) Ceramics | Energy Science and Technology › Physics in Research and Technology | Many piezoelectric parts are made of ceramics. The effect needs a solid whose charges shift when it is squeezed. |
 
-## 379. Surface tension
+## 380. Surface tension
 
 - **Focus:** Molecules in a liquid pull on each other, so the surface acts like a thin stretched skin. This surface tension can hold up small, light things, even some that are denser than water.
 - **Lesson:** [11.8 Cohesion and Adhesion in Liquids: Surface Tension and Capillary Action](https://openstax.org/books/college-physics-2e/pages/11-8-cohesion-and-adhesion-in-liquids-surface-tension-and-capillary-action), OpenStax College Physics 2e. Level: high school. Type: open textbook section.
@@ -6156,7 +6166,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R09-TU01 | Toss-up | What property of a fluid would enable a metal wire to float on the surface? W) Viscosity X) Temperature Y) Surface tension Z) Compressibility | Y) Surface tension | Fluids and Properties of Matter › Mechanical Properties of Matter | The wire is denser than water, but surface tension holds it up if it is laid down gently. |
 | S14-R02-TU22 | Toss-up | The ability of a water strider to float and travel on the water surface is an example of what property? W) Viscosity X) Tensile strength Y) Capillary action Z) Surface tension | Z) Surface tension | Fluids and Properties of Matter › Mechanical Properties of Matter | The water strider stands on the stretched surface without breaking it, which is surface tension. |
 
-## 380. Viscosity and turbulence
+## 381. Viscosity and turbulence
 
 - **Focus:** Viscosity is the friction between layers of a fluid, so honey has more of it than water. Smooth flow in layers is laminar, and rough, swirling flow is turbulent.
 - **Lesson:** [12.4 Viscosity and Laminar Flow; Poiseuille’s Law](https://openstax.org/books/college-physics-2e/pages/12-4-viscosity-and-laminar-flow-poiseuilles-law), OpenStax College Physics 2e. Level: high school. Type: open textbook section.
@@ -6167,7 +6177,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R12-TU09 | Toss-up | Researchers at Princeton Plasma Physics Lab are attempting to understand fluid flow in the non-laminar regime. This regime of flow, in which fluid velocity and pressure change chaotically, is called what? | Turbulence | Fluids and Properties of Matter › Mechanical Properties of Matter | Laminar flow is smooth. Flow that changes chaotically is turbulence. |
 | S14-R08-B02 | Bonus | Which of the following quantities measures the amount of friction between two layers of a fluid moving at different velocities? W) Ram pressure X) Surface tension Y) Refraction Z) Viscosity | Z) Viscosity | Fluids and Properties of Matter › Mechanical Properties of Matter | Friction between layers of a fluid is viscosity. |
 
-## 381. Plasma
+## 382. Plasma
 
 - **Focus:** Plasma is a gas in which electrons have been pulled away from atoms, so it is full of charged particles. Stars and lightning are made of plasma, and magnetic fields can move it.
 - **Lesson:** [1.2 Phases and Classification of Matter](https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -6178,7 +6188,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R04-TU04 | Toss-up | Scientists at SLAC National Accelerator Lab used energetic X-rays to punch electrons out of water molecules. The water goes through a phase transition from liquid to an electrically charged gas, also known as what? | Plasma | Fluids and Properties of Matter › Mechanical Properties of Matter | Taking electrons out of the molecules leaves an electrically charged gas, which is plasma. |
 | S13-R03-B07 | Bonus | Scientists at Princeton Plasma Physics Lab are studying magnetic reconnection, a process that can occur in what phase of matter? | Plasma | Fluids and Properties of Matter › Mechanical Properties of Matter | Magnetic reconnection needs charged particles that move with magnetic fields, so it happens in plasma. |
 
-## 382. How fluids flow
+## 383. How fluids flow
 
 - **Focus:** Water can hardly be squeezed, so the same volume must pass every part of a pipe each second. It therefore moves faster where the pipe is narrow and slower where it is wide.
 - **Lesson:** [12.1 Flow Rate and Its Relation to Velocity](https://openstax.org/books/college-physics-2e/pages/12-1-flow-rate-and-its-relation-to-velocity), OpenStax College Physics 2e. Level: high school. Type: open textbook section.
@@ -6190,7 +6200,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R09-TU05 | Toss-up | Which of the following characteristics of water best explains why the flow from a faucet gets narrower as it falls? W) High density X) Incompressibility Y) Cohesion Z) Surface tension | X) Incompressibility | Fluids and Properties of Matter › Pressure | Gravity speeds the water up as it falls. Because water cannot be squeezed, a faster stream must be thinner. |
 | S13-R01-B04 | Bonus | Researchers at Los Alamos National Lab are using direct numerical simulations to study the interaction of shock waves with fluid flow. Which of the following equations or sets of equations is most relevant in modeling the motion of fluids like water? W) Schrodinger [SHROH-dinger] equation X) Maxwell’s equations Y) Einstein field equations Z) Euler equations | Z) Euler equations | Fluids and Properties of Matter › Pressure | The Euler equations describe how fluids move. Schrödinger's equation is for quantum particles, Maxwell's for electricity and magnetism, and Einstein's for gravity. |
 
-## 383. Pascal's principle
+## 384. Pascal's principle
 
 - **Focus:** Pressure put on an enclosed fluid is passed on equally to every part of it. In a hydraulic lift, force divided by area is therefore the same on both pistons.
 - **Lesson:** [11.5 Pascal’s Principle](https://openstax.org/books/college-physics-2e/pages/11-5-pascals-principle), OpenStax College Physics 2e. Level: high school. Type: open textbook section.
@@ -6200,7 +6210,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S14-R09-B08 | Bonus | Alison has two vertical pistons with areas of 10 meters squared and 300 meters squared, respectively, that are connected via a liquid-filled tube. If she wants to exert an upward force of 4,500 newtons on the larger piston, then, in newtons, how much force should she exert downward on the smaller piston? | 150 | Fluids and Properties of Matter › Pressure | The small piston has 10 ÷ 300, or 1/30, of the area, so it needs 1/30 of the force, and 4,500 ÷ 30 is 150 newtons. |
 
-## 384. Thermal expansion
+## 385. Thermal expansion
 
 - **Focus:** Most materials expand when they are heated and shrink when they are cooled. Water is unusual, because it is densest at about 4 °C and expands as it cools from there to freezing.
 - **Lesson:** [13.2 Thermal Expansion of Solids and Liquids](https://openstax.org/books/college-physics-2e/pages/13-2-thermal-expansion-of-solids-and-liquids), OpenStax College Physics 2e. Level: high school. Type: open textbook section.
@@ -6211,7 +6221,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R01-TU08 | Toss-up | Brookhaven National Lab scientists are investigating materials that decrease in volume when heated, instead of increasing in volume. What is the term for the physical effect where the volume of a material is dependent on temperature? | Thermal expansion (accept: thermal contraction) | Thermal Physics › Temperature and Temperature Scales | A change of volume with temperature is called thermal expansion, or thermal contraction when the material shrinks. |
 | S16-R04-B07 | Bonus | Consider a plot showing the temperature of water on the x-axis and its density on the y-axis. At what temperature, in degrees Celsius, does the diagram have a local maximum? W) 0 X) 4 Y) 32 Z) 100 | X) 4 | Fluids and Properties of Matter › Density and Buoyancy | Water is densest at 4 °C, so that is where the graph of density has its peak. |
 
-## 385. Working with units
+## 386. Working with units
 
 - **Focus:** Put the units into a formula and multiply or cancel them just like numbers. This shows whether a unit fits a quantity and how to change one unit into another.
 - **Lesson:** [1.6 Mathematical Treatment of Measurement Results](https://openstax.org/books/chemistry-2e/pages/1-6-mathematical-treatment-of-measurement-results), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -6223,7 +6233,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R12-B14 | Bonus | Identify all of the following three units that could be used to measure acceleration: 1) Meters per second squared; 2) Newtons per kilogram; 3) Kilometers per hour. | 1 and 2 | Measurement and Scientific Reasoning › Scientific Method, Graphs and Dimensional Analysis | Force is mass times acceleration, so newtons per kilogram is also a unit of acceleration. Kilometers per hour is a speed. |
 | S13-R03-B13 | Bonus | To two significant figures, how many grams are in 4 pounds of gold? | 1800 | Measurement and Scientific Reasoning › SI Units and Prefixes | One pound is about 454 grams, so 4 pounds is about 1,816 grams, which rounds to 1,800. |
 
-## 386. Vectors and scalars
+## 387. Vectors and scalars
 
 - **Focus:** A vector has a size and a direction, such as velocity, force or weight. A scalar has only a size, such as mass, time or temperature.
 - **Lesson:** [5.1 Vector Addition and Subtraction: Graphical Methods](https://openstax.org/books/physics/pages/5-1-vector-addition-and-subtraction-graphical-methods), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -6234,7 +6244,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R16-TU03 | Toss-up | By definition, what is the magnitude of a unit vector? | One | Measurement and Scientific Reasoning › Scientific Method, Graphs and Dimensional Analysis | Unit means one. A unit vector has size 1 and only shows a direction. |
 | S12-R07-B23 | Bonus | Identify all of the following three quantities that are vector quantities: 1) Mass; 2) Weight; 3) Velocity. | 2 and 3 | Measurement and Scientific Reasoning › Scientific Method, Graphs and Dimensional Analysis | Weight is a force that points down and velocity has a direction, so both are vectors. Mass has no direction. |
 
-## 387. Scientific models
+## 388. Scientific models
 
 - **Focus:** A model is a simpler picture of something in nature that helps people explain it and make predictions. Scientists change a model when new evidence does not fit it.
 - **Lesson:** [1.2 The Scientific Methods](https://openstax.org/books/physics/pages/1-2-the-scientific-methods), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -6244,7 +6254,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R07-TU08 | Toss-up | Models are frequently employed in science. Which of the following is not true of scientific models? W) They cannot be changed once formalized X) They are patterned after items or events in the natural world Y) They facilitate communication Z) They offer a means of testing predictions | W) They cannot be changed once formalized | Measurement and Scientific Reasoning › Scientific Method, Graphs and Dimensional Analysis | Models can always be changed when new evidence appears, so the statement that they cannot be changed is false. |
 
-## 388. Acceleration in a circle
+## 389. Acceleration in a circle
 
 - **Focus:** Centripetal acceleration is the speed squared divided by the radius, and it points toward the center. A rider who turns with the object feels pushed outward, and that push is called the centrifugal force.
 - **Lesson:** [6.2 Uniform Circular Motion](https://openstax.org/books/physics/pages/6-2-uniform-circular-motion), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -6255,7 +6265,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R12-B03 | Bonus | An object remains in uniform circular motion while having its velocity doubled and its radius of revolution tripled. By what factor is its centripetal acceleration multiplied? | 4/3 | Mechanics › Circular Motion and Gravitation | Twice the speed gives 4 times the acceleration, and 3 times the radius divides it by 3, so the answer is 4/3. |
 | S14-R07-B06 | Bonus | When a roller coaster executes a loop-de-loop, riders do not feel like they are falling out of the seat. From a rider’s reference frame, which of the following best explains this? W) The outward-directed centrifugal force counteracts gravity X) The outward-directed centripetal force counteracts gravity Y) The inward-directed centrifugal force counteracts gravity Z) The inward-directed centripetal force counteracts gravity | W) The outward-directed centrifugal force counteracts gravity | Mechanics › Circular Motion and Gravitation | The question asks how it looks to the rider, who feels an outward centrifugal force. Seen from the ground, the only push from the track is inward. |
 
-## 389. Net force
+## 390. Net force
 
 - **Focus:** Forces in the same direction add and forces in opposite directions subtract, and what is left is the net force. The net force divided by the mass gives the acceleration, and it is zero when things are in equilibrium.
 - **Lesson:** [4.3 Newton's Second Law of Motion](https://openstax.org/books/physics/pages/4-3-newtons-second-law-of-motion), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -6266,9 +6276,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R14-TU13 | Toss-up | In a game of tug of war, the left team pulls with 200 newtons of force while the right team pulls with 183 newtons of force. What is the magnitude, in newtons, of the resultant pull on the rope exerted by both teams? | 17 | Mechanics › Forces and Newton's Laws | The teams pull in opposite directions, so subtract: 200 − 183 = 17 newtons. |
 | S16-R01-TU06 | Toss-up | Which of the following best describes why objects dropped in a vacuum on Earth will all fall with the same acceleration? W) The balance of air resistance with gravity imposes a terminal velocity X) Gravitational force does not depend on mass Y) Buoyancy balances the force of gravity Z) Gravitational force is proportional to mass while acceleration is inversely proportional to mass | Z) Gravitational force is proportional to mass while acceleration is inversely proportional to mass | Mechanics › Forces and Newton's Laws | Twice the mass has twice the gravity pulling on it but is twice as hard to accelerate, so the mass cancels out. |
 | S13-R08-B12 | Bonus | Andrew is standing in the middle of a scaffolding hanging from a cable at each end such that the tension in each cable is 500 newtons. Andrew takes a step to the left such that the right cable now has a tension of 330 newtons and the scaffolding remains at mechanical equilibrium. In newtons, what is the new tension in the left cable? | 670 | Mechanics › Torque, Rotation and Equilibrium | The two cables must hold up the same total weight, 500 + 500 = 1,000 newtons, so the left one holds 1,000 − 330 = 670. |
-| S14-R02-B13 | Bonus | A 6-kilogram quadcopter has four rotors, each of which exerts 20 newtons of upward thrust. Given that the quadcopter starts at rest, how long, to the nearest second, will it take to reach a height of 30 meters by flying directly upwards? | 4 | Mechanics › Forces and Newton's Laws | The net force is 80 − 59 = 21 newtons, so the acceleration is about 3.5 meters per second squared. Distance is ½ × acceleration × time², which gives about 4 seconds. |
+| S14-R02-B13 | Bonus | A 6-kilogram quadcopter has four rotors, each of which exerts 20 newtons of upward thrust. Given that the quadcopter starts at rest, how long, to the nearest second, will it take to reach a height of 30 meters by flying directly upwards? | 4 | Mechanics › Forces and Newton's Laws | The rotors push up with 4 × 20 = 80 newtons, and gravity pulls down with 6 × 9.8, or about 59. The net force is 21 newtons, so the acceleration is about 3.5. Distance is ½ × acceleration × time², which gives about 4 seconds. |
 
-## 390. Contact forces and forces at a distance
+## 391. Contact forces and forces at a distance
 
 - **Focus:** Contact forces, such as tension, friction and the normal force, need touching, while gravity and magnetism act at a distance. A free-body diagram shows every force on one object as an arrow.
 - **Lesson:** [4.1 Force](https://openstax.org/books/physics/pages/4-1-force), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -6281,7 +6291,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R09-B01 | Bonus | Identify all of the following three forces that can be considered contact forces: 1) Magnetism; 2) Tension; 3) Gravity. | 2 | Mechanics › Forces and Newton's Laws | Tension pulls through a rope that touches the object. Magnetism and gravity act without touching. |
 | S14-R08-B21 | Bonus | Consider a table resting on the surface of the Earth. Which of the four fundamental forces is responsible for resisting the pull of the gravitational force on the table? | Electromagnetic (accept: EM) | Modern Physics › Particle Physics and Fundamental Forces | The atoms of the table and the ground push each other apart because of their electric charges, so the force is electromagnetic. |
 
-## 391. The period of a pendulum
+## 392. The period of a pendulum
 
 - **Focus:** For small swings, the time a pendulum takes to go back and forth depends only on its length and on gravity. A heavier bob does not change it.
 - **Lesson:** [16.4 The Simple Pendulum](https://openstax.org/books/college-physics-2e/pages/16-4-the-simple-pendulum), OpenStax College Physics 2e. Level: high school. Type: open textbook section.
@@ -6291,7 +6301,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R04-B09 | Bonus | Identify all of the following three quantities that, when changed, would affect the period of a pendulum: 1) Mass of the bob; 2) Density of the bob; 3) Length of the string. | 3 (accept: Length of the string) | Mechanics › Oscillations and Springs | Only the length of the string matters here. The bob's mass and density do not change the period. |
 
-## 392. Simple machines and levers
+## 393. Simple machines and levers
 
 - **Focus:** A simple machine changes the size or direction of a force, but it never gives out more work than is put in. Efficiency is the output work divided by the input work, as a percentage.
 
@@ -6311,7 +6321,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R08-B23 | Bonus | Identify all of the following three statements that are true of work and machines: 1) Power is a measure of the rate at which work is done; 2) A wedge is a combination of inclined planes; 3) Mechanical advantage is always greater than or equal to one. | 1 and 2 | Mechanics › Simple Machines and Mechanical Advantage | A machine that trades force for distance or speed, such as tweezers, has a mechanical advantage below one, so statement 3 is false. |
 | S14-R06-B11 | Bonus | Which of the following is an example of a class three lever? W) Wheelbarrow X) Scissors Y) Seesaw Z) Tweezers | Z) Tweezers | Mechanics › Simple Machines and Mechanical Advantage | With tweezers you squeeze in the middle, between the pivot and the tips, so they are a third class lever. |
 
-## 393. Center of mass
+## 394. Center of mass
 
 - **Focus:** The center of mass is the average position of all the mass in a system. If no outside force acts and it starts at rest, it stays in the same place, however the parts move.
 - **Lesson:** [9.6 Center of Mass](https://openstax.org/books/university-physics-volume-1/pages/9-6-center-of-mass), OpenStax University Physics. Level: high school. Type: open textbook section.
@@ -6322,7 +6332,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R08-TU12 | Toss-up | A 80-kilogram man is standing on the left end of a 200-kilogram rowboat, which is floating in calm water. He then walks 1 meter to the other side of the rowboat. To the nearest centimeter, by what distance does the center of mass of the man and rowboat move while the man walks? | 0 | Mechanics › Torque, Rotation and Equilibrium | The man and the boat push only on each other. The boat slides back as he walks, so the center of mass moves 0 centimeters. |
 | S11-R15-B14 | Bonus | A 10-pound mass and a 100-pound mass are coupled by a compressed massless spring and rest motionless on a frictionless surface. After the spring is released you measure the speed of the 100-pound weight to be 1 foot per second. What would you measure as the speed, in feet per second, of the center of mass of the 10-pound and 100-pound system? | 0 | Mechanics › Torque, Rotation and Equilibrium | The spring is inside the system, so the center of mass stays still and its speed is 0. |
 
-## 394. Spinning and angular speed
+## 395. Spinning and angular speed
 
 - **Focus:** One full turn is 2π radians, or about 6.28. Every point on a spinning object has the same angular speed, but its speed along the circle is the angular speed times its distance from the center.
 - **Lesson:** [6.1 Angle of Rotation and Angular Velocity](https://openstax.org/books/physics/pages/6-1-angle-of-rotation-and-angular-velocity), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -6335,7 +6345,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R05-B14 | Bonus | Vince is standing halfway between the center and the outer edge of a merry-go-round, while Jan is standing at the outer edge. By what factor must Vince’s tangential speed be multiplied to get Jan’s tangential speed? | 2 | Mechanics › Torque, Rotation and Equilibrium | Jan is twice as far from the center as Vince, so Jan moves twice as fast. |
 | S14-R06-B02 | Bonus | On a rolling bicycle wheel, which of the following parts of the wheel has the highest instantaneous speed relative to the ground? W) The center of the wheel X) The bottom of the wheel Y) The top of the wheel Z) The forward-most edge of the wheel | Y) The top of the wheel | Mechanics › Torque, Rotation and Equilibrium | The bottom of a rolling wheel is still for an instant, the center moves at the bicycle's speed, and the top moves at twice that speed. |
 
-## 395. Rolling down a ramp
+## 396. Rolling down a ramp
 
 - **Focus:** Moment of inertia tells how hard it is to make something spin, and it is bigger when the mass is farther from the center. The object with the most of it for its mass and size rolls down a ramp the slowest.
 - **Lesson:** [11.1 Rolling Motion](https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion), OpenStax University Physics. Level: high school. Type: open textbook section.
@@ -6345,7 +6355,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S15-R09-B11 | Bonus | The following three objects with equal mass and radius are placed on an inclined plane in such a way that they will roll down the plane. Rank them by increasing acceleration as they roll down the incline: 1) Hoop; 2) Solid cylinder; 3) Solid sphere. | 1, 2, 3 | Mechanics › Torque, Rotation and Equilibrium | A hoop has all its mass at the rim, so it is slowest. A solid sphere has its mass closest to the center, so it is fastest. |
 
-## 396. Work done by a changing force
+## 397. Work done by a changing force
 
 - **Focus:** Work is the area under a graph of force against distance. For a spring this gives ½ × spring constant × stretch², so twice the stretch needs four times the energy in total.
 - **Lesson:** [7.1 Work](https://openstax.org/books/university-physics-volume-1/pages/7-1-work), OpenStax University Physics. Level: high school. Type: open textbook section.
@@ -6356,7 +6366,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R13-B19 | Bonus | On a graph of force versus displacement, what quantity is best represented by the area underneath the curve? | Work | Mechanics › Work, Energy and Power | Force times distance is work, and that is the area under the curve. |
 | S14-R15-B23 | Bonus | It takes 6 joules of energy to stretch a Hookean [HOOK-ee-en] spring from its equilibrium position to a displacement of 40 centimeters. How many additional joules of energy will it require to stretch it from 40 centimeters to 80 centimeters away from equilibrium? | 18 | Mechanics › Work, Energy and Power | Stretching to 80 centimeters is twice as far as 40, so it takes 4 × 6 = 24 joules in total, and 24 − 6 = 18 more. |
 
-## 397. Scattering of light
+## 398. Scattering of light
 
 - **Focus:** Small particles bounce blue light around more than red light, which makes the sky blue and sunsets red. Larger drops, as in clouds, scatter all colors about equally and look white.
 - **Lesson:** [Why Is the Sky Blue?](https://spaceplace.nasa.gov/blue-sky/en/), NASA Space Place. Level: high school. Type: web page.
@@ -6367,7 +6377,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R01-B06 | Bonus | Which of the following best explains why clouds appear white, but liquid water is transparent? W) Interference X) Radiation Y) Scattering Z) Diffraction | Y) Scattering | Waves, Sound and Optics › Light and Color Phenomena | A cloud is many tiny drops that scatter all colors of light, so it looks white. |
 | S12-R12-B09 | Bonus | Scientists at Lawrence Berkeley National Lab recently published a study on the distribution of dust in the Milky Way. Which of the following best explains how they can detect the dust? W) Interstellar dust easily scatters red light, so stars seen through it appear bluer than expected X) Interstellar dust easily scatters blue light, so stars seen through it appear redder than expected Y) The dust generates photons Z) The gravitational effects of the dust are measurable | X) Interstellar dust easily scatters blue light, so stars seen through it appear redder than expected | Modern Physics › Astrophysics and Cosmology | Dust scatters blue light away, so more of the red light from a star gets through. |
 
-## 398. Waves that act like particles
+## 399. Waves that act like particles
 
 - **Focus:** Light has momentum even though it has no mass, and matter has a wavelength. That wavelength, named for de Broglie, is Planck's constant divided by momentum, so more momentum means a shorter wavelength.
 - **Lesson:** [21.3 The Dual Nature of Light](https://openstax.org/books/physics/pages/21-3-the-dual-nature-of-light), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -6379,7 +6389,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R17-B03 | Bonus | In general, an object's de Broglie [da-BROY] wavelength is inversely proportional to which of the following of its properties? W) Color X) Acceleration Y) Momentum Z) Impulse | Y) Momentum | Modern Physics › Atomic and Quantum Physics | The de Broglie wavelength is Planck's constant divided by momentum. |
 | S15-R06-B04 | Bonus | Rank the following three objects in terms of increasing de Broglie [da-BROY] wavelength: 1) one-kilogram block moving at one meter per second; 2) 10-kilogram block moving at one meter per second; 3) one-kilogram block traveling at 5 meters per second | 2, 3, 1 | Modern Physics › Atomic and Quantum Physics | The momenta are 1, 10 and 5, and the biggest momentum has the shortest wavelength, so the order is 2, 3, 1. |
 
-## 399. Quantum tunneling
+## 400. Quantum tunneling
 
 - **Focus:** In quantum tunneling a particle passes through an energy barrier that it does not have enough energy to climb over. It works because a particle also acts like a wave.
 - **Lesson:** [7.6 The Quantum Tunneling of Particles through Potential Barriers](https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers), OpenStax University Physics. Level: high school. Type: open textbook section.
@@ -6389,7 +6399,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R07-TU12 | Toss-up | Which of the following best describes quantum tunneling? W) A particle crosses a potential barrier without surmounting it X) A particle rests at equilibrium in a potential well Y) A particle switches quantum numbers spontaneously Z) A particle disobeys the exclusion principle | W) A particle crosses a potential barrier without surmounting it | Modern Physics › Atomic and Quantum Physics | The particle crosses the barrier without going over the top of it. |
 
-## 400. Qubits
+## 401. Qubits
 
 - **Focus:** An ordinary bit is either 0 or 1. A qubit, or quantum bit, can be in a mix of both at once, which is called superposition.
 - **Lesson:** [DOE Explains...Quantum Computing](https://www.energy.gov/science/doe-explainsquantum-computing), U.S. Department of Energy. Level: high school. Type: web page.
@@ -6400,9 +6410,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R01-B03 | Bonus | Researchers at Fermi National Accelerator Lab are designing a new kind of qubit [Q-bit]. Which of the following best describes the difference between a qubit and a classical bit? W) Qubits use quantum tunneling to move data more quickly X) Qubits can exist in a superposition of classical states Y) Qubits exploit quantum interference to become more energy efficient than classical bits Z) Qubits use quantum decoherence to simulate multiple classical bits | X) Qubits can exist in a superposition of classical states | Modern Physics › Atomic and Quantum Physics | A qubit can be in a superposition, or mix, of 0 and 1, and an ordinary bit cannot. |
 | S14-R09-B10 | Bonus | Researchers at Sandia National Lab are working to build a quantum computer that will be available to many scientists to use. What is the term for the basic unit of information storage in a quantum computer? | Qubit (accept: quantum bit) | Energy Data, Policy and Research › DOE National Laboratory Research | Qubit is short for quantum bit. An ordinary bit is 0 or 1, but a qubit can be in a mix of both. |
 
-## 401. Electrons and their lowest energy
+## 402. Electrons and their lowest energy
 
-- **Focus:** Electrons in an atom can have only certain energies, and the lowest one is called the ground state. Quantum chemistry programs calculate where the electrons are and how much energy they have.
+- **Focus:** Electrons in an atom can have only certain energies, and the lowest one is called the ground state. Quantum chemistry programs calculate where electrons are most likely to be and how much energy they have.
 - **Lesson:** [22.1 The Structure of the Atom](https://openstax.org/books/physics/pages/22-1-the-structure-of-the-atom), OpenStax Physics. Level: high school. Type: open textbook section.
 - **Where to look:** The part headed Bohr’s Explanation of the Hydrogen Spectrum.
 
@@ -6411,7 +6421,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R03-TU06 | Toss-up | Ames Lab researchers are studying crystals on a spherical surface and quantum mechanical behavior of electrons in their lowest-energy state. What is the term for this state? | Ground state | Modern Physics › Atomic and Quantum Physics | The lowest energy state is the ground state, and any higher one is an excited state. |
 | S15-R01-B13 | Bonus | Scientists at Pacific Northwest National Lab are developing NWChem, a computational chemistry software capable of Hartree-Fock, DFT, and TD-DFT calculations. These calculations are primarily concerned with the behavior of what subatomic particle? | Electron | Modern Physics › Atomic and Quantum Physics | Hartree-Fock and DFT, density functional theory, both calculate how electrons behave in molecules. |
 
-## 402. Phase changes
+## 403. Phase changes
 
 - **Focus:** In a phase change, matter goes from one state to another, such as from liquid to gas. Boiling happens all through the liquid, while evaporation happens only at the surface.
 - **Lesson:** [11.3 Phase Change and Latent Heat](https://openstax.org/books/physics/pages/11-3-phase-change-and-latent-heat), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -6423,7 +6433,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R07-B09 | Bonus | A beaker of water is placed in a vacuum chamber and the chamber evacuated. Which of the following will NOT happen? W) The water begins to boil X) The water heats up Y) The water cools down Z) The water freezes | X) The water heats up | Thermal Physics › Specific Heat and Phase Changes | At low pressure water boils without being heated. The fastest molecules leave and take energy with them, so the rest cools and can freeze. |
 | S16-R05-B08 | Bonus | What phase change is characterized by evaporation below the surface of a liquid? | Boiling | Thermal Physics › Specific Heat and Phase Changes | Bubbles that form below the surface mean boiling. Evaporation happens only at the surface. |
 
-## 403. The nucleus and its size
+## 404. The nucleus and its size
 
 - **Focus:** A nucleus is about 10⁻¹⁵ to 10⁻¹⁴ meters wide, and a whole atom is about 10⁻¹⁰ meters wide. The particles in it are called nucleons: positive protons and neutral neutrons.
 - **Lesson:** [10.1 Properties of Nuclei](https://openstax.org/books/university-physics-volume-3/pages/10-1-properties-of-nuclei), OpenStax University Physics. Level: high school. Type: open textbook section.
@@ -6434,7 +6444,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R12-TU19 | Toss-up | Which of the following is closest to the diameter, in meters, of the nucleus of a zinc atom? W) 10⁻⁸ X) 10⁻¹⁰ Y) 10⁻¹² Z) 10⁻¹⁴ | Z) 10⁻¹⁴ | Modern Physics › Atomic and Quantum Physics | An atom is about 10⁻¹⁰ meters wide, and a nucleus is about 10,000 times smaller, or 10⁻¹⁴ meters. |
 | S16-R06-TU09 | Toss-up | What is the term for the positively charged nucleon? | Proton | Modern Physics › Particle Physics and Fundamental Forces | Nucleons are protons and neutrons, and the proton is the positive one. |
 
-## 404. Half-life
+## 405. Half-life
 
 - **Focus:** After each half-life, half of the radioactive atoms that were left have decayed. The part that remains goes ½, ¼, ⅛ and so on.
 - **Lesson:** [22.3 Half Life and Radiometric Dating](https://openstax.org/books/physics/pages/22-3-half-life-and-radiometric-dating), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -6445,7 +6455,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R04-TU19 | Toss-up | Over some period of time, a radioactive isotope decays until only 1/8 of the original element is present. How many half-lives passed during this time period? | 3 | Modern Physics › Nuclear Physics and Radioactivity | Half of a half of a half is 1/8, so 3 half-lives have passed. |
 | S11-R13-B16 | Bonus | If an isotope undergoes first-order radioactive decay with a half-life of 5 years, how long will it take, in years, until only 12.5% of the isotope remains? | 15 | Modern Physics › Nuclear Physics and Radioactivity | Going 100, 50, 25, 12.5 percent takes 3 half-lives, and 3 × 5 = 15 years. |
 
-## 405. What happens to nuclei in fission and fusion
+## 406. What happens to nuclei in fission and fusion
 
 - **Focus:** Fission splits a heavy nucleus and fusion joins light ones, and the total number of protons and neutrons stays the same in both. Nuclei are all positive, so they must be pushed very close before they can fuse.
 - **Lesson:** [22.4 Nuclear Fission and Fusion](https://openstax.org/books/physics/pages/22-4-nuclear-fission-and-fusion), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -6456,7 +6466,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R06-TU14 | Toss-up | An example of a fission reaction is the addition of a neutron to uranium-235, producing krypton-92, three neutrons, and an isotope of barium. What is the mass number of the barium isotope? | 141 | Modern Physics › Nuclear Physics and Radioactivity | Add the mass numbers on each side: 1 + 235 = 236, and 236 − 92 − 3 = 141. |
 | S11-R16-B17 | Bonus | In order for nuclear fusion to occur, the repulsion from what fundamental force must be overcome? | Electromagnetic | Modern Physics › Nuclear Physics and Radioactivity | Two positive nuclei repel each other, and that push is the electromagnetic force. |
 
-## 406. Particle accelerators
+## 407. Particle accelerators
 
 - **Focus:** A particle accelerator speeds up tiny particles, and in a collider they smash together so scientists can study what comes out. The Large Hadron Collider at CERN found the Higgs boson in 2012.
 - **Lesson:** [DOE Explains...Particle Accelerators](https://www.energy.gov/science/doe-explainsparticle-accelerators), U.S. Department of Energy. Level: high school. Type: web page.
@@ -6468,7 +6478,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R05-B05 | Bonus | What particle accelerator was responsible for the detection of the Higgs boson [BOH-sawn]? | Large Hadron Collider (accept: LHC) | Modern Physics › Particle Physics and Fundamental Forces | The Higgs boson was found at the Large Hadron Collider, or LHC, in Europe. |
 | S12-R14-B08 | Bonus | Scientists on the Dzero [dee-zero] experiment at Fermilab announced that they have discovered the decay pathways that result in the creation of what quark, the heaviest one known? | Top quark | Modern Physics › Particle Physics and Fundamental Forces | The top quark is the heaviest of the six quarks. Fermilab found it in 1995. |
 
-## 407. The four fundamental forces
+## 408. The four fundamental forces
 
 - **Focus:** The four forces are gravity, electromagnetism, the strong force and the weak force. Gravity only attracts, while electric and magnetic forces can attract or repel.
 - **Lesson:** [23.1 The Four Fundamental Forces](https://openstax.org/books/physics/pages/23-1-the-four-fundamental-forces), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -6480,7 +6490,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R07-B20 | Bonus | Identify all of the following three statements that are true of BOTH gravitational forces and electromagnetic forces: 1) They decrease with distance squared; 2) They can be shielded by oppositely-charged bodies; 3) They are always attractive forces. | 1 | Modern Physics › Particle Physics and Fundamental Forces | Both forces fall with the distance squared. Gravity cannot be shielded, and electric forces can also repel. |
 | S12-R08-B11 | Bonus | At the Fermilab Tevatron [TEHV-ah-trawn], one of the most common types of collisions resulting in the creation of top quarks resulted in the creation of a top-quark-anti-top-quark pair. What fundamental force mediates the creation of this quark-anti-quark pair? | Strong (accept: strong nuclear) | Modern Physics › Particle Physics and Fundamental Forces | Quarks feel the strong force, and gluons, which carry it, can turn into a quark and its antiquark. |
 
-## 408. Muons
+## 409. Muons
 
 - **Focus:** A muon is like an electron but about 207 times heavier, and it lasts only about two millionths of a second. Both are leptons, a group of basic particles.
 - **Lesson:** [DOE Explains...Muons](https://www.energy.gov/science/doe-explainsmuons), U.S. Department of Energy. Level: high school. Type: web page.
@@ -6490,7 +6500,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R15-B10 | Bonus | Researchers at Los Alamos National Lab are trying to use muons to study fracture patterns in materials. Muons are most related to what subatomic particle that can be found in hydrogen atoms? | Electron | Modern Physics › Particle Physics and Fundamental Forces | Muons have the same charge as electrons and belong to the same group, the leptons. |
 
-## 409. Einstein's relativity
+## 410. Einstein's relativity
 
 - **Focus:** Special relativity says that a moving clock runs slow and a moving object looks shorter along its motion. General relativity says that gravity is the bending of space and time by mass.
 - **Lesson:** [DOE Explains...Relativity](https://www.energy.gov/science/doe-explainsrelativity), U.S. Department of Energy. Level: high school. Type: web page.
@@ -6503,7 +6513,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R12-B04 | Bonus | Scientists at SLAC [slack] are working on improving the sensitivity of what interferometer [inter-feer-AW-meh-ter] that was responsible for the first detection of gravitational waves? | Laser Interferometer Gravitational-Wave Observatory (accept: LIGO, aLIGO) | Modern Physics › Relativity | LIGO stands for Laser Interferometer Gravitational-Wave Observatory. It first detected gravitational waves in 2015. |
 | S13-R15-B17 | Bonus | Consider a spaceship that is moving at a relativistic velocity towards an observer. Identify all of the following three effects that will be observed: 1) Time intervals in the spaceship’s frame are dilated; 2) Length of the spaceship in the direction of motion is increased; 3) The color of the spaceship appears more red. | 1 | Modern Physics › Relativity | Time is stretched, but length gets shorter, not longer. Light from a ship coming toward you looks bluer, not redder. |
 
-## 410. Heat capacity
+## 411. Heat capacity
 
 - **Focus:** Heat capacity is the energy needed to warm a whole object by one degree. It equals the mass times the specific heat, so big objects usually have more of it.
 - **Lesson:** [11.2 Heat, Specific Heat, and Heat Transfer](https://openstax.org/books/physics/pages/11-2-heat-specific-heat-and-heat-transfer), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -6513,7 +6523,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R06-B17 | Bonus | Rank the following three entities in order of increasing heat capacity: 1) Earth's atmosphere; 2) A liter of water; 3) An iron nail. | 3, 2, 1 | Thermal Physics › Specific Heat and Phase Changes | An iron nail is tiny, a liter of water is 1 kilogram, and the whole atmosphere is enormous, so the order is 3, 2, 1. |
 
-## 411. Entropy and heat engines
+## 412. Entropy and heat engines
 
 - **Focus:** The second law of thermodynamics says that the total entropy, or spreading out, of an isolated system never goes down. It also means that no heat engine can turn all of its heat into work.
 - **Lesson:** [12.4 Applications of Thermodynamics: Heat Engines, Heat Pumps, and Refrigerators](https://openstax.org/books/physics/pages/12-4-applications-of-thermodynamics-heat-engines-heat-pumps-and-refrigerators), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -6525,7 +6535,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R17-B21 | Bonus | Which of the following constants relates the temperature of a particle to its most probable energy? W) Planck’s constant X) Newton’s constant Y) Avogadro’s constant Z) Boltzmann’s constant | Z) Boltzmann’s constant | Thermal Physics › Thermodynamics | Boltzmann's constant links temperature with the energy of one particle. |
 | S15-R05-B15 | Bonus | A certain engine operates from a hot reservoir with a temperature of 500 kelvins and a cold sink with a temperature of 300 kelvins. As a percentage, what is the Carnot [CAR-noh] efficiency of this engine? | 40% | Thermal Physics › Thermodynamics | The best possible efficiency is 1 − cold ÷ hot in kelvins, and 1 − 300 ÷ 500 is 0.4, or 40 percent. |
 
-## 412. Mixing colors of light
+## 413. Mixing colors of light
 
 - **Focus:** Red, green and blue are the primary colors of light. Red and green make yellow, green and blue make cyan, blue and red make magenta, and all three make white.
 - **Lesson:** [Color Addition](https://www.physicsclassroom.com/tutorial/light-waves-and-colors/physics-of-color/color-addition), The Physics Classroom. Level: high school. Type: web page.
@@ -6536,7 +6546,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R10-TU01 | Toss-up | In the RGB additive color system, what color is complementary to green? | Magenta | Waves, Sound and Optics › Light and Color Phenomena | Complementary colors add up to white. Green needs red and blue, which together make magenta. |
 | S14-R14-TU12 | Toss-up | What color of light is produced when red and green light overlap? | Yellow | Waves, Sound and Optics › Light and Color Phenomena | Red light and green light overlap to make yellow light. Paint mixes in a different way. |
 
-## 413. Mirrors and reflection
+## 414. Mirrors and reflection
 
 - **Focus:** Light leaves a mirror at the same angle at which it arrives, measured from the normal, a line straight out of the surface. A concave mirror curves inward and brings parallel rays to its focal point, and a convex mirror curves outward.
 - **Lesson:** [16.1 Reflection](https://openstax.org/books/physics/pages/16-1-reflection), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -6550,7 +6560,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R07-TU06 | Toss-up | A ray of light hits a mirror at an incidence angle of 30 degrees relative to the normal. In degrees, what is the angle of reflection relative to the normal? | 30 | Waves, Sound and Optics › Reflection and Mirrors | The angle of reflection equals the angle of incidence, so it is also 30 degrees. |
 | S11-R03-TU04 | Toss-up | Which of the following instruments does not primarily rely on a lens? W) Refracting telescope X) Reflecting telescope Y) Binocular Z) Monocular | X) Reflecting telescope | Waves, Sound and Optics › Refraction and Lenses | A reflecting telescope collects light with a curved mirror, and a refracting telescope uses a lens. |
 
-## 414. Convex and concave lenses
+## 415. Convex and concave lenses
 
 - **Focus:** A lens that is thicker in the middle is convex and brings light rays together. A lens that is thinner in the middle is concave and spreads them apart.
 - **Lesson:** [16.3 Lenses](https://openstax.org/books/physics/pages/16-3-lenses), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -6561,9 +6571,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R10-TU05 | Toss-up | Which of the following criteria is most important in determining if a lens is converging or diverging? W) Its composition X) The thickness of its center compared to its edges Y) Its index of refraction Z) The angle of incident light | X) The thickness of its center compared to its edges | Waves, Sound and Optics › Refraction and Lenses | Compare the middle with the edges: thicker in the middle converges, thinner in the middle diverges. |
 | S14-R07-B20 | Bonus | A microscope lens used to focus light emitted by a sample onto the user’s eyes is most likely to have what type of curvature? | Convex (accept: biconvex) | Waves, Sound and Optics › Refraction and Lenses | Focusing light means bringing the rays together, which a convex lens does. |
 
-## 415. Light at a boundary
+## 416. Light at a boundary
 
-- **Focus:** Light bends when it passes into a new material because it follows the path that takes the least time. If it goes from a slower material into a faster one at too large an angle, past the critical angle, it all reflects back inside.
+- **Focus:** Light that enters a new material at a slant bends, because it follows the path that takes the least time. If it goes from a slower material into a faster one at too large an angle, past the critical angle, it all reflects back inside.
 - **Lesson:** [16.2 Refraction](https://openstax.org/books/physics/pages/16-2-refraction), OpenStax Physics. Level: high school. Type: open textbook section.
 - **Where to look:** The part headed The Law of Refraction.
 
@@ -6572,7 +6582,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R09-TU10 | Toss-up | What will occur if a wave strikes a medium boundary at an angle greater than the critical angle? W) Refraction X) Diffraction Y) Dispersion Z) Reflection | Z) Reflection | Waves, Sound and Optics › Refraction and Lenses | Past the critical angle nothing gets through, so the wave reflects. This is total internal reflection. |
 | S13-R12-B19 | Bonus | Based on Fermat’s principle, refraction is a consequence of light taking a path that minimizes what quantity? | Time (accept: optical length; do not accept: length) | Waves, Sound and Optics › Refraction and Lenses | Fermat's principle says that light takes the path of least time, which is not always the shortest path. |
 
-## 416. Pitch and frequency
+## 417. Pitch and frequency
 
 - **Focus:** Sound needs a material to travel through, and its pitch, how high or low it seems, goes up with frequency. A string has a higher frequency when it is shorter, lighter or tighter.
 - **Lesson:** [14.1 Speed of Sound, Frequency, and Wavelength](https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -6584,7 +6594,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R10-B19 | Bonus | Identify all of the following three statements that are true of waves: 1) Light cannot travel through a vacuum; 2) Sound cannot travel through a vacuum; 3) Sound waves travel faster than light waves. | 2 | Waves, Sound and Optics › Sound | Sound needs a material to travel through, but light does not, and light is much faster. Only statement 2 is true. |
 | S16-R09-B11 | Bonus | Elizabeth is trying to tune her violin. If she doubles the tension of a string, then, to two significant figures, by what factor will the pitch of the fundamental frequency of that string be multiplied? | 1.4 | Waves, Sound and Optics › Sound | A string's frequency goes with the square root of its tension, and √2 is about 1.4. |
 
-## 417. Pipes closed at one end
+## 418. Pipes closed at one end
 
 - **Focus:** In a pipe closed at one end, the lowest note has a wavelength 4 times the length of the pipe. Its frequency is the speed of sound, about 340 meters per second, divided by that wavelength.
 - **Lesson:** [14.4 Sound Interference and Resonance](https://openstax.org/books/physics/pages/14-4-sound-interference-and-resonance), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -6595,7 +6605,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R13-B06 | Bonus | A 17-meter organ pipe is open at only one end. In hertz, what is the frequency of the fundamental mode? | 5 | Waves, Sound and Optics › Sound | The wavelength is 4 × 17 = 68 meters, and 340 ÷ 68 = 5 hertz. |
 | S16-R09-B17 | Bonus | A three-meter pipe is closed at one end and open at the other. In meters, what is the wavelength of the lowest-frequency standing wave that could form in this pipe? | 12 | Waves, Sound and Optics › Wave Properties | The longest wavelength is 4 × 3 = 12 meters. |
 
-## 418. Resonance and beats
+## 419. Resonance and beats
 
 - **Focus:** Everything that swings or vibrates has a natural frequency, and pushing it at that frequency makes the motion grow, which is called resonance. Two notes that are close in frequency make a beat, whose frequency is the difference between them.
 - **Lesson:** [14.4 Sound Interference and Resonance](https://openstax.org/books/physics/pages/14-4-sound-interference-and-resonance), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -6607,7 +6617,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R10-TU23 | Toss-up | When pushing a friend on a swing, there is a natural frequency that you can apply to the pushes so that your friend achieves maximal height. What is the adjective for this frequency? | Resonant | Waves, Sound and Optics › Wave Properties | Pushing the swing in time with its natural frequency is resonance, so the word is resonant. |
 | S14-R11-B18 | Bonus | Andrew is tuning the A string on his violin by comparing the sound it makes to that of a tuning fork that emits a 440 hertz frequency. If his violin string is 437 hertz, then, in hertz, what beat frequency will he hear when both sounds are played together? | 3 | Waves, Sound and Optics › Wave Properties | The beat frequency is the difference: 440 − 437 = 3 hertz. |
 
-## 419. Standing waves
+## 420. Standing waves
 
 - **Focus:** A standing wave forms when two equal waves travel in opposite directions, and it seems to stay in place. Its nodes do not move, and its antinodes move the most.
 - **Lesson:** [13.3 Wave Interaction: Superposition and Interference](https://openstax.org/books/physics/pages/13-3-wave-interaction-superposition-and-interference), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -6618,7 +6628,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R13-TU19 | Toss-up | What type of wave is composed of two equally-sized waves that move in opposite directions and interfere continuously with each other? | Standing | Waves, Sound and Optics › Wave Properties | Two equal waves going opposite ways make a standing wave. |
 | S13-R04-TU20 | Toss-up | For a standing wave, what is the term for points of maximum displacement? | Antinodes | Waves, Sound and Optics › Wave Properties | Points of the most movement are antinodes, and points that stay still are nodes. |
 
-## 420. The Doppler effect
+## 421. The Doppler effect
 
 - **Focus:** When a sound source and a listener move toward each other the pitch sounds higher, and when they move apart it sounds lower. For a source coming toward you, multiply its frequency by the speed of sound divided by the speed of sound minus the source's speed.
 - **Lesson:** [14.3 Doppler Effect and Sonic Booms](https://openstax.org/books/physics/pages/14-3-doppler-effect-and-sonic-booms), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -6629,7 +6639,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R03-TU06 | Toss-up | What effect occurs when the observer of a sound wave is moving relative to the source of the sound? | Doppler effect (accept: Doppler shift) | Waves, Sound and Optics › Wave Properties | A change in pitch because of motion is the Doppler effect. |
 | S14-R16-B05 | Bonus | A screeching hawk is flying directly toward you with a speed of 40 meters per second. What is the ratio of the frequency of the screech you hear to its original frequency? | 17/15 (accept: 1 2/15) | Waves, Sound and Optics › Wave Properties | With sound at 340 meters per second, the ratio is 340 ÷ (340 − 40), which is 340/300, or 17/15. |
 
-## 421. Diffraction and path difference
+## 422. Diffraction and path difference
 
 - **Focus:** Diffraction is the bending of waves around edges and through gaps. Two waves cancel when one has traveled ½, 1½ or 2½ wavelengths farther than the other.
 - **Lesson:** [17.1 Understanding Diffraction and Interference](https://openstax.org/books/physics/pages/17-1-understanding-diffraction-and-interference), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -6641,7 +6651,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R11-TU10 | Toss-up | Two beams of light with wavelengths of 500 nanometers are projected onto the same point. For these beams to destructively interfere, what is the minimal path length difference, in nanometers, between the beams? | 250 | Waves, Sound and Optics › Wave Properties | Half of the 500 nanometer wavelength is 250 nanometers, which is the smallest difference that cancels. |
 | S14-R17-TU03 | Toss-up | What term describes the tendency of waves to bend around obstacles? | Diffraction (do not accept: refraction) | Waves, Sound and Optics › Wave Properties | Bending around an obstacle is diffraction. Refraction is bending on entering a new material. |
 
-## 422. How big an atom is
+## 423. How big an atom is
 
 - **Focus:** An atom is about 10⁻¹⁰ meters wide, and almost all of its mass is in a tiny nucleus of protons and neutrons. Protons decide which element it is, and neutrons add mass without adding charge.
 - **Lesson:** [2.3 Atomic Structure and Symbolism](https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -6651,9 +6661,9 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R05-TU22 | Toss-up | Democritus [dih-MOCK-ri-tuss] was an early Greek philosopher whose theories about matter gave what particle its name? | Atom | Atomic Structure › Atomic Models and History | Atom comes from a Greek word that means cannot be cut. |
 | S13-R09-TU11 | Toss-up | Which of the following is closest to the distance, in meters, between the electron and proton in the neutral hydrogen atom? W) 10⁻¹⁶ X) 10⁻¹³ Y) 10⁻¹⁰ Z) 10⁻⁷ | Y) 10⁻¹⁰ | Atomic Structure › Atomic Models and History | In hydrogen the electron is about 10⁻¹⁰ meters from the proton, which is about the size of the atom. |
-| S14-R02-TU18 | Toss-up | After bombarding gold foil with alpha particles, Rutherford noticed that the gold atoms were heavier, but still behaved chemically like gold. What particle did his student, James Chadwick, suggest had been added to the gold? | Neutron | Atomic Structure › Atomic Models and History | A neutron adds mass but no charge, so the atom is heavier but still acts like gold. |
+| S14-R02-TU18 | Toss-up | After bombarding gold foil with alpha particles, Rutherford noticed that the gold atoms were heavier, but still behaved chemically like gold. What particle did his student, James Chadwick, suggest had been added to the gold? | Neutron | Atomic Structure › Atomic Models and History | A neutron adds mass but no charge, so the atom is heavier but still acts like gold. In real history, Chadwick found the neutron in 1932 by studying rays from beryllium. |
 
-## 423. Quantum numbers and orbitals
+## 424. Quantum numbers and orbitals
 
 - **Focus:** The number n names the energy level, and l names the orbital shape, from 0 up to n − 1: 0 is s, 1 is p, 2 is d and 3 is f. The number m names the direction and runs from −l to +l.
 - **Lesson:** [6.3 Development of Quantum Theory](https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory), OpenStax Chemistry 2e. Level: college, only the named part is needed. Type: textbook section.
@@ -6665,7 +6675,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R13-B03 | Bonus | Argonne National Lab scientists are using machine learning to predict the structures of molecules that can behave as carbon-based wires. Given that metal wires transport electrons via d-orbitals, what orbitals are these organic wires expected to use to transport electrons? W) s X) p Y) d Z) f | X) p | Atomic Structure › Electron Arrangement | Carbon's outer electrons are in s and p orbitals, and electrons move along the chain through overlapping p orbitals. |
 | S14-R16-B03 | Bonus | SLAC [slack] National Accelerator Lab scientists are studying trimethylamine [try-methil-ah-MEEN] with photo-dissociation [photo-disso-see-AY-shun] spectroscopy. When they excite trimethylamine with 200 nanometer light, which of the following atomic orbitals is the excited electron most likely to occupy? W) 6p X) 1s Y) 3p Z) 2p | Y) 3p | Atomic Structure › Electron Arrangement | Nitrogen's outer electrons start in level 2. This light lifts one to the next level, into 3p. |
 
-## 424. The colors that things absorb
+## 425. The colors that things absorb
 
 - **Focus:** Something looks colored because it absorbs some colors of light and the rest reach your eyes. The color you see is the complement of the color absorbed, so a blue substance absorbs orange.
 - **Lesson:** [19.3 Spectroscopic and Magnetic Properties of Coordination Compounds](https://openstax.org/books/chemistry-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -6676,7 +6686,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R12-TU08 | Toss-up | Solvated electrons appear a vibrant blue in solution. Which of the following colors of light is being absorbed? W) Violet X) Orange Y) Green Z) Blue | X) Orange | Atomic Structure › Electron Arrangement | Blue and orange are complementary, so something that looks blue is absorbing orange. |
 | S15-R01-B08 | Bonus | Brookhaven National Lab is researching how to tether catalysts to chromophores for artificial photosynthesis. Which of the following is most similar in function to a chromophore? W) Enzyme X) Fuel Y) Solvent Z) Dye | Z) Dye | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | A chromophore is the part of a molecule that absorbs light and gives it color, as a dye does. |
 
-## 425. Forces between molecules
+## 426. Forces between molecules
 
 - **Focus:** Molecules that pull on each other strongly make a liquid thick, or viscous, and slow to evaporate. Cohesion is sticking to the same kind of molecule, and adhesion is sticking to a different kind.
 - **Lesson:** [10.2 Properties of Liquids](https://openstax.org/books/chemistry-2e/pages/10-2-properties-of-liquids), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -6688,7 +6698,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R01-TU04 | Toss-up | Researchers at the National Energy Technology Lab are developing membranes that absorb carbon dioxide. Which of the following terms most accurately describes dissimilar molecules sticking to one another? W) Cohesion X) Fusion Y) Adhesion Z) Erosion | Y) Adhesion | Chemical Bonding and Molecular Structure › Intermolecular Forces | Different molecules sticking together is adhesion. Molecules of the same kind sticking together is cohesion. |
 | S12-R04-B13 | Bonus | Rank the following three substances in order of increasing viscosity: 1) Honey; 2) Cold water; 3) Hot water. | 3, 2, 1 | Chemical Bonding and Molecular Structure › Intermolecular Forces | Honey is thickest, and water gets thinner as it warms, so the order is hot water, cold water, honey. |
 
-## 426. Sigma and pi bonds
+## 427. Sigma and pi bonds
 
 - **Focus:** A single bond is one sigma bond, a double bond is one sigma and one pi, and a triple bond is one sigma and two pi. When atoms bond, their orbitals join into lower energy bonding orbitals and higher energy antibonding ones.
 - **Lesson:** [8.3 Multiple Bonds](https://openstax.org/books/chemistry-2e/pages/8-3-multiple-bonds), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -6701,7 +6711,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R12-B06 | Bonus | In molecular orbital theory, what type of orbital is always lower in energy than the atomic orbitals from which it is composed? | Bonding orbital | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | The bonding orbital is lower in energy than the atomic orbitals, which is why the bond holds. |
 | S13-R14-B23 | Bonus | What are the total numbers of sigma and pi [pie] bonds, respectively, in one molecule of carbon dioxide? | 2 sigma and 2 pi | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Carbon dioxide, O=C=O, has two double bonds, and each has one sigma and one pi. |
 
-## 427. Hybrid orbitals
+## 428. Hybrid orbitals
 
 - **Focus:** Count the atoms joined to a carbon atom to find its hybridization. Each carbon in graphite, and in a nanotube, which is a rolled sheet of the same pattern, is joined to three others.
 
@@ -6720,7 +6730,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R07-B13 | Bonus | Which of the following molecules contains carbon-carbon bonds with the most s-character? W) Ethane X) Ethene Y) Ethyne [ETH-eye-n] Z) Propane | Y) Ethyne | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Ethyne has a triple bond, so its carbons are sp, which is half s. Ethene is 33 percent and ethane 25 percent. |
 | S16-R09-B09 | Bonus | Scientists at Brookhaven National Lab are developing new anodes for lithium-ion batteries. The traditional anodes are made of carbon in what VSEPR hybridization state? | sp² | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | The usual carbon anode is graphite, where each carbon is joined to three others, so it is sp². |
 
-## 428. Kinds of solids
+## 429. Kinds of solids
 
 - **Focus:** What holds a solid together decides how it behaves. In a metal the outer electrons move freely through the whole piece, which makes it shiny, bendable and a good conductor.
 
@@ -6742,7 +6752,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R09-B15 | Bonus | Identify all of the following three statements that are true: 1) Water molecules are dipoles; 2) All bonds involve the sharing of electrons between two atoms; 3) In conducting metals, certain electrons can move freely throughout the metal. | 1 and 3 | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | In an ionic bond electrons are transferred, not shared, so statement 2 is false. |
 | S13-R11-B05 | Bonus | Which of the following pairs of types of solids and their properties is NOT correctly matched? W) Ionic solid, brittle X) Metallic solid, malleable Y) Network covalent solid, malleable Z) Molecular covalent solid, soft | Y) Network covalent solid, malleable | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Network covalent solids such as diamond are hard and do not bend, so they are not malleable. |
 
-## 429. Unit cells
+## 430. Unit cells
 
 - **Focus:** A unit cell is the smallest repeating block of a crystal. An atom at a corner counts as ⅛, one on a face as ½ and one in the center as 1.
 - **Lesson:** [10.6 Lattice Structures in Crystalline Solids](https://openstax.org/books/chemistry-2e/pages/10-6-lattice-structures-in-crystalline-solids), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -6753,7 +6763,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R05-B02 | Bonus | Scientists at Lawrence Livermore National Lab are studying the BCC crystal structure of metallic iron. When iron forms at ambient temperatures, how many iron atoms are there in this unit cell? | 2 | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Body-centered cubic has 8 corners × ⅛, which is 1, plus 1 in the center, so 2 atoms. |
 | S15-R07-B10 | Bonus | Scientists at Argonne National Lab are studying fcc crystal structures. In the fcc lattice, how many lattice points are there per unit cell? | 4 | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Face-centered cubic has 8 corners × ⅛, which is 1, plus 6 faces × ½, which is 3, so 4 points. |
 
-## 430. How strong bonds are
+## 431. How strong bonds are
 
 - **Focus:** Between the same two atoms, a triple bond is stronger than a double bond, and a double bond is stronger than a single one. More bond energy means that the bond is harder to break.
 - **Lesson:** [7.5 Strengths of Ionic and Covalent Bonds](https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -6764,7 +6774,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R07-TU07 | Toss-up | Based on their bond-dissociation energies, which of the following bonds is strongest? W) C triple bond C X) H single bond F Y) N triple bond N Z) C triple bond N | Y) N≡N | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | The triple bond in nitrogen gas, N₂, takes about 945 kilojoules per mole to break, the most of these four. |
 | S13-R14-B17 | Bonus | Rank the following three bonds in order of increasing bond strength: 1) Carbon-carbon single bond; 2) Oxygen-hydrogen single bond; 3) Carbon-hydrogen single bond. | 1, 3, 2 | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | In kilojoules per mole the bonds are about 345 for C-C, 415 for C-H and 460 for O-H. |
 
-## 431. Lewis acids and bases
+## 432. Lewis acids and bases
 
 - **Focus:** A Lewis base gives a pair of electrons and a Lewis acid accepts it. The bond they make is called a dative, or coordinate covalent, bond, because both electrons came from one side.
 - **Lesson:** [15.2 Lewis Acids and Bases](https://openstax.org/books/chemistry-2e/pages/15-2-lewis-acids-and-bases), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -6775,7 +6785,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R13-TU15 | Toss-up | According to the Lewis theory of acids and bases, a base is a species that can donate what? | Electrons (accept: electron pair) | Solutions, Acids and Bases › Acids, Bases and pH | A Lewis base donates an electron pair. A Brønsted base accepts an H⁺. |
 | S16-R08-TU08 | Toss-up | What type of bond is formed in the reaction of a Lewis acid with a Lewis base? W) Ionic X) Hydrogen Y) Dative Z) Nonpolar covalent | Y) Dative | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Both electrons in the new bond come from the base, so it is a dative bond. |
 
-## 432. Resonance and formal charge
+## 433. Resonance and formal charge
 
 - **Focus:** Some molecules need more than one Lewis structure, and the real molecule is one blend of them, not something that switches between them. Formal charge is an atom's valence electrons, minus its unshared electrons, minus its bonds.
 - **Lesson:** [7.4 Formal Charges and Resonance](https://openstax.org/books/chemistry-2e/pages/7-4-formal-charges-and-resonance), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -6786,7 +6796,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R11-B14 | Bonus | Which of the following statements is true regarding resonance? W) A molecule will equilibrate through its resonance structures X) All resonance structures contribute equally Y) The nitrate ion has three valid resonance structures Z) Sigma bonds are most often involved in resonance | Y) The nitrate ion has three valid resonance structures | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Nitrate has three structures because the double bond can be drawn to any of its three oxygens. |
 | S12-R13-B15 | Bonus | What is the formal charge on the central nitrogen atom in nitrous oxide, which has the formula N₂O? | +1 (accept: 1) | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | The central nitrogen has 5 valence electrons, 4 bonds and no unshared electrons, so 5 − 4 = +1. |
 
-## 433. How many bonds an atom makes
+## 434. How many bonds an atom makes
 
 - **Focus:** With no charge, hydrogen makes 1 bond, oxygen 2, nitrogen 3 and carbon 4. These numbers fill each atom's outer energy level.
 - **Lesson:** [7.3 Lewis Symbols and Structures](https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -6798,7 +6808,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R01-B11 | Bonus | In most organic compounds, how many covalent bonds does nitrogen make to other atoms? | Three | Chemical Bonding and Molecular Structure › Lewis Structures and Molecular Geometry | Nitrogen has 5 outer electrons and needs 3 more, so it makes three bonds. |
 | S15-R02-B15 | Bonus | How many double bonds are present in one molecule of butyl-amine [BYOO-til-ah-MEEN]? | Zero | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | The butyl group and the amine group have only single bonds, so there are no double bonds. |
 
-## 434. Elements and diatomic molecules
+## 435. Elements and diatomic molecules
 
 - **Focus:** An element is made of only one kind of atom, and a compound is made of two or more kinds joined together. A diatomic molecule has exactly two atoms, which can be the same or different.
 - **Lesson:** [1.2 Phases and Classification of Matter](https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -6809,7 +6819,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R01-TU06 | Toss-up | What is the term for matter that is made of only one kind of atom? | Element | Matter and Its Properties › Mixtures, Pure Substances and Separation | Matter with only one kind of atom is an element. |
 | S13-R07-B05 | Bonus | Identify all of the following three molecules that are diatomic: 1) Chlorine; 2) Water; 3) Hydrochloric acid. | 1, 3 | Chemical Bonding and Molecular Structure › Ionic, Covalent and Metallic Bonding | Cl₂ and HCl have two atoms each. Water, H₂O, has three. |
 
-## 435. Types of reactions
+## 436. Types of reactions
 
 - **Focus:** Synthesis joins substances into one, decomposition breaks one apart, single replacement swaps one element, and double replacement swaps partners between two compounds. Combustion is burning in oxygen.
 - **Lesson:** [Identifying Reaction Types](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/22%3A_Oxidation-Reduction_Reactions/22.08%3A_Identifying_Reaction_Types), CK-12 on LibreTexts. Level: high school, plain language. Type: short web page.
@@ -6820,7 +6830,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R02-TU16 | Toss-up | What type of reaction is Na₂S + 2HCl yields 2NaCl + H₂S an example of? W) Double replacement X) Single replacement Y) Decomposition Z) Combustion | W) Double replacement | Chemical Reactions › Equations and Reaction Types | Sodium and hydrogen trade partners, so this is a double replacement reaction. |
 | S15-R02-B10 | Bonus | Identify all of the following three reactions that are synthesis reactions: 1) Hydrogen gas plus bromine gas yield hydrobromic acid; 2) Calcium bromide plus chlorine gas yields calcium chloride and bromine; 3) Solid tin plus oxygen gas yields tin oxide. | 1, 3 | Chemical Reactions › Equations and Reaction Types | In a synthesis reaction several substances make one product. Reaction 2 swaps bromine for chlorine, so it is single replacement. |
 
-## 436. Spectator ions
+## 437. Spectator ions
 
 - **Focus:** A full ionic equation shows every dissolved ion. Ions that are the same on both sides take no part and are called spectator ions, and leaving them out gives the net ionic equation.
 - **Lesson:** [4.1 Writing and Balancing Chemical Equations](https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -6830,7 +6840,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R13-TU15 | Toss-up | In an ionic equation, what is the term for ions that are present on both sides of the equation and do not participate in the reaction? | Spectator ions | Chemical Reactions › Equations and Reaction Types | Spectators only watch, and spectator ions are there but do not react. |
 
-## 437. Balancing by counting electrons
+## 438. Balancing by counting electrons
 
 - **Focus:** In a redox reaction, the electrons given away must equal the electrons taken in. Write each half on its own, and then multiply so the electrons match.
 - **Lesson:** [4.2 Classifying Chemical Reactions](https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -6839,9 +6849,9 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S11-R07-B20 | Bonus | For the redox reaction of tin(II) and iron(III) to produce tin(IV) and iron(II), the sum of the coefficients of the balanced reaction is: W) 0 X) 4 Y) 6 Z) 10 | Y) 6 | Chemical Reactions › Oxidation-Reduction and Electrochemistry | Tin gives 2 electrons and each iron takes 1, so Sn²⁺ + 2Fe³⁺ → Sn⁴⁺ + 2Fe²⁺, and 1 + 2 + 1 + 2 = 6. |
-| S13-R15-B01 | Bonus | Chemists at SLAC National Accelerator Laboratory have developed a copper catalyst that converts carbon dioxide to ethanol in an acidic environment. How many electrons are needed to reduce two molecules of carbon dioxide to ethanol in an acidic solution? | 12 | Chemical Reactions › Oxidation-Reduction and Electrochemistry | Each carbon goes from +4 in carbon dioxide to −2 in ethanol, which is 6 electrons, so two carbons need 12. |
+| S13-R15-B01 | Bonus | Chemists at SLAC National Accelerator Laboratory have developed a copper catalyst that converts carbon dioxide to ethanol in an acidic environment. How many electrons are needed to reduce two molecules of carbon dioxide to ethanol in an acidic solution? | 12 | Chemical Reactions › Oxidation-Reduction and Electrochemistry | Each carbon goes from +4 in carbon dioxide to an average of −2 in ethanol. That is 6 electrons each, so two carbons need 12. |
 
-## 438. The hydrogen electrode
+## 439. The hydrogen electrode
 
 - **Focus:** Voltage is always measured between two electrodes, so one had to be chosen as zero. Chemists chose the standard hydrogen electrode, and all others are compared with it.
 - **Lesson:** [17.3 Electrode and Cell Potentials](https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -6851,7 +6861,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R15-TU12 | Toss-up | In electrochemistry, what electrode potential is defined as 0 volts? | Hydrogen electrode (accept: standard hydrogen electrode or hydrogen) | Chemical Reactions › Oxidation-Reduction and Electrochemistry | The standard hydrogen electrode is set at exactly 0 volts. |
 
-## 439. What stays the same in a reaction
+## 440. What stays the same in a reaction
 
 - **Focus:** Mass and energy are conserved in every chemical reaction, and so is the number of each kind of atom. The number of molecules can change, and the total entropy usually goes up.
 - **Lesson:** [1.2 Phases and Classification of Matter](https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -6861,7 +6871,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R04-B03 | Bonus | Identify all of the following four quantities that are conserved during the electrolysis of water: 1) Moles of reagents [ree-AY-jents]; 2) Mass; 3) Energy; 4) Entropy. | 2, 3 | Chemical Reactions › Oxidation-Reduction and Electrochemistry | Two molecules of water make three molecules of gas, 2H₂O → 2H₂ + O₂, so moles are not conserved, but mass and energy are. |
 
-## 440. Common names and formulas
+## 441. Common names and formulas
 
 - **Focus:** Many everyday substances have a common name as well as a chemical one. Learn these with their formulas.
 
@@ -6882,9 +6892,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R02-TU04 | Toss-up | What is the chemical formula of ammonia? | NH₃ | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Ammonia has one nitrogen and three hydrogens, NH₃. The ammonium ion is NH₄⁺. |
 | S13-R04-TU03 | Toss-up | What is the chemical symbol for the element chlorine? | Cl | The Periodic Table › Groups, Families and Element Identity | The symbol for chlorine is Cl. Its first letter is a capital and its second is small. |
 
-## 441. Elements hidden in material names
+## 442. Elements hidden in material names
 
-- **Focus:** A name that ends in -ide often has two elements, and names such as oxide, cobaltite and cuprate tell you that oxygen is there. Some symbols come from Latin, such as Au for gold and Cu for copper.
+- **Focus:** A name that ends in -ide often has two elements, and names such as oxide and cuprate tell you that oxygen is there. Some symbols come from Latin, such as Au for gold and Cu for copper.
 - **Lesson:** [2.7 Chemical Nomenclature](https://openstax.org/books/chemistry-2e/pages/2-7-chemical-nomenclature), OpenStax Chemistry 2e. Level: first-year college; only the named part is needed. Type: textbook section.
 - **Where to look:** The parts headed Ionic Compounds and Molecular (Covalent) Compounds.
 
@@ -6892,11 +6902,11 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S14-R01-TU10 | Toss-up | DOE-funded researchers are studying the crystalline properties of a potential solar cell material, boron arsenide. What is the chemical formula of boron arsenide? | BAs | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Boron is B and arsenic is As. They join one to one, so boron arsenide is BAs. |
 | S15-R01-TU03 | Toss-up | Ames Lab researchers are determining the physical properties of AuNPs [A. U. N. P’s]. What metallic element are these nanoparticles made of? | Gold | The Periodic Table › Groups, Families and Element Identity | Au is the symbol for gold, from its Latin name, aurum. NP stands for nanoparticle. |
-| S14-R09-B03 | Bonus | Oak Ridge National Lab researchers are studying the behavior of lanthanum [LAN-tha-num] cobaltite [KOH-ball-tite], which is a material made of lanthanum, cobalt, and what other element? | Oxygen (accept: O) | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | The ending -ite in cobaltite shows that it contains oxygen. The formula is LaCoO₃. |
+| S14-R09-B03 | Bonus | Oak Ridge National Lab researchers are studying the behavior of lanthanum [LAN-tha-num] cobaltite [KOH-ball-tite], which is a material made of lanthanum, cobalt, and what other element? | Oxygen (accept: O) | Formulas, Nomenclature and the Mole › Chemical Formulas and Naming | Lanthanum cobaltite is LaCoO₃, and the O is oxygen. The mineral called cobaltite is a different material. |
 | S14-R01-B10 | Bonus | Researchers at Brookhaven National Lab are seeking to better understand high-temperature superconductors made from cuprates [KYU-prayts]. What two elements comprise cuprates? | Copper and oxygen | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | Cuprates are built from layers of copper and oxygen. |
 | S14-R02-B16 | Bonus | Researchers at Brookhaven National Lab are studying electron-hole pairing in the material lanthanum [LAN-tha-num] barium copper oxide, or LBCO. What is the only non- metallic element that is present in this ceramic compound? | Oxygen | The Periodic Table › Groups, Families and Element Identity | Lanthanum, barium and copper are metals, so the only nonmetal is oxygen. |
 
-## 442. Laws named for gases
+## 443. Laws named for gases
 
 - **Focus:** Each gas law holds one thing constant and links two others. Temperatures must be in kelvins.
 
@@ -6914,7 +6924,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R17-B18 | Bonus | Gay-Lussac's [LOO-saks] Law would be most useful for determining temperature changes of a gas in which of the following situations? W) Within a sealed soda can X) Within a cloud Y) Within a teapot Z) Within a balloon as it is filled | W) Within a sealed soda can | Gases › Gas Laws and Kinetic Molecular Theory | Gay-Lussac's law needs a constant volume, and a sealed can cannot grow like a balloon or a cloud. |
 | S14-R03-B07 | Bonus | Identify all of the following three gas laws that make the assumption that the pressure of a system is kept constant: 1) Boyle's; 2) Charles's; 3) Gay-Lussac's [LOO-sax]. | 2 | Gases › Gas Laws and Kinetic Molecular Theory | Only Charles's law keeps the pressure constant. Boyle's keeps temperature constant and Gay-Lussac's keeps volume constant. |
 
-## 443. Ideal gases and mixtures of gases
+## 444. Ideal gases and mixtures of gases
 
 - **Focus:** In the ideal gas law, PV = nRT, n is the number of moles, and R is the same for every gas. In a mixture, the pressures of the separate gases add up to the total pressure, which is Dalton's law.
 - **Lesson:** [9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions](https://openstax.org/books/chemistry-2e/pages/9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -6926,7 +6936,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R16-TU16 | Toss-up | Which of the following real gases would behave most like an ideal gas at room temperature and pressure? W) Hydrogen X) Water Y) Propane Z) Ammonia | W) Hydrogen | Gases › Gas Laws and Kinetic Molecular Theory | Small molecules that hardly pull on each other are closest to ideal, and hydrogen is the smallest here. |
 | S13-R13-B15 | Bonus | Given the pressure, volume, and temperature of a gas sample, the ideal gas constant allows you to determine what about that gas sample? W) Chemical identity X) Number of molecules Y) Mass per molecule Z) Root-mean-square velocity | X) Number of molecules | Gases › Gas Laws and Kinetic Molecular Theory | With P, V and T known, PV = nRT gives n, the number of moles, and so the number of molecules. It does not tell which gas it is. |
 
-## 444. Energy of gas particles
+## 445. Energy of gas particles
 
 - **Focus:** Particles in a gas do not all move at the same speed, and the spread of speeds is the Maxwell-Boltzmann distribution. Their average kinetic energy depends only on the temperature in kelvins.
 - **Lesson:** [9.5 The Kinetic-Molecular Theory](https://openstax.org/books/chemistry-2e/pages/9-5-the-kinetic-molecular-theory), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -6937,7 +6947,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R04-TU03 | Toss-up | The kinetic energies of particles in a gas tend to exhibit what distribution? | Maxwell-Boltzmann (accept: Boltzmann) | Gases › Gas Laws and Kinetic Molecular Theory | A few particles are slow, a few are very fast, and most are in between. The curve that shows this is the Maxwell-Boltzmann distribution. |
 | S15-R07-B03 | Bonus | In an ideal monatomic gas, which of the following is closest to the average energy per particle, in units of Boltzmann’s constant times temperature? W) 1 X) 3/2 Y) 2 Z) 5/2 | X) 3/2 | Gases › Gas Laws and Kinetic Molecular Theory | A single atom can move in 3 directions, and each adds ½, so the average energy is 3/2 of Boltzmann's constant times temperature. |
 
-## 445. Absolute zero and kelvins
+## 446. Absolute zero and kelvins
 
 - **Focus:** Absolute zero is the lowest possible temperature, 0 kelvins or about −273 °C. A kelvin is the same size as a Celsius degree, so add 273 to change Celsius to kelvins.
 - **Lesson:** [1.4 Measurements](https://openstax.org/books/chemistry-2e/pages/1-4-measurements), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -6948,7 +6958,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R13-TU03 | Toss-up | What temperature scale defines the zero point as absolute zero and defines one unit of temperature as the same size as one Celsius degree? | Kelvin | Gases › Gas Laws and Kinetic Molecular Theory | The Kelvin scale starts at absolute zero. The Rankine scale does too, but it uses degrees the size of Fahrenheit ones. |
 | S16-R02-B10 | Bonus | To the nearest degree Celsius, what temperature is absolute zero? | −273 | Gases › Gas Laws and Kinetic Molecular Theory | Absolute zero is −273.15 °C, which rounds to −273. |
 
-## 446. Mass spectrometry
+## 447. Mass spectrometry
 
 - **Focus:** A mass spectrometer turns molecules into ions and sorts them by mass divided by charge. The parent peak is the whole molecule, and a gap between peaks shows the mass of the piece that broke off.
 - **Lesson:** [2.3 Atomic Structure and Symbolism](https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -6959,7 +6969,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R12-B12 | Bonus | In order to study post-translational modifications on proteins, Pacific Northwest National Lab researchers are employing a technique that involves two steps of mass spectrometry, in which ions are fragmented between the two mass spectrometry stages. What is the general term for this type of mass spectrometry? | MS/MS (accept: MS squared, tandem mass spectrometry) | Laboratory Methods and Applied Chemistry › Laboratory Equipment, Safety and Analysis | Two rounds of mass spectrometry in a row are called tandem mass spectrometry, or MS/MS. |
 | S16-R08-B08 | Bonus | The mass spectrum for a compound has a parent peak at 80 M over Z and another peak at 65 M over Z. This indicates that what species is present in the compound? W) Hydroxyl X) Carboxyl Y) Acetyl Z) Methyl | Z) Methyl | Laboratory Methods and Applied Chemistry › Laboratory Equipment, Safety and Analysis | 80 − 65 = 15, and a methyl group, CH₃, weighs 12 + 3 = 15. |
 
-## 447. Free radicals
+## 448. Free radicals
 
 - **Focus:** Electrons usually come in pairs. A free radical has an unpaired electron, which makes it very reactive.
 - **Lesson:** [7.3 Lewis Symbols and Structures](https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -6969,7 +6979,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R15-B01 | Bonus | Researchers at Ames Lab are examining flexible solar cells using electron paramagnetic resonance, a technique that allows examinations of unpaired electrons. Which of the following structures can be studied using this technique? W) Free radicals X) Nitrogen gas Y) Glucose Z) Alkanes | W) Free radicals | Laboratory Methods and Applied Chemistry › Laboratory Equipment, Safety and Analysis | This method detects unpaired electrons, which free radicals have. All the electrons in nitrogen gas, glucose and alkanes are paired. |
 
-## 448. Chelation
+## 449. Chelation
 
 - **Focus:** A molecule that grips one metal ion in two or more places is said to chelate it. Hemoglobin holds iron this way, and chlorophyll holds magnesium.
 - **Lesson:** [19.2 Coordination Chemistry of Transition Metals](https://openstax.org/books/chemistry-2e/pages/19-2-coordination-chemistry-of-transition-metals), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -6979,7 +6989,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S14-R13-TU13 | Toss-up | Scientists at SLAC [slack] National Accelerator Lab determined the coat color of a mouse fossil via x-ray fluorescence imaging. The organic pigments in the fossil have long since degraded, so they inferred the distribution of pigments by observing the distribution of what entities that are chelated [KEE-lated] by the pigments? W) Collagens X) Metal ions Y) ATP Z) Mitochondria | X) Metal ions | Laboratory Methods and Applied Chemistry › Laboratory Equipment, Safety and Analysis | Chelate means to hold a metal ion. The pigments are gone, but the metal ions stayed and X-rays can find them. |
 
-## 449. Measuring heat with a calorimeter
+## 450. Measuring heat with a calorimeter
 
 - **Focus:** A calorimeter measures heat by the temperature change it causes. Heat equals mass times specific heat times temperature change, and a reaction that warms the water has a negative enthalpy change.
 - **Lesson:** [5.2 Calorimetry](https://openstax.org/books/chemistry-2e/pages/5-2-calorimetry), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -6988,11 +6998,11 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S12-R17-TU09 | Toss-up | What instrument is used to measure the heat capacity of a material? | Calorimeter | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | A calorimeter measures heat. A thermometer measures only temperature. |
-| S11-R15-B23 | Bonus | A scientist dissolves 1 mole of a certain acid in 100 grams of water at 25 degrees Celsius and finds that the temperature increases by 7 degrees. In kilojoules [kill-oh-jools] per mole to two significant figures, what is the enthalpy [EN-thul-pee] of dissolution of the acid? | −2.9 | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | The water gains 100 × 4.18 × 7, or about 2,900 joules. The acid gave off that heat, so the answer is −2.9 kilojoules per mole. |
+| S11-R15-B23 | Bonus | A scientist dissolves 1 mole of a certain acid in 100 grams of water at 25 degrees Celsius and finds that the temperature increases by 7 degrees. In kilojoules [kill-oh-jools] per mole to two significant figures, what is the enthalpy [EN-thul-pee] of dissolution of the acid? | −2.9 | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | Water's specific heat is 4.18, so the water gains 100 × 4.18 × 7, or about 2,900 joules. The acid gave off that heat, so the answer is −2.9 kilojoules per mole. |
 
-## 450. Numbers that have no units
+## 451. Numbers that have no units
 
-- **Focus:** A quantity is dimensionless when it is only a number, with no unit such as meters or grams. Counts and ratios are dimensionless.
+- **Focus:** A quantity is dimensionless when it is only a number, with no unit such as meters or grams. Counts are dimensionless, and so is a ratio of two quantities with the same unit.
 - **Lesson:** [3.1 Formula Mass and the Mole Concept](https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
 - **Where to look:** The part headed The Mole.
 
@@ -7000,7 +7010,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R12-TU16 | Toss-up | Which of the following quantities is dimensionless? W) The volume of an internal combustion engine X) The perimeter of the Earth Y) The number of molecules in 1 gram of water Z) The mass of one mole of sodium atoms | Y) The number of molecules in one gram of water | Laboratory Methods and Applied Chemistry › Laboratory Equipment, Safety and Analysis | A number of molecules is only a count. Volume, length and mass all need units. |
 
-## 451. Never mix bleach and ammonia
+## 452. Never mix bleach and ammonia
 
 - **Focus:** Mixing bleach with ammonia makes chloramine, a poisonous gas. Bleach contains sodium hypochlorite, NaOCl.
 - **Lesson:** [Bleach Mixing Dangers](https://doh.wa.gov/community-and-environment/contaminants/bleach-mixing-dangers), Washington State Department of Health. Level: high school. Type: web page.
@@ -7010,7 +7020,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R15-TU21 | Toss-up | Bleach and ammonia, when mixed, form the dangerously toxic gas chloramine, or NH₂Cl. What strong base is also formed as a byproduct of this reaction? | Sodium hydroxide (accept: NaOH) | Laboratory Methods and Applied Chemistry › Laboratory Equipment, Safety and Analysis | The equation is NaOCl + NH₃ → NH₂Cl + NaOH, so the strong base is sodium hydroxide. |
 
-## 452. Measuring carbon-14
+## 453. Measuring carbon-14
 
 - **Focus:** Living things keep taking in carbon-14, a radioactive isotope, and after they die it slowly decays. Measuring how much is left tells the age of the sample.
 - **Lesson:** [22.3 Half Life and Radiometric Dating](https://openstax.org/books/physics/pages/22-3-half-life-and-radiometric-dating), OpenStax Physics. Level: high school. Type: open textbook section.
@@ -7020,7 +7030,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R12-TU09 | Toss-up | Scientists at Lawrence Livermore National Laboratory have developed a laser-based tabletop device to measure carbon-14 concentrations. Biological samples must be homogenized, dried, and combusted before they are measured. In what compound does the spectrometer measure the carbon-14 abundance? | Carbon dioxide (accept: CO₂) | Laboratory Methods and Applied Chemistry › Laboratory Equipment, Safety and Analysis | Burning the sample joins its carbon with oxygen, so the carbon-14 is measured in carbon dioxide. |
 
-## 453. Making ammonia
+## 454. Making ammonia
 
 - **Focus:** The Haber process makes ammonia from nitrogen and hydrogen gas, N₂ + 3H₂ → 2NH₃, using an iron catalyst, high pressure and heat. Most of the ammonia is used for fertilizer.
 - **Lesson:** [18.7 Occurrence, Preparation, and Properties of Nitrogen](https://openstax.org/books/chemistry-2e/pages/18-7-occurrence-preparation-and-properties-of-nitrogen), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -7032,7 +7042,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R08-TU15 | Toss-up | Which of the following does not affect the reaction rate of the Haber synthesis of ammonia? W) Physical state of the reactants X) Humidity Y) Temperature Z) Concentration | X) Humidity | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | The gases react inside a sealed reactor, so the humidity of the air outside does not matter. Temperature, concentration and physical state all change the rate. |
 | S12-R16-B23 | Bonus | What catalyzed process is used to create ammonia from hydrogen and nitrogen gas? | Haber process (accept: Haber-Bosch) | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | The process is named after Fritz Haber, and Carl Bosch made it work in factories. Its catalyst is iron. |
 
-## 454. Materials that survive great heat
+## 455. Materials that survive great heat
 
 - **Focus:** Refractory materials stay solid and strong at very high temperatures. Many are metal oxides, such as alumina and hafnia, whose strong bonds also make them unreactive and poor conductors of electricity.
 - **Lesson:** [10.5 The Solid State of Matter](https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -7044,7 +7054,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R06-B01 | Bonus | Scientists at Argonne National Lab are using density functional theory to model the properties of hafnia, also known as hafnium dioxide. Identify all of the following three properties that this compound is expected to have: 1) Low melting point; 2) High electrical conductivity; 3) Chemically inert. | 3 | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | Hafnia is a refractory oxide, so it has a high melting point, does not conduct well and hardly reacts. |
 | S16-R07-B09 | Bonus | Argonne National Lab scientists are using machine learning to understand the behavior of heat-resistant materials at very high temperatures. Place the following three materials in increasing order of melting point: 1) Stainless steel; 2) Alumina; 3) Cast iron. | 3, 1, 2 | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | Cast iron melts at about 1,200 °C, stainless steel at about 1,450 °C and alumina at about 2,070 °C. |
 
-## 455. Metals and their ores
+## 456. Metals and their ores
 
 - **Focus:** Most metals are found joined to other elements in ores, often as oxides or sulfides. Very reactive metals, such as aluminum, are separated with electricity.
 - **Lesson:** [18.2 Occurrence and Preparation of the Representative Metals](https://openstax.org/books/chemistry-2e/pages/18-2-occurrence-and-preparation-of-the-representative-metals), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -7056,7 +7066,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R15-TU13 | Toss-up | Galena, pyrite, and cinnabar are all metal ores that contain what nonmetal element? | Sulfur | The Periodic Table › Groups, Families and Element Identity | Galena is lead sulfide, pyrite is iron sulfide and cinnabar is mercury sulfide, so all contain sulfur. |
 | S16-R08-B10 | Bonus | Scientists supported by the Department of Energy are making batteries based on the metal produced by the Hall-Heroult process. What is this metal? | Aluminum (accept: Al) | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | The Hall-Héroult process uses electricity to get aluminum from its oxide. |
 
-## 456. Metal-organic frameworks
+## 457. Metal-organic frameworks
 
 - **Focus:** A metal-organic framework, or MOF, is a crystal of metal ions joined by carbon-based links, with large empty spaces inside. Those spaces can trap gases, water or pollutants.
 - **Lesson:** [The Nobel Prize in Chemistry 2025: Popular Information](https://www.nobelprize.org/prizes/chemistry/2025/popular-information/), The Nobel Prize. Level: high school. Type: web page.
@@ -7066,7 +7076,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R16-B01 | Bonus | Researchers at Lawrence Berkley National Lab are using the Advanced Light Source to study how a group of highly porous organic materials can capture heavy metal cations [CAT-eye- onz] and sequester them away. What is the term for this large group of compounds? | Metal-organic frameworks (accept: MOFs) | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | Highly porous materials that join metals with organic links are metal-organic frameworks, or MOFs. |
 
-## 457. What organic compounds contain
+## 458. What organic compounds contain
 
 - **Focus:** Organic chemistry is the study of carbon compounds, most of which also have hydrogen, and many have oxygen or nitrogen. A simple carbohydrate has two hydrogens for each oxygen, as in glucose, C₆H₁₂O₆.
 - **Lesson:** [20.1 Hydrocarbons](https://openstax.org/books/chemistry-2e/pages/20-1-hydrocarbons), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -7080,7 +7090,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R07-B01 | Bonus | Scientists at Oak Ridge National Lab are using neutron spallation to study the structure of chocolate, which contains theobromine [theo-BROH-meen], also known as xantheose [ZAN-the-ohs]. Identify all of the following three elements that are in theobromine: 1) Nitrogen; 2) Carbon; 3) Bromine. | 1, 2 | Matter and Its Properties › Mixtures, Pure Substances and Separation | Theobromine is C₇H₈N₄O₂, so it has no bromine. Its name comes from the cacao tree, Theobroma. |
 | S16-R09-B01 | Bonus | Identify all of the following three elements that can commonly be found in coal: 1) Carbon; 2) Oxygen; 3) Sulfur. | All | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | Coal comes from ancient plants, so it has carbon, hydrogen, oxygen and nitrogen, and often sulfur. |
 
-## 458. Functional groups
+## 459. Functional groups
 
 - **Focus:** A functional group is a small group of atoms that gives a molecule its behavior. Learn the atoms in each one.
 
@@ -7088,7 +7098,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|
 | Methyl | -CH₃ | Toluene |
 | Ether | C-O-C | Methoxyethane |
-| Amine | -NH₂ | Butylamine |
+| Amine (simplest kind) | -NH₂ | Butylamine |
 | Amide | -CO-N | Proteins, nylon |
 | Nitro | -NO₂ | TNT |
 | Acetyl | -CO-CH₃ | N-acetylglucosamine |
@@ -7104,7 +7114,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R06-B11 | Bonus | Methoxyethane is an example of what class of organic molecule? W) Alkane X) Alkyne Y) Ketone Z) Ether | Z) Ether | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Methoxy means CH₃-O-, so an oxygen sits between two carbon groups, which makes an ether. |
 | S14-R12-B07 | Bonus | Scientists at Lawrence Berkeley Lab are studying the binding properties of N-acetylglucosamine [N-ah-setil-glue-KOH-sah-meen]. This is a sugar in which an acetyl group has been attached to what element in glucosamine? | Nitrogen (accept: N) | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | The N at the start of N-acetyl shows that the group is attached to nitrogen. |
 
-## 459. Benzene and aromatic compounds
+## 460. Benzene and aromatic compounds
 
 - **Focus:** Benzene, C₆H₆, is a flat ring of six carbons that share some electrons all around the ring, and compounds built on it are called aromatic. Benzene with a methyl group attached is toluene.
 - **Lesson:** [20.1 Hydrocarbons](https://openstax.org/books/chemistry-2e/pages/20-1-hydrocarbons), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -7115,7 +7125,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R15-B09 | Bonus | Identify all of the following three molecules that are aromatic: 1) Benzene; 2) Cyclohexane; 3) Hexane. | 1 | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Cyclohexane is a ring, but it has only single bonds, and hexane is a chain. Only benzene is aromatic. |
 | S14-R12-B02 | Bonus | Scientists at the Joint Genome Institute reported that a group of microbes can synthesize methyl benzene. What is the preferred IUPAC name for this compound? | Toluene | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Methylbenzene is called toluene, and the naming rules accept that name. |
 
-## 460. Mirror-image molecules
+## 461. Mirror-image molecules
 
 - **Focus:** Something is chiral if it does not match its mirror image, like a left hand and a right hand. Two mirror-image molecules are enantiomers, and an equal mixture of both is a racemic mixture.
 - **Lesson:** [2.3 Carbon](https://openstax.org/books/biology-2e/pages/2-3-carbon), OpenStax Biology 2e. Level: high school. Type: open textbook section.
@@ -7126,7 +7136,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R07-TU01 | Toss-up | What is the term for a 50/50 mixture of enantiomers [en-AN-tee-oh-murs]? | Racemic mixture (accept: racemate) | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Half of each enantiomer is a racemic mixture, or racemate. |
 | S13-R10-B23 | Bonus | Identify all of the following three objects that are chiral: 1) Human hands; 2) Soda can; 3) Shoe. | 1, 3 | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | A left hand or shoe cannot be turned into a right one. A plain can looks the same in a mirror. |
 
-## 461. Biopolymers and nylon
+## 462. Biopolymers and nylon
 
 - **Focus:** In a condensation polymer, a small molecule such as water comes off each time two units join. Proteins, DNA and nylon are made this way, while polyethylene is made by adding units without losing anything.
 - **Lesson:** [20.4 Amines and Amides](https://openstax.org/books/chemistry-2e/pages/20-4-amines-and-amides), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -7136,9 +7146,9 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R14-B05 | Bonus | In 2015, scientists at the National Renewable Energy Lab devised a process to derive adipic [ah-DIP-ik] acid from lignin. Adipic acid is used to make what material? W) Nylon X) Plastic Y) Fiberglass Z) Acrylic | W) Nylon | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Adipic acid joins with a diamine, a molecule with two amine groups, to make nylon. |
 | S16-R06-B07 | Bonus | Scientists supported by the Department of Energy are studying biopolymers. Identify all of the following three molecules that are examples of biopolymers: 1) Silk; 2) DNA; 3) Polyethylene. | 1, 2 | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Silk is a protein and DNA is in living things, so both are biopolymers. Polyethylene is made in factories. |
-| S16-R08-B02 | Bonus | Biopolymers are, in general, what type of polymer? W) Polyamide X) Condensation Y) Polyether Z) Thermal | X) Condensation | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | Water comes off as living things join the units, so most biopolymers are condensation polymers. |
+| S16-R08-B02 | Bonus | Biopolymers are, in general, what type of polymer? W) Polyamide X) Condensation Y) Polyether Z) Thermal | X) Condensation | Organic, Biological and Nuclear Chemistry › Carbon and Organic Chemistry | A small molecule, often water, comes off as living things join the units, so most biopolymers are condensation polymers. |
 
-## 462. Signs of an acid
+## 463. Signs of an acid
 
 - **Focus:** Acids taste sour and bases taste bitter, but never taste a chemical to find out. An indicator changes color with pH, and pH paper goes from red in strong acid, through green at neutral, to blue or purple in strong base.
 - **Lesson:** [14.7 Acid-Base Titrations](https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -7150,7 +7160,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R12-TU22 | Toss-up | What is the general term for compounds used in titrations that react with acids or bases to produce a color change? | Indicators | Solutions, Acids and Bases › Acids, Bases and pH | A compound that changes color with acid or base is an indicator, such as phenolphthalein. |
 | S16-R03-B18 | Bonus | You dip a piece of pH paper into a one-molar solution of hydrochloric acid. What color does it turn? W) Yellow X) Indigo Y) Red Z) Green | Y) Red | Solutions, Acids and Bases › Acids, Bases and pH | Hydrochloric acid is a strong acid with a pH near 0, so pH paper turns red. |
 
-## 463. Weak bases
+## 464. Weak bases
 
 - **Focus:** A weak base takes only some H⁺ ions from water, such as an amine or the acetate ion. An Arrhenius base has OH⁻ to give, and a Brønsted base accepts H⁺.
 - **Lesson:** [14.3 Relative Strengths of Acids and Bases](https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -7158,11 +7168,11 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S11-R14-TU06 | Toss-up | Which of the following is a Bronsted base, but not an Arrhenius [ah-REE-nee-us] base? W) Sodium carbonate X) Triethylamine [try-ethil-ah-MEEN] Y) Lithium hydroxide Z) Potassium oxide | X) Triethylamine | Solutions, Acids and Bases › Acids, Bases and pH | Triethylamine has no OH⁻ in its formula and no metal, but its nitrogen can accept an H⁺. The question counts the other three as Arrhenius bases. |
+| S11-R14-TU06 | Toss-up | Which of the following is a Bronsted base, but not an Arrhenius [ah-REE-nee-us] base? W) Sodium carbonate X) Triethylamine [try-ethil-ah-MEEN] Y) Lithium hydroxide Z) Potassium oxide | X) Triethylamine | Solutions, Acids and Bases › Acids, Bases and pH | Triethylamine has no OH⁻ in its formula, but its nitrogen can accept an H⁺. The question counts the other three as Arrhenius bases. Sodium carbonate and potassium oxide make OH⁻ when they react with water. |
 | S11-R12-TU06 | Toss-up | Which of the following will produce ions when dissolved in water? W) Ethylene [ETH-il-een] X) Ethylamine [ethel-ah-MEEN] Y) Ethanol Z) Ethyne [ETH-eye-n] | X) Ethylamine | Solutions, Acids and Bases › Solutions and Solubility | Ethylamine is a weak base. It takes H⁺ from water, which makes two ions, one positive and one OH⁻. |
 | S11-R05-B19 | Bonus | A chemist is trying to pick a weak base for performing a titration. Which of the following could she choose? W) Potassium hydroxide X) Potassium chloride Y) Potassium acetate Z) Sodium chloride | Y) Potassium acetate | Solutions, Acids and Bases › Acids, Bases and pH | Acetate comes from a weak acid, so it can take back an H⁺, which makes it a weak base. Chloride cannot, and KOH is a strong base. |
 
-## 464. Acids with more than one hydrogen
+## 465. Acids with more than one hydrogen
 
 - **Focus:** An acid is named for how many H⁺ ions each molecule can give: monoprotic for one, diprotic for two and triprotic for three. They come off one at a time, and each is harder to remove than the last.
 - **Lesson:** [14.5 Polyprotic Acids](https://openstax.org/books/chemistry-2e/pages/14-5-polyprotic-acids), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -7172,7 +7182,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R09-TU11 | Toss-up | What is the term for an acid that possesses three acidic hydrogens, such as phosphoric acid? | Triprotic | Solutions, Acids and Bases › Acids, Bases and pH | Phosphoric acid, H₃PO₄, can give three H⁺ ions, so it is triprotic. |
 
-## 465. What dissolves in water
+## 466. What dissolves in water
 
 - **Focus:** Water dissolves many ionic and polar substances, while oils do not mix with it. Most solids, such as sugar, dissolve better in hot water, but a few, such as calcium carbonate, dissolve less.
 - **Lesson:** [11.3 Solubility](https://openstax.org/books/chemistry-2e/pages/11-3-solubility), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -7184,7 +7194,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R10-B16 | Bonus | Identify all of the following three statements that are true of water solubility: 1) Increasing the temperature increases solubility of sugar; 2) Increasing the temperature increases the rate of dissolving of sugar; 3) Increasing the temperature increases the solubility of calcium carbonate. | 1, 2 | Solutions, Acids and Bases › Solutions and Solubility | Heat helps sugar dissolve faster and in larger amounts, but calcium carbonate dissolves less in hot water. |
 | S15-R04-B08 | Bonus | Identify all of the following three ionic compounds that are readily soluble in water: 1) Lithium phosphate; 2) Silver nitrate; 3) Calcium hydroxide. | 2 | Solutions, Acids and Bases › Solutions and Solubility | All nitrates dissolve in water. Most phosphates do not, and calcium hydroxide dissolves only a little. |
 
-## 466. Salt and freezing
+## 467. Salt and freezing
 
 - **Focus:** Dissolving something in water lowers its freezing point, so salt makes ice melt below 0 °C. Melting takes in heat, which makes the salty ice water colder than plain ice.
 - **Lesson:** [11.4 Colligative Properties](https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -7194,7 +7204,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R08-TU20 | Toss-up | When making homemade ice cream, salt is added to crushed ice surrounding the cream mixture. Which of the following does NOT occur when the salt is added to the ice? W) The freezing temperature of the cream mixture is lowered X) The freezing temperature of the ice is lowered Y) The temperature of the system is lowered Z) Some of the ice is melted | W) The freezing temperature of the cream mixture is lowered | Solutions, Acids and Bases › Solutions and Solubility | The salt goes only into the ice, not into the cream, so the cream's own freezing point stays the same. |
 
-## 467. Order in the periodic table
+## 468. Order in the periodic table
 
 - **Focus:** Elements are in order of atomic number, left to right and then down, and mass nearly always goes up the same way. The two rows drawn below the table belong inside it, 57 to 71 in row 6 and 89 to 103 in row 7.
 - **Lesson:** [2.5 The Periodic Table](https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table), OpenStax Chemistry 2e. Level: first-year college; only the named part is needed. Type: textbook section.
@@ -7207,9 +7217,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R02-B05 | Bonus | Rank the following three elements in terms of increasing atomic mass: 1) Cesium; 2) Copper; 3) Lithium. | 3, 2, 1 | The Periodic Table › Periodic Trends | Lithium is about 7, copper about 64 and cesium about 133. |
 | S11-R15-B07 | Bonus | The super-heavy synthetic element 116 was jointly discovered by scientists in Russia and a US Department of Energy National Laboratory. What is the IUPAC name for this element? | Livermorium | The Periodic Table › Groups, Families and Element Identity | Element 116 is livermorium, named for the Lawrence Livermore National Laboratory in California. |
 
-## 468. Alkali and alkaline earth metals
+## 469. Alkali and alkaline earth metals
 
-- **Focus:** Group 1 is the alkali metals, such as sodium and potassium, and group 2 is the alkaline earth metals, such as beryllium and magnesium. A hydride is hydrogen joined to a metal.
+- **Focus:** Group 1 is the alkali metals, such as sodium and potassium, and group 2 is the alkaline earth metals, such as beryllium and magnesium. A metal hydride is hydrogen joined to a metal.
 - **Lesson:** [18.1 Periodicity](https://openstax.org/books/chemistry-2e/pages/18-1-periodicity), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
 - **Where to look:** The parts headed Group 1: The Alkali Metals and Group 2: The Alkaline Earth Metals.
 
@@ -7218,7 +7228,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R16-TU01 | Toss-up | What alkaline earth metal, commonly used in X-ray-transparent windows, is lighter than aluminum but stiffer than steel? | Beryllium | The Periodic Table › Groups, Families and Element Identity | Beryllium is in group 2 and has only 4 electrons in each atom, so X-rays pass through it easily. |
 | S13-R14-B05 | Bonus | Ames National Lab scientists have developed a method for cheaply synthesizing materials, such as sodium hydride and potassium hydride. These can be classified as which of the following? W) Strong acids X) Strong ligands Y) Alkali metal hydrides Z) Rare earth hydrides | Y) Alkali metal hydrides | The Periodic Table › Groups, Families and Element Identity | Sodium and potassium are alkali metals, and hydride means joined with hydrogen. |
 
-## 469. Sizes of ions
+## 470. Sizes of ions
 
 - **Focus:** An atom that gains electrons gets bigger, because the electrons push each other apart. An atom that loses electrons gets smaller, and group 1 metals such as potassium lose their one outer electron easily.
 - **Lesson:** [6.5 Periodic Variations in Element Properties](https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -7227,9 +7237,9 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S12-R02-TU18 | Toss-up | Which of the following explains the size of a chloride ion compared to that of a chlorine atom? W) Chloride is smaller because it has fewer electrons X) Chloride is smaller because it has more electrons Y) Chloride is larger because it has fewer electrons Z) Chloride is larger because it has more electrons | Z) Chloride is larger because it has more electrons | The Periodic Table › Periodic Trends | A chloride ion has one more electron than a chlorine atom, so its electrons spread out and it is larger. |
-| S13-R07-B15 | Bonus | Which of the following species could most easily lose an electron? W) Ar X) Mg²⁺ Y) O²⁻ [Oh two-minus] Z) K | Z) K | The Periodic Table › Periodic Trends | Potassium loses its one outer electron easily. Argon and Mg²⁺ have full outer levels that hold on tightly. The official answer is K. |
+| S13-R07-B15 | Bonus | Which of the following species could most easily lose an electron? W) Ar X) Mg²⁺ Y) O²⁻ [Oh two-minus] Z) K | Z) K | The Periodic Table › Periodic Trends | Potassium loses its one outer electron easily. Argon and Mg²⁺ have full outer levels that hold on tightly. The official answer is K, but strictly a lone O²⁻ ion loses an electron even more easily. |
 
-## 470. Chemical equilibrium
+## 471. Chemical equilibrium
 
 - **Focus:** At equilibrium the forward and reverse reactions go at the same rate, so the amounts stay the same. The equilibrium constant is the products multiplied together, divided by the reactants, each raised to its number in the equation.
 - **Lesson:** [13.2 Equilibrium Constants](https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -7241,7 +7251,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R15-B21 | Bonus | Consider the reaction of A and B to yield 2C. In a reaction chamber, pure C is released and allowed to come to equilibrium. If the equilibrium constant is 625 and at equilibrium, there are 0.25 moles of C, then how many moles of A are there? | 0.01 | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | A and B are equal, so 0.25² ÷ A² = 625. Taking square roots gives 0.25 ÷ A = 25, so A is 0.01. |
 | S11-R14-B21 | Bonus | Phosphorus pentachloride [penta-KLOOR-ide] gas is in a container in which it is in equilibrium with liquid phosphorous trichloride [try-KLOOR-ide] and chlorine gas. Which of the following statements would be true if the pressure inside the container were doubled by adding argon gas, holding the temperature constant? W) The amount of chlorine gas would increase X) The amount of chlorine gas would decrease Y) The amount of chlorine gas would remain the same Z) Solid phosphorus argonite [AR-gah-nite] would form | Y) The amount of chlorine gas would remain the same | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | Argon does not react. At constant volume the concentrations of the other gases stay the same, so nothing shifts. |
 
-## 471. Slowing reactions down
+## 472. Slowing reactions down
 
 - **Focus:** An inhibitor makes a reaction slower, and a catalyst makes it faster. Food preservatives and many medicines are inhibitors.
 - **Lesson:** [6.5 Enzymes](https://openstax.org/books/biology-2e/pages/6-5-enzymes), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -7252,7 +7262,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R15-TU09 | Toss-up | What is the term for a substance that slows down a chemical reaction? | Inhibitor | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | To inhibit means to hold back, so the substance is an inhibitor. |
 | S14-R15-TU23 | Toss-up | What is the term for a substance that, upon addition to a reaction, causes the rate to decrease? | Inhibitor | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | A substance that lowers the rate is an inhibitor, the opposite of a catalyst. |
 
-## 472. Entropy
+## 473. Entropy
 
 - **Focus:** Entropy counts how many ways the particles and their energy can be arranged. It is low for solids, higher for liquids and much higher for gases, and bigger molecules usually have more.
 - **Lesson:** [16.2 Entropy](https://openstax.org/books/chemistry-2e/pages/16-2-entropy), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -7263,7 +7273,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R09-TU15 | Toss-up | What state function has a low value for crystalline solids and a high value for gases, and quantifies the number of different ways a system can be arranged at a given energy? | Entropy | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | Particles in a crystal are locked in place, so there are few arrangements. In a gas they can be almost anywhere, so the entropy is high. |
 | S16-R06-B05 | Bonus | Rank the following three substances in order of increasing absolute entropy at STP: 1) Ethane; 2) Water; 3) Graphite. | 3, 2, 1 | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | Graphite is a solid, water a liquid and ethane a gas, so the order is 3, 2, 1. |
 
-## 473. Gibbs free energy
+## 474. Gibbs free energy
 
 - **Focus:** The change in Gibbs free energy is the enthalpy change minus kelvin temperature times the entropy change, ΔG = ΔH − TΔS. A reaction can happen by itself when ΔG is negative.
 - **Lesson:** [16.4 Free Energy](https://openstax.org/books/chemistry-2e/pages/16-4-free-energy), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -7274,7 +7284,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R14-B09 | Bonus | What is the state function that quantifies the spontaneity of a chemical reaction and equals enthalpy minus the product of temperature and entropy? | Gibbs free energy | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | Enthalpy minus temperature times entropy is the Gibbs free energy, G. |
 | S16-R05-B04 | Bonus | Consider a chemical reaction with a standard enthalpy change of 10 kilojoules per mole and a standard entropy change of 10 joules per mole kelvin. When is this reaction spontaneous? W) At all temperatures X) Above 1000 kelvins Y) Below 1000 kelvins Z) Never | X) Above 1000 kelvins | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | Change 10 kilojoules to 10,000 joules. ΔG is zero at 10,000 ÷ 10 = 1,000 kelvins and negative above that. |
 
-## 474. Work done on a gas
+## 475. Work done on a gas
 
 - **Focus:** When a constant outside pressure squeezes a gas, the work done is the pressure times the change in volume. Squeezing adds energy to the gas.
 - **Lesson:** [5.3 Enthalpy](https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy), OpenStax Chemistry 2e. Level: first-year college; only the named part is needed. Type: textbook section.
@@ -7284,7 +7294,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R02-B18 | Bonus | When filling up a bicycle tire, Zoe presses down on her pump, compressing it from 4 liters to 3.5 liters by applying a constant external pressure of 1.2 atmospheres. In liter-atmospheres, what is the magnitude of the work Zoe did on the gas inside the pump? | 0.6 (accept: 3/5) | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | The volume changes by 4 − 3.5 = 0.5 liters, and 1.2 × 0.5 = 0.6 liter-atmospheres. |
 
-## 475. Melting, boiling and room temperature
+## 476. Melting, boiling and room temperature
 
 - **Focus:** A pure substance melts and freezes at the same temperature, and its temperature stays the same while it melts or boils. Evaporation and boiling both turn liquid into gas, and evaporation can happen at any temperature.
 - **Lesson:** [10.3 Phase Transitions](https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions), OpenStax Chemistry 2e. Level: high school. Type: open textbook section.
@@ -7298,9 +7308,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R06-B20 | Bonus | Identify all of the following three substances that are liquid at room temperature: 1) Mercury; 2) Methane; 3) Ammonia. | 1 | Matter and Its Properties › States of Matter and Phase Changes | Mercury is the only metal that is liquid at room temperature. Methane and ammonia are gases. |
 | S11-R10-B12 | Bonus | What two elements are liquids at standard room temperature and pressure? | Mercury and bromine | The Periodic Table › Groups, Families and Element Identity | Mercury and bromine are the only two elements that are liquid at standard room temperature and pressure. |
 
-## 476. Finding the way with special senses
+## 477. Finding the way with special senses
 
-- **Focus:** Some animals sense things that people cannot. Bats and dolphins send out sounds and listen for the echoes, which is called echolocation, and some birds can sense Earth's magnetic field.
+- **Focus:** Some animals sense things that most people cannot. Bats and dolphins send out sounds and listen for the echoes, which is called echolocation, and some birds can sense Earth's magnetic field.
 - **Lesson:** [Are Bats Blind?](https://askabiologist.asu.edu/echolocation), Ask A Biologist, Arizona State University. Level: high school. Type: web page.
 - **Where to look:** The part headed What is Echolocation?
 
@@ -7309,7 +7319,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R02-B02 | Bonus | Some organisms make high-frequency calls and then listen to the reflected sound to build an image of their environment. What is the term for this method? | Echolocation (accept: biosonar) | Animal Biology › Vertebrates | Making a sound and using its echo to find things is echolocation. Echo is part of the word. |
 | S14-R09-B16 | Bonus | The discovery of iron-containing fragments in the skulls of birds suggests that they use what phenomenon to navigate during migrations? | Magnetism (accept: Earth's magnetic field, magnetic field) | Animal Biology › Animal Behavior and Development | Iron can be magnetic, so it could help birds sense Earth's magnetic field like a compass. |
 
-## 477. Teeth and stomachs fit the food
+## 478. Teeth and stomachs fit the food
 
 - **Focus:** Meat eaters have sharp canine teeth for tearing, and plant eaters have flat teeth for grinding. Ruminants, such as cows, sheep and deer, digest tough plants in a stomach with four parts.
 - **Lesson:** [34.1 Digestive Systems](https://openstax.org/books/biology-2e/pages/34-1-digestive-systems), OpenStax Biology 2e. Level: high school. Type: open textbook section.
@@ -7321,7 +7331,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R13-B22 | Bonus | How many stomach chambers do ruminants possess? | Four | Animal Biology › Vertebrates | The four parts are the rumen, reticulum, omasum and abomasum. |
 | S12-R15-B16 | Bonus | Sharks have repeated rows of identical teeth that are shed throughout their lives. Which of the following best categorizes their teeth? W) Heterodont [HET-ur-oh-dawnt] X) Hypsodont [HIP-soh-dawnt] Y) Homodont Z) Diphyodont [dye-FYE-oh-dawnt] | Y) Homodont | Animal Biology › Vertebrates | Homo means same, and dont means tooth, so an animal whose teeth are all alike is a homodont. Heterodonts, such as people, have different kinds. Diphyodonts grow only two sets. |
 
-## 478. Body heat and energy use
+## 479. Body heat and energy use
 
 - **Focus:** Endotherms, such as mammals and birds, make their own body heat, while ectotherms, such as most fish, reptiles and insects, depend on their surroundings. The speed at which an animal uses energy is its metabolic rate.
 - **Lesson:** [33.3 Homeostasis](https://openstax.org/books/biology-2e/pages/33-3-homeostasis), OpenStax Biology 2e. Level: high school. Type: open textbook section.
@@ -7333,7 +7343,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R04-B02 | Bonus | What specialized type of adipose tissue is found in mammalian infants and is solely used for heat production? | Brown fat | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Brown fat burns energy to make heat, which keeps babies warm. Ordinary white fat stores energy. |
 | S14-R06-B04 | Bonus | What is the term for the speed that an animal uses energy, which can be measured in units of liters of oxygen per hour? | Metabolic rate (accept: basal metabolic rate, standard metabolic rate) | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Cells use oxygen to release energy, so oxygen used per hour shows how fast energy is used. This is the metabolic rate. |
 
-## 479. Animals of the day and the night
+## 480. Animals of the day and the night
 
 - **Focus:** Diurnal animals are active in the day, nocturnal animals at night, and crepuscular animals at dawn and dusk. In a hot desert, many animals are nocturnal to stay out of the heat.
 - **Lesson:** [Animals of Canyonlands](https://www.nps.gov/cany/learn/nature/animals.htm), U.S. National Park Service. Level: high school. Type: web page.
@@ -7343,9 +7353,9 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S16-R09-TU18 | Toss-up | What is the term for animals that are most active during the daytime? | Diurnal | Animal Biology › Animal Behavior and Development | Diurnal comes from the Latin word for day. Nocturnal animals are active at night, and crepuscular animals at dawn and dusk. |
 
-## 480. Birds
+## 481. Birds
 
-- **Focus:** Birds have feathers, hollow bones and a high body temperature. Contour feathers give a smooth shape for flight, while soft down feathers trap air to keep in heat.
+- **Focus:** Birds have feathers, many hollow bones and a high body temperature. Contour feathers give a smooth shape for flight, while soft down feathers trap air to keep in heat.
 - **Lesson:** [29.5 Birds](https://openstax.org/books/biology-2e/pages/29-5-birds), OpenStax Biology 2e. Level: high school. Type: open textbook section.
 - **Where to look:** The part headed Characteristics of Birds.
 
@@ -7355,7 +7365,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R15-B13 | Bonus | What structure does a male bird use to pass sperm to a female bird? | Cloaca (do not accept: intromittent organ) | Animal Biology › Vertebrates | Most birds have one opening, the cloaca, for waste and for reproduction. Mating birds press these openings together. |
 | S13-R10-B22 | Bonus | In marine birds, glands near their eyes will secrete a fluid that drips off their beaks. What is the primary substance that this process is intended to excrete? | Salt (accept: sodium chloride, sodium) | Animal Biology › Vertebrates | Sea birds drink salt water, and these glands take the extra salt out of their blood. |
 
-## 481. What living things are made of
+## 482. What living things are made of
 
 - **Focus:** Oxygen, carbon, hydrogen and nitrogen make up about 96 percent of the mass of the human body. Much of the oxygen and hydrogen is in water, the most common molecule in cells.
 - **Lesson:** [2.1 Elements and Atoms: The Building Blocks of Matter](https://openstax.org/books/anatomy-and-physiology-2e/pages/2-1-elements-and-atoms-the-building-blocks-of-matter), OpenStax Anatomy and Physiology 2e. Level: high school. Type: open textbook section.
@@ -7367,7 +7377,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R03-TU12 | Toss-up | What is the most abundant molecule found in the cytosol of cells? | Water (accept: H₂O) | Cell Biology › Cell Structure and Organelles | The cytosol is the liquid inside a cell, and it is mostly water. |
 | S12-R05-B20 | Bonus | Besides carbon and oxygen, what other two elements compose the largest portion of the mass of human beings? | Hydrogen and nitrogen (accept: H and N) | Biomolecules and Metabolism › Biological Macromolecules | The top four are oxygen, carbon, hydrogen and nitrogen. |
 
-## 482. What enzyme names tell you
+## 483. What enzyme names tell you
 
 - **Focus:** Most enzyme names end in -ase, and the first part tells what the enzyme does or what it works on. Enzymes are sorted into large groups by the kind of reaction they help.
 
@@ -7389,7 +7399,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R15-TU10 | Toss-up | A collaboration between Harvard University and Argonne National Lab researchers is studying peptidoglycan [peptihdo-GLY-can] breakdown. Which of the following enzymes catalyzes this process? W) Amylase [AM-ill-ace] X) Peptidase [PEP-tihd-ace] Y) Lysozyme [LYE-soh-zime] Z) Catalase | Y) Lysozyme | Biomolecules and Metabolism › Enzymes | Lysozyme, found in tears and saliva, cuts the sugar chains of peptidoglycan in bacterial cell walls. Peptidase is tempting, but it cuts the bonds between amino acids. |
 | S12-R01-B07 | Bonus | Which of the following types of enzymes would most likely be involved in adding a water molecule to a substrate? W) Transferase [TRANS-fer-ace] X) Hydrolase [HI-dro-lace] Y) Oxidoreductase [ox-ih-doh-ree-DUK-tase] Z) Lyase [LIE-ace] | X) Hydrolase | Biomolecules and Metabolism › Enzymes | Hydro means water, and a hydrolase uses water to split its substrate. A lyase usually breaks bonds without water. |
 
-## 483. How big cells are
+## 484. How big cells are
 
 - **Focus:** Most bacteria are about 1 to 5 micrometers long, and most plant and animal cells are about 10 to 100 micrometers wide. A micrometer is one thousandth of a millimeter.
 - **Lesson:** [4.2 Prokaryotic Cells](https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells), OpenStax Biology 2e. Level: high school. Type: open textbook section.
@@ -7399,7 +7409,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R09-B01 | Bonus | Rank the following four structures from smallest to largest: 1) Amoeba [ah-MEE-bah] proteus cell; 2) Human skin cell; 3) Human X chromosome; 4) Escherichia [eh-sher-EE-kee-ah] coli [KOH-lye] cell. | 4, 3, 2, 1 | Cell Biology › Cell Structure and Organelles | In micrometers, E. coli is about 2 long, a human X chromosome about 7, a skin cell about 30, and an amoeba several hundred. |
 
-## 484. Model organisms
+## 485. Model organisms
 
 - **Focus:** A model organism is a living thing that many scientists study because it is easy to grow and has young quickly. Examples are gut bacteria, yeast, fruit flies, roundworms and mice.
 - **Lesson:** [17.3 Whole-Genome Sequencing](https://openstax.org/books/biology-2e/pages/17-3-whole-genome-sequencing), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -7410,7 +7420,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R16-TU17 | Toss-up | Which of the following is NOT a commonly-used model organism? W) Drosophila melanogaster [droh-SAWF-il-ah mel-AH-no-gas-tur] X) Mus musculus Y) Caenorhabditis elegans [SEE-nor-hab-dye-tis el-eh-GANS] Z) Homo habilis [HAA-beh-lis] | Z) Homo habilis | Biological Inquiry and Tools › Methods, Tools and History of Biology | Homo habilis is an extinct relative of humans, so nobody can grow it in a lab. The others are a fruit fly, a mouse and a worm. |
 | S12-R09-B03 | Bonus | DOE scientists recently imaged the supercoiling of DNA in a bacterial model system to study its relationship with pathogenicity. What is the genus of the bacteria they studied? | Escherichia | Classification and Diversity of Life › Microorganisms and Viruses | The best-known bacterial model is E. coli, and the E stands for its genus, Escherichia. |
 
-## 485. Autoclaves
+## 486. Autoclaves
 
 - **Focus:** To sterilize something is to kill every living thing on it, even tough bacterial spores. An autoclave does this with steam under high pressure, which can get hotter than boiling water, about 121 °C.
 - **Lesson:** [13.2 Using Physical Methods to Control Microorganisms](https://openstax.org/books/microbiology/pages/13-2-using-physical-methods-to-control-microorganisms), OpenStax Microbiology. Level: high school. Type: open textbook section.
@@ -7420,7 +7430,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R16-B04 | Bonus | In a biology lab, what machine is used to sterilize glassware via the application of very hot steam? | Autoclave | Biological Inquiry and Tools › Methods, Tools and History of Biology | The machine that sterilizes with hot steam under pressure is an autoclave. |
 
-## 486. Microscopes that use glowing dyes
+## 487. Microscopes that use glowing dyes
 
 - **Focus:** In fluorescence microscopy, dyes stick to parts of a cell and glow when light shines on them. A confocal microscope scans with a laser, and a pinhole blocks blurry light from other depths.
 - **Lesson:** [2.3 Instruments of Microscopy](https://openstax.org/books/microbiology/pages/2-3-instruments-of-microscopy), OpenStax Microbiology. Level: high school. Type: open textbook section.
@@ -7431,7 +7441,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R05-B01 | Bonus | Scientists at Lawrence Berkeley National Lab are using molecules such as fluorescein [FLORE-eh-scene] isothiocyanate [eye-soh-THIGH-oh-SIGH ah-nate] for experiments that depend on the emission of light. What technique are they performing with this molecule? W) Electron microscopy X) Mass spectrometry Y) Fluorescence microscopy Z) NMR spectroscopy | Y) Fluorescence microscopy | Biological Inquiry and Tools › Methods, Tools and History of Biology | Fluorescein is a dye that takes in light and gives off green light, so this is fluorescence microscopy. |
 | S12-R14-B04 | Bonus | What type of microscopy [my-CRAW-scah-pee] involves the use of a laser, photomultiplier detector, and a pinhole that ensures elimination of out-of-plane light emitted by the sample? | Confocal | Biological Inquiry and Tools › Methods, Tools and History of Biology | A laser and a pinhole that blocks light from other depths are the signs of a confocal microscope. |
 
-## 487. Words or numbers as data
+## 488. Words or numbers as data
 
 - **Focus:** Quantitative data are numbers, such as a length or a temperature. Qualitative data describe something without numbers, such as a color or a smell.
 - **Lesson:** [1.1 The Science of Biology](https://openstax.org/books/biology-2e/pages/1-1-the-science-of-biology), OpenStax Biology 2e. Level: high school. Type: open textbook section.
@@ -7441,9 +7451,9 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R13-B09 | Bonus | Identify all of the following three options that are examples of qualitative data: 1) Nick's body temperature is 99 degrees Fahrenheit; 2) Kevin walks slowly; 3) Kate can lift a maximum of 40 pounds. | 2 | Biological Inquiry and Tools › Methods, Tools and History of Biology | Slowly is a description. The other two give numbers, 99 degrees and 40 pounds, so they are quantitative. |
 
-## 488. The H and N in flu names
+## 489. The H and N in flu names
 
-- **Focus:** Flu viruses are named for two proteins on their surface, as in H5N1. Hemagglutinin (H) lets the virus get into a cell, and neuraminidase (N) lets new viruses get out.
+- **Focus:** Influenza A viruses are named for two proteins on their surface, as in H5N1. Hemagglutinin (H) lets the virus get into a cell, and neuraminidase (N) lets new viruses get out.
 - **Lesson:** [21.3 Prevention and Treatment of Viral Infections](https://openstax.org/books/biology-2e/pages/21-3-prevention-and-treatment-of-viral-infections), OpenStax Biology 2e. Level: high school. Type: open textbook section.
 - **Where to look:** The part headed Vaccines and Antiviral Drugs for Treatment.
 
@@ -7452,7 +7462,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R13-B14 | Bonus | Biologists at Pacific Northwest National Lab are studying the H5N1 influenza virus. What protein does the “N” in this virus refer to? | Neuraminidase | Classification and Diversity of Life › Microorganisms and Viruses | H is hemagglutinin and N is neuraminidase. Its name ends in -ase because it is an enzyme. |
 | S14-R17-B05 | Bonus | Neuraminidase [NOOR-ah-MIN-ih-dase] is present on the surface of the influenza virus. Which of the following statements best describes the mechanism through which neuraminidase inhibitors, or NAIs, act to limit viral spread? W) NAIs inhibit integration of the viral genome into the host genome X) NAIs limit replication by preventing the release of virions [VEER-ee-ons] from the infected cell Y) NAIs directly bind viral RNA sequences to prevent reverse transcription Z) NAIs are incorporated into host ribosome complexes and limit translation of viral proteins | X) NAIs limit replication by preventing the release of virions from the infected cell | Classification and Diversity of Life › Microorganisms and Viruses | Neuraminidase cuts new viruses loose from the cell. When a drug blocks it, they stay stuck and cannot spread. |
 
-## 489. Zones of the ocean
+## 490. Zones of the ocean
 
 - **Focus:** The pelagic zone is all the open water of the ocean, and the benthic zone is the ocean bottom. The intertidal zone is the strip of shore that is covered at high tide and dry at low tide.
 - **Lesson:** [20.4 Aquatic and Marine Biomes](https://openstax.org/books/concepts-biology/pages/20-4-aquatic-and-marine-biomes), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -7460,9 +7470,9 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S12-R14-B11 | Bonus | Identify all of the following three statements that are true of biomes: 1) Oceanic pelagic [peh-LAJ-ik] biomes [BY-ohms] are the largest biomes, by area, on the Earth; 2) In pelagic zones, there is little photosynthesis compared to deciduous [deh-SID-yoo-us] forests; 3) Intertidal zones have high oxygen levels relative to other oceanic biomes. | 1 and 3 | Ecology › Ecosystems, Biomes and Cycles | Open ocean covers most of Earth, and waves mix air into the intertidal zone. Statement 2 can be argued, but the official answer counts it false, since tiny ocean algae do a large share of Earth's photosynthesis. |
+| S12-R14-B11 | Bonus | Identify all of the following three statements that are true of biomes: 1) Oceanic pelagic [peh-LAJ-ik] biomes [BY-ohms] are the largest biomes, by area, on the Earth; 2) In pelagic zones, there is little photosynthesis compared to deciduous [deh-SID-yoo-us] forests; 3) Intertidal zones have high oxygen levels relative to other oceanic biomes. | 1 and 3 | Ecology › Ecosystems, Biomes and Cycles | Open ocean covers most of Earth, and waves mix air into the intertidal zone. For the same area, open ocean makes much less food than a forest. The official answer counts statement 2 false, since tiny ocean algae add up to a huge total. |
 
-## 490. Counting animals by tagging
+## 491. Counting animals by tagging
 
 - **Focus:** To estimate a population, scientists catch and tag some animals, let them go, and later catch a second group. The population is about the first catch times the second catch, divided by the number in the second catch that have tags.
 - **Lesson:** [45.1 Population Demography](https://openstax.org/books/biology-2e/pages/45-1-population-demography), OpenStax Biology 2e. Level: high school. Type: open textbook section.
@@ -7472,7 +7482,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S14-R17-B16 | Bonus | 200 birds are captured and tagged, and a few weeks later, 60 birds are captured again, of which 15 have tags. What is the best estimate for the number of birds in the population? | 800 | Ecology › Populations, Communities and Interactions | 200 × 60 ÷ 15 = 800. Another way is that 15 of 60 is one fourth, so the 200 tagged birds are one fourth of all of them. |
 
-## 491. Index fossils
+## 492. Index fossils
 
 - **Focus:** An index fossil comes from a living thing that spread over much of the world but lasted only a short time. Rocks that hold the same index fossil are about the same age.
 - **Lesson:** [Geologic Time: Index Fossils](https://pubs.usgs.gov/gip/geotime/fossils.html), U.S. Geological Survey. Level: high school. Type: web page.
@@ -7483,7 +7493,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R04-TU22 | Toss-up | What type of fossil, due to its wide geographic distribution and short period of existence, is used by scientists to compare the relative age of other fossils? | Index fossil | Evolution › Evidence and Patterns of Evolution | A wide area and a short time are the two signs of an index fossil. |
 | S14-R17-TU11 | Toss-up | Some fossils are very useful because they are from organisms that existed over a vast region of the Earth, but for a relatively short period of time. What is the term for this type of fossil? | Index fossil | Evolution › Evidence and Patterns of Evolution | Think of the index of a book. An index fossil points to the right time in Earth's history. |
 
-## 492. Genetic drift: founders and bottlenecks
+## 493. Genetic drift: founders and bottlenecks
 
 - **Focus:** Genetic drift is a change in how common alleles are because of chance, and it is strongest in small populations. In a bottleneck most of a population dies, while in the founder effect a few individuals start a new population somewhere else.
 - **Lesson:** [11.2 Mechanisms of Evolution](https://openstax.org/books/concepts-biology/pages/11-2-mechanisms-of-evolution), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
@@ -7494,7 +7504,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R04-TU18 | Toss-up | A small subset of a population of organisms might migrate to another location, resulting in their descendants having different allele frequencies than the larger population from which the migrants came. What is the term for this effect? | Founder effect | Evolution › Natural Selection and Adaptation | A few individuals moved away and started, or founded, a new population, so this is the founder effect. |
 | S15-R10-TU13 | Toss-up | What effect is a form of genetic drift that occurs when a population declines to a very low number, then rebounds? | Bottleneck effect (accept: population bottleneck, genetic bottleneck) | Evolution › Natural Selection and Adaptation | The population becomes very small, like the narrow neck of a bottle, and then grows again. This is the bottleneck effect. |
 
-## 493. One gene can hide another
+## 494. One gene can hide another
 
 - **Focus:** In epistasis, one gene hides or changes the effect of a different gene. In some mice, for example, one gene can stop all fur color, whatever the color gene says.
 - **Lesson:** [12.3 Laws of Inheritance](https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance), OpenStax Biology 2e. Level: high school. Type: open textbook section.
@@ -7504,7 +7514,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R17-TU08 | Toss-up | In a worm, gene X regulates the phenotypic expression of gene Z. What type of inheritance pattern does gene Z demonstrate? W) Multiple alleles [ah-LEELZ] X) Epistasis [eh-pih-STAY-sis] Y) Polygenic inheritance Z) Codominance | X) Epistasis | Genetics and Heredity › Mendelian Inheritance | Gene X controls whether the effect of gene Z shows. One gene acting on another is epistasis. |
 
-## 494. Finding DNA with probes
+## 495. Finding DNA with probes
 
 - **Focus:** A probe is a short piece of DNA or RNA with a label that glows or can be seen. It sticks, or hybridizes, only to a strand with matching bases, which shows that the sequence is there.
 - **Lesson:** [17.1 Biotechnology](https://openstax.org/books/biology-2e/pages/17-1-biotechnology), OpenStax Biology 2e. Level: high school. Type: open textbook section.
@@ -7515,7 +7525,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R12-TU20 | Toss-up | Southern blots are used to analyze what macromolecule? | DNA (accept: deoxyribonucleic acid) | Genetics and Heredity › Mutations, Disorders and Biotechnology | A Southern blot finds DNA, a Northern blot finds RNA and a Western blot finds protein. |
 | S14-R03-B14 | Bonus | Scientists at Lawrence Berkeley National Lab have developed the PhyloChip [FYE-loh-chip], which is able to detect pathogenic microbial contamination in drinking water. The PhyloChip functions by detecting a particular class of bacterial macromolecules which hybridize [HIGH-brih-dize] with fluorescent probe molecules on the chip’s microarray. What are these macromolecules? | DNA (accept: nucleic acids) | Genetics and Heredity › Mutations, Disorders and Biotechnology | To hybridize is to pair up matching bases, which nucleic acids do. This chip finds DNA from bacteria. |
 
-## 495. Editing genes with CRISPR
+## 496. Editing genes with CRISPR
 
 - **Focus:** CRISPR/Cas9 is a tool that lets scientists edit a genome. A guide RNA leads the Cas9 enzyme to a chosen place in the DNA, where it cuts, and the DNA can then be changed.
 - **Lesson:** [CRISPR](https://www.genome.gov/genetics-glossary/CRISPR), National Human Genome Research Institute. Level: high school. Type: web page.
@@ -7525,7 +7535,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S14-R12-TU02 | Toss-up | Scientists at the Joint BioEnergy Institute are using CRISPR/Cas9 technology on fungi. Which of the following best describes what they are trying to do to the fungi? W) Edit their genomes X) Sequence their DNA Y) Capture ribosomal protein products Z) Analyze their transcriptome [trans-SCRIPT-ohm] | W) Edit their genomes | Genetics and Heredity › Mutations, Disorders and Biotechnology | CRISPR/Cas9 cuts DNA at a chosen place so that genes can be changed, which is genome editing. |
 
-## 496. Genome, proteome and metabolome
+## 497. Genome, proteome and metabolome
 
 - **Focus:** Words ending in -ome mean the complete set of something. The genome is all the DNA, the proteome is all the proteins, and the metabolome is all the small molecules made or used by the body.
 - **Lesson:** [17.5 Genomics and Proteomics](https://openstax.org/books/biology-2e/pages/17-5-genomics-and-proteomics), OpenStax Biology 2e. Level: high school. Type: open textbook section.
@@ -7535,7 +7545,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S15-R07-B05 | Bonus | Scientists at Pacific Northwest National Lab are studying the metabolomes [meh-TAB-ah-loamz]of various tissues and organisms. Identify all of the following three molecules or structures that are considered part of the metabolome: 1) Estrogen; 2) Glutamate; 3) Myosin. | 1, 2 | Genetics and Heredity › Mutations, Disorders and Biotechnology | Estrogen, a hormone, and glutamate, an amino acid, are small molecules. Myosin is a large protein, so it belongs to the proteome. |
 
-## 497. The largest organs
+## 498. The largest organs
 
 - **Focus:** The skin is the largest organ of the body, about one sixth of its mass, and with the hair and nails it forms the integumentary system. Inside the body, the largest solid organ is the liver.
 - **Lesson:** [Skin Conditions](https://medlineplus.gov/skinconditions.html), MedlinePlus. Level: high school. Type: web page.
@@ -7546,7 +7556,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R15-TU03 | Toss-up | Which of the following human organs has the largest mass? W) Kidneys X) Spleen Y) Lungs Z) Pancreas | Y) Lungs | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Together the lungs are about 1 kilogram. Both kidneys are about 300 grams, the spleen about 150 and the pancreas about 100. |
 | S14-R05-B21 | Bonus | What is the largest organ in the human integumentary [in-TEG-you-MEN-tary] system? | Skin | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | The integumentary system is the skin, hair, nails and glands of the skin, and the skin is the largest part. |
 
-## 498. Muscles and nerves of the arm
+## 499. Muscles and nerves of the arm
 
 - **Focus:** The biceps on the front of the upper arm bends the elbow, and the triceps on the back straightens it. The ulnar nerve passes the elbow, and the median nerve goes through the carpal tunnel in the wrist.
 - **Lesson:** [11.5 Muscles of the Pectoral Girdle and Upper Limbs](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs), OpenStax Anatomy and Physiology 2e. Level: high school. Type: open textbook section.
@@ -7558,7 +7568,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R10-B09 | Bonus | What muscle in the human body causes extension at the elbow joint? | Triceps (accept: triceps brachii) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Extension means straightening. The triceps straightens the elbow. |
 | S12-R16-B14 | Bonus | You bang your elbow by accident, and your whole forearm begins to tingle. What nerve is responsible for you "hitting your funny bone?" | Ulnar nerve | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The funny bone is not a bone. The ulnar nerve runs just under the skin at the elbow, so a bump there makes the arm tingle. |
 
-## 499. How a sense works
+## 500. How a sense works
 
 - **Focus:** Every sense works in the same order: a receptor meets a stimulus, turns it into a nerve signal (transduction), and sends it to the brain (transmission), which makes sense of it (perception). Receptors for smell are high inside the nose.
 - **Lesson:** [36.1 Sensory Processes](https://openstax.org/books/biology-2e/pages/36-1-sensory-processes), OpenStax Biology 2e. Level: high school. Type: open textbook section.
@@ -7569,7 +7579,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R04-TU02 | Toss-up | In humans, olfactory receptors are primarily located in which of the following locations? W) Mouth X) Lungs Y) Nose Z) Ears | Y) Nose | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Olfactory means having to do with smell, so these receptors are in the nose. |
 | S13-R16-B04 | Bonus | Order the following four steps of sensory signal propagation chronologically: 1) Transmission; 2) Transduction; 3) Interpretation; 4) Stimulus. | 4, 2, 1, 3 | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The stimulus comes first, transduction turns it into a signal, transmission sends it to the brain, and interpretation is last. |
 
-## 500. What can harm a baby before birth
+## 501. What can harm a baby before birth
 
 - **Focus:** Some infections, medicines and other substances can harm a baby while it is developing, and these are called teratogens. Alcohol, some medicines and the Zika virus are examples.
 - **Lesson:** [Birth Defects](https://medlineplus.gov/birthdefects.html), MedlinePlus. Level: high school. Type: web page.
@@ -7578,9 +7588,9 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S12-R04-B22 | Bonus | What condition associated with infection during pregnancy with cytomegalovirus [sigh-toh-MEG-ah-loh-virus] and Zika virus is characterized by smaller-than-normal head size in infants? | Microcephaly (accept: lisencephaly) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Micro means small, and cephal means head, so microcephaly is a smaller head than normal. |
-| S12-R06-B16 | Bonus | What drug, found in the 1960s to cause birth defects, was prescribed for morning sickness but was later discovered to contain an isomer that acted as a teratogen [teh-RAT-oh-jen]? | Thalidomide | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | The drug was thalidomide. It comes in two mirror-image forms, called isomers, and one was linked to babies being born with very short or missing arms and legs. |
+| S12-R06-B16 | Bonus | What drug, found in the 1960s to cause birth defects, was prescribed for morning sickness but was later discovered to contain an isomer that acted as a teratogen [teh-RAT-oh-jen]? | Thalidomide | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | The drug was thalidomide, which harmed babies before birth. It comes in two mirror-image forms, called isomers. The two forms change into each other inside the body, so neither one is safe. |
 
-## 501. Diseases that come from animals
+## 502. Diseases that come from animals
 
 - **Focus:** A zoonotic disease passes from animals to people, by a bite, by touch, by food or through an insect such as a flea. Rabies, plague and Ebola are examples.
 - **Lesson:** [16.3 Modes of Disease Transmission](https://openstax.org/books/microbiology/pages/16-3-modes-of-disease-transmission), OpenStax Microbiology. Level: high school. Type: open textbook section.
@@ -7592,7 +7602,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R15-TU07 | Toss-up | Scientists at Pacific Northwest National Lab are studying blood samples from patients infected with what virus that causes a deadly hemorrhagic [heh-moor-AJ-ik] fever and is believed to naturally reside in fruit bats? | Ebola virus (accept: Ebola) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Ebola virus causes a deadly hemorrhagic fever, which means a fever with bleeding, and it probably lives in fruit bats. |
 | S12-R11-TU13 | Toss-up | Trichinosis [trih-kin-OH-sis] is a parasitic [para-SIT-ik] disorder that is usually caused by the consumption of what meat? | Pork (accept: pig, hog) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Trichinosis comes from tiny worms in undercooked meat, most often pork. |
 
-## 502. Fluoride and teeth
+## 503. Fluoride and teeth
 
 - **Focus:** Fluoride makes the hard outer layer of teeth, called enamel, stronger and helps prevent cavities. It is in most toothpaste and in much tap water.
 - **Lesson:** [Fluoride](https://www.nidcr.nih.gov/health-info/fluoride), National Institute of Dental and Craniofacial Research. Level: high school. Type: web page.
@@ -7602,7 +7612,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S14-R04-B04 | Bonus | What element, while not strictly essential for humans, is needed to maintain healthy tooth structure? | Fluorine (do not accept: fluoride) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Fluoride is the ion of the element fluorine. The question asks for the element, so the answer is fluorine. |
 
-## 503. Seeds: food, travel and sprouting
+## 504. Seeds: food, travel and sprouting
 
 - **Focus:** A seed holds a young plant (embryo), stored food and a tough coat. Endosperm is stored food, and in many dicots it moves into the seed leaves, called cotyledons, before the seed is ripe.
 - **Lesson:** [32.2 Pollination and Fertilization](https://openstax.org/books/biology-2e/pages/32-2-pollination-and-fertilization), OpenStax Biology 2e. Level: high school. Type: open textbook section.
@@ -7610,11 +7620,11 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S12-R16-TU04 | Toss-up | Which part of a dicot [DYE-kawt] seed has the greatest concentration of carbohydrates? W) Cotyledon [kaw-til-EE-dun] X) Seed coat Y) Endosperm Z) Epicotyl [EH-pih-caw-dil] | Y) Endosperm | Plant Biology › Plant Reproduction and Classification | The official answer is endosperm, the tissue that stores starch for the embryo. In some dicots, such as beans, the cotyledons have already taken in this food. |
+| S12-R16-TU04 | Toss-up | Which part of a dicot [DYE-kawt] seed has the greatest concentration of carbohydrates? W) Cotyledon [kaw-til-EE-dun] X) Seed coat Y) Endosperm Z) Epicotyl [EH-pih-caw-dil] | Y) Endosperm | Plant Biology › Plant Reproduction and Classification | The official answer is endosperm, the tissue that stores starch for the embryo. In many dicots, such as beans, the cotyledons have already taken in this food. |
 | S14-R17-TU16 | Toss-up | The seeds of a certain plant are covered in tiny barbs. Which of the following is their likely mode of dispersal? W) Furry animals X) Wind Y) Water Z) Insects | W) Furry animals | Plant Biology › Plant Reproduction and Classification | Tiny barbs catch in fur like hooks, so animals carry the seeds away. |
 | S15-R05-TU03 | Toss-up | Which of the following events is least likely to be associated with initiation of seed germination? W) Seed coat abrasion X) Water absorption Y) Respiratory restriction Z) Light and temperature modulation | Y) Respiratory restriction | Plant Biology › Plant Reproduction and Classification | A sprouting seed needs oxygen for respiration, so restricting respiration would not help. Water, light, warmth and a scratched coat can all help a seed start. |
 
-## 504. Plants in dry and salty places
+## 505. Plants in dry and salty places
 
 - **Focus:** Succulents, such as cactus and aloe, store water in thick stems or leaves. Halophytes are plants that can live in salty soil or water, such as in a salt marsh.
 - **Lesson:** [30.4 Leaves](https://openstax.org/books/biology-2e/pages/30-4-leaves), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -7625,7 +7635,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R14-TU01 | Toss-up | Which of the following is not a succulent plant? W) Eucalyptus X) Cactus Y) Aloe Z) Yucca | W) Eucalyptus | Plant Biology › Plant Structure and Function | Eucalyptus is a tree with tough, leathery leaves that are not built to store water. The other plants store water in thick stems or leaves. |
 | S15-R04-TU11 | Toss-up | Halophytes [HAIL-oh-fites] are plants that have adapted to which of the following environmental challenges? W) Aridity [ah-RID-ih-tee] X) Salinity Y) Long winters Z) Flooded soil | X) Salinity | Plant Biology › Plant Structure and Function | Halo means salt here and phyte means plant, so halophytes live with salt. |
 
-## 505. Parts of a leaf
+## 506. Parts of a leaf
 
 - **Focus:** A leaf is attached to the stem at a node. Under its upper surface is the palisade mesophyll, tightly packed cells with many chloroplasts, and below that is the loose spongy mesophyll.
 - **Lesson:** [30.4 Leaves](https://openstax.org/books/biology-2e/pages/30-4-leaves), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
@@ -7636,7 +7646,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R01-B01 | Bonus | What is the term for the point on a stem at which a leaf is attached? | Node | Plant Biology › Plant Structure and Function | The point where a leaf joins is a node, and the piece of stem between two nodes is an internode. |
 | S13-R09-B14 | Bonus | In a dicot leaf, what is the layer of tissue responsible for most photosynthesis and carbon dioxide absorption? | Palisade mesophyll | Plant Biology › Plant Structure and Function | The palisade cells are near the top of the leaf, get the most light and have the most chloroplasts. |
 
-## 506. How plants respond and ripen
+## 507. How plants respond and ripen
 
 - **Focus:** A tropism is growth toward or away from something: phototropism for light, gravitropism for gravity and thigmotropism for touch. Plant hormones also control growth, and the gas ethylene makes fruit ripen.
 - **Lesson:** [30.6 Plant Sensory Systems and Responses](https://openstax.org/books/biology-2e/pages/30-6-plant-sensory-systems-and-responses), OpenStax Biology 2e. Level: high school. Type: open textbook section.
@@ -7648,19 +7658,19 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R08-TU07 | Toss-up | What gaseous plant hormone is commonly used to accelerate ripening after shipping and transport of fruit? | Ethylene (accept: ethene) | Plant Biology › Plant Structure and Function | Ethylene is the plant hormone that is a gas. Fruit can be shipped green and then ripened with it. |
 | S11-R16-B23 | Bonus | What kind of tropism in plants occurs as a result of touch? | Thigmotropism | Plant Biology › Plant Structure and Function | Thigmo means touch, so growth in response to touch is thigmotropism. |
 
-## 507. Calderas
+## 508. Calderas
 
-- **Focus:** A caldera is a very large bowl that forms when a volcano's emptied magma chamber can no longer hold up the ground above it. The top falls in, while a crater is a smaller opening where lava and ash come out.
+- **Focus:** A caldera is a very large bowl that forms when a volcano's partly emptied magma chamber can no longer hold up the ground above it. The top falls in, while a crater is a smaller opening where lava and ash come out.
 - **Lesson:** [4 Igneous Processes and Volcanoes](https://slcc.pressbooks.pub/introgeology/chapter/4-igneous-processes-and-volcanoes/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
 - **Where to look:** The part headed Caldera.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S12-R05-B23 | Bonus | Crater Lake in Oregon is an example of a caldera [kahl-DARE- ah]. Which of the following statements best describes how this caldera formed? W) A lava dam blocked a river and later broke free, forming the caldera X) A mega-eruption blew off the side of Mount Mazama [mah-ZAH-mah] Y) A lava dome formed in the crater and later eroded leaving the caldera behind Z) The summit of Mount Mazama collapsed into the empty magma chamber below | Z) The summit of Mount Mazama collapsed into the empty magma chamber below | Geology and Solid Earth › Earthquakes and Volcanoes | Mount Mazama erupted so much magma that its chamber emptied. The top then fell in, and rain and snow filled the bowl to make Crater Lake. |
-| S14-R09-B11 | Bonus | A large crater-like depression that remains after the roof collapses on an empty magma chamber is which of the following? W) Volcanic dome X) Parasitic cone Y) Caldera [kahl-DARE-ah] Z) Shield | Y) Caldera | Geology and Solid Earth › Earthquakes and Volcanoes | The roof collapsing on an empty magma chamber is what makes a caldera. A dome is a pile of thick lava instead. |
+| S14-R09-B11 | Bonus | A large crater-like depression that remains after the roof collapses on an empty magma chamber is which of the following? W) Volcanic dome X) Parasitic cone Y) Caldera [kahl-DARE-ah] Z) Shield | Y) Caldera | Geology and Solid Earth › Earthquakes and Volcanoes | The roof collapsing on a drained magma chamber is what makes a caldera. A dome is a pile of thick lava instead. |
 | S16-R02-B11 | Bonus | Crater Lake is not really a crater, but a remnant of what igneous structure? W) Cinder cone X) Lava dome Y) Caldera [call-DAIR-ah] Z) Parasitic cone | Y) Caldera | Geology and Solid Earth › Earthquakes and Volcanoes | The lake sits in a caldera, where the top of Mount Mazama fell in. The name Crater Lake is misleading. |
 
-## 508. Types of volcanoes
+## 509. Types of volcanoes
 
 - **Focus:** A volcano's shape depends on how easily its lava flows. Runny lava spreads out into a wide, gentle shield, while thick, gassy magma builds a steep and explosive stratovolcano.
 
@@ -7681,9 +7691,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R07-TU15 | Toss-up | Identify all of the following three mountains that are volcanoes: 1) Mt. Fuji; 2) Pike’s Peak; 3) Mt Mazama. | 1 and 3 | Geology and Solid Earth › Earthquakes and Volcanoes | Fuji and Mazama are volcanoes. Pikes Peak is granite that cooled underground and was later lifted up. |
 | S11-R03-TU20 | Toss-up | Which of the following degree measures is closest to the angle of repose of cinders in a cinder cone volcano? W) 5 X) 10 Y) 20 Z) 30 | Z) 30 | Geology and Solid Earth › Earthquakes and Volcanoes | Loose cinders pile up at about 30 degrees before they slide. This steepest stable angle is the angle of repose. |
 
-## 509. Thick and runny magma
+## 510. Thick and runny magma
 
-- **Focus:** Felsic magma has a lot of silica, so it is thick, traps gas and erupts explosively. Mafic magma has less silica, so it is hotter, runnier and usually erupts quietly.
+- **Focus:** Felsic magma has a lot of silica, so it is thick, traps gas and often erupts explosively. Mafic magma has less silica, so it is hotter, runnier and usually erupts quietly.
 - **Lesson:** [7.4 Magma Composition](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/07%3A_Geological_Activity_and_Volcanoes/7.04%3A_Magma_Composition), CK-12 on LibreTexts. Level: high school. Type: web page.
 - **Where to look:** The main text of the page.
 
@@ -7692,7 +7702,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R07-TU04 | Toss-up | Aa [AH-ah] and pahoehoe [pah-HOH-ay-HOH-ay] are types of lava flows most associated with what type of magma? W) Mafic [MAY-fik] X) Felsic Y) Intermediate Z) Ultramafic | W) Mafic | Geology and Solid Earth › Earthquakes and Volcanoes | Aa is rough lava and pahoehoe is smooth, ropy lava. Both are runny basalt flows, like those in Hawaii, and basalt is mafic. |
 | S15-R04-B09 | Bonus | Identify all of the following three statements that are true of felsic magma: 1) It is more viscous than mafic [MAY-fik] magma; 2) It has a higher melting temperature than mafic magma; 3) It has a higher gas content than mafic magma. | 1, 3 | Geology and Solid Earth › Earthquakes and Volcanoes | Felsic magma is more viscous, or thicker, and holds more gas. It melts at a lower temperature than mafic magma, so statement 2 is false. |
 
-## 510. Ash flows and famous eruptions
+## 511. Ash flows and famous eruptions
 
 - **Focus:** A pyroclastic flow is a fast, burning-hot cloud of ash, gas and rock that races down a volcano. When its ash and pumice settle and harden, they make a rock called ignimbrite.
 - **Lesson:** [4 Igneous Processes and Volcanoes](https://slcc.pressbooks.pub/introgeology/chapter/4-igneous-processes-and-volcanoes/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -7703,7 +7713,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R17-TU05 | Toss-up | Which of these would directly lead to the formation of an ignimbrite [IG-nim-brite]? W) Mudslide X) Pyroclastic [PIE-roh-KLAS-tic] flow Y) Transform faulting Z) Sea floor spreading | X) Pyroclastic flow | Geology and Solid Earth › Earthquakes and Volcanoes | Ignimbrite is the rock left by a pyroclastic flow. Igni comes from the Latin word for fire. |
 | S11-R12-TU02 | Toss-up | In the year 79 AD, the people of Pompeii were asphyxiated and then buried by ash from what volcano? W) Mount Pelee X) Mount Vesuvius Y) Mount Tambora Z) Mount Mayon | X) Mount Vesuvius | Geology and Solid Earth › Earthquakes and Volcanoes | Mount Vesuvius, in Italy, buried the Roman town of Pompeii in 79 AD. |
 
-## 511. The Ring of Fire
+## 512. The Ring of Fire
 
 - **Focus:** The Ring of Fire is a belt of volcanoes and earthquakes around the Pacific Ocean. It exists because ocean plates sink under other plates along much of the Pacific's edge.
 - **Lesson:** [7.2 Volcanoes at Plate Boundaries](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/07%3A_Geological_Activity_and_Volcanoes/7.02%3A_Volcanoes_at_Plate_Boundaries), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -7713,7 +7723,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R08-TU21 | Toss-up | The "Ring of Fire" occurs due to subduction of oceanic plates around the border of which ocean basin? | Pacific | Geology and Solid Earth › Earthquakes and Volcanoes | The Ring of Fire circles the Pacific Ocean, from the Andes to Alaska to Japan and New Zealand. |
 
-## 512. Focus and epicenter
+## 513. Focus and epicenter
 
 - **Focus:** An earthquake starts underground on a fault at the focus, also called the hypocenter. The epicenter is the point on the surface straight above the focus.
 - **Lesson:** [9 Crustal Deformation and Earthquakes](https://slcc.pressbooks.pub/introgeology/chapter/9-crustal-deformation-and-earthquakes/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -7724,7 +7734,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R13-B16 | Bonus | Identify all of the following three locations that will always fall on a fault plane of an earthquake: 1) Epicenter; 2) Hypocenter; 3) Focus. | 2, 3 | Geology and Solid Earth › Earthquakes and Volcanoes | Focus and hypocenter are two names for the point on the fault where the break starts. The epicenter is on the surface above, and a sloping fault may not reach that point. |
 | S11-R05-B10 | Bonus | What is the point on the surface above the focus of an earthquake? | Epicenter | Geology and Solid Earth › Earthquakes and Volcanoes | Epi means upon or above, so the epicenter is the surface point above the focus. |
 
-## 513. How three stations locate an earthquake
+## 514. How three stations locate an earthquake
 
 - **Focus:** The time between the first P-wave and the first S-wave tells how far away an earthquake was, but not the direction. Circles drawn around three stations meet at the epicenter, the point on the surface right above the focus, where the rock first broke.
 - **Lesson:** [6.17 Locating Earthquake Epicenters](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/06%3A_Geological_Activity_and_Earthquakes/6.17%3A_Locating_Earthquake_Epicenters), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -7732,11 +7742,11 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S13-R12-TU02 | Toss-up | How many seismograph locations are typically needed to locate the focus of an earthquake? | 3 | Geology and Solid Earth › Earthquakes and Volcanoes | The key says 3. Three circles on a map give the epicenter, which is on the surface. The focus is underground below it, and finding its depth takes more data. |
+| S13-R12-TU02 | Toss-up | How many seismograph locations are typically needed to locate the focus of an earthquake? | 3 | Geology and Solid Earth › Earthquakes and Volcanoes | The official answer is 3. Three circles on a map give the epicenter, which is on the surface. The focus is underground below it, and finding its depth takes more data. |
 | S14-R07-TU13 | Toss-up | What is the minimum number of seismometers needed to determine the location of an earthquake, assuming no stations are at the focus? | 3 | Geology and Solid Earth › Earthquakes and Volcanoes | Two circles can cross at two points, and the third shows which one is right. That point is the epicenter. The focus is underground below it, and its depth takes more data. |
 | S11-R12-TU19 | Toss-up | What is the minimum number of seismic stations required to determine the epicenter of an earthquake? W) 2 X) 3 Y) 4 Z) 5 | X) 3 | Geology and Solid Earth › Earthquakes and Volcanoes | Each station gives one circle, and three circles meet at one point. That is the epicenter, on the surface right above the focus. |
 
-## 514. Magnitude and intensity
+## 515. Magnitude and intensity
 
 - **Focus:** Magnitude tells the size of an earthquake, and each step up of 1 means about 32 times more energy released. Intensity tells the shaking and damage at one place, on the Modified Mercalli scale.
 
@@ -7757,7 +7767,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R13-TU15 | Toss-up | What earthquake intensity scale classifies earthquakes based on the damage they cause? | Modified Mercalli scale (accept: Mercalli index) | Geology and Solid Earth › Earthquakes and Volcanoes | Damage at a place is intensity, so this is the Modified Mercalli scale. |
 | S12-R12-B21 | Bonus | What scale is used to measure the intensity of an earthquake based on its damage? | Modified Mercalli (accept: Modified Mercalli Intensity Index) | Geology and Solid Earth › Earthquakes and Volcanoes | Damage is the clue for Modified Mercalli. Richter uses the size of the waves. |
 
-## 515. P-waves and S-waves
+## 516. P-waves and S-waves
 
 - **Focus:** P-waves push and pull the rock in the direction they travel. They are the fastest and pass through solids, liquids and gases, while S-waves shake the rock from side to side, are slower, and pass only through solids.
 - **Lesson:** [6.12 Seismic Waves](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/06%3A_Geological_Activity_and_Earthquakes/6.12%3A_Seismic_Waves), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -7770,7 +7780,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R01-B02 | Bonus | Seismic waves propagate through Earth's interior following an earthquake. Identify all of the following three phases of matter through which P-waves can propagate: 1) Solid; 2) Liquid; 3) Gas. | All | Geology and Solid Earth › Earthquakes and Volcanoes | A P-wave is a push-and-pull wave like sound, and sound travels in solids, liquids and gases. |
 | S13-R03-B15 | Bonus | What type of earthquake body waves are longitudinal waves and can therefore pass through liquids and solids? | P waves (accept: P, primary) | Geology and Solid Earth › Earthquakes and Volcanoes | Longitudinal means that the push is along the direction of travel. P-waves do this, and S-waves do not. |
 
-## 516. Which rock is older
+## 517. Which rock is older
 
 - **Focus:** In layers that have not been flipped, the oldest is at the bottom. Layers start out flat, and anything that cuts across a rock is younger than that rock.
 
@@ -7787,17 +7797,17 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S12-R14-TU10 | Toss-up | What principle of relative dating states that younger rocks are found on top of older rocks? | Superposition | Geology and Solid Earth › Geologic Time and Fossils | Superposition means placed on top. The newest layer is on top, like the newest paper in a pile. |
-| S14-R10-B19 | Bonus | Identify all of the following three features of a geologic section that could be used to determine the relative age of a series of rocks: 1) Strike and dip; 2) Intrusion of dikes; 3) Cross-cutting relationships. | All | Geology and Solid Earth › Geologic Time and Fossils | Intrusions and other cross-cutting features are younger than the rock they cut. Strike and dip show how layers were tilted, which happened after they formed. |
+| S14-R10-B19 | Bonus | Identify all of the following three features of a geologic section that could be used to determine the relative age of a series of rocks: 1) Strike and dip; 2) Intrusion of dikes; 3) Cross-cutting relationships. | All | Geology and Solid Earth › Geologic Time and Fossils | Intrusions and other cross-cutting features are younger than the rock they cut. Strike and dip show how layers are tilted, which helps put them in order when used with other clues. |
 | S15-R03-B05 | Bonus | When geologists are studying a geologic unit that contains folds and faults, they typically assume that geologic units didn’t start with folds and faults. This is an application of which of the following? W) Principle of superposition X) Principle of original horizontality Y) Principle of faunal succession Z) Principle of lateral continuity | X) Principle of original horizontality | Geology and Solid Earth › Geologic Time and Fossils | If layers are folded or broken now, that happened later, because layers start out horizontal. |
 
-## 517. Gaps in the rock record
+## 518. Gaps in the rock record
 
 - **Focus:** An unconformity is a surface that marks missing time, because rock was eroded away or no new layers formed. The three main kinds depend on what lies below the gap.
 
 | Type | What is below the gap |
 |---|---|
 | Angular unconformity | Tilted layers under flat ones |
-| Disconformity | Flat sedimentary layers under flat layers |
+| Disconformity | Sedimentary layers parallel to the ones above |
 | Nonconformity | Igneous or metamorphic rock under sedimentary layers |
 
 - **Lesson:** [7 Geologic Time](https://slcc.pressbooks.pub/introgeology/chapter/7-geologic-time/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -7812,7 +7822,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R05-B08 | Bonus | Rock strata exposed by the Colorado River at the Grand Canyon are separated by intervals where no net sedimentary deposition occurred. What is the general term for these unrecorded intervals of time in the rock record? | Unconformity (accept: disconformity; do not accept: the Great Unconformity) | Geology and Solid Earth › Geologic Time and Fossils | A time with no lasting deposits leaves a gap, and the general word for it is unconformity. |
 | S13-R16-B07 | Bonus | What type of unconformity is created when shale is deposited on top of an eroded sandstone layer? W) Disconformity X) Nonconformity Y) Angular unconformity Z) Time unconformity | W) Disconformity | Geology and Solid Earth › Geologic Time and Fossils | Sandstone and shale are both sedimentary and nothing was tilted, so this is a disconformity. |
 
-## 518. The geologic time scale
+## 519. The geologic time scale
 
 - **Focus:** Earth's history is split into eons, then eras, periods and epochs, and the pieces are not equal in length. The borders mark big changes, often in the animals living at the time.
 
@@ -7834,7 +7844,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R04-B06 | Bonus | The geologic time scale is divided into eons, eras, periods, epochs [EH-puks], and ages. Which of the following best describes how geologic time is divided in the Phanerozoic Eon? W) Divisions are based on time periods of equal length X) Divisions are based on evidence of paleoclimates Y) Divisions are based on domination by groups of major fauna Z) Divisions are based on domination by major rock types | Y) Divisions are based on domination by groups of major fauna | Geology and Solid Earth › Geologic Time and Fossils | Zoic means life. The divisions follow which animals were common, so they do not have equal lengths. |
 | S14-R16-B18 | Bonus | The Cambrian and the Jurassic are examples of what sub-division of geologic time? | Period | Geology and Solid Earth › Geologic Time and Fossils | The order is eon, era, period, epoch. The Cambrian and Jurassic are periods. |
 
-## 519. When kinds of life appeared
+## 520. When kinds of life appeared
 
 - **Focus:** Simple life came first, and fish, land plants, insects and amphibians followed in the Paleozoic Era. Dinosaurs and the first mammals lived in the Mesozoic Era, and mammals spread widely in the Cenozoic.
 - **Lesson:** [8 Earth History](https://slcc.pressbooks.pub/introgeology/chapter/8-earth-history/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -7849,21 +7859,21 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R17-B02 | Bonus | During which time period did lobe-finned fish begin to adapt to living partially on land? W) Devonian [deh-VOH-nee-an] X) Silurian [sih-LOOR-ee-an] Y) Ordovician [OR-doh-VIH-shin] Z) Cambrian [CAM-bree-an] | W) Devonian | Geology and Solid Earth › Geologic Time and Fossils | The Devonian is called the Age of Fishes. Some lobe-finned fish began to live partly on land near its end. |
 | S14-R08-B22 | Bonus | Which of the following geologic periods is closest to when insects, seed bearing plants, and tetrapods first lived simultaneously on land? W) Cambrian X) Devonian Y) Cretaceous [kreh-TAY-shus] Z) Triassic | X) Devonian | Geology and Solid Earth › Geologic Time and Fossils | Tetrapods are animals with four limbs. They, insects and the first seed plants were all present by the end of the Devonian. |
 
-## 520. Radioactive clocks
+## 521. Radioactive clocks
 
-- **Focus:** Radioactive atoms change into other atoms at a steady rate, so they work as clocks inside rocks. Carbon-14 works only for things younger than about 50,000 years, and uranium works for rocks that are billions of years old.
+- **Focus:** Radioactive atoms change into other atoms with a fixed half-life, so they work as clocks inside rocks. Carbon-14 works only for once-living things younger than about 50,000 years, and uranium works for rocks that are billions of years old.
 - **Lesson:** [15.12 Radiometric Dating](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/15%3A_Understanding_Earth's_History/15.12%3A_Radiometric_Dating), CK-12 on LibreTexts. Level: high school. Type: web page.
 - **Where to look:** The main text of the page.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S14-R05-TU15 | Toss-up | Which of the following would be most useful for determining the age of an asteroid? W) Composition X) Degree of differentiation Y) Concentration of radioactive elements Z) Temperature | Y) Concentration of radioactive elements | Geology and Solid Earth › Geologic Time and Fossils | Radioactive atoms decay at a known rate, so measuring how much is left gives the age. |
+| S14-R05-TU15 | Toss-up | Which of the following would be most useful for determining the age of an asteroid? W) Composition X) Degree of differentiation Y) Concentration of radioactive elements Z) Temperature | Y) Concentration of radioactive elements | Geology and Solid Earth › Geologic Time and Fossils | Radioactive atoms decay at a known rate, so comparing what is left with what has formed gives the age. |
 | S15-R04-TU14 | Toss-up | Which of the following is primarily responsible for the presence of carbon-14 used in radiometric dating? W) Volcanic gasses X) Biomass burning Y) Cosmic rays Z) Lightning | Y) Cosmic rays | Geology and Solid Earth › Geologic Time and Fossils | Cosmic rays from space hit the upper air and make neutrons, which turn nitrogen into carbon-14. |
 | S12-R07-B06 | Bonus | Identify all of the following three fossils for which Carbon-14 dating would be useful 1) Jurassic amber-trapped insect; 2) Cambrian [KAM-bree-un] shale with trilobite fossil; 3) Paleogene [PAY-leo-jeen] coral. | None | Geology and Solid Earth › Geologic Time and Fossils | Even the youngest of these fossils is over 20 million years old. All the carbon-14 would be gone. |
 | S14-R13-B11 | Bonus | Isotopes of which of the following element would be useful for dating a carbonaceous chondrite that is about as old as the Earth? W) Lead X) Hydrogen Y) Carbon Z) Tungsten | W) Lead | Geology and Solid Earth › Geologic Time and Fossils | Uranium slowly turns into lead. The lead isotopes in a meteorite show ages in billions of years, while carbon-14 is gone too soon. |
 | S14-R06-B06 | Bonus | Which of the following radioactive isotopes would be the most useful for dating rocks over 3 billion years old? W) Carbon-14 X) Uranium-238 Y) Bismuth-212 Z) Cobalt-60 | X) Uranium-238 | Geology and Solid Earth › Geologic Time and Fossils | Uranium-238 has a half-life of about 4.5 billion years, so plenty is left in very old rock. The others decay much too fast. |
 
-## 521. The age of Earth and the Solar System
+## 522. The age of Earth and the Solar System
 
 - **Focus:** The Solar System formed about 4.6 billion years ago, and Earth formed soon after, about 4.5 billion years ago. The best clocks are meteorites, which have hardly changed since they formed.
 - **Lesson:** [7 Geologic Time](https://slcc.pressbooks.pub/introgeology/chapter/7-geologic-time/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -7871,13 +7881,13 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S16-R06-TU12 | Toss-up | In years, which of the following is closest to the age of Earth? W) 1.2 billion X) 3.3 billion Y) 4.5 billion Z) 6.2 billion | Y) 4.5 billion | Geology and Solid Earth › Geologic Time and Fossils | Earth is about 4.5 billion years old, with a b for billion. |
+| S16-R06-TU12 | Toss-up | In years, which of the following is closest to the age of Earth? W) 1.2 billion X) 3.3 billion Y) 4.5 billion Z) 6.2 billion | Y) 4.5 billion | Geology and Solid Earth › Geologic Time and Fossils | Earth is about 4.5 billion years old, almost as old as the Solar System. |
 | S15-R03-TU05 | Toss-up | Radiometric dating of the oldest meteoroids of the solar system would produce ages closest to which of the following? W) 13 billion years X) 9 billion years Y) 5 billion years Z) 2 billion years | Y) 5 billion years | Astronomy and Space Science › The Solar System | The oldest meteoroids formed with the Solar System, about 4.6 billion years ago. The universe is older, about 13.8 billion years. |
 | S13-R05-B08 | Bonus | In years, which of the following is closest to the age of the solar system? W) 5 thousand X) 5 million Y) 5 billion Z) 5 trillion | Y) 5 billion | Astronomy and Space Science › The Solar System | The Solar System is about 4.6 billion years old, which is closest to 5 billion. |
 
-## 522. Counting craters to find age
+## 523. Counting craters to find age
 
-- **Focus:** On a world with no weather or moving plates, craters stay for billions of years. A surface with more craters has been hit for longer, so it is older.
+- **Focus:** On a world with no weather or moving plates, craters stay for billions of years. An area with more craters than another area of the same size has been hit for longer, so it is older.
 - **Lesson:** [7.3 Dating Planetary Surfaces](https://openstax.org/books/astronomy-2e/pages/7-3-dating-planetary-surfaces), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
 - **Where to look:** The part headed Counting the Craters.
 
@@ -7885,7 +7895,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R01-B19 | Bonus | Crater counting is a method that can be used to estimate what feature of a moon or planet? W) Age X) Composition Y) Mass Z) Orbital velocity | W) Age | Geology and Solid Earth › Geologic Time and Fossils | More craters mean more time being hit, so counting them gives the age. |
 
-## 523. Which rocks hold fossils
+## 524. Which rocks hold fossils
 
 - **Focus:** Fossils form when sediment such as mud buries a living thing quickly. The heat of melting or metamorphism destroys most remains, so fossils are found mainly in sedimentary rock.
 - **Lesson:** [7 Geologic Time](https://slcc.pressbooks.pub/introgeology/chapter/7-geologic-time/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -7895,7 +7905,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S16-R06-B18 | Bonus | In which of the following types of rocks would you be most likely to find a fossil? W) Shale X) Basalt Y) Andesite Z) Gneiss | W) Shale | Geology and Solid Earth › Geologic Time and Fossils | Shale is hardened mud, a sedimentary rock. Basalt and andesite come from lava, and gneiss was strongly heated and squeezed. |
 
-## 524. What counts as a mineral
+## 525. What counts as a mineral
 
 - **Focus:** A mineral is a natural, inorganic solid with a definite chemical makeup and an orderly crystal structure. A rock is usually a mix of one or more minerals.
 - **Lesson:** [4.1 Minerals](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/04%3A_Earth's_Minerals_and_Rocks/4.01%3A_Minerals), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -7908,7 +7918,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R05-B02 | Bonus | Identify all of the following three substances that are minerals: 1) Copper metal; 2) Coal; 3) Synthetic diamond. | 1 | Geology and Solid Earth › Minerals and Rocks | Natural copper is a mineral. Coal comes from plants, and a synthetic diamond is made by people, so neither one counts. |
 | S13-R06-B11 | Bonus | Identify all of the following three statements that are true of minerals: 1) Native elements like gold and silver are considered minerals; 2) Organic sedimentary rocks like coal are considered minerals; 3) Silicates are the most abundant mineral class in Earth’s crust. | 1, 3 | Geology and Solid Earth › Minerals and Rocks | Gold and silver are minerals, and silicates make up most of the crust. Coal is made from plants, so it is not a mineral. |
 
-## 525. The Mohs hardness scale
+## 526. The Mohs hardness scale
 
 - **Focus:** The Mohs scale ranks minerals from 1, the softest, to 10, the hardest, and a harder mineral scratches a softer one. The steps are only an order, so they are not equal in size.
 
@@ -7938,9 +7948,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R03-B05 | Bonus | Place the following three minerals in order of decreasing hardness: 1) Quartz; 2) Corundum [core-UN-dum]; 3) Apatite. | 2, 1, 3 | Geology and Solid Earth › Minerals and Rocks | Corundum is 9, quartz is 7 and apatite is 5. |
 | S14-R03-B13 | Bonus | Which of the following statements is TRUE regarding Moh's scale of mineral hardness? W) Absolute hardness increases linearly with increasing Moh's hardness X) Fluorite has a higher Moh's hardness number than calcite Y) Topaz is harder than corundum Z) Gypsum is the softest known mineral | X) Fluorite has a higher Mohs hardness number than calcite | Geology and Solid Earth › Minerals and Rocks | Fluorite is 4 and calcite is 3. Talc is the softest, corundum is harder than topaz, and the steps are not equal. |
 
-## 526. How minerals break and shine
+## 527. How minerals break and shine
 
-- **Focus:** Cleavage means breaking along flat, weak planes, while fracture means breaking unevenly. Luster is how a mineral reflects light, and streak is the color of its powder.
+- **Focus:** Cleavage means breaking along flat, weak planes, while fracture means breaking in any other way, uneven or curved. Luster is how a mineral reflects light, and streak is the color of its powder.
 
 | Mineral | How it breaks |
 |---|---|
@@ -7963,7 +7973,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R04-B14 | Bonus | Which of the following minerals, when examined at a molecular level, would appear to be a stack of loosely interacting sheets? W) Muscovite [MUSK-ah-vite] X) Augite [AW-jite] Y) Olivine [AW-liv-een] Z) Quartz | W) Muscovite | Geology and Solid Earth › Minerals and Rocks | Muscovite is a mica. Its atoms form strong sheets with weak bonds between them, so it peels into thin layers. |
 | S14-R01-B15 | Bonus | Which of the following minerals commonly has either a metallic or dull luster and produces a red streak? W) Plagioclase [PLAY-jee-oh-klaze] X) Pyroxene [pie-ROX-een] Y) Hematite Z) Gold | Y) Hematite | Geology and Solid Earth › Minerals and Rocks | Hematite may look silvery or dull, but its powder is always red. It contains iron, like rust. |
 
-## 527. Silicate minerals
+## 528. Silicate minerals
 
 - **Focus:** Silicates are built from silicon and oxygen, with one silicon in the middle of four oxygens. They are the most common minerals in the crust, and feldspars are the largest group.
 - **Lesson:** [3 Minerals](https://slcc.pressbooks.pub/introgeology/chapter/3-minerals/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -7973,13 +7983,13 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R14-TU01 | Toss-up | Olivine [AW-liv-een] belongs to what major mineral class? W) Silicates [SILL-ih-kates] X) Carbonates Y) Oxides Z) Sulfates | W) Silicates | Geology and Solid Earth › Minerals and Rocks | Olivine contains iron or magnesium with silicon and oxygen, so it is a silicate. |
 | S11-R03-B22 | Bonus | Identify all of the following three minerals that are silicates: 1) Calcite; 2) Halite; 3) Muscovite. | 3 (accept: muscovite) | Geology and Solid Earth › Minerals and Rocks | Muscovite is a mica, which is a silicate. Calcite is a carbonate and halite is a halide. |
-| S14-R13-B19 | Bonus | What is the oxidation state of silicon in olivine [AW-liv-een]? | Four (accept: +4, 4+) | Geology and Solid Earth › Minerals and Rocks | In silicates, silicon has given up a share of its 4 outer electrons, so its oxidation state is positive 4. |
+| S14-R13-B19 | Bonus | What is the oxidation state of silicon in olivine [AW-liv-een]? | Four (accept: +4, 4+) | Geology and Solid Earth › Minerals and Rocks | In silicates, oxygen pulls silicon's 4 outer electrons closer to itself, so the oxidation state is positive 4. |
 | S14-R07-B07 | Bonus | The fundamental building block of all silicate [SILL-ih-kate] minerals is silicon and oxygen arranged in a shape similar to what platonic solid? | Tetrahedron | Geology and Solid Earth › Minerals and Rocks | Four oxygens around one silicon make a shape with 4 triangular faces. This is a tetrahedron. |
 | S11-R09-B03 | Bonus | What group of silicates is the most abundant group of minerals in Earth's crust? W) Feldspars X) Quartzes Y) Zeolites Z) Micas | W) Feldspars | Geology and Solid Earth › Minerals and Rocks | Feldspars make up about half of the crust. Quartz comes second. |
 
-## 528. Mineral formulas and groups
+## 529. Mineral formulas and groups
 
-- **Focus:** Minerals are grouped by the negative part of their formula. Carbonates have CO₃, sulfates have SO₄, oxides have a metal joined to oxygen alone, sulfides have sulfur, and halides have a halogen such as chlorine.
+- **Focus:** Minerals are grouped by the negative part of their formula. Carbonates have CO₃, sulfates have SO₄, oxides have a metal joined to oxygen alone, sulfides have sulfur but no oxygen, and halides have a halogen such as chlorine.
 
 | Mineral | Formula | Group |
 |---|---|---|
@@ -8005,7 +8015,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R12-B02 | Bonus | What is the ratio of iron to oxygen in the mineral hematite? W) 1 to 2 X) 1 to 3 Y) 2 to 3 Z) 3 to 2 | Y) 2 to 3 | Geology and Solid Earth › Minerals and Rocks | Hematite is Fe₂O₃, so the ratio is 2 iron to 3 oxygen. |
 | S11-R03-B20 | Bonus | Which of the following minerals has the same chemical composition as glass? W) Halite X) Fluorite Y) Pyrite Z) Quartz | Z) Quartz | Geology and Solid Earth › Minerals and Rocks | Ordinary glass is made mostly from melted sand, and that sand is quartz, SiO₂. |
 
-## 529. Phosphate in rocks
+## 530. Phosphate in rocks
 
 - **Focus:** Apatite is the main mineral that contains phosphate. When it weathers, it gives plants phosphorus, and rock rich in it is mined to make fertilizer.
 - **Lesson:** [16 Energy and Mineral Resources](https://slcc.pressbooks.pub/introgeology/chapter/16-energy-and-mineral-resources/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8014,9 +8024,9 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S14-R11-TU12 | Toss-up | Phosphorite is an ore rock of phosphate, a common component of fertilizer. Phosphorite typically contains phosphate in what mineral phase? W) Apatite X) Fluorite Y) Muscovite [MUS-cah-vite] Z) Talc | W) Apatite | Geology and Solid Earth › Minerals and Rocks | Apatite is the phosphate mineral. Fluorite is a fluoride, and muscovite and talc are silicates. |
-| S15-R01-TU02 | Toss-up | Which of the following minerals will be a source of phosphate to the environment when it is weathered? W) Quartz X) Apatite Y) Gypsum Z) Pyrite | X) Apatite | Geology and Solid Earth › Minerals and Rocks | Only apatite contains phosphate. Quartz is silica, gypsum is a sulfate and pyrite is a sulfide. |
+| S15-R01-TU02 | Toss-up | Which of the following minerals will be a source of phosphate to the environment when it is weathered? W) Quartz X) Apatite Y) Gypsum Z) Pyrite | X) Apatite | Geology and Solid Earth › Minerals and Rocks | Of these four, only apatite contains phosphate. Quartz is silica, gypsum is a sulfate and pyrite is a sulfide. |
 
-## 530. Rocks that fizz in acid
+## 531. Rocks that fizz in acid
 
 - **Focus:** Carbonate minerals, such as calcite, fizz in acid because they give off carbon dioxide gas. Limestone and marble are made mostly of calcite.
 - **Lesson:** [3 Minerals](https://slcc.pressbooks.pub/introgeology/chapter/3-minerals/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8027,7 +8037,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R10-B11 | Bonus | A geologist has a metamorphic rock sample that she observes to be nonfoliated and appears to react with dilute acid. Which of the following rocks could she have? W) Marble X) Quartzite Y) Slate Z) Schist | W) Marble | Geology and Solid Earth › Minerals and Rocks | Marble is calcite, so it reacts with acid, and it has no layers. Quartzite has no layers either, but it does not react. |
 | S12-R16-B11 | Bonus | Which of the following minerals will NEVER fizz and release CO₂ as a result of applying hydrochloric acid? W) Calcite X) Aragonite Y) Dolomite Z) Anhydrite | Z) Anhydrite | Geology and Solid Earth › Minerals and Rocks | Anhydrite is a sulfate with no carbonate, so it cannot make CO₂. The other three are carbonates. |
 
-## 531. Igneous rocks and their crystals
+## 532. Igneous rocks and their crystals
 
 - **Focus:** Igneous rock forms when melted rock cools. Slow cooling underground gives large crystals, while fast cooling at the surface gives tiny crystals or none.
 - **Lesson:** [4.9 Intrusive and Extrusive Igneous Rocks](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/04%3A_Earth's_Minerals_and_Rocks/4.09%3A_Intrusive_and_Extrusive_Igneous_Rocks), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -8041,7 +8051,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R01-TU05 | Toss-up | What volcanic rock is characterized by abundant vesicles, a low density, and a light color? W) Pumice [PUH-miss] X) Granite Y) Scoria [SKOR-ee-ah] Z) Obsidian | W) Pumice | Geology and Solid Earth › Minerals and Rocks | Pumice is light in color and full of gas holes, so some of it even floats. Scoria has holes too, but it is dark and heavier. |
 | S11-R04-B23 | Bonus | Identify all of the following three rocks that are likely generated by rapid cooling of lava: 1) Obsidian; 2) Pumice; 3) Rhyolite. | All of them (accept: 1, 2, and 3) | Geology and Solid Earth › Minerals and Rocks | Obsidian and pumice cool so fast that they are glass. Rhyolite has tiny crystals, so it also cooled quickly. |
 
-## 532. Matching igneous rocks
+## 533. Matching igneous rocks
 
 - **Focus:** Igneous rocks come in pairs with the same chemistry. Phaneritic means crystals large enough to see, in rock that cooled underground, and aphanitic means crystals too small to see, in rock that cooled at the surface.
 
@@ -8066,7 +8076,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R02-B01 | Bonus | You find a coarse-grained igneous rock that contains a mixture of feldspar, pyroxene [pie-ROX-een], and hornblende. Which of the following best describes this rock? W) Mafic [MAF-ik] and extrusive X) Mafic and intrusive Y) Felsic and extrusive Z) Felsic and intrusive | X) Mafic and intrusive | Geology and Solid Earth › Minerals and Rocks | Coarse grains mean slow cooling underground, which is intrusive. Pyroxene and hornblende are dark minerals with iron and magnesium, so it is mafic. |
 | S13-R15-B15 | Bonus | What is the dominant mineral in the rock anorthosite [an-OR-tho-site]? W) Amphibole [AM-fih-bowl] X) Mica [MY-kah] Y) Potassium feldspar Z) Plagioclase [PLAY-jee-oh-klaze] feldspar | Z) Plagioclase feldspar | Geology and Solid Earth › Minerals and Rocks | Anorthosite is an igneous rock that is almost all plagioclase feldspar. It makes up the bright highlands of the Moon. |
 
-## 533. Which minerals crystallize first
+## 534. Which minerals crystallize first
 
 - **Focus:** As magma cools, minerals form in order. Olivine comes first at the highest temperatures and quartz comes last, while plagioclase feldspar slowly changes from calcium-rich to sodium-rich.
 - **Lesson:** [4 Igneous Processes and Volcanoes](https://slcc.pressbooks.pub/introgeology/chapter/4-igneous-processes-and-volcanoes/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8077,7 +8087,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R14-B19 | Bonus | In Bowen’s reaction series, the continuous series of crystallization is used to describe the composition of plagioclase [PLAY-jee-oh-klaze] feldspar. The first plagioclase minerals to precipitate from a cooling magma chamber will be calcium-rich plagioclase. As cooling continues, what metal will substitute for calcium in the plagioclase structure? | Sodium (accept: Na) | Geology and Solid Earth › Minerals and Rocks | Plagioclase begins rich in calcium and ends rich in sodium. |
 | S13-R11-B18 | Bonus | What silicate group is first to crystallize from a cooling magma? W) Inosilicates [INN-oh-sillih-kets] X) Cyclosilicates Y) Phyllosilicates [FILL-oh-sill-ih-ket] Z) Nesosilicates | Z) Nesosilicates | Geology and Solid Earth › Minerals and Rocks | Olivine crystallizes first. It is a nesosilicate, which means that its silica tetrahedra stand alone. |
 
-## 534. Magma that cools underground
+## 535. Magma that cools underground
 
 - **Focus:** Magma can push into cracks and harden there. A sill lies along the rock layers, a dike cuts across them, a laccolith bulges upward, and a batholith is a huge mass.
 - **Lesson:** [4 Igneous Processes and Volcanoes](https://slcc.pressbooks.pub/introgeology/chapter/4-igneous-processes-and-volcanoes/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8087,13 +8097,13 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S15-R02-B01 | Bonus | What is the name of the type of concordant [kon-KOR-dent] igneous intrusion that splits apart two strata, pushing the overlying strata upwards in a dome-like structure, but has a generally horizontal base? W) Dike X) Sill Y) Laccolith [LACK-ah-lith] Z) Batholith [BATH-eh-lith] | Y) Laccolith | Geology and Solid Earth › Minerals and Rocks | Concordant means along the layers. A sill is flat, but a laccolith pushes the upper layers into a dome over a flat floor. |
 
-## 535. Sedimentary rocks made of pieces
+## 536. Sedimentary rocks made of pieces
 
 - **Focus:** Detrital, or clastic, rocks are made of broken pieces of older rock and are named by the size of the pieces. A piece is called a clast.
 
 | Rock | Size of the pieces |
 |---|---|
-| Shale | Clay, the finest |
+| Shale | Clay and fine silt |
 | Siltstone | Silt |
 | Sandstone | Sand |
 | Conglomerate | Rounded gravel |
@@ -8105,14 +8115,14 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S14-R08-TU10 | Toss-up | What detrital [deh-TRY-tul] sedimentary rock contains a significant proportion of rounded granules, pebbles, cobbles, or boulders cemented by a fine-grained matrix? | Conglomerate | Geology and Solid Earth › Minerals and Rocks | Rounded pebbles are the clue for conglomerate. If the pieces were sharp, it would be breccia. |
-| S11-R06-TU19 | Toss-up | Which of the following rocks is composed of the smallest particles? W) Breccia X) Shale Y) Sandstone Z) Conglomerate | X) Shale | Geology and Solid Earth › Minerals and Rocks | Shale is made of clay, the smallest particles. |
+| S11-R06-TU19 | Toss-up | Which of the following rocks is composed of the smallest particles? W) Breccia X) Shale Y) Sandstone Z) Conglomerate | X) Shale | Geology and Solid Earth › Minerals and Rocks | Shale is made mostly of clay, the smallest particles. |
 | S12-R14-TU01 | Toss-up | What is the term for sediment with a particle size less than 2 microns? | Clay | Geology and Solid Earth › Weathering, Erosion and Landforms | Clay is the smallest size, below about 2 microns by this definition. Silt and then sand are larger. |
-| S13-R14-B19 | Bonus | Rank the following three detrital rocks in terms of increasing particle size: 1) Sandstone; 2) Shale; 3) Conglomerate. | 2, 1, 3 | Geology and Solid Earth › Minerals and Rocks | Shale is made of clay, sandstone of sand, and conglomerate of gravel. |
+| S13-R14-B19 | Bonus | Rank the following three detrital rocks in terms of increasing particle size: 1) Sandstone; 2) Shale; 3) Conglomerate. | 2, 1, 3 | Geology and Solid Earth › Minerals and Rocks | Shale is made mostly of clay, sandstone of sand, and conglomerate of gravel. |
 | S14-R13-B01 | Bonus | Rank the following three types of detrital sedimentary rock in terms of increasing grain size: 1) Sandstone; 2) Siltstone; 3) Breccia [BREH-chah]. | 2, 1, 3 | Geology and Solid Earth › Minerals and Rocks | Silt is finer than sand, and breccia is made of gravel-sized pieces. |
 | S11-R16-B12 | Bonus | Geologically, detritus [de-TRY-tus] consists of chunks and smaller grains of rock broken off other rocks by physical weathering and erosion. What is the term for a fragment of detritus? W) Sediment X) Clast Y) Particle Z) Breccia [BRETCH-ee-ah] | X) Clast | Geology and Solid Earth › Minerals and Rocks | A clast is one broken piece, and clastic rocks take their name from it. |
 | S13-R04-B06 | Bonus | Identify all of the following three rock types that typically contain clay minerals: 1) Igneous; 2) Metamorphic; 3) Sedimentary. | 3 | Geology and Solid Earth › Minerals and Rocks | Clay minerals form when rocks weather, so they collect in sedimentary rocks such as shale. Strong heat changes them into other minerals. |
 
-## 536. Sedimentary rocks from shells, water and plants
+## 537. Sedimentary rocks from shells, water and plants
 
 - **Focus:** Some sedimentary rocks form from minerals that come out of water or from the remains of living things. Limestone is the most common, and it is made of calcium carbonate, often from shells.
 - **Lesson:** [5 Weathering, Erosion, and Sedimentary Rocks](https://slcc.pressbooks.pub/introgeology/chapter/5-weathering-erosion-and-sedimentary-rocks/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8124,9 +8134,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R05-TU10 | Toss-up | What is the sedimentary rock that is composed largly of calcium carbonate from the skeletal fragments of marine organisms? W) Limestone X) Marble Y) Sandstone Z) Coal | W) Limestone | Geology and Solid Earth › Minerals and Rocks | Shells and coral are calcium carbonate. Pressed together they make limestone, and marble is limestone after heat and pressure. |
 | S12-R09-B23 | Bonus | Identify all of the following three rocks that are sedimentary: 1) Coquina [koh-KEE-nah]; 2) Dolostone [DOH-low-stone], 3) Breccia [BREH-chee-ah]. | All | Geology and Solid Earth › Minerals and Rocks | Coquina is made of shell pieces, dolostone is a chemical rock like limestone, and breccia is made of sharp rock pieces. |
 | S14-R10-B11 | Bonus | Identify all of the following three rock types that contain a significant proportion of calcium carbonate: 1) Limestone; 2) Travertine [TRAV-ur-teen]; 3) Coquina [koh-KEE-nah]. | All | Geology and Solid Earth › Minerals and Rocks | All three are calcium carbonate. Travertine comes from springs and caves, and coquina is cemented shells. |
-| S11-R05-B22 | Bonus | What is the most abundant chemical sedimentary rock? | Limestone | Geology and Solid Earth › Minerals and Rocks | Limestone is by far the most common of the rocks that form from water chemistry. |
+| S11-R05-B22 | Bonus | What is the most abundant chemical sedimentary rock? | Limestone | Geology and Solid Earth › Minerals and Rocks | Limestone forms from calcium carbonate that was dissolved in water, often by way of shells. It is by far the most common rock of this kind. |
 
-## 537. Layers and marks in sedimentary rock
+## 538. Layers and marks in sedimentary rock
 
 - **Focus:** Sediment settles in layers, so sedimentary rock shows bands called strata. Marks in the layers, such as ripples and mudcracks, tell how the sediment was laid down.
 - **Lesson:** [5 Weathering, Erosion, and Sedimentary Rocks](https://slcc.pressbooks.pub/introgeology/chapter/5-weathering-erosion-and-sedimentary-rocks/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8140,7 +8150,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R02-TU01 | Toss-up | The sedimentary layers of sandstones, shales, and limestones that make up the Grand Canyon and vast regions of the southwest United States were primarily deposited by which of the following? W) A shallow ocean X) Wind Y) Receding glaciers Z) Freshwater streams | W) A shallow ocean | Geology and Solid Earth › Minerals and Rocks | Limestone and much shale form under the sea. A shallow ocean covered the region many times. |
 | S13-R14-B10 | Bonus | Identify all of the following three characteristics of a flowing river that can be inferred from the shape of sedimentary layers it deposits: 1) Flow direction; 2) Relative flow speed; 3) Water depth. | 1, 2 | Geology and Solid Earth › Minerals and Rocks | The slant of the layers shows which way the water flowed, and their shape shows if it was fast or slow. They do not directly give the depth. |
 
-## 538. Turning sediment into rock
+## 539. Turning sediment into rock
 
 - **Focus:** Buried sediment becomes rock when it is pressed together and cemented by minerals. Diagenesis means all the changes at fairly low heat after sediment settles and before it would become metamorphic.
 - **Lesson:** [5 Weathering, Erosion, and Sedimentary Rocks](https://slcc.pressbooks.pub/introgeology/chapter/5-weathering-erosion-and-sedimentary-rocks/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8150,7 +8160,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R08-TU09 | Toss-up | Which of the following is an example of diagenesis [dye-ah-JEN- eh-sis]? W) Heating and compaction of sediment X) Chemical conversion of dinitrogen gas to fixed nitrogen Y) Reawakening of a dormant volcano Z) Formation of an new iceberg | W) Heating and compaction of sediment | Geology and Solid Earth › Minerals and Rocks | Diagenesis is the gentle heating, squeezing and cementing of buried sediment. |
 
-## 539. Metamorphic rocks
+## 540. Metamorphic rocks
 
 - **Focus:** Metamorphic rock forms when heat, pressure or hot fluids change a rock without melting it. Shale becomes slate, limestone becomes marble, and sandstone becomes quartzite.
 
@@ -8172,7 +8182,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R11-B18 | Bonus | Identify all of the following three rock types that are metamorphic: 1) Slate; 2) Quartzite; 3) Monzonite. | 1 and 2 | Geology and Solid Earth › Minerals and Rocks | Slate comes from shale and quartzite from sandstone. Monzonite is an igneous rock. |
 | S14-R11-B20 | Bonus | Low-grade metamorphism of shale will transform it into what rock? | Slate | Geology and Solid Earth › Minerals and Rocks | Slate is the first, low-grade step from shale. More heat and pressure would make schist and then gneiss. |
 
-## 540. Foliated and nonfoliated rocks
+## 541. Foliated and nonfoliated rocks
 
 - **Focus:** Foliation means that pressure has lined up the flat minerals, so the rock has thin layers or bands. Slate, schist and gneiss are foliated, while marble and quartzite are not.
 - **Lesson:** [6 Metamorphic Rocks](https://slcc.pressbooks.pub/introgeology/chapter/6-metamorphic-rocks/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8184,7 +8194,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R17-B10 | Bonus | Identify all of the following three rocks that might exhibit foliation: 1) Schist, 2) Gabbro, 3) Gneiss [nice]. | 1 and 3 | Geology and Solid Earth › Minerals and Rocks | Schist and gneiss are foliated metamorphic rocks. Gabbro is igneous, so it did not get lined up by pressure. |
 | S15-R08-B13 | Bonus | Identify all of the following three rock types that are foliated: 1) Marble; 2) Quartzite; 3) Anthracite. | None | Geology and Solid Earth › Minerals and Rocks | Marble, quartzite and anthracite have no flat minerals to line up, so none is foliated. |
 
-## 541. Minerals made by meteorite impacts
+## 542. Minerals made by meteorite impacts
 
 - **Focus:** A meteorite impact presses rock so hard and so suddenly that ordinary quartz can change into rare, denser minerals. Stishovite and coesite have the same formula as quartz, SiO₂, but their atoms are packed more tightly.
 - **Lesson:** [6 Metamorphic Rocks](https://slcc.pressbooks.pub/introgeology/chapter/6-metamorphic-rocks/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8194,7 +8204,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S15-R08-B14 | Bonus | Scientists at SLAC National Accelerator Lab are studying stishovite [STISH-oh-vyte]. What process is thought to produce stishovite on the surface of Earth? W) Meteorite impact X) Lightning strike Y) Low-grade metamorphism Z) High-grade metamorphism | W) Meteorite impact | Geology and Solid Earth › Minerals and Rocks | Stishovite needs enormous pressure. On the surface, only a meteorite impact squeezes rock that hard. |
 
-## 542. From peat to anthracite
+## 543. From peat to anthracite
 
 - **Focus:** Dead plants in swamps become peat, and burial slowly turns the peat into coal. More heat and pressure drive out water and gases, so the share of carbon rises.
 
@@ -8215,7 +8225,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R09-B19 | Bonus | Kate is performing field work in an area that is suspected to have coal deposits. She finds that the coal has a particularly high carbon content of about 92%, and the layered deposits are highly deformed and folded. What type of coal did Kate most likely find? | Anthracite | Geology and Solid Earth › Minerals and Rocks | Carbon of 92 percent is the highest grade, and folded layers show strong pressure. Both point to anthracite. |
 | S12-R14-B01 | Bonus | Which of the following correctly describes the typical progression from dead organic matter to coal? W) Peat, lignite, bituminous [bih-TOOM-in-us], anthracite [AN-thrah-site] X) Lignite, peat, bituminous, anthracite Y) Lignite, bituminous, peat, anthracite Z) Peat, bituminous, anthracite, lignite | W) Peat, lignite, bituminous, anthracite | Earth Resources and Environment › Natural Resources and Hazards | The order goes from least to most changed, with peat first and anthracite last. |
 
-## 543. Ores and their metals
+## 544. Ores and their metals
 
 - **Focus:** An ore is rock that holds enough of a useful material to be worth mining. Each ore below is known for the metal it gives.
 
@@ -8240,7 +8250,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R15-TU03 | Toss-up | Pitchblende is an important ore for what actinide? | Uranium | Earth Resources and Environment › Natural Resources and Hazards | Pitchblende is the old name for uraninite, a uranium ore. Marie and Pierre Curie found radium in it. |
 | S12-R10-B02 | Bonus | Cinnabar is an ore of what element? | Mercury | Earth Resources and Environment › Natural Resources and Hazards | Cinnabar is bright red mercury sulfide. |
 
-## 544. Where oil and gas collect
+## 545. Where oil and gas collect
 
 - **Focus:** Oil and gas form from tiny sea life buried in thick mud, then collect in rock with tiny holes. Continental shelves have thick piles of such sediment.
 - **Lesson:** [16 Energy and Mineral Resources](https://slcc.pressbooks.pub/introgeology/chapter/16-energy-and-mineral-resources/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8250,7 +8260,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R02-TU09 | Toss-up | Important mineral deposits and large reservoirs of petroleum and natural gas are associated with which of the following? W) Ocean trenches X) Guyots Y) Rift zones Z) Continental shelves | Z) Continental shelves | Earth Resources and Environment › Natural Resources and Hazards | Shelves are shallow sea floor beside the land. Thick sediment builds up there, buries tiny sea life and traps the oil and gas that form. |
 
-## 545. The age of the ocean floor
+## 546. The age of the ocean floor
 
 - **Focus:** New ocean floor forms at mid-ocean ridges and moves away on both sides. The floor is youngest at the ridge and oldest far from it, but almost none is older than about 200 million years.
 - **Lesson:** [5.6 Seafloor Spreading Hypothesis](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/05%3A_Plate_Tectonics/5.06%3A_Seafloor_Spreading_Hypothesis), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -8263,7 +8273,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R15-B10 | Bonus | Which of the following ages, in millions of years old, is closest to the age of the oldest oceanic crust? W) 18 X) 180 Y) 1,800 Z) 18,000 | X) 180 | Geology and Solid Earth › Plate Tectonics and Earth's Interior | Old ocean crust sinks back into the mantle, so little is older than about 180 to 200 million years. |
 | S11-R17-B23 | Bonus | Name all of the following four tectonic features that result from seafloor spreading; 1) Left lateral fault; 2) Right lateral fault; 3) Divergent plate boundary; 4) Normal fault. | All (accept: 1, 2, 3 and 4) | Geology and Solid Earth › Plate Tectonics and Earth's Interior | The ridge is a divergent boundary where the crust stretches, which makes normal faults. Pieces also slide past each other sideways, both left and right. |
 
-## 546. The three kinds of plate boundary
+## 547. The three kinds of plate boundary
 
 - **Focus:** Plates move together at convergent boundaries, apart at divergent boundaries, and sideways past each other at transform boundaries. Each kind makes its own landforms and earthquakes.
 
@@ -8287,7 +8297,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R03-B12 | Bonus | Which of the following lists of features is associated with a convergent plate boundary? W) Primarily shallow earthquakes, rifting, volcanic activity X) Trench, primarily shallow earthquakes, volcanoes Y) Hot spots, few earthquakes, trench Z) Subduction, trench, volcanic activity, shallow to deep earthquakes | Z) Subduction, trench, volcanic activity, shallow to deep earthquakes | Geology and Solid Earth › Plate Tectonics and Earth's Interior | As a plate sinks, earthquakes happen along it from shallow to deep, and the melting above it feeds volcanoes. |
 | S15-R05-B06 | Bonus | Which of the following best describes the epicenters of earthquakes associated with mid-ocean ridge spreading centers? W) Ultra deep focus X) Deep focus Y) Intermediate focus Z) Shallow focus | Z) Shallow focus | Geology and Solid Earth › Plate Tectonics and Earth's Interior | At a ridge the plates are thin and hot, so rock breaks only near the surface. Deep earthquakes need a sinking plate. |
 
-## 547. When two continents collide
+## 548. When two continents collide
 
 - **Focus:** When two continents meet, neither one sinks easily because both are light. The crust folds and piles up into high mountains, such as the Himalayas, where India pushes into Asia.
 - **Lesson:** [5.17 Continent-Continent Convergent Plate Boundaries](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/05%3A_Plate_Tectonics/5.17%3A_Continent-Continent_Convergent_Plate_Boundaries), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -8299,7 +8309,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R04-TU15 | Toss-up | The Himalayan Mountains are the result of ongoing uplift brought about by which of the following plate boundaries? W) Ocean-continent convergent X) Continent-continent convergent Y) Continent-continent divergent Z) Continent-continent transform | X) Continent-continent convergent | Geology and Solid Earth › Plate Tectonics and Earth's Interior | The Himalayas rise because the continents of India and Asia are still colliding. |
 | S13-R15-TU05 | Toss-up | The Himalayas are an example of which of the following kinds of mountain systems? W) Fault-block X) Folded Y) Upwarped Z) Volcanic | X) Folded | Geology and Solid Earth › Plate Tectonics and Earth's Interior | The crust was squeezed and folded like a pushed rug, so these are folded mountains. |
 
-## 548. Pangaea and the Wilson cycle
+## 549. Pangaea and the Wilson cycle
 
 - **Focus:** Alfred Wegener proposed that the continents were once joined as Pangaea and then drifted apart. Ocean basins open and close again and again, which is called the Wilson cycle.
 - **Lesson:** [2 Plate Tectonics](https://slcc.pressbooks.pub/introgeology/chapter/2-plate-tectonics/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8314,7 +8324,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R13-TU07 | Toss-up | What is the name for the model that describes the opening and closing of ocean basins? W) Wegener cycle X) Lyell cycle Y) Wilson cycle Z) Heezen cycle | Y) Wilson cycle | Geology and Solid Earth › Plate Tectonics and Earth's Interior | The cycle is named for the geologist Tuzo Wilson, who described how oceans open and close. |
 | S15-R10-B01 | Bonus | Identify all of the following three statements that are true of the supercontinent Pangaea [pan-JEE-ah]: 1) What is now North America was adjacent to what is now Africa; 2) What is now India was adjacent to what is now Asia; 3) What is now Australia was adjacent to what is now Antarctica. | 1, 3 | Geology and Solid Earth › Plate Tectonics and Earth's Interior | India was joined to Africa and Antarctica then, and it hit Asia much later. The other two statements are true. |
 
-## 549. The main plates
+## 550. The main plates
 
 - **Focus:** Earth's surface is broken into about seven large plates and many small ones. Most plates carry both continent and ocean floor, so a plate edge is often not at the coast.
 - **Lesson:** [5.8 Earth's Tectonic Plates](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/05%3A_Plate_Tectonics/5.08%3A_Earth's_Tectonic_Plates), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -8325,7 +8335,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R17-TU17 | Toss-up | Which of the following tectonic plates does not share a plate boundary with the North American Plate? W) African Plate X) Cocos Plate Y) Nazca Plate Z) Juan de Fuca [WAHN-de-FOO-ka] Plate | Y) Nazca Plate | Geology and Solid Earth › Plate Tectonics and Earth's Interior | The Nazca Plate lies off South America and does not reach the North American Plate. The other three touch it. |
 | S14-R06-B18 | Bonus | In which of the following locations would one most likely find a passive continental margin? W) Off the eastern coast of Japan X) Off the eastern coast of the US Y) Off the southern coast of Alaska Z) Off the western coast of Chile | X) Off the eastern coast of the US | Geology and Solid Earth › Plate Tectonics and Earth's Interior | A passive margin is a coast that is not at a plate edge. The eastern United States is in the middle of its plate, and the other three are at plate boundaries. |
 
-## 550. Floating crust
+## 551. Floating crust
 
 - **Focus:** The crust floats on the mantle a little like wood on water, and this balance is called isostasy. In the Pratt model, columns of rock reach the same depth and have the same mass, so lighter rock stands higher.
 - **Lesson:** [14 Glaciers](https://slcc.pressbooks.pub/introgeology/chapter/14-glaciers/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8335,7 +8345,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R13-B06 | Bonus | Assuming Pratt isostasy [eye-SAW-stah-see] and giving your answer in kilometers, calculate the height of a mountain range with a mean crustal density of 2500 kilograms per cubic meter if it is in isostatic equilibrium with an adjacent, sea-level plain that is 20 kilometers thick and has a density of 2700 kilograms per cubic meter? | 1.6 | Geology and Solid Earth › Plate Tectonics and Earth's Interior | Both columns must have the same thickness times density. 20 times 2700 divided by 2500 is 21.6, so the mountain stands 1.6 kilometers higher. |
 
-## 551. What moves the plates
+## 552. What moves the plates
 
 - **Focus:** Hot rock in the mantle slowly rises and cool rock sinks, which is convection. This movement, with the pull of sinking plates, drives plate tectonics.
 - **Lesson:** [5.9 Tectonic Plate Motions](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/05%3A_Plate_Tectonics/5.09%3A_Tectonic_Plate_Motions), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -8348,7 +8358,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R07-TU21 | Toss-up | What is thought to drive plate tectonics? W) Earth's magnetic field X) Mantle convection Y) Gravitational influence of the Sun Z) Tides | X) Mantle convection | Geology and Solid Earth › Plate Tectonics and Earth's Interior | Heat inside Earth stirs the mantle, and the plates move with it. |
 | S12-R13-B11 | Bonus | Identify all of the following four planets that currently have active plate tectonics [tek-TAWN-iks]: 1) Mercury; 2) Venus; 3) Earth; 4) Mars. | 3 | Geology and Solid Earth › Plate Tectonics and Earth's Interior | Earth is the only planet known to have moving plates today. The other three have one solid shell. |
 
-## 552. Heat inside Earth
+## 553. Heat inside Earth
 
 - **Focus:** Earth is hot inside because of heat left from its formation and because radioactive atoms keep decaying. Uranium, thorium and potassium make most of the new heat.
 - **Lesson:** [4 Igneous Processes and Volcanoes](https://slcc.pressbooks.pub/introgeology/chapter/4-igneous-processes-and-volcanoes/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8358,7 +8368,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S14-R14-B11 | Bonus | Identify all of the following three heat sources that contribute significantly to the heat budget of Earth’s interior: 1) Tidal friction from the Sun; 2) Radioactive decay; 3) Tidal friction from the Moon. | 2 | Geology and Solid Earth › Plate Tectonics and Earth's Interior | Decay of radioactive atoms heats the inside. The tides raised by the Moon and Sun add only a tiny amount. |
 
-## 553. Earth's magnetic field
+## 554. Earth's magnetic field
 
 - **Focus:** Moving liquid iron and nickel in the outer core makes Earth's magnetic field. The field has two poles that slowly wander, and it turns aside many charged particles from the Sun.
 - **Lesson:** [8.1 The Global Perspective](https://openstax.org/books/astronomy-2e/pages/8-1-the-global-perspective), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -8374,7 +8384,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R08-B10 | Bonus | Identify all of the following three characteristic that are true about Earth's magnetic field: 1) It is uniform across Earth's surface; 2) It originates in the inner core; 3) The magnetic poles are stationary. | None | Geology and Solid Earth › Plate Tectonics and Earth's Interior | The field is stronger near the poles, comes from the outer core, and has poles that move. All three statements are wrong. |
 | S11-R02-B21 | Bonus | Which of the following is the most significant benefit of the Earth’s magnetic field to life on Earth? W) It deflects dangerous particles emitted by the sun X) It is used by migrating birds to find their way Y) It is the source of our electric power Z) It helps us find mineral deposits | W) It deflects dangerous particles emitted by the sun | Astronomy and Space Science › The Solar System | The field turns aside many of the harmful charged particles that stream from the Sun. |
 
-## 554. How rock bends and breaks
+## 555. How rock bends and breaks
 
 - **Focus:** Rock that is hot and deep bends into folds, while cold rock near the surface breaks along faults. The kind of force decides the kind of fault.
 
@@ -8396,7 +8406,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R11-B12 | Bonus | What type of fold occurs when a sequence of sedimentary layers is upfolded? | Anticline | Geology and Solid Earth › Plate Tectonics and Earth's Interior | An anticline arches up like the letter A. A syncline sags down. |
 | S12-R05-B02 | Bonus | Extensional boundaries are typically associated with what type of faulting? W) Reverse X) Thrust Y) Normal Z) Recumbent | Y) Normal | Geology and Solid Earth › Plate Tectonics and Earth's Interior | Extension means pulling apart, and pulling apart makes normal faults. |
 
-## 555. How mountains form
+## 556. How mountains form
 
 - **Focus:** Orogeny is the building of mountains, mostly where plates push together. Mountains may be folded, volcanic, broken into blocks, or pushed up from below into a dome.
 - **Lesson:** [6.5 Mountain Building](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/06%3A_Geological_Activity_and_Earthquakes/6.05%3A_Mountain_Building), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -8405,10 +8415,10 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S13-R08-TU02 | Toss-up | An orogeny [or-AW-jeh-nee] results in what type of geologic structure? | Mountains | Geology and Solid Earth › Plate Tectonics and Earth's Interior | Oro comes from the Greek word for mountain, and genesis means beginning. |
-| S14-R16-TU18 | Toss-up | Identify all of the following three pieces of evidence showing that structural uplift occurred: 1) Glacial till deposits in a drumlin; 2) The presence of tektites at the surface; 3) River delta deposits. | None | Geology and Solid Earth › Plate Tectonics and Earth's Interior | Till was dropped by ice, tektites came from impacts, and a delta was built by a river. None of them shows that the land rose. |
+| S14-R16-TU18 | Toss-up | Identify all of the following three pieces of evidence showing that structural uplift occurred: 1) Glacial till deposits in a drumlin; 2) The presence of tektites at the surface; 3) River delta deposits. | None | Geology and Solid Earth › Plate Tectonics and Earth's Interior | Till was dropped by ice, tektites came from impacts, and a delta was built by a river. None of them, by itself, shows that the land rose. |
 | S14-R17-B10 | Bonus | Which of the following mountain belts is a result of upwarping, forming a near-circular dome? W) Adirondacks X) Rockies Y) Cascades Z) Appalachians | W) Adirondacks | Geology and Solid Earth › Plate Tectonics and Earth's Interior | The Adirondacks in New York are a round dome pushed up from below. The Rockies and Appalachians are long belts, and the Cascades are volcanoes. |
 
-## 556. The old core of a continent
+## 557. The old core of a continent
 
 - **Focus:** Every continent has a very old and stable center called a craton. Where its ancient crystalline rock is bare at the surface, it is a shield, and where younger layers cover it, it is a platform.
 - **Lesson:** [8 Earth History](https://slcc.pressbooks.pub/introgeology/chapter/8-earth-history/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8418,7 +8428,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R10-B02 | Bonus | Exposed Precambrian crystalline igneous and metamorphic rocks that form tectonically stable areas are which type of geologic province? W) Shield X) Platform Y) Orogen Z) Basin | W) Shield | Geology and Solid Earth › Plate Tectonics and Earth's Interior | Exposed is the key word. Bare Precambrian rock is a shield, such as the Canadian Shield. |
 
-## 557. What the crust is made of
+## 558. What the crust is made of
 
 - **Focus:** Oxygen makes up almost half of the mass of Earth's crust, and silicon makes up more than a quarter. Aluminum and iron come next.
 - **Lesson:** [3 Minerals](https://slcc.pressbooks.pub/introgeology/chapter/3-minerals/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8430,7 +8440,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R06-B19 | Bonus | What is the most abundant element in Earth's crust? | Oxygen | Geology and Solid Earth › Minerals and Rocks | Oxygen is about 46 percent of the crust, held inside minerals such as silicates. |
 | S12-R03-B15 | Bonus | What are the two most abundant elements in Earth's crust? | Oxygen and silicon | Geology and Solid Earth › Plate Tectonics and Earth's Interior | The two elements that build silicate minerals, oxygen and silicon, are the most common. |
 
-## 558. The layers of Earth
+## 559. The layers of Earth
 
 - **Focus:** By makeup, Earth has a thin crust, a thick mantle and a metal core. By strength, the stiff lithosphere is the crust and the top of the mantle, and it rides on the soft asthenosphere.
 
@@ -8456,7 +8466,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R03-B13 | Bonus | What is the name of the ductile [DUK-til] region of Earth's mantle that is solid but is so mechanically weak that it can flow? W) Lithosphere X) Asthenosphere [ass-THEN-oh-sfeer] Y) Hot spot Z) Moho | X) Asthenosphere | Geology and Solid Earth › Plate Tectonics and Earth's Interior | The asthenosphere is the weak, slowly flowing part of the mantle. The lithosphere above it is stiff. |
 | S16-R03-B08 | Bonus | Scientists at Brookhaven National Lab are studying the element that is most abundant by mass in Earth’s core. What is this element? W) Oxygen X) Silicon Y) Magnesium Z) Iron | Z) Iron | Geology and Solid Earth › Plate Tectonics and Earth's Interior | Iron is heavy, so it sank to the center when the young Earth was melted. |
 
-## 559. The rock of the mantle
+## 560. The rock of the mantle
 
 - **Focus:** The upper mantle is made of peridotite, a dense green rock full of the mineral olivine. It reaches the surface only rarely, such as in pieces carried up by magma.
 - **Lesson:** [2 Plate Tectonics](https://slcc.pressbooks.pub/introgeology/chapter/2-plate-tectonics/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8467,7 +8477,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R05-TU20 | Toss-up | What rock type is dominant in the uppermost mantle? W) Basalt X) Granite Y) Peridotite Z) Komatiite | Y) Peridotite | Geology and Solid Earth › Plate Tectonics and Earth's Interior | Basalt and granite are crust rocks. The uppermost mantle is mostly peridotite. |
 | S12-R05-B08 | Bonus | Where does peridotite [peh-RID-oh-tite] form? W) Bottom of the ocean X) Upper mantle Y) Convergent plate boundaries Z) Evaporite deposits | X) Upper mantle | Geology and Solid Earth › Minerals and Rocks | Peridotite is the rock of the upper mantle. Basalt makes up the ocean floor above it. |
 
-## 560. Breaking rock down
+## 561. Breaking rock down
 
 - **Focus:** Physical weathering breaks rock into smaller pieces without changing what it is made of. Chemical weathering changes the minerals into new substances, as when iron rusts.
 
@@ -8487,7 +8497,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R16-B15 | Bonus | Identify all of the following three rock-weathering processes that are physical weathering: 1) Frost wedging; 2) Exfoliation; 3) Oxidation. | 1, 2 | Geology and Solid Earth › Weathering, Erosion and Landforms | Ice wedging and peeling only break the rock. Oxidation makes new minerals such as rust, so it is chemical. |
 | S14-R04-B06 | Bonus | Why are feldspars less abundant in sedimentary rocks than quartz? W) Feldspars primarily collects in ocean sediments X) Feldspars metamorphose more easily Y) Feldspars weather more rapidly Z) Feldspars are less abundant in crustal rock | Y) Feldspars weather more rapidly | Geology and Solid Earth › Weathering, Erosion and Landforms | Feldspar changes into clay fairly quickly, but quartz hardly changes. More quartz is left to become sand. |
 
-## 561. How fast rock weathers
+## 562. How fast rock weathers
 
 - **Focus:** Rock weathers faster when it is warm and wet, when the minerals are weak, and when cracks let water reach more of the surface.
 - **Lesson:** [13.4 Influences on Weathering](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/13%3A_Weathering_and_Soils/13.04%3A_Influences_on_Weathering), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -8498,7 +8508,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R13-B20 | Bonus | Identify all of the following three items that will influence rock weathering rate: 1) Rock composition; 2) Presence of cracks; 3) Local precipitation. | All | Geology and Solid Earth › Weathering, Erosion and Landforms | The kind of rock, its cracks and the rainfall all change the speed. |
 | S12-R10-B15 | Bonus | Which of the following does NOT affect weathering rates for a rock? W) Parent material X) Climate Y) Fracture density Z) Soil texture | Z) Soil texture | Geology and Solid Earth › Weathering, Erosion and Landforms | Soil texture describes soil that has already formed. The rock type, the climate and the cracks control how fast rock breaks down. |
 
-## 562. Soil and its layers
+## 563. Soil and its layers
 
 - **Focus:** Soil forms in layers called horizons. The O horizon on top is mostly rotting plants, called humus, the A horizon is topsoil, and broken rock lies near the bottom.
 - **Lesson:** [13.8 Soil Horizons and Profiles](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/13%3A_Weathering_and_Soils/13.08%3A_Soil_Horizons_and_Profiles), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -8509,9 +8519,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R09-TU03 | Toss-up | What soil horizon contains the most humus? | O | Geology and Solid Earth › Weathering, Erosion and Landforms | O stands for organic. This top layer is mostly leaves and other rotting material. |
 | S12-R12-B13 | Bonus | Identify all of the following three statements that are true of erosion and soil: 1) Eroded materials are deposited at new locations by a process called weathering; 2) Humus is the gravel-like covering above the bedrock; 3) A soil horizon is a distinct layer within a cross section of the soil. | 3 | Geology and Solid Earth › Weathering, Erosion and Landforms | A horizon is one layer of soil. Weathering breaks rock down but does not lay it down somewhere new, and humus is the dark, rotted plant matter near the top. |
 | S15-R06-B15 | Bonus | Swelling soils increase in volume when they are wet due to the presence of what group of minerals? | Clays | Geology and Solid Earth › Weathering, Erosion and Landforms | Some clay minerals pull water between their thin sheets and swell. This can crack roads and house foundations. |
-| S13-R08-B04 | Bonus | The dynamic turnover of soil microbacteria plays an important role in long-term carbon sequestration and is being studied by scientists at Argonne National Lab. Which of the following is NOT a method by which carbon is removed from the soil? W) Decomposition X) Surface erosion Y) Digestion Z) Leaching into ground water | Y) Digestion | Geology and Solid Earth › Weathering, Erosion and Landforms | Carbon leaves soil when microbes rot it, when soil washes away, and when water carries it down. Digestion happens inside animals, not in soil. |
+| S13-R08-B04 | Bonus | The dynamic turnover of soil microbacteria plays an important role in long-term carbon sequestration and is being studied by scientists at Argonne National Lab. Which of the following is NOT a method by which carbon is removed from the soil? W) Decomposition X) Surface erosion Y) Digestion Z) Leaching into ground water | Y) Digestion | Geology and Solid Earth › Weathering, Erosion and Landforms | Carbon leaves soil when microbes rot it, when soil washes away, and when water carries it down. Digestion only breaks food down inside a living thing, so the official answer does not count it. |
 
-## 563. What rivers leave behind
+## 564. What rivers leave behind
 
 - **Focus:** A river drops its sediment where it slows down. It builds a point bar on the inside of a bend and a delta where it enters the sea.
 - **Lesson:** [14.2 Deposition by Streams](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/14%3A_Erosion_and_Deposition/14.02%3A_Deposition_by_Streams), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -8525,7 +8535,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R01-B05 | Bonus | Identify all of the following three stream features that result from deposition: 1) Cut bank; 2) Point bar; 3) Delta. | 2, 3 | Geology and Solid Earth › Weathering, Erosion and Landforms | Slow water on the inside of a bend and at the river mouth drops sediment. Fast water on the outside of the bend cuts the bank away. |
 | S11-R08-B20 | Bonus | A stream is dammed, raising its base level. Which of the following is most likely to happen? W) The stream deposits sediment upstream of the dam X) The stream's velocity increases Y) The stream's discharge increases Z) The gradient of the stream increases | W) The stream deposits sediment upstream of the dam | Geology and Solid Earth › Weathering, Erosion and Landforms | A higher base level makes the stream less steep, so it slows. Slow water behind the dam drops its sediment. |
 
-## 564. Stream speed, load and slope
+## 565. Stream speed, load and slope
 
 - **Focus:** A stream's capacity is the most sediment it can carry, and its competence is the largest piece it can move. Going downstream, the slope gets gentler, but the channel gets wider and carries more water.
 
@@ -8548,7 +8558,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R08-B18 | Bonus | Meera and Arjun canoe down a stream for 18 miles. The stream’s elevation is 250 feet above sea level at the start of their journey, and 86 feet above sea level at the end of their journey. Giving your answer to the nearest foot per mile, what is the average gradient of the stream? | 9 (accept: −9) | Hydrology and Oceanography › Water Cycle and Fresh Water | Gradient is drop divided by distance. The drop is 250 minus 86, or 164 feet, and 164 divided by 18 is about 9. |
 | S13-R09-B09 | Bonus | Identify all of the following three quantities that typically decrease in a stream from headwaters to mouth: 1) Water velocity; 2) Water discharge; 3) Stream channel width. | None of them | Hydrology and Oceanography › Water Cycle and Fresh Water | The water in a large river has less drag from its bed, so it often moves a bit faster. Width and discharge grow too, so none decrease. |
 
-## 565. Dunes and wind
+## 566. Dunes and wind
 
 - **Focus:** Wind picks up sand and drops it in dunes, whose shape depends on the wind and the amount of sand. Wind also blows fine dust away and can leave a surface of stones called desert pavement.
 - **Lesson:** [14.10 Deposition by Wind](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/14%3A_Erosion_and_Deposition/14.10%3A_Deposition_by_Wind), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -8558,9 +8568,9 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R07-B21 | Bonus | What type of sand dunes are characterized by their crescent shapes and occurrence in areas with constant wind direction? | Barchans | Geology and Solid Earth › Weathering, Erosion and Landforms | A barchan is a crescent dune, with its tips pointing downwind. It forms where the wind keeps one direction and there is little sand. |
 | S13-R01-B15 | Bonus | Barchan [bar-KAHN] and transverse are types of what geologic feature? | Dunes (accept: sand dunes) | Geology and Solid Earth › Weathering, Erosion and Landforms | Barchan dunes are crescents, and transverse dunes are long ridges across the wind. |
-| S11-R08-B23 | Bonus | Desert pavement is a feature created due to the action of what erosional agent? | Wind | Geology and Solid Earth › Weathering, Erosion and Landforms | Wind carries off the fine grains and leaves the stones behind. |
+| S11-R08-B23 | Bonus | Desert pavement is a feature created due to the action of what erosional agent? | Wind | Geology and Solid Earth › Weathering, Erosion and Landforms | The usual explanation is that wind carries off the fine grains and leaves the stones behind. |
 
-## 566. Cave formations
+## 567. Cave formations
 
 - **Focus:** Dripping water leaves calcium carbonate behind in caves. Stalactites hang from the ceiling, and stalagmites grow up from the floor.
 - **Lesson:** [14.4 Deposition by Groundwater](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/14%3A_Erosion_and_Deposition/14.04%3A_Deposition_by_Groundwater), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -8571,7 +8581,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R02-TU10 | Toss-up | What is the term for the mound-shaped deposits of dripstone on the ground? | Stalagmites | Geology and Solid Earth › Weathering, Erosion and Landforms | Drops that hit the floor build a mound, called a stalagmite. |
 | S11-R09-B15 | Bonus | What type of dripstone grows from the floor upward? | Stalagmite | Geology and Solid Earth › Weathering, Erosion and Landforms | Stalagmite has a g for ground. Stalactite has a c for ceiling. |
 
-## 567. When slopes slide
+## 568. When slopes slide
 
 - **Focus:** Gravity pulls rock and soil downhill, and friction holds them in place. When gravity wins, the slope moves, and this is called mass wasting.
 - **Lesson:** [10 Mass Wasting](https://slcc.pressbooks.pub/introgeology/chapter/10-mass-wasting/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8583,7 +8593,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R13-TU16 | Toss-up | Mass wasting occurs when what pair of forces become unbalanced? W) Gravity and shear force X) Shear force and normal force Y) Gravity and friction Z) Friction and normal force | Y) Gravity and friction | Geology and Solid Earth › Weathering, Erosion and Landforms | Gravity pulls down the slope and friction resists. The slope fails when gravity becomes the stronger one. |
 | S12-R08-B06 | Bonus | What is the term for the maximum slope angle that a pile of loose sediment can sustain without falling or rolling downward? W) Interior angle X) Exterior angle Y) Angle of consolidation Z) Angle of repose | Z) Angle of repose | Geology and Solid Earth › Weathering, Erosion and Landforms | Repose means rest. The angle of repose is the steepest slope at which loose grains stay at rest. |
 
-## 568. Reading contour maps
+## 569. Reading contour maps
 
 - **Focus:** A contour line joins points at the same height. Closed loops show a hill, or a basin when small marks point inward.
 - **Lesson:** [2.10 Topographic and Geologic Maps](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/02%3A_Introduction_to_Earth_Science/2.10%3A_Topographic_and_Geologic_Maps), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -8593,7 +8603,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S14-R01-B05 | Bonus | Identify all of the following three landforms that could be represented by closed contours on a topographic map: 1) Hill; 2) Basin; 3) Mountain range. | All | Geology and Solid Earth › Weathering, Erosion and Landforms | A line of equal height closes on itself around anything higher or lower than its surroundings. All three can appear as closed loops. |
 
-## 569. Latitude in degrees and minutes
+## 570. Latitude in degrees and minutes
 
 - **Focus:** Latitude is measured in degrees north or south of the equator, and each degree has 60 minutes. One degree of latitude is about 111 kilometers.
 - **Lesson:** [2.4 Location](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/02%3A_Introduction_to_Earth_Science/2.04%3A_Location), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -8603,7 +8613,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R04-B15 | Bonus | Which of the following lengths, in kilometers, is closest to the average distance covered by a single minute of latitude on Earth's surface? W) 2 X) 20 Y) 50 Z) 100 | W) 2 | Geology and Solid Earth › Weathering, Erosion and Landforms | 111 divided by 60 is about 1.85, so one minute is about 2 kilometers. This is also the length of a nautical mile. |
 
-## 570. Salt left by drying water
+## 571. Salt left by drying water
 
 - **Focus:** When salty water dries up, it leaves minerals such as salt and gypsum. A playa is a flat desert lake bed that dries out again and again.
 - **Lesson:** [16 Energy and Mineral Resources](https://slcc.pressbooks.pub/introgeology/chapter/16-energy-and-mineral-resources/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8613,7 +8623,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R06-B19 | Bonus | Which of the following could be a likely location for a salt mine? W) Playa X) Inselberg Y) Kame Z) Drumlin | W) Playa | Geology and Solid Earth › Weathering, Erosion and Landforms | A playa is a dried lake, so salt is left behind. Kames and drumlins are made by glaciers, and an inselberg is a lone rock hill. |
 
-## 571. What glaciers carve
+## 572. What glaciers carve
 
 - **Focus:** Valley glaciers scrape and pluck the rock as they move. They leave bowls called cirques, sharp ridges called arêtes, and deep valleys that the sea may fill.
 
@@ -8636,9 +8646,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R13-B20 | Bonus | After a glacier has melted, a cirque basin will often become what type of small lake? | Tarn | Hydrology and Oceanography › Water Cycle and Fresh Water | A cirque is a bowl, so meltwater and rain collect in it. The small lake is called a tarn. |
 | S11-R07-B23 | Bonus | Meltwater streams leaving glaciers tend to be very cloudy. What is present in the water causing the cloudy appearance? | Rock flour (accept: glacial flour; do not accept: sediment) | Hydrology and Oceanography › Water Cycle and Fresh Water | The moving ice grinds rock into powder as fine as flour. It floats in the water and makes it look milky. |
 
-## 572. What glaciers leave behind
+## 573. What glaciers leave behind
 
-- **Focus:** Ice drops rock of all sizes in a mixed pile called till. Meltwater sorts its sediment into layers, so eskers and kames are sorted, but drumlins are till.
+- **Focus:** Ice drops rock of all sizes in a mixed pile called till. Meltwater sorts its sediment into layers, so eskers and kames are sorted, but drumlins are mostly till.
 
 | Deposit | Made by | Shape |
 |---|---|---|
@@ -8657,7 +8667,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R01-B15 | Bonus | Identify all of the following three glacial features that provide information about the direction a glacier flowed. 1) Striations; 2) Drumlins; 3) Basal slip. | 1 and 2 | Hydrology and Oceanography › Water Cycle and Fresh Water | Scratches and drumlins line up with the ice flow. Basal slip means that the glacier slides on its bed, and it leaves no arrow. |
 | S12-R13-B16 | Bonus | Identify all of the following three glacial features that consist of sorted, layered sediments: 1) Kames; 2) Eskers; 3) Drumlins. | 1 and 2 | Hydrology and Oceanography › Water Cycle and Fresh Water | Water sorts sediment, and kames and eskers come from meltwater. Drumlins are shaped by ice. |
 
-## 573. Icebergs
+## 574. Icebergs
 
 - **Focus:** Icebergs are large pieces of ice that break off the end of a glacier into the water. This breaking off is called calving.
 - **Lesson:** [14.2 Icebergs](https://rwu.pressbooks.pub/webboceanography/chapter/14-2-icebergs/), Introduction to Oceanography, Roger Williams University. Level: high school. Type: web page.
@@ -8668,7 +8678,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R08-TU23 | Toss-up | What objects are created via calving? | Icebergs | Hydrology and Oceanography › Water Cycle and Fresh Water | A glacier calves when a piece breaks off, and the floating piece is an iceberg. |
 | S14-R02-B19 | Bonus | Calving is a process in which pieces of a glacier break off and become partially submerged in water, producing what structures? | Icebergs | Hydrology and Oceanography › Water Cycle and Fresh Water | The broken pieces float with most of their ice below the water. They are icebergs. |
 
-## 574. Ice that flows and ground that stays frozen
+## 575. Ice that flows and ground that stays frozen
 
 - **Focus:** Thick ice flows slowly under its own weight, which is called plastic flow. Permafrost is ground that stays frozen for at least two years in a row.
 - **Lesson:** [14 Glaciers](https://slcc.pressbooks.pub/introgeology/chapter/14-glaciers/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8680,7 +8690,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R04-TU09 | Toss-up | What term is used to describe ground that is frozen for a period of at least two years? | Permafrost | Hydrology and Oceanography › Water Cycle and Fresh Water | Perma is short for permanent and frost means frozen. Permafrost stays frozen through the summer. |
 | S16-R02-B18 | Bonus | Argonne National Lab researchers are studying the release of carbon dioxide from the largest permafrost region found at temperate latitudes. Which of the following locations are they studying? W) Appalachian Mountains X) Tibetan Plateau Y) Great Plains Z) Sahara Desert | X) Tibetan Plateau | Weather, Atmosphere and Climate › Climate and Climate Change | The Tibetan Plateau is very high, so its ground stays frozen even though it is not near a pole. |
 
-## 575. Acid rain
+## 576. Acid rain
 
 - **Focus:** Burning coal, oil and gasoline releases sulfur oxides and nitrogen oxides. In the air they mix with water and make sulfuric acid and nitric acid.
 - **Lesson:** [10.26 Acid Rain](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/10%3A_Atmospheric_Processes/10.26%3A_Acid_Rain), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -8690,7 +8700,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S15-R08-TU13 | Toss-up | NOx and SOx compounds play a significant role in acid rain formation. What are the two primary acids formed by these two groups of compounds? | Sulfuric acid and nitric acid (in either order) | Earth Resources and Environment › Natural Resources and Hazards | S in SOx stands for sulfur, which gives sulfuric acid. N in NOx stands for nitrogen, which gives nitric acid. |
 
-## 576. Where nutrients are stored
+## 577. Where nutrients are stored
 
 - **Focus:** Carbon, nitrogen and sulfur all move through the air as gases. Phosphorus has no important gas, so it moves through rock, soil, water and living things.
 - **Lesson:** [46.3 Biogeochemical Cycles](https://openstax.org/books/biology-2e/pages/46-3-biogeochemical-cycles), OpenStax Biology 2e. Level: high school. Type: open textbook section.
@@ -8699,10 +8709,10 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S15-R05-TU06 | Toss-up | Which of the following elements required to support life on Earth lacks a significant atmospheric cycling component? W) Sulfur X) Nitrogen Y) Phosphorus Z) Carbon | Y) Phosphorus | Earth Resources and Environment › Natural Resources and Hazards | Phosphorus comes from weathered rock and has no common gas form. |
-| S16-R08-B03 | Bonus | Identify all of the following three plant nutrients that can originate from the atmosphere: 1) Carbon; 2) Phosphorus; 3) Nitrogen. | 1, 3 | Earth Resources and Environment › Natural Resources and Hazards | Plants take carbon from carbon dioxide in the air, and bacteria can turn nitrogen gas into food for plants. Phosphorus comes from rock. |
+| S16-R08-B03 | Bonus | Identify all of the following three plant nutrients that can originate from the atmosphere: 1) Carbon; 2) Phosphorus; 3) Nitrogen. | 1, 3 | Earth Resources and Environment › Natural Resources and Hazards | Plants take carbon from carbon dioxide in the air, and bacteria can turn nitrogen gas into nutrients that plants can use. Phosphorus comes from rock. |
 | S14-R15-B02 | Bonus | Rank the following four carbon reservoirs in order of increasing amount of carbon stored: 1) Terrestrial vegetation and soils; 2) Earth's lithosphere [LITH-oh-sfeer] and mantle; 3) Earth's atmosphere; 4) The deep ocean. | 3, 1, 4, 2 | Earth Resources and Environment › Natural Resources and Hazards | Air holds the least of these, soils and plants more, and the deep ocean far more. Rock holds most of Earth's carbon. |
 
-## 577. Radon in homes
+## 578. Radon in homes
 
 - **Focus:** Radon is a radioactive gas made when uranium in rock and soil decays. It can seep into basements and build up in closed air.
 - **Lesson:** [7 Geologic Time](https://slcc.pressbooks.pub/introgeology/chapter/7-geologic-time/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8712,7 +8722,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S16-R04-B10 | Bonus | Radon, an element that causes lung cancer, may seep into homes and buildings and concentrate in re-circulated air. Which of the following best describes the source of most radon? W) Chrysotile asbestos used for insulation releases radon when disturbed X) Sulfuric acid in groundwater reacts with home building materials to produce radon Y) Garden pesticides release radon when reacting with home building materials Z) Uranium in surrounding rocks produces radon through radioactive decay | Z) Uranium in surrounding rocks produces radon through radioactive decay | Earth Resources and Environment › Natural Resources and Hazards | Uranium decays step by step, and one step makes radon gas. It rises from the ground through cracks in the floor. |
 
-## 578. Pollution in the ocean
+## 579. Pollution in the ocean
 
 - **Focus:** Most ocean pollution starts on land and is carried to the sea by rivers, pipes and wind. Plastic is now found from the surface to the deepest trenches, and in animals.
 - **Lesson:** [9.11 Coastal Pollution](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/09%3A_Earth's_Oceans/9.11%3A_Coastal_Pollution), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -8723,7 +8733,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R13-TU23 | Toss-up | Identify all of the following four places where scientists recorded plastic pollution in the ocean: 1) Pelagic zones; 2) Abyssal zones; 3) Arctic sea ice; 4) Stomach contents of sea birds. | All (accept: 1, 2, 3 and 4) | Earth Resources and Environment › Natural Resources and Hazards | Plastic drifts, sinks, freezes into ice and is eaten by birds, so it has been found in all four places. |
 | S11-R09-TU15 | Toss-up | Which of the following most contributes to marine pollution? W) Airborne emissions from land X) Runoff and discharge from land Y) Shipping and accidental spills Z) Ocean dumping | X) Runoff and discharge from land | Earth Resources and Environment › Natural Resources and Hazards | Rain washes fertilizer, oil and trash off the land, and drains add more. This is more than ships or spills release. |
 
-## 579. Oil spills
+## 580. Oil spills
 
 - **Focus:** Oil spills harm birds, fish and coasts. The largest accidental spill at sea was the Deepwater Horizon spill of 2010, in the Gulf of Mexico.
 - **Lesson:** [9.13 Oil Spills](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/09%3A_Earth's_Oceans/9.13%3A_Oil_Spills), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -8733,7 +8743,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R10-TU07 | Toss-up | According to the U.S. government, the BP oil spill was responsible for the release of approximately how many million gallons of oil into the Gulf of Mexico? W) 90 X) 150 Y) 210 Z) 305 | Y) 210 | Earth Resources and Environment › Natural Resources and Hazards | The well leaked for 87 days, and the government estimate was about 210 million gallons. |
 
-## 580. Growth with less carbon
+## 581. Growth with less carbon
 
 - **Focus:** Carbon emissions used to rise and fall with the economy. A country can now grow and pollute less if it saves energy and uses clean sources.
 - **Lesson:** [12.20 Reducing Greenhouse Gas Pollution](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/12%3A_Climate/12.20%3A_Reducing_Greenhouse_Gas_Pollution), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -8741,9 +8751,9 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S11-R13-B03 | Bonus | Traditionally, a decrease in carbon emissions was linked to economic recession. However, since 2000, more than 20 countries have decoupled their emissions and economic development. What could this imply? W) Economic development and carbon emissions are inversely proportional X) Those countries are spending more money on carbon emissions Y) Those countries are increasingly relying on clean energy alternatives Z) Carbon emissions are decreasing globally | Y) Those countries are increasingly relying on clean energy alternatives | Earth Resources and Environment › Natural Resources and Hazards | If the economy grows while emissions fall, the energy must be coming from cleaner sources or being used better. It does not mean that the whole world's emissions fell. |
+| S11-R13-B03 | Bonus | Traditionally, a decrease in carbon emissions was linked to economic recession. However, since 2000, more than 20 countries have decoupled their emissions and economic development. What could this imply? W) Economic development and carbon emissions are inversely proportional X) Those countries are spending more money on carbon emissions Y) Those countries are increasingly relying on clean energy alternatives Z) Carbon emissions are decreasing globally | Y) Those countries are increasingly relying on clean energy alternatives | Earth Resources and Environment › Natural Resources and Hazards | If the economy grows while emissions fall, the energy is probably coming from cleaner sources or being used better. It does not mean that the whole world's emissions fell. |
 
-## 581. What earthquakes can set off
+## 582. What earthquakes can set off
 
 - **Focus:** Shaking can make wet, loose soil act like a liquid, which is called liquefaction. An earthquake under the sea can also push up water and start a tsunami.
 - **Lesson:** [9 Crustal Deformation and Earthquakes](https://slcc.pressbooks.pub/introgeology/chapter/9-crustal-deformation-and-earthquakes/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8753,7 +8763,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R08-B07 | Bonus | Researchers at Los Alamos National Lab have developed an AI-based method that better predicts what catastrophic events that can cause soil liquefaction and tsunamis? | Earthquakes | Earth Resources and Environment › Natural Resources and Hazards | Both liquefaction and tsunamis can be set off by an earthquake. |
 
-## 582. What is dissolved in seawater
+## 583. What is dissolved in seawater
 
 - **Focus:** Seawater is about 3.5 percent salt, mostly chloride and sodium. Salinity is often given in practical salinity units, and the average for the ocean is about 35.
 
@@ -8774,7 +8784,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R12-B10 | Bonus | Rank the following three elements in increasing order in terms of their mass abundance in the ocean: 1) Chlorine, 2) Hydrogen; 3) Sodium. | 3, 1, 2 | Hydrology and Oceanography › Oceans | Water itself is H₂O, so hydrogen, at about 11 percent, beats both. Chlorine is about 1.9 percent and sodium about 1.1 percent. |
 | S11-R16-B22 | Bonus | In oceanography, what does the abreviation PSU stand for? | Practical salinity unit | Hydrology and Oceanography › Oceans | PSU stands for practical salinity unit. It is found from how well the water conducts electricity. |
 
-## 583. How coral reefs change
+## 584. How coral reefs change
 
 - **Focus:** A reef starts as a fringing reef along the shore of a volcanic island. As the island sinks, it becomes a barrier reef with water behind it, and finally a ring called an atoll around a lagoon.
 
@@ -8796,7 +8806,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R16-B04 | Bonus | Order the following three stages of coral reef development around a subsiding volcanic island in chronological order: 1) Atoll; 2) Fringing reef; 3) Barrier reef. | 2, 3, 1 | Hydrology and Oceanography › Oceans | The reef begins at the shore, is left offshore as the island sinks, and ends as a ring. |
 | S11-R02-B09 | Bonus | What is the term for reefs that form circular or horseshoe-shaped rings around lagoons? | Atolls (accept: coral atoll) | Hydrology and Oceanography › Oceans | The island in the middle has sunk, so only the ring of coral is left. |
 
-## 584. Tides, the Moon and the Sun
+## 585. Tides, the Moon and the Sun
 
 - **Focus:** The Sun pulls on Earth more strongly, but the Moon raises bigger tides because it is much closer. Tides are largest, called spring tides, at new and full moon, and smallest, called neap tides, at the quarter moons.
 
@@ -8810,12 +8820,12 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S14-R13-TU04 | Toss-up | Each day, high tide occurs approximately one hour later than it did the day before. This is due to the fact that what body reaches its upper transit 53 minutes later each day? | The Moon (accept: Earth's Moon) | Hydrology and Oceanography › Oceans | The Moon moves along its orbit each day, so Earth must turn about 50 more minutes to face it again. |
+| S14-R13-TU04 | Toss-up | Each day, high tide occurs approximately one hour later than it did the day before. This is due to the fact that what body reaches its upper transit 53 minutes later each day? | The Moon (accept: Earth's Moon) | Hydrology and Oceanography › Oceans | The Moon moves along its orbit each day, so Earth must turn about 50 more minutes on average to face it again. |
 | S12-R01-B08 | Bonus | Identify all of the following three phases of the moon during which the tidal range is at a maximum: 1) New moon; 2) First quarter; 3) Full moon. | 1 and 3 | Hydrology and Oceanography › Oceans | At new and full moon the Sun, Moon and Earth are in a line, so their tidal effects add up. |
 | S14-R03-B16 | Bonus | Which of the following statements of Earth’s tides is true? W) A spring tide occurs when the Earth, Moon, and Sun form a 90-degree angle X) A first quarter moon occurs at neap tide Y) The sun and the moon have equal tidal influence over Earth Z) The tidal influence of the moon is speeding up the Earth’s rotation | X) A first quarter moon occurs at neap tide | Hydrology and Oceanography › Oceans | Quarter moons are at a right angle, which gives a neap tide. The Sun's pull is stronger, but the Moon's tidal effect is about twice as big because the Moon is much closer. Tides slow Earth's spin. |
-| S11-R16-B06 | Bonus | Which of the following statements is true regarding ocean tides and currents? W) Tides are the horizontal movement of ocean water and currents are vertical movements X) Tides are constant while currents are variable Y) Both tides and currents are influenced by gravitational pull Z) Tides and currents vary with the moon phases | Y) Both tides and currents are influenced by gravitational pull | Hydrology and Oceanography › Oceans | Gravity from the Moon and Sun causes tides directly, and gravity also makes dense water sink to drive deep currents. |
+| S11-R16-B06 | Bonus | Which of the following statements is true regarding ocean tides and currents? W) Tides are the horizontal movement of ocean water and currents are vertical movements X) Tides are constant while currents are variable Y) Both tides and currents are influenced by gravitational pull Z) Tides and currents vary with the moon phases | Y) Both tides and currents are influenced by gravitational pull | Hydrology and Oceanography › Oceans | Gravity from the Moon and Sun causes tides directly, and gravity also makes dense water sink to drive deep currents. Most large currents are driven by wind and density, not by the Moon's phases. |
 
-## 585. How many tides a day
+## 586. How many tides a day
 
 - **Focus:** Most coasts have two high tides and two low tides in each lunar day, which is called a semidiurnal pattern. Some places have only one of each, called diurnal.
 - **Lesson:** [11.3 Tide Classification](https://rwu.pressbooks.pub/webboceanography/chapter/11-3-tide-classification/), Introduction to Oceanography, Roger Williams University. Level: high school. Type: web page.
@@ -8825,7 +8835,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R04-B15 | Bonus | How many high tides and how many low tides occur at a location with a semidiurnal [SEM-EE-dye-URN-al] tidal pattern each lunar day? | Two high tides and two low tides | Hydrology and Oceanography › Oceans | Semi means half, so the pattern repeats every half day. That gives two highs and two lows. |
 
-## 586. The shape of the seafloor
+## 587. The shape of the seafloor
 
 - **Focus:** The shallow shelf slopes down to flat, deep abyssal plains. Mid-ocean ridges rise above the plains, and trenches are the deepest places.
 - **Lesson:** [1.3 Marine Provinces](https://rwu.pressbooks.pub/webboceanography/chapter/1-3-marine-provinces/), Introduction to Oceanography, Roger Williams University. Level: high school. Type: web page.
@@ -8836,7 +8846,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R10-TU19 | Toss-up | What name is given to the study of ocean depth and seafloor topography? | Bathymetry | Hydrology and Oceanography › Oceans | Bathy means deep and metry means measuring. Bathymetry maps the shape of the sea floor. |
 | S15-R08-B08 | Bonus | Place the following three seafloor regions in order of increasing ocean water depth: 1) Abyssal [ah-BIS-ul] plain; 2) Oceanic ridge; 3) Oceanic trench. | 2, 1, 3 | Hydrology and Oceanography › Oceans | A ridge is an underwater mountain range, so its water is shallowest. The plain is deeper and the trench is deepest. |
 
-## 587. How big the oceans are
+## 588. How big the oceans are
 
 - **Focus:** The Pacific is the largest and deepest ocean and holds about half of all seawater. The Atlantic comes next, then the Indian.
 - **Lesson:** [1.1 Overview of the Oceans](https://rwu.pressbooks.pub/webboceanography/chapter/1-1-overview-of-the-oceans/), Introduction to Oceanography, Roger Williams University. Level: high school. Type: web page.
@@ -8846,15 +8856,15 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R02-B10 | Bonus | Place the following three oceans in order of decreasing water volume: 1) Indian; 2) Pacific; 3) Atlantic. | 2, 3, 1 | Hydrology and Oceanography › Oceans | The Pacific is by far the largest, followed by the Atlantic and the Indian. |
 
-## 588. Ocean zones by depth and distance from shore
+## 589. Ocean zones by depth and distance from shore
 
-- **Focus:** The ocean is split into zones by depth and by distance from shore. The neritic zone is the shallow water over the continental shelf, and the epipelagic zone is the sunlit top 200 meters of open water.
+- **Focus:** The ocean is split into zones by depth and by distance from shore. The neritic zone is the shallow water over the continental shelf, and the epipelagic zone is the sunlit top 200 meters of the water.
 
 | Zone | Where it is |
 |---|---|
 | Littoral, or intertidal | Between high and low tide |
 | Neritic | Over the continental shelf |
-| Epipelagic | Top 200 meters of open water |
+| Epipelagic | Sunlit top 200 meters of the water |
 | Benthic | On the sea floor |
 
 - **Lesson:** [1.3 Marine Provinces](https://rwu.pressbooks.pub/webboceanography/chapter/1-3-marine-provinces/), Introduction to Oceanography, Roger Williams University. Level: high school. Type: web page.
@@ -8866,7 +8876,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R12-TU15 | Toss-up | Which of the following is found in the littoral [literal] zone? W) Deep sea trench X) Seamount Y) Continental rise Z) Beach | Z) Beach | Hydrology and Oceanography › Oceans | Littoral means by the shore, and a beach is at the shore. The other three are in deep water. |
 | S11-R01-B09 | Bonus | The thin, upper fraction of the pelagic zone is known as what? | Epipelagic zone | Hydrology and Oceanography › Oceans | Epi means on top, and pelagic means open sea. The epipelagic zone is the top layer. |
 
-## 589. Carbon dioxide and ocean acid
+## 590. Carbon dioxide and ocean acid
 
 - **Focus:** The ocean takes in carbon dioxide from the air, and it makes a weak acid. More acid makes it harder for corals and shellfish to build their calcium carbonate shells.
 - **Lesson:** [5.5 Dissolved Gases: Carbon Dioxide, pH, and Ocean Acidification](https://rwu.pressbooks.pub/webboceanography/chapter/5-5-dissolved-gases-carbon-dioxide-ph-and-ocean-acidification/), Introduction to Oceanography, Roger Williams University. Level: high school. Type: web page.
@@ -8877,7 +8887,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R05-B18 | Bonus | Identify all of the following three outcomes that result from increased dissolution of carbon dioxide into the world’s oceans: 1) Seawater will become more acidic; 2) Seawater will dissolve more seafloor carbonate; 3) Coral reefs will decline. | All | Hydrology and Oceanography › Oceans | More carbon dioxide makes more acid. Acid dissolves carbonate, which harms reefs, so all three happen. |
 | S16-R04-B16 | Bonus | Which of the following statements regarding ocean acidification is TRUE? W) The primary cause of falling seawater pH is acid precipitation X) The average pH of the global surface ocean is expected to fall below 6 by the year 2050 Y) The average pH of the global surface ocean is currently less than 7 Z) Ocean acidification is harmful to calcifying marine organisms | Z) Ocean acidification is harmful to calcifying marine organisms | Hydrology and Oceanography › Oceans | The pH of the sea surface is about 8.1, so it is still above 7 and slowly falling. Animals with carbonate shells are harmed. |
 
-## 590. Hot springs on the seafloor
+## 591. Hot springs on the seafloor
 
 - **Focus:** Hydrothermal vents pour out seawater that was heated by magma below the seafloor. Black smokers are hotter and full of dark metal sulfides, while white smokers are cooler and carry lighter-colored minerals.
 - **Lesson:** [4 Igneous Processes and Volcanoes](https://slcc.pressbooks.pub/introgeology/chapter/4-igneous-processes-and-volcanoes/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8887,7 +8897,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R15-B03 | Bonus | White and black smokers are both types of hydrothermal vents found on the sea floor. Which of the following are two main differences between the types of vents? W) Height and age of the chimneys formed at the vents X) Biological communities around the vent and ocean depth Y) Chemicals dissolved in the water and temperature Z) Type of volcanic activity and age of the surrounding oceanic crust | Y) Chemicals dissolved in the water and temperature | Hydrology and Oceanography › Oceans | The color comes from the minerals in the water, and those depend on how hot the water is. |
 
-## 591. The ocean conveyor belt
+## 592. The ocean conveyor belt
 
 - **Focus:** Cold and salty water is dense, so it sinks near the poles and flows along the deep sea. This is thermohaline circulation, from words for heat and salt.
 - **Lesson:** [9.8 Thermohaline Circulation](https://rwu.pressbooks.pub/webboceanography/chapter/9-8-thermohaline-circulation/), Introduction to Oceanography, Roger Williams University. Level: high school. Type: web page.
@@ -8900,9 +8910,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R13-TU06 | Toss-up | What term is used by oceanographers to describe a body of water within the ocean that is characterized by its temperature and salinity? | Water mass | Hydrology and Oceanography › Oceans | A water mass is a large body of water with its own temperature and salinity, much like an air mass. |
 | S13-R01-TU15 | Toss-up | Oceanographers use which of the following terms to describe global ocean circulation patterns? W) Density conveyor X) Isostatic conveyor Y) Thermohaline [thermo-HAY-line] conveyor Z) Carbonate conveyor | Y) Thermohaline conveyor | Hydrology and Oceanography › Oceans | Thermo means heat and haline means salt, the two things that set the density of seawater. |
 | S11-R17-B06 | Bonus | The ocean conveyor belt is driven by which of the following? W) Wind and tectonic activities X) Thermohaline gradients and wind currents Y) Waves and tides Z) Tidal phases and the Earth's rotation | X) Thermohaline gradients and wind currents | Hydrology and Oceanography › Oceans | Differences in temperature and salt move the deep water, and wind moves the surface water. |
-| S11-R14-B08 | Bonus | What is the primary mode of ocean circulation below 1000 meters below sea level? | Thermohaline circulation (accept: thermohaline) | Hydrology and Oceanography › Oceans | Wind reaches only the upper ocean. Below about 1,000 meters, differences in density move the water. |
+| S11-R14-B08 | Bonus | What is the primary mode of ocean circulation below 1000 meters below sea level? | Thermohaline circulation (accept: thermohaline) | Hydrology and Oceanography › Oceans | Wind directly moves only the upper ocean. Below about 1,000 meters, differences in density move the water. |
 
-## 592. The Coriolis effect
+## 593. The Coriolis effect
 
 - **Focus:** Because Earth spins, moving air and water seem to curve. They turn to the right in the Northern Hemisphere and to the left in the Southern Hemisphere.
 - **Lesson:** [3.6 Coriolis Effect](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/03%3A_Planet_Earth/3.06%3A_Coriolis_Effect), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -8912,7 +8922,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R14-B03 | Bonus | Which of the following is true regarding the result of the Coriolis effect on Earth's ocean currents? W) Currents are deflected clockwise X) Currents are deflected counterclockwise Y) Currents are deflected to the left in the northern hemisphere and to the right in the southern hemisphere Z) Currents are deflected to the right in the northern hemisphere and to the left in the southern hemisphere | Z) Currents are deflected to the right in the Northern Hemisphere and to the left in the Southern Hemisphere | Hydrology and Oceanography › Oceans | Remember right in the north and left in the south. Because of this, large currents circle in opposite directions. |
 
-## 593. How water changes with depth
+## 594. How water changes with depth
 
 - **Focus:** A cline is a layer where something changes quickly with depth. The thermocline is for temperature, the halocline for salt and the nutricline for nutrients.
 - **Lesson:** [6.3 Density](https://rwu.pressbooks.pub/webboceanography/chapter/6-3-density/), Introduction to Oceanography, Roger Williams University. Level: high school. Type: web page.
@@ -8923,7 +8933,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R05-B05 | Bonus | Which of the following best describes the thermocline present in most of the world's oceans? W) Temperature increases with salinity X) Temperature decreases with salinity Y) Temperature increases with depth Z) Temperature decreases with depth | Z) Temperature decreases with depth | Hydrology and Oceanography › Oceans | Thermo means heat. The Sun warms the top, so the water gets colder with depth. |
 | S11-R11-B15 | Bonus | What is the zone of rapid nutrient change with depth in the water column, often as a result of entrainment of water from a lower depth that is higher in concentration of a particular nutrient? | Nutricline | Hydrology and Oceanography › Oceans | Nutri is for nutrients and cline is for a quick change with depth. |
 
-## 594. Oxygen in the ocean
+## 595. Oxygen in the ocean
 
 - **Focus:** Sea water has the most oxygen near the surface and the least at middle depths. Deeper down, oxygen rises again.
 - **Lesson:** [5.4 Dissolved Gases: Oxygen](https://rwu.pressbooks.pub/webboceanography/chapter/5-4-dissolved-gases-oxygen/), Introduction to Oceanography, Roger Williams University. Level: high school. Type: web page.
@@ -8933,7 +8943,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R17-B05 | Bonus | Which of the following describes a typical profile of dissolved oxygen concentration with increasing depth in the North Atlantic ocean? W) Low at the surface, increases with depth X) High at the surface, decreases with depth, then increases with depth Y) High at the surface, decreases with depth Z) Low at the surface, little change with depth | X) High at the surface, decreases with depth, then increases with depth | Hydrology and Oceanography › Oceans | Air and tiny plants add oxygen at the surface, and rotting uses it up below. Cold water that sank near the poles brings oxygen to the bottom. |
 
-## 595. Upwelling
+## 596. Upwelling
 
 - **Focus:** When wind pushes surface water away, cold water rises from below to take its place. It carries nutrients that feed tiny algae and then fish.
 - **Lesson:** [9.5 Currents, Upwelling and Downwelling](https://rwu.pressbooks.pub/webboceanography/chapter/9-5-currents-upwelling-and-downwelling/), Introduction to Oceanography, Roger Williams University. Level: high school. Type: web page.
@@ -8943,7 +8953,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R07-B09 | Bonus | Scientists at Los Alamos National Lab are studying upwelling in the Southern Ocean using a combination of seawater measurements and modeling. Upwelling is best described as which of the following rising to the surface? W) Cold nutrient-poor waters X) Cold nutrient-rich waters Y) Hot nutrient-poor waters Z) Hot nutrient-rich waters | X) Cold nutrient-rich waters | Hydrology and Oceanography › Oceans | Deep water is cold, and it is rich in nutrients from material that sank and rotted. |
 
-## 596. Waves near the shore
+## 597. Waves near the shore
 
 - **Focus:** Waves slow down in shallow water. If one end of a wave slows first, the wave bends and becomes more nearly parallel to the shore, which is refraction.
 - **Lesson:** [10.3 Waves on the Shore](https://rwu.pressbooks.pub/webboceanography/chapter/10-3-waves-on-the-shore/), Introduction to Oceanography, Roger Williams University. Level: high school. Type: web page.
@@ -8953,7 +8963,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S15-R07-B04 | Bonus | A wave approaches a shoreline at an oblique angle, causing the wave to slow, begin to break, and bend parallel to the shoreline. This is an example of what physical phenomenon? | Refraction | Hydrology and Oceanography › Oceans | The part in shallow water slows first, so the wave turns. Bending from a change in speed is refraction, as with light entering glass. |
 
-## 597. Tiny ripples and other waves
+## 598. Tiny ripples and other waves
 
 - **Focus:** Waves are sorted by their period, the time between crests. Capillary waves are the tiniest ripples, wind waves take seconds, and tides take hours.
 - **Lesson:** [10.2 Waves at Sea](https://rwu.pressbooks.pub/webboceanography/chapter/10-2-waves-at-sea/), Introduction to Oceanography, Roger Williams University. Level: high school. Type: web page.
@@ -8963,7 +8973,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S15-R06-TU15 | Toss-up | What type of ocean wave has a typical period of approximately one hundredth of a second? W) Tsunami X) Tide Y) Capillary wave Z) Seiche [saysh] | Y) Capillary wave | Hydrology and Oceanography › Oceans | A hundredth of a second is extremely short, so these are the tiny ripples shaped by surface tension. A tsunami takes many minutes. |
 
-## 598. Tsunamis
+## 599. Tsunamis
 
 - **Focus:** A tsunami is a set of waves started when water is suddenly pushed, most often by an earthquake under the sea. In deep water it moves about as fast as a jet plane.
 - **Lesson:** [6.13 Tsunami](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/06%3A_Geological_Activity_and_Earthquakes/6.13%3A_Tsunami), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -8975,7 +8985,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R01-TU05 | Toss-up | Seismic activity in the ocean may lead to what destructive phenomenon? W) Tsunamis X) Monsoons Y) Storm surge Z) Hurricanes | W) Tsunamis | Hydrology and Oceanography › Oceans | A quake can suddenly lift the sea floor and the water above it. Monsoons, storm surges and hurricanes come from weather. |
 | S11-R01-TU09 | Toss-up | Calling a tsunami a tidal wave is misleading because of what characteristic of a tsunami? W) It is not a wave X) It is not caused by tides Y) It does not occur in the ocean Z) It only occurs during ebb tides | X) It is not caused by tides | Hydrology and Oceanography › Oceans | Earthquakes, landslides and volcanoes cause tsunamis. The Moon and Sun cause tides. |
 
-## 599. Territorial waters
+## 600. Territorial waters
 
 - **Focus:** A country controls the sea near its coast. Its territorial sea reaches 12 nautical miles out, and its economic zone, for fishing and mining, reaches 200.
 - **Lesson:** [The Law of the Sea Convention: Overview](https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm), United Nations. Level: high school. Type: web page.
@@ -8985,7 +8995,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R09-TU08 | Toss-up | Territorial waters are defined as extending how many nautical miles from a shoreline? W) 7 X) 12 Y) 50 Z) 65 | X) 12 | Hydrology and Oceanography › Oceans | Territorial waters go out 12 nautical miles. The much larger number, 200, is for the economic zone. |
 
-## 600. Drainage basins and divides
+## 601. Drainage basins and divides
 
 - **Focus:** A drainage basin, or watershed, is all the land that sends its water to one river. The high ground between two basins is a divide.
 - **Lesson:** [11 Water](https://slcc.pressbooks.pub/introgeology/chapter/11-water/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8998,7 +9008,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R06-TU01 | Toss-up | What river in North America has the largest drainage area? | Mississippi River | Hydrology and Oceanography › Water Cycle and Fresh Water | The Mississippi and its branches drain about 40 percent of the lower 48 states. |
 | S12-R13-TU16 | Toss-up | Which of the following best describes the watershed of the Mississippi River? W) The land west of the Rocky Mountains X) The land between the Rocky and Appalachian Mountains Y) The land between the Sierra Nevada and Rocky Mountains Z) The land east of the Appalachian Mountains | X) The land between the Rocky and Appalachian Mountains | Hydrology and Oceanography › Water Cycle and Fresh Water | The Rockies in the west and the Appalachians in the east are its two edges. The water between them runs to the Mississippi. |
 
-## 601. Patterns that streams make
+## 602. Patterns that streams make
 
 - **Focus:** Streams form patterns that show the shape and rock of the land. Dendritic looks like tree branches, trellis like a garden fence, and radial like the spokes of a wheel.
 - **Lesson:** [11 Water](https://slcc.pressbooks.pub/introgeology/chapter/11-water/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -9008,7 +9018,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R05-B05 | Bonus | What type of drainage pattern is commonly found associated with volcanoes? W) Trellis X) Dendritic [den-DRIH-dik] Y) Rectangular Z) Radial | Z) Radial | Hydrology and Oceanography › Water Cycle and Fresh Water | A volcano is a cone, so water runs down in all directions from the top. That makes a radial pattern. |
 
-## 602. Aquifers and the rock that blocks water
+## 603. Aquifers and the rock that blocks water
 
 - **Focus:** An aquifer is rock or sediment that holds water and lets it flow. An aquiclude, such as clay, blocks the flow, and water trapped below one can be under pressure.
 
@@ -9028,12 +9038,12 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R07-TU23 | Toss-up | What is the term for rocks or layers of sediment that are permeable to water, and are located below the water table? | Aquifer | Hydrology and Oceanography › Water Cycle and Fresh Water | Aqui means water and fer means to carry. An aquifer carries water. |
 | S13-R02-TU07 | Toss-up | Researchers at Oak Ridge National Lab are studying how groundwater moves through fractured rock using neutron scattering experiments. What is the term for an underground water-permeable layer composed of porous or fractured rock? | Aquifer | Hydrology and Oceanography › Water Cycle and Fresh Water | Porous or cracked rock that lets water move through it is an aquifer. |
 | S12-R02-TU19 | Toss-up | Which of the following situations could produce an artesian spring? W) A confined aquifer X) An unconfined aquifer Y) An aquifer underlain by an impermeable layer and overlain by a permeable one Z) An aquifer surrounded by permeable layers | W) A confined aquifer | Hydrology and Oceanography › Water Cycle and Fresh Water | A confined aquifer lies between two blocking layers, so its water is under pressure and can push up as a spring. |
-| S13-R09-B16 | Bonus | Rank the following three sediment grain sizes in order of increasing porosity: 1) Clay; 2) Sand; 3) Gravel. | 3, 2, 1 | Hydrology and Oceanography › Water Cycle and Fresh Water | Tiny clay grains stack loosely and leave a lot of space in total. The spaces are too small to let water through, so clay has high porosity but low permeability. |
+| S13-R09-B16 | Bonus | Rank the following three sediment grain sizes in order of increasing porosity: 1) Clay; 2) Sand; 3) Gravel. | 3, 2, 1 | Hydrology and Oceanography › Water Cycle and Fresh Water | Tiny, flat clay grains stack loosely and leave a lot of space in total. The spaces are too small to let water through, so clay has high porosity but low permeability. |
 | S13-R07-B18 | Bonus | What is the term used for an impermeable layer that inhibits the flow of groundwater? | Aquiclude (accept: aquifuge) | Hydrology and Oceanography › Water Cycle and Fresh Water | Clude means to close, as in exclude. An aquiclude closes off the water. |
 | S13-R08-B09 | Bonus | Which of the following sediment types would make the best aquiclude? W) Clay X) Sand Y) Gravel Z) Cobbles | W) Clay | Hydrology and Oceanography › Water Cycle and Fresh Water | Clay has the smallest spaces, so water can hardly pass. Sand, gravel and cobbles let it run through. |
 | S11-R07-B21 | Bonus | Which of the following materials could potentially be found directly underneath a perched water table? W) Sand X) Clay Y) Gravel Z) Silt | X) Clay | Hydrology and Oceanography › Water Cycle and Fresh Water | A perched water table sits on a layer that water cannot pass. Clay is the one that blocks water. |
 
-## 603. The water table
+## 604. The water table
 
 - **Focus:** The water table is the top of the ground that is full of water. It rises after wet weather and falls in dry times or when wells pump a lot.
 - **Lesson:** [8.14 Groundwater](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/08%3A_Earth's_Fresh_Water/8.14%3A_Groundwater), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9041,23 +9051,23 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S11-R01-TU06 | Toss-up | Which of the following is true about the water table? W) It is deeper in summer than winter X) It does not vary under high pumping rates Y) It varies due to precipitation amounts Z) It is constant throughout the year | Y) It varies due to precipitation amounts | Hydrology and Oceanography › Water Cycle and Fresh Water | Rain soaks in and raises the water table. It changes with the seasons and with pumping, so it is never constant. |
+| S11-R01-TU06 | Toss-up | Which of the following is true about the water table? W) It is deeper in summer than winter X) It does not vary under high pumping rates Y) It varies due to precipitation amounts Z) It is constant throughout the year | Y) It varies due to precipitation amounts | Hydrology and Oceanography › Water Cycle and Fresh Water | Rain soaks in and raises the water table. It changes with the seasons and with pumping, so it is never constant. It is often deeper in summer, but not in every climate. |
 | S13-R17-B22 | Bonus | Identify all of the following three statements that are TRUE of losing streams: 1) Water will tend to flow from the stream to the underlying groundwater system; 2) The water table is above the top of the stream; 3) Losing streams are common in karst topography. | 1, 3 | Hydrology and Oceanography › Water Cycle and Fresh Water | A losing stream gives water to the ground, so the water table is below it. Karst has many cracks and caves that let the water sink. |
 | S13-R04-B04 | Bonus | Geochemists at Pacific Northwest National Lab are studying the mixing between groundwater and river water. This phenomenon can only occur when what specific level, the upper surface of the zone of saturation, is at the surface of a river bed? | Water table | Hydrology and Oceanography › Water Cycle and Fresh Water | The top of the zone of saturation is the water table. When it meets the river bed, groundwater and river water can mix. |
 
-## 604. Pumping too much groundwater
+## 605. Pumping too much groundwater
 
-- **Focus:** When a well pumps faster than rain refills the aquifer, the water table drops around it in the shape of a cone. The land above may also sink, which is subsidence.
+- **Focus:** When a well pumps out water, the water table drops around it in the shape of a cone. If pumping stays faster than refilling, the cone keeps growing, and the land above may sink, which is subsidence.
 - **Lesson:** [11 Water](https://slcc.pressbooks.pub/introgeology/chapter/11-water/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
 - **Where to look:** The part headed 11.6.6 Groundwater mining and subsidence.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S11-R11-TU15 | Toss-up | Which statement best describes the conditions under which a cone of depression forms? W) The water table rises in a local area X) Shallow wells run dry Y) Recharge rates exceed pumping rates Z) Pumping rates exceed recharge rates | Z) Pumping rates exceed recharge rates | Hydrology and Oceanography › Water Cycle and Fresh Water | Pumping must beat recharge for the water level to drop around the well. |
+| S11-R11-TU15 | Toss-up | Which statement best describes the conditions under which a cone of depression forms? W) The water table rises in a local area X) Shallow wells run dry Y) Recharge rates exceed pumping rates Z) Pumping rates exceed recharge rates | Z) Pumping rates exceed recharge rates | Hydrology and Oceanography › Water Cycle and Fresh Water | The cone forms because the well takes water out faster than new water flows in to replace it. |
 | S12-R15-B15 | Bonus | Local water table levels vary over time in response to a variety of factors. Which of the following statements best describes the cause of the formation of a "cone of depression?" W) Pumping rate exceeds recharge rate in an aquifer X) Water flows out of the aquifer into a gaining stream Y) Permeability [pur-mee-ah-BIL-ih tee] decreases due to a drought Z) A flowing artesian well remains upcapped for a long period of time | W) Pumping rate exceeds recharge rate in an aquifer | Hydrology and Oceanography › Water Cycle and Fresh Water | Recharge is water soaking back in. When pumping is faster than recharge, the cone forms. |
 | S11-R07-B01 | Bonus | Which of the following is the term for a downward shift of the Earth's surface caused by excess removal of ground water? W) Slippage X) Aseismic creep Y) Subsidence Z) Erosion | Y) Subsidence | Hydrology and Oceanography › Water Cycle and Fresh Water | The water held the grains apart. Without it the ground packs down and sinks, which is subsidence. |
 
-## 605. Where Earth's water is
+## 606. Where Earth's water is
 
 - **Focus:** About 97 percent of Earth's water is in the oceans. Most of the fresh water is ice, then groundwater, and lakes, rivers and the air hold only a little.
 
@@ -9080,7 +9090,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R07-B13 | Bonus | Rank the following three reservoirs of ice in order of increasing percentage of Earth's freshwater: 1) Ice sheets; 2) Sea ice; 3) Alpine glaciers. | 2, 3, 1 | Hydrology and Oceanography › Water Cycle and Fresh Water | Sea ice is thin. The ice sheets of Antarctica and Greenland hold about 99 percent of glacier ice, far more than mountain glaciers. |
 | S13-R02-B09 | Bonus | Rank the following three reservoirs of Earth's water supply from largest to smallest: 1) Ground water; 2) Lakes; 3) Glaciers | 3, 1, 2 | Hydrology and Oceanography › Water Cycle and Fresh Water | Glaciers and ice sheets come first, then groundwater, then lakes. |
 
-## 606. Lakes and wetlands
+## 607. Lakes and wetlands
 
 - **Focus:** Most lakes have a river flowing out, but an endorheic lake does not, so water leaves mostly by evaporating and salt usually builds up. Lakes also mix from top to bottom, some twice a year and some never.
 - **Lesson:** [8.10 Ponds and Lakes](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/08%3A_Earth's_Fresh_Water/8.10%3A_Ponds_and_Lakes), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9094,7 +9104,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R15-B02 | Bonus | An endorheic [endo-REE-ik] lake lacks which of the following features? W) Fish X) Confining aquitard Y) River outlets Z) Annual turnover cycle | Y) River outlets | Hydrology and Oceanography › Water Cycle and Fresh Water | Endorheic means that no river flows out. |
 | S11-R11-B13 | Bonus | What freshwater lake is 1,700 meters deep, currently believed to be the deepest freshwater lake on Earth, and is estimated to house 20 percent of Earth's unfrozen fresh water? W) Lake Victoria X) Lake Superior Y) Lake Erie Z) Lake Baikal | Z) Lake Baikal | Hydrology and Oceanography › Water Cycle and Fresh Water | Lake Baikal is in Siberia, in Russia. It is the deepest and oldest lake. |
 
-## 607. Where rivers meet the sea
+## 608. Where rivers meet the sea
 
 - **Focus:** In an estuary, fresh river water mixes with salty seawater. The mix is called brackish water.
 - **Lesson:** [13.6 Estuaries](https://rwu.pressbooks.pub/webboceanography/chapter/13-6-estuaries/), Introduction to Oceanography, Roger Williams University. Level: high school. Type: web page.
@@ -9104,7 +9114,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R08-TU03 | Toss-up | The often brackish feature formed where a river meets the sea is called what? | Estuary | Hydrology and Oceanography › Water Cycle and Fresh Water | Brackish means partly salty, which is the sign of an estuary. A delta is built of sediment, not water. |
 
-## 608. Geysers
+## 609. Geysers
 
 - **Focus:** A geyser is a hot spring that erupts. Magma heats water in narrow underground cracks until it turns to steam and throws the water out.
 - **Lesson:** [7.12 Hot Springs and Geysers](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/07%3A_Geological_Activity_and_Volcanoes/7.12%3A_Hot_Springs_and_Geysers), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9114,7 +9124,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S16-R01-B15 | Bonus | Which of the following best describes how geysers form? W) Spontaneous eruption from a pressurized, confined aquifer X) Separation of water-rich magma from molten rock as it cools and crystallizes Y) Superheating of groundwater by a nearby magma chamber Z) Squeezing of groundwater out of fractured rock by tectonic forces | Y) Superheating of groundwater by a nearby magma chamber | Hydrology and Oceanography › Water Cycle and Fresh Water | Magma nearby heats the water far above its normal boiling point. It then flashes to steam, as at Old Faithful. |
 
-## 609. Rivers colored by dissolved metal
+## 610. Rivers colored by dissolved metal
 
 - **Focus:** Water that runs over sulfide minerals becomes acid and dissolves metals. Dissolved iron can turn a river red or orange.
 - **Lesson:** [16 Energy and Mineral Resources](https://slcc.pressbooks.pub/introgeology/chapter/16-energy-and-mineral-resources/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -9124,7 +9134,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R11-B01 | Bonus | The Rio Tinto river in Spain is so named because of its red hue, which is derived from what abundant dissolved ion? | Iron(III) (accept: Fe³⁺, ferric iron; do not accept: iron) | Hydrology and Oceanography › Water Cycle and Fresh Water | Rio Tinto runs through an old mining area full of iron sulfide. Iron(III), like the iron in rust, gives the red color. |
 
-## 610. From ice to vapor and back
+## 611. From ice to vapor and back
 
 - **Focus:** Water can skip the liquid state. Sublimation is ice turning straight into vapor, and deposition is vapor turning straight into ice.
 - **Lesson:** [8.3 The Water Cycle](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/08%3A_Earth's_Fresh_Water/8.03%3A_The_Water_Cycle), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9135,7 +9145,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R01-TU23 | Toss-up | You are a mountaineer preparing to summit Mt. Everest. Over the course of your climb, you notice that the mountain is losing snow cover without any signs of physical removal from wind or melting. What phase change are you observing? | Sublimation | Hydrology and Oceanography › Water Cycle and Fresh Water | The snow disappears without melting, so it goes from solid to gas. That is sublimation. |
 | S13-R10-B15 | Bonus | Hoarfrost is produced when water vapor undergoes what physical change? | Deposition | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Frost forms when water vapor in the air turns straight into ice crystals. That is deposition. |
 
-## 611. Layers of the atmosphere
+## 612. Layers of the atmosphere
 
 - **Focus:** From the ground up, the layers are the troposphere, stratosphere, mesosphere, thermosphere and exosphere. Weather happens in the troposphere, and the ozone layer is in the stratosphere.
 
@@ -9145,6 +9155,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Stratosphere | 2 | Ozone layer |
 | Mesosphere | 3 | Meteors burn up |
 | Thermosphere | 4 | Auroras, very thin air |
+| Exosphere | 5 | Fades into space |
 
 - **Lesson:** [Layers of Earth's Atmosphere](https://scied.ucar.edu/learning-zone/atmosphere/layers-earths-atmosphere), UCAR Center for Science Education. Level: high school. Type: web page.
 - **Where to look:** The main text of the page.
@@ -9157,7 +9168,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R15-B18 | Bonus | The stratopause is the boundary between what two layers of the Earth’s atmosphere? | Stratosphere and mesosphere | Weather, Atmosphere and Climate › Atmosphere Structure and Composition | Pause means the end of a layer. The stratopause ends the stratosphere, and the mesosphere starts above it. |
 | S13-R08-B02 | Bonus | Which of the following layers of the atmosphere is closest to earth's surface? W) Exosphere X) Thermosphere Y) Mesosphere Z) Stratosphere | Z) Stratosphere | Weather, Atmosphere and Climate › Atmosphere Structure and Composition | The troposphere is not among the choices. The stratosphere is the next layer up. |
 
-## 612. Good ozone and bad ozone
+## 613. Good ozone and bad ozone
 
 - **Focus:** Ozone high in the stratosphere absorbs harmful ultraviolet light from the Sun. Ozone near the ground is part of smog and harms lungs and crops.
 - **Lesson:** [10.7 Stratosphere](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/10%3A_Atmospheric_Processes/10.07%3A_Stratosphere), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9170,7 +9181,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R11-TU18 | Toss-up | Which of the following molecules contributes the most to the absorption of UV light in the stratosphere? W) Carbon dioxide X) Water vapor Y) Methane Z) Ozone | Z) Ozone | Weather, Atmosphere and Climate › Atmosphere Structure and Composition | Ozone, O₃, absorbs ultraviolet light. The other three mostly absorb infrared light instead. |
 | S11-R10-B15 | Bonus | What layer of the atmosphere is the location of the ozone layer? | Stratosphere | Weather, Atmosphere and Climate › Atmosphere Structure and Composition | The ozone layer is in the lower stratosphere, about 15 to 35 kilometers up. |
 
-## 613. What air is made of
+## 614. What air is made of
 
 - **Focus:** Dry air is about 78 percent nitrogen, 21 percent oxygen and 0.9 percent argon. The amount of water vapor changes from almost none to about 4 percent.
 - **Lesson:** [10.2 Composition of the Atmosphere](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/10%3A_Atmospheric_Processes/10.02%3A_Composition_of_the_Atmosphere), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9182,7 +9193,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R13-TU20 | Toss-up | What greenhouse gas can comprise up to 4 percent of the Earth’s atmosphere? | Water (accept: water vapor) | Weather, Atmosphere and Climate › Atmosphere Structure and Composition | Water vapor is the gas that varies most, up to about 4 percent in hot, wet places. Carbon dioxide is only about 0.04 percent. |
 | S11-R17-B09 | Bonus | Order the following four gasses from most to least abundant in Earth's atmosphere: 1) Argon; 2) Nitrogen; 3) Helium; 4) Oxygen. | 2, 4, 1, 3 | Weather, Atmosphere and Climate › Atmosphere Structure and Composition | Nitrogen is first, oxygen second and argon third. Helium is only a trace. |
 
-## 614. How the air changed
+## 615. How the air changed
 
 - **Focus:** Earth's early air came from gases released by volcanoes. Later it was mostly nitrogen and carbon dioxide, and oxygen built up only after tiny living things began photosynthesis.
 - **Lesson:** [16.4 Early Atmosphere and Oceans](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/16%3A_Earth's_History/16.04%3A_Early_Atmosphere_and_Oceans), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9193,7 +9204,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R17-B22 | Bonus | Place the following three descriptions of Earth’s atmosphere in chronological order: 1) Primarily nitrogen and oxygen; 2) Dominated by outgassing of gases trapped in Earth's interior; 3) Primarily nitrogen and carbon dioxide. | 2, 3, 1 | Weather, Atmosphere and Climate › Atmosphere Structure and Composition | First came gases from inside Earth, then nitrogen with carbon dioxide, and last today's nitrogen with oxygen. |
 | S13-R14-B01 | Bonus | Which of the following is believed to have led to the oxygenation of Earth’s atmosphere approximately 2.4 billion years ago? W) Increase in the photolysis [foh-TAWL-ih-sis] of water by UV radiation X) Evolution of oxygenic photosynthesis Y) Increase in volcanic outgassing Z) Collision with a comet | X) Evolution of oxygenic photosynthesis | Weather, Atmosphere and Climate › Atmosphere Structure and Composition | Cyanobacteria made oxygen by photosynthesis. The rise about 2.4 billion years ago is called the Great Oxidation Event. |
 
-## 615. Air pressure and height
+## 616. Air pressure and height
 
 - **Focus:** Air pressure is the weight of the air above pressing on each area. It drops quickly with height, and half of the air lies below about 5.5 kilometers.
 - **Lesson:** [10.3 Pressure and Density of the Atmosphere](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/10%3A_Atmospheric_Processes/10.03%3A_Pressure_and_Density_of_the_Atmosphere), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9205,7 +9216,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R03-TU13 | Toss-up | Which of the following units is not used to measure atmospheric pressure? W) Pounds X) Millibars Y) Kilopascals Z) Atmospheres | W) Pounds | Weather, Atmosphere and Climate › Atmosphere Structure and Composition | Pressure is force divided by area. Pounds measure only force, so the unit would have to be pounds per square inch. |
 | S12-R09-TU20 | Toss-up | Which of the following numbers of kilometers is closest to the altitude at which Earth’s atmospheric pressure is half that of the surface? W) 3 X) 5.5 Y) 7.5 Z) 10.5 | X) 5.5 | Weather, Atmosphere and Climate › Atmosphere Structure and Composition | Pressure falls by about half for each 5.5 kilometers near the ground. |
 
-## 616. Reflecting sunlight
+## 617. Reflecting sunlight
 
 - **Focus:** Albedo is the share of light that a surface reflects. Snow and clouds have a high albedo, and dark ocean or forest has a low one.
 - **Lesson:** [8.1 Earth’s Heat Budget](https://rwu.pressbooks.pub/webboceanography/chapter/8-1-earths-heat-budget/), Introduction to Oceanography, Roger Williams University. Level: high school. Type: web page.
@@ -9216,7 +9227,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R01-TU18 | Toss-up | What is the term for the percentage of light reflected by an object? | Albedo | Weather, Atmosphere and Climate › Climate and Climate Change | Albedo comes from the Latin word for white. White things reflect most light. |
 | S16-R08-TU09 | Toss-up | Earth reflects approximately 30% of the light it receives from the Sun back into space. Which of the following components of Earth is responsible for the predominant portion of this reflectivity? W) Clouds X) Atmospheric gasses Y) Land surface Z) Ocean surface | W) Clouds | Weather, Atmosphere and Climate › Climate and Climate Change | Clouds are bright and cover about two thirds of Earth, so they reflect most of the light that is sent back. |
 
-## 617. El Niño and La Niña
+## 618. El Niño and La Niña
 
 - **Focus:** In El Niño, the trade winds weaken and warm water spreads to the eastern Pacific. In La Niña, the trade winds are strong and the eastern Pacific is cooler than normal.
 
@@ -9234,10 +9245,10 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R09-TU01 | Toss-up | A persistent drop in sea surface temperatures across the Eastern equatorial Pacific is indicative of what oscillatory [AW-sil-ah-tory] global phenomenon? | La Niña | Weather, Atmosphere and Climate › Climate and Climate Change | A drop in temperature in the eastern Pacific is the cool phase, La Niña. |
 | S12-R12-TU06 | Toss-up | Which of the following is an effect of El Niño on the southern United States' climate? W) An increase in tornadoes X) Fewer rainfalls Y) Drier winters Z) Warmer winters | W) An increase in tornadoes | Weather, Atmosphere and Climate › Climate and Climate Change | El Niño winters in the southern states are often cooler and wetter. Stronger storms can bring more tornadoes to places such as Florida. |
 | S11-R04-B12 | Bonus | ENSO is an acronym for an irregular periodical variation in sea surface temperatures and winds in the eastern tropical Pacific Ocean. What does ENSO stand for? | El Niño–Southern Oscillation | Weather, Atmosphere and Climate › Climate and Climate Change | EN is El Niño, the ocean part. SO is Southern Oscillation, the change in air pressure. |
-| S13-R16-B03 | Bonus | Which of the following typically occurs during El Niño? W) Trade winds blow east to west along the equator X) Australia has increased rainfall Y) A band of warm water develops in the eastern Pacific Z) The Atlantic hurricane season is more severe | Y) A band of warm water develops in the eastern Pacific | Weather, Atmosphere and Climate › Climate and Climate Change | Warm water moves east. Australia is usually drier, and there are fewer Atlantic hurricanes. |
+| S13-R16-B03 | Bonus | Which of the following typically occurs during El Niño? W) Trade winds blow east to west along the equator X) Australia has increased rainfall Y) A band of warm water develops in the eastern Pacific Z) The Atlantic hurricane season is more severe | Y) A band of warm water develops in the eastern Pacific | Weather, Atmosphere and Climate › Climate and Climate Change | Warm water moves east. Australia is usually drier, and there are fewer Atlantic hurricanes. The east-to-west trade winds get weaker. |
 | S11-R02-B15 | Bonus | A cooler-than-normal sea surface temperature in the central and eastern Pacific Ocean, near the equator off the west coast of South America is known as what? | La Niña | Weather, Atmosphere and Climate › Climate and Climate Change | La Niña is the cool side of the cycle and El Niño is the warm side. Strong trade winds push warm water west, and cold water rises near South America. |
 
-## 618. Why the tropics are warm
+## 619. Why the tropics are warm
 
 - **Focus:** Near the equator, sunlight comes down almost straight and is concentrated on a small area. Near the poles it arrives at a slant, so the same light spreads over more ground and passes through more air.
 - **Lesson:** [10.15 Solar Energy and Latitude](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/10%3A_Atmospheric_Processes/10.15%3A_Solar_Energy_and_Latitude), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9248,7 +9259,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R04-TU16 | Toss-up | Why are tropical regions of Earth warmer than polar regions? W) The atmosphere's circulation transports heat from polar regions to tropical regions X) The ocean's circulation transports heat from polar regions to tropical regions Y) Earth's spherical shape means that tropical regions are closer to the Sun than polar regions Z) Earth's spherical shape means that tropical regions receive more direct solar radiation than polar regions | Z) Earth's spherical shape means that tropical regions receive more direct solar radiation than polar regions | Weather, Atmosphere and Climate › Climate and Climate Change | The curve of Earth makes sunlight hit the tropics more directly. The difference in distance to the Sun is far too small to matter. |
 | S15-R02-B11 | Bonus | The North Pole receives 24-hour sunlight during the summer, but is still colder than most temperate latitudes. Identify all of the following three phenomena that significantly contribute to this effect: 1) The pole is farther away from the Sun; 2) Light passes through more atmosphere before hitting the surface at the poles; 3) The incident angle of the Sun’s rays is more oblique at the poles. | 2, 3 | Astronomy and Space Science › Earth, Moon and Sun Interactions | Sunlight at the pole comes in at a low slant and through more air, so it is weak. The change in distance is tiny. |
 
-## 619. Weather and climate
+## 620. Weather and climate
 
 - **Focus:** Weather is what the air is like today, and climate is the average over about 30 years. A Mediterranean climate has mild, wet winters and warm, dry summers.
 - **Lesson:** [12.1 Weather vs. Climate](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/12%3A_Climate/12.01%3A_Weather_vs._Climate), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9260,9 +9271,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R11-TU01 | Toss-up | Cape Town, South Africa has a Mediterranean climate. Which of the following statements best describes the climate of Cape Town on average? W) Winters have higher temperature and more precipitation than summers X) Winters have higher temperature and less precipitation than summers Y) Winters have lower temperature and more precipitation than summers Z) Winters have lower temperature and less precipitation than summers | Y) Winters have lower temperature and more precipitation than summers | Weather, Atmosphere and Climate › Climate and Climate Change | A Mediterranean climate has dry summers, so winter is cooler and wetter. |
 | S13-R12-B21 | Bonus | What continent has the lowest amount of annual rainfall per unit area? | Antarctica | Weather, Atmosphere and Climate › Climate and Climate Change | Very cold air holds almost no water vapor. Antarctica gets so little snow that it is a desert. |
 
-## 620. How water steadies the temperature
+## 621. How water steadies the temperature
 
-- **Focus:** Water has a high heat capacity, so it warms and cools slowly. Places near the sea have mild seasons, while places far inland have hot summers and very cold winters.
+- **Focus:** Water has a high heat capacity, so it warms and cools slowly. Places near the sea have mild seasons, while places far inland have hotter summers and colder winters.
 - **Lesson:** [12.4 Effect of Continental Position on Climate](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/12%3A_Climate/12.04%3A_Effect_of_Continental_Position_on_Climate), CK-12 on LibreTexts. Level: high school. Type: web page.
 - **Where to look:** The main text of the page.
 
@@ -9273,7 +9284,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R02-B07 | Bonus | Which of the following best describes why the annual temperature range at most latitudes in the Southern Hemisphere is less than that in the Northern Hemisphere? W) Earth is closer to the Sun in the Southern Hemisphere summer X) A larger percentage of the Southern Hemisphere is mountainous Y) There are more cloudy days over the Southern Hemisphere Z) A larger percentage of the Southern Hemisphere is covered by water | Z) A larger percentage of the Southern Hemisphere is covered by water | Weather, Atmosphere and Climate › Climate and Climate Change | The Southern Hemisphere is about 81 percent ocean. Water changes temperature slowly, so the seasons differ less. |
 | S14-R04-B15 | Bonus | Which of the following locations on Earth will likely have the largest difference in average temperature between the months of July and January? W) Indonesia X) Congo basin Y) British Isles Z) Inland Siberia | Z) Inland Siberia | Weather, Atmosphere and Climate › Climate and Climate Change | Inland Siberia is far from any warm ocean and far north, so it has a huge change between seasons. The tropics hardly change. |
 
-## 621. Greenhouse gases
+## 622. Greenhouse gases
 
 - **Focus:** Greenhouse gases let sunlight in and slow the escape of heat. Water vapor causes the largest share of the natural effect, and carbon dioxide, methane and nitrous oxide add to it.
 - **Lesson:** [15 Global Climate Change](https://slcc.pressbooks.pub/introgeology/chapter/15-global-climate-change/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -9284,7 +9295,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R05-TU18 | Toss-up | What greenhouse gas is responsible for the greatest proportion of Earth’s greenhouse warming? | Water (accept: water vapor) | Weather, Atmosphere and Climate › Climate and Climate Change | There is far more water vapor in the air than carbon dioxide, so it does about half of the warming. People mainly change the carbon dioxide. |
 | S16-R07-B14 | Bonus | Denitrification [dee-ny-trih- fih-KAY-shun] by bacteria in very low oxygen environments can lead to the production of what potent greenhouse gas? | Nitrous oxide (accept: N₂O, dinitrogen monoxide) | Weather, Atmosphere and Climate › Climate and Climate Change | Denitrifying bacteria turn nitrate into nitrogen gas, and some stops partway as nitrous oxide, N₂O. It warms far more than the same mass of carbon dioxide. |
 
-## 622. The Keeling curve
+## 623. The Keeling curve
 
 - **Focus:** The Keeling curve shows carbon dioxide in the air measured in Hawaii since 1958. It rises over the years and has a small wave up and down each year.
 - **Lesson:** [15 Global Climate Change](https://slcc.pressbooks.pub/introgeology/chapter/15-global-climate-change/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -9294,7 +9305,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R15-B08 | Bonus | What do the peaks and valleys in the Keeling curve represent? W) Years of economic recession and reduced carbon emissions X) Successful campaigns by environmental groups Y) Volcanic eruptions and offgassing from glacial melt Z) The seasonal variation of carbon uptake by land plants | Z) The seasonal variation of carbon uptake by land plants | Weather, Atmosphere and Climate › Climate and Climate Change | Northern land plants take in carbon dioxide in spring and summer, so the curve dips. In fall and winter it goes back up. |
 
-## 623. Ancient air in ice
+## 624. Ancient air in ice
 
 - **Focus:** Snow traps bubbles of air as it turns to glacier ice. Scientists drill long ice cores and measure the old air inside.
 - **Lesson:** [15 Global Climate Change](https://slcc.pressbooks.pub/introgeology/chapter/15-global-climate-change/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -9304,7 +9315,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R09-TU16 | Toss-up | Which of the following locations would you study if you wanted to collect a sample of atmospheric carbon dioxide from one thousand years ago? W) Sea floor sediment X) Glacier ice Y) Sand dunes Z) Ocean water | X) Glacier ice | Weather, Atmosphere and Climate › Climate and Climate Change | Only the ice keeps real bubbles of old air. Air trapped a thousand years ago is still there. |
 
-## 624. Why sea level rises
+## 625. Why sea level rises
 
 - **Focus:** Sea level rises when ice on land melts into the sea and when warm water expands. Ice that already floats raises it hardly at all when it melts.
 - **Lesson:** [13.7 Sea Level Change](https://rwu.pressbooks.pub/webboceanography/chapter/13-7-sea-level-change/), Introduction to Oceanography, Roger Williams University. Level: high school. Type: web page.
@@ -9314,7 +9325,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R03-TU23 | Toss-up | Which of the following would NOT contribute to sea level rise? W) Land subsidence X) Thermal expansion of seawater Y) Melting of sea ice Z) Melting of continental glaciers | Y) Melting of sea ice | Weather, Atmosphere and Climate › Climate and Climate Change | Sea ice is floating, so it already pushes aside its own weight of water. Try it with an ice cube in a full glass. |
 
-## 625. Climate feedback
+## 626. Climate feedback
 
 - **Focus:** A feedback is a result that acts back on its cause. Negative feedback works against the change, and positive feedback makes it larger.
 - **Lesson:** [15 Global Climate Change](https://slcc.pressbooks.pub/introgeology/chapter/15-global-climate-change/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -9324,7 +9335,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S14-R15-TU05 | Toss-up | Scientists at Brookhaven National Lab are studying how increasing atmospheric carbon dioxide and increasing Arctic temperatures may result in greater Arctic carbon dioxide uptake as plants begin to grow there. Which of these most closely describes this example? W) Feedforward regulation X) Cyclic regulation Y) Positive feedback Z) Negative feedback | Z) Negative feedback | Weather, Atmosphere and Climate › Climate and Climate Change | More carbon dioxide leads to more plants, and they take some of it out. The result works against the change, so it is negative feedback. |
 
-## 626. The global winds
+## 627. The global winds
 
 - **Focus:** The trade winds blow from the east in the tropics, and the westerlies blow from the west in the middle latitudes. The trade winds of both hemispheres meet near the equator.
 
@@ -9346,7 +9357,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R10-TU11 | Toss-up | Which of the following blows from west to east over Kansas and Tennessee? W) Trade winds X) Jet stream Y) Prevailing easterlies Z) Prevailing westerlies | Z) Prevailing westerlies | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Kansas and Tennessee are in the middle latitudes, the belt of the westerlies. The jet stream is high in the air and is not a surface wind belt. |
 | S11-R10-B07 | Bonus | What is the primary source for winds on the terrestrial planets? | Sunlight | Weather, Atmosphere and Climate › Weather Systems and Phenomena | The Sun heats a planet unevenly, and air moves from cool, high pressure to warm, low pressure. |
 
-## 627. The jet stream
+## 628. The jet stream
 
 - **Focus:** A jet stream is a narrow band of very fast wind near the top of the troposphere. It blows from west to east.
 - **Lesson:** [10.20 Global Wind Belts](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/10%3A_Atmospheric_Processes/10.20%3A_Global_Wind_Belts), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9356,7 +9367,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R15-TU15 | Toss-up | The Japanese used a powerful weather force to send balloons with bombs across the Pacific to the US during WWII. This relied on what strong westerly air current located near the tropopause? | The jet stream | Weather, Atmosphere and Climate › Weather Systems and Phenomena | The balloons rose into the fast west wind high above Japan, and it carried them to North America. |
 
-## 628. Sea breezes and monsoons
+## 629. Sea breezes and monsoons
 
 - **Focus:** Land heats and cools faster than water. By day, cool air blows in from the sea, by night it blows out from the land, and a monsoon does the same thing over whole seasons.
 - **Lesson:** [10.19 Local Winds](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/10%3A_Atmospheric_Processes/10.19%3A_Local_Winds), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9368,7 +9379,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R08-B15 | Bonus | Which of the following statements is FALSE regarding sea and land breezes? W) They result from the differential heating of sea and land X) Sea breezes typically occur at night Y) Land breezes blow from land to sea Z) They are paired with a compensatory high-altitude wind blowing in the opposite direction | X) Sea breezes typically occur at night | Weather, Atmosphere and Climate › Weather Systems and Phenomena | A sea breeze blows by day, when the land is warmer than the sea. At night the breeze comes from the land. |
 | S14-R03-B02 | Bonus | A wind that reverses direction based on the season, a scenario most notable for determining rainfall in South Asia, is characteristic of what type of weather system? | Monsoon | Weather, Atmosphere and Climate › Weather Systems and Phenomena | In summer the wind blows from the ocean and brings heavy rain to India. In winter it reverses. |
 
-## 629. Humidity
+## 630. Humidity
 
 - **Focus:** Humidity is the amount of water vapor in the air. Relative humidity compares the vapor in the air with the most it can hold at that temperature.
 - **Lesson:** [11.2 Humidity](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/11%3A_Weather/11.02%3A_Humidity), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9379,7 +9390,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R10-TU11 | Toss-up | Relative humidity is calculated using what two quantities? W) Water vapor pressure and total atmospheric pressure X) Temperature and total atmospheric pressure Y) Water vapor pressure and saturation vapor pressure Z) Temperature and saturation vapor pressure | Y) Water vapor pressure and saturation vapor pressure | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Relative humidity is the vapor pressure now divided by the vapor pressure when the air is full, or saturated. |
 | S16-R03-TU12 | Toss-up | What term is used to describe the number density of water vapor in the air? W) Condensation X) Humidity Y) Salinity Z) Telemetry [tel-EM-eh-tree] | X) Humidity | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Water vapor in the air is humidity. Salinity is for salt. |
 
-## 630. Lightning and thunder
+## 631. Lightning and thunder
 
 - **Focus:** Ice and water bumping inside a storm cloud separate the charges, usually with positive on top and negative at the bottom. Light reaches you at once, but sound takes about 3 seconds for each kilometer.
 - **Lesson:** [11.9 Thunderstorms](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/11%3A_Weather/11.09%3A_Thunderstorms), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9391,7 +9402,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R06-B10 | Bonus | Just before a lightning strike, how is charge distributed in a rain cloud? W) Negative at the base and top, positive in the center X) Positive at the base and top, negative in the center Y) Negative at the base, positive at the top Z) Positive at the base, negative at the top | Y) Negative at the base, positive at the top | Weather, Atmosphere and Climate › Weather Systems and Phenomena | The bottom of the cloud is negative and the top is positive. The negative bottom draws positive charge in the ground below it. |
 | S13-R03-B23 | Bonus | If you see lightning and hear the thunder 15 seconds later, then, to the nearest whole kilometer, how far away was the lightning strike? | 5 | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Sound travels about 0.34 kilometers per second. 15 times 0.34 is about 5. |
 
-## 631. Hurricanes
+## 632. Hurricanes
 
 - **Focus:** Hurricanes are huge tropical storms that turn around a calm eye and get their energy from warm ocean water. The Saffir-Simpson scale rates them from 1 to 5 by wind speed.
 
@@ -9412,7 +9423,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R09-B20 | Bonus | The Saffir-Simpson [SAH-fur-SIMP-sun] scale is used to classify what? | Hurricanes (accept: hurricane wind speed, maximum sustained hurricane wind speed) | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Saffir-Simpson has categories 1 to 5 for hurricanes. |
 | S11-R03-B06 | Bonus | Hurricanes are rated by categories on what five-point scale? W) Fujita scale X) Richter scale Y) Torino scale Z) Saffir-Simpson scale | Z) Saffir-Simpson scale | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Hurricanes use Saffir-Simpson. Fujita is for tornadoes, Richter for earthquakes and Torino for asteroids. |
 
-## 632. Tornadoes
+## 633. Tornadoes
 
 - **Focus:** A tornado is a fast-spinning column of air that reaches from a thunderstorm to the ground. The Enhanced Fujita scale rates it from 0 to 5 by the damage it leaves.
 - **Lesson:** [11.10 Tornadoes](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/11%3A_Weather/11.10%3A_Tornadoes), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9425,7 +9436,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R16-B19 | Bonus | Identify all of the following three comparisons of hurricanes and tornadoes that are true: 1) In the Northern Hemisphere, hurricanes and tornados both rotate clockwise; 2) Tornadoes typically require a significant temperature gradient to form, while hurricanes do not; 3) The maximum sustained wind speeds of the strongest observed tornadoes are greater than those of the strongest observed hurricanes. | 2 and 3 | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Both usually turn counterclockwise in the north, so statement 1 is false. Tornado storms often form where warm and cold air meet, and the strongest tornado winds top 480 kilometers per hour. |
 | S12-R06-B19 | Bonus | What number denotes the most damaging tornado strength on the Enhanced Fujita scale? | 5 | Weather, Atmosphere and Climate › Weather Systems and Phenomena | The scale runs from EF0 to EF5, so 5 is the most damaging. |
 
-## 633. Downbursts
+## 634. Downbursts
 
 - **Focus:** Not all damaging storm winds spin. A downburst is air that rushes down from a thunderstorm and spreads out when it hits the ground.
 - **Lesson:** [How Do Downbursts Form?](https://www.weather.gov/lmk/downburst), National Weather Service. Level: high school. Type: web page.
@@ -9435,7 +9446,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R01-B20 | Bonus | What is the name for a strong ground-level wind system that emanates from a point source above and blows radially from the point of contact at ground level? W) Waterspout X) Downburst Y) Fire storm Z) Jet stream | X) Downburst | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Air bursts down and spreads out in all directions, like water from a tap hitting a sink. |
 
-## 634. Derechos
+## 635. Derechos
 
 - **Focus:** A derecho is a long-lasting windstorm made by a line of fast-moving thunderstorms. Its winds blow straight ahead and do not spin like a tornado.
 - **Lesson:** [What is a derecho?](https://extension.sdstate.edu/what-derecho), South Dakota State University Extension. Level: high school. Type: web page.
@@ -9445,7 +9456,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R06-B03 | Bonus | Which of the following is a widespread and long-lived, violent convectively- induced straight-line windstorm that is associated with a fast-moving band of severe thunderstorms usually taking the form of a bow echo? W) Polar front X) Derecho Y) Haboob Z) Line echo wave pattern | X) Derecho | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Derecho is Spanish for straight. A haboob is a dust storm. |
 
-## 635. Kinds of clouds
+## 636. Kinds of clouds
 
 - **Focus:** Cirrus clouds are high and wispy, alto clouds are at middle height, and stratus clouds are low and flat. Nimbus or nimbo means rain.
 
@@ -9467,7 +9478,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R02-TU18 | Toss-up | Brookhaven National Lab scientists are studying how sunlight can cause trace gases in the atmosphere to form aerosol particles, which can then seed the formation of clouds. What is the term for these particles? W) Fusion nuclei X) Condensation nuclei Y) Liquid crystal seeds Z) Soot | X) Condensation nuclei | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Water vapor needs a tiny surface to condense on. Such specks are called condensation nuclei. |
 | S12-R06-B04 | Bonus | Place the following three types of clouds in order of increasing altitude: 1) Altocumulus, 2) Stratus, 3) Cirrus. | 2, 1, 3 | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Stratus is low, altocumulus is in the middle and cirrus is high. |
 
-## 636. Kinds of precipitation
+## 637. Kinds of precipitation
 
 - **Focus:** Sleet is rain that freezes on its way down through cold air. Hail grows inside a thundercloud as strong rising winds hold up the ice while very cold water drops freeze onto it.
 - **Lesson:** [11.5 Precipitation](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/11%3A_Weather/11.05%3A_Precipitation), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9479,7 +9490,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R01-TU15 | Toss-up | Which form of precipitation is typically produced in large cumulonimbus [KYOOM-yoo-loh-NIM-bus] clouds when small ice pellets collect supercooled water droplets as they fall through the cloud? W) Glaze X) Sleet Y) Hail Z) Rime | Y) Hail | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Growing by collecting cold drops inside a cumulonimbus cloud is how hail forms. |
 | S14-R11-TU23 | Toss-up | Cities along the southern and eastern coasts of the Great Lakes often receive more precipitation during the winter than their counterparts across the Lakes due to what phenomenon? | Lake-effect snow (accept: lake effect) | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Cold wind picks up heat and water from the lakes and drops it as snow on the far shore. |
 
-## 637. Flash floods
+## 638. Flash floods
 
 - **Focus:** A flash flood rises within minutes or hours after very heavy rain. It is dangerous because there is little time to get away.
 - **Lesson:** [8.11 Flooding](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/08%3A_Earth's_Fresh_Water/8.11%3A_Flooding), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9489,7 +9500,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R06-TU04 | Toss-up | A flood arises within minutes due to heavy rains. Meteorologists refer to such a flood as what? | Flash flood | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Within minutes is the clue. Flash means very sudden. |
 
-## 638. Fronts and weather maps
+## 639. Fronts and weather maps
 
 - **Focus:** A front is the border between two air masses. A cold front is steep and fast and brings short, heavy storms, while a warm front is gentle and slow and brings long, light rain.
 
@@ -9498,7 +9509,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Cold | Cold air pushes under warm air, fast |
 | Warm | Warm air slides over cold air, slowly |
 | Occluded | A cold front catches a warm front |
-| Stationary | Neither air mass moves |
+| Stationary | Neither air mass pushes the other back |
 
 - **Lesson:** [11.7 Fronts](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/11%3A_Weather/11.07%3A_Fronts), CK-12 on LibreTexts. Level: high school. Type: web page.
 - **Where to look:** The main text of the page.
@@ -9510,7 +9521,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R09-TU19 | Toss-up | A line of thunderstoms that can form along or ahead of a cold front is known as which of the following? W) Squall line X) Rain shield Y) Wake low Z) Line echo wave pattern | W) Squall line | Weather, Atmosphere and Climate › Weather Systems and Phenomena | The storms stand in a line ahead of the front, and a squall is a sudden, strong wind. |
 | S13-R15-B05 | Bonus | Which of the following is characteristic of a cold front? W) Boundary between air masses has a gentle slope X) Typically preceded by cirrus clouds Y) Associated with moderate amounts of precipitation Z) It moves faster than a warm front | Z) It moves faster than a warm front | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Dense cold air pushes ahead quickly. The gentle slope, the cirrus clouds and the moderate rain belong to a warm front. |
 
-## 639. Where a rainbow appears
+## 640. Where a rainbow appears
 
 - **Focus:** A rainbow forms when raindrops bend and reflect sunlight back toward you. You see it only with the Sun behind you.
 - **Lesson:** [5.3 Spectroscopy in Astronomy](https://openstax.org/books/astronomy-2e/pages/5-3-spectroscopy-in-astronomy), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9520,9 +9531,9 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S14-R04-TU06 | Toss-up | Relative to an observer, the point that a rainbow is centered around is always directly opposite to what? | The Sun (accept: Sol) | Weather, Atmosphere and Climate › Weather Systems and Phenomena | The center of the bow is straight opposite the Sun, at the shadow of your head. |
 
-## 640. Phases of the Moon
+## 641. Phases of the Moon
 
-- **Focus:** Half of the Moon is always lit by the Sun, and the phase is how much of that half we see. A full set of phases takes about 29.5 days, with the light growing on the way to full moon.
+- **Focus:** Half of the Moon is lit by the Sun, except in a lunar eclipse, and the phase is how much of that half we see. A full set of phases takes about 29.5 days, with the light growing on the way to full moon.
 
 | Phase | Day | Rises about |
 |---|---|---|
@@ -9542,7 +9553,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R15-TU02 | Toss-up | What is the term for the line that separates night from day on the Moon? | Terminator | Astronomy and Space Science › Earth, Moon and Sun Interactions | The day side ends, or terminates, at this line. It is called the terminator. |
 | S13-R11-B12 | Bonus | Giving your answer to the nearest day, how many days after a new moon is a third quarter moon? | 22 | Astronomy and Space Science › Earth, Moon and Sun Interactions | Third quarter is three quarters of the way through 29.5 days, and 0.75 times 29.5 is about 22. |
 
-## 641. The length of a month
+## 642. The length of a month
 
 - **Focus:** The Moon circles Earth once in 27.3 days compared with the stars, which is a sidereal month. The phases take 29.5 days, because Earth also moves around the Sun in that time.
 - **Lesson:** [4.5 Phases and Motions of the Moon](https://openstax.org/books/astronomy-2e/pages/4-5-phases-and-motions-of-the-moon), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9552,7 +9563,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R01-B23 | Bonus | To the nearest tenth of a day, how long is a sidereal month? | 27.3 | Astronomy and Space Science › Earth, Moon and Sun Interactions | Sidereal means compared with the stars. The longer 29.5 days is for the phases. |
 
-## 642. Solar and lunar eclipses
+## 643. Solar and lunar eclipses
 
 - **Focus:** In a solar eclipse, the new moon blocks the Sun. In a lunar eclipse, the full moon passes through Earth's shadow.
 
@@ -9572,7 +9583,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R14-B19 | Bonus | Solar eclipses follow the Saros cycle, which is approximately 18 years long. In lunar months, the cycle is exactly how long? | 223 | Astronomy and Space Science › Earth, Moon and Sun Interactions | The Saros cycle is 223 lunar months. 223 times 29.53 days is a bit over 18 years. |
 | S12-R05-B05 | Bonus | What astronomical term comes from the Greek meaning “yoked together” and is used to describe the alignment of three celestial bodies? | Syzygy | Astronomy and Space Science › Earth, Moon and Sun Interactions | Syzygy is the word for three bodies in a line, as in every eclipse. |
 
-## 643. What you see in an eclipse
+## 644. What you see in an eclipse
 
 - **Focus:** The dark center of a shadow is the umbra, and the lighter edge is the penumbra. A total solar eclipse happens because the Moon and the Sun look almost the same size in our sky.
 - **Lesson:** [4.7 Eclipses of the Sun and Moon](https://openstax.org/books/astronomy-2e/pages/4-7-eclipses-of-the-sun-and-moon), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9583,19 +9594,19 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R01-TU20 | Toss-up | What is the name for the part of the Sun that, by definition, is completely hidden in a total eclipse? | Photosphere | Astronomy and Space Science › Earth, Moon and Sun Interactions | The photosphere is the bright surface that we normally see. With it covered, the faint corona appears. |
 | S12-R08-TU02 | Toss-up | Which of the following best explains why the moon appears red during a total lunar eclipse? W) Reflection off other planetary surfaces X) Scattering by dust in lunar orbit Y) Refraction through the Earth’s atmosphere Z) Blackbody emission of light | Y) Refraction through the Earth's atmosphere | Astronomy and Space Science › Earth, Moon and Sun Interactions | Air bends some sunlight into the shadow and scatters the blue away, so mostly red light reaches the Moon. |
 | S13-R12-TU13 | Toss-up | As seen from Earth, which of the following stellar objects has the most similar angular diameter to the Sun? W) The Moon X) Alpha Centauri Y) Jupiter Z) Betelgeuse [BAY-tel-jews] | W) The Moon | Astronomy and Space Science › Earth, Moon and Sun Interactions | The Sun is about 400 times wider than the Moon but also about 400 times farther away. Both look about half a degree wide. |
-| S11-R16-TU16 | Toss-up | Just before the totality of a solar eclipse, the Moon's rough surface allows small patches of sunlight to break through. What is this effect known as? W) Diamond ring effect X) Bailey's beads Y) Clavius spots Z) Humboldt dots | X) Bailey's beads | Astronomy and Space Science › Earth, Moon and Sun Interactions | Sunlight shines through the valleys at the Moon's edge like a string of beads. The diamond ring is when only one bright spot is left. |
+| S11-R16-TU16 | Toss-up | Just before the totality of a solar eclipse, the Moon's rough surface allows small patches of sunlight to break through. What is this effect known as? W) Diamond ring effect X) Bailey's beads Y) Clavius spots Z) Humboldt dots | X) Bailey's beads | Astronomy and Space Science › Earth, Moon and Sun Interactions | Sunlight shines through the valleys at the Moon's edge like a string of beads. The diamond ring is when only one bright spot is left. The usual spelling is Baily's beads. |
 | S13-R04-B21 | Bonus | While observing a total solar eclipse, in what part of the eclipse shadow do you observe this event? | Umbra | Astronomy and Space Science › Earth, Moon and Sun Interactions | Umbra is Latin for shadow. In the umbra the Sun is fully covered, and in the penumbra only partly. |
 
-## 644. Why there are seasons
+## 645. Why there are seasons
 
 - **Focus:** Earth's axis is tilted by 23.5 degrees, so each hemisphere leans toward the Sun for part of the year. Seasons do not come from Earth's distance to the Sun.
 
 | Date | Sun is overhead at | Northern Hemisphere |
 |---|---|---|
-| March 20 | Equator | Spring begins |
-| June 21 | 23.5 degrees north | Summer begins |
-| September 22 | Equator | Fall begins |
-| December 21 | 23.5 degrees south | Winter begins |
+| About March 20 | Equator | Spring begins |
+| About June 21 | 23.5 degrees north | Summer begins |
+| About September 22 | Equator | Fall begins |
+| About December 21 | 23.5 degrees south | Winter begins |
 
 - **Lesson:** [3.7 Seasons](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/03%3A_Planet_Earth/3.07%3A_Seasons), CK-12 on LibreTexts. Level: high school. Type: web page.
 - **Where to look:** The main text of the page.
@@ -9609,9 +9620,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R14-TU16 | Toss-up | What latitude receives the most direct sunlight during the December solstice? W) The Equator X) 23.5 degrees North Y) 23.5 degrees South Z) Tropic of Cancer | Y) 23.5 degrees South | Astronomy and Space Science › Earth, Moon and Sun Interactions | In December the Southern Hemisphere leans toward the Sun, so the Sun is overhead at 23.5 degrees south. |
 | S14-R13-TU11 | Toss-up | Which of the following statements about the Earth’s movement around the Sun and about its axis is true? W) It rotates around the Sun, and revolves about its axis X) It revolves around the Sun, and rotates about its axis Y) It revolves around the Sun and its axis Z) It rotates about the Sun and its axis | X) It revolves around the Sun, and rotates about its axis | Astronomy and Space Science › Earth, Moon and Sun Interactions | To rotate is to spin on an axis, once a day. To revolve is to go around something, once a year. |
 | S13-R17-B17 | Bonus | Earth’s perihelion [peh-ree-HEEL-yun] is closest in time to which of the following? W) Vernal equinox in the Northern Hemisphere X) Vernal equinox in the Southern Hemisphere Y) Winter solstice in the Northern Hemisphere Z) Winter solstice in the Southern Hemisphere | Y) Winter solstice in the Northern Hemisphere | Astronomy and Space Science › Earth, Moon and Sun Interactions | Earth is closest to the Sun in early January, soon after the northern winter solstice. This shows that distance does not cause the seasons. |
-| S12-R08-B21 | Bonus | If you are living at 30 degrees North latitude, in what two months will you experience days and nights of equal length? | March, September | Astronomy and Space Science › Earth, Moon and Sun Interactions | Day and night are equal at the equinoxes, in March and September, at every latitude. |
+| S12-R08-B21 | Bonus | If you are living at 30 degrees North latitude, in what two months will you experience days and nights of equal length? | March, September | Astronomy and Space Science › Earth, Moon and Sun Interactions | Day and night are almost equal at the equinoxes, in March and September, at nearly every latitude. |
 
-## 645. Earth's wobbling axis
+## 646. Earth's wobbling axis
 
 - **Focus:** Earth's axis slowly turns in a circle, like a wobbling top, and takes about 26,000 years. This is precession, and nutation is a small extra nod on top of it.
 - **Lesson:** [2.2 Ancient Astronomy](https://openstax.org/books/astronomy-2e/pages/2-2-ancient-astronomy), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9623,22 +9634,22 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R02-B10 | Bonus | The Earth’s sidereal [sigh-DEER-ee-ul] year takes approximately 365.26 solar days, while the tropical year only takes 365.24 solar days. This difference is due to what process? W) Nutation X) The moon’s gravitational pull Y) Precession of the vernal equinox Z) The slow dimming of the Sun | Y) Precession of the vernal equinox | Astronomy and Space Science › Earth, Moon and Sun Interactions | Earth's slow wobble shifts the equinox point a little each year to meet Earth. So the year of the seasons ends about 20 minutes before one full orbit compared with the stars. |
 | S11-R13-B07 | Bonus | What is the name of the effect for the Earth's axis slightly shifting due to the gravitational tug of the moon as it orbits the Earth? | Nutation (do not accept: precession) | Astronomy and Space Science › Earth, Moon and Sun Interactions | Nutation comes from the Latin word for nodding. Precession is the large, slow circle, and nutation is the small nod. |
 
-## 646. How the stars seem to turn
+## 647. How the stars seem to turn
 
-- **Focus:** Earth spins once a day, so the stars seem to circle the point above the North Pole. Polaris, the North Star, is very close to that point and hardly moves.
+- **Focus:** Earth spins once a day, so in the north the stars seem to circle the point above the North Pole. Polaris, the North Star, is very close to that point and hardly moves.
 - **Lesson:** [2.1 The Sky Above](https://openstax.org/books/astronomy-2e/pages/2-1-the-sky-above), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
 - **Where to look:** The parts headed Celestial Poles and Celestial Equator and Rising and Setting of the Sun.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S13-R07-TU10 | Toss-up | What constellation contains the north celestial pole? | Ursa Minor (do not accept: Little Dipper, Little Bear) | Astronomy and Space Science › Stars, Galaxies and the Universe | Polaris is at the end of the Little Dipper, which is Ursa Minor. |
+| S13-R07-TU10 | Toss-up | What constellation contains the north celestial pole? | Ursa Minor (do not accept: Little Dipper, Little Bear) | Astronomy and Space Science › Stars, Galaxies and the Universe | Polaris is at the end of the Little Dipper, a star pattern inside the constellation Ursa Minor. |
 | S16-R01-TU03 | Toss-up | Which of the following stars is located closest to the north celestial pole? W) Polaris X) Vega [VAY-ga] Y) Regulus [REGG-yoo-lus] Z) Rigel [RYE-jel] | W) Polaris | Astronomy and Space Science › Stars, Galaxies and the Universe | Polaris is the North Star, less than one degree from the pole. |
 | S16-R03-TU01 | Toss-up | What is the name of the point directly overhead for an observer viewing the night sky? W) Zenith X) Nadir [NAY-der] Y) Horizon Z) Ecliptic | W) Zenith | Astronomy and Space Science › Stars, Galaxies and the Universe | The zenith is straight up. The nadir is straight down, on the other side of Earth. |
 | S12-R16-TU03 | Toss-up | What measure of angular distance is the celestial equivalent of latitude? | Declination | Astronomy and Space Science › Stars, Galaxies and the Universe | Declination is measured north or south from the celestial equator, just as latitude is. Right ascension is like longitude. |
 | S15-R07-B14 | Bonus | You set up a long-exposure camera during the night and center it around the North Star. After viewing the photograph, you see that every star has traced out an arc that is a quarter of a circle. To the nearest hour, how long did you expose the photograph? | 6 | Astronomy and Space Science › Earth, Moon and Sun Interactions | A full circle takes about 24 hours, so a quarter circle takes about 6. |
 | S11-R12-B19 | Bonus | In most of the Northern hemisphere, constellations such as Ursa minor and Ursa major do not ever dip below the horizon. What is the adjective that describes this property? | Circumpolar | Astronomy and Space Science › Stars, Galaxies and the Universe | Circum means around, and polar is for the pole. These stars circle the pole without setting. |
 
-## 647. How telescopes work
+## 648. How telescopes work
 
 - **Focus:** A telescope's main lens or mirror collects light, and the light it collects grows with the square of its diameter. Refractors use lenses, and reflectors use mirrors.
 - **Lesson:** [6.1 Telescopes](https://openstax.org/books/astronomy-2e/pages/6-1-telescopes), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9653,7 +9664,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R07-B10 | Bonus | Telescope A has a diameter of 36 centimeters, while telescope B has a diameter of 4 centimeters. What is the ratio of the light-gathering power of telescope A to that of telescope B? | 81 (accept: 81 to 1) | Astronomy and Space Science › Space Exploration and Observation | 36 divided by 4 is 9, and 9 times 9 is 81. |
 | S16-R07-B02 | Bonus | Early refractor telescopes were hindered by distortion because light rays of different colors are refracted to different focal points. This effect is known as what? | Chromatic aberration | Astronomy and Space Science › Space Exploration and Observation | A lens bends each color by a different amount, which leaves colored edges. Mirrors do not have this problem. |
 
-## 648. Clearer pictures from the ground
+## 649. Clearer pictures from the ground
 
 - **Focus:** Moving air blurs the light of stars. Adaptive optics measures the blur and quickly changes the shape of a mirror to cancel it.
 - **Lesson:** [6.2 Telescopes Today](https://openstax.org/books/astronomy-2e/pages/6-2-telescopes-today), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9663,7 +9674,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R17-TU14 | Toss-up | Some ground-based telescopes have mirrors that actively monitor and adjust themselves to account for distortions caused by turbulence in the Earth's atmosphere. What is the term for this technology? | Adaptive optics | Astronomy and Space Science › Space Exploration and Observation | The mirror adapts many times a second, so it is called adaptive optics. |
 
-## 649. Measuring the light that arrives
+## 650. Measuring the light that arrives
 
 - **Focus:** Different tools catch different kinds of light. A bolometer is a tiny, cold detector that measures radiation by how much it warms up.
 - **Lesson:** [6.3 Visible-Light Detectors and Instruments](https://openstax.org/books/astronomy-2e/pages/6-3-visible-light-detectors-and-instruments), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9673,7 +9684,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R12-B02 | Bonus | Which of the following devices would an astronomer most likely use to detect electromagnetic radiation entering the Earth's atmosphere? W) Astrolabe X) Bolometer Y) Refractor telescope Z) Optical interferometer | X) Bolometer | Astronomy and Space Science › Space Exploration and Observation | A bolometer measures radiation from its heat. An astrolabe only measures angles in the sky. |
 
-## 650. What a spectrum shows
+## 651. What a spectrum shows
 
 - **Focus:** A hot, dense object gives a continuous rainbow. A thin, hot gas gives bright emission lines, and cooler gas in front of a hot object leaves dark absorption lines.
 
@@ -9692,7 +9703,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R09-B04 | Bonus | An astronomer is observing a gas cloud and notes several infrared spectral lines. These spectral lines could allow the astronomer to infer what? W) The elemental composition of the cloud X) The chemical bonds present in the cloud Y) The rate of collision of the molecules in the cloud Z) The ionization state of the atoms in the cloud | X) The chemical bonds present in the cloud | Astronomy and Space Science › Space Exploration and Observation | Infrared light matches the way that the bonds in molecules bend and stretch. The lines show which bonds are there. |
 | S12-R15-B05 | Bonus | Identify all of the following three statements that are true of stellar spectroscopy [spek-TRAW-scuh-pee]: 1) Spectral emission lines are typically narrow; 2) Emission lines can be used to identify elements in the Sun; 3) Emission lines correspond to electron energy level transitions. | All | Astronomy and Space Science › Stars, Galaxies and the Universe | Each line comes from an electron changing levels, so it has one sharp color. Each element has its own set of lines. |
 
-## 651. The shape of an orbit
+## 652. The shape of an orbit
 
 - **Focus:** Perihelion is the point of an orbit closest to the Sun, and aphelion is the farthest. Eccentricity tells how stretched the orbit is.
 - **Lesson:** [3.4 Orbits in the Solar System](https://openstax.org/books/astronomy-2e/pages/3-4-orbits-in-the-solar-system), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9704,7 +9715,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R07-B10 | Bonus | What is the term for the point on an orbit about the Sun that is furthest from the Sun? | Aphelion | Astronomy and Space Science › Space Exploration and Observation | Ap means away, so aphelion is the point farthest from the Sun. |
 | S12-R04-B01 | Bonus | What parameter of a planet’s orbit is a measure of how closely the orbit approximates a perfect circle? W) Inclination X) Semi-major axis Y) Radial velocity Z) Eccentricity | Z) Eccentricity | Astronomy and Space Science › Space Exploration and Observation | Eccentricity is 0 for a perfect circle and gets closer to 1 as the orbit gets longer and thinner. |
 
-## 652. How bright stars look
+## 653. How bright stars look
 
 - **Focus:** Apparent magnitude is how bright an object looks from Earth, and smaller or negative numbers are brighter. Absolute magnitude is how bright it would look from 10 parsecs away.
 
@@ -9729,7 +9740,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R12-B02 | Bonus | Order the following four objects in the night sky in increasing order of brightness: 1) Venus; 2) Uranus; 3) Sirius; 4) Andromeda [ann-DRAW-meh-dah] Galaxy. | 2, 4, 3, 1 | Astronomy and Space Science › Stars, Galaxies and the Universe | Venus is the brightest planet and Sirius the brightest night star. Uranus is close to the limit of what the eye can see. |
 | S13-R17-B05 | Bonus | Order the following four stars from lowest to highest absolute magnitude: 1) The Sun; 2) Sirius; 3) Rigel [RYE-jel]; 4) Proxima Centauri. | 3, 2, 1, 4 | Astronomy and Space Science › Stars, Galaxies and the Universe | Lower numbers mean more light. Rigel gives off the most, then Sirius, then the Sun, and Proxima Centauri is a dim red dwarf. |
 
-## 653. Measuring distance by parallax
+## 654. Measuring distance by parallax
 
 - **Focus:** As Earth goes around the Sun, near stars seem to shift a little against far ones, and this is parallax. The farther the star, the smaller the shift, so it works only for fairly close stars.
 - **Lesson:** [19.2 Surveying the Stars](https://openstax.org/books/astronomy-2e/pages/19-2-surveying-the-stars), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9739,7 +9750,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S14-R16-TU22 | Toss-up | Which of the following Earth-based measurements in parsecs is closest to the distance limit of stellar parallax? W) 1 X) 100 Y) 1,000 Z) 10,000 | X) 100 | Astronomy and Space Science › Space Exploration and Observation | From the ground, air blurs shifts smaller than about 0.01 arcsecond. That matches 100 parsecs, and space telescopes reach much farther. |
 
-## 654. Pulsing stars that measure distance
+## 655. Pulsing stars that measure distance
 
 - **Focus:** Cepheids are stars that grow brighter and dimmer in a regular beat. The slower the beat, the more light the star really gives, so comparing this with how bright it looks gives the distance.
 - **Lesson:** [19.3 Variable Stars: One Key to Cosmic Distances](https://openstax.org/books/astronomy-2e/pages/19-3-variable-stars-one-key-to-cosmic-distances), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9751,7 +9762,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R03-B06 | Bonus | Many early measurements of the Hubble constant were done using what type of variable star as a standard candle? | Cepheid | Astronomy and Space Science › Space Exploration and Observation | A standard candle is an object whose real brightness is known. Edwin Hubble used Cepheids to find how far away galaxies are. |
 | S15-R04-B04 | Bonus | RR Lyrae [LYE-ree] and Cepheid [SEF-ee-id] stars are examples of what general type of stars? | Variables (accept: variable stars) | Astronomy and Space Science › Stars, Galaxies and the Universe | Their brightness varies, so they are variable stars. |
 
-## 655. Radio waves from space
+## 656. Radio waves from space
 
 - **Focus:** Cold hydrogen gas in space gives off radio waves with a length of 21 centimeters. Radio waves pass through dust, so this shows where the gas of our galaxy is.
 - **Lesson:** [20.2 Interstellar Gas](https://openstax.org/books/astronomy-2e/pages/20-2-interstellar-gas), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9762,7 +9773,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R10-TU20 | Toss-up | The 21-centimeter hydrogen radiation line is detectable in what part of the electromagnetic spectrum? | Radio | Astronomy and Space Science › Space Exploration and Observation | A wavelength of 21 centimeters is in the radio part of the spectrum. Visible light is less than a thousandth of a millimeter long. |
 | S15-R09-TU12 | Toss-up | The 21-centimeter radiation line originates from what element? | Hydrogen | Astronomy and Space Science › Stars, Galaxies and the Universe | The electron and proton in a hydrogen atom can flip from spinning the same way to opposite ways. This gives the 21-centimeter wave. |
 
-## 656. Missions to Mercury
+## 657. Missions to Mercury
 
 - **Focus:** Mercury is hard to visit because the Sun's gravity speeds up any spacecraft going there. Mariner 10 saw less than half of it in the 1970s, and MESSENGER later mapped it all from orbit.
 - **Lesson:** [22.11 Mercury](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/22%3A_The_Solar_System/22.11%3A_Mercury), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9773,7 +9784,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R17-TU06 | Toss-up | Mariner 10, Messenger, and BepiColombo [behpee-cah-LUM-bo] are probe missions to primarily study which planet? | Mercury | Astronomy and Space Science › Space Exploration and Observation | All three were sent to Mercury. Colombo was a scientist who studied its orbit. |
 | S11-R03-B16 | Bonus | What planet was not fully imaged until 2011 when it was visited by the MESSENGER spacecraft? | Mercury | Astronomy and Space Science › Space Exploration and Observation | MESSENGER went into orbit around Mercury in 2011. The first letters of the name stand for Mercury Surface, Space Environment, Geochemistry and Ranging. |
 
-## 657. Firsts in space
+## 658. Firsts in space
 
 - **Focus:** The Soviet Union launched the first satellite, Sputnik, in October 1957. The first satellite of the United States was Explorer 1, in January 1958.
 - **Lesson:** [3.5 Motions of Satellites and Spacecraft](https://openstax.org/books/astronomy-2e/pages/3-5-motions-of-satellites-and-spacecraft), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9784,7 +9795,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R02-TU15 | Toss-up | What was the name of the first U.S. satellite put in orbit around the Earth? W) Explorer I X) Sputnik Y) Vanguard Z) Telstar | W) Explorer I | Astronomy and Space Science › Space Exploration and Observation | Sputnik was first of all, but it was Soviet. Explorer 1 was the first American one. |
 | S11-R07-B10 | Bonus | Who was the first American woman to fly in space? | Sally Ride | Astronomy and Space Science › Space Exploration and Observation | Sally Ride flew on the space shuttle Challenger in 1983. Valentina Tereshkova, from the Soviet Union, was the first woman in space, in 1963. |
 
-## 658. Low orbits
+## 659. Low orbits
 
 - **Focus:** A satellite stays up because it moves sideways so fast that it keeps falling around Earth. Even thin air slows it down, so an orbit must be above most of the air.
 - **Lesson:** [3.5 Motions of Satellites and Spacecraft](https://openstax.org/books/astronomy-2e/pages/3-5-motions-of-satellites-and-spacecraft), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9792,9 +9803,9 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S13-R16-B05 | Bonus | The man-made satellites at the lowest orbits generally orbit at a distance of 150 kilometers above Earth. Which of the following best explains why? W) At this distance, they feel minimal gravitational attraction to Earth X) At this distance, they feel minimal air resistance from Earth's atmosphere Y) It is impossible to travel fast enough to maintain an orbit below this altitude Z) This is the height at which geostationary orbits can be maintained | X) At this distance, they feel minimal air resistance from Earth's atmosphere | Astronomy and Space Science › Space Exploration and Observation | Lower down, the air would drag the satellite back to Earth. Gravity is still almost as strong up there as on the ground. |
+| S13-R16-B05 | Bonus | The man-made satellites at the lowest orbits generally orbit at a distance of 150 kilometers above Earth. Which of the following best explains why? W) At this distance, they feel minimal gravitational attraction to Earth X) At this distance, they feel minimal air resistance from Earth's atmosphere Y) It is impossible to travel fast enough to maintain an orbit below this altitude Z) This is the height at which geostationary orbits can be maintained | X) At this distance, they feel minimal air resistance from Earth's atmosphere | Astronomy and Space Science › Space Exploration and Observation | The official answer is less air resistance, because lower air is thicker and drags more. Even at 150 kilometers, thin air pulls a satellite down within hours or days. Gravity there is almost as strong as on the ground. |
 
-## 659. The body in space
+## 660. The body in space
 
 - **Focus:** Without weight to carry, astronauts lose muscle and bone. Fluid also moves toward the head, which makes the face puffy.
 - **Lesson:** [The Human Body in Space](https://www.nasa.gov/humans-in-space/the-human-body-in-space/), NASA. Level: high school. Type: web page.
@@ -9804,7 +9815,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R15-TU16 | Toss-up | Which of the following symptoms is LEAST likely to occur during an astronaut's long-term stay in the International Space Station? W) Reduction in heart muscle strength X) Periorbital puffiness Y) Reduction in bone mass Z) Reduction in body height | Z) Reduction in body height | Astronomy and Space Science › Space Exploration and Observation | The spine stretches when nothing presses on it, so astronauts get a little taller, not shorter. |
 
-## 660. Exploring the Moon and Mars
+## 661. Exploring the Moon and Mars
 
 - **Focus:** Spacecraft have found water ice in craters near the Moon's poles that never see sunlight. On Mars, rovers look for signs of ancient water.
 - **Lesson:** [9.1 General Properties of the Moon](https://openstax.org/books/astronomy-2e/pages/9-1-general-properties-of-the-moon), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9812,10 +9823,10 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S11-R17-TU15 | Toss-up | Clementine, Lunar Prospector, and LCROSS were all space probes sent to verify the presence of what feature on the Moon? W) Water ice X) Helium-3 Y) Atmosphere Z) Magnetic field | W) Water ice | Astronomy and Space Science › Space Exploration and Observation | LCROSS crashed part of its rocket into a dark crater and found water in the cloud that rose. |
+| S11-R17-TU15 | Toss-up | Clementine, Lunar Prospector, and LCROSS were all space probes sent to verify the presence of what feature on the Moon? W) Water ice X) Helium-3 Y) Atmosphere Z) Magnetic field | W) Water ice | Astronomy and Space Science › Space Exploration and Observation | LCROSS crashed part of its rocket into a dark crater and found water in the cloud that rose. Clementine was mainly a test and mapping mission, but its radar gave an early hint of ice. |
 | S11-R06-TU03 | Toss-up | In August 2012, NASA's Curiosity rover landed on what surface feature of Mars? W) Olympus Mons X) Northern Ice Cap Y) Southern Ice Cap Z) Gale Crater | Z) Gale Crater | Astronomy and Space Science › Space Exploration and Observation | Curiosity landed in Gale Crater, where an ancient lake once was. Olympus Mons is a giant volcano. |
 
-## 661. Star colors and spectral types
+## 662. Star colors and spectral types
 
 - **Focus:** From hottest to coolest, the spectral types are O, B, A, F, G, K and M. Hot stars look blue and cool stars look red, and the Sun is a yellow G star.
 
@@ -9844,7 +9855,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R10-B06 | Bonus | Order the following four star colors in decreasing order of related surface temperature: 1) Yellow; 2) White; 3) Red; 4) Blue. | 4, 2, 1, 3 | Astronomy and Space Science › Stars, Galaxies and the Universe | Going down in temperature, the colors are blue, white, yellow, red. |
 | S12-R05-B18 | Bonus | What spectral class is the star Sirius, which has a temperature of approximately 10,000 kelvins? | A (accept: A1) | Astronomy and Space Science › Stars, Galaxies and the Universe | 10,000 kelvins is at the hot end of type A. Sirius looks white. |
 
-## 662. Hydrogen lines in stars
+## 663. Hydrogen lines in stars
 
 - **Focus:** Balmer lines are the visible lines of hydrogen, and they are strongest in type A stars at about 10,000 kelvins. In cooler stars too few atoms are ready to make them, and in hotter stars the hydrogen has lost its electrons.
 - **Lesson:** [17.3 The Spectra of Stars (and Brown Dwarfs)](https://openstax.org/books/astronomy-2e/pages/17-3-the-spectra-of-stars-and-brown-dwarfs), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9855,9 +9866,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R11-TU22 | Toss-up | What spectral class is classified by the strongest hydrogen Balmer lines? | A | Astronomy and Space Science › Stars, Galaxies and the Universe | A was the first letter because these stars have the strongest hydrogen lines. The letters were put in order of temperature later. |
 | S11-R04-TU20 | Toss-up | Which of the following types of stars has the weakest hydrogen Balmer lines? W) A X) F Y) G Z) B | Y) G | Astronomy and Space Science › Stars, Galaxies and the Universe | A has the strongest lines, and B and F are its neighbors. G is the farthest from A here, so its lines are weakest. |
 
-## 663. Temperature and light
+## 664. Temperature and light
 
-- **Focus:** A hotter object gives off much more light, and the peak of its light moves toward blue and ultraviolet. The energy from each area grows with the fourth power of the temperature.
+- **Focus:** A hotter object gives off much more light, and the peak of its light moves toward blue and ultraviolet. The energy from each area grows with the fourth power of the temperature in kelvins.
 - **Lesson:** [5.2 The Electromagnetic Spectrum](https://openstax.org/books/astronomy-2e/pages/5-2-the-electromagnetic-spectrum), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
 - **Where to look:** The part headed Radiation Laws.
 
@@ -9867,9 +9878,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R07-B08 | Bonus | A star has a temperature of 2500 kelvins. Which of the following best categorizes the peak emission wavelength of the star? W) Yellow light X) Orange light Y) Red light Z) Infrared light | Z) Infrared light | Astronomy and Space Science › Stars, Galaxies and the Universe | The peak in micrometers is about 2,900 divided by the temperature. 2,900 divided by 2,500 is about 1.2, longer than red light, so it is infrared. |
 | S14-R13-B04 | Bonus | Which of the following spectral classes of stars will emit the largest percentage of its light in the UV range of the electromagnetic spectrum? W) M X) G Y) F Z) O | Z) O | Astronomy and Space Science › Stars, Galaxies and the Universe | The hottest stars have their peak in the ultraviolet, and O is the hottest type. |
 
-## 664. The Hertzsprung-Russell diagram
+## 665. The Hertzsprung-Russell diagram
 
-- **Focus:** This diagram plots how bright stars are, going up, against temperature, with hot stars on the left. Most stars lie on the main sequence, a band from hot and bright to cool and dim.
+- **Focus:** This diagram plots how bright stars really are, going up, against temperature, with hot stars on the left. Most stars lie on the main sequence, a band from hot and bright to cool and dim.
 
 | Corner | Stars there |
 |---|---|
@@ -9892,7 +9903,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R02-B15 | Bonus | Approximately where on a Hertzsprung-Russell diagram could you find a star like our Sun? W) Near the center X) Top right Y) Top left Z) Bottom left | W) Near the center | Astronomy and Space Science › Stars, Galaxies and the Universe | The Sun has a middle temperature and brightness, so it is near the center. |
 | S16-R01-B03 | Bonus | White dwarfs are found in which of the following regions of the H-R diagram? W) Top right X) Top left Y) Bottom right Z) Bottom left | Z) Bottom left | Astronomy and Space Science › Stars, Galaxies and the Universe | White dwarfs are hot but tiny, so they are dim. Hot is on the left and dim is at the bottom. |
 
-## 665. Telling the age of a star cluster
+## 666. Telling the age of a star cluster
 
 - **Focus:** All the stars in a cluster formed at about the same time, and the bright, heavy ones leave the main sequence first. The place where the band now ends is the turnoff point, and it shows the cluster's age.
 - **Lesson:** [22.3 Checking Out the Theory](https://openstax.org/books/astronomy-2e/pages/22-3-checking-out-the-theory), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9902,7 +9913,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R16-TU07 | Toss-up | What astronomical term is used to describe the high-luminosity end of the observed main-sequence stars in a given cluster? W) Main-sequence threshold mass X) Main-sequence turnoff point Y) Main-sequence temperature limit Z) Main-sequence horizontal branch | X) Main-sequence turnoff point | Astronomy and Space Science › Stars, Galaxies and the Universe | Stars above this point have turned off to become giants, so it is the turnoff point. |
 
-## 666. The life of a star like the Sun
+## 667. The life of a star like the Sun
 
 - **Focus:** A star like the Sun fuses hydrogen for about 10 billion years and then swells into a red giant. It later throws off its outer layers as a planetary nebula and leaves a white dwarf.
 
@@ -9927,9 +9938,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R15-B06 | Bonus | Which of the following types of nebulas is the Sun most likely to form in the course of its evolution? W) Planetary nebula X) Supernova remnant Y) Dark nebula Z) Reflection nebula | W) Planetary nebula | Astronomy and Space Science › Stars, Galaxies and the Universe | The Sun will gently lose its outer layers, making a planetary nebula. It is too light to explode and leave a supernova remnant. |
 | S13-R04-B01 | Bonus | Which of the following types of stars is expected to last for the longest time in its current stage of stellar evolution? W) Red giant X) Blue supergiant Y) Yellow dwarf Z) Red dwarf | Z) Red dwarf | Astronomy and Space Science › Stars, Galaxies and the Universe | Red dwarfs burn their fuel so slowly that they can last trillions of years. Large, bright stars run out fastest. |
 
-## 667. Helium burning in stars
+## 668. Helium burning in stars
 
-- **Focus:** When a star's hydrogen runs low, its core shrinks and heats until helium fuses. Three helium nuclei join to make carbon-12, which is the triple alpha process.
+- **Focus:** When a star like the Sun runs low on hydrogen, its core shrinks and heats until helium fuses. Three helium nuclei join to make carbon-12, which is the triple alpha process.
 - **Lesson:** [22.4 Further Evolution of Stars](https://openstax.org/books/astronomy-2e/pages/22-4-further-evolution-of-stars), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
 - **Where to look:** The part headed Helium Fusion.
 
@@ -9941,7 +9952,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R07-B09 | Bonus | Place the following three stages of a Sun-like main-sequence star’s evolution in chronological order: 1) Helium flash; 2) White dwarf; 3) Asymptotic [ay-sim-TAW-dik] giant branch. | 1, 3, 2 | Astronomy and Space Science › Stars, Galaxies and the Universe | Helium fusion begins with a flash, and later the star swells again as an asymptotic giant. Only then is the white dwarf left. |
 | S13-R06-B04 | Bonus | As a low-mass star begins to burn out, it can produce some oxygen-16 by fusing alpha particles with the nucleus of what element? | Carbon | Astronomy and Space Science › Stars, Galaxies and the Universe | Carbon has 6 protons and helium has 2. Together they make 8 protons, which is oxygen. |
 
-## 668. Fusion in heavy stars
+## 669. Fusion in heavy stars
 
 - **Focus:** Heavy stars fuse one element after another, and each needs a hotter core than the last. Fusion stops at iron, because fusing iron uses up energy instead of giving it.
 
@@ -9964,7 +9975,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R03-B15 | Bonus | When a supergiant star undergoes a supernova, what is the predominant element present in its core? | Iron | Astronomy and Space Science › Stars, Galaxies and the Universe | Iron is the ash of all the earlier fusion. With no more energy from fusion, the core collapses. |
 | S14-R04-B01 | Bonus | Which of the following values is closest to the mass, in solar masses, that a star must have in order to burn silicon? W) 0.1 X) 1 Y) 3 Z) 10 | Z) 10 | Astronomy and Space Science › Stars, Galaxies and the Universe | Burning silicon needs about 3 billion kelvins, and only stars of about 8 to 10 solar masses or more get that hot. |
 
-## 669. Making elements heavier than iron
+## 670. Making elements heavier than iron
 
 - **Focus:** Elements heavier than iron form when nuclei catch neutrons, slowly in the s-process or rapidly in the r-process. The rapid kind needs an extreme event, such as a supernova or a crash of neutron stars.
 - **Lesson:** [23.3 Supernova Observations](https://openstax.org/books/astronomy-2e/pages/23-3-supernova-observations), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9975,9 +9986,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R16-TU07 | Toss-up | Which of the following is a consequence of the R-process? W) A star transitions onto the main sequence X) A star is no longer capable of hydrogen fusion Y) A protostar is formed Z) Heavy elements are made | Z) Heavy elements are made | Astronomy and Space Science › Stars, Galaxies and the Universe | Rapid neutron capture makes heavy elements such as gold and uranium. |
 | S12-R15-B18 | Bonus | The r- and s-processes can occur in the cores of massive stars, enabling them to do what? W) Create nuclei [NEW-klee-eye] heavier than iron X) Generate electron degeneracy pressure Y) Create more protons to support the core Z) Fuse elements such as silicon | W) Create nuclei heavier than iron | Astronomy and Space Science › Stars, Galaxies and the Universe | R means rapid and s means slow. Both add neutrons to build nuclei heavier than iron. |
 
-## 670. Supernovas
+## 671. Supernovas
 
-- **Focus:** A star with more than about 8 times the Sun's mass ends in a huge explosion called a supernova. It throws out a glowing cloud and may leave a neutron star or a black hole.
+- **Focus:** A star with more than about 8 times the Sun's mass usually ends in a huge explosion called a supernova. It throws out a glowing cloud and may leave a neutron star or a black hole.
 - **Lesson:** [23.8 Supergiants and Supernovas](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/23%3A_Beyond_the_Solar_System/23.08%3A_Supergiants_and_Supernovas), CK-12 on LibreTexts. Level: high school. Type: web page.
 - **Where to look:** The main text of the page.
 
@@ -9990,7 +10001,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R11-TU06 | Toss-up | The Crab Nebula is an example of a remnant of what cataclysmic [katah-KLIZ-mik] event? | Supernova (accept: type II supernova, SN 1054) | Astronomy and Space Science › Stars, Galaxies and the Universe | The Crab Nebula is gas still flying out from a supernova. |
 | S13-R16-B12 | Bonus | Scientists at SLAC National Accelerator Lab are analyzing data from the Fermi gamma-ray space telescope. One instrument on board this telescope is used to study long-duration gamma-ray bursts, which are thought to be associated with what type of massive supernova? | Hypernova | Astronomy and Space Science › Stars, Galaxies and the Universe | Hyper means even more than super. A hypernova is an extra powerful supernova. |
 
-## 671. The limit for a white dwarf
+## 672. The limit for a white dwarf
 
 - **Focus:** A white dwarf is the hot, dense core left by a star like the Sun, and it is about as big as Earth. It cannot be heavier than about 1.4 times the Sun, which is the Chandrasekhar limit.
 - **Lesson:** [23.1 The Death of Low-Mass Stars](https://openstax.org/books/astronomy-2e/pages/23-1-the-death-of-low-mass-stars), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10003,7 +10014,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R16-B14 | Bonus | The Chandrasekhar [chun-dra-SHAY-kar] limit sets a theoretical maximum on which of the following properties of a white dwarf star? W) Luminosity X) Mass Y) Age Z) Temperature | X) Mass | Astronomy and Space Science › Stars, Galaxies and the Universe | The limit is 1.4 solar masses, so it is a limit on mass. |
 | S14-R11-B17 | Bonus | Which of the following values, in solar-masses, is closest to the maximum mass a main sequence star can possess and still end its life as a white dwarf? W) 0.2 X) 1 Y) 3 Z) 7 | Z) 7 | Astronomy and Space Science › Stars, Galaxies and the Universe | Stars lose much of their mass as they age. A star of up to about 8 Suns can shrink below the limit, so 7 is closest. |
 
-## 672. Neutron stars and pulsars
+## 673. Neutron stars and pulsars
 
 - **Focus:** A neutron star is the crushed core left by a supernova, with more mass than the Sun in a ball about as wide as a city. A pulsar is a neutron star that spins and sweeps beams of radio waves past us.
 
@@ -10026,7 +10037,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R17-B06 | Bonus | When electron degeneracy cannot support the mass of a star, the degeneracy of what particle can prevent the collapse of the star into a black hole? | Neutron | Astronomy and Space Science › Stars, Galaxies and the Universe | Neutrons packed together push back. This can stop the collapse when electrons no longer can. |
 | S13-R08-B21 | Bonus | Pulsars are an example of what type of star? | Neutron star | Astronomy and Space Science › Stars, Galaxies and the Universe | A pulsar is a spinning neutron star. |
 
-## 673. Black holes
+## 674. Black holes
 
 - **Focus:** A black hole has a boundary called the event horizon, and nothing that crosses this boundary can escape, not even light. We find black holes by the way they pull on stars and gas around them.
 - **Lesson:** [24.6 Evidence for Black Holes](https://openstax.org/books/astronomy-2e/pages/24-6-evidence-for-black-holes), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10034,14 +10045,14 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S14-R08-TU14 | Toss-up | In 2019, the Event Horizon Telescope captured the first photo of what type of stellar remnant? | Black hole | Astronomy and Space Science › Space Exploration and Observation | The picture shows a glowing ring of gas around the dark shadow of the black hole in galaxy M87. |
+| S14-R08-TU14 | Toss-up | In 2019, the Event Horizon Telescope captured the first photo of what type of stellar remnant? | Black hole | Astronomy and Space Science › Space Exploration and Observation | The picture shows a glowing ring of gas around the dark shadow of the black hole in galaxy M87. This is a giant black hole, not one left by a single star. |
 | S11-R03-TU16 | Toss-up | What is the term for an object that is so massive that gravity prevents light from escaping it? | Black hole | Astronomy and Space Science › Stars, Galaxies and the Universe | Light that crosses the event horizon can never come back out. With no light coming from it, the object is black. |
 | S12-R04-TU01 | Toss-up | What is the term for a body that is so massive that light and information cannot escape its gravitational pull? | Black hole | Astronomy and Space Science › Stars, Galaxies and the Universe | Nothing that crosses its edge, the event horizon, can come back out, not even light. |
 | S11-R15-TU08 | Toss-up | What type of object do scientists think is at the center of the Milky Way? | Black hole | Astronomy and Space Science › Stars, Galaxies and the Universe | Stars near the center race around something dark with about 4 million times the Sun's mass. It is called Sagittarius A-star. |
 | S14-R17-TU10 | Toss-up | Cygnus [SIG-nus] X-1 was one of the first X-ray binaries to be observed. What type of object is the more compact member of this system? | Black hole | Astronomy and Space Science › Stars, Galaxies and the Universe | Its dark partner is too heavy to be a neutron star, so it is a black hole. Gas falling toward it glows in X-rays. |
 | S12-R11-TU17 | Toss-up | Researchers at Princeton Plasma Physics Lab are studying a structure composed of gas and dust surrounding and feeding the Sagitarrius A-star black hole. What is the name given to such a disk of material? | Accretion disk | Astronomy and Space Science › Stars, Galaxies and the Universe | Gas spirals in and forms a flat disk. Accretion means growing by collecting matter. |
 
-## 674. Ripples in space
+## 675. Ripples in space
 
 - **Focus:** When very heavy objects circle and crash, they send out ripples in space called gravitational waves. LIGO measured them for the first time in 2015.
 - **Lesson:** [24.7 Gravitational Wave Astronomy](https://openstax.org/books/astronomy-2e/pages/24-7-gravitational-wave-astronomy), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10051,7 +10062,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R06-B13 | Bonus | In 2017, the Nobel Prize in physics was awarded to a team of scientists at LIGO for the discovery of gravitational waves. The gravitational waves that were observed resulted from the collision of two of what type of celestial body? | Black hole | Astronomy and Space Science › Stars, Galaxies and the Universe | The first waves came from two black holes of about 30 solar masses each that merged. |
 
-## 675. Light bent by gravity
+## 676. Light bent by gravity
 
 - **Focus:** Heavy objects bend the light that passes near them. A galaxy in front of a distant object can act like a lens and show us two or more images of it.
 - **Lesson:** [28.3 The Distribution of Galaxies in Space](https://openstax.org/books/astronomy-2e/pages/28-3-the-distribution-of-galaxies-in-space), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10062,7 +10073,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R09-B12 | Bonus | In 1979, scientists discovered that two images of the same quasar were visible in the sky, separated by a few arc-seconds. What phenomenon produced this observation? | Gravitational lensing (do not accept: microlensing) | Astronomy and Space Science › Stars, Galaxies and the Universe | A galaxy between us and the quasar bent its light around both sides, so we see it twice. |
 | S11-R11-B04 | Bonus | What is the term for the phenomenon by which light from a distant object can be bent by a massive intervening object? | Gravitational lensing | Astronomy and Space Science › Stars, Galaxies and the Universe | The massive object acts like a lens, so it is called gravitational lensing. |
 
-## 676. Brown dwarfs
+## 677. Brown dwarfs
 
 - **Focus:** A brown dwarf is too light to fuse ordinary hydrogen, so it is called a failed star. It is heavier than a planet, from about 13 to 80 times the mass of Jupiter.
 - **Lesson:** [17.3 The Spectra of Stars (and Brown Dwarfs)](https://openstax.org/books/astronomy-2e/pages/17-3-the-spectra-of-stars-and-brown-dwarfs), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10075,7 +10086,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R13-TU15 | Toss-up | Astronomical objects that are less than 0.08 solar masses cannot get hot enough to fuse hydrogen into helium. What is the name of this class of object? W) Brown dwarf X) Red dwarf Y) White dwarf Z) Black dwarf | W) Brown dwarf | Astronomy and Space Science › Stars, Galaxies and the Universe | 0.08 solar masses is the least a star needs. A red dwarf is a real star just above that. |
 | S14-R05-B05 | Bonus | What type of celestial object is the smallest mass object capable of deuterium fusion and is considered to have characteristics of both a planet and a star? | Brown dwarf | Astronomy and Space Science › Stars, Galaxies and the Universe | Deuterium is heavy hydrogen, which fuses more easily. A brown dwarf can fuse it but not ordinary hydrogen. |
 
-## 677. How stars form
+## 678. How stars form
 
 - **Focus:** Stars form when gravity pulls together part of a cold cloud of gas and dust. The growing clump is a protostar, and it becomes a true star when its core is hot enough for hydrogen fusion.
 - **Lesson:** [21.1 Star Formation](https://openstax.org/books/astronomy-2e/pages/21-1-star-formation), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10089,7 +10100,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R08-B09 | Bonus | Which of the following is a key characteristic of a protostar? W) It is performing hydrogen fusion X) It is performing helium fusion Y) It is surrounded by an opaque envelope Z) It is at least one solar mass | Y) It is surrounded by an opaque envelope | Astronomy and Space Science › Stars, Galaxies and the Universe | A protostar is wrapped in dust that blocks light, so it is studied in infrared. It has not started fusion yet. |
 | S13-R09-B20 | Bonus | Which of the following is closest to the temperature, in kelvins, at which hydrogen fusion will commence in a young star? W) 10,000 X) 100,000 Y) 1 million Z) 10 million | Z) 10 million | Astronomy and Space Science › Stars, Galaxies and the Universe | About 10 million kelvins is needed before protons hit hard enough to fuse. |
 
-## 678. Glowing and dark nebulas
+## 679. Glowing and dark nebulas
 
 - **Focus:** A nebula is a cloud of gas and dust in space. Near hot stars, ultraviolet light strips electrons from the hydrogen and makes the gas glow, which is an H II region or emission nebula.
 
@@ -10111,7 +10122,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R08-TU20 | Toss-up | Which of the following best describes the intercloud medium in space? W) Hot and high density X) Hot and low density Y) Cold and high density Z) Cold and low density | X) Hot and low density | Astronomy and Space Science › Stars, Galaxies and the Universe | The gas between the clouds is warmer and much thinner than the clouds. |
 | S11-R04-B20 | Bonus | Which of the following components of the interstellar medium is typically the least dense? W) HI clouds X) Molecular clouds Y) Coronal gas Z) Intercloud medium | Y) Coronal gas | Astronomy and Space Science › Stars, Galaxies and the Universe | Coronal gas was heated by supernovas and spread out. It has only about one atom in a cup of space. |
 
-## 679. Dust between the stars
+## 680. Dust between the stars
 
 - **Focus:** Tiny grains of dust block blue light more than red light, so stars behind dust look redder. The grains are very cold and uneven in shape.
 - **Lesson:** [20.3 Cosmic Dust](https://openstax.org/books/astronomy-2e/pages/20-3-cosmic-dust), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10121,7 +10132,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S15-R10-B06 | Bonus | Identify all of the following three statements that are true of interstellar dust: 1) Blue light is preferentially absorbed by interstellar dust; 2) Dust grains tend to be very spherical; 3) Dust clouds are typically around 273 kelvins. | 1 | Astronomy and Space Science › Stars, Galaxies and the Universe | Dust takes away more blue than red. Dust clouds are far colder than 273 kelvins, and the grains are not round. |
 
-## 680. Kinds of galaxies
+## 681. Kinds of galaxies
 
 - **Focus:** A galaxy is a huge group of stars, gas and dust held together by gravity. Galaxies are sorted by shape into spiral, elliptical and irregular.
 
@@ -10145,7 +10156,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R05-B02 | Bonus | The Local Group is a set of more than 54 of what astronomical structures? | Galaxies | Astronomy and Space Science › Stars, Galaxies and the Universe | The Local Group is our own small group of galaxies. The Milky Way and Andromeda are the largest ones. |
 | S11-R15-B18 | Bonus | Lenticular galaxies have an intermediate structure between what two other types of galaxies? | Spiral and elliptical | Astronomy and Space Science › Stars, Galaxies and the Universe | A lenticular galaxy has a disk like a spiral but no arms, so it also looks smooth like an elliptical. |
 
-## 681. Galaxies with very bright centers
+## 682. Galaxies with very bright centers
 
 - **Focus:** Some galaxies have an extremely bright center, powered by gas falling toward a giant black hole. Seyfert galaxies are spirals of this kind, and quasars are even brighter.
 - **Lesson:** [27.1 Quasars](https://openstax.org/books/astronomy-2e/pages/27-1-quasars), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10156,7 +10167,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R07-TU02 | Toss-up | Carl Seyfert [SEE-fert] is known for identifying six objects with unusually bright nuclei. What are these objects? | Galaxies | Astronomy and Space Science › Stars, Galaxies and the Universe | Carl Seyfert studied spiral galaxies with unusually bright centers. They are now called Seyfert galaxies. |
 | S12-R16-B07 | Bonus | What type of spiral galaxy has an active galactic nucleus that is highly luminous and has a uniquely specific spectrum? | Seyfert galaxy | Astronomy and Space Science › Stars, Galaxies and the Universe | A spiral galaxy with an active center is a Seyfert galaxy. |
 
-## 682. When galaxies collide
+## 683. When galaxies collide
 
 - **Focus:** Galaxies sometimes run into each other. Gravity pulls out long tails of stars and can leave rings, but single stars almost never hit.
 - **Lesson:** [28.2 Galaxy Mergers and Active Galactic Nuclei](https://openstax.org/books/astronomy-2e/pages/28-2-galaxy-mergers-and-active-galactic-nuclei), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10166,7 +10177,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R17-B15 | Bonus | Ring galaxies and tidal tails are both thought to result from what galactic phenomena? W) Formation of a supermassive black hole X) Collapse of spiral arms Y) Collision of multiple galaxies Z) Rotational dissolution | Y) Collision of multiple galaxies | Astronomy and Space Science › Stars, Galaxies and the Universe | Tails are pulled out by gravity as galaxies pass. A ring can form when one galaxy goes through another. |
 
-## 683. Our Milky Way
+## 684. Our Milky Way
 
 - **Focus:** Our galaxy is a barred spiral about 100,000 light-years wide, with a flat disk, a central bulge and a round halo. The Sun is in the disk, about halfway out from the center.
 - **Lesson:** [25.1 The Architecture of the Galaxy](https://openstax.org/books/astronomy-2e/pages/25-1-the-architecture-of-the-galaxy), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10180,7 +10191,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R03-B20 | Bonus | Which of the following best describes the shape of the Milky Way galaxy? W) Elliptical X) Barred spiral Y) Spiral Z) Irregular | X) Barred spiral | Astronomy and Space Science › Stars, Galaxies and the Universe | The Milky Way is a spiral with a bar through its center. Barred spiral is more exact than spiral. |
 | S13-R15-B02 | Bonus | What component of the Milky Way galaxy is comprised of a roughly spherical collection of stars and star clusters with almost no gas or dust? W) Disk X) Bulge Y) Halo Z) Globular cluster | Y) Halo | Astronomy and Space Science › Stars, Galaxies and the Universe | The halo is a huge, thin ball around the disk. It holds old stars and globular clusters. |
 
-## 684. Old and young stars of the galaxy
+## 685. Old and young stars of the galaxy
 
 - **Focus:** Population I stars are younger, have more metals and stay in the disk. Population II stars are older, have few metals and follow long orbits through the halo.
 - **Lesson:** [25.5 Stellar Populations in the Galaxy](https://openstax.org/books/astronomy-2e/pages/25-5-stellar-populations-in-the-galaxy), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10191,7 +10202,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R17-B14 | Bonus | Identify all of the following three statements that are true of stars: 1) Population one stars contain less metal than population two stars; 2) Population two stars tend to have more elliptical orbits around the galactic center; 3) Population two stars are older, on average, than population one stars. | 2 and 3 | Astronomy and Space Science › Stars, Galaxies and the Universe | Population I stars have more metal, not less, because they formed later from gas enriched by older stars. |
 | S11-R14-B22 | Bonus | In stellar structure, identify all of the following four elements that are considered metals: 1) Carbon; 2) Oxygen; 3) Silicon; 4) Iron. | All (accept: 1, 2, 3 and 4) | Astronomy and Space Science › Stars, Galaxies and the Universe | In astronomy, every element heavier than helium is called a metal, even carbon and oxygen. |
 
-## 685. Dark matter
+## 686. Dark matter
 
 - **Focus:** Dark matter gives off no light, but its gravity can be seen in how stars and galaxies move. There is about five times as much of it as ordinary matter.
 - **Lesson:** [23.17 Dark Matter](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/23%3A_Beyond_the_Solar_System/23.17%3A_Dark_Matter), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -10203,7 +10214,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R08-TU11 | Toss-up | Physicists at Lawrence Berkeley National Lab are studying distortions in the cosmic microwave background radiation to gain a better understanding of filaments that do not produce any electromagnetic radiation. Of what are these filaments believed to be made? | Dark matter (do not accept: dark energy) | Astronomy and Space Science › Stars, Galaxies and the Universe | They give off no light at all, and gravity is the only clue. That is dark matter. |
 | S13-R13-B10 | Bonus | The Axion Dark Matter Experiment, or ADMX, has achieved a milestone: it is the first experiment to have achieved the necessary sensitivity to detect theorized dark matter particles, known as axions. What part of the galaxy is thought to be made of axions? | Galactic halo (accept: halo) | Astronomy and Space Science › Stars, Galaxies and the Universe | Dark matter surrounds the galaxy in a huge halo, and axions may be what it is made of. |
 
-## 686. Dark energy
+## 687. Dark energy
 
 - **Focus:** The expansion of the universe is speeding up, and the unknown cause is called dark energy. It makes up about 70 percent of everything in the universe.
 - **Lesson:** [29.5 What Is the Universe Really Made Of?](https://openstax.org/books/astronomy-2e/pages/29-5-what-is-the-universe-really-made-of), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10211,10 +10222,10 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S13-R03-TU21 | Toss-up | Astronomers and physicists believe that the universe's expansion is accelerating due to the action of what undiscovered form of energy that composes 73% of the universe’s mass-energy? | Dark energy | Astronomy and Space Science › Stars, Galaxies and the Universe | Dark energy speeds up the expansion, while dark matter pulls things together. |
+| S13-R03-TU21 | Toss-up | Astronomers and physicists believe that the universe's expansion is accelerating due to the action of what undiscovered form of energy that composes 73% of the universe’s mass-energy? | Dark energy | Astronomy and Space Science › Stars, Galaxies and the Universe | Dark energy speeds up the expansion, while dark matter pulls things together. The 73 percent is an older number. Newer measurements give about 70. |
 | S15-R06-TU01 | Toss-up | Scientists at Fermi National Accelerator Lab are studying what substance that is thought to be the reason that the expansion of the universe is accelerating? | Dark energy (do not accept: dark matter) | Astronomy and Space Science › Stars, Galaxies and the Universe | Speeding up is the clue for dark energy. |
 
-## 687. The Big Bang
+## 688. The Big Bang
 
 - **Focus:** The universe began very hot and dense about 13.8 billion years ago, and it has been expanding ever since. The first few minutes made mostly hydrogen and helium.
 - **Lesson:** [23.16 Big Bang](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/23%3A_Beyond_the_Solar_System/23.16%3A_Big_Bang), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -10223,10 +10234,10 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S13-R04-TU21 | Toss-up | What theory is the most accepted scientific viewpoint regarding the origin of the universe from an infinitely dense and hot point? | Big Bang | Astronomy and Space Science › Stars, Galaxies and the Universe | It says that everything began hot and dense and then expanded. |
-| S13-R07-TU09 | Toss-up | Researchers at Brookhaven National Lab are using the Relativistic Heavy Ion Collider to study the state of the universe milliseconds after what event? | Big Bang | Astronomy and Space Science › Stars, Galaxies and the Universe | The collider makes the hot soup of particles that filled the universe just after the Big Bang. |
+| S13-R07-TU09 | Toss-up | Researchers at Brookhaven National Lab are using the Relativistic Heavy Ion Collider to study the state of the universe milliseconds after what event? | Big Bang | Astronomy and Space Science › Stars, Galaxies and the Universe | The collider makes the hot soup of particles that filled the universe in the first microseconds after the Big Bang. |
 | S13-R02-TU01 | Toss-up | What is the second-most-abundant element in the universe? | Helium | Astronomy and Space Science › Stars, Galaxies and the Universe | Hydrogen is about three quarters of ordinary matter by mass and helium about one quarter. |
 
-## 688. The glow left by the Big Bang
+## 689. The glow left by the Big Bang
 
 - **Focus:** Light from the young, hot universe still fills all of space. It has stretched into microwaves and now matches a temperature of about 2.7 kelvins.
 - **Lesson:** [29.4 The Cosmic Microwave Background](https://openstax.org/books/astronomy-2e/pages/29-4-the-cosmic-microwave-background), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10238,9 +10249,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R01-TU23 | Toss-up | The cosmic background radiation originating from the big bang has been redshifted into what part of the electromagnetic spectrum? | Microwave | Astronomy and Space Science › Stars, Galaxies and the Universe | The waves have stretched as space expanded, and they are microwaves today. |
 | S14-R11-TU07 | Toss-up | As a part of the DESI [DEH-zee] collaboration, Lawrence Berkeley National Lab scientists seek to explain differences in the heterogeneities [hetero-jeh-NAY-ih-tees] in the cosmic microwave background and the matter distribution in the universe. Which of the following best describes these differences? W) The cosmic microwave background is more heterogeneous [hetero-JEE-nee-us] than the matter distribution X) The matter distribution is more heterogeneous than the cosmic microwave background Y) The cosmic microwave background and the matter distribution are perfectly homogeneous Z) The matter distribution is more homogeneous than the cosmic microwave background | X) The matter distribution is more heterogeneous than the cosmic microwave background | Astronomy and Space Science › Stars, Galaxies and the Universe | The background is nearly the same everywhere, to about 1 part in 100,000. Since then gravity has gathered matter into galaxies and empty gaps. |
 
-## 689. Hubble's law
+## 690. Hubble's law
 
-- **Focus:** The farther away a galaxy is, the faster it moves away from us. The Hubble constant is the number that connects the two, and it tells how fast the universe is expanding.
+- **Focus:** On large scales, the farther away a galaxy is, the faster it moves away from us. The Hubble constant is the number that connects the two, and it tells how fast the universe is expanding.
 - **Lesson:** [26.5 The Expanding Universe](https://openstax.org/books/astronomy-2e/pages/26-5-the-expanding-universe), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
 - **Where to look:** The part headed Hubble’s Law.
 
@@ -10253,7 +10264,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R02-B05 | Bonus | Hubble’s law relates the distance to a galaxy to what other characteristic? W) Luminosity [loo-min-AW-sih-tee] X) Mass Y) Velocity Z) Angular momentum | Y) Velocity | Astronomy and Space Science › Stars, Galaxies and the Universe | Hubble's law connects the distance to the speed at which a galaxy moves away. |
 | S11-R06-B10 | Bonus | What American astronomer first proved the existence of other galaxies? | Edwin Hubble | Astronomy and Space Science › Stars, Galaxies and the Universe | In the 1920s Hubble showed that Andromeda is far outside the Milky Way. |
 
-## 690. Big ideas about the universe
+## 691. Big ideas about the universe
 
 - **Focus:** The cosmological principle says that, on the largest scale, the universe looks the same everywhere and in every direction. Scientists use it to work out how the universe began and may end.
 - **Lesson:** [28.3 The Distribution of Galaxies in Space](https://openstax.org/books/astronomy-2e/pages/28-3-the-distribution-of-galaxies-in-space), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10263,9 +10274,9 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S14-R14-B23 | Bonus | One model for the end of the Universe involves the gravitational attraction between galaxies eventually overcoming the metric expansion of space and collapsing. What is the name for this event? | Big Crunch | Astronomy and Space Science › Stars, Galaxies and the Universe | It is the Big Bang in reverse, with everything falling back together. |
 | S14-R11-B06 | Bonus | What principle of astronomy assumes that the Universe is isotropic and homogeneous? | Cosmological principle | Astronomy and Space Science › Stars, Galaxies and the Universe | Homogeneous means the same everywhere, and isotropic means the same in every direction. |
-| S13-R10-B20 | Bonus | What paradox states that, if the universe is infinite and static, then the night sky should be as bright as the Sun? | Olbers' paradox | Astronomy and Space Science › Stars, Galaxies and the Universe | If endless stars had always been shining, every direction would end at a star. The dark sky shows that the universe has a beginning. |
+| S13-R10-B20 | Bonus | What paradox states that, if the universe is infinite and static, then the night sky should be as bright as the Sun? | Olbers' paradox | Astronomy and Space Science › Stars, Galaxies and the Universe | If endless stars had always been shining, every direction would end at a star. The dark sky shows that the universe cannot be both endless in age and unchanging. |
 
-## 691. Light from moving stars
+## 692. Light from moving stars
 
 - **Focus:** Light from something coming toward us is squeezed to shorter, bluer waves, and light from something moving away is stretched to longer, redder waves. This is the Doppler effect.
 - **Lesson:** [5.6 The Doppler Effect](https://openstax.org/books/astronomy-2e/pages/5-6-the-doppler-effect), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10276,7 +10287,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R05-TU02 | Toss-up | An observer in a spaceship notes that the star she is traveling towards appears slightly bluer than it was when she was at rest. What term describes this decrease in apparent wavelength? | Blueshift (accept: Doppler effect) | Astronomy and Space Science › Stars, Galaxies and the Universe | She moves toward the star, so its light waves are squeezed. Shorter waves are bluer. |
 | S12-R11-TU12 | Toss-up | Spectroscopic [spek-troh-SCAW-pik] binary stars can only be differentiated by oscillations [aw-sill-AY-shuns] in their spectra caused by their rotation around their center of mass. What is the name of the effect that causes this oscillation in their observed spectra? | Doppler (effect) | Astronomy and Space Science › Stars, Galaxies and the Universe | As the stars circle, each one moves toward us and then away. Its lines shift to blue and then to red. |
 
-## 692. Stars in pairs
+## 693. Stars in pairs
 
 - **Focus:** Binary stars circle each other. When one passes in front of the other as seen from Earth, the light dips, and this is an eclipsing binary.
 - **Lesson:** [18.3 Diameters of Stars](https://openstax.org/books/astronomy-2e/pages/18-3-diameters-of-stars), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10288,9 +10299,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R07-B17 | Bonus | Andrew is observing an eclipsing binary system. Which of the following can he directly determine from measuring the relative time between eclipses? W) The mass of each star X) The total mass of the binary system Y) The eccentricity of the stars’ orbit Z) The distance between the two stars | Y) The eccentricity of the stars' orbit | Astronomy and Space Science › Stars, Galaxies and the Universe | On a circular orbit the two eclipses would be evenly spaced. Uneven spacing shows that the orbit is stretched, which is its eccentricity. |
 | S14-R10-B03 | Bonus | Algol [AL-gawl] variables are binary star systems where the brightness of the system dips twice each orbital cycle. What phenomenon causes these dips? | Eclipses (accept: syzygy) | Astronomy and Space Science › Stars, Galaxies and the Universe | In each orbit, each star passes in front of the other once. That makes two eclipses, so the light dips twice. |
 
-## 693. Stars that move across the sky
+## 694. Stars that move across the sky
 
-- **Focus:** Proper motion is how far a star moves across the sky compared with distant stars. It is tiny, and nearby, fast stars show the most.
+- **Focus:** Proper motion is how fast a star changes its place in the sky compared with distant stars. It is tiny, and nearby, fast stars show the most.
 - **Lesson:** [17.4 Using Spectra to Measure Stellar Radius, Composition, and Motion](https://openstax.org/books/astronomy-2e/pages/17-4-using-spectra-to-measure-stellar-radius-composition-and-motion), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
 - **Where to look:** The part headed Proper Motion.
 
@@ -10298,7 +10309,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S14-R14-TU04 | Toss-up | What star in the night sky has the largest proper motion? | Barnard's Star | Astronomy and Space Science › Stars, Galaxies and the Universe | Barnard's Star is very close, about 6 light-years away, and it moves fast. |
 
-## 694. Constellations and star patterns
+## 695. Constellations and star patterns
 
 - **Focus:** A constellation is one of 88 official areas of the sky, and an asterism is a smaller or informal pattern of stars. The Big Dipper is an asterism in Ursa Major.
 
@@ -10328,9 +10339,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R01-B18 | Bonus | Which of the following is an asterism as opposed to a constellation? W) Orion X) Big Dipper Y) Crux Z) Ursa Minor | X) Big Dipper | Astronomy and Space Science › Stars, Galaxies and the Universe | The Big Dipper is only part of Ursa Major. The other three are official constellations. |
 | S12-R06-B01 | Bonus | On a summer night you notice that the zenith is in the constellation Cygnus [SIG-nus]. Which of the following constellations would be highest above the horizon? W) Orion [oh-RYE-on] X) Sagittarius Y) Lyra [LYE-rah] Z) Ursa Major | Y) Lyra | Astronomy and Space Science › Stars, Galaxies and the Universe | Vega in Lyra and Deneb in Cygnus are both in the Summer Triangle, so Lyra is right beside Cygnus. |
 
-## 695. The habitable zone
+## 696. The habitable zone
 
-- **Focus:** The habitable zone is the range of distances from a star where liquid water can last on a planet. Closer in, water boils away, and farther out, it freezes.
+- **Focus:** The habitable zone is the range of distances from a star where a planet with the right air could have liquid water. Closer in, water boils away, and farther out, it freezes.
 - **Lesson:** [21.6 New Perspectives on Planet Formation](https://openstax.org/books/astronomy-2e/pages/21-6-new-perspectives-on-planet-formation), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
 - **Where to look:** The part headed Habitable Exoplanets.
 
@@ -10338,7 +10349,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R11-TU22 | Toss-up | What is the term for the region around a star in which orbiting planets can sustain liquid water, and therefore, potentially life? | Habitable zone (accept: Goldilocks zone) | Astronomy and Space Science › Stars, Galaxies and the Universe | Not too hot and not too cold is why some call it the Goldilocks zone. |
 
-## 696. Layers of the Sun
+## 697. Layers of the Sun
 
 - **Focus:** From the inside out, the Sun has a core, radiative zone, convective zone, photosphere, chromosphere and corona. The photosphere is the surface that we see, and the corona is thin but extremely hot.
 
@@ -10364,7 +10375,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R12-B20 | Bonus | The temperature at the core of the Sun, in kelvins, is closest to ten raised to what power? | Seven | Astronomy and Space Science › The Solar System | The core is about 15 million kelvins, which is 1.5 times 10 to the 7th power. |
 | S16-R05-B11 | Bonus | What is the densest layer of the Sun’s atmosphere? W) Corona X) Solar wind Y) Photosphere Z) Transition zone | Y) Photosphere | Astronomy and Space Science › The Solar System | The lowest layer of the atmosphere is the densest, and that is the photosphere. |
 
-## 697. How energy leaves the Sun
+## 698. How energy leaves the Sun
 
 - **Focus:** Light carries the energy outward near the core, which is radiation, and rising hot gas carries it nearer the surface, which is convection. The gas is so hot that it is plasma, with electrons free from their nuclei.
 - **Lesson:** [16.3 The Solar Interior: Theory](https://openstax.org/books/astronomy-2e/pages/16-3-the-solar-interior-theory), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10377,7 +10388,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R06-B13 | Bonus | Identify all of the following three forms of heat transfer that significantly contribute to the movement of heat within the Sun: 1) Conduction; 2) Convection; 3) Radiation. | 2 and 3 | Astronomy and Space Science › The Solar System | Radiation works deep inside and convection near the surface. Gas is a poor conductor, so conduction does very little. |
 | S11-R08-B14 | Bonus | Quiescent prominences observed on the Sun are long, thin, vertical sheets of what state of matter? | Plasma | Astronomy and Space Science › The Solar System | The Sun is so hot that its gas is plasma, and a prominence is plasma held up by a magnetic field. |
 
-## 698. Fusion in the Sun
+## 699. Fusion in the Sun
 
 - **Focus:** In the core, the Sun joins hydrogen nuclei to make helium, and a little mass becomes energy. The steps are called the proton-proton chain, and the Sun is mostly powered by it.
 - **Lesson:** [16.2 Mass, Energy, and the Theory of Relativity](https://openstax.org/books/astronomy-2e/pages/16-2-mass-energy-and-the-theory-of-relativity), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10392,7 +10403,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R15-B08 | Bonus | Identify all of the following four regions where hydrogen is fused in the Sun: 1) Corona; 2) Chromosphere; 3) Photosphere; 4) Core. | 4 | Astronomy and Space Science › The Solar System | Fusion needs over 10 million kelvins and great pressure. Only the core has both. |
 | S14-R07-B10 | Bonus | During fusion reactions in the sun, a nucleus with 2 protons and 1 neutron is created. What is the name of this isotope? | Helium-3 (accept: He-3) | Astronomy and Space Science › The Solar System | 2 protons make it helium, and 2 plus 1 makes 3 particles, so it is helium-3. |
 
-## 699. Neutrinos from the Sun
+## 700. Neutrinos from the Sun
 
 - **Focus:** Fusion in the Sun makes tiny particles called neutrinos. They pass through almost everything, so special detectors deep underground are needed to catch a few.
 - **Lesson:** [16.4 The Solar Interior: Observations](https://openstax.org/books/astronomy-2e/pages/16-4-the-solar-interior-observations), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10403,7 +10414,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R09-B17 | Bonus | The SNO experiment uses heavy water in order to detect what particles emitted by the sun? | Neutrinos | Astronomy and Space Science › The Solar System | SNO stands for Sudbury Neutrino Observatory, in Canada. |
 | S13-R12-B04 | Bonus | Scientists at Lawrence Berkeley National Lab at the IceCube experiment are studying high-energy neutrinos. Most high-energy neutrinos are produced by high-energy cosmic interactions, while low-energy neutrinos detected on Earth are primarily produced from nuclear reactors and what other major source? | Sun | Astronomy and Space Science › The Solar System | Every second, fusion in the Sun sends out huge numbers of low-energy neutrinos. |
 
-## 700. Sunspots
+## 701. Sunspots
 
 - **Focus:** Sunspots are darker, cooler places where strong magnetic fields hold back the rising heat. Their number goes up and down in a cycle of about 11 years.
 - **Lesson:** [15.2 The Solar Cycle](https://openstax.org/books/astronomy-2e/pages/15-2-the-solar-cycle), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10420,7 +10431,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R11-B01 | Bonus | The Maunder Minimum refers to a period of time during which very few of what features were observed? | Sunspots | Astronomy and Space Science › The Solar System | From about 1645 to 1715, hardly any sunspots were seen. The time is named for the astronomer Walter Maunder. |
 | S12-R02-B15 | Bonus | Identify all of the following three statements that are true of our Sun: 1) It is more dense than water; 2) It is a variable star; 3) It rotates about its axis. | All | Astronomy and Space Science › The Solar System | The Sun's average density is 1.4 times water, its light changes slightly over 11 years, and it spins about once a month. |
 
-## 701. The solar wind
+## 702. The solar wind
 
 - **Focus:** The corona is so hot that particles stream away from it in all directions. This solar wind is made mostly of protons and electrons.
 - **Lesson:** [15.1 The Structure and Composition of the Sun](https://openstax.org/books/astronomy-2e/pages/15-1-the-structure-and-composition-of-the-sun), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10433,7 +10444,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R13-B02 | Bonus | Identify all of the following three particles that are freely found in solar wind: 1) Protons; 2) Neutrons; 3) Electrons. | 1 and 3 | Astronomy and Space Science › The Solar System | The wind is hot plasma, which is charged pieces of atoms. A free neutron lasts only about 15 minutes. |
 | S13-R14-B06 | Bonus | Which of the following is NOT a component of the solar wind? W) Electrons X) Alpha particles Y) Protons Z) Photons | Z) Photons | Astronomy and Space Science › The Solar System | Photons are light, not matter. The wind is electrons, protons and alpha particles, which are helium nuclei. |
 
-## 702. Earth's magnetic shield
+## 703. Earth's magnetic shield
 
 - **Focus:** Earth's magnetic field makes a bubble called the magnetosphere, which turns most of the solar wind aside. Some charged particles are trapped in two rings called the Van Allen belts.
 - **Lesson:** [8.1 The Global Perspective](https://openstax.org/books/astronomy-2e/pages/8-1-the-global-perspective), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10443,9 +10454,9 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R02-TU21 | Toss-up | What radiation belts surround the Earth due to charged particles becoming trapped by Earth’s magnetic field? | Van Allen belts | Astronomy and Space Science › The Solar System | James Van Allen found them in 1958 with the first American satellite. |
 | S13-R13-B05 | Bonus | Researchers at Princeton Plasma Physics Lab are studying how planets must be shielded from their star's stellar wind to support life. What region surrounding Earth shields it from the solar wind? | Magnetosphere | Astronomy and Space Science › The Solar System | Sphere of magnetism is the clue. The magnetosphere turns the solar wind aside. |
-| S14-R09-B06 | Bonus | What is the primary source of high-energy, charged particles that make up the Van Allen belts? | Solar wind | Astronomy and Space Science › The Solar System | Many of the trapped particles come from the Sun by way of the solar wind. |
+| S14-R09-B06 | Bonus | What is the primary source of high-energy, charged particles that make up the Van Allen belts? | Solar wind | Astronomy and Space Science › The Solar System | Many of the trapped particles come from the Sun by way of the solar wind. The inner belt gets many of its particles from cosmic rays. |
 
-## 703. How planets grow
+## 704. How planets grow
 
 - **Focus:** The planets formed from a spinning disk of gas and dust around the young Sun. Small pieces stuck together and then pulled in more by gravity, which is called accretion.
 - **Lesson:** [14.3 Formation of the Solar System](https://openstax.org/books/astronomy-2e/pages/14-3-formation-of-the-solar-system), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10461,7 +10472,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R13-B13 | Bonus | The process of accretion is caused by what fundamental force? | Gravitational force (accept: gravity) | Astronomy and Space Science › The Solar System | Every piece with mass pulls on the others by gravity. |
 | S16-R04-B05 | Bonus | Scientists at Lawrence Berkeley National Lab are studying protoplanets. Identify all of the following three solar system bodies that are thought to be protoplanets that never became planets: 1) Ceres; 2) Deimos; 3) Ganymede. | 1 | Astronomy and Space Science › The Solar System | Ceres began to grow like a planet but stopped. Deimos and Ganymede are moons. |
 
-## 704. Rocky planets and giant planets
+## 705. Rocky planets and giant planets
 
 - **Focus:** The four inner planets are small, dense and rocky. The four outer planets are large, have low density, spin fast and all have rings and many moons.
 
@@ -10486,7 +10497,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R01-B02 | Bonus | Identify all of the following three statements about Jupiter and Saturn that are TRUE: 1) Jupiter is more massive than Saturn; 2) Hydrogen is the most abundant gas in the atmospheres of both planets; 3) Both planets have planetary rings. | All | Astronomy and Space Science › The Solar System | Jupiter is about 3 times as massive as Saturn. Both are mostly hydrogen, and both have rings. |
 | S16-R03-B01 | Bonus | Identify all of the following three planets that have rings: 1) Jupiter; 2) Neptune; 3) Uranus. | All | Astronomy and Space Science › The Solar System | All four giant planets have rings, but Saturn's are the only bright ones. |
 
-## 705. Size and density of the planets
+## 706. Size and density of the planets
 
 - **Focus:** Density is mass divided by volume. Rocky planets are about 4 to 5.5 times as dense as water, while Saturn is the only planet less dense than water.
 
@@ -10507,12 +10518,12 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R17-TU05 | Toss-up | Rank the following three solar system objects in terms of increasing density: 1) Neptune; 2) Saturn; 3) Uranus. | 2, 3, 1 | Astronomy and Space Science › The Solar System | Saturn is less dense than water, Uranus is about 1.3 and Neptune about 1.6. |
 | S14-R03-TU16 | Toss-up | What planet in our solar system has the lowest density? | Saturn | Astronomy and Space Science › The Solar System | Saturn is so light for its size that it would float in a big enough tub of water. |
-| S15-R05-B01 | Bonus | Rank the following three objects in our solar system by increasing average density: 1) Saturn; 2) Pluto; 3) Halley’s Comet. | 3, 1, 2 | Astronomy and Space Science › The Solar System | The comet is loose ice and dust, about 0.6. Saturn is about 0.7, and Pluto has rock, so it is about 1.9. |
+| S15-R05-B01 | Bonus | Rank the following three objects in our solar system by increasing average density: 1) Saturn; 2) Pluto; 3) Halley’s Comet. | 3, 1, 2 | Astronomy and Space Science › The Solar System | The comet is loose ice and dust, about 0.6, though this is hard to measure. Saturn is about 0.7, and Pluto has rock, so it is about 1.9. |
 | S12-R11-B12 | Bonus | Jupiter’s mass is approximately 320 Earth masses, and its average density is a quarter of Earth’s. To the nearest whole number of Earth diameters, what is the diameter of Jupiter? | 11 | Astronomy and Space Science › The Solar System | Volume is mass divided by density, so 320 divided by one quarter is 1,280 Earths. The cube root of 1,280 is about 11. |
 | S13-R12-B06 | Bonus | What planet has a mean density about 70 percent that of Earth, and surface acceleration due to gravity about 40 percent that of Earth? | Mars | Astronomy and Space Science › The Solar System | Mars has about 71 percent of Earth's density and 38 percent of its surface gravity. Mercury has the same gravity, but it is nearly as dense as Earth. |
 | S11-R14-B18 | Bonus | Order the four terrestrial planets in order of increasing planetary radius. | Mercury, Mars, Venus, Earth | Astronomy and Space Science › The Solar System | Mercury is the smallest, then Mars. Venus is only a little smaller than Earth. |
 
-## 706. How the planets spin
+## 707. How the planets spin
 
 - **Focus:** Most planets spin the same way as Earth, but Venus spins backward and Uranus lies on its side. Mars has a day and a tilt very much like Earth's.
 
@@ -10535,7 +10546,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R11-B22 | Bonus | What planet in our solar system has an axial tilt closest in degree measure to that of Earth? | Mars | Astronomy and Space Science › The Solar System | 25 degrees for Mars is very close to 23.5 for Earth. |
 | S11-R11-B11 | Bonus | What are the only two planets in our solar system that rotate east to west? | Uranus and Venus | Astronomy and Space Science › The Solar System | Venus spins backward, and Uranus is tipped just past its side, so it also counts as backward. |
 
-## 707. How Neptune was found
+## 708. How Neptune was found
 
 - **Focus:** Uranus did not move quite as expected, so mathematicians worked out where an unseen planet must be pulling on it. Astronomers looked there in 1846 and found Neptune.
 - **Lesson:** [3.6 Gravity with More Than Two Bodies](https://openstax.org/books/astronomy-2e/pages/3-6-gravity-with-more-than-two-bodies), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10547,7 +10558,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R16-TU11 | Toss-up | What was the first planet discovered since antiquity? | Uranus | Astronomy and Space Science › The Solar System | The five planets out to Saturn can be seen without a telescope. William Herschel found Uranus with a telescope in 1781. |
 | S13-R01-B08 | Bonus | What planet was hypothesized to exist by mathematician Urbain Leverrier [luh-vair-ee-ay] due to observed discrepancies in Uranus's orbit? | Neptune | Astronomy and Space Science › The Solar System | The unknown planet that was pulling on Uranus was Neptune. |
 
-## 708. Distances in the Solar System
+## 709. Distances in the Solar System
 
 - **Focus:** Going out from the Sun, the planets are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune. Far beyond them are the edge of the solar wind and the Oort cloud.
 - **Lesson:** [22.6 Planets of the Solar System](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/22%3A_The_Solar_System/22.06%3A_Planets_of_the_Solar_System), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -10562,7 +10573,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R16-B07 | Bonus | Order the following four natural satellites in terms of increasing distance from the Sun: 1) Europa [your-OH-pah]; 2) Triton; 3) Phobos [FOH-bose]; 4) Titan. | 3, 1, 4, 2 | Astronomy and Space Science › The Solar System | Phobos goes around Mars, Europa around Jupiter, Titan around Saturn and Triton around Neptune. |
 | S11-R09-B08 | Bonus | Titan is Saturn's satellite and shares similarities with Earth. However, it may become depressing during a long-term visit, due to the fact that, rounded to a single significant figure, Titan receives what percent of the sunlight Earth receives? | One | Astronomy and Space Science › The Solar System | Saturn is about 9.5 times as far from the Sun as Earth. 1 divided by 9.5 squared is about 0.01, or 1 percent. |
 
-## 709. Mercury
+## 710. Mercury
 
 - **Focus:** Mercury is the smallest planet and the closest to the Sun. It turns three times on its axis for every two trips around the Sun.
 - **Lesson:** [9.5 Mercury](https://openstax.org/books/astronomy-2e/pages/9-5-mercury), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10574,7 +10585,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R13-B02 | Bonus | What planet in our solar system has a 3 to 2 spin-orbit resonance? | Mercury | Astronomy and Space Science › The Solar System | 3 to 2 means three spins for each two orbits. Only Mercury does this. |
 | S14-R04-B18 | Bonus | Identify all of the following three planets that exhibit a full set of phases when observed from Earth: 1) Mercury: 2) Mars; 3) Jupiter. | 1 | Astronomy and Space Science › The Solar System | Only planets closer to the Sun than Earth show all the phases, like the Moon. Mars and Jupiter always look full or nearly full. |
 
-## 710. Venus
+## 711. Venus
 
 - **Focus:** Venus is almost as big as Earth, but its thick carbon dioxide air traps so much heat that it is the hottest planet. Its clouds are made of sulfuric acid.
 - **Lesson:** [10.3 The Massive Atmosphere of Venus](https://openstax.org/books/astronomy-2e/pages/10-3-the-massive-atmosphere-of-venus), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10592,7 +10603,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R05-B17 | Bonus | Venus has the highest albedo of any planet largely due to the presence of what atmospheric component? | Sulfuric acid (accept: H₂SO₄) | Astronomy and Space Science › The Solar System | Albedo is the share of light reflected. The bright clouds of sulfuric acid drops reflect about 75 percent of sunlight. |
 | S13-R08-B06 | Bonus | Identify all of the planets in the solar system whose atmospheres are primarily composed of carbon dioxide. | Venus and Mars (in any order) | Astronomy and Space Science › The Solar System | Both are more than 95 percent carbon dioxide. The air of Mars is very thin, though. |
 
-## 711. The surface of Venus
+## 712. The surface of Venus
 
 - **Focus:** The surface of Venus was mapped by radar through its clouds. It shows volcanoes, plains of lava, and large ring-shaped cracks called coronae.
 - **Lesson:** [10.2 The Geology of Venus](https://openstax.org/books/astronomy-2e/pages/10-2-the-geology-of-venus), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10603,7 +10614,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R12-TU20 | Toss-up | What planet in the solar system has prominent surface features called “coronae” [kor-OH-nee]? | Venus | Astronomy and Space Science › The Solar System | Corona means crown. These rings of cracks formed where hot rock pushed up from below. |
 | S14-R08-B06 | Bonus | Identify all of the following three solar system bodies that have dunes: 1) Titan; 2) Mars; 3) Venus. | All | Astronomy and Space Science › The Solar System | Wind has piled up dunes on all three. The dunes on Titan are made of dark, carbon-rich grains. |
 
-## 712. Magnetic fields of the planets
+## 713. Magnetic fields of the planets
 
 - **Focus:** A planet needs a moving, electrically conducting liquid inside and enough spin to make a strong magnetic field. Venus and Mars have no field like Earth's, while Jupiter's is very strong.
 - **Lesson:** [11.2 The Giant Planets](https://openstax.org/books/astronomy-2e/pages/11-2-the-giant-planets), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10616,7 +10627,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R15-B20 | Bonus | Jupiter’s strong magnetosphere originates primarily from the rotation of what element? | Hydrogen | Astronomy and Space Science › The Solar System | Deep inside Jupiter, great pressure makes hydrogen act like a liquid metal. Its motion makes the field. |
 | S14-R13-B15 | Bonus | Which of the following is closest to the ratio of Jupiter’s surface magnetic field strength to that of the Earth? W) 2,000,000 X) 200,000 Y) 2,000 Z) 20 | Z) 20 | Astronomy and Space Science › The Solar System | At the cloud tops, Jupiter's field is roughly 10 to 20 times as strong as Earth's at the surface. So 20 is the closest choice. |
 
-## 713. Mars
+## 714. Mars
 
 - **Focus:** Mars is a small, cold, dry planet with thin carbon dioxide air. It has the largest volcano in the Solar System, Olympus Mons.
 - **Lesson:** [10.4 The Geology of Mars](https://openstax.org/books/astronomy-2e/pages/10-4-the-geology-of-mars), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10628,7 +10639,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R07-B21 | Bonus | Identify all of the following three characteristics that are unique to Earth among the terrestrial planets: 1) Presence of a natural satellite; 2) Abundant atmospheric oxygen; 3) Presence of seasons. | 2 | Astronomy and Space Science › The Solar System | Mars has seasons and moons too. Only Earth has air with a lot of oxygen, which comes from photosynthesis. |
 | S11-R01-B06 | Bonus | Which of the following best approximates the ratio of the volume of Olympus Mons to that of Mauna Loa? W) 10 X) 50 Y) 100 Z) 1000 | Y) 100 | Astronomy and Space Science › The Solar System | Olympus Mons is more than twice as high and several times as wide as Mauna Loa. Together that gives about 100 times the volume. |
 
-## 714. Ice caps on Mars
+## 715. Ice caps on Mars
 
 - **Focus:** Mars has polar caps of frozen water and frozen carbon dioxide. The air pressure is so low that the ice turns straight into gas, which is sublimation.
 - **Lesson:** [10.5 Water and Life on Mars](https://openstax.org/books/astronomy-2e/pages/10-5-water-and-life-on-mars), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10637,9 +10648,9 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S13-R14-TU06 | Toss-up | How many planets in our solar system have polar ice caps? | Two | Astronomy and Space Science › The Solar System | The two are Earth and Mars. Mercury has some ice in dark craters, but it has no ice caps like these. |
-| S14-R01-B08 | Bonus | Mars has solid ice at its polar regions. Because of its low surface pressure, when the ice caps warm up, what type of phase change does the ice undergo? | Sublimation | Astronomy and Space Science › The Solar System | At such low pressure the solid turns straight to gas and never melts. |
+| S14-R01-B08 | Bonus | Mars has solid ice at its polar regions. Because of its low surface pressure, when the ice caps warm up, what type of phase change does the ice undergo? | Sublimation | Astronomy and Space Science › The Solar System | At such low pressure the solid turns straight to gas without melting. |
 
-## 715. How many moons planets have
+## 716. How many moons planets have
 
 - **Focus:** Mercury and Venus have no moons, Earth has one and Mars has two. The giant planets have many, and moons that were captured often have tilted or backward orbits.
 
@@ -10666,7 +10677,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R09-B07 | Bonus | Identify all of the following three characteristics that typically describe captured moons: 1) Inclined orbit; 2) Prograde orbit; 3) Orbit close to planet. | 1 | Astronomy and Space Science › The Solar System | A captured moon comes from somewhere else, so its orbit is often tilted, far out and backward. Prograde means forward. |
 | S16-R06-B06 | Bonus | Identify all of the following three moons that are tidally locked to their planets: 1) Earth’s moon; 2) Phobos; 3) Deimos. | All | Astronomy and Space Science › The Solar System | All three always show the same side to their planet. Most large moons do this. |
 
-## 716. The large moons of Jupiter
+## 717. The large moons of Jupiter
 
 - **Focus:** Galileo discovered Jupiter's four largest moons in 1610. From the closest to the farthest, they are Io, Europa, Ganymede and Callisto.
 
@@ -10688,7 +10699,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R10-B18 | Bonus | Which of the Galilean moons has the shortest orbital period? | Io | Astronomy and Space Science › The Solar System | The closest moon goes around fastest, and Io is the closest. |
 | S14-R06-B01 | Bonus | Scientists at Princeton Plasma Physics Lab are using 3D modeling to predict the behavior of Ganymede’s [GAN-ih-meeds] magnetic field. Ganymede is a satellite of what planet? | Jupiter | Astronomy and Space Science › The Solar System | Ganymede is a moon of Jupiter, the largest in the Solar System. |
 
-## 717. Moons heated by tides
+## 718. Moons heated by tides
 
 - **Focus:** Jupiter's gravity squeezes and stretches Io as it moves on its slightly stretched orbit. The rubbing inside makes heat, which drives the most active volcanoes in the Solar System.
 - **Lesson:** [12.2 The Galilean Moons of Jupiter](https://openstax.org/books/astronomy-2e/pages/12-2-the-galilean-moons-of-jupiter), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10700,7 +10711,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R10-B15 | Bonus | What process is primarily responsible for the ongoing heating and volcanic activity that occurs on some of Jupiter’s moons? | Tidal heating (accept: tidal friction) | Astronomy and Space Science › The Solar System | Being bent again and again makes heat, like bending a wire back and forth. |
 | S13-R17-B10 | Bonus | Identify all of the following three bodies in the solar system that are believed to be volcanically active: 1) Mercury; 2) Io; 3) Mars. | 2 | Astronomy and Space Science › The Solar System | Io has many erupting volcanoes. No eruption has ever been seen on Mercury or Mars. |
 
-## 718. Titan and Triton
+## 719. Titan and Triton
 
 - **Focus:** Titan, Saturn's largest moon, has a thick nitrogen atmosphere and lakes of liquid methane. Triton, Neptune's largest moon, is extremely cold and has a very thin atmosphere.
 - **Lesson:** [12.3 Titan and Triton](https://openstax.org/books/astronomy-2e/pages/12-3-titan-and-triton), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10716,7 +10727,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R12-B15 | Bonus | Saturn's moon Titan has a dense atmosphere composed primarily of what gas? W) Oxygen X) Hydrogen sulfide Y) Nitrogen Z) Argon | Y) Nitrogen | Astronomy and Space Science › The Solar System | Nitrogen makes up about 95 percent of Titan's air. |
 | S11-R05-B20 | Bonus | Which of the following best explains why Triton can hold an atmosphere? W) It is very massive X) Its atmosphere is primarily composed of massive gases Y) Its atmosphere is primarily composed of light gases Z) It is very cold | Z) It is very cold | Astronomy and Space Science › The Solar System | Cold gas moves slowly, so it escapes less easily. Triton is only about 38 kelvins. |
 
-## 719. Saturn's rings and Enceladus
+## 720. Saturn's rings and Enceladus
 
 - **Focus:** Saturn's rings are countless pieces of water ice, from tiny grains to pieces as big as a house. Gaps in the rings, such as the Cassini division, are shaped by the pull of moons.
 - **Lesson:** [12.5 Planetary Rings (and Enceladus)](https://openstax.org/books/astronomy-2e/pages/12-5-planetary-rings-and-enceladus), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10730,7 +10741,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R13-TU02 | Toss-up | Enceladus [en-SELL-ah-dus] is a moon of particular interest because its cryovolcanos [cry-oh-volcanoes] have been observed to expel plumes mainly composed of what substance? | Water (accept: water vapor) | Astronomy and Space Science › The Solar System | Cryo means cold. Under its icy shell, Enceladus has an ocean that sprays out through cracks. |
 | S11-R02-B23 | Bonus | Occultation of background stars was used to discover what feature of Uranus? | Rings | Astronomy and Space Science › The Solar System | As Uranus passed in front of a star in 1977, the star blinked several times on each side. Narrow rings had blocked it. |
 
-## 720. Air and storms of the giant planets
+## 721. Air and storms of the giant planets
 
 - **Focus:** The giant planets have atmospheres of mostly hydrogen with some helium. Fast winds on Jupiter make light zones and dark belts, and its Great Red Spot is a storm larger than Earth.
 - **Lesson:** [11.3 Atmospheres of the Giant Planets](https://openstax.org/books/astronomy-2e/pages/11-3-atmospheres-of-the-giant-planets), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10748,7 +10759,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R11-B07 | Bonus | Which of the following is true of the Great Red Spot of Jupiter? W) It does not vary significantly in latitude X) It varies significantly in latitude within the Northern Hemisphere Y) It varies significantly in latitude within the Southern Hemisphere Z) It frequently migrates between the Northern and Southern Hemisphere | W) It does not vary significantly in latitude | Astronomy and Space Science › The Solar System | Fast winds on each side keep the spot in its band, so it moves east or west but hardly north or south. |
 | S14-R06-B03 | Bonus | What minor component of Uranus and Neptune's atmospheres causes them to appear blue-green? W) Methane X) Hydrogen Y) Helium Z) Water | W) Methane | Astronomy and Space Science › The Solar System | Methane absorbs red light and leaves blue and green. |
 
-## 721. The face of the Moon
+## 722. The face of the Moon
 
 - **Focus:** The dark, smooth maria are plains of basalt lava that filled giant craters about 3 to 4 billion years ago. The bright, rough highlands are older and have more craters.
 - **Lesson:** [9.2 The Lunar Surface](https://openstax.org/books/astronomy-2e/pages/9-2-the-lunar-surface), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10762,9 +10773,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R06-B11 | Bonus | Identify all of the following three structures that are surface features of the moon: 1) Mare Tranquillitatis [tran-kwilih-TAH-tis]; 2) Oceanus Procellarum [proh-sell-AR-um]; 3) Olympus Mons. | 1 and 2 | Astronomy and Space Science › The Solar System | Mare means sea and oceanus means ocean, the names for the dark plains. Olympus Mons is on Mars. |
 | S14-R06-B21 | Bonus | The lunar maria [MAH-ree-ah] are primarily composed of what rock type? | Basalt | Astronomy and Space Science › The Solar System | Basalt is a dark rock made from runny lava, which is why the maria look dark and flat. |
 | S13-R09-B23 | Bonus | Giving your answer to one significant digit, what is the average albedo of the moon? | 0.1 | Astronomy and Space Science › The Solar System | The Moon looks bright only because the sky is dark. It reflects about 12 percent of light, like an old road. |
-| S14-R14-B04 | Bonus | Identify all of the following three geologic processes that are currently active on the Moon: 1) Volcanic eruptions; 2) Mountain formation; 3) Rifting. | None | Astronomy and Space Science › The Solar System | The Moon has cooled and has no moving plates, so none of these happens now. |
+| S14-R14-B04 | Bonus | Identify all of the following three geologic processes that are currently active on the Moon: 1) Volcanic eruptions; 2) Mountain formation; 3) Rifting. | None | Astronomy and Space Science › The Solar System | The Moon has cooled and has no moving plates, so none of these happens now. It still has small moonquakes. |
 
-## 722. Craters on the Moon
+## 723. Craters on the Moon
 
 - **Focus:** Space rocks made nearly all the Moon's craters. The heaviest bombardment was in its first 700 million years, when many pieces were left over from making the planets.
 - **Lesson:** [9.3 Impact Craters](https://openstax.org/books/astronomy-2e/pages/9-3-impact-craters), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10775,7 +10786,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R17-TU13 | Toss-up | Astronauts on the Apollo missions collected samples of breccias [BREH-chahs] from the surface of the moon. What process is thought to be primarily responsible for the creation of rock fragments that were later cemented into breccias? W) Plate tectonics X) Meteor impacts Y) Surface cracks that formed as the Moon cooled Z) Early rivers on the Moon’s surface | X) Meteor impacts | Astronomy and Space Science › The Solar System | A breccia is sharp broken pieces stuck together. On the Moon, impacts broke the rock, because it has no rivers or moving plates. |
 | S14-R15-B16 | Bonus | Which of the following best describes the history of the formation of large craters on the Moon? W) Formed early in the Moon’s history X) Formed at a near constant rate throughout the Moon’s history Y) Formed late in the Moon’s history Z) Formed during major events occurring throughout the Moon’s history | W) Formed early in the Moon's history | Astronomy and Space Science › The Solar System | The largest pieces were swept up early on, so the largest craters are old. |
 
-## 723. How the Moon formed
+## 724. How the Moon formed
 
 - **Focus:** Most scientists think that an object about the size of Mars hit the young Earth. The pieces thrown out came together and became the Moon.
 - **Lesson:** [9.4 The Origin of the Moon](https://openstax.org/books/astronomy-2e/pages/9-4-the-origin-of-the-moon), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10786,7 +10797,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R08-TU06 | Toss-up | What celestial object was created as the result of a collision involving the Earth approximately 4.5 billion years ago? | The Moon (accept: Earth's Moon) | Astronomy and Space Science › The Solar System | The object that hit Earth is called Theia, and the pieces became the Moon. |
 | S13-R03-B09 | Bonus | Identify all of the following three statements that are true regarding the Moon's formation: 1) It was a captured asteroid; 2) It formed at the same time as Earth; 3) It contains material that used to be part of Earth. | 3 | Astronomy and Space Science › The Solar System | The Moon formed from pieces of Earth and of the object that hit it. So it is not captured, and it is a bit younger than Earth. |
 
-## 724. Asteroids
+## 725. Asteroids
 
 - **Focus:** Most asteroids circle the Sun between Mars and Jupiter. Dark, carbon-rich C-types are the most common and lie mostly in the outer belt, while stony S-types are common in the inner belt.
 
@@ -10807,7 +10818,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R16-B01 | Bonus | Identify all of the following three statements that are true regarding the asteroid belt: 1) The inner edge contains mostly C-type asteroids; 2) The outer edge contains mostly C-type asteroids; 3) The asteroid belt likely did not accrete into a single planet due to the tidal forces of Mars. | 2 | Astronomy and Space Science › The Solar System | C-types are in the outer part. Jupiter's strong gravity, not Mars, kept the belt from becoming a planet. |
 | S13-R12-B13 | Bonus | Which of the following types of asteroids is most abundant in our solar system? W) S-type X) M-type Y) V-type Z) C-type | Z) C-type | Astronomy and Space Science › The Solar System | C stands for carbon. These make up about 75 percent of the known asteroids. |
 
-## 725. Trojans and asteroids near Earth
+## 726. Trojans and asteroids near Earth
 
 - **Focus:** Some asteroids do not stay in the belt. Trojans share the orbit of a planet such as Jupiter, and other groups, such as the Atens and Apollos, cross the orbit of Earth.
 - **Lesson:** [13.1 Asteroids](https://openstax.org/books/astronomy-2e/pages/13-1-asteroids), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10819,7 +10830,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R16-B11 | Bonus | Aten [AH-tin] asteroids are a group of asteroids that cross the orbit of what planet? | Earth | Astronomy and Space Science › The Solar System | Aten asteroids stay mostly inside Earth's orbit but cross it at their farthest point. |
 | S15-R05-B11 | Bonus | What is the term for the asteroids locked into one-to-one orbital resonance with Jupiter? | Trojans | Astronomy and Space Science › The Solar System | One-to-one means one trip for each trip of Jupiter. These are the Trojans. |
 
-## 726. Comets
+## 727. Comets
 
 - **Focus:** A comet is a lump of ice and dust that grows a glowing cloud and tails when it nears the Sun. The gas tail points straight away from the Sun because the solar wind pushes it.
 - **Lesson:** [13.3 The “Long-Haired” Comets](https://openstax.org/books/astronomy-2e/pages/13-3-the-long-haired-comets), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10835,7 +10846,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R17-B13 | Bonus | Identify all of the following three statements about comets that are true: 1) Comets may have a density as low as 10 percent that of water at STP; 2) Most long-period comets are thought to have originated in the Kuiper [KYE-pur] belt; 3) It is hypothesized that comets make on average 1000 trips around the sun before being destroyed or ejected from the solar system. | 1, 3 | Astronomy and Space Science › The Solar System | Comets are very loose, and each pass by the Sun wears them down. Long-period comets come from the Oort cloud, so statement 2 is false. |
 | S11-R04-B15 | Bonus | A comet’s gas tail points in which of the following directions? W) Trailing behind its orbit X) Leading ahead along its orbit Y) Directly towards the Sun Z) Directly away from the Sun | Z) Directly away from the Sun | Astronomy and Space Science › The Solar System | The tail does not trail behind like smoke. The solar wind pushes it directly away from the Sun. |
 
-## 727. The Kuiper belt and the Oort cloud
+## 728. The Kuiper belt and the Oort cloud
 
 - **Focus:** Short-period comets come from the Kuiper belt, a disk beyond Neptune. Long-period comets come from the Oort cloud, a huge ball of icy objects very far from the Sun.
 - **Lesson:** [13.4 The Origin and Fate of Comets and Related Objects](https://openstax.org/books/astronomy-2e/pages/13-4-the-origin-and-fate-of-comets-and-related-objects), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10847,7 +10858,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R06-TU13 | Toss-up | What disc-shaped region of the solar system contains Pluto and other plutinos? | Kuiper belt | Astronomy and Space Science › The Solar System | Pluto is in the Kuiper belt. It is shaped like a disk, while the Oort cloud is a ball. |
 | S16-R07-TU08 | Toss-up | Short-period comets originate beyond the orbit of Neptune in what region of the solar system? | Kuiper Belt | Astronomy and Space Science › The Solar System | Just beyond Neptune is the Kuiper belt. The Oort cloud is much farther out, starting at roughly 70 times Neptune's distance from the Sun. |
 
-## 728. Meteors and meteor showers
+## 729. Meteors and meteor showers
 
 - **Focus:** A meteoroid is a small rock in space, a meteor is its streak of light in the air, and a meteorite is a piece that reaches the ground. Meteor showers happen when Earth passes through dust, usually left by a comet.
 
@@ -10868,7 +10879,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R09-B16 | Bonus | Order the following three stages of a “shooting star” from before it enters the Earth’s atmosphere to when it hits the Earth’s surface: 1) Meteor; 2) Meteorite; 3) Meteoroid. | 3, 1, 2 | Astronomy and Space Science › The Solar System | It is a meteoroid in space, a meteor in the air and a meteorite on the ground. |
 | S14-R07-B02 | Bonus | What prominent August meteor shower is associated with the comet Swift-Tuttle? W) Lyrids [LIE-rids] X) Orionids [oh-RYE-oh-nids] Y) Geminids [GEM-in-id] Z) Perseids [PURSE-ee-ids] | Z) Perseids | Astronomy and Space Science › The Solar System | The Perseids come in August from the direction of Perseus. The Orionids come in October and the Geminids in December. |
 
-## 729. Kinds of meteorites
+## 730. Kinds of meteorites
 
 - **Focus:** Meteorites are sorted into stones, irons and stony-irons. Iron ones come from the cores of broken asteroids, and stony-irons from the edge between a core and its mantle.
 - **Lesson:** [14.2 Meteorites: Stones from Heaven](https://openstax.org/books/astronomy-2e/pages/14-2-meteorites-stones-from-heaven), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10878,7 +10889,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R02-TU19 | Toss-up | What is the term for a chunk of interplanetary debris that lands on the surface of the Earth? | Meteorite (do not accept: meteor, meteoroid) | Astronomy and Space Science › The Solar System | It lands on the surface, so it is a meteorite, with ite at the end like many rocks. |
 | S14-R04-TU01 | Toss-up | What is the term for a rock fragment that originated from an asteroid or planetesimal, passed through Earth's atmosphere, and landed on the surface? | Meteorite (do not accept: meteor or meteoroid) | Astronomy and Space Science › The Solar System | A piece that came through the air and landed is a meteorite. |
-| S16-R09-B02 | Bonus | Identify all of the following three characteristics that are true of all achondrites: 1) They are primarily composed of iron; 2) They are differentiated; 3) They have undergone melting. | 2, 3 | Astronomy and Space Science › The Solar System | Achondrites are stony. They come from bodies that melted and separated into layers. |
+| S16-R09-B02 | Bonus | Identify all of the following three characteristics that are true of all achondrites: 1) They are primarily composed of iron; 2) They are differentiated; 3) They have undergone melting. | 2, 3 | Astronomy and Space Science › The Solar System | Achondrites are stony. The official answer is 2 and 3, because most come from bodies that melted and separated into layers. A few melted only partly. |
 | S14-R12-B01 | Bonus | Stony-iron meteorites are most similar in composition to what part of the Earth? W) Core-mantle boundary X) Outer core Y) Inner core Z) Crust | W) Core-mantle boundary | Astronomy and Space Science › The Solar System | They mix metal, as in the core, with olivine rock, as in the mantle. So they match the border between the two. |
 
 ## How the app uses this

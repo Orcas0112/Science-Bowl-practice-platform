@@ -1317,7 +1317,7 @@ const bonusAlone = (q: Question, right: boolean) => {
 
 test("every mapped question is a scored middle school question with one concept and a lesson, and only skill cards bring in Mathematics", () => {
   const ids = mapped.flatMap((c) => c.ids);
-  assert.deepEqual([mapped.length, ids.length, new Set(ids).size], [729, 2899, 2899]);
+  assert.deepEqual([mapped.length, ids.length, new Set(ids).size], [730, 2899, 2899]);
   for (const id of ids) {
     const q = byId.get(id)!, card = studyCard(id)!;
     assert.ok(q && !q.skipScoring && (["Physics", "Energy", "Chemistry", "Biology and Life Science", "Earth and Space Science"].includes(q.subject) || q.skills), id);
@@ -2057,7 +2057,7 @@ test("a concept with nothing new says whether it has other questions at all", ()
     return [here, newInSet, others];
   };
   const singles = mapped.filter((c) => c.ids.length === 1);
-  assert.equal(singles.length, 86);
+  assert.equal(singles.length, 87);
   for (const { ids: [id] } of singles) {
     assert.deepEqual(othersOnConcept(id!), [], id);
     assert.deepEqual(buildQueue({ ...config, mode: "custom", similarTo: { questionId: id!, concept: true } }, none(), "x", 1), [], "and nothing wider takes its place");
