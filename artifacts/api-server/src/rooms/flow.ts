@@ -4,7 +4,7 @@ import type { MatchState, Team } from "../game/types";
 /** The server's timetable for an online match: what is playing, and what happens next without any click. */
 export interface Flow {
   seq: number;
-  step: "prepare" | "announce" | "reread" | "reading" | "window" | "bonus" | "answer" | "result" | "halftime" | "idle";
+  step: "prepare" | "announce" | "reread" | "reading" | "window" | "bonus" | "answer" | "judging" | "result" | "halftime" | "idle";
   clip: { kind: "announce" | "question"; text: string; startAt: number; ms: number } | null;
   at: number | null;
   bot: { seat: string; at: number } | null;
@@ -17,6 +17,8 @@ export interface Timing {
   random: () => number;
   moreTiebreakers?: () => [string, null][];
 }
+/** How long a match waits for its host: to rule on an answer, and for a human moderator to move on. Then it continues, in case the host is gone. */
+export const RULING_MS = 60_000, HOST_AWAY_MS = 180_000;
 export const idle = (seq: number): Flow => ({ seq, step: "idle", clip: null, at: null, bot: null });
 
 const speechOf = (m: MatchState) => currentQuestion(m)?.speech ?? "";
@@ -36,14 +38,14 @@ function botAfterReading(m: MatchState, now: number) {
 }
 
 function reading(m: MatchState, seq: number, now: number, ms: number): Flow {
-  const start = now + 300;
+  const start = now + 700; // time for every device to fetch the sound
   return { seq, step: "reading", clip: { kind: "question", text: speechOf(m), startAt: start, ms }, at: start + ms, bot: m.current === "tossup" ? botDuringReading(m, start, ms) : null };
 }
 
 /** Builds the timetable that follows from the match as it now stands. */
 export function plan(m: MatchState, previous: Flow, now: number, t: Timing): Flow {
   const seq = previous.seq + 1;
-  if (m.phase === "judging") return idle(seq);
+  if (m.phase === "judging") return { ...idle(seq), step: "judging", at: now + RULING_MS };
   // The final score is still read out, unless its voice takes too long.
   if (m.phase === "finished" && now - Date.parse(m.finishedAt ?? "") > 30_000) return idle(seq);
   const line = m.announcement;
@@ -64,7 +66,7 @@ export function plan(m: MatchState, previous: Flow, now: number, t: Timing): Flo
       if (seat.type === "computer") return { ...flow, step: "answer", at: end + 20_000, bot: { seat: seat.code, at: end + 1200 } };
       return { ...flow, step: "answer", at: end + 2000 + t.answerSeconds * 1000 };
     }
-    case "result": return { ...flow, step: "result", at: t.autoAdvance ? end + 7000 : null };
+    case "result": return { ...flow, step: "result", at: end + (t.autoAdvance ? 7000 : HOST_AWAY_MS) };
     case "halftime": return { ...flow, step: "halftime", at: now + 120_000 };
     default: return flow;
   }
@@ -115,6 +117,9 @@ export function advanceFlow(m: MatchState, f: Flow, now: number, t: Timing): Flo
     case "bonus":
     case "answer":
       run(m, { type: "timeout" }, now, t);
+      return plan(m, f, now, t);
+    case "judging":
+      run(m, { type: "no_ruling" }, now, t);
       return plan(m, f, now, t);
     case "result":
     case "halftime":
