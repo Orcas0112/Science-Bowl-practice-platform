@@ -413,6 +413,8 @@ export interface MatchConfig {
      * @maxItems 200
      */
   questionIds?: string[];
+  /** Started from a suggestion, not from the player's own choice of questions: those with a caution mark are left out */
+  suggested?: boolean;
   /** Custom mode only: questions like this one, new ones unless heard is set */
   similarTo?: MatchConfigSimilarTo;
   /**
@@ -1279,6 +1281,8 @@ export interface Attempt {
   sets: number[];
   /** Questions on the same concept, from those sets, that the player has not heard */
   newOnConcept: number;
+  /** After a miss: how many other questions on the concept may be suggested, heard or not */
+  othersOnConcept: number;
   /**
      * Once those sets have none left: another set with a new question on the same concept
      * @nullable

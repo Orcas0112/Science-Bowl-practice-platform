@@ -10884,8 +10884,9 @@ Please answer per concept: agree, change (say what), or remove.
 ## How the app uses this
 
 - The card appears only for a question that is over and was the player's own miss: an incorrect answer, or a no buzz with no human teammate. The server decides this (`missed` and `studyAfter` in `artifacts/api-server/src/game/attempts.ts`).
-- It shows on the answer screen of a session, in the review at its end, and in My Progress. A question that is not in this file has no card, and the place says "0 lessons for this question". The card starts closed, showing the concept name and what is inside: the lesson, a comparison table, a note for this question.
-- "Try 1 new question on this concept" asks one unseen question on the same concept, from the sets chosen for the session with the miss. When those have none left, it takes one from another set and says which. The review and My Progress show it only while there is one. "Practice similar questions" still goes by subtopic and topic.
+- It shows on the answer screen of a session, in the review at its end, and in My Progress. A question that is not in this file has no card, and the place says that no study card is available yet. The card starts closed, showing the concept name and what is inside: the lesson, a comparison table, a note for this question.
+- "Test this concept" asks one unseen question on the same concept, from the sets chosen for the session with the miss. When those have none left, it takes one from another set and says which. The review and My Progress show it only while there is one; after that they say why there is none. "Practice related questions" goes by subtopic, then by topic, and names both.
+- A question with a caution mark is never suggested: not by these two, and not by practice started from My Progress or the skill cards. A player can still choose such questions on the Play page, and go over one they missed.
 
 ## Questions left out on purpose
 

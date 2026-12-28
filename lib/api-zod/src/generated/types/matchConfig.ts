@@ -43,6 +43,8 @@ export interface MatchConfig {
      * @maxItems 200
      */
   questionIds?: string[];
+  /** Started from a suggestion, not from the player's own choice of questions: those with a caution mark are left out */
+  suggested?: boolean;
   /** Custom mode only: questions like this one, new ones unless heard is set */
   similarTo?: MatchConfigSimilarTo;
   /**

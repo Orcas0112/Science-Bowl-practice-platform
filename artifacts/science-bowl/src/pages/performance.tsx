@@ -154,7 +154,7 @@ function Advice({ t, onOpen }: { t: TopicProgress; onOpen: Open }) {
       </div>
       <div className="flex flex-wrap gap-2">
         <Btn data-testid="button-read-misses" onClick={() => onOpen({ topic: t.topic, result: "firstnotright" })}>{t.noBuzz === 0 ? `Read the ${misses} incorrect` : t.wrong === 0 ? `Read the ${misses} with no buzz` : `Read the ${misses} incorrect or no buzz`}</Btn>
-        <MoreQuestions topics={[t.topic]} name={t.topic} label="Try 5 new questions" testid="button-new-on-topic" />
+        <MoreQuestions topics={[t.topic]} name={t.topic} label="Practice this topic" testid="button-new-on-topic" />
       </div>
     </li>
   );
@@ -399,7 +399,7 @@ export default function ProgressPage() {
           <div className="border-l border-t bg-card grid grid-cols-2 md:grid-cols-5">
             <Stat label="First chances" value={`${s.firstChances.right}/${s.firstChances.tried}`} sub={`${pct(s.firstChances.right, s.firstChances.tried)} correct, no buzz counted`} onOpen={() => open({ result: "first" })} />
             <Stat label="When answering" value={`${s.firstChances.right}/${s.firstChances.right + s.firstChances.wrong}`} sub={`${pct(s.firstChances.right, s.firstChances.right + s.firstChances.wrong)} correct on first chances you answered`} onOpen={() => open({ result: "firstanswered" })} />
-            <Stat label="No buzz" value={`${s.firstChances.noBuzz}`} sub="first chances where time ran out" onOpen={() => open({ result: "firstnobuzz" })} />
+            <Stat label="No buzz" value={`${s.firstChances.noBuzz}`} sub="first chances where you did not buzz" onOpen={() => open({ result: "firstnobuzz" })} />
             <Stat label="Right after review" value={`${s.recovered}`} sub="incorrect or no buzz the first time, correct later" onOpen={() => open({ result: "recovered" })} />
             <Stat label="Still to review" value={`${s.missedCount}`} sub="incorrect or no buzz last time" onOpen={() => open({ result: "toreview" })} />
             <Stat label="All no buzzes" value={`${s.noBuzz}`} sub="repeats included" onOpen={() => open({ result: "nobuzz" })} />

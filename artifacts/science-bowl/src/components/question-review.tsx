@@ -5,7 +5,7 @@ import { getListAttemptsQueryKey, useListAttempts, useTagMiss, type Attempt, typ
 import { Btn, Chip, ErrorRow } from "@/components/kit";
 import { NoStudyCard, StudyCard } from "@/components/study-card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { heardOffer } from "@/lib/left";
+import { heardOffer, noneLeft, planText } from "@/lib/left";
 import { usePlayer } from "@/lib/player";
 import { usePractice } from "@/lib/practice";
 import { playLine, stopSpeech, unlockAudio, withVoice, type PlayHandle } from "@/lib/speech";
@@ -74,11 +74,6 @@ export const TAGS: { value: NonNullable<MissTagInputTag>; label: string }[] = [
 export const isMiss = (a: Attempt) => a.own && a.result !== "correct";
 export const refOf = (a: Attempt) => `Set ${a.set} · Round ${a.round} · ${a.kind === "tossup" ? "Toss-up" : "Bonus"} ${a.number}`;
 
-/** "2 on this subtopic + 3 more on Mechanics" */
-export function planText(p: SimilarPlan) {
-  return [p.onSubtopic && `${p.onSubtopic} on this subtopic`, p.onTopic && `${p.onTopic} ${p.onSubtopic ? "more " : ""}on ${p.topic}`].filter(Boolean).join(" + ");
-}
-
 /** More of these topics: new questions while there are any, and heard ones only when the player asks for them. */
 export function MoreQuestions({ topics, name, label, testid, children }: { topics: string[]; name: string; label: string; testid: string; children?: ReactNode }) {
   const { playerId } = usePlayer();
@@ -92,7 +87,7 @@ export function MoreQuestions({ topics, name, label, testid, children }: { topic
     <>
       {fresh > 0 && (
         <Btn variant="line" disabled={pending || !known} data-testid={testid} onClick={() => practiceOn(chosen, false, Math.min(5, fresh))}>
-          {fresh >= 5 ? label : fresh === 1 ? "Try the last new question" : `Try the last ${fresh} new questions`}
+          {known ? `${label} (${Math.min(5, fresh)} new)` : label}
         </Btn>
       )}
       {again > 0 && (
@@ -117,13 +112,13 @@ function Similar({ questionId, topic }: { questionId: string; topic: string }) {
     setPlan((await planLike(questionId).catch(() => null)) ?? "failed");
   };
   if (plan === null || plan === "looking")
-    return <Btn variant="line" disabled={pending || plan === "looking"} data-testid="button-similar-one" onClick={() => void look()}>{plan ? "Looking…" : "Practice similar questions"}</Btn>;
+    return <Btn variant="line" disabled={pending || plan === "looking"} data-testid="button-similar-one" onClick={() => void look()}>{plan ? "Looking…" : "Practice related questions"}</Btn>;
   if (plan === "failed")
-    return <span role="alert" className="text-sm">Could not look for similar questions. <button type="button" className="underline underline-offset-4" onClick={() => void look()}>Try again</button></span>;
+    return <span role="alert" className="text-sm">Could not look for related questions. <button type="button" className="underline underline-offset-4" onClick={() => void look()}>Try again</button></span>;
   const fresh = plan.onSubtopic + plan.onTopic, again = heardOffer(fresh, plan.heard);
   return (
     <div role="status" className="basis-full border p-3 grid gap-3" data-testid="panel-similar">
-      <p>{fresh ? <><span className="font-medium">{fresh} new {fresh === 1 ? "question" : "questions"}:</span> {planText(plan)}.</> : `You have heard every question on ${topic}.`}</p>
+      <p>{fresh ? planText(plan) : `No new questions are left on ${topic}.`}</p>
       <div className="flex flex-wrap gap-2">
         {fresh > 0 && <Btn disabled={pending} data-testid="button-start-similar" onClick={() => like(questionId, false, fresh)}>Start</Btn>}
         {again > 0 && <Btn variant="line" disabled={pending} data-testid="button-similar-heard" onClick={() => like(questionId, true, again)}>{again === 1 ? "Practice 1 you have heard before" : `Practice ${again} you have heard before`}</Btn>}
@@ -193,13 +188,17 @@ function AttemptRow({ a, n }: { a: Attempt; n?: number }) {
           <QuestionReplay questionId={a.questionId} />
           {a.study && (
             <StudyCard study={a.study}>
-              {(a.newOnConcept > 0 || a.newInSet !== null) && (
-                <Btn variant="line" disabled={pending} data-testid="button-try-similar" onClick={() => onConcept(a.questionId, a.newInSet === null ? a.sets : [a.newInSet])}>Try 1 new question on this concept</Btn>
-              )}
-              {a.newInSet !== null && <p className="basis-full text-xs text-muted-foreground" data-testid="text-other-set">No new one is left in the sets you chose, so this one is from Set {a.newInSet}.</p>}
+              {a.newOnConcept > 0 || a.newInSet !== null ? (
+                <>
+                  <Btn disabled={pending} data-testid="button-try-similar" onClick={() => onConcept(a.questionId, a.newInSet === null ? a.sets : [a.newInSet])}>Test this concept</Btn>
+                  <p className="basis-full text-xs text-muted-foreground" data-testid="text-test-concept">
+                    1 new question on {a.study.name}.{a.newInSet !== null && <span data-testid="text-other-set"> No new one is left in the sets you chose, so this one is from Set {a.newInSet}.</span>}
+                  </p>
+                </>
+              ) : <p className="basis-full text-muted-foreground" data-testid="text-none-left">{noneLeft(a.othersOnConcept)}</p>}
             </StudyCard>
           )}
-          {a.noStudy && <NoStudyCard />}
+          {a.noStudy && <NoStudyCard practice />}
           {isMiss(a) && (
             <div className="grid gap-1.5" role="group" aria-label="Why did you miss it?">
               <div className="text-xs text-muted-foreground">Why did you miss it? (optional)</div>
@@ -211,7 +210,7 @@ function AttemptRow({ a, n }: { a: Attempt; n?: number }) {
             </div>
           )}
           <div className="flex flex-wrap gap-2">
-            {a.scorable && <Btn variant="line" disabled={pending} data-testid="button-retry-question" onClick={() => review([a.questionId])}>Try this one again</Btn>}
+            {a.scorable && <Btn variant="line" disabled={pending} data-testid="button-retry-question" onClick={() => review([a.questionId])}>Try this question again</Btn>}
             <Similar questionId={a.questionId} topic={a.topic} />
           </div>
         </div>
@@ -248,7 +247,7 @@ export function MatchReview({ matchId, title = "Your questions", note }: { match
         </div>
         <div className="flex flex-wrap gap-2">
           {again.length > 0 && <Btn disabled={pending} data-testid="button-review-misses" onClick={() => review(again.map((a) => a.questionId))}>Review my misses</Btn>}
-          <MoreQuestions topics={topics} name={different === 1 ? topics[0]! : misses.length ? `the ${different} topics you missed` : `these ${different} topics`} label="Practice similar questions" testid="button-practice-similar" />
+          <MoreQuestions topics={topics} name={different === 1 ? topics[0]! : misses.length ? `the ${different} topics you missed` : `these ${different} topics`} label={different === 1 ? "Practice this topic" : "Practice these topics"} testid="button-practice-similar" />
         </div>
         {note && <p className="basis-full text-xs text-muted-foreground">{note}</p>}
       </div>

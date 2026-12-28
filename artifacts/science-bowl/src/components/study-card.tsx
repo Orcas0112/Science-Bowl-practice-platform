@@ -55,10 +55,10 @@ export function StudyCard({ study, shelf, children }: { study: StudyConcept; she
   );
 }
 
-/** After a miss on a question that has no card, so an empty place does not look like a fault. */
-export const NoStudyCard = () => (
+/** After a miss on a question that has no card, so an empty place does not look like a fault. `practice`: the related questions can be started from here. */
+export const NoStudyCard = ({ practice }: { practice?: boolean }) => (
   <section aria-label="Study this concept" className="border border-l-4 px-3 py-2 text-sm max-w-[75ch]" data-testid="panel-no-study">
     <span className="block font-medium">Study this concept</span>
-    <span className="block text-xs text-muted-foreground">0 lessons for this question</span>
+    <span className="block text-muted-foreground">No study card is available yet. Read the explanation above{practice && ", or practice related questions below"}.</span>
   </section>
 );

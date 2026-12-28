@@ -16,7 +16,7 @@ import { apply, loadQuestion, RuleError, type Action } from "./engine";
 import { attempts, history, repeated, skillProgress, studyAfter, subjectProgress, topicProgress } from "./attempts";
 import { momentsFor, stats } from "./stats";
 import { buildQueue, candidates, rng, seenIn, similarPlan } from "./select";
-import { newOnConcept, setWithNew, studyCard } from "./study";
+import { newOnConcept, othersOnConcept, setWithNew, studyCard } from "./study";
 import { mainSkill, SKILL_SHELF, skillPlan, SKILLS } from "./skills";
 import skillTags from "../../data/skills.json";
 import concepts from "../../data/study-concepts.json";
@@ -879,7 +879,7 @@ test("a question of two chosen subjects never costs either its share", () => {
 });
 
 test("similar questions come from the subtopic first, then the topic, new ones only", () => {
-  const near = (q: Question) => questions.filter((x) => !x.skipScoring && x.id !== q.id && x.subject === q.subject && x.topic === q.topic);
+  const near = (q: Question) => questions.filter((x) => !x.skipScoring && !x.caution && x.id !== q.id && x.subject === q.subject && x.topic === q.topic);
   const from = questions.find((q) => q.kind === "tossup" && near(q).filter((x) => x.subtopic === q.subtopic).length > 6 && near(q).filter((x) => x.subtopic !== q.subtopic).length > 9)!;
   const close = near(from).filter((x) => x.subtopic === from.subtopic), rest = near(from).filter((x) => x.subtopic !== from.subtopic);
   const ask = (seen: Question[], heard = false) => {
@@ -2007,6 +2007,80 @@ test("when the chosen sets have no new question on the concept, one from another
   assert.equal(row(...inSet).newInSet, null, "all sets were chosen already");
   assert.equal(setWithNew(unmapped.id, new Set()), null);
   assert.equal(history([solo(missedWave, "right")], {}).items[0]!.newInSet, null, "not after a correct answer");
+});
+
+const marked = questions.filter((q) => q.caution && !q.skipScoring), idsOf = (pairs: [string | null, string | null][]) => pairs.flat().filter((x): x is string => !!x);
+test("a question with a caution mark is never suggested, and the counts agree", () => {
+  assert.ok(marked.length > 70);
+  const onCards = marked.filter((q) => mapped.some((c) => c.ids.includes(q.id))).map((q) => q.id).sort();
+  assert.deepEqual(onCards, ["S11-R04-B06", "S12-R10-TU07", "S16-R01-B16", "S16-R05-B12"]);
+  for (const id of onCards) {
+    const others = mapped.find((c) => c.ids.includes(id))!.ids.filter((x) => x !== id);
+    for (const from of others) {
+      assert.ok(!othersOnConcept(from).some((q) => q.caution) && !newOnConcept(from, new Set()).some((q) => q.id === id), from);
+      const all = new Set(othersOnConcept(from).map((q) => q.id));
+      assert.equal(setWithNew(from, all, [11]), null, "nor is its set named once it is the only one left");
+      assert.deepEqual(buildQueue({ ...config, mode: "custom", similarTo: { questionId: from, concept: true } }, { ...none(), seen: new Set([from, ...all]) }, "x", 1), []);
+    }
+    assert.ok("tip" in studyCard(id)!, "a player who misses it still gets its card, with a note");
+  }
+  for (const q of marked) {
+    const near = questions.find((x) => x.subject === q.subject && x.topic === q.topic && x.subtopic === q.subtopic && !x.caution && !x.skipScoring) ?? questions.find((x) => x.topic === q.topic && x.subject === q.subject && !x.caution)!;
+    for (const heard of [false, true]) {
+      const h = { ...none(), seen: new Set(heard ? questions.map((x) => x.id) : []) }, c: MatchConfig = { ...config, mode: "custom", similarTo: { questionId: near.id, heard } };
+      const { pool } = candidates(c, h), plan = similarPlan(c, h, 500)!, got = idsOf(buildQueue(c, h, "x", 500));
+      assert.ok(!got.some((id) => byId.get(id)!.caution), near.id);
+      assert.deepEqual([got.length, plan.onSubtopic + plan.onTopic], [pool.length, pool.length], near.id);
+    }
+  }
+});
+
+test("practice started from My Progress leaves caution questions out, bonuses too, and a player's own choice keeps them", () => {
+  for (const topic of new Set(marked.map((q) => q.topic))) {
+    const own: MatchConfig = { ...config, mode: "custom", topics: [topic] }, from: MatchConfig = { ...own, suggested: true };
+    const ids = (c: MatchConfig) => idsOf(buildQueue(c, none(), "x", 500)), inPool = (c: MatchConfig) => candidates(c, none()).pool;
+    assert.ok(!ids(from).some((id) => byId.get(id)!.caution), topic);
+    assert.equal(inPool(from).length, inPool(own).filter((q) => !q.caution).length, "the count is of what can be asked");
+    assert.equal(buildQueue(from, none(), "x", 500).length, inPool(from).length);
+    const tossups = marked.filter((q) => q.topic === topic && q.kind === "tossup").map((q) => q.id);
+    assert.ok(tossups.every((id) => ids(own).includes(id)), topic);
+  }
+  const again = marked[0]!;
+  assert.deepEqual(idsOf(buildQueue({ ...config, mode: "review", questionIds: [again.id] }, none(), "x", 1)), [again.id], "one that was missed can be tried again");
+});
+
+test("a concept with nothing new says whether it has other questions at all", () => {
+  const row = (id: string, ...heard: string[]) => {
+    const s = solo(byId.get(id)!, "wrong"), later = { ...match("custom"), id: "later", heard: Object.fromEntries(heard.map((x) => [x, "2027-01-01T00:00:00.000Z"])) };
+    const { newOnConcept: here, newInSet, othersOnConcept: others, study } = history([s, later], { matchId: s.id }).items[0]!;
+    assert.ok(study);
+    return [here, newInSet, others];
+  };
+  const singles = mapped.filter((c) => c.ids.length === 1);
+  assert.equal(singles.length, 86);
+  for (const { ids: [id] } of singles) {
+    assert.deepEqual(othersOnConcept(id!), [], id);
+    assert.deepEqual(buildQueue({ ...config, mode: "custom", similarTo: { questionId: id!, concept: true } }, none(), "x", 1), [], "and nothing wider takes its place");
+  }
+  assert.deepEqual(row(singles.find((c) => byId.get(c.ids[0]!)!.kind === "tossup")!.ids[0]!), [0, null, 0]);
+  const rest = waves.ids.filter((id) => id !== missedWave.id);
+  assert.deepEqual(row(missedWave.id), [rest.length, null, rest.length]);
+  assert.deepEqual(row(missedWave.id, ...rest), [0, null, rest.length]);
+});
+
+test("the match log says that time ran out, and still calls a wrong answer incorrect", () => {
+  const play = (early: boolean, given: string | null) => {
+    const s = match("custom");
+    s.seats = s.seats.filter((x) => x.code === "A-C");
+    s.queue = [[tossup.id, null]];
+    act(s, { type: "start_reading" });
+    if (!early) act(s, { type: "reading_finished" });
+    act(s, buzz("A-C"), given === null ? { type: "timeout" } : answer(given));
+    return [s.lastResult!.message, s.log.at(-1)!.text];
+  };
+  assert.deepEqual(play(true, null), ["Early buzz. Incorrect.", "Early buzz. Time ran out."]);
+  assert.deepEqual(play(false, null), ["Incorrect.", "Time ran out."]);
+  assert.deepEqual(play(true, wrong), ["Early buzz. Incorrect.", "Early buzz. Incorrect."]);
 });
 
 test("the tides card tells the Sun's pull from the Moon's tidal effect, and three circles give the epicenter", () => {
