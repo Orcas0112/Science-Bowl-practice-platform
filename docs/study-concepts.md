@@ -22,7 +22,7 @@ This page is made from `artifacts/api-server/data/study-concepts.json` by `node 
 - **AGY, on General Science:** One review of the 17 cards for scientific skills. It opened every lesson, kept every card and asked for changes to 6. Done here, except that Ptolemy stays out of the astronomers sentence because the lesson does not name him, and the end of smallpox is a reminder on its question because the lesson does not cover it.
 - **GPT, on General Science:** Sent four reminders for the questions on evidence and conclusions. All added.
 - **Owner:** Chose to add the 17 General Science cards after these reviews, and 3 questions to cards already in the app.
-- **GPT and AGY, on Biology:** Both reviewed the first draft of 141 cards. The draft was then rewritten: science corrections, 8 new cards, two sentences where one was not enough, small tables, and extra steps that state the missing fact and are shown to players. The rewritten text has not had a second review from them.
+- **GPT and AGY, on Biology:** Both reviewed the first draft of 141 cards. The draft was then rewritten: science corrections, 8 new cards, two sentences where one was not enough, small tables, and extra steps that state the missing fact and are shown to players. Claude then checked the rewritten cards against all 760 questions in a separate review, and three were corrected. GPT and AGY have not seen the rewritten text.
 
 ## Rules agreed for this and later batches
 
@@ -3179,7 +3179,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 206. The citric acid cycle
 
-- **Focus:** The citric acid cycle, also called the Krebs cycle, runs in the inner space (matrix) of mitochondria. The last carbon from glucose arrives as acetyl-CoA and leaves as carbon dioxide, while NADH and FADH₂ carry off the electrons.
+- **Focus:** The citric acid cycle, also called the Krebs cycle, runs in the inner space (matrix) of mitochondria. Carbon from glucose enters two atoms at a time as acetyl-CoA and leaves as carbon dioxide, while NADH and FADH₂ carry off the electrons.
 - **Lesson:** [4.3 Citric Acid Cycle and Oxidative Phosphorylation](https://openstax.org/books/concepts-biology/pages/4-3-citric-acid-cycle-and-oxidative-phosphorylation), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
 - **Where to look:** The part headed The Citric Acid Cycle.
 
@@ -3482,7 +3482,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 225. Meiosis
 
-- **Focus:** Meiosis divides one diploid cell twice to make haploid cells for reproduction. Homologous chromosomes (a matching pair, one from each parent) separate in meiosis I, and sister chromatids (two copies of one chromosome) separate in meiosis II.
+- **Focus:** Meiosis divides one diploid cell twice to make haploid cells for reproduction. Homologous chromosomes (a matching pair, one from each parent) separate in anaphase I, and sister chromatids (two copies of one chromosome) separate in anaphase II.
 
 | Compare | Mitosis | Meiosis |
 |---|---|---|
@@ -3549,7 +3549,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S12-R14-TU04 | Toss-up | In eukaryotes [YOO-care-ee-oats], DNA and histones are organized into what structures? | Chromosomes | Cell Biology › Cell Division and the Cell Cycle | Direct |
+| S12-R14-TU04 | Toss-up | In eukaryotes [YOO-care-ee-oats], DNA and histones are organized into what structures? | Chromosomes | Cell Biology › Cell Division and the Cell Cycle | Chromatin is the DNA and protein material. Each long piece of it is a chromosome, which is the structure asked for here. |
 | S13-R02-B05 | Bonus | What is the term for the granular material inside the nucleus that consists of DNA bound to protein? | Chromatin | Cell Biology › Cell Division and the Cell Cycle | Direct |
 | S14-R02-B04 | Bonus | Los Alamos National Lab researchers are modeling the behavior of histone proteins, which are typically localized to what organelle? | Nucleus | Cell Biology › Cell Structure and Organelles | Direct |
 

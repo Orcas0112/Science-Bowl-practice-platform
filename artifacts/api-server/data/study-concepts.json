@@ -64,7 +64,7 @@
   },
   {
    "by": "GPT and AGY, on Biology",
-   "result": "Both reviewed the first draft of 141 cards. The draft was then rewritten: science corrections, 8 new cards, two sentences where one was not enough, small tables, and extra steps that state the missing fact and are shown to players. The rewritten text has not had a second review from them."
+   "result": "Both reviewed the first draft of 141 cards. The draft was then rewritten: science corrections, 8 new cards, two sentences where one was not enough, small tables, and extra steps that state the missing fact and are shown to players. Claude then checked the rewritten cards against all 760 questions in a separate review, and three were corrected. GPT and AGY have not seen the rewritten text."
   }
  ],
  "resources": [
@@ -7775,7 +7775,7 @@
   {
    "id": "citric-acid-cycle",
    "name": "The citric acid cycle",
-   "focus": "The citric acid cycle, also called the Krebs cycle, runs in the inner space (matrix) of mitochondria. The last carbon from glucose arrives as acetyl-CoA and leaves as carbon dioxide, while NADH and FADH₂ carry off the electrons.",
+   "focus": "The citric acid cycle, also called the Krebs cycle, runs in the inner space (matrix) of mitochondria. Carbon from glucose enters two atoms at a time as acetyl-CoA and leaves as carbon dioxide, while NADH and FADH₂ carry off the electrons.",
    "resourceId": "bio-4-3-citric-acid-cycle-and-oxidative-phosphorylat",
    "whereToLook": "The part headed The Citric Acid Cycle.",
    "showSteps": true,
@@ -8426,7 +8426,7 @@
   {
    "id": "meiosis",
    "name": "Meiosis",
-   "focus": "Meiosis divides one diploid cell twice to make haploid cells for reproduction. Homologous chromosomes (a matching pair, one from each parent) separate in meiosis I, and sister chromatids (two copies of one chromosome) separate in meiosis II.",
+   "focus": "Meiosis divides one diploid cell twice to make haploid cells for reproduction. Homologous chromosomes (a matching pair, one from each parent) separate in anaphase I, and sister chromatids (two copies of one chromosome) separate in anaphase II.",
    "table": [
     [
      "Compare",
@@ -8561,7 +8561,8 @@
    "showSteps": true,
    "tossups": [
     {
-     "id": "S12-R14-TU04"
+     "id": "S12-R14-TU04",
+     "extraStep": "Chromatin is the DNA and protein material. Each long piece of it is a chromosome, which is the structure asked for here."
     }
    ],
    "bonuses": [

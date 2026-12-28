@@ -515,7 +515,7 @@ export interface StudyConcept {
   table?: string[][];
   whereToLook: string;
   lesson: StudyConceptLesson;
-  /** What this one question needs besides the card. Only on cards whose reminders were reviewed for players */
+  /** What this one question needs besides the card. Only on cards whose reminders were written for players */
   tip?: string;
 }
 
