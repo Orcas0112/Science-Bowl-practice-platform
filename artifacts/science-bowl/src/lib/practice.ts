@@ -1,4 +1,5 @@
 import { previewMatch, type MatchConfig } from "@workspace/api-client-react";
+import { loadHow } from "./how";
 import { usePlayer } from "./player";
 import { useLaunch } from "./use-launch";
 
@@ -7,7 +8,7 @@ export function usePractice() {
   const { playerId, player } = usePlayer();
   const { launch, pending } = useLaunch();
   const base = {
-    presentation: "voice" as const, answerMethod: "typed" as const, answerSeconds: 8, audioEnabled: true,
+    ...loadHow(),
     seats: [{ code: "A-C" as const, type: "human" as const, name: player.nickname }], teamAName: `${player.nickname}'s team`,
   };
   /** Exactly these questions again. */
@@ -15,7 +16,7 @@ export function usePractice() {
     const questionIds = [...new Set(ids)].slice(0, 100);
     launch({ ...base, mode: "review", questionIds, questionCount: questionIds.length });
   };
-  const onTopics = (topics: string[], status: MatchConfig["status"], questionCount: number): MatchConfig => ({ ...base, mode: "custom", topics: [...new Set(topics)], status, questionCount });
+  const onTopics = (topics: string[], status: MatchConfig["status"], questionCount: number): MatchConfig => ({ ...base, mode: "custom", suggested: true, topics: [...new Set(topics)], status, questionCount });
   /** How many toss-ups on these topics are new to the player, and how many are not. */
   const countOn = async (topics: string[]) => {
     const { available, heard } = await previewMatch({ playerId, config: onTopics(topics, "any", 5) });
@@ -29,7 +30,7 @@ export function usePractice() {
   const like = (questionId: string, heard: boolean, count: number) => launch(likeConfig(questionId, heard, count));
   /** One new question on the same concept, from these sets. */
   const onConcept = (questionId: string, sets: number[]) => launch({ ...base, mode: "custom", similarTo: { questionId, concept: true }, sets, questionCount: 1 });
-  const onSkill = (skill: number, status: MatchConfig["status"], questionCount: number): MatchConfig => ({ ...base, mode: "custom", skills: [skill], status, questionCount });
+  const onSkill = (skill: number, status: MatchConfig["status"], questionCount: number): MatchConfig => ({ ...base, mode: "custom", suggested: true, skills: [skill], status, questionCount });
   const countSkill = async (skill: number) => {
     const { available, heard } = await previewMatch({ playerId, config: onSkill(skill, "any", 5) });
     return { left: available - heard, total: available };

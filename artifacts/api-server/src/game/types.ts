@@ -26,6 +26,8 @@ export interface MatchConfig {
     /** Only new questions on the very same concept, from the sets of this session. */
     concept?: boolean;
   };
+  /** Started from a suggestion, not from the player's own choice of questions: those with a caution mark are left out. */
+  suggested?: boolean;
   /** Custom, toss-up and bonus practice: only questions whose main scientific skill is one of these, from every subject. */
   skills?: number[];
   questionCount?: number;

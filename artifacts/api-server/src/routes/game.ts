@@ -345,8 +345,8 @@ router.post("/matches", async (req, res) => {
   const player = await findPlayer(body.playerId);
   const config = body.config as MatchConfig;
   if (config.mode === "daily") Object.assign(config, { difficulty: "varsity" });
-  // Written questions are an explicit option in custom practice only; everything else is listen-only.
-  if (config.mode !== "custom") config.presentation = "voice";
+  // Written questions are an explicit option in custom practice, and in going over missed questions again; everything else is listen-only.
+  if (config.mode !== "custom" && config.mode !== "review") config.presentation = "voice";
   if (config.presentation === "voice") config.audioEnabled = true;
   const id = randomUUID(), now = Date.now();
   const halfMs = config.mode === "regional" ? 8 * 60_000 : config.mode === "national" ? 10 * 60_000 : null;

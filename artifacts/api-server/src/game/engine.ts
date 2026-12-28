@@ -42,9 +42,11 @@ export function clockMs(s: MatchState, now: number): number | null {
   return Math.max(0, s.halfMs - (s.clockStartedAt === null ? 0 : now - s.clockStartedAt));
 }
 
-function say(s: MatchState, text: string, now: number) {
+/** The moderator says the same after a wrong answer and after none. The log tells them apart, as the screen does. */
+const logged = (message: string, given: string | null) => (given === "" ? message.replace("Incorrect.", "Time ran out.") : message);
+function say(s: MatchState, text: string, now: number, given: string | null = null) {
   s.announcement = text;
-  s.log.push({ at: new Date(now).toISOString(), text });
+  s.log.push({ at: new Date(now).toISOString(), text: logged(text, given) });
   if (s.log.length > 300) s.log.shift();
 }
 
@@ -99,7 +101,7 @@ function resolved(s: MatchState, q: Question, correct: boolean, seat: string | n
     correctAnswer: keyText(q),
     explanation: q.explanation, note: q.note,
   };
-  say(s, message, now);
+  say(s, message, now, given);
 }
 
 function trustedReaction(s: MatchState, claimed: number | undefined, now: number): number | null {
@@ -140,7 +142,7 @@ function rule(s: MatchState, correct: boolean, given: string | null, now: number
   if (eligibleTeams(s).length) {
     s.phase = "tossup";
     s.restartReading = !s.readingDone;
-    say(s, message + (s.restartReading ? " The question will be read again." : ""), now);
+    say(s, message + (s.restartReading ? " The question will be read again." : ""), now, given);
   } else resolved(s, q, false, seat.code, penalty ? 4 : 0, penalty, message, given, now);
 }
 

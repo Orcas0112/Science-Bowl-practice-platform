@@ -26,6 +26,7 @@ This page is made from `artifacts/api-server/data/study-concepts.json` by `node 
 - **Claude, on the remaining Physics, Energy and Chemistry questions:** 138 new cards and 52 questions added to older cards, so every scored question in these subjects without a caution mark has a card. Some cards have one question. 137 of these questions had been left out of earlier batches; the owner asked for cards for them, and each has a reminder for players. A separate fact check asked for 10 corrections, which are made here. The owner asked to build them before outside reviews. GPT and AGY have not seen these cards yet.
 - **Claude, on the remaining Biology questions:** 31 new cards and 39 questions added to older cards, so every scored Biology question without a caution mark has a card, with a reminder for players. Three of them had been left out on purpose; their reminders say what is unusual about the question. The owner asked to build them before outside reviews. GPT and AGY have not seen these cards yet.
 - **Claude, on Earth and Space Science:** 223 new cards and 8 questions added to older cards, so every scored Earth and Space question without a caution mark has a card, with a reminder for players. Three separate fact checks read all the cards, and their corrections are made here. A code review then led to better lessons for three cards. The owner asked to build them before outside reviews. GPT and AGY have not seen these cards yet.
+- **GPT and AGY, on the live cards:** They found errors on the tides, earthquake, black hole and geologic time cards, and a downburst lesson about thunderstorms in general. These are corrected. Claude and a separate fact check then read all 228 Earth and Space cards again and corrected eight more, and about 25 reminders that only repeated the answer now explain it. The four caution questions with a card each show a note to players. Official questions and answers were not changed.
 
 ## Rules agreed for this and later batches
 
@@ -33,7 +34,7 @@ This page is made from `artifacts/api-server/data/study-concepts.json` by `node 
 - A short page on the one concept, with the formula the questions need, is better than a long chapter or an easy page without the formula.
 - The card shows "Where to look" next to the lesson, and links to the section when the page has a stable link for it.
 - Extra-step questions stay. Loose matches stay out of a card, or join it with a reminder that gives the missing fact. A concept is never widened to get more questions.
-- A concept with no unseen question left still shows its card, and only hides "Try 1 new question on this concept".
+- A concept with no unseen question left still shows its card, and says why "Test this concept" is not offered.
 - Batches go one subject at a time, and start with concepts that have 3 or more questions. In Physics, Energy, Chemistry, Biology, and Earth and Space every scored question without a caution mark has a card, so some cards there have one question, and each such question has a reminder for players.
 - A card for a scientific skill may have one question or none, because the Scientific skills page shows it without a question.
 
@@ -683,7 +684,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Lightning and thunder | [11.9 Thunderstorms](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/11%3A_Weather/11.09%3A_Thunderstorms) (CK-12 on LibreTexts) | S13-R15-TU15 | S15-R06-B10, S13-R03-B23 |
 | Hurricanes | [11.12 Hurricanes](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/11%3A_Weather/11.12%3A_Hurricanes) (CK-12 on LibreTexts) | S15-R02-TU11 | S13-R14-B13, S16-R09-B08, S12-R09-B20, S11-R03-B06 |
 | Tornadoes | [11.10 Tornadoes](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/11%3A_Weather/11.10%3A_Tornadoes) (CK-12 on LibreTexts) | S11-R11-TU23, S14-R13-TU01 | S12-R16-B19, S12-R06-B19 |
-| Downbursts | [15.2: Gust Fronts and Downbursts](https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Practical_Meteorology_(Stull)/15%3A_Thunderstorm_Hazards/15.01%3A_Section_2-) (Practical Meteorology, Roland Stull) | none | S11-R01-B20 |
+| Downbursts | [How Do Downbursts Form?](https://www.weather.gov/lmk/downburst) (National Weather Service) | none | S11-R01-B20 |
 | Derechos | [What is a derecho?](https://extension.sdstate.edu/what-derecho) (South Dakota State University Extension) | none | S11-R06-B03 |
 | Kinds of clouds | [11.3 Clouds](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/11%3A_Weather/11.03%3A_Clouds) (CK-12 on LibreTexts) | S13-R10-TU15, S14-R12-TU06, S16-R02-TU18 | S12-R06-B04 |
 | Kinds of precipitation | [11.5 Precipitation](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/11%3A_Weather/11.05%3A_Precipitation) (CK-12 on LibreTexts) | S11-R09-TU17, S14-R01-TU15, S14-R11-TU23 | none |
@@ -926,7 +927,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R02-TU16 | Toss-up | Scientists at Argonne National Laboratory are working to enhance the performance and durability of polymer-electrolyte-membrane fuel cells, while simultaneously reducing their cost. These fuel cells produce electricity through the reaction of hydrogen and oxygen. What is the only chemical that these fuel cells emit? | Water | Energy Sources and Power Generation › Renewable Energy | Direct |
 | S12-R05-TU04 | Toss-up | Scientists working at Ames Laboratory have devised a way to increase the catalytic activity of nanoparticles in fuel cell applications. What quantity related to the particles did scientists focus on increasing? W) Number X) Length Y) Surface area Z) Volume | Y) Surface area | Energy Data, Policy and Research › DOE National Laboratory Research | Reactions happen on the surface of a catalyst, so more surface area makes it work faster. |
-| S13-R05-TU07 | Toss-up | Ames National Lab scientists are developing nanoparticles that replace the catalyst in fuel cells. This catalyst is composed of what expensive element? W) Iron X) Platinum Y) Palladium [pah-LAY-dee-um] Z) Zinc | X) Platinum | Energy Sources and Power Generation › Renewable Energy | The usual catalyst in fuel cells is platinum, an expensive metal. |
+| S13-R05-TU07 | Toss-up | Ames National Lab scientists are developing nanoparticles that replace the catalyst in fuel cells. This catalyst is composed of what expensive element? W) Iron X) Platinum Y) Palladium [pah-LAY-dee-um] Z) Zinc | X) Platinum | Energy Sources and Power Generation › Renewable Energy | Platinum speeds up the splitting of hydrogen and its joining with oxygen, and acid does not eat it away. It is rare, so it costs a lot. |
 | S11-R11-B01 | Bonus | What is the name of the device that uses hydrogen as a fuel and creates an electric current with the main waste product being water? | Hydrogen fuel cell (accept: fuel cell) | Energy Sources and Power Generation › Renewable Energy | Direct |
 | S11-R15-B02 | Bonus | Which of the following CANNOT be readily used as a source of energy in a fuel cell? W) Methane X) Oxygen Y) Methanol Z) Hydrogen | X) Oxygen | Energy Sources and Power Generation › Renewable Energy | Oxygen takes part in the reaction, but it is not a fuel. Hydrogen, methane and methanol can be the fuel. |
 
@@ -1775,7 +1776,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R07-B12 | Bonus | What antimatter particle will annihilate with an electron? | Positron (accept: Anti-electron) | Modern Physics › Particle Physics and Fundamental Forces | Direct |
 | S13-R02-B16 | Bonus | Researchers at Oak Ridge National Lab are using the MAJORANA [my-or-AH-na] DEMONSTRATOR to study the symmetry between subatomic particles and their antiparticles. What is the commonly used term for the collision and destruction of a particle and its antiparticle? | Annihilation | Modern Physics › Particle Physics and Fundamental Forces | Direct |
 | S13-R16-B01 | Bonus | Fermi National Lab scientists studied the creation of a top quark by a collision of a proton and an anti-proton. Which of the following particles is created concomitantly [Kon-koh-MIT-ent-lee] in order to obey conservation laws? W) Up quark X) Bottom quark Y) Anti-top quark Z) Strange quark | Y) Anti-top quark | Modern Physics › Particle Physics and Fundamental Forces | The same idea with a top quark. |
-| S16-R05-B12 | Bonus | Scientists at Brookhaven National Laboratory are studying particle-collision processes that create pairs of Higgs bosons. Which of the following pairs of particles could form from a single photon? W) Proton and neutron X) Up quark and down quark Y) W boson and Z boson Z) Electron and positron | Z) Electron and positron | Modern Physics › Particle Physics and Fundamental Forces | Direct |
+| S16-R05-B12 | Bonus | Scientists at Brookhaven National Laboratory are studying particle-collision processes that create pairs of Higgs bosons. Which of the following pairs of particles could form from a single photon? W) Proton and neutron X) Up quark and down quark Y) W boson and Z boson Z) Electron and positron | Z) Electron and positron | Modern Physics › Particle Physics and Fundamental Forces | The charges must add up to zero, and a particle is made together with its own antiparticle. This happens near something else, such as a nucleus, that takes up the recoil. |
 
 ## 72. Mesons are a quark and an antiquark
 
@@ -1839,7 +1840,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S14-R03-TU05 | Toss-up | Researchers at Oak Ridge National Lab are studying the spin of electrons in chromium iodide. What is the value of the spin quantum number of the electron? | 1/2 | Modern Physics › Atomic and Quantum Physics | Direct |
 | S12-R09-TU17 | Toss-up | Researchers at Argonne National Lab are developing spintronic materials that rely on manipulating the spin of what subatomic particles? | Electrons | Energy Science and Technology › Physics in Research and Technology | Spintronics uses the spin of electrons as well as their charge. |
-| S16-R01-B16 | Bonus | Scientists at SLAC National Accelerator Lab are studying particles with different values of quantum mechanical spin. Identify all of the following three values that are possible values for the spin quantum number of an electron: 1) Negative one-half; 2) Zero; 3) One-half. | 1, 3 | Modern Physics › Atomic and Quantum Physics | Direct |
+| S16-R01-B16 | Bonus | Scientists at SLAC National Accelerator Lab are studying particles with different values of quantum mechanical spin. Identify all of the following three values that are possible values for the spin quantum number of an electron: 1) Negative one-half; 2) Zero; 3) One-half. | 1, 3 | Modern Physics › Atomic and Quantum Physics | An electron's spin has only two possible values, +½ and −½, often called up and down. It can never be zero. |
 | S16-R07-B17 | Bonus | Two electrons within the same orbital of an atom must have opposite spins. Which of the following principles most directly explains this phenomenon? W) Aufbau [AUWF-bouw] principle X) Uncertainty principle Y) Hund's rule Z) Pauli exclusion principle | Z) Pauli exclusion principle | Modern Physics › Atomic and Quantum Physics | Direct |
 | S16-R04-B11 | Bonus | Scientists at Brookhaven National Laboratory are studying spintronic devices. Which of the following is a difference between electronics, which relies on electric charge, and spintronics, which relies on the quantum-mechanical spin of electrons? W) Spintronics can only be used in quantum computers X) Electronics produces less heat than spintronics Y) Electrons do not need to move for spintronics Z) Spintronic devices must be superconducting | Y) Electrons do not need to move for spintronics | Energy Science and Technology › Physics in Research and Technology | Spin can pass along from one electron to the next while the electrons stay in place, so less heat is made. |
 
@@ -1911,7 +1912,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R12-TU04 | Toss-up | In order to indirectly measure the average kinetic energy of atoms in a given location, physicists at Oak Ridge National Lab have developed a device that will produce a nanometer-resolution map of what property of a crystal? | Temperature | Energy Data, Policy and Research › DOE National Laboratory Research | Direct |
 | S13-R02-B04 | Bonus | Scientists at Oak Ridge National Lab have used electron energy gain spectroscopy using a monochromated beam to directly observe the atomic vibration energies. What kind of device did they create? | Thermometer | Energy Data, Policy and Research › DOE National Laboratory Research | Direct |
-| S11-R04-B06 | Bonus | Increasing the amount of thermal energy contained in an object also increases what quantifiable property of the object? | Temperature | Energy Fundamentals › Forms, Units and Conversion of Energy | While something melts or boils, added energy does not raise its temperature. |
+| S11-R04-B06 | Bonus | Increasing the amount of thermal energy contained in an object also increases what quantifiable property of the object? | Temperature | Energy Fundamentals › Forms, Units and Conversion of Energy | Usually yes, but not always. While something melts or boils, the added energy does not raise its temperature. |
 | S15-R09-B01 | Bonus | Identify all of the following three factors that, according to the kinetic molecular theory of gases, increase as a gas’s temperature increases at constant volume: 1) Pressure; 2) Kinetic energy; 3) Speed of the gas particles. | All | Gases › Gas Laws and Kinetic Molecular Theory | Faster particles also raise the pressure. |
 
 ## 82. Energy, power and kilowatt-hours
@@ -2108,7 +2109,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S12-R10-TU07 | Toss-up | Researchers at the Pacific Northwest National Laboratory are working to make longer-lasting lithium batteries by using silicon as an electrode. The electrodes of lithium-ion batteries are typically made of what material? | Graphite (accept: carbon) | Storage, Delivery and End Use › Energy Storage | The question means the anode; the cathode uses other materials. |
+| S12-R10-TU07 | Toss-up | Researchers at the Pacific Northwest National Laboratory are working to make longer-lasting lithium batteries by using silicon as an electrode. The electrodes of lithium-ion batteries are typically made of what material? | Graphite (accept: carbon) | Storage, Delivery and End Use › Energy Storage | The question means the anode, which is usually graphite. The cathode is made of other materials, often with cobalt, nickel or iron. |
 | S15-R08-TU14 | Toss-up | Scientists at Argonne National Lab are developing lithium-ion battery cathodes that contain manganese instead of what element found in vitamin B12? | Cobalt | Storage, Delivery and End Use › Energy Storage | Vitamin B12 contains cobalt. |
 | S15-R06-B06 | Bonus | Scientists at Argonne National Lab are developing lithium-ion batteries that do not contain cobalt. Identify all of the following three features that are advantages of these batteries: 1) Higher energy density; 2) Cheaper raw materials; 3) They are primary cells. | 2 | Storage, Delivery and End Use › Energy Storage | The lesson says that cobalt is rare, but not what it is priced at. The official answer is that leaving it out makes the raw materials cheaper. Cobalt-free does not mean more energy, and a primary cell is one that cannot be recharged. |
 
@@ -2473,7 +2474,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R10-TU14 | Toss-up | For water, rank the following three phases of matter in terms of increasing distance between individual particles: 1) Gas; 2) Liquid; 3) Solid. | 2, 3, 1 | Matter and Its Properties › States of Matter and Phase Changes | Hydrogen bonds hold ice in an open pattern with gaps, so its molecules are farther apart than in liquid water. |
 | S14-R10-B17 | Bonus | Researchers at Lawrence Livermore National Lab recently studied a new phase of water ice in the lab. What type of bond is responsible for holding together adjacent water molecules in normal water ice? W) Hydrogen bond X) Covalent bond Y) Ionic bond Z) Metallic bond | W) Hydrogen bond | Chemical Bonding and Molecular Structure › Intermolecular Forces | Direct |
 | S14-R13-B09 | Bonus | Identify all of the following three substances that can form hydrogen bonds: 1) Ammonia; 2) Argon; 3) Hydrogen bromide. | 1 | Chemical Bonding and Molecular Structure › Intermolecular Forces | Direct |
-| S11-R16-B19 | Bonus | The strongest known hydrogen bond occurs between the fluoride ion and what molecule? | HF (accept: hydrogen fluoride) | Chemical Bonding and Molecular Structure › Intermolecular Forces | The strongest known hydrogen bond joins a fluoride ion, F⁻, to hydrogen fluoride, HF. |
+| S11-R16-B19 | Bonus | The strongest known hydrogen bond occurs between the fluoride ion and what molecule? | HF (accept: hydrogen fluoride) | Chemical Bonding and Molecular Structure › Intermolecular Forces | The fluoride ion is small and has a full negative charge, so it pulls very hard on the hydrogen in HF. |
 
 ## 124. Counting atoms in a formula
 
@@ -2689,7 +2690,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R17-TU09 | Toss-up | Scientists at SLAC [slack] National Accelerator Lab are studying substances that accelerate chemical reactions without being consumed. What is the term for such substances? | Catalysts | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | Direct |
 | S13-R16-TU12 | Toss-up | Computational scientists at Oak Ridge National Lab are studying transition states in chemical reactions. What class of substances are thought to exert their main effect by binding and stabilizing transition states of chemical reactions? | Catalysts (accept: enzymes) | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | The transition state is the top of the energy hill. |
 | S15-R03-B14 | Bonus | What is the term for a substance that speeds up a chemical reaction without being consumed? | Catalyst | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | Direct |
-| S12-R17-B11 | Bonus | DOE researchers are studying the conducting properties of nanowires made of a metal oxide that is also commonly used for the industrial production of sulfuric acid. What is the name of this metal oxide? | Vanadium pentoxide (accept: V₂O₅, vanadia, vanadium(V) oxide) | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | Vanadium pentoxide, V₂O₅, is the catalyst used to make sulfuric acid. |
+| S12-R17-B11 | Bonus | DOE researchers are studying the conducting properties of nanowires made of a metal oxide that is also commonly used for the industrial production of sulfuric acid. What is the name of this metal oxide? | Vanadium pentoxide (accept: V₂O₅, vanadia, vanadium(V) oxide) | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | In making sulfuric acid, vanadium pentoxide, V₂O₅, speeds up the step that turns sulfur dioxide into sulfur trioxide. That gas is then made into the acid. |
 
 ## 139. What changes the speed of a reaction
 
@@ -3247,7 +3248,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R06-TU20 | Toss-up | Express the following number in scientific notation: 67,400 | 6.74 × 10⁴ | Number Sense and Arithmetic › Exponents, Roots and Scientific Notation | Direct |
 | S14-R12-TU17 | Toss-up | When 25 trillion is expressed in scientific notation, what is the exponent of 10? | 13 | Number Sense and Arithmetic › Exponents, Roots and Scientific Notation | Direct |
-| S15-R05-TU04 | Toss-up | Let a be the number 4 times 10⁹. Expressing your answer in scientific notation with one significant figure, what is the square root of a? | 6 × 10⁴ | Number Sense and Arithmetic › Exponents, Roots and Scientific Notation | It also asks for a square root. |
+| S15-R05-TU04 | Toss-up | Let a be the number 4 times 10⁹. Expressing your answer in scientific notation with one significant figure, what is the square root of a? | 6 × 10⁴ | Number Sense and Arithmetic › Exponents, Roots and Scientific Notation | Make the power even: 4 × 10⁹ is 40 × 10⁸. The square root of 40 is about 6, and the square root of 10⁸ is 10⁴. |
 | S11-R03-B10 | Bonus | Express the following in scientific notation rounded to two significant digits: the fraction with numerator 4.5 × 10⁵ and denominator 3.5 × 10⁻². | 1.3 × 10⁷ | Number Sense and Arithmetic › Exponents, Roots and Scientific Notation | Direct |
 | S13-R05-B17 | Bonus | Express the following in scientific notation rounded to two significant digits: the fraction with numerator 4.7 × 10⁵ and denominator 8.3 × 10⁻². | 5.7 × 10⁶ | Number Sense and Arithmetic › Exponents, Roots and Scientific Notation | Direct |
 | S15-R01-B10 | Bonus | Express the following in scientific notation rounded to two significant digits: the fraction with numerator 5.7 × 10⁵ and denominator 8.9 × 10⁻⁴. | 6.4 × 10⁸ | Number Sense and Arithmetic › Exponents, Roots and Scientific Notation | Direct |
@@ -4469,7 +4470,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S15-R02-TU03 | Toss-up | What common illness is most frequently caused by rhinoviruses, but can also be caused by certain coronaviruses or adenoviruses [AD-an-oh-viruses]? | Cold (accept: common cold; do not accept: respiratory illness) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
-| S15-R01-TU13 | Toss-up | Scientists at Pacific Northwest National Lab are studying antibiotic resistance in the bacterial genus Mycobacterium. What human lung disease, which can be diagnosed with a PPD skin test, is caused by bacteria in this genus? | Tuberculosis (accept: TB) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Mycobacterium is the kind of bacterium that causes tuberculosis, a lung disease. |
+| S15-R01-TU13 | Toss-up | Scientists at Pacific Northwest National Lab are studying antibiotic resistance in the bacterial genus Mycobacterium. What human lung disease, which can be diagnosed with a PPD skin test, is caused by bacteria in this genus? | Tuberculosis (accept: TB) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Tuberculosis is caused by a bacterium, so antibiotics can treat it. It spreads through the air and mostly harms the lungs. |
 | S13-R10-B16 | Bonus | Identify all of the following three diseases that are caused by viruses: 1) West Nile; 2) Influenza; 3) Tetanus. | 1, 2 | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | West Nile and flu are caused by viruses, and tetanus is caused by bacteria that live in soil. |
 | S14-R15-B07 | Bonus | Identify all of the following three diseases that are caused by fungi: 1) Yeast infection; 2) Tuberculosis; 3) Ringworm. | 1, 3 | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Ringworm is a skin infection caused by a fungus, not a worm. Tuberculosis is caused by bacteria. |
 | S13-R15-B23 | Bonus | Identify all of the following three diseases that are caused by protists: 1) African sleeping sickness; 2) Botulism; 3) Zika. | 1 | Classification and Diversity of Life › Microorganisms and Viruses | African sleeping sickness is caused by a protist spread by the tsetse fly. Botulism comes from bacteria, and Zika is a virus. |
@@ -4952,7 +4953,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R05-TU08 | Toss-up | The Permian [purr-MEE-an] extinction occurred near the end of what geologic era? | Paleozoic | Geology and Solid Earth › Geologic Time and Fossils | The Permian is the last period of the Paleozoic Era, so this extinction closed the Paleozoic. |
 | S12-R09-TU23 | Toss-up | Which of the following is not one of the Big-Five mass extinctions? W) End Permian [PURR-mee-en] X) Late Devonian [deh-VOH-nee-an] Y) Mid Carboniferous [car-bon-IH-fur-us] Z) Ordovician [OR-doh-VIH-shin]-Silurian [sihl-UR-ee-an] | Y) Mid Carboniferous | Geology and Solid Earth › Geologic Time and Fossils | The big five came in the Ordovician, Devonian, Permian, Triassic and Cretaceous. None came in the middle of the Carboniferous. |
 | S14-R10-B06 | Bonus | Which of the following geologic periods was ended by a major mass extinction? W) Pennsylvanian X) Cretaceous [kreh-TAY-shus] Y) Jurassic Z) Silurian [sil-UR-ee-an] | X) Cretaceous | Evolution › Evidence and Patterns of Evolution | Direct |
-| S14-R02-B14 | Bonus | Which of the following is closest to the percentage of species that have lived on Earth that are now extinct? W) 10 X) 55 Y) 79 Z) 99 | Z) 99 | Evolution › Evidence and Patterns of Evolution | About 99 percent of all the species that ever lived are now extinct. |
+| S14-R02-B14 | Bonus | Which of the following is closest to the percentage of species that have lived on Earth that are now extinct? W) 10 X) 55 Y) 79 Z) 99 | Z) 99 | Evolution › Evidence and Patterns of Evolution | Species die out all the time, not only in mass extinctions. Over billions of years that adds up to about 99 percent of all that ever lived. |
 | S14-R17-B18 | Bonus | Evidence of the asteroid impact that created the Chicxulub [CHIK-soo-loob] crater can be found in the enrichment of what element in the K-Pg boundary rock layer? | Iridium (accept: Ir) | Geology and Solid Earth › Geologic Time and Fossils | Iridium is rare in Earth's crust but common in asteroids. A thin layer rich in iridium shows that an asteroid hit. |
 | S12-R13-B14 | Bonus | Argonne National Lab researchers are studying iridium [ih-RID-ee-um] oxide nanoparticles as a catalyst for the water-splitting reaction. Which of the following has the highest concentration of iridium? W) Meteorites X) Earth's crust Y) Earth's mantle Z) Earth's lithosphere | W) Meteorites | Geology and Solid Earth › Geologic Time and Fossils | Most of Earth's iridium sank to the core with iron, so little is left in the crust and mantle. Many meteorites never lost theirs, and iron ones are pieces of metal cores. |
 
@@ -5226,7 +5227,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R15-TU21 | Toss-up | The mixing of fats with bile salts solubilizes the fats for digestion. Where is bile stored before it enters the intestines? | Gallbladder | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
 | S11-R13-TU22 | Toss-up | What organ produces the majority of plasma proteins? | Liver | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
-| S13-R09-B17 | Bonus | Researchers at Pacific Northwest National Lab used new proteomics methods to study blood markers in patients with cirrhosis. Cirrhosis [sur-OH-sis] is a disease in which scar tissue is laid down in what human organ? | Liver | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Cirrhosis is scarring of the liver. |
+| S13-R09-B17 | Bonus | Researchers at Pacific Northwest National Lab used new proteomics methods to study blood markers in patients with cirrhosis. Cirrhosis [sur-OH-sis] is a disease in which scar tissue is laid down in what human organ? | Liver | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Heavy alcohol use or a long hepatitis infection can harm the liver for years. Scar tissue then takes the place of healthy cells, and this is cirrhosis. |
 | S12-R02-B02 | Bonus | Which of the following organs is responsible for maintaining blood sugar 4 hours after a meal? W) Skeletal muscle X) Kidney Y) Fat Z) Liver | Z) Liver | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Between meals, the liver turns its stored glycogen back into sugar and releases it into the blood. |
 
 ## 312. What the kidneys do
@@ -5638,7 +5639,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R15-TU02 | Toss-up | From 1973 to 2008, the percentage of the world's electricity produced by natural gas almost doubled. In the same period, the percentage produced by another fuel source dropped from 25% to 5%. What fuel source is this? | Oil | Energy Data, Policy and Research › Energy Data and Policy | After oil prices jumped in the 1970s, power plants burned much less oil, so its share fell from 25 percent to 5 percent. |
 | S11-R02-B16 | Bonus | What does the acronym OPEC stand for? | Organization of Petroleum Exporting Countries | Energy Data, Policy and Research › Energy Data and Policy | OPEC is the Organization of the Petroleum Exporting Countries, a group of countries that sell oil. |
 | S11-R03-B11 | Bonus | What nonrenewable fuel source represents the largest percentage of US energy consumption? | Petroleum (accept: oil) | Energy Data, Policy and Research › Energy Data and Policy | Petroleum, or oil, is the largest source, mainly because cars, trucks and planes run on it. |
-| S11-R14-B12 | Bonus | Rank the following sectors by total annual energy consumption in the U.S., from least amount of energy consumed to greatest: 1) Residential; 2) Transportation; 3) Commercial; 4) Industrial. | 3, 1, 2, 4 (commercial, residential, transportation, industrial) | Energy Data, Policy and Research › Energy Data and Policy | From least to most, the order is commercial, residential, transportation, industrial. |
+| S11-R14-B12 | Bonus | Rank the following sectors by total annual energy consumption in the U.S., from least amount of energy consumed to greatest: 1) Residential; 2) Transportation; 3) Commercial; 4) Industrial. | 3, 1, 2, 4 (commercial, residential, transportation, industrial) | Energy Data, Policy and Research › Energy Data and Policy | Factories use the most and moving people and goods comes second. Homes use more than shops and offices. |
 
 ## 340. How homes use energy
 
@@ -5778,7 +5779,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S11-R10-TU03 | Toss-up | Until the mid-1800s, biomass provided a significant portion of US energy needs. Which of the following is closest to the percentage of US energy usage that was provided by biomass before 1850? W) 10 X) 30 Y) 60 Z) 90 | Z) 90 | Energy Sources and Power Generation › Renewable Energy | Before 1850 wood supplied about 90 percent of the energy used in the United States. |
-| S11-R11-TU07 | Toss-up | The largest portion of biomass fuel in the United States is made from which of the following? W) Methane X) Biochar Y) Biogas Z) Wood | Z) Wood | Energy Sources and Power Generation › Renewable Energy | Wood is the largest biomass fuel in this list. |
+| S11-R11-TU07 | Toss-up | The largest portion of biomass fuel in the United States is made from which of the following? W) Methane X) Biochar Y) Biogas Z) Wood | Z) Wood | Energy Sources and Power Generation › Renewable Energy | Homes burn wood for heat, and paper and lumber mills burn their own wood waste. Together that is more than the other choices. |
 | S11-R13-B04 | Bonus | Waste-to-energy plants generally cost more to operate than coal-fired plants. What benefit do they provide? W) Fewer sulfur emissions X) Fewer nitrogen emissions Y) More efficient burning Z) Reducing landfill disposal | Z) Reducing landfill disposal | Energy Sources and Power Generation › Renewable Energy | Waste-to-energy plants burn trash, so much less of it goes to landfills. |
 | S12-R05-B04 | Bonus | What reaction, in which the starting material is decomposed in the presence of high temperatures without oxygen, is used to make biochar? | Pyrolysis | Energy Sources and Power Generation › Renewable Energy | Pyrolysis breaks material down with high heat and no oxygen, and the solid carbon left is biochar. |
 
@@ -6131,7 +6132,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S11-R02-TU08 | Toss-up | The liquefaction of what gas was recognized with the 1913 Nobel Prize in Physics? | Helium | Measurement and Scientific Reasoning › Scientific Method, Graphs and Dimensional Analysis | Heike Kamerlingh Onnes won the prize in 1913 after making liquid helium for the first time. |
-| S15-R07-TU10 | Toss-up | Scientists supported by the Department of Energy are studying superfluidity, a phenomenon first observed by cooling what noble gas to nearly absolute zero? | Helium | Energy Science and Technology › Physics in Research and Technology | Superfluidity was first seen in helium, near absolute zero. |
+| S15-R07-TU10 | Toss-up | Scientists supported by the Department of Energy are studying superfluidity, a phenomenon first observed by cooling what noble gas to nearly absolute zero? | Helium | Energy Science and Technology › Physics in Research and Technology | Helium stays liquid even near absolute zero, when every other gas has frozen solid. Below about 2 kelvins it flows with no friction. |
 | S13-R17-B06 | Bonus | Researchers at Ames Laboratory recently filed for two patents for a new type of refrigeration technology that could save as much as 30% in energy usage, since, rather than using a heat engine, it uses materials that cool in response to external magnetic fields. What is the term for this type of material? | Caloric (accept: magnetocaloric) | Energy Science and Technology › Physics in Research and Technology | Caloric materials change temperature when a field changes. Magnetocaloric ones respond to a magnetic field. |
 
 ## 378. Piezoelectric materials
@@ -6397,7 +6398,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S15-R01-B03 | Bonus | Researchers at Fermi National Accelerator Lab are designing a new kind of qubit [Q-bit]. Which of the following best describes the difference between a qubit and a classical bit? W) Qubits use quantum tunneling to move data more quickly X) Qubits can exist in a superposition of classical states Y) Qubits exploit quantum interference to become more energy efficient than classical bits Z) Qubits use quantum decoherence to simulate multiple classical bits | X) Qubits can exist in a superposition of classical states | Modern Physics › Atomic and Quantum Physics | A qubit can be in a superposition, or mix, of 0 and 1, and an ordinary bit cannot. |
-| S14-R09-B10 | Bonus | Researchers at Sandia National Lab are working to build a quantum computer that will be available to many scientists to use. What is the term for the basic unit of information storage in a quantum computer? | Qubit (accept: quantum bit) | Energy Data, Policy and Research › DOE National Laboratory Research | Qubit is short for quantum bit, the basic unit of information in a quantum computer. |
+| S14-R09-B10 | Bonus | Researchers at Sandia National Lab are working to build a quantum computer that will be available to many scientists to use. What is the term for the basic unit of information storage in a quantum computer? | Qubit (accept: quantum bit) | Energy Data, Policy and Research › DOE National Laboratory Research | Qubit is short for quantum bit. An ordinary bit is 0 or 1, but a qubit can be in a mix of both. |
 
 ## 401. Electrons and their lowest energy
 
@@ -6933,7 +6934,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S16-R04-TU03 | Toss-up | The kinetic energies of particles in a gas tend to exhibit what distribution? | Maxwell-Boltzmann (accept: Boltzmann) | Gases › Gas Laws and Kinetic Molecular Theory | The spread of energies in a gas is the Maxwell-Boltzmann distribution. |
+| S16-R04-TU03 | Toss-up | The kinetic energies of particles in a gas tend to exhibit what distribution? | Maxwell-Boltzmann (accept: Boltzmann) | Gases › Gas Laws and Kinetic Molecular Theory | A few particles are slow, a few are very fast, and most are in between. The curve that shows this is the Maxwell-Boltzmann distribution. |
 | S15-R07-B03 | Bonus | In an ideal monatomic gas, which of the following is closest to the average energy per particle, in units of Boltzmann’s constant times temperature? W) 1 X) 3/2 Y) 2 Z) 5/2 | X) 3/2 | Gases › Gas Laws and Kinetic Molecular Theory | A single atom can move in 3 directions, and each adds ½, so the average energy is 3/2 of Boltzmann's constant times temperature. |
 
 ## 445. Absolute zero and kelvins
@@ -7029,7 +7030,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R10-TU01 | Toss-up | Scientists at Oak Ridge National Lab have developed a method to use nanoscale spikes of carbon atoms to reduce gaseous nitrogen to what colorless, pungent gas important in the manufacturing of fertilizer? | Ammonia | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | The pungent gas used to make fertilizer is ammonia, NH₃, which is nitrogen joined with hydrogen. |
 | S11-R08-TU15 | Toss-up | Which of the following does not affect the reaction rate of the Haber synthesis of ammonia? W) Physical state of the reactants X) Humidity Y) Temperature Z) Concentration | X) Humidity | Thermochemistry, Kinetics and Equilibrium › Reaction Rates and Equilibrium | The gases react inside a sealed reactor, so the humidity of the air outside does not matter. Temperature, concentration and physical state all change the rate. |
-| S12-R16-B23 | Bonus | What catalyzed process is used to create ammonia from hydrogen and nitrogen gas? | Haber process (accept: Haber-Bosch) | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | Ammonia from nitrogen and hydrogen is made by the Haber, or Haber-Bosch, process. |
+| S12-R16-B23 | Bonus | What catalyzed process is used to create ammonia from hydrogen and nitrogen gas? | Haber process (accept: Haber-Bosch) | Laboratory Methods and Applied Chemistry › Materials, Industrial and Environmental Chemistry | The process is named after Fritz Haber, and Carl Bosch made it work in factories. Its catalyst is iron. |
 
 ## 454. Materials that survive great heat
 
@@ -7259,7 +7260,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S14-R09-TU15 | Toss-up | What state function has a low value for crystalline solids and a high value for gases, and quantifies the number of different ways a system can be arranged at a given energy? | Entropy | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | The number of ways a system can be arranged is its entropy. |
+| S14-R09-TU15 | Toss-up | What state function has a low value for crystalline solids and a high value for gases, and quantifies the number of different ways a system can be arranged at a given energy? | Entropy | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | Particles in a crystal are locked in place, so there are few arrangements. In a gas they can be almost anywhere, so the entropy is high. |
 | S16-R06-B05 | Bonus | Rank the following three substances in order of increasing absolute entropy at STP: 1) Ethane; 2) Water; 3) Graphite. | 3, 2, 1 | Thermochemistry, Kinetics and Equilibrium › Thermochemistry | Graphite is a solid, water a liquid and ethane a gas, so the order is 3, 2, 1. |
 
 ## 473. Gibbs free energy
@@ -7725,24 +7726,24 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 513. How three stations locate an earthquake
 
-- **Focus:** The time between the first P-wave and the first S-wave tells how far away an earthquake was, but not the direction. Circles drawn around three stations cross at one point, the epicenter.
+- **Focus:** The time between the first P-wave and the first S-wave tells how far away an earthquake was, but not the direction. Circles drawn around three stations meet at the epicenter, the point on the surface right above the focus, where the rock first broke.
 - **Lesson:** [6.17 Locating Earthquake Epicenters](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/06%3A_Geological_Activity_and_Earthquakes/6.17%3A_Locating_Earthquake_Epicenters), CK-12 on LibreTexts. Level: high school. Type: web page.
 - **Where to look:** The main text of the page.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S13-R12-TU02 | Toss-up | How many seismograph locations are typically needed to locate the focus of an earthquake? | 3 | Geology and Solid Earth › Earthquakes and Volcanoes | Each station gives only a distance, which is a circle. Three circles cross at one spot, so three stations are needed. |
-| S14-R07-TU13 | Toss-up | What is the minimum number of seismometers needed to determine the location of an earthquake, assuming no stations are at the focus? | 3 | Geology and Solid Earth › Earthquakes and Volcanoes | Two circles can cross at two points, and the third circle shows which one is right. The answer is 3. |
-| S11-R12-TU19 | Toss-up | What is the minimum number of seismic stations required to determine the epicenter of an earthquake? W) 2 X) 3 Y) 4 Z) 5 | X) 3 | Geology and Solid Earth › Earthquakes and Volcanoes | It takes 3 circles, one from each station, to find a single crossing point. |
+| S13-R12-TU02 | Toss-up | How many seismograph locations are typically needed to locate the focus of an earthquake? | 3 | Geology and Solid Earth › Earthquakes and Volcanoes | The key says 3. Three circles on a map give the epicenter, which is on the surface. The focus is underground below it, and finding its depth takes more data. |
+| S14-R07-TU13 | Toss-up | What is the minimum number of seismometers needed to determine the location of an earthquake, assuming no stations are at the focus? | 3 | Geology and Solid Earth › Earthquakes and Volcanoes | Two circles can cross at two points, and the third shows which one is right. That point is the epicenter. The focus is underground below it, and its depth takes more data. |
+| S11-R12-TU19 | Toss-up | What is the minimum number of seismic stations required to determine the epicenter of an earthquake? W) 2 X) 3 Y) 4 Z) 5 | X) 3 | Geology and Solid Earth › Earthquakes and Volcanoes | Each station gives one circle, and three circles meet at one point. That is the epicenter, on the surface right above the focus. |
 
 ## 514. Magnitude and intensity
 
-- **Focus:** Magnitude measures the size of an earthquake, and each step up of 1 means about 32 times more energy. Intensity measures the shaking and damage at one place, on the Modified Mercalli scale.
+- **Focus:** Magnitude tells the size of an earthquake, and each step up of 1 means about 32 times more energy released. Intensity tells the shaking and damage at one place, on the Modified Mercalli scale.
 
 | Scale | What it measures |
 |---|---|
 | Richter | Size, from the height of the waves on a seismograph |
-| Moment magnitude | Size, from the energy released |
+| Moment magnitude | Size, from the area of the fault that slipped, how far it slipped and how stiff the rock is |
 | Modified Mercalli | Shaking and damage at a place, from I to XII |
 
 - **Lesson:** [9 Crustal Deformation and Earthquakes](https://slcc.pressbooks.pub/introgeology/chapter/9-crustal-deformation-and-earthquakes/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -7752,13 +7753,13 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R14-TU18 | Toss-up | To the nearest integer, how many times as much energy does a Richter magnitude 3.5 earthquake release as a magnitude 2.5 earthquake? | 32 | Geology and Solid Earth › Earthquakes and Volcanoes | The two magnitudes are 1 apart, and each step is about 32 times the energy. |
 | S12-R10-TU15 | Toss-up | Which of the following is closest to the ratio of the energy released by a magnitude 5 earthquake to that of a magitude 4 earthquake? W) 10 X) 16 Y) 32 Z) 64 | Y) 32 | Geology and Solid Earth › Earthquakes and Volcanoes | One step in magnitude is 10 times the wave height but about 32 times the energy. The question asks about energy. |
-| S13-R04-TU15 | Toss-up | The Modified Mercalli [mayr-CAH-lee] scale is used to measure the intensity of what? | Earthquakes | Geology and Solid Earth › Earthquakes and Volcanoes | Mercalli is the damage scale for earthquakes. |
+| S13-R04-TU15 | Toss-up | The Modified Mercalli [mayr-CAH-lee] scale is used to measure the intensity of what? | Earthquakes | Geology and Solid Earth › Earthquakes and Volcanoes | The Modified Mercalli scale runs from I, not felt, to XII, total damage. It tells how strongly an earthquake shook one place. |
 | S11-R13-TU15 | Toss-up | What earthquake intensity scale classifies earthquakes based on the damage they cause? | Modified Mercalli scale (accept: Mercalli index) | Geology and Solid Earth › Earthquakes and Volcanoes | Damage at a place is intensity, so this is the Modified Mercalli scale. |
 | S12-R12-B21 | Bonus | What scale is used to measure the intensity of an earthquake based on its damage? | Modified Mercalli (accept: Modified Mercalli Intensity Index) | Geology and Solid Earth › Earthquakes and Volcanoes | Damage is the clue for Modified Mercalli. Richter uses the size of the waves. |
 
 ## 515. P-waves and S-waves
 
-- **Focus:** P-waves push and pull the rock in the direction they travel, and they move fastest through solids, liquids and gases. S-waves shake the rock from side to side, are slower, and pass only through solids.
+- **Focus:** P-waves push and pull the rock in the direction they travel. They are the fastest and pass through solids, liquids and gases, while S-waves shake the rock from side to side, are slower, and pass only through solids.
 - **Lesson:** [6.12 Seismic Waves](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/06%3A_Geological_Activity_and_Earthquakes/6.12%3A_Seismic_Waves), CK-12 on LibreTexts. Level: high school. Type: web page.
 - **Where to look:** The main text of the page.
 
@@ -7815,9 +7816,9 @@ Please answer per concept: agree, change (say what), or remove.
 
 - **Focus:** Earth's history is split into eons, then eras, periods and epochs, and the pieces are not equal in length. The borders mark big changes, often in the animals living at the time.
 
-| Era of the Phanerozoic Eon | Nickname | Some of its periods |
+| Era of the Phanerozoic Eon | Nickname | Its periods |
 |---|---|---|
-| Paleozoic | Ancient life | Cambrian, Ordovician, Silurian, Devonian, Permian |
+| Paleozoic | Ancient life | Cambrian, Ordovician, Silurian, Devonian, Carboniferous, Permian |
 | Mesozoic | Age of dinosaurs | Triassic, Jurassic, Cretaceous |
 | Cenozoic | Age of mammals | Paleogene, Neogene, Quaternary |
 
@@ -8035,7 +8036,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S14-R08-TU03 | Toss-up | What major rock type is produced when magma cools and solidifies? | Igneous (accept: intrusive igneous, plutonic) | Geology and Solid Earth › Minerals and Rocks | Igneous comes from the Latin word for fire. It is the rock made from cooled magma. |
-| S13-R02-TU10 | Toss-up | In the rock cycle, what is the adjective for the type of rock that forms as magma cools and solidifies? | Igneous (accept: intrusive igneous; do not accept: extrusive igneous) | Geology and Solid Earth › Minerals and Rocks | Rock made by cooling magma is igneous. |
+| S13-R02-TU10 | Toss-up | In the rock cycle, what is the adjective for the type of rock that forms as magma cools and solidifies? | Igneous (accept: intrusive igneous; do not accept: extrusive igneous) | Geology and Solid Earth › Minerals and Rocks | Igneous comes from the Latin word for fire. Magma cools underground, which is called intrusive, and lava cools at the surface, which is called extrusive. |
 | S11-R05-TU13 | Toss-up | What type of rocks are formed by volcanism? | Igneous (accept: extrusive igneous) | Geology and Solid Earth › Minerals and Rocks | Volcanoes bring up melted rock, and cooled melted rock is igneous. |
 | S14-R01-TU05 | Toss-up | What volcanic rock is characterized by abundant vesicles, a low density, and a light color? W) Pumice [PUH-miss] X) Granite Y) Scoria [SKOR-ee-ah] Z) Obsidian | W) Pumice | Geology and Solid Earth › Minerals and Rocks | Pumice is light in color and full of gas holes, so some of it even floats. Scoria has holes too, but it is dark and heavier. |
 | S11-R04-B23 | Bonus | Identify all of the following three rocks that are likely generated by rapid cooling of lava: 1) Obsidian; 2) Pumice; 3) Rhyolite. | All of them (accept: 1, 2, and 3) | Geology and Solid Earth › Minerals and Rocks | Obsidian and pumice cool so fast that they are glass. Rhyolite has tiny crystals, so it also cooled quickly. |
@@ -8797,7 +8798,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 584. Tides, the Moon and the Sun
 
-- **Focus:** The Moon's gravity raises the tides, and the Sun's smaller pull adds to it. Tides are largest, called spring tides, at new and full moon, and smallest, called neap tides, at the quarter moons.
+- **Focus:** The Sun pulls on Earth more strongly, but the Moon raises bigger tides because it is much closer. Tides are largest, called spring tides, at new and full moon, and smallest, called neap tides, at the quarter moons.
 
 | Tide | Moon phase | Shape of Sun, Earth and Moon |
 |---|---|---|
@@ -8810,8 +8811,8 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S14-R13-TU04 | Toss-up | Each day, high tide occurs approximately one hour later than it did the day before. This is due to the fact that what body reaches its upper transit 53 minutes later each day? | The Moon (accept: Earth's Moon) | Hydrology and Oceanography › Oceans | The Moon moves along its orbit each day, so Earth must turn about 50 more minutes to face it again. |
-| S12-R01-B08 | Bonus | Identify all of the following three phases of the moon during which the tidal range is at a maximum: 1) New moon; 2) First quarter; 3) Full moon. | 1 and 3 | Hydrology and Oceanography › Oceans | At new and full moon the Sun, Moon and Earth are in a line, so the pulls add up. |
-| S14-R03-B16 | Bonus | Which of the following statements of Earth’s tides is true? W) A spring tide occurs when the Earth, Moon, and Sun form a 90-degree angle X) A first quarter moon occurs at neap tide Y) The sun and the moon have equal tidal influence over Earth Z) The tidal influence of the moon is speeding up the Earth’s rotation | X) A first quarter moon occurs at neap tide | Hydrology and Oceanography › Oceans | A right angle gives a neap tide, and quarter moons are at a right angle. The Moon's pull is stronger than the Sun's, and tides slow Earth's spin. |
+| S12-R01-B08 | Bonus | Identify all of the following three phases of the moon during which the tidal range is at a maximum: 1) New moon; 2) First quarter; 3) Full moon. | 1 and 3 | Hydrology and Oceanography › Oceans | At new and full moon the Sun, Moon and Earth are in a line, so their tidal effects add up. |
+| S14-R03-B16 | Bonus | Which of the following statements of Earth’s tides is true? W) A spring tide occurs when the Earth, Moon, and Sun form a 90-degree angle X) A first quarter moon occurs at neap tide Y) The sun and the moon have equal tidal influence over Earth Z) The tidal influence of the moon is speeding up the Earth’s rotation | X) A first quarter moon occurs at neap tide | Hydrology and Oceanography › Oceans | Quarter moons are at a right angle, which gives a neap tide. The Sun's pull is stronger, but the Moon's tidal effect is about twice as big because the Moon is much closer. Tides slow Earth's spin. |
 | S11-R16-B06 | Bonus | Which of the following statements is true regarding ocean tides and currents? W) Tides are the horizontal movement of ocean water and currents are vertical movements X) Tides are constant while currents are variable Y) Both tides and currents are influenced by gravitational pull Z) Tides and currents vary with the moon phases | Y) Both tides and currents are influenced by gravitational pull | Hydrology and Oceanography › Oceans | Gravity from the Moon and Sun causes tides directly, and gravity also makes dense water sink to drive deep currents. |
 
 ## 585. How many tides a day
@@ -9081,7 +9082,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 606. Lakes and wetlands
 
-- **Focus:** Most lakes have a river flowing out, but an endorheic lake does not, so water leaves only by evaporating and salt builds up. Lakes also mix from top to bottom, some twice a year and some never.
+- **Focus:** Most lakes have a river flowing out, but an endorheic lake does not, so water leaves mostly by evaporating and salt usually builds up. Lakes also mix from top to bottom, some twice a year and some never.
 - **Lesson:** [8.10 Ponds and Lakes](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/08%3A_Earth's_Fresh_Water/8.10%3A_Ponds_and_Lakes), CK-12 on LibreTexts. Level: high school. Type: web page.
 - **Where to look:** The main text of the page.
 
@@ -9234,7 +9235,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R12-TU06 | Toss-up | Which of the following is an effect of El Niño on the southern United States' climate? W) An increase in tornadoes X) Fewer rainfalls Y) Drier winters Z) Warmer winters | W) An increase in tornadoes | Weather, Atmosphere and Climate › Climate and Climate Change | El Niño winters in the southern states are often cooler and wetter. Stronger storms can bring more tornadoes to places such as Florida. |
 | S11-R04-B12 | Bonus | ENSO is an acronym for an irregular periodical variation in sea surface temperatures and winds in the eastern tropical Pacific Ocean. What does ENSO stand for? | El Niño–Southern Oscillation | Weather, Atmosphere and Climate › Climate and Climate Change | EN is El Niño, the ocean part. SO is Southern Oscillation, the change in air pressure. |
 | S13-R16-B03 | Bonus | Which of the following typically occurs during El Niño? W) Trade winds blow east to west along the equator X) Australia has increased rainfall Y) A band of warm water develops in the eastern Pacific Z) The Atlantic hurricane season is more severe | Y) A band of warm water develops in the eastern Pacific | Weather, Atmosphere and Climate › Climate and Climate Change | Warm water moves east. Australia is usually drier, and there are fewer Atlantic hurricanes. |
-| S11-R02-B15 | Bonus | A cooler-than-normal sea surface temperature in the central and eastern Pacific Ocean, near the equator off the west coast of South America is known as what? | La Niña | Weather, Atmosphere and Climate › Climate and Climate Change | Cooler than normal means La Niña. |
+| S11-R02-B15 | Bonus | A cooler-than-normal sea surface temperature in the central and eastern Pacific Ocean, near the equator off the west coast of South America is known as what? | La Niña | Weather, Atmosphere and Climate › Climate and Climate Change | La Niña is the cool side of the cycle and El Niño is the warm side. Strong trade winds push warm water west, and cold water rises near South America. |
 
 ## 618. Why the tropics are warm
 
@@ -9421,14 +9422,14 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R11-TU23 | Toss-up | The Fujita scale is used to measure the strength of what phenomena? | Tornado | Weather, Atmosphere and Climate › Weather Systems and Phenomena | The Fujita scale is for tornadoes. Hurricanes use Saffir-Simpson. |
 | S14-R13-TU01 | Toss-up | A tornado most often develops from which of the following types of clouds seen at the base of a thunderstorm? W) Shelf cloud X) Mammatus [mah-MAT-us] cloud Y) Anvil cloud Z) Wall cloud | Z) Wall cloud | Weather, Atmosphere and Climate › Weather Systems and Phenomena | A wall cloud hangs low under the turning, rising part of the storm, where tornadoes form. |
-| S12-R16-B19 | Bonus | Identify all of the following three comparisons of hurricanes and tornadoes that are true: 1) In the Northern Hemisphere, hurricanes and tornados both rotate clockwise; 2) Tornadoes typically require a significant temperature gradient to form, while hurricanes do not; 3) The maximum sustained wind speeds of the strongest observed tornadoes are greater than those of the strongest observed hurricanes. | 2 and 3 | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Both usually turn counterclockwise in the north, so statement 1 is false. Tornado storms need warm and cold air together, and the strongest tornado winds top 480 kilometers per hour. |
+| S12-R16-B19 | Bonus | Identify all of the following three comparisons of hurricanes and tornadoes that are true: 1) In the Northern Hemisphere, hurricanes and tornados both rotate clockwise; 2) Tornadoes typically require a significant temperature gradient to form, while hurricanes do not; 3) The maximum sustained wind speeds of the strongest observed tornadoes are greater than those of the strongest observed hurricanes. | 2 and 3 | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Both usually turn counterclockwise in the north, so statement 1 is false. Tornado storms often form where warm and cold air meet, and the strongest tornado winds top 480 kilometers per hour. |
 | S12-R06-B19 | Bonus | What number denotes the most damaging tornado strength on the Enhanced Fujita scale? | 5 | Weather, Atmosphere and Climate › Weather Systems and Phenomena | The scale runs from EF0 to EF5, so 5 is the most damaging. |
 
 ## 633. Downbursts
 
 - **Focus:** Not all damaging storm winds spin. A downburst is air that rushes down from a thunderstorm and spreads out when it hits the ground.
-- **Lesson:** [15.2: Gust Fronts and Downbursts](https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Practical_Meteorology_(Stull)/15%3A_Thunderstorm_Hazards/15.01%3A_Section_2-), Practical Meteorology, Roland Stull. Level: college, only the named part is needed. Type: web page.
-- **Where to look:** The part headed 15.2.1. Attributes.
+- **Lesson:** [How Do Downbursts Form?](https://www.weather.gov/lmk/downburst), National Weather Service. Level: high school. Type: web page.
+- **Where to look:** The main text of the page.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
@@ -9468,7 +9469,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 636. Kinds of precipitation
 
-- **Focus:** Sleet is rain that freezes on its way down through cold air. Hail grows inside a thundercloud as strong winds keep lifting the ice, which adds layer after layer.
+- **Focus:** Sleet is rain that freezes on its way down through cold air. Hail grows inside a thundercloud as strong rising winds hold up the ice while very cold water drops freeze onto it.
 - **Lesson:** [11.5 Precipitation](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/11%3A_Weather/11.05%3A_Precipitation), CK-12 on LibreTexts. Level: high school. Type: web page.
 - **Where to look:** The main text of the page.
 
@@ -9923,7 +9924,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R02-B03 | Bonus | Which of the following is the final phase of stellar evolution for our Sun and stars of similar size? W) Brown dwarf X) Red giant Y) Supergiant Z) White dwarf | Z) White dwarf | Astronomy and Space Science › Stars, Galaxies and the Universe | The Sun is too light to explode, so it will end as a white dwarf. The red giant stage comes before that. |
 | S13-R05-B23 | Bonus | What is the theoretical endpoint of stellar evolution for a low-mass star, such as our Sun, that has cooled enough that it no longer emits light? | Black dwarf | Astronomy and Space Science › Stars, Galaxies and the Universe | A white dwarf slowly cools and fades to a black dwarf. The universe is still too young to have any. |
 | S12-R07-B01 | Bonus | What type of stellar remnant, such as the Ring Nebula, is formed when a red giant expels its outer layers of gas? | Planetary nebula | Astronomy and Space Science › Stars, Galaxies and the Universe | It has nothing to do with planets. Early observers thought that the round glow looked like one. |
-| S14-R15-B06 | Bonus | Which of the following types of nebulas is the Sun most likely to form in the course of its evolution? W) Planetary nebula X) Supernova remnant Y) Dark nebula Z) Reflection nebula | W) Planetary nebula | Astronomy and Space Science › Stars, Galaxies and the Universe | The Sun will gently lose its outer layers, making a planetary nebula. Only heavy stars make supernova remnants. |
+| S14-R15-B06 | Bonus | Which of the following types of nebulas is the Sun most likely to form in the course of its evolution? W) Planetary nebula X) Supernova remnant Y) Dark nebula Z) Reflection nebula | W) Planetary nebula | Astronomy and Space Science › Stars, Galaxies and the Universe | The Sun will gently lose its outer layers, making a planetary nebula. It is too light to explode and leave a supernova remnant. |
 | S13-R04-B01 | Bonus | Which of the following types of stars is expected to last for the longest time in its current stage of stellar evolution? W) Red giant X) Blue supergiant Y) Yellow dwarf Z) Red dwarf | Z) Red dwarf | Astronomy and Space Science › Stars, Galaxies and the Universe | Red dwarfs burn their fuel so slowly that they can last trillions of years. Large, bright stars run out fastest. |
 
 ## 667. Helium burning in stars
@@ -10027,14 +10028,14 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 673. Black holes
 
-- **Focus:** A black hole has gravity so strong that not even light can escape from close to it. We find black holes by the way they pull on stars and gas around them.
+- **Focus:** A black hole has a boundary called the event horizon, and nothing that crosses this boundary can escape, not even light. We find black holes by the way they pull on stars and gas around them.
 - **Lesson:** [24.6 Evidence for Black Holes](https://openstax.org/books/astronomy-2e/pages/24-6-evidence-for-black-holes), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
 - **Where to look:** The parts headed The Discovery of Stellar-Mass Black Holes and Feeding a Black Hole.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S14-R08-TU14 | Toss-up | In 2019, the Event Horizon Telescope captured the first photo of what type of stellar remnant? | Black hole | Astronomy and Space Science › Space Exploration and Observation | The picture shows a glowing ring of gas around the dark shadow of the black hole in galaxy M87. |
-| S11-R03-TU16 | Toss-up | What is the term for an object that is so massive that gravity prevents light from escaping it? | Black hole | Astronomy and Space Science › Stars, Galaxies and the Universe | No light can leave it, so it looks black. |
+| S11-R03-TU16 | Toss-up | What is the term for an object that is so massive that gravity prevents light from escaping it? | Black hole | Astronomy and Space Science › Stars, Galaxies and the Universe | Light that crosses the event horizon can never come back out. With no light coming from it, the object is black. |
 | S12-R04-TU01 | Toss-up | What is the term for a body that is so massive that light and information cannot escape its gravitational pull? | Black hole | Astronomy and Space Science › Stars, Galaxies and the Universe | Nothing that crosses its edge, the event horizon, can come back out, not even light. |
 | S11-R15-TU08 | Toss-up | What type of object do scientists think is at the center of the Milky Way? | Black hole | Astronomy and Space Science › Stars, Galaxies and the Universe | Stars near the center race around something dark with about 4 million times the Sun's mass. It is called Sagittarius A-star. |
 | S14-R17-TU10 | Toss-up | Cygnus [SIG-nus] X-1 was one of the first X-ray binaries to be observed. What type of object is the more compact member of this system? | Black hole | Astronomy and Space Science › Stars, Galaxies and the Universe | Its dark partner is too heavy to be a neutron star, so it is a black hole. Gas falling toward it glows in X-rays. |
@@ -10070,7 +10071,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S13-R11-TU01 | Toss-up | What is the term for a failed star that has a minimum mass of approximately 12 Jupiter-masses? | Brown dwarf | Astronomy and Space Science › Stars, Galaxies and the Universe | About 12 or 13 Jupiter masses is where a brown dwarf begins, because it can fuse deuterium. |
-| S15-R07-TU09 | Toss-up | What is the term for substellar "failed" stars that have a mass between 12 and 80 Jupiter masses? | Brown dwarfs | Astronomy and Space Science › Stars, Galaxies and the Universe | They are between planets and stars, so they are brown dwarfs. |
+| S15-R07-TU09 | Toss-up | What is the term for substellar "failed" stars that have a mass between 12 and 80 Jupiter masses? | Brown dwarfs | Astronomy and Space Science › Stars, Galaxies and the Universe | They are too heavy to be planets and too light to fuse ordinary hydrogen as a star does. That is why they are called failed stars. |
 | S14-R13-TU15 | Toss-up | Astronomical objects that are less than 0.08 solar masses cannot get hot enough to fuse hydrogen into helium. What is the name of this class of object? W) Brown dwarf X) Red dwarf Y) White dwarf Z) Black dwarf | W) Brown dwarf | Astronomy and Space Science › Stars, Galaxies and the Universe | 0.08 solar masses is the least a star needs. A red dwarf is a real star just above that. |
 | S14-R05-B05 | Bonus | What type of celestial object is the smallest mass object capable of deuterium fusion and is considered to have characteristics of both a planet and a star? | Brown dwarf | Astronomy and Space Science › Stars, Galaxies and the Universe | Deuterium is heavy hydrogen, which fuses more easily. A brown dwarf can fuse it but not ordinary hydrogen. |
 
@@ -10137,9 +10138,9 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S14-R03-TU06 | Toss-up | Elliptical, irregular, and spiral are classifications that astronomers use to describe what? | Galaxies | Astronomy and Space Science › Stars, Galaxies and the Universe | These are the three main shapes of galaxies. |
+| S14-R03-TU06 | Toss-up | Elliptical, irregular, and spiral are classifications that astronomers use to describe what? | Galaxies | Astronomy and Space Science › Stars, Galaxies and the Universe | Edwin Hubble sorted galaxies by shape. Spirals are flat disks with arms, ellipticals are smooth and rounded, and irregulars have no clear shape. |
 | S13-R01-TU08 | Toss-up | The Milky Way, Andromeda, and Maffei 1 [MAF-eye-one] are examples of what systems that can be found in space? | Galaxy (do not accept: spiral galaxy, elliptical galaxy) | Astronomy and Space Science › Stars, Galaxies and the Universe | Each of these is a galaxy, and all are fairly close to us. |
-| S16-R02-TU06 | Toss-up | Scientists supported by the Department of Energy are using machine learning to classify bound systems of stars into spiral, elliptical, or irregular. What is the term for these systems? W) Nebulae [NEB-yoo-lee] X) Galaxies Y) Superclusters Z) Globular [GLAW-byoo-lur] clusters | X) Galaxies | Astronomy and Space Science › Stars, Galaxies and the Universe | A galaxy is a bound system of billions of stars. A globular cluster has far fewer, and it is always round. |
+| S16-R02-TU06 | Toss-up | Scientists supported by the Department of Energy are using machine learning to classify bound systems of stars into spiral, elliptical, or irregular. What is the term for these systems? W) Nebulae [NEB-yoo-lee] X) Galaxies Y) Superclusters Z) Globular [GLAW-byoo-lur] clusters | X) Galaxies | Astronomy and Space Science › Stars, Galaxies and the Universe | A galaxy is a bound system of many millions or billions of stars. A globular cluster has far fewer, and it is a nearly round ball. |
 | S12-R08-TU18 | Toss-up | Which of the following is the nearest large spiral galaxy to Earth? W) Triangulum [try-AYNG-yoo-lum] Galaxy X) Large Magellanic [MAH-jeh-LAN-ik] Cloud Y) Sombrero Galaxy Z) Andromeda [ann-DRAW-meh-dah] Galaxy | Z) Andromeda Galaxy | Astronomy and Space Science › Stars, Galaxies and the Universe | Andromeda is about 2.5 million light-years away. The Large Magellanic Cloud is closer, but it is small and not a large spiral. |
 | S13-R05-B02 | Bonus | The Local Group is a set of more than 54 of what astronomical structures? | Galaxies | Astronomy and Space Science › Stars, Galaxies and the Universe | The Local Group is our own small group of galaxies. The Milky Way and Andromeda are the largest ones. |
 | S11-R15-B18 | Bonus | Lenticular galaxies have an intermediate structure between what two other types of galaxies? | Spiral and elliptical | Astronomy and Space Science › Stars, Galaxies and the Universe | A lenticular galaxy has a disk like a spiral but no arms, so it also looks smooth like an elliptical. |
@@ -10529,7 +10530,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S14-R04-TU18 | Toss-up | What two planets in the solar system have rotational periods of approximately 24 hours? | Earth and Mars | Astronomy and Space Science › The Solar System | A day on Mars is 24 hours and 37 minutes. |
+| S14-R04-TU18 | Toss-up | What two planets in the solar system have rotational periods of approximately 24 hours? | Earth and Mars | Astronomy and Space Science › The Solar System | Mars spins once in about 24 hours and 37 minutes, so its day is only a little longer than ours. |
 | S12-R03-B09 | Bonus | Identify all of the following three planets that have an axial tilt greater than that of Earth: 1) Mercury; 2) Mars; 3) Jupiter. | 2 | Astronomy and Space Science › The Solar System | Mars is tilted by about 25 degrees, just over Earth's 23.5. Mercury and Jupiter stand almost upright. |
 | S13-R11-B22 | Bonus | What planet in our solar system has an axial tilt closest in degree measure to that of Earth? | Mars | Astronomy and Space Science › The Solar System | 25 degrees for Mars is very close to 23.5 for Earth. |
 | S11-R11-B11 | Bonus | What are the only two planets in our solar system that rotate east to west? | Uranus and Venus | Astronomy and Space Science › The Solar System | Venus spins backward, and Uranus is tipped just past its side, so it also counts as backward. |
@@ -10555,7 +10556,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S14-R01-TU02 | Toss-up | What planet in our solar system has the furthest average distance from the Sun? | Neptune | Astronomy and Space Science › The Solar System | Neptune is the last of the eight planets. Pluto is now called a dwarf planet. |
-| S14-R02-TU10 | Toss-up | Which of the following objects in the solar system has the lowest surface temperature? W) Mars X) Earth’s moon Y) Charon [KAIR-on] Z) Titan | Y) Charon | Astronomy and Space Science › The Solar System | Things farther from the Sun are colder. Charon is with Pluto, the farthest one here. |
+| S14-R02-TU10 | Toss-up | Which of the following objects in the solar system has the lowest surface temperature? W) Mars X) Earth’s moon Y) Charon [KAIR-on] Z) Titan | Y) Charon | Astronomy and Space Science › The Solar System | Things farther from the Sun get less sunlight, so they are usually colder. Charon is with Pluto, the farthest one here. |
 | S12-R10-B20 | Bonus | Arrange the following three features of the solar system in order of increasing distance from the Sun: 1) Ceres [SEER-eez]; 2) Heliopause; 3) The farthest extent of the Oort [ort] cloud. | 1, 2, 3 | Astronomy and Space Science › The Solar System | Ceres is in the asteroid belt. The heliopause, where the solar wind ends, is much farther, and the Oort cloud is the farthest. |
 | S14-R08-B14 | Bonus | What planet in the solar system has a mean orbital radius of 228 million kilometers? | Mars | Astronomy and Space Science › The Solar System | Earth is about 150 million kilometers from the Sun. 228 is about 1.5 times that, and Mars is next. |
 | S14-R16-B07 | Bonus | Order the following four natural satellites in terms of increasing distance from the Sun: 1) Europa [your-OH-pah]; 2) Triton; 3) Phobos [FOH-bose]; 4) Titan. | 3, 1, 4, 2 | Astronomy and Space Science › The Solar System | Phobos goes around Mars, Europa around Jupiter, Titan around Saturn and Triton around Neptune. |
@@ -10658,7 +10659,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R02-TU15 | Toss-up | What two planets in the solar system have no natural satellites? | Mercury and Venus | Astronomy and Space Science › The Solar System | They are the two planets closest to the Sun. |
 | S12-R11-TU07 | Toss-up | Thalassa [thah-LAH-sah] is a natural satellite of what planet? | Neptune | Astronomy and Space Science › The Solar System | Thalassa is a Greek sea goddess, and the moons of Neptune are named after sea beings. |
 | S16-R07-TU02 | Toss-up | Proteus and Nereid [Nair-ee- id] are moons of what planet? | Neptune | Astronomy and Space Science › The Solar System | Proteus is a sea god and Nereids are sea nymphs, which fits Neptune, the god of the sea. |
-| S13-R07-B01 | Bonus | Rank the following three solar system objects in terms of increasing number of known satellites: 1) Mars; 2) Jupiter; 3) Neptune. | 1, 3, 2 | Astronomy and Space Science › The Solar System | Mars has 2, Neptune about 16 and Jupiter over 90. |
+| S13-R07-B01 | Bonus | Rank the following three solar system objects in terms of increasing number of known satellites: 1) Mars; 2) Jupiter; 3) Neptune. | 1, 3, 2 | Astronomy and Space Science › The Solar System | Mars has 2, Neptune has 16 known moons and Jupiter has about 100. New ones are still being found, but the order stays the same. |
 | S15-R01-B07 | Bonus | Which of the terrestrial planets has the largest number of natural satellites? | Mars | Astronomy and Space Science › The Solar System | Mars has two, Earth one, and the others none. |
 | S11-R08-B07 | Bonus | What two planets in our solar system do not have natural satellites? | Venus and Mercury | Astronomy and Space Science › The Solar System | Every planet from Earth outward has at least one moon. Mercury and Venus have none. |
 | S11-R01-B02 | Bonus | In our solar system, how many moons does the fourth planet from the Sun have? W) 0 X) 1 Y) 2 Z) 4 | Y) 2 | Astronomy and Space Science › The Solar System | The fourth planet is Mars, and its moons are Phobos and Deimos. |
@@ -10683,7 +10684,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R06-TU10 | Toss-up | What is the largest known natural satellite in the solar system? W) Ganymede X) Io Y) Callisto Z) Europa | W) Ganymede | Astronomy and Space Science › The Solar System | Ganymede is even wider than the planet Mercury. |
 | S14-R07-TU10 | Toss-up | Which of the following is NOT one of the Galilean [gal-ih-LAY-en] moons? W) Ganymede [GAN-ih-meed] X) Io [EYE-oh] Y) Callisto [kah-LIS-toh] Z) Titan | Z) Titan | Astronomy and Space Science › The Solar System | Titan belongs to Saturn. The Galilean moons all belong to Jupiter. |
-| S11-R07-B15 | Bonus | Order the following Jovian satellites, from largest to smallest: 1) Io; 2) Callisto; 3) Europa; 4) Ganymede. | 4, 2, 1, 3 | Astronomy and Space Science › The Solar System | Ganymede is the largest, then Callisto, then Io, and Europa is the smallest. |
+| S11-R07-B15 | Bonus | Order the following Jovian satellites, from largest to smallest: 1) Io; 2) Callisto; 3) Europa; 4) Ganymede. | 4, 2, 1, 3 | Astronomy and Space Science › The Solar System | Ganymede is about 5,270 kilometers wide, Callisto 4,820, Io 3,640 and Europa 3,120. |
 | S11-R10-B18 | Bonus | Which of the Galilean moons has the shortest orbital period? | Io | Astronomy and Space Science › The Solar System | The closest moon goes around fastest, and Io is the closest. |
 | S14-R06-B01 | Bonus | Scientists at Princeton Plasma Physics Lab are using 3D modeling to predict the behavior of Ganymede’s [GAN-ih-meeds] magnetic field. Ganymede is a satellite of what planet? | Jupiter | Astronomy and Space Science › The Solar System | Ganymede is a moon of Jupiter, the largest in the Solar System. |
 
@@ -10848,7 +10849,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 728. Meteors and meteor showers
 
-- **Focus:** A meteoroid is a small rock in space, a meteor is its streak of light in the air, and a meteorite is a piece that reaches the ground. Meteor showers happen when Earth passes through dust left by a comet.
+- **Focus:** A meteoroid is a small rock in space, a meteor is its streak of light in the air, and a meteorite is a piece that reaches the ground. Meteor showers happen when Earth passes through dust, usually left by a comet.
 
 | Word | Where it is |
 |---|---|
@@ -10883,8 +10884,9 @@ Please answer per concept: agree, change (say what), or remove.
 ## How the app uses this
 
 - The card appears only for a question that is over and was the player's own miss: an incorrect answer, or a no buzz with no human teammate. The server decides this (`missed` and `studyAfter` in `artifacts/api-server/src/game/attempts.ts`).
-- It shows on the answer screen of a session, in the review at its end, and in My Progress. A question that is not in this file has no card, and the place says "0 lessons for this question". The card starts closed, showing the concept name and what is inside: the lesson, a comparison table, a note for this question.
-- "Try 1 new question on this concept" asks one unseen question on the same concept, from the sets chosen for the session with the miss. When those have none left, it takes one from another set and says which. The review and My Progress show it only while there is one. "Practice similar questions" still goes by subtopic and topic.
+- It shows on the answer screen of a session, in the review at its end, and in My Progress. A question that is not in this file has no card, and the place says that no study card is available yet. The card starts closed, showing the concept name and what is inside: the lesson, a comparison table, a note for this question.
+- "Test this concept" asks one unseen question on the same concept, from the sets chosen for the session with the miss. When those have none left, it takes one from another set and says which. The review and My Progress show it only while there is one; after that they say why there is none. "Practice related questions" goes by subtopic, then by topic, and names both.
+- A question with a caution mark is never suggested: not by these two, and not by practice started from My Progress or the skill cards. A player can still choose such questions on the Play page, and go over one they missed.
 
 ## Questions left out on purpose
 

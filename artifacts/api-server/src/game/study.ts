@@ -24,9 +24,11 @@ export function conceptCard(id: string | undefined) {
   return c ? { id: c.id, name: c.name, focus: c.focus, ...(c.table && { table: c.table }), whereToLook: c.whereToLook, lesson: c.lesson } : null;
 }
 
-/** The other questions on the same concept that were never read to the player, from the chosen sets. No sets means all of them. */
+/** The other questions on the same concept that may be suggested. One with a caution mark never is. */
+export const othersOnConcept = (questionId: string) => (conceptOf.get(questionId)?.questions ?? []).filter((q) => q.id !== questionId && !q.caution);
+/** Those never read to the player, from the chosen sets. No sets means all of them. */
 export const newOnConcept = (questionId: string, seen: Set<string>, sets?: number[]) =>
-  (conceptOf.get(questionId)?.questions ?? []).filter((q) => q.id !== questionId && !seen.has(q.id) && (!sets?.length || sets.includes(q.set)));
+  othersOnConcept(questionId).filter((q) => !seen.has(q.id) && (!sets?.length || sets.includes(q.set)));
 
 /** Once the chosen sets have no new question on the concept: the set of one that is left, of the same kind when there is one. */
 export function setWithNew(questionId: string, seen: Set<string>, sets?: number[]) {

@@ -17,6 +17,10 @@ export interface SkillProgress {
   total: number;
   /** Of those, not read to the player yet */
   left: number;
+  /** Questions a suggested practice may ask: without a caution mark */
+  practiceTotal: number;
+  /** Of those, not read to the player yet */
+  practiceLeft: number;
   tried: number;
   right: number;
   wrong: number;

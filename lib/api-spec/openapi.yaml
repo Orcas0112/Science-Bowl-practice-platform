@@ -2554,6 +2554,10 @@
       "maxItems": 200,
       "description": "Review mode only: exactly these questions, each on its own"
      },
+     "suggested": {
+      "type": "boolean",
+      "description": "Started from a suggestion, not from the player's own choice of questions: those with a caution mark are left out"
+     },
      "similarTo": {
       "type": "object",
       "description": "Custom mode only: questions like this one, new ones unless heard is set",
@@ -4374,6 +4378,10 @@
       "type": "integer",
       "description": "Questions on the same concept, from those sets, that the player has not heard"
      },
+     "othersOnConcept": {
+      "type": "integer",
+      "description": "After a miss: how many other questions on the concept may be suggested, heard or not"
+     },
      "newInSet": {
       "type": [
        "integer",
@@ -4412,6 +4420,7 @@
      "noStudy",
      "sets",
      "newOnConcept",
+     "othersOnConcept",
      "newInSet"
     ]
    },
@@ -5348,6 +5357,14 @@
       "type": "integer",
       "description": "Of those, not read to the player yet"
      },
+     "practiceTotal": {
+      "type": "integer",
+      "description": "Questions a suggested practice may ask: without a caution mark"
+     },
+     "practiceLeft": {
+      "type": "integer",
+      "description": "Of those, not read to the player yet"
+     },
      "tried": {
       "type": "integer"
      },
@@ -5380,6 +5397,8 @@
      "name",
      "total",
      "left",
+     "practiceTotal",
+     "practiceLeft",
      "tried",
      "right",
      "wrong",

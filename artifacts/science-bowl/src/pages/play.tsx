@@ -10,6 +10,7 @@ import { usePlayer } from "@/lib/player";
 import { useLaunch } from "@/lib/use-launch";
 import { MODES, MODE_LABEL, defaultConfig, defaultSeats, toSeats, type SeatRow } from "@/lib/match-config";
 import { forPlayer } from "@/lib/for-player";
+import { howFor, loadHow, mayShowText, saveHow } from "@/lib/how";
 import { SEAT_LABEL, keyLabel, usePrefs } from "@/lib/prefs";
 import { BALANCED, HISTORY, isBalanced, pressSkill, skillChoices, skillModes } from "@/lib/skills";
 import { topicsFor } from "@/lib/topics";
@@ -34,6 +35,12 @@ function load<T>(key: string, fallback: T): T {
     return fallback;
   }
 }
+
+interface Last { picked?: string[]; sets?: number[]; skills?: number[]; count?: number }
+const lastCount = () => {
+  const { count } = load<Last>(LAST_KEY, {});
+  return typeof count === "number" && Number.isInteger(count) && count >= 1 && count <= 100 ? { questionCount: count } : {};
+};
 
 const OFFICIAL = ["regional", "national"];
 const bySkill = (b: Pick<Builder, "mode" | "skills">) => !!b.skills?.length && skillModes.includes(b.mode);
@@ -114,8 +121,8 @@ export default function PlayPage() {
   const skillList = useListSkills();
   const { launch, pending } = useLaunch();
   const [b, setB] = useState<Builder>(() => {
-    const last = load<{ picked?: string[]; sets?: number[]; skills?: number[] }>(LAST_KEY, {});
-    return { ...defaultConfig("custom", player.nickname), mixOn: false, mix: {}, picked: last.picked ?? [], sets: last.sets ?? [], skills: last.skills ?? [] };
+    const last = load<Last>(LAST_KEY, {});
+    return { ...defaultConfig("custom", player.nickname), ...howFor("custom", loadHow()), ...lastCount(), mixOn: false, mix: {}, picked: last.picked ?? [], sets: last.sets ?? [], skills: last.skills ?? [] };
   });
   const [presets, setPresets] = useState<Preset[]>(() => load(PRESET_KEY, []));
   const [presetName, setPresetName] = useState("");
@@ -126,8 +133,10 @@ export default function PlayPage() {
 
   const set = (patch: Partial<Builder>) => setB((x) => ({ ...x, ...patch }));
   const setMode = (mode: MatchConfigMode) =>
-    setB((x) => ({ ...defaultConfig(mode, player.nickname), picked: x.picked, mixOn: x.mixOn, mix: x.mix, topics: x.topics, subtopics: x.subtopics, sets: x.sets, rounds: x.rounds, skills: skillModes.includes(mode) ? x.skills : [] }));
-  useEffect(() => localStorage.setItem(LAST_KEY, JSON.stringify({ picked: b.picked, sets: b.sets, skills: b.skills })), [b.picked, b.sets, b.skills]);
+    setB((x) => ({ ...defaultConfig(mode, player.nickname), ...howFor(mode, loadHow()), ...(mode === "custom" && lastCount()), picked: x.picked, mixOn: x.mixOn, mix: x.mix, topics: x.topics, subtopics: x.subtopics, sets: x.sets, rounds: x.rounds, skills: skillModes.includes(mode) ? x.skills : [] }));
+  // The number of questions is remembered for a practice of one's own; the other kinds have a usual length.
+  useEffect(() => localStorage.setItem(LAST_KEY, JSON.stringify({ picked: b.picked, sets: b.sets, skills: b.skills, count: b.mode === "custom" ? b.questionCount : load<Last>(LAST_KEY, {}).count })), [b.picked, b.sets, b.skills, b.mode, b.questionCount]);
+  useEffect(() => saveHow({ mode: b.mode, presentation: b.presentation, answerMethod: b.answerMethod, answerSeconds: b.answerSeconds, audioEnabled: b.audioEnabled }), [b.mode, b.presentation, b.answerMethod, b.answerSeconds, b.audioEnabled]);
 
   const subjects = summary.data?.subjects ?? NONE;
   const names = subjects.map((s) => s.name);
@@ -172,14 +181,14 @@ export default function PlayPage() {
   /** Skills reach every subject, so the subjects and topics chosen before are let go. */
   const startSkills = () => {
     if (skillsOn) set(withoutSkills);
-    else setB((x) => ({ ...(skillModes.includes(x.mode) ? x : { ...defaultConfig("custom", player.nickname), mix: x.mix, sets: x.sets, rounds: x.rounds }), skills: BALANCED, picked: [], mixOn: false, topics: [], subtopics: [] }));
+    else setB((x) => ({ ...(skillModes.includes(x.mode) ? x : { ...defaultConfig("custom", player.nickname), ...howFor("custom", loadHow()), ...lastCount(), mix: x.mix, sets: x.sets, rounds: x.rounds }), skills: BALANCED, picked: [], mixOn: false, topics: [], subtopics: [] }));
   };
   /** Likewise the subtopics outside the chosen topics. */
   const pickTopics = (topics: string[]) => {
     const kept = shown.flatMap((s) => s.topics).filter((t) => !topics.length || topics.includes(t.name));
     set({ topics, subtopics: b.subtopics?.filter((n) => kept.some((t) => t.subtopics.some((y) => y.name === n))) });
   };
-  const plain = (mode: MatchConfigMode) => toConfig({ ...defaultConfig(mode, player.nickname), picked: [], mixOn: false, mix: {} }, []);
+  const plain = (mode: MatchConfigMode) => toConfig({ ...defaultConfig(mode, player.nickname), ...howFor(mode, loadHow()), picked: [], mixOn: false, mix: {} }, []);
   const savePresets = (p: Preset[]) => {
     setPresets(p);
     localStorage.setItem(PRESET_KEY, JSON.stringify(p));
@@ -306,7 +315,7 @@ export default function PlayPage() {
                   <p className="text-xs text-muted-foreground max-w-[70ch]">Balanced practice takes turns between six skills. The history of science joins only when you choose it.</p>
                   {rivals && <p className="text-sm" data-testid="text-skill-rivals">Team B has players, so only toss-ups are asked.</p>}
                   <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                    <Seg testid="seg-skill-kind" value={b.mode as "custom" | "tossups" | "bonuses"} onChange={(mode) => set({ mode, presentation: mode === "custom" ? b.presentation : "voice" })}
+                    <Seg testid="seg-skill-kind" value={b.mode as "custom" | "tossups" | "bonuses"} onChange={(mode) => set({ mode, ...howFor(mode, loadHow()), answerMethod: b.answerMethod })}
                       options={[{ value: "custom", label: "Both" }, { value: "tossups", label: "Toss-ups" }, { value: "bonuses", label: "Bonuses" }]} />
                     <Link href="/skills" className="text-sm underline underline-offset-4 py-1" data-testid="link-skills">Read the study cards</Link>
                   </div>
@@ -481,7 +490,7 @@ export default function PlayPage() {
                   ]}
                 />
               </Field>
-              {b.mode === "custom" ? (
+              {mayShowText(b.mode) ? (
               <Field label="Presentation">
                 <Seg
                   testid="seg-presentation"
@@ -496,7 +505,7 @@ export default function PlayPage() {
               </Field>
               ) : (
                 <Field label="Presentation">
-                  <p className="text-xs text-muted-foreground">Listen only. Written questions are a Custom practice option.</p>
+                  <p className="text-xs text-muted-foreground">Listen only. Practice and missed-question review can show the question in writing.</p>
                 </Field>
               )}
               <Field label="Answer method">
@@ -736,7 +745,7 @@ export default function PlayPage() {
                     >
                       <div className="text-sm font-medium">{p.name}</div>
                       <div className="text-xs text-muted-foreground font-mono">
-                        {MODE_LABEL[p.b.mode]} · {p.b.questionCount} TU · {p.b.mode === "custom" ? p.b.presentation : "voice"}
+                        {MODE_LABEL[p.b.mode]} · {p.b.questionCount} TU · {mayShowText(p.b.mode) ? p.b.presentation : "voice"}
                       </div>
                     </button>
                     <button

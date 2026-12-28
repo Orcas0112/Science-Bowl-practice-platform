@@ -51,6 +51,8 @@ export interface Attempt {
   sets: number[];
   /** Questions on the same concept, from those sets, that the player has not heard */
   newOnConcept: number;
+  /** After a miss: how many other questions on the concept may be suggested, heard or not */
+  othersOnConcept: number;
   /**
      * Once those sets have none left: another set with a new question on the same concept
      * @nullable

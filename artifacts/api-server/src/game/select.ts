@@ -37,7 +37,7 @@ type Pair = [string | null, string | null];
 function alike(to: NonNullable<MatchConfig["similarTo"]>, history: History, sets?: number[]) {
   const from = byId.get(to.questionId);
   if (to.concept) return { from, close: newOnConcept(to.questionId, history.seen, sets), rest: [], heard: 0 };
-  const near = from ? questions.filter((q) => q.id !== from.id && !q.skipScoring && q.subject === from.subject && q.topic === from.topic) : [];
+  const near = from ? questions.filter((q) => q.id !== from.id && !q.skipScoring && !q.caution && q.subject === from.subject && q.topic === from.topic) : [];
   const own = near.filter((q) => history.seen.has(q.id) === !!to.heard);
   const close = own.filter((q) => q.subtopic === from!.subtopic);
   return { from, close, rest: own.filter((q) => q.subtopic !== from!.subtopic), heard: near.filter((q) => history.seen.has(q.id)).length };
@@ -72,7 +72,7 @@ export function candidates(config: MatchConfig, history: History) {
     (!c.topics?.length || c.topics.includes(q.topic)) &&
     (!c.subtopics?.length || c.subtopics.includes(q.subtopic)));
   const fits = (q: Question) =>
-    !q.skipScoring && !((isOfficial(c.mode) || daily) && q.caution) && about(q) &&
+    !q.skipScoring && !((isOfficial(c.mode) || daily || c.suggested) && q.caution) && about(q) &&
     (!c.sets?.length || c.sets.includes(q.set)) &&
     (!c.rounds?.length || c.rounds.includes(q.round)) &&
     (!c.formats?.length || c.formats.includes(q.format)) &&
@@ -119,7 +119,7 @@ export function buildQueue(config: MatchConfig, history: History, seed: string, 
   const bonusOf = (q: Question) => {
     if (c.mode === "tossups" || daily) return null;
     const pair = q.pairId ? byId.get(q.pairId) : undefined;
-    const usable = pair && !pair.skipScoring && !separate.has(pair.id) && onTopic(pair) &&
+    const usable = pair && !pair.skipScoring && !(c.suggested && pair.caution) && !separate.has(pair.id) && onTopic(pair) &&
       (status !== "unseen" || !history.seen.has(pair.id)) && (status !== "heard" || history.seen.has(pair.id)) && (status !== "unanswered" || !history.answered.has(pair.id)) &&
       (!c.formats?.length || c.mode !== "custom" || c.formats.includes(pair.format));
     return usable ? pair : null;

@@ -435,6 +435,8 @@ export const GetPlayerStatsResponse = zod.object({
   "name": zod.string(),
   "total": zod.int().describe('Questions with this main skill'),
   "left": zod.int().describe('Of those, not read to the player yet'),
+  "practiceTotal": zod.int().describe('Questions a suggested practice may ask: without a caution mark'),
+  "practiceLeft": zod.int().describe('Of those, not read to the player yet'),
   "tried": zod.int(),
   "right": zod.int(),
   "wrong": zod.int(),
@@ -602,6 +604,7 @@ export const CreateMatchBody = zod.object({
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
   "questionIds": zod.array(zod.string()).max(createMatchBodyConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "suggested": zod.boolean().optional().describe('Started from a suggestion, not from the player\'s own choice of questions: those with a caution mark are left out'),
   "similarTo": zod.object({
   "questionId": zod.string(),
   "heard": zod.boolean().optional(),
@@ -653,6 +656,7 @@ export const CreateMatchResponse = zod.object({
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
   "questionIds": zod.array(zod.string()).max(createMatchResponseConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "suggested": zod.boolean().optional().describe('Started from a suggestion, not from the player\'s own choice of questions: those with a caution mark are left out'),
   "similarTo": zod.object({
   "questionId": zod.string(),
   "heard": zod.boolean().optional(),
@@ -822,6 +826,7 @@ export const GetMatchResponse = zod.object({
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
   "questionIds": zod.array(zod.string()).max(getMatchResponseConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "suggested": zod.boolean().optional().describe('Started from a suggestion, not from the player\'s own choice of questions: those with a caution mark are left out'),
   "similarTo": zod.object({
   "questionId": zod.string(),
   "heard": zod.boolean().optional(),
@@ -1003,6 +1008,7 @@ export const MatchActionResponse = zod.object({
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
   "questionIds": zod.array(zod.string()).max(matchActionResponseConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "suggested": zod.boolean().optional().describe('Started from a suggestion, not from the player\'s own choice of questions: those with a caution mark are left out'),
   "similarTo": zod.object({
   "questionId": zod.string(),
   "heard": zod.boolean().optional(),
@@ -1281,6 +1287,7 @@ export const CreateRoomResponse = zod.object({
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
   "questionIds": zod.array(zod.string()).max(createRoomResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "suggested": zod.boolean().optional().describe('Started from a suggestion, not from the player\'s own choice of questions: those with a caution mark are left out'),
   "similarTo": zod.object({
   "questionId": zod.string(),
   "heard": zod.boolean().optional(),
@@ -1544,6 +1551,7 @@ export const JoinRoomResponse = zod.object({
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
   "questionIds": zod.array(zod.string()).max(joinRoomResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "suggested": zod.boolean().optional().describe('Started from a suggestion, not from the player\'s own choice of questions: those with a caution mark are left out'),
   "similarTo": zod.object({
   "questionId": zod.string(),
   "heard": zod.boolean().optional(),
@@ -1843,6 +1851,7 @@ export const RoomActionResponse = zod.object({
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
   "questionIds": zod.array(zod.string()).max(roomActionResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "suggested": zod.boolean().optional().describe('Started from a suggestion, not from the player\'s own choice of questions: those with a caution mark are left out'),
   "similarTo": zod.object({
   "questionId": zod.string(),
   "heard": zod.boolean().optional(),
@@ -2106,6 +2115,7 @@ export const SyncRoomResponse = zod.object({
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
   "questionIds": zod.array(zod.string()).max(syncRoomResponseMatchOneConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "suggested": zod.boolean().optional().describe('Started from a suggestion, not from the player\'s own choice of questions: those with a caution mark are left out'),
   "similarTo": zod.object({
   "questionId": zod.string(),
   "heard": zod.boolean().optional(),
@@ -2316,6 +2326,7 @@ export const PreviewMatchBody = zod.object({
   "voice": zod.string().optional(),
   "topics": zod.array(zod.string()).optional(),
   "questionIds": zod.array(zod.string()).max(previewMatchBodyConfigQuestionIdsMax).optional().describe('Review mode only: exactly these questions, each on its own'),
+  "suggested": zod.boolean().optional().describe('Started from a suggestion, not from the player\'s own choice of questions: those with a caution mark are left out'),
   "similarTo": zod.object({
   "questionId": zod.string(),
   "heard": zod.boolean().optional(),
@@ -2413,6 +2424,7 @@ export const ListAttemptsResponse = zod.object({
   "noStudy": zod.boolean().describe('The player missed this question and it has no study card yet'),
   "sets": zod.array(zod.int()).describe('The sets chosen for that session; empty means all'),
   "newOnConcept": zod.int().describe('Questions on the same concept, from those sets, that the player has not heard'),
+  "othersOnConcept": zod.int().describe('After a miss: how many other questions on the concept may be suggested, heard or not'),
   "newInSet": zod.int().nullable().describe('Once those sets have none left: another set with a new question on the same concept')
 })),
   "different": zod.int().describe('Different questions among all the attempts found')

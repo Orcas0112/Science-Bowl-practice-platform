@@ -2,7 +2,7 @@ import { byId } from "./bank";
 import { localDay } from "./achievements";
 import { seenIn } from "./select";
 import { mainSkill, SKILLS, skillQuestions } from "./skills";
-import { newOnConcept, setWithNew, studyCard } from "./study";
+import { newOnConcept, othersOnConcept, setWithNew, studyCard } from "./study";
 import type { GameEvent, MatchState, Question } from "./types";
 
 export const MISS_TAGS = ["unknown", "slip", "early", "misheard"] as const;
@@ -158,7 +158,7 @@ export function history(all: MatchState[], f: HistoryFilter, tags: MissTags = {}
         given: answered(a) ? (e.given ?? null) : null,
         correctAnswer: keyText(q), explanation: q.explanation, note: q.note, scorable: !q.skipScoring, tag: missed(a) ? (tags[tagKey(a)] ?? null) : null,
         ...studyFor(a), sets: sets.get(a.matchId)!, newOnConcept: missed(a) ? newOnConcept(q.id, seen, sets.get(a.matchId)).length : 0,
-        newInSet: missed(a) ? setWithNew(q.id, seen, sets.get(a.matchId)) : null,
+        newInSet: missed(a) ? setWithNew(q.id, seen, sets.get(a.matchId)) : null, othersOnConcept: missed(a) ? othersOnConcept(q.id).length : 0,
       };
     }),
   };
@@ -192,11 +192,11 @@ export const topicProgress = (list: Attempt[]) =>
 export const subjectProgress = (list: Attempt[]) =>
   grouped(list, (a) => a.question.subject).map(([subject, own]) => ({ subject, ...firstChances(own) }))
     .sort((a, b) => b.tried - a.tried || a.subject.localeCompare(b.subject));
-/** First chances by scientific skill, in the order of the skills. Each question counts once, under its main skill, and these are never added to the subjects. `left`: not read to the player yet. */
+/** First chances by scientific skill, in the order of the skills. Each question counts once, under its main skill, and these are never added to the subjects. `left`: not read to the player yet. The `practice` numbers are the same two without the caution questions, which a suggested practice never asks. */
 export function skillProgress(all: MatchState[], list = attempts(all), now = Date.now()) {
   const own = new Map(grouped(list.filter((a) => mainSkill(a.question)), (a) => String(mainSkill(a.question)))), seen = seenBeforeNow(all, now);
   return SKILLS.map(({ id, name }) => {
-    const questions = skillQuestions.get(id)!;
-    return { skill: id, name, total: questions.length, left: questions.filter((q) => !seen.has(q.id)).length, ...firstChances(own.get(String(id)) ?? []) };
+    const questions = skillQuestions.get(id)!, practice = questions.filter((q) => !q.caution), unheard = (list: Question[]) => list.filter((q) => !seen.has(q.id)).length;
+    return { skill: id, name, total: questions.length, left: unheard(questions), practiceTotal: practice.length, practiceLeft: unheard(practice), ...firstChances(own.get(String(id)) ?? []) };
   });
 }
