@@ -45,6 +45,8 @@ export interface Attempt {
   /** The official category on the question sheet */
   printedCategory: string;
   study: StudyConcept | null;
+  /** The player missed this question and it has no study card yet */
+  noStudy: boolean;
   /** The sets chosen for that session; empty means all */
   sets: number[];
   /** Questions on the same concept, from those sets, that the player has not heard */

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 /** After a miss: the one concept to look at, and where to read about it. Closed until the player asks for it. `shelf`: one of a list, so its name comes first. */
 export function StudyCard({ study, shelf, children }: { study: StudyConcept; shelf?: boolean; children?: ReactNode }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false), inside = ["1 lesson", study.table && "a comparison table", study.tip && "a note for this question"].filter((x) => x);
   const body = useId();
   /** After a mouse press the keyboard goes back to the page, so Enter still means Next. */
   const release = (e: React.MouseEvent<HTMLElement>) => e.detail > 0 && e.currentTarget.blur();
@@ -15,6 +15,7 @@ export function StudyCard({ study, shelf, children }: { study: StudyConcept; she
         <span className="flex-1 min-w-0">
           {!shelf && <span className="block font-medium">Study this concept</span>}
           <span className={shelf ? "block font-medium" : "block text-xs text-muted-foreground"} data-testid="text-study-name">{study.name}</span>
+          {!shelf && <span className="block text-xs text-muted-foreground" data-testid="text-study-inside">Inside: {inside.length < 3 ? inside.join(" and ") : `${inside[0]}, ${inside[1]} and ${inside[2]}`}</span>}
         </span>
         <ChevronDown className={cn("w-4 h-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-180")} aria-hidden />
       </button>
@@ -53,3 +54,11 @@ export function StudyCard({ study, shelf, children }: { study: StudyConcept; she
     </section>
   );
 }
+
+/** After a miss on a question that has no card, so an empty place does not look like a fault. */
+export const NoStudyCard = () => (
+  <section aria-label="Study this concept" className="border border-l-4 px-3 py-2 text-sm max-w-[75ch]" data-testid="panel-no-study">
+    <span className="block font-medium">Study this concept</span>
+    <span className="block text-xs text-muted-foreground">0 lessons for this question</span>
+  </section>
+);

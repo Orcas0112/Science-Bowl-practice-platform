@@ -515,7 +515,7 @@ export interface StudyConcept {
   table?: string[][];
   whereToLook: string;
   lesson: StudyConceptLesson;
-  /** What this one question needs besides the card. Only on cards whose reminders were written for players */
+  /** What this one question needs besides the card. Only when the reminder was written for players */
   tip?: string;
 }
 
@@ -540,6 +540,8 @@ export interface Result {
   /** Someone answered this question */
   tried: boolean;
   study: StudyConcept | null;
+  /** The player missed this question and it has no study card yet */
+  noStudy: boolean;
 }
 
 export type RewardKind = typeof RewardKind[keyof typeof RewardKind];
@@ -1271,6 +1273,8 @@ export interface Attempt {
   /** The official category on the question sheet */
   printedCategory: string;
   study: StudyConcept | null;
+  /** The player missed this question and it has no study card yet */
+  noStudy: boolean;
   /** The sets chosen for that session; empty means all */
   sets: number[];
   /** Questions on the same concept, from those sets, that the player has not heard */

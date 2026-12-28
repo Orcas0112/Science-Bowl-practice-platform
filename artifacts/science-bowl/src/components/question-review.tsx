@@ -3,7 +3,7 @@ import { Check, ChevronDown, Eye, EyeOff, Minus, Volume2, VolumeX, X } from "luc
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getListAttemptsQueryKey, useListAttempts, useTagMiss, type Attempt, type MissTagInputTag, type SimilarPlan } from "@workspace/api-client-react";
 import { Btn, Chip, ErrorRow } from "@/components/kit";
-import { StudyCard } from "@/components/study-card";
+import { NoStudyCard, StudyCard } from "@/components/study-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { heardOffer } from "@/lib/left";
 import { usePlayer } from "@/lib/player";
@@ -199,6 +199,7 @@ function AttemptRow({ a, n }: { a: Attempt; n?: number }) {
               {a.newInSet !== null && <p className="basis-full text-xs text-muted-foreground" data-testid="text-other-set">No new one is left in the sets you chose, so this one is from Set {a.newInSet}.</p>}
             </StudyCard>
           )}
+          {a.noStudy && <NoStudyCard />}
           {isMiss(a) && (
             <div className="grid gap-1.5" role="group" aria-label="Why did you miss it?">
               <div className="text-xs text-muted-foreground">Why did you miss it? (optional)</div>

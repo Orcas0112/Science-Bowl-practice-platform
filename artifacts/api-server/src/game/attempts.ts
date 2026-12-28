@@ -80,11 +80,16 @@ export const repeated = (list: Attempt[]) => new Set(list.filter((a) => a.heardB
 export const answered = (a: Attempt) => a.result === "correct" || a.result === "missed";
 const missed = (a: Attempt) => a.own && a.result !== "correct";
 
-/** What to study once the question on screen is over, if the player missed it. */
+/** What to study once a question is over, if the player missed it. `noStudy`: a miss that has no card. */
+const studyFor = (a: Attempt | undefined) => {
+  const study = a && missed(a) ? studyCard(a.question.id) : null;
+  return { study, noStudy: !!a && missed(a) && !study };
+};
+/** The same, for the question on screen. */
 export function studyAfter(s: MatchState) {
   const id = s.phase === "result" ? s.lastResult?.questionId : undefined;
   const a = id && attempts([s]).find((x) => x.question.id === id && x.event.tossIndex === s.index && x.event.kind === s.current);
-  return a && missed(a) ? studyCard(a.question.id) : null;
+  return studyFor(a || undefined);
 }
 
 /** The latest try at each question that was the player's own. */
@@ -152,7 +157,7 @@ export function history(all: MatchState[], f: HistoryFilter, tags: MissTags = {}
         // null: the answer was not kept (older records and questions judged by a host); "": time ran out first.
         given: answered(a) ? (e.given ?? null) : null,
         correctAnswer: keyText(q), explanation: q.explanation, note: q.note, scorable: !q.skipScoring, tag: missed(a) ? (tags[tagKey(a)] ?? null) : null,
-        study: missed(a) ? studyCard(q.id) : null, sets: sets.get(a.matchId)!, newOnConcept: missed(a) ? newOnConcept(q.id, seen, sets.get(a.matchId)).length : 0,
+        ...studyFor(a), sets: sets.get(a.matchId)!, newOnConcept: missed(a) ? newOnConcept(q.id, seen, sets.get(a.matchId)).length : 0,
         newInSet: missed(a) ? setWithNew(q.id, seen, sets.get(a.matchId)) : null,
       };
     }),

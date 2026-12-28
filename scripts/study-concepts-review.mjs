@@ -18,7 +18,7 @@ for (const r of draft.resources) {
 }
 for (const c of draft.concepts) {
   want(resources.has(c.resourceId), `${c.id} names an unknown resource`);
-  want(c.skill || asked(c).length >= 2, `${c.id} has fewer than 2 questions`);
+  want(c.skill || asked(c).length, `${c.id} has no question`);
   want(/^(?:(?:[^.!?]|\d\.\d)+\.(?: |$)){1,2}$/.test(c.focus), `${c.id} needs one or two sentences of focus`);
   if (c.table) want(c.table.length >= 3 && c.table.every((r) => r.length === c.table[0].length && r.every((x) => x.trim())), `${c.id} has an uneven table`);
   for (const [list, kind] of [[c.tossups, "tossup"], [c.bonuses, "bonus"]])
@@ -61,9 +61,9 @@ ${draft.reviews.map((r) => `- **${r.by}:** ${r.result}`).join("\n")}
 - Lessons are free, need no login, come from a school, university, open textbook or government source, and are opened and read before they are used.
 - A short page on the one concept, with the formula the questions need, is better than a long chapter or an easy page without the formula.
 - The card shows "Where to look" next to the lesson, and links to the section when the page has a stable link for it.
-- Extra-step questions stay. Loose matches stay out. A concept is never widened to get more questions.
+- Extra-step questions stay. Loose matches stay out of a card, or join it with a reminder that gives the missing fact. A concept is never widened to get more questions.
 - A concept with no unseen question left still shows its card, and only hides "Try 1 new question on this concept".
-- Later batches go one subject at a time, and start with concepts that have 3 or more questions. One-off fact questions get no card.
+- Batches go one subject at a time, and start with concepts that have 3 or more questions. In Physics, Energy and Chemistry every scored question without a caution mark has a card, so some cards there have one question, and each such question has a reminder for players.
 - A card for a scientific skill may have one question or none, because the Scientific skills page shows it without a question.
 
 ## What to check
@@ -95,7 +95,7 @@ ${rows(c).join("\n")}`; }).join("\n\n")}
 ## How the app uses this
 
 - The card appears only for a question that is over and was the player's own miss: an incorrect answer, or a no buzz with no human teammate. The server decides this (\`missed\` and \`studyAfter\` in \`artifacts/api-server/src/game/attempts.ts\`).
-- It shows on the answer screen of a session, in the review at its end, and in My Progress. A question that is not in this file has no card. The card starts closed, with only the concept name showing.
+- It shows on the answer screen of a session, in the review at its end, and in My Progress. A question that is not in this file has no card, and the place says "0 lessons for this question". The card starts closed, showing the concept name and what is inside: the lesson, a comparison table, a note for this question.
 - "Try 1 new question on this concept" asks one unseen question on the same concept, from the sets chosen for the session with the miss. When those have none left, it takes one from another set and says which. The review and My Progress show it only while there is one. "Practice similar questions" still goes by subtopic and topic.
 
 ## Questions left out on purpose

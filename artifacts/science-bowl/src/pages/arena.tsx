@@ -28,7 +28,7 @@ import { playBuzzer, unlockBuzzers } from "@/lib/buzzers";
 import { DailyResult } from "@/components/daily-result";
 import { Unlocks } from "@/components/rewards";
 import { MatchReview, QuestionReplay } from "@/components/question-review";
-import { StudyCard } from "@/components/study-card";
+import { NoStudyCard, StudyCard } from "@/components/study-card";
 import { SymbolBar } from "@/components/symbol-bar";
 import { JudgeReason } from "@/components/judge-reason";
 import { counter, outOf, resultTitle } from "@/lib/result";
@@ -826,6 +826,7 @@ export default function ArenaPage() {
                   {s.lastResult.note && <p className="text-xs border-l-2 pl-2 text-muted-foreground">{s.lastResult.note}</p>}
                   <QuestionReplay key={s.lastResult.questionId} questionId={s.lastResult.questionId} shown={!voiceOnly} />
                   {s.lastResult.study && <StudyCard key={`study-${s.lastResult.questionId}`} study={s.lastResult.study} />}
+                  {s.lastResult.noStudy && <NoStudyCard />}
                   <Unlocks list={s.newAchievements} />
                   <div className="flex justify-end">
                     <Btn data-testid="button-next" onClick={next} className="h-10 px-5">

@@ -1317,7 +1317,7 @@ const bonusAlone = (q: Question, right: boolean) => {
 
 test("every mapped question is a scored middle school question with one concept and a lesson, and only skill cards leave Physics, Energy, Chemistry and Biology", () => {
   const ids = mapped.flatMap((c) => c.ids);
-  assert.deepEqual([mapped.length, ids.length, new Set(ids).size], [337, 1580, 1580]);
+  assert.deepEqual([mapped.length, ids.length, new Set(ids).size], [475, 2001, 2001]);
   for (const id of ids) {
     const q = byId.get(id)!, card = studyCard(id)!;
     assert.ok(q && !q.skipScoring && (["Physics", "Energy", "Chemistry", "Biology and Life Science"].includes(q.subject) || q.skills), id);
@@ -1804,16 +1804,19 @@ test("the order counts when a question asks for one, and only then", () => {
   }
 });
 
-test("Energy questions show their own card, and the ones the reviews took out show none", () => {
+test("Energy questions show their own card", () => {
   for (const [id, concept] of [["S11-R12-TU10", "fracking-and-shale"], ["S15-R10-TU07", "machine-learning"], ["S11-R03-TU11", "silicon-solar-cells"], ["S11-R10-TU10", "fission-and-fusion"], ["S11-R08-B09", "capacitors"]])
     assert.equal(studyCard(id!)?.id, concept, id);
-  for (const id of ["S11-R14-B10", "S13-R16-TU01", "S11-R03-TU18", "S12-R13-TU14"]) assert.equal(studyCard(id), null, id);
 });
 
-test("Chemistry questions show their own card, and the ones the reviews took out show none", () => {
+test("Chemistry questions show their own card", () => {
   for (const [id, concept] of [["S12-R06-TU23", "finding-the-parts-of-the-atom"], ["S12-R03-TU03", "where-the-particles-are"], ["S11-R03-B19", "counting-atoms-in-a-formula"], ["S14-R14-TU20", "molarity-and-dilution"], ["S14-R04-B13", "specific-heat"], ["S15-R09-TU11", "triple-point"], ["S11-R16-TU17", "graphene"], ["S15-R10-B05", "combined-gas-law"]])
     assert.equal(studyCard(id!)?.id, concept, id);
-  for (const id of ["S14-R02-TU18", "S13-R07-B15", "S11-R14-TU06", "S16-R07-B13", "S12-R16-B23", "S14-R10-TU08", "S16-R06-TU17"]) assert.equal(studyCard(id), null, id);
+});
+
+test("a question with a caution mark that the reviews left out shows no card", () => {
+  assert.ok(byId.get("S16-R06-TU17")!.caution);
+  assert.equal(studyCard("S16-R06-TU17"), null);
 });
 
 test("Biology questions show their own card with its reminder and table, and the ones left out show none", () => {
@@ -1821,7 +1824,7 @@ test("Biology questions show their own card with its reminder and table, and the
   assert.deepEqual([miss.id, miss.tip], ["liver", "Cirrhosis is scarring of the liver."]);
   for (const [id, concept] of [["S13-R12-B23", "rods-and-cones"], ["S12-R17-TU01", "fungi"], ["S13-R16-TU10", "osmosis-and-tonicity"]]) assert.equal(studyCard(id!)?.id, concept, id);
   const tables = concepts.concepts.flatMap((c) => "table" in c && c.table ? [[c, c.table] as const] : []);
-  assert.equal(tables.length, 13);
+  assert.equal(tables.length, 22);
   for (const [c, t] of tables) {
     assert.ok(t.length >= 3 && t.every((r) => r.length === t[0]!.length), c.id);
     assert.deepEqual(studyCard([...c.tossups, ...c.bonuses][0]!.id)!.table, t);
@@ -1829,12 +1832,28 @@ test("Biology questions show their own card with its reminder and table, and the
   for (const id of ["S11-R04-B01", "S12-R14-B11", "S12-R16-B10"]) assert.equal(studyCard(id), null, id);
 });
 
-test("each concept has one or two sentences, a lesson of its own list, and at least 2 questions unless it is a skill card", () => {
+test("every scored Physics, Energy and Chemistry question without a caution mark has a card", () => {
+  const some = questions.filter((q) => q.level === "Middle School" && ["Physics", "Energy", "Chemistry"].includes(q.subject) && !q.skipScoring && !q.caution);
+  assert.ok(some.length > 1100);
+  assert.deepEqual(some.filter((q) => !studyCard(q.id)).map((q) => q.id), []);
+});
+
+test("a question added to an older card brings its own reminder, and the older ones on it stay as they were", () => {
+  assert.equal((studyCard("S12-R09-TU17") as { tip?: string }).tip, "Spintronics uses the spin of electrons as well as their charge.");
+  const added = concepts.concepts.flatMap((c) => [...c.tossups, ...c.bonuses].filter((q) => "showStep" in q).map((q) => [c, q] as const));
+  assert.equal(added.length, 52);
+  for (const [c, q] of added) {
+    assert.ok("tip" in studyCard(q.id)!, q.id);
+    if (!("showSteps" in c || "skill" in c)) for (const old of [...c.tossups, ...c.bonuses]) if (!("showStep" in old)) assert.ok(!("tip" in studyCard(old.id)!), old.id);
+  }
+});
+
+test("each concept has one or two sentences, a lesson of its own list, and at least 1 question unless it is a skill card", () => {
   const lessons = concepts.resources.map((r) => r.id);
   assert.equal(new Set(concepts.resources.map((r) => r.url)).size, lessons.length);
   for (const c of concepts.concepts) {
     assert.match(c.focus, /^(?:(?:[^.!?]|\d\.\d)+\.(?: |$)){1,2}$/, c.id);
-    assert.ok(lessons.includes(c.resourceId) && (c.skill || c.tossups.length + c.bonuses.length >= 2), c.id);
+    assert.ok(lessons.includes(c.resourceId) && (c.skill || c.tossups.length + c.bonuses.length >= 1), c.id);
   }
   assert.ok(!concepts.resources.some((r) => r.url.includes("noaa.gov")), "that lesson stopped opening");
 });
@@ -1845,6 +1864,9 @@ test("a miss of one's own names the concept to study, on the answer screen and i
   assert.deepEqual(both(solo(missedWave, "silent")), [waves.id, waves.id], "a solo no buzz");
   assert.deepEqual(both(solo(missedWave, "right")), [null, null]);
   assert.deepEqual(both(solo(unmapped, "wrong")), [null, null], "a question with no concept");
+  const none = (s: MatchState) => [view(s).lastResult!.noStudy, history([s], {}).items[0]!.noStudy];
+  for (const how of ["wrong", "silent"] as const) assert.deepEqual(none(solo(unmapped, how)), [true, true], "and both places say so");
+  assert.deepEqual([none(solo(unmapped, "right")), none(solo(missedWave, "wrong"))], [[false, false], [false, false]]);
   const bonus = byId.get("S11-R08-B21")!;
   assert.deepEqual([both(bonusAlone(bonus, false)), both(bonusAlone(bonus, true))], [[waves.id, waves.id], [null, null]]);
 });
@@ -1870,11 +1892,18 @@ test("a no buzz with a human teammate, or a miss by the other team, is not this 
   team.queue = [[missedWave.id, null]];
   team.seats = [...team.seats, { code: "A-1", team: "A", type: "human", name: "Cy" }];
   act(team, ...read, { type: "timeout" });
-  assert.deepEqual([view(team).lastResult!.study, history([team], {}).items[0]!.study], [null, null]);
+  const shown = (s: MatchState) => [view(s).lastResult!, history([s], {}).items[0]!].flatMap((x) => [x.study, x.noStudy]);
+  assert.deepEqual(shown(team), [null, false, null, false]);
   const other = match("custom");
   other.queue = [[missedWave.id, null]];
   act(other, ...read, buzz("B-C"), answer("__no__"), buzz("A-C"), answer(missedWave.answer));
-  assert.deepEqual([view(other).lastResult!.correct, view(other).lastResult!.study, history([other], {}).items[0]!.study], [true, null, null]);
+  assert.equal(view(other).lastResult!.correct, true);
+  assert.deepEqual(shown(other), [null, false, null, false]);
+  const bare = match("custom");
+  bare.queue = [[unmapped.id, null]];
+  bare.seats = team.seats;
+  act(bare, ...read, { type: "timeout" });
+  assert.deepEqual(shown(bare), [null, false, null, false], "nor does a question without a card say so then");
 });
 
 test("room: the shared result names no concept, and each player's own review does", () => {
@@ -1884,7 +1913,10 @@ test("room: the shared result names no concept, and each player's own review doe
   m.queue = [[missedWave.id, null]];
   act(m, ...read, buzz("A-C"), answer("__no__"), buzz("B-C"), answer(missedWave.answer));
   assert.equal(view(m).lastResult!.study?.id, waves.id);
-  for (const id of ["host", "guest"]) assert.equal(roomView(room, m, id, 0).match!.lastResult!.study, null);
+  for (const id of ["host", "guest"]) {
+    const shared = roomView(room, m, id, 0).match!.lastResult!;
+    assert.deepEqual([shared.study, shared.noStudy], [null, false]);
+  }
   const own = (id: string) => history([perspective(m, seats, id).state], {}).items[0]!.study?.id ?? null;
   assert.deepEqual([own("host"), own("guest")], [waves.id, null]);
 });
@@ -1917,7 +1949,7 @@ test("a similar question is new, on the same concept, and from the sets of the s
   const others = waves.ids.filter((id) => id !== missedWave.id).sort(), of = (...sets: number[]) => others.filter((id) => sets.includes(byId.get(id)!.set));
   assert.deepEqual(ask(undefined, []), others);
   assert.deepEqual(ask([], []), others);
-  assert.deepEqual([ask([11, 16], []), of(11, 16).length], [of(11, 16), 5]);
+  assert.deepEqual([ask([11, 16], []), of(11, 16).length], [of(11, 16), 6]);
   assert.deepEqual(ask([15], []), [], "no question on it in this set, and none is borrowed");
   assert.deepEqual(ask(undefined, others.slice(1)), [others[0]]);
   assert.deepEqual(ask(undefined, others), [], "never one heard before");
@@ -2345,7 +2377,7 @@ test("having to review an answer is no missed chance in the host's statistics, a
     const s = stats([state]);
     assert.deepEqual(attempts([state]).map((a) => [a.result, a.own]), [["other", false]]);
     assert.deepEqual([s.attempts, s.noBuzz, s.missedCount, s.firstChances.tried, s.topics, s.weakSubtopics], [0, 0, 0, 0, [], []]);
-    assert.deepEqual([studyAfter(state), numbersOf(attempts([state])).weak], [null, []]);
+    assert.deepEqual([studyAfter(state).study, numbersOf(attempts([state])).weak], [null, []]);
     assert.ok(numbersOf(attempts([state])).last[q.topic]); // met, so not a topic left alone for long
     assert.ok(seenIn([state]).has(q.id));
     assert.ok(!unlocks([record]).includes("Quick on the Buzzer"));
@@ -2495,8 +2527,8 @@ test("every skill has study cards that name no question, and none is built on a 
   assert.equal(studyCard("S13-R12-TU11")!.id, "control-groups-and-placebos");
 });
 
-test("a reminder comes with its own question on scientific skill and Biology cards, and with no older card", () => {
-  const all = concepts.concepts.flatMap((c) => [...c.tossups, ...c.bonuses].map((q) => ({ id: q.id, skill: "skill" in c, shown: "skill" in c || "showSteps" in c, step: "extraStep" in q ? q.extraStep : undefined })));
+test("a reminder comes with its own question on scientific skill cards and on cards and questions marked for players, and with no other", () => {
+  const all = concepts.concepts.flatMap((c) => [...c.tossups, ...c.bonuses].map((q) => ({ id: q.id, skill: "skill" in c, shown: "skill" in c || "showSteps" in c || "showStep" in q, step: "extraStep" in q ? q.extraStep : undefined })));
   for (const { id, shown, step } of all) assert.equal((studyCard(id) as { tip?: string }).tip, shown ? step : undefined, id);
   assert.equal(all.filter((q) => q.skill && q.step).length, 12);
   assert.ok(all.filter((q) => !q.shown && q.step).length > 200, "the older ones stay with the reviewers");
