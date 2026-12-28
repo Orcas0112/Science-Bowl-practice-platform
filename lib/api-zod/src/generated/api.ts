@@ -79,6 +79,7 @@ export const ListSkillsResponseItem = zod.object({
   "id": zod.string(),
   "name": zod.string(),
   "focus": zod.string(),
+  "table": zod.array(zod.array(zod.string())).optional().describe('A small comparison; the first row holds the headings'),
   "whereToLook": zod.string(),
   "lesson": zod.object({
   "title": zod.string(),
@@ -723,6 +724,7 @@ export const CreateMatchResponse = zod.object({
   "id": zod.string(),
   "name": zod.string(),
   "focus": zod.string(),
+  "table": zod.array(zod.array(zod.string())).optional().describe('A small comparison; the first row holds the headings'),
   "whereToLook": zod.string(),
   "lesson": zod.object({
   "title": zod.string(),
@@ -890,6 +892,7 @@ export const GetMatchResponse = zod.object({
   "id": zod.string(),
   "name": zod.string(),
   "focus": zod.string(),
+  "table": zod.array(zod.array(zod.string())).optional().describe('A small comparison; the first row holds the headings'),
   "whereToLook": zod.string(),
   "lesson": zod.object({
   "title": zod.string(),
@@ -1069,6 +1072,7 @@ export const MatchActionResponse = zod.object({
   "id": zod.string(),
   "name": zod.string(),
   "focus": zod.string(),
+  "table": zod.array(zod.array(zod.string())).optional().describe('A small comparison; the first row holds the headings'),
   "whereToLook": zod.string(),
   "lesson": zod.object({
   "title": zod.string(),
@@ -1345,6 +1349,7 @@ export const CreateRoomResponse = zod.object({
   "id": zod.string(),
   "name": zod.string(),
   "focus": zod.string(),
+  "table": zod.array(zod.array(zod.string())).optional().describe('A small comparison; the first row holds the headings'),
   "whereToLook": zod.string(),
   "lesson": zod.object({
   "title": zod.string(),
@@ -1606,6 +1611,7 @@ export const JoinRoomResponse = zod.object({
   "id": zod.string(),
   "name": zod.string(),
   "focus": zod.string(),
+  "table": zod.array(zod.array(zod.string())).optional().describe('A small comparison; the first row holds the headings'),
   "whereToLook": zod.string(),
   "lesson": zod.object({
   "title": zod.string(),
@@ -1903,6 +1909,7 @@ export const RoomActionResponse = zod.object({
   "id": zod.string(),
   "name": zod.string(),
   "focus": zod.string(),
+  "table": zod.array(zod.array(zod.string())).optional().describe('A small comparison; the first row holds the headings'),
   "whereToLook": zod.string(),
   "lesson": zod.object({
   "title": zod.string(),
@@ -2164,6 +2171,7 @@ export const SyncRoomResponse = zod.object({
   "id": zod.string(),
   "name": zod.string(),
   "focus": zod.string(),
+  "table": zod.array(zod.array(zod.string())).optional().describe('A small comparison; the first row holds the headings'),
   "whereToLook": zod.string(),
   "lesson": zod.object({
   "title": zod.string(),
@@ -2386,6 +2394,7 @@ export const ListAttemptsResponse = zod.object({
   "id": zod.string(),
   "name": zod.string(),
   "focus": zod.string(),
+  "table": zod.array(zod.array(zod.string())).optional().describe('A small comparison; the first row holds the headings'),
   "whereToLook": zod.string(),
   "lesson": zod.object({
   "title": zod.string(),

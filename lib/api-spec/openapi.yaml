@@ -5199,6 +5199,16 @@
      "focus": {
       "type": "string"
      },
+     "table": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "description": "A small comparison; the first row holds the headings"
+     },
      "whereToLook": {
       "type": "string"
      },

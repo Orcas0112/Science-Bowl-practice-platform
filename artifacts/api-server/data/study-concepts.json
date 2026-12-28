@@ -61,6 +61,10 @@
   {
    "by": "Owner",
    "result": "Chose to add the 17 General Science cards after these reviews, and 3 questions to cards already in the app."
+  },
+  {
+   "by": "GPT and AGY, on Biology",
+   "result": "Both reviewed the first draft of 141 cards. The draft was then rewritten: science corrections, 8 new cards, two sentences where one was not enough, small tables, and extra steps that state the missing fact and are shown to players. The rewritten text has not had a second review from them."
   }
  ],
  "resources": [
@@ -1527,6 +1531,926 @@
    "url": "https://www.nlm.nih.gov/exhibition/smallpox/sp_vaccination.html",
    "level": "Middle school and up",
    "type": "short web page"
+  },
+  {
+   "id": "bio-2-3-biological-molecules",
+   "title": "2.3 Biological Molecules",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/2-3-biological-molecules",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-what-are-proteins",
+   "title": "What are proteins?",
+   "publisher": "Ask A Biologist, Arizona State University",
+   "url": "https://askabiologist.asu.edu/venom/what-are-proteins",
+   "level": "Middle school",
+   "type": "web page"
+  },
+  {
+   "id": "bio-3-4-proteins",
+   "title": "3.4 Proteins",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/3-4-proteins",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-5-1-layers-of-the-skin",
+   "title": "5.1 Layers of the Skin",
+   "publisher": "OpenStax Anatomy and Physiology 2e",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-4-1-energy-and-metabolism",
+   "title": "4.1 Energy and Metabolism",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/4-1-energy-and-metabolism",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-6-5-enzymes",
+   "title": "6.5 Enzymes",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-9-1-signaling-molecules-and-cellular-receptors",
+   "title": "9.1 Signaling Molecules and Cellular Receptors",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-vitamins-medlineplus-medical-encyclopedia",
+   "title": "Vitamins: MedlinePlus Medical Encyclopedia",
+   "publisher": "MedlinePlus, National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/002399.htm",
+   "level": "Middle school and up",
+   "type": "web page"
+  },
+  {
+   "id": "bio-4-2-glycolysis",
+   "title": "4.2 Glycolysis",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/4-2-glycolysis",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-5-1-overview-of-photosynthesis",
+   "title": "5.1 Overview of Photosynthesis",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/5-1-overview-of-photosynthesis",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-5-3-the-calvin-cycle",
+   "title": "5.3 The Calvin Cycle",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/5-3-the-calvin-cycle",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-5-2-the-light-dependent-reactions-of-photosynthe",
+   "title": "5.2 The Light-Dependent Reactions of Photosynthesis",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/5-2-the-light-dependent-reactions-of-photosynthesis",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-4-3-citric-acid-cycle-and-oxidative-phosphorylat",
+   "title": "4.3 Citric Acid Cycle and Oxidative Phosphorylation",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/4-3-citric-acid-cycle-and-oxidative-phosphorylation",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-3-3-eukaryotic-cells",
+   "title": "3.3 Eukaryotic Cells",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-4-4-fermentation",
+   "title": "4.4 Fermentation",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/4-4-fermentation",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-13-2-eukaryotic-origins",
+   "title": "13.2 Eukaryotic Origins",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/13-2-eukaryotic-origins",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-3-2-comparing-prokaryotic-and-eukaryotic-cells",
+   "title": "3.2 Comparing Prokaryotic and Eukaryotic Cells",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/3-2-comparing-prokaryotic-and-eukaryotic-cells",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-ribosome",
+   "title": "Ribosome",
+   "publisher": "National Human Genome Research Institute",
+   "url": "https://www.genome.gov/genetics-glossary/Ribosome",
+   "level": "Middle school and up",
+   "type": "short web page with a recording"
+  },
+  {
+   "id": "bio-13-3-protists",
+   "title": "13.3 Protists",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/13-3-protists",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-4-1-types-of-tissues",
+   "title": "4.1 Types of Tissues",
+   "publisher": "OpenStax Anatomy and Physiology 2e",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-3-4-the-cell-membrane",
+   "title": "3.4 The Cell Membrane",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/3-4-the-cell-membrane",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-3-5-passive-transport",
+   "title": "3.5 Passive Transport",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/3-5-passive-transport",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-3-6-active-transport",
+   "title": "3.6 Active Transport",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/3-6-active-transport",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-6-2-the-cell-cycle",
+   "title": "6.2 The Cell Cycle",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/6-2-the-cell-cycle",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-mitosis",
+   "title": "Mitosis",
+   "publisher": "National Human Genome Research Institute",
+   "url": "https://www.genome.gov/genetics-glossary/Mitosis",
+   "level": "Middle school and up",
+   "type": "short web page with a recording"
+  },
+  {
+   "id": "bio-7-2-meiosis",
+   "title": "7.2 Meiosis",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/7-2-meiosis",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-diploid",
+   "title": "Diploid",
+   "publisher": "National Human Genome Research Institute",
+   "url": "https://www.genome.gov/genetics-glossary/Diploid",
+   "level": "Middle school and up",
+   "type": "short web page with a recording"
+  },
+  {
+   "id": "bio-centromere",
+   "title": "Centromere",
+   "publisher": "National Human Genome Research Institute",
+   "url": "https://www.genome.gov/genetics-glossary/Centromere",
+   "level": "Middle school and up",
+   "type": "short web page with a recording"
+  },
+  {
+   "id": "bio-chromatin",
+   "title": "Chromatin",
+   "publisher": "National Human Genome Research Institute",
+   "url": "https://www.genome.gov/genetics-glossary/Chromatin",
+   "level": "Middle school and up",
+   "type": "short web page with a recording"
+  },
+  {
+   "id": "bio-7-3-variations-in-meiosis",
+   "title": "7.3 Variations in Meiosis",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/7-3-variations-in-meiosis",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-apoptosis",
+   "title": "Apoptosis",
+   "publisher": "National Human Genome Research Institute",
+   "url": "https://www.genome.gov/genetics-glossary/apoptosis",
+   "level": "Middle school and up",
+   "type": "short web page with a recording"
+  },
+  {
+   "id": "bio-what-is-cancer-nci",
+   "title": "What Is Cancer? - NCI",
+   "publisher": "National Cancer Institute",
+   "url": "https://www.cancer.gov/about-cancer/understanding/what-is-cancer",
+   "level": "High school",
+   "type": "web page"
+  },
+  {
+   "id": "bio-9-3-transcription",
+   "title": "9.3 Transcription",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/9-3-transcription",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-9-4-translation",
+   "title": "9.4 Translation",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/9-4-translation",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-9-1-the-structure-of-dna",
+   "title": "9.1 The Structure of DNA",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/9-1-the-structure-of-dna",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-gene",
+   "title": "Gene",
+   "publisher": "National Human Genome Research Institute",
+   "url": "https://www.genome.gov/genetics-glossary/Gene",
+   "level": "Middle school and up",
+   "type": "short web page with a recording"
+  },
+  {
+   "id": "bio-9-2-dna-replication",
+   "title": "9.2 DNA Replication",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/9-2-dna-replication",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-9-5-how-genes-are-regulated",
+   "title": "9.5 How Genes Are Regulated",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/9-5-how-genes-are-regulated",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-8-2-laws-of-inheritance",
+   "title": "8.2 Laws of Inheritance",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/8-2-laws-of-inheritance",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-8-3-extensions-of-the-laws-of-inheritance",
+   "title": "8.3 Extensions of the Laws of Inheritance",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/8-3-extensions-of-the-laws-of-inheritance",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-blood-typing-medlineplus-medical-encyclopedia",
+   "title": "Blood typing: MedlinePlus Medical Encyclopedia",
+   "publisher": "MedlinePlus, National Library of Medicine",
+   "url": "https://medlineplus.gov/ency/article/003345.htm",
+   "level": "Middle school and up",
+   "type": "web page"
+  },
+  {
+   "id": "bio-sex-linked",
+   "title": "Sex Linked",
+   "publisher": "National Human Genome Research Institute",
+   "url": "https://www.genome.gov/genetics-glossary/Sex-Linked",
+   "level": "Middle school and up",
+   "type": "short web page with a recording"
+  },
+  {
+   "id": "bio-what-kinds-of-gene-variants-are-possible-medline",
+   "title": "What kinds of gene variants are possible?: MedlinePlus Genetics",
+   "publisher": "MedlinePlus, National Library of Medicine",
+   "url": "https://medlineplus.gov/genetics/understanding/mutationsanddisorders/possiblemutations/",
+   "level": "Middle school and up",
+   "type": "web page"
+  },
+  {
+   "id": "bio-what-are-the-different-ways-a-genetic-condition",
+   "title": "What are the different ways a genetic condition can be inherited?: MedlinePlus Genetics",
+   "publisher": "MedlinePlus, National Library of Medicine",
+   "url": "https://medlineplus.gov/genetics/understanding/inheritance/inheritancepatterns/",
+   "level": "Middle school and up",
+   "type": "web page"
+  },
+  {
+   "id": "bio-10-1-cloning-and-genetic-engineering",
+   "title": "10.1 Cloning and Genetic Engineering",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/10-1-cloning-and-genetic-engineering",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-17-3-whole-genome-sequencing",
+   "title": "17.3 Whole-Genome Sequencing",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/17-3-whole-genome-sequencing",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-virus",
+   "title": "Virus",
+   "publisher": "National Human Genome Research Institute",
+   "url": "https://www.genome.gov/genetics-glossary/Virus",
+   "level": "Middle school and up",
+   "type": "short web page with a recording"
+  },
+  {
+   "id": "bio-21-2-virus-infections-and-hosts",
+   "title": "21.2 Virus Infections and Hosts",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/21-2-virus-infections-and-hosts",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-17-1-viruses",
+   "title": "17.1 Viruses",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/17-1-viruses",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-13-4-fungi",
+   "title": "13.4 Fungi",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/13-4-fungi",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-13-1-prokaryotic-diversity",
+   "title": "13.1 Prokaryotic Diversity",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/13-1-prokaryotic-diversity",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-6-4-prokaryotic-cell-division",
+   "title": "6.4 Prokaryotic Cell Division",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/6-4-prokaryotic-cell-division",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-3-3-unique-characteristics-of-prokaryotic-cells",
+   "title": "3.3 Unique Characteristics of Prokaryotic Cells",
+   "publisher": "OpenStax Microbiology",
+   "url": "https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-2-4-staining-microscopic-specimens",
+   "title": "2.4 Staining Microscopic Specimens",
+   "publisher": "OpenStax Microbiology",
+   "url": "https://openstax.org/books/microbiology/pages/2-4-staining-microscopic-specimens",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-antibiotics-medlineplus",
+   "title": "Antibiotics: MedlinePlus",
+   "publisher": "MedlinePlus, National Library of Medicine",
+   "url": "https://medlineplus.gov/antibiotics.html",
+   "level": "Middle school and up",
+   "type": "web page"
+  },
+  {
+   "id": "bio-vaccines",
+   "title": "Vaccines",
+   "publisher": "MedlinePlus, National Library of Medicine",
+   "url": "https://medlineplus.gov/vaccines.html",
+   "level": "Middle school and up",
+   "type": "web page"
+  },
+  {
+   "id": "bio-infectious-disease",
+   "title": "Infectious Disease",
+   "publisher": "MedlinePlus, National Library of Medicine",
+   "url": "https://medlineplus.gov/infectiousdiseases.html",
+   "level": "Middle school and up",
+   "type": "web page"
+  },
+  {
+   "id": "bio-14-1-the-plant-kingdom",
+   "title": "14.1 The Plant Kingdom",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/14-1-the-plant-kingdom",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-14-3-seed-plants-gymnosperms",
+   "title": "14.3 Seed Plants: Gymnosperms",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/14-3-seed-plants-gymnosperms",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-14-4-seed-plants-angiosperms",
+   "title": "14.4 Seed Plants: Angiosperms",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/14-4-seed-plants-angiosperms",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-30-5-transport-of-water-and-solutes-in-plants",
+   "title": "30.5 Transport of Water and Solutes in Plants",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-30-4-leaves",
+   "title": "30.4 Leaves",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/30-4-leaves",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-30-2-stems",
+   "title": "30.2 Stems",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/30-2-stems",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-30-1-the-plant-body",
+   "title": "30.1 The Plant Body",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/30-1-the-plant-body",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-ant-colony",
+   "title": "Ant Colony",
+   "publisher": "Ask A Biologist, Arizona State University",
+   "url": "https://askabiologist.asu.edu/explore/secrets-superorganism",
+   "level": "Middle school",
+   "type": "web page"
+  },
+  {
+   "id": "bio-45-7-behavioral-biology-proximate-and-ultimate-c",
+   "title": "45.7 Behavioral Biology: Proximate and Ultimate Causes of Behavior",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-18-2-development-and-organogenesis",
+   "title": "18.2 Development and Organogenesis",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/18-2-development-and-organogenesis",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-29-4-reptiles",
+   "title": "29.4 Reptiles",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/29-4-reptiles",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-27-2-features-used-to-classify-animals",
+   "title": "27.2 Features Used to Classify Animals",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/27-2-features-used-to-classify-animals",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-15-3-flatworms-nematodes-and-arthropods",
+   "title": "15.3 Flatworms, Nematodes, and Arthropods",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/15-3-flatworms-nematodes-and-arthropods",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-15-2-sponges-and-cnidarians",
+   "title": "15.2 Sponges and Cnidarians",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/15-2-sponges-and-cnidarians",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-15-4-mollusks-and-annelids",
+   "title": "15.4 Mollusks and Annelids",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/15-4-mollusks-and-annelids",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-15-5-echinoderms-and-chordates",
+   "title": "15.5 Echinoderms and Chordates",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/15-5-echinoderms-and-chordates",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-15-6-vertebrates",
+   "title": "15.6 Vertebrates",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/15-6-vertebrates",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-12-1-organizing-life-on-earth",
+   "title": "12.1 Organizing Life on Earth",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/12-1-organizing-life-on-earth",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-18-2-formation-of-new-species",
+   "title": "18.2 Formation of New Species",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/18-2-formation-of-new-species",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-20-1-energy-flow-through-ecosystems",
+   "title": "20.1 Energy Flow through Ecosystems",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/20-1-energy-flow-through-ecosystems",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-31-3-nutritional-adaptations-of-plants",
+   "title": "31.3 Nutritional Adaptations of Plants",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/31-3-nutritional-adaptations-of-plants",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-20-3-terrestrial-biomes",
+   "title": "20.3 Terrestrial Biomes",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/20-3-terrestrial-biomes",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-19-4-community-ecology",
+   "title": "19.4 Community Ecology",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/19-4-community-ecology",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-19-2-population-growth-and-regulation",
+   "title": "19.2 Population Growth and Regulation",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/19-2-population-growth-and-regulation",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-47-1-the-biodiversity-crisis",
+   "title": "47.1 The Biodiversity Crisis",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/47-1-the-biodiversity-crisis",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-geologic-time-scale",
+   "title": "Geologic Time Scale",
+   "publisher": "National Park Service",
+   "url": "https://www.nps.gov/subjects/geology/time-scale.htm",
+   "level": "High school",
+   "type": "web page"
+  },
+  {
+   "id": "bio-11-3-evidence-of-evolution",
+   "title": "11.3 Evidence of Evolution",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/11-3-evidence-of-evolution",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-19-3-adaptive-evolution",
+   "title": "19.3 Adaptive Evolution",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/19-3-adaptive-evolution",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-natural-selection-at-work",
+   "title": "Natural selection at work",
+   "publisher": "Understanding Evolution, UC Berkeley",
+   "url": "https://evolution.berkeley.edu/evolution-101/mechanisms-the-processes-of-evolution/natural-selection-at-work/",
+   "level": "Middle school and up",
+   "type": "short web page"
+  },
+  {
+   "id": "bio-45-6-community-ecology",
+   "title": "45.6 Community Ecology",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/45-6-community-ecology",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-how-the-heart-works-how-blood-flows-through-the",
+   "title": "How the Heart Works - How Blood Flows through the Heart",
+   "publisher": "National Heart, Lung, and Blood Institute",
+   "url": "https://www.nhlbi.nih.gov/health/heart/blood-flow",
+   "level": "Middle school and up",
+   "type": "web page"
+  },
+  {
+   "id": "bio-16-3-circulatory-and-respiratory-systems",
+   "title": "16.3 Circulatory and Respiratory Systems",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/16-3-circulatory-and-respiratory-systems",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-18-3-erythrocytes",
+   "title": "18.3 Erythrocytes",
+   "publisher": "OpenStax Anatomy and Physiology 2e",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-40-2-components-of-the-blood",
+   "title": "40.2 Components of the Blood",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/40-2-components-of-the-blood",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-antibody",
+   "title": "Antibody",
+   "publisher": "National Human Genome Research Institute",
+   "url": "https://www.genome.gov/genetics-glossary/Antibody",
+   "level": "Middle school and up",
+   "type": "short web page with a recording"
+  },
+  {
+   "id": "bio-17-4-disruptions-in-the-immune-system",
+   "title": "17.4 Disruptions in the Immune System",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/17-4-disruptions-in-the-immune-system",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-components-of-the-lymphatic-system",
+   "title": "Components of the Lymphatic System",
+   "publisher": "SEER Training, National Cancer Institute",
+   "url": "https://training.seer.cancer.gov/anatomy/lymphatic/components/",
+   "level": "High school",
+   "type": "short web page"
+  },
+  {
+   "id": "bio-16-2-digestive-system",
+   "title": "16.2 Digestive System",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/16-2-digestive-system",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-small-large-intestine",
+   "title": "Small & Large Intestine",
+   "publisher": "SEER Training, National Cancer Institute",
+   "url": "https://training.seer.cancer.gov/anatomy/digestive/regions/intestine.html",
+   "level": "High school",
+   "type": "short web page"
+  },
+  {
+   "id": "bio-accessory-organs",
+   "title": "Accessory Organs",
+   "publisher": "SEER Training, National Cancer Institute",
+   "url": "https://training.seer.cancer.gov/anatomy/digestive/regions/accessory.html",
+   "level": "High school",
+   "type": "short web page"
+  },
+  {
+   "id": "bio-your-kidneys-how-they-work",
+   "title": "Your Kidneys & How They Work",
+   "publisher": "National Institute of Diabetes and Digestive and Kidney Diseases",
+   "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work",
+   "level": "Middle school and up",
+   "type": "web page"
+  },
+  {
+   "id": "bio-16-4-endocrine-system",
+   "title": "16.4 Endocrine System",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/16-4-endocrine-system",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-37-1-types-of-hormones",
+   "title": "37.1 Types of Hormones",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/37-1-types-of-hormones",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-1-5-homeostasis",
+   "title": "1.5 Homeostasis",
+   "publisher": "OpenStax Anatomy and Physiology 2e",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-5-homeostasis",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-16-6-nervous-system",
+   "title": "16.6 Nervous System",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/16-6-nervous-system",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-neuron-diagram-types",
+   "title": "Neuron Diagram & Types",
+   "publisher": "Ask A Biologist, Arizona State University",
+   "url": "https://askabiologist.asu.edu/neuron-anatomy",
+   "level": "Middle school",
+   "type": "web page"
+  },
+  {
+   "id": "bio-nerve-tissue",
+   "title": "Nerve Tissue",
+   "publisher": "SEER Training, National Cancer Institute",
+   "url": "https://training.seer.cancer.gov/anatomy/nervous/tissue.html",
+   "level": "High school",
+   "type": "short web page"
+  },
+  {
+   "id": "bio-parts-of-the-brain",
+   "title": "Parts of the Brain",
+   "publisher": "Ask A Biologist, Arizona State University",
+   "url": "https://askabiologist.asu.edu/parts-of-the-brain",
+   "level": "Middle school",
+   "type": "web page"
+  },
+  {
+   "id": "bio-alzheimer-s-disease-medlineplus-genetics",
+   "title": "Alzheimer's disease: MedlinePlus Genetics",
+   "publisher": "MedlinePlus, National Library of Medicine",
+   "url": "https://medlineplus.gov/genetics/condition/alzheimers-disease/",
+   "level": "Middle school and up",
+   "type": "web page"
+  },
+  {
+   "id": "bio-parkinson-s-disease",
+   "title": "Parkinson's Disease",
+   "publisher": "MedlinePlus, National Library of Medicine",
+   "url": "https://medlineplus.gov/parkinsonsdisease.html",
+   "level": "Middle school and up",
+   "type": "web page"
+  },
+  {
+   "id": "bio-how-the-eyes-work",
+   "title": "How the Eyes Work",
+   "publisher": "National Eye Institute",
+   "url": "https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work",
+   "level": "Middle school and up",
+   "type": "short web page"
+  },
+  {
+   "id": "bio-how-do-we-see-light",
+   "title": "How Do We See Light?",
+   "publisher": "Ask A Biologist, Arizona State University",
+   "url": "https://askabiologist.asu.edu/rods-and-cones",
+   "level": "Middle school",
+   "type": "web page"
+  },
+  {
+   "id": "bio-14-1-sensory-perception",
+   "title": "14.1 Sensory Perception",
+   "publisher": "OpenStax Anatomy and Physiology 2e",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-muscle-types",
+   "title": "Muscle Types",
+   "publisher": "SEER Training, National Cancer Institute",
+   "url": "https://training.seer.cancer.gov/anatomy/muscular/types.html",
+   "level": "High school",
+   "type": "short web page"
+  },
+  {
+   "id": "bio-16-5-musculoskeletal-system",
+   "title": "16.5 Musculoskeletal System",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/16-5-musculoskeletal-system",
+   "level": "High school",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-38-3-joints-and-skeletal-movement",
+   "title": "38.3 Joints and Skeletal Movement",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/38-3-joints-and-skeletal-movement",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-4-3-connective-tissue-supports-and-protects",
+   "title": "4.3 Connective Tissue Supports and Protects",
+   "publisher": "OpenStax Anatomy and Physiology 2e",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-3-connective-tissue-supports-and-protects",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
+   "id": "bio-18-3-human-reproduction",
+   "title": "18.3 Human Reproduction",
+   "publisher": "OpenStax Concepts of Biology",
+   "url": "https://openstax.org/books/concepts-biology/pages/18-3-human-reproduction",
+   "level": "High school",
+   "type": "open textbook section"
   }
  ],
  "concepts": [
@@ -6296,6 +7220,4608 @@
     }
    ],
    "bonuses": []
+  },
+  {
+   "id": "carbohydrates",
+   "name": "Carbohydrates",
+   "focus": "Carbohydrates are single sugars such as glucose (monosaccharides), pairs of sugars such as lactose and sucrose (disaccharides), and long chains of sugars (polysaccharides). Starch, glycogen and cellulose are all long chains of glucose, and cellulose makes up plant cell walls.",
+   "resourceId": "bio-2-3-biological-molecules",
+   "whereToLook": "The part headed Carbohydrates.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R03-TU08"
+    },
+    {
+     "id": "S12-R05-TU13"
+    },
+    {
+     "id": "S13-R07-TU14"
+    },
+    {
+     "id": "S15-R07-TU06"
+    },
+    {
+     "id": "S12-R06-TU06"
+    },
+    {
+     "id": "S14-R14-TU08"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R07-B04"
+    },
+    {
+     "id": "S11-R11-B10",
+     "extraStep": "Lactose is the sugar in milk. It is a disaccharide made of galactose and glucose, and beta-galactosidase cuts the bond between them."
+    }
+   ]
+  },
+  {
+   "id": "lipids",
+   "name": "Lipids",
+   "focus": "Lipids include fats, which store energy, and steroid hormones. A fat has three fatty acids on glycerol, while a typical phospholipid in a cell membrane has two fatty acids and a phosphate group.",
+   "resourceId": "bio-2-3-biological-molecules",
+   "whereToLook": "The part headed Lipids.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R08-TU17"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R02-B14",
+     "extraStep": "Lecithin is a common phospholipid in cell membranes and egg yolk."
+    },
+    {
+     "id": "S12-R11-B09"
+    },
+    {
+     "id": "S14-R14-B21"
+    },
+    {
+     "id": "S16-R06-B04",
+     "extraStep": "Fats store about 9 Calories per gram, while carbohydrates and proteins store about 4."
+    }
+   ]
+  },
+  {
+   "id": "proteins-from-amino-acids",
+   "name": "Proteins are built from amino acids",
+   "focus": "Proteins are chains of amino acids joined by peptide bonds, and the chains fold into many shapes. That is why proteins can do so many jobs, as enzymes, hormones, oxygen carriers and building material.",
+   "resourceId": "bio-what-are-proteins",
+   "whereToLook": "The whole article, from What are proteins through Kinds of proteins.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R04-TU11",
+     "extraStep": "Myoglobin is a protein that holds oxygen in muscle."
+    },
+    {
+     "id": "S13-R03-TU18"
+    },
+    {
+     "id": "S13-R05-TU04"
+    },
+    {
+     "id": "S13-R06-TU15",
+     "extraStep": "Most enzymes are proteins, although a few are made of RNA."
+    },
+    {
+     "id": "S14-R02-TU21",
+     "extraStep": "Keratin is a building protein in hair and skin, and hemoglobin is a protein that carries oxygen in blood."
+    },
+    {
+     "id": "S11-R03-TU08"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R13-B21",
+     "extraStep": "Casein is a milk protein, and insulin is a protein hormone."
+    },
+    {
+     "id": "S14-R16-B15",
+     "extraStep": "The peptide bond that joins amino acids is a kind of amide bond."
+    },
+    {
+     "id": "S12-R06-B10",
+     "extraStep": "Myoglobin is the protein that holds oxygen in muscle, with an iron atom at its center."
+    }
+   ]
+  },
+  {
+   "id": "protein-structure-levels",
+   "name": "Levels of protein structure",
+   "focus": "The primary structure of a protein is the order of its amino acids, the secondary structure is local folding into helices and sheets, and the tertiary structure is the full shape of one chain. Quaternary structure exists only when two or more chains join, as in hemoglobin.",
+   "resourceId": "bio-3-4-proteins",
+   "whereToLook": "The parts headed Primary Structure through Quaternary Structure.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R06-TU22"
+    },
+    {
+     "id": "S12-R11-TU03",
+     "extraStep": "Hemoglobin is made of four chains, while myoglobin has only one."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R07-B22",
+     "extraStep": "The amino acid cysteine has a sulfur atom, and two of these sulfurs can bond to make a disulfide bridge."
+    }
+   ]
+  },
+  {
+   "id": "keratin",
+   "name": "Keratin",
+   "focus": "Keratin is the tough structural protein in skin, hair, wool, nails, horns and feathers.",
+   "resourceId": "bio-5-1-layers-of-the-skin",
+   "whereToLook": "The part headed The Epidermis, where keratin is explained.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R17-TU13"
+    },
+    {
+     "id": "S14-R17-TU19"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R11-B15"
+    },
+    {
+     "id": "S13-R07-B11",
+     "extraStep": "Water or mild heat breaks hydrogen bonds between keratin chains, and the bonds form again later, so the change can be undone. Stronger heat can damage hair for good."
+    }
+   ]
+  },
+  {
+   "id": "enzymes-as-catalysts",
+   "name": "Enzymes are catalysts",
+   "focus": "Enzymes are catalysts: they speed up reactions in living things by lowering the activation energy, and they are not used up. Most enzymes are proteins, but a few are made of RNA.",
+   "resourceId": "bio-4-1-energy-and-metabolism",
+   "whereToLook": "The part headed Enzymes.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R01-TU10"
+    },
+    {
+     "id": "S13-R14-TU08"
+    },
+    {
+     "id": "S14-R07-TU12"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R08-B05"
+    },
+    {
+     "id": "S12-R04-B07"
+    }
+   ]
+  },
+  {
+   "id": "active-sites-and-inhibitors",
+   "name": "Active sites, inhibitors and cofactors",
+   "focus": "A substrate is a reactant that binds at the active site of an enzyme, and a cofactor is a helper that some enzymes need. A competitive inhibitor blocks the active site, while an allosteric inhibitor binds somewhere else and changes the shape of the enzyme.",
+   "resourceId": "bio-6-5-enzymes",
+   "whereToLook": "The parts headed Enzyme Active Site and Substrate Specificity, and Molecular Regulation of Enzymes.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R03-TU12"
+    },
+    {
+     "id": "S11-R15-TU05"
+    },
+    {
+     "id": "S13-R06-TU10"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S16-R04-B14"
+    },
+    {
+     "id": "S12-R02-B05"
+    }
+   ]
+  },
+  {
+   "id": "kinases-add-phosphate",
+   "name": "Kinases add phosphate",
+   "focus": "A kinase is an enzyme that moves a phosphate group, usually from ATP, onto another molecule. This is called phosphorylation, and it often switches a protein on or off.",
+   "resourceId": "bio-9-1-signaling-molecules-and-cellular-receptors",
+   "whereToLook": "The part headed Cell-Surface Receptors, at the sentences on tyrosine kinase.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R15-TU19"
+    },
+    {
+     "id": "S14-R16-TU12"
+    },
+    {
+     "id": "S15-R08-TU15"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R03-B05"
+    },
+    {
+     "id": "S11-R12-B05"
+    },
+    {
+     "id": "S12-R07-B13"
+    },
+    {
+     "id": "S12-R05-B16",
+     "extraStep": "Hexokinase is a kinase, and its name means that it acts on six-carbon sugars (hexoses) such as glucose."
+    }
+   ]
+  },
+  {
+   "id": "vitamins",
+   "name": "What vitamins do",
+   "focus": "Vitamins A, D, E and K dissolve in fat, while the B vitamins and vitamin C dissolve in water.",
+   "table": [
+    [
+     "Vitamin",
+     "One main job"
+    ],
+    [
+     "A",
+     "Vision"
+    ],
+    [
+     "B2 (riboflavin)",
+     "Used to make FAD, which carries electrons"
+    ],
+    [
+     "C",
+     "Making collagen"
+    ],
+    [
+     "D",
+     "Absorbing calcium"
+    ],
+    [
+     "K",
+     "Blood clotting"
+    ]
+   ],
+   "resourceId": "bio-vitamins-medlineplus-medical-encyclopedia",
+   "whereToLook": "The part headed Function, which lists each vitamin and its job.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R10-TU22"
+    },
+    {
+     "id": "S12-R17-TU03",
+     "extraStep": "The body needs vitamin C to build strong collagen, and without enough of it people get scurvy."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R13-B12",
+     "extraStep": "FAD is made from riboflavin, which is vitamin B2."
+    },
+    {
+     "id": "S14-R03-B17",
+     "extraStep": "Golden rice makes beta-carotene, which the body turns into vitamin A, and vitamin A is needed for sight."
+    },
+    {
+     "id": "S14-R04-B16",
+     "extraStep": "Vitamin D helps the gut absorb calcium, and parathyroid hormone makes the body turn on more of it."
+    }
+   ]
+  },
+  {
+   "id": "atp-energy-currency",
+   "name": "ATP carries energy in cells",
+   "focus": "ATP (adenosine triphosphate) is the main energy carrier in cells. When ATP reacts with water to form ADP and phosphate, energy becomes available for work in the cell.",
+   "resourceId": "bio-4-2-glycolysis",
+   "whereToLook": "The part headed ATP in Living Systems.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R04-TU07"
+    },
+    {
+     "id": "S16-R08-TU16",
+     "extraStep": "Hexokinase is a kinase, and kinases usually take their phosphate group from ATP."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R13-B23"
+    }
+   ]
+  },
+  {
+   "id": "photosynthesis-overview",
+   "name": "What photosynthesis does",
+   "focus": "Photosynthesis uses light energy to turn carbon dioxide and water into sugar and oxygen. In short, 6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂.",
+   "resourceId": "bio-5-1-overview-of-photosynthesis",
+   "whereToLook": "The parts headed Solar Dependence and Food Production, and Main Structures and Summary of Photosynthesis.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R08-TU01"
+    },
+    {
+     "id": "S12-R02-TU05"
+    },
+    {
+     "id": "S14-R02-TU05"
+    },
+    {
+     "id": "S14-R05-TU16"
+    },
+    {
+     "id": "S16-R01-TU13"
+    },
+    {
+     "id": "S16-R03-TU14"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R04-B21"
+    },
+    {
+     "id": "S15-R03-B11",
+     "extraStep": "Plants, algae (which are protists) and some bacteria, such as cyanobacteria, all carry out photosynthesis."
+    }
+   ]
+  },
+  {
+   "id": "carbon-from-carbon-dioxide",
+   "name": "Carbon in sugar comes from carbon dioxide",
+   "focus": "In the Calvin cycle, plants build sugar with carbon atoms taken from carbon dioxide in the air.",
+   "resourceId": "bio-5-3-the-calvin-cycle",
+   "whereToLook": "The part headed The Interworkings of the Calvin Cycle.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S11-R08-B11"
+    },
+    {
+     "id": "S12-R08-B14"
+    },
+    {
+     "id": "S14-R07-B22"
+    }
+   ]
+  },
+  {
+   "id": "oxygen-from-water",
+   "name": "Oxygen in photosynthesis comes from water",
+   "focus": "The oxygen that plants release comes from water molecules that are split during the light-dependent reactions.",
+   "resourceId": "bio-5-2-the-light-dependent-reactions-of-photosynthe",
+   "whereToLook": "The part headed How Light-Dependent Reactions Work.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R12-TU09"
+    },
+    {
+     "id": "S15-R06-TU11"
+    },
+    {
+     "id": "S12-R14-TU08"
+    },
+    {
+     "id": "S13-R05-TU12",
+     "extraStep": "The prefix \"an-\" means without, so this kind of photosynthesis makes no oxygen. The bacteria that do it use something other than water, such as hydrogen sulfide."
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "chloroplasts",
+   "name": "Chloroplasts",
+   "focus": "Photosynthesis happens in chloroplasts, where the green pigment chlorophyll sits in flat sacs called thylakoids, stacked into grana. The fluid around the stacks is the stroma, where the Calvin cycle builds sugar.",
+   "resourceId": "bio-5-1-overview-of-photosynthesis",
+   "whereToLook": "The parts headed Main Structures and Summary of Photosynthesis, and The Two Parts of Photosynthesis.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R02-TU10"
+    },
+    {
+     "id": "S11-R11-TU10"
+    },
+    {
+     "id": "S14-R06-TU01",
+     "extraStep": "Photosystem II is part of the light reactions of photosynthesis."
+    },
+    {
+     "id": "S16-R03-TU17"
+    },
+    {
+     "id": "S12-R16-TU22"
+    },
+    {
+     "id": "S13-R12-TU15",
+     "extraStep": "Cristae are folds inside mitochondria. In a chloroplast, the thylakoids provide the extra surface."
+    },
+    {
+     "id": "S14-R02-TU09",
+     "extraStep": "In photosynthesis light makes electrons move from one molecule to another, and that happens in the chloroplast."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R03-B22"
+    },
+    {
+     "id": "S12-R16-B17",
+     "extraStep": "The light reactions pump hydrogen ions into the space inside the thylakoid (the lumen), and more hydrogen ions means more acidic."
+    },
+    {
+     "id": "S14-R17-B09",
+     "extraStep": "RuBisCO is the enzyme that captures carbon dioxide in the Calvin cycle. In plants and algae that cycle runs in the chloroplast."
+    }
+   ]
+  },
+  {
+   "id": "light-reactions-atp-nadph",
+   "name": "Light reactions make ATP and NADPH",
+   "focus": "The light-dependent reactions store light energy in two carriers, ATP and NADPH, that power the Calvin cycle.",
+   "resourceId": "bio-5-2-the-light-dependent-reactions-of-photosynthe",
+   "whereToLook": "The parts headed Generating an Energy Carrier: ATP, and Generating Another Energy Carrier: NADPH.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R16-TU09"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R07-B18",
+     "extraStep": "NADPH gives electrons away, and a molecule that gives electrons is a reducing agent."
+    },
+    {
+     "id": "S13-R17-B16"
+    }
+   ]
+  },
+  {
+   "id": "cellular-respiration",
+   "name": "Cellular respiration",
+   "focus": "Aerobic respiration breaks glucose down to carbon dioxide and water and makes far more ATP than glycolysis or fermentation. Glucose loses electrons (it is oxidized), and oxygen accepts them at the end (it is reduced).",
+   "resourceId": "bio-4-3-citric-acid-cycle-and-oxidative-phosphorylat",
+   "whereToLook": "The parts headed Oxidative Phosphorylation and ATP Yield.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R16-TU04",
+     "extraStep": "Reactions that pass electrons from one substance to another are called redox reactions."
+    },
+    {
+     "id": "S14-R01-TU01"
+    },
+    {
+     "id": "S11-R04-TU03",
+     "extraStep": "Catabolism breaks molecules down and releases energy, as respiration does. Anabolism uses energy to build molecules."
+    },
+    {
+     "id": "S12-R07-TU11",
+     "extraStep": "Breaking a large molecule into smaller ones is catabolic. Anabolic reactions build larger molecules."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R01-B01",
+     "extraStep": "Losing electrons is oxidation, and gaining electrons is reduction."
+    },
+    {
+     "id": "S14-R08-B17"
+    },
+    {
+     "id": "S14-R06-B12"
+    }
+   ]
+  },
+  {
+   "id": "glycolysis",
+   "name": "Glycolysis",
+   "focus": "Glycolysis happens in the cytosol, the fluid part of the cytoplasm, and needs no oxygen. It splits one glucose into two pyruvate molecules, with a net gain of two ATP and two NADH.",
+   "resourceId": "bio-4-2-glycolysis",
+   "whereToLook": "The part headed Glycolysis.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R10-TU20",
+     "extraStep": "The cytosol is the fluid part of the cytoplasm."
+    },
+    {
+     "id": "S12-R10-TU16"
+    },
+    {
+     "id": "S14-R08-TU13"
+    },
+    {
+     "id": "S16-R06-TU16"
+    },
+    {
+     "id": "S11-R08-TU13",
+     "extraStep": "The phosphate group gives the molecule a negative charge. The cell membrane blocks it, so the glucose stays trapped in the cell."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R07-B08"
+    },
+    {
+     "id": "S11-R09-B21"
+    },
+    {
+     "id": "S12-R15-B12"
+    }
+   ]
+  },
+  {
+   "id": "citric-acid-cycle",
+   "name": "The citric acid cycle",
+   "focus": "The citric acid cycle, also called the Krebs cycle, runs in the inner space (matrix) of mitochondria. The last carbon from glucose arrives as acetyl-CoA and leaves as carbon dioxide, while NADH and FADH₂ carry off the electrons.",
+   "resourceId": "bio-4-3-citric-acid-cycle-and-oxidative-phosphorylat",
+   "whereToLook": "The part headed The Citric Acid Cycle.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R08-TU10"
+    },
+    {
+     "id": "S13-R15-TU12"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R12-B15"
+    },
+    {
+     "id": "S13-R02-B08"
+    },
+    {
+     "id": "S16-R02-B03",
+     "extraStep": "Decarboxylation means that a molecule loses a carbon atom, which leaves as carbon dioxide."
+    },
+    {
+     "id": "S11-R07-B22"
+    }
+   ]
+  },
+  {
+   "id": "mitochondria",
+   "name": "Mitochondria",
+   "focus": "In most eukaryotic cells that use oxygen, mitochondria make most of the ATP. Folds called cristae give their inner membrane more surface for this work.",
+   "resourceId": "bio-3-3-eukaryotic-cells",
+   "whereToLook": "The part headed Mitochondria.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S16-R05-TU15"
+    },
+    {
+     "id": "S11-R13-TU01"
+    },
+    {
+     "id": "S15-R07-TU05",
+     "extraStep": "Mitochondria break down fatty acids as well as the products of glucose."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R01-B04",
+     "extraStep": "Aerobic respiration finishes in the mitochondria. When they fail, the cell must rely on fermentation, which makes lactic acid."
+    }
+   ]
+  },
+  {
+   "id": "fermentation",
+   "name": "Fermentation",
+   "focus": "When oxygen is short, fermentation remakes NAD⁺ so that glycolysis can keep making ATP. Muscle cells turn pyruvate into lactic acid (lactate), while yeast turns it into ethanol and carbon dioxide.",
+   "resourceId": "bio-4-4-fermentation",
+   "whereToLook": "The parts headed Lactic Acid Fermentation and Alcohol Fermentation.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R06-TU16"
+    },
+    {
+     "id": "S16-R08-TU01"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R05-B10"
+    },
+    {
+     "id": "S13-R06-B06"
+    }
+   ]
+  },
+  {
+   "id": "endosymbiosis",
+   "name": "The endosymbiotic theory",
+   "focus": "Mitochondria and chloroplasts are thought to come from bacteria that a larger cell took in long ago. They still have their own DNA and ribosomes, which supports this endosymbiotic theory.",
+   "resourceId": "bio-13-2-eukaryotic-origins",
+   "whereToLook": "The parts headed Endosymbiosis, Mitochondria and Chloroplasts.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S11-R06-B22"
+    },
+    {
+     "id": "S12-R09-B18"
+    },
+    {
+     "id": "S13-R05-B06"
+    }
+   ]
+  },
+  {
+   "id": "prokaryotes-and-eukaryotes",
+   "name": "Prokaryotes and eukaryotes",
+   "focus": "Eukaryotic cells have a nucleus and other membrane-bound organelles, and prokaryotes (bacteria and archaea) do not. Both have DNA, ribosomes and a cell membrane, and most bacteria also have a cell wall.",
+   "table": [
+    [
+     "Part",
+     "Prokaryote",
+     "Eukaryote"
+    ],
+    [
+     "Nucleus",
+     "No",
+     "Yes"
+    ],
+    [
+     "Mitochondria, ER, Golgi",
+     "No",
+     "Yes, in most cells"
+    ],
+    [
+     "Ribosomes and DNA",
+     "Yes",
+     "Yes"
+    ],
+    [
+     "Examples",
+     "Bacteria, archaea",
+     "Animals, plants, fungi, protists"
+    ]
+   ],
+   "resourceId": "bio-3-2-comparing-prokaryotic-and-eukaryotic-cells",
+   "whereToLook": "The parts headed Components of Prokaryotic Cells and Eukaryotic Cells.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R05-TU06"
+    },
+    {
+     "id": "S12-R01-TU01"
+    },
+    {
+     "id": "S13-R03-TU22"
+    },
+    {
+     "id": "S14-R06-TU22"
+    },
+    {
+     "id": "S11-R06-TU06"
+    },
+    {
+     "id": "S12-R04-TU18",
+     "extraStep": "E coli is a bacterium, so it has ribosomes but no membrane-bound organelles."
+    },
+    {
+     "id": "S12-R16-TU10",
+     "extraStep": "With no nucleus in the way, protein making can start before the mRNA is finished."
+    },
+    {
+     "id": "S14-R10-TU06"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R05-B01"
+    },
+    {
+     "id": "S13-R05-B20"
+    },
+    {
+     "id": "S13-R07-B02"
+    },
+    {
+     "id": "S16-R01-B13"
+    },
+    {
+     "id": "S16-R03-B11",
+     "extraStep": "With no nucleus in the way, protein making can start before the mRNA is finished."
+    },
+    {
+     "id": "S15-R04-B06",
+     "extraStep": "Yeast and many protists are single cells with a nucleus. Some of them can reproduce sexually, and some, such as algae, make their own food."
+    }
+   ]
+  },
+  {
+   "id": "plant-and-animal-cells",
+   "name": "Plant cells and animal cells",
+   "focus": "Plant cells have a cell wall and a large central vacuole that stores water, and the ones that do photosynthesis also have chloroplasts. Animal cells have none of these, but both kinds have a nucleus and mitochondria.",
+   "table": [
+    [
+     "Part",
+     "Plant cell",
+     "Animal cell"
+    ],
+    [
+     "Cell wall",
+     "Yes",
+     "No"
+    ],
+    [
+     "Large central vacuole",
+     "Yes",
+     "No"
+    ],
+    [
+     "Chloroplasts",
+     "Only in cells that do photosynthesis",
+     "No"
+    ],
+    [
+     "Nucleus, mitochondria",
+     "Yes",
+     "Yes"
+    ]
+   ],
+   "resourceId": "bio-3-3-eukaryotic-cells",
+   "whereToLook": "The part headed Animal Cells versus Plant Cells.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R07-TU02"
+    },
+    {
+     "id": "S15-R01-TU09"
+    },
+    {
+     "id": "S12-R02-TU02"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R09-B09"
+    },
+    {
+     "id": "S12-R06-B20"
+    }
+   ]
+  },
+  {
+   "id": "ribosomes",
+   "name": "Ribosomes",
+   "focus": "Ribosomes are made of RNA and protein. They read mRNA and join amino acids to build proteins, either free in the cytoplasm or attached to the rough endoplasmic reticulum.",
+   "resourceId": "bio-ribosome",
+   "whereToLook": "The short definition at the top.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R09-TU23",
+     "extraStep": "Ribosomes attached to its surface make the rough endoplasmic reticulum look bumpy."
+    },
+    {
+     "id": "S12-R01-TU22"
+    },
+    {
+     "id": "S14-R09-TU07"
+    },
+    {
+     "id": "S16-R04-TU14"
+    },
+    {
+     "id": "S13-R06-TU22"
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "nucleus-and-nucleolus",
+   "name": "The nucleus and nucleolus",
+   "focus": "The nucleus holds the DNA of the cell in chromosomes. The nucleolus inside it makes most of the ribosomal RNA and puts together the parts of ribosomes.",
+   "resourceId": "bio-3-3-eukaryotic-cells",
+   "whereToLook": "The part headed The Nucleus.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R07-TU22"
+    },
+    {
+     "id": "S14-R08-TU04",
+     "extraStep": "Adenine and thymine are bases of DNA, and most of a cell's DNA is in the nucleus."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R09-B23"
+    },
+    {
+     "id": "S13-R01-B07"
+    }
+   ]
+  },
+  {
+   "id": "er-and-golgi",
+   "name": "The endoplasmic reticulum and Golgi",
+   "focus": "The rough endoplasmic reticulum is covered with ribosomes and handles new proteins, while the smooth part makes lipids and breaks down poisons. The Golgi apparatus then changes, sorts and ships the proteins.",
+   "resourceId": "bio-3-3-eukaryotic-cells",
+   "whereToLook": "The parts headed The Endoplasmic Reticulum and The Golgi Apparatus.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R01-TU13"
+    },
+    {
+     "id": "S12-R06-TU20"
+    },
+    {
+     "id": "S16-R02-TU15"
+    },
+    {
+     "id": "S11-R05-TU09"
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "lysosomes",
+   "name": "Lysosomes",
+   "focus": "Lysosomes are sacs of digestive enzymes that break down worn-out cell parts. When a cell swallows food or a germ (phagocytosis), a lysosome joins that sac and digests what is inside.",
+   "resourceId": "bio-3-3-eukaryotic-cells",
+   "whereToLook": "The part headed Lysosomes.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R05-TU21"
+    },
+    {
+     "id": "S14-R02-TU08"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R11-B06"
+    }
+   ]
+  },
+  {
+   "id": "cytoskeleton",
+   "name": "The cytoskeleton",
+   "focus": "The cytoskeleton is a network of protein fibers that shapes and moves the cell. Microfilaments are the thinnest, intermediate filaments such as keratin are in the middle, and microtubules are the thickest.",
+   "resourceId": "bio-3-3-eukaryotic-cells",
+   "whereToLook": "The part headed The Cytoskeleton.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R04-TU21"
+    },
+    {
+     "id": "S15-R07-TU01"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R03-B13"
+    },
+    {
+     "id": "S12-R03-B18"
+    },
+    {
+     "id": "S12-R06-B22"
+    },
+    {
+     "id": "S12-R10-B03"
+    },
+    {
+     "id": "S15-R03-B06",
+     "extraStep": "Alpha-catenin connects the cytoskeleton's actin fibers to the places where cells join, so its job is structural."
+    }
+   ]
+  },
+  {
+   "id": "how-single-cells-move",
+   "name": "How single cells move",
+   "focus": "Many bacteria swim with flagella that spin like propellers. Some single-celled eukaryotes move with whip-like flagella that bend, short hair-like cilia or temporary bulges called pseudopods.",
+   "resourceId": "bio-13-3-protists",
+   "whereToLook": "The part headed Protist Structure, at the paragraph on ways of moving.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R03-TU21",
+     "extraStep": "The lesson is about protists, but many bacteria swim with a flagellum too."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R02-B05"
+    },
+    {
+     "id": "S12-R06-B09",
+     "extraStep": "A bacterial flagellum is turned by a tiny motor in the cell's surface, so it spins like a propeller."
+    },
+    {
+     "id": "S13-R06-B20"
+    }
+   ]
+  },
+  {
+   "id": "four-tissue-types",
+   "name": "The four types of tissue",
+   "focus": "A tissue is a group of similar cells working together. Epithelial tissue covers and lines surfaces, connective tissue supports and joins, muscle tissue contracts, and nervous tissue carries signals.",
+   "resourceId": "bio-4-1-types-of-tissues",
+   "whereToLook": "The parts headed The Four Types of Tissues, and Embryonic Origin of Tissues.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S14-R07-B12"
+    },
+    {
+     "id": "S12-R07-B14",
+     "extraStep": "The outer layer of skin covers the body, so its cells are epithelial."
+    },
+    {
+     "id": "S12-R12-B11",
+     "extraStep": "Elastin fibers are part of connective tissue and let it stretch and spring back."
+    },
+    {
+     "id": "S11-R16-B15"
+    }
+   ]
+  },
+  {
+   "id": "cell-membrane",
+   "name": "The cell membrane",
+   "focus": "The cell membrane is a double layer of phospholipids with proteins moving within it, which is called the fluid mosaic model. The phosphate heads face the water (hydrophilic), and the fatty acid tails hide inside (hydrophobic).",
+   "resourceId": "bio-3-4-the-cell-membrane",
+   "whereToLook": "The part headed Fluid Mosaic Model.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R01-TU22"
+    },
+    {
+     "id": "S12-R05-TU16"
+    },
+    {
+     "id": "S15-R10-TU08"
+    },
+    {
+     "id": "S16-R04-TU08"
+    },
+    {
+     "id": "S12-R08-TU14",
+     "extraStep": "Exactly halfway there are only fatty acid tails, which are chains of carbon and hydrogen. The phosphorus and oxygen are near the two surfaces."
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "osmosis-and-tonicity",
+   "name": "Osmosis and passive transport",
+   "focus": "Osmosis is the movement of water across a membrane toward the side with more solute, and like all passive transport it uses no energy from the cell. In facilitated diffusion, another passive kind, proteins help substances cross.",
+   "table": [
+    [
+     "Solution outside",
+     "Animal cell",
+     "Plant cell"
+    ],
+    [
+     "Hypertonic (more solute)",
+     "Shrinks",
+     "Membrane pulls away from the wall (plasmolysis)"
+    ],
+    [
+     "Isotonic (the same)",
+     "Stays the same",
+     "Goes limp"
+    ],
+    [
+     "Hypotonic (less solute)",
+     "Swells and may burst",
+     "Firm, from turgor pressure"
+    ]
+   ],
+   "resourceId": "bio-3-5-passive-transport",
+   "whereToLook": "The parts headed Facilitated transport, Osmosis, and Tonicity.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R02-TU06"
+    },
+    {
+     "id": "S11-R08-TU19"
+    },
+    {
+     "id": "S12-R11-TU06",
+     "extraStep": "Plasmolysis is when a plant cell loses water and its membrane pulls away from the wall."
+    },
+    {
+     "id": "S13-R08-TU17"
+    },
+    {
+     "id": "S14-R05-TU19"
+    },
+    {
+     "id": "S13-R16-TU10"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R02-B10",
+     "extraStep": "The cell holds 0.1 + 0.2 = 0.3 molar sugar, the same as outside. This assumes that the sugars do not cross the membrane."
+    },
+    {
+     "id": "S11-R02-B06",
+     "extraStep": "In a hypotonic solution water enters the cell and pushes on the cell wall. This push is turgor pressure, and it keeps the plant cell firm."
+    },
+    {
+     "id": "S16-R05-B15",
+     "extraStep": "Water that enters by osmosis pushes the membrane against the cell wall. This is turgor pressure, and a plant wilts when it drops."
+    },
+    {
+     "id": "S12-R16-B22",
+     "extraStep": "Aquaporins are protein channels for water. The hormone puts more of them in the kidney, so more water goes back into the blood."
+    }
+   ]
+  },
+  {
+   "id": "active-and-passive-transport",
+   "name": "Active transport",
+   "focus": "Active transport uses energy to move substances from low to high concentration, as the sodium-potassium pump does with ATP. The energy can come straight from ATP or from a gradient that another pump built.",
+   "table": [
+    [
+     "Kind",
+     "Direction",
+     "Needs cell energy?"
+    ],
+    [
+     "Diffusion and facilitated diffusion",
+     "High to low",
+     "No"
+    ],
+    [
+     "Osmosis",
+     "Water toward more solute",
+     "No"
+    ],
+    [
+     "Active transport",
+     "Low to high",
+     "Yes"
+    ]
+   ],
+   "resourceId": "bio-3-6-active-transport",
+   "whereToLook": "The parts headed Moving Against a Gradient, and Endocytosis.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S16-R02-TU03"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R03-B21"
+    },
+    {
+     "id": "S13-R10-B18",
+     "extraStep": "Efflux pumps push drugs and other substances out of a bacterium against the gradient, which takes energy."
+    },
+    {
+     "id": "S11-R10-B14",
+     "extraStep": "In endocytosis the membrane folds around material and brings it inside, and this takes energy. Phagocytosis takes in large particles, and pinocytosis takes in fluid."
+    }
+   ]
+  },
+  {
+   "id": "phases-of-mitosis",
+   "name": "The phases of mitosis",
+   "focus": "In mitosis, chromosomes condense in prophase, line up in metaphase, pull apart in anaphase and get new nuclei in telophase. The DNA was already copied before mitosis, and cytokinesis splits the cytoplasm afterward.",
+   "resourceId": "bio-6-2-the-cell-cycle",
+   "whereToLook": "The part headed Mitosis and the diagram of its phases.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R12-TU16"
+    },
+    {
+     "id": "S12-R13-TU04"
+    },
+    {
+     "id": "S12-R14-TU21"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R03-B12"
+    },
+    {
+     "id": "S12-R05-B06"
+    },
+    {
+     "id": "S12-R07-B17"
+    },
+    {
+     "id": "S13-R01-B13"
+    },
+    {
+     "id": "S12-R15-B23",
+     "extraStep": "Prometaphase comes just before metaphase. Chromatids reach the opposite poles much later, at the end of anaphase."
+    },
+    {
+     "id": "S14-R03-B04",
+     "extraStep": "DNA is copied before mitosis starts, during S phase."
+    }
+   ]
+  },
+  {
+   "id": "mitosis-makes-identical-cells",
+   "name": "Mitosis makes two identical cells",
+   "focus": "Mitosis sorts the copied chromosomes into two matching nuclei. Once the cytoplasm also divides (cytokinesis), there are two cells with the same DNA.",
+   "resourceId": "bio-mitosis",
+   "whereToLook": "The short definition at the top.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R07-TU22"
+    },
+    {
+     "id": "S12-R02-TU14"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R09-B13"
+    }
+   ]
+  },
+  {
+   "id": "interphase",
+   "name": "Interphase and copying DNA",
+   "focus": "A cell spends interphase growing in G1, copying its DNA in S phase and getting ready to divide in G2. A checkpoint at the end of G2 stops the cell if its DNA is damaged or not fully copied.",
+   "resourceId": "bio-6-2-the-cell-cycle",
+   "whereToLook": "The part headed Interphase, then The G2 Checkpoint.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R17-TU11"
+    },
+    {
+     "id": "S15-R09-TU04"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R05-B13"
+    },
+    {
+     "id": "S16-R09-B06"
+    }
+   ]
+  },
+  {
+   "id": "meiosis",
+   "name": "Meiosis",
+   "focus": "Meiosis divides one diploid cell twice to make haploid cells for reproduction. Homologous chromosomes (a matching pair, one from each parent) separate in meiosis I, and sister chromatids (two copies of one chromosome) separate in meiosis II.",
+   "table": [
+    [
+     "Compare",
+     "Mitosis",
+     "Meiosis"
+    ],
+    [
+     "Divisions",
+     "One",
+     "Two"
+    ],
+    [
+     "Cells made",
+     "Two, with the same DNA",
+     "Up to four, all different"
+    ],
+    [
+     "Sets of chromosomes",
+     "Same as the parent cell",
+     "Half (haploid)"
+    ],
+    [
+     "Used for",
+     "Growth and repair",
+     "Making eggs and sperm"
+    ]
+   ],
+   "resourceId": "bio-7-2-meiosis",
+   "whereToLook": "The parts headed Meiosis I and Meiosis II.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R04-TU08"
+    },
+    {
+     "id": "S12-R17-TU20"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R06-B09"
+    },
+    {
+     "id": "S14-R11-B14",
+     "extraStep": "One spermatocyte goes through both divisions and makes four sperm. When eggs form, usually only one of the cells becomes an egg."
+    },
+    {
+     "id": "S14-R11-B01"
+    }
+   ]
+  },
+  {
+   "id": "crossing-over",
+   "name": "Crossing over",
+   "focus": "In prophase I of meiosis, homologous chromosomes pair up (synapsis), and their nonsister chromatids trade pieces of DNA at points called chiasmata. This crossing over makes new gene combinations.",
+   "resourceId": "bio-7-2-meiosis",
+   "whereToLook": "The part headed Meiosis I, at the paragraphs on prophase I.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R10-TU14"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R01-B22"
+    },
+    {
+     "id": "S12-R09-B21"
+    },
+    {
+     "id": "S12-R12-B05"
+    },
+    {
+     "id": "S14-R09-B23"
+    },
+    {
+     "id": "S15-R01-B04"
+    }
+   ]
+  },
+  {
+   "id": "haploid-and-diploid",
+   "name": "Haploid and diploid cells",
+   "focus": "Diploid cells have two sets of chromosomes, one from each parent. Haploid cells have one set, and gametes (eggs and sperm) are haploid.",
+   "resourceId": "bio-diploid",
+   "whereToLook": "The short definition at the top.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R11-TU21"
+    },
+    {
+     "id": "S14-R13-TU23"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R01-B22"
+    }
+   ]
+  },
+  {
+   "id": "sister-chromatids-and-centromeres",
+   "name": "Sister chromatids and centromeres",
+   "focus": "A copied chromosome is two identical sister chromatids joined at a stretch of DNA called the centromere. Proteins there form a kinetochore, where spindle fibers attach to pull the chromatids apart.",
+   "resourceId": "bio-centromere",
+   "whereToLook": "The short definition at the top.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R10-TU13",
+     "extraStep": "The cell copies each chromosome in S phase, and the two identical copies that stay joined are sister chromatids."
+    },
+    {
+     "id": "S14-R11-TU11"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R15-B12",
+     "extraStep": "The kinetochore is a group of proteins on the centromere, and the spindle fibers attach there."
+    }
+   ]
+  },
+  {
+   "id": "chromatin-and-histones",
+   "name": "DNA packing: chromatin and histones",
+   "focus": "In eukaryotes, DNA wraps around proteins called histones to form chromatin inside the nucleus. Before a cell divides, the chromatin coils tightly into chromosomes that can be seen.",
+   "resourceId": "bio-chromatin",
+   "whereToLook": "The short definition and the narration.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R14-TU04"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R02-B05"
+    },
+    {
+     "id": "S14-R02-B04"
+    }
+   ]
+  },
+  {
+   "id": "wrong-chromosome-number",
+   "name": "Extra or missing chromosomes",
+   "focus": "When chromosomes fail to separate in meiosis (nondisjunction), a cell can end up with one too many or one too few, which is called aneuploidy. A karyotype shows it: Down syndrome has an extra chromosome 21, and Turner syndrome has only one X (XO).",
+   "resourceId": "bio-7-3-variations-in-meiosis",
+   "whereToLook": "The part headed Disorders in Chromosome Number.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R04-TU22",
+     "extraStep": "A human cell has 46 chromosomes. Two are sex chromosomes, and the other 44 are autosomes."
+    },
+    {
+     "id": "S16-R03-TU05"
+    },
+    {
+     "id": "S12-R09-TU14"
+    },
+    {
+     "id": "S14-R10-TU21"
+    },
+    {
+     "id": "S14-R15-TU07",
+     "extraStep": "Cells with two X chromosomes shut one of them down, and it shrinks into a Barr body."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R08-B10"
+    },
+    {
+     "id": "S12-R09-B06"
+    },
+    {
+     "id": "S12-R17-B20",
+     "extraStep": "Tay-Sachs comes from a change in one gene, not a wrong number of chromosomes."
+    }
+   ]
+  },
+  {
+   "id": "apoptosis",
+   "name": "Programmed cell death",
+   "focus": "Apoptosis is programmed cell death, in which a cell shuts itself down in an orderly way. It shapes the body before birth, for example by separating the fingers, and removes damaged cells.",
+   "resourceId": "bio-apoptosis",
+   "whereToLook": "The short definition at the top.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R10-TU13"
+    },
+    {
+     "id": "S14-R15-TU03"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S16-R05-B09"
+    }
+   ]
+  },
+  {
+   "id": "cancer-cell-growth",
+   "name": "Cancer is uncontrolled cell growth",
+   "focus": "Cancer cells keep dividing when they should stop, because changes in their genes switch off the controls. Cancerous (malignant) tumors invade nearby tissue and can spread to new places, which is called metastasis, but benign tumors do not.",
+   "resourceId": "bio-what-is-cancer-nci",
+   "whereToLook": "The parts headed The Definition of Cancer, How Does Cancer Develop, Types of Genes that Cause Cancer, and When Cancer Spreads.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R08-TU04",
+     "extraStep": "Cells must copy their DNA to divide, so a drug that stops the copying slows the growth of cancer."
+    },
+    {
+     "id": "S13-R10-TU13",
+     "extraStep": "Ultraviolet light from the sun or a tanning bed damages the DNA in skin cells."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R07-B09"
+    },
+    {
+     "id": "S12-R13-B10",
+     "extraStep": "The p53 protein is a tumor suppressor, which stops damaged cells from dividing. Its name comes from its mass, about 53 kilodaltons."
+    }
+   ]
+  },
+  {
+   "id": "transcription",
+   "name": "From gene to mRNA to protein",
+   "focus": "In transcription, RNA polymerase binds a promoter and copies a gene into RNA, and in translation, ribosomes read mRNA to build a protein. In eukaryotes the mRNA leaves the nucleus before it is translated.",
+   "resourceId": "bio-9-3-transcription",
+   "whereToLook": "The parts headed The Central Dogma, Initiation and Elongation.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R07-TU02"
+    },
+    {
+     "id": "S13-R17-TU01",
+     "extraStep": "A protein is finished first and then sugars are added to it. This is called a post-translational change, which means after translation."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R01-B07"
+    },
+    {
+     "id": "S16-R01-B01"
+    },
+    {
+     "id": "S13-R16-B22"
+    },
+    {
+     "id": "S15-R06-B12",
+     "extraStep": "Every living thing must copy its genes into RNA, so all of them have an RNA polymerase, and it has changed little."
+    }
+   ]
+  },
+  {
+   "id": "codons-and-trna",
+   "name": "Codons and tRNA",
+   "focus": "Every three mRNA bases form a codon, and most codons stand for one amino acid, which a tRNA with the matching anticodon brings to the ribosome. A stop codon ends the protein and adds no amino acid.",
+   "resourceId": "bio-9-4-translation",
+   "whereToLook": "The parts headed The Protein Synthesis Machinery and The Genetic Code.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R11-TU19",
+     "extraStep": "These enzymes join each amino acid to its own tRNA, and their name, aminoacyl-tRNA synthetase, says so."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R17-B13"
+    },
+    {
+     "id": "S11-R05-B21",
+     "extraStep": "Twenty amino acids need 20 × 3 = 60 bases, and one stop codon adds 3 more."
+    },
+    {
+     "id": "S12-R10-B16"
+    }
+   ]
+  },
+  {
+   "id": "dna-base-pairs",
+   "name": "DNA bases and base pairs",
+   "focus": "In DNA, adenine pairs with thymine and guanine pairs with cytosine, held together by hydrogen bonds. Adenine and guanine are purines (two rings), while cytosine, thymine and uracil are pyrimidines (one ring).",
+   "table": [
+    [
+     "Compare",
+     "DNA",
+     "RNA"
+    ],
+    [
+     "Sugar",
+     "Deoxyribose",
+     "Ribose"
+    ],
+    [
+     "Bases",
+     "A, T, G, C",
+     "A, U, G, C"
+    ],
+    [
+     "Strands",
+     "Usually two",
+     "Usually one"
+    ],
+    [
+     "Job",
+     "Stores genes",
+     "Copies genes and helps build proteins"
+    ]
+   ],
+   "resourceId": "bio-9-1-the-structure-of-dna",
+   "whereToLook": "The start of the page, through the pictures of the bases and the double helix.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R10-TU04"
+    },
+    {
+     "id": "S15-R04-TU01",
+     "extraStep": "Adenine and guanine are the two purines, so both have two rings."
+    },
+    {
+     "id": "S16-R04-TU05"
+    },
+    {
+     "id": "S11-R10-TU22",
+     "extraStep": "The X-ray pictures that Rosalind Franklin made helped Watson and Crick work out that DNA is a double helix."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R03-B02"
+    },
+    {
+     "id": "S12-R11-B21"
+    },
+    {
+     "id": "S11-R05-B06"
+    }
+   ]
+  },
+  {
+   "id": "genes-and-nucleic-acids",
+   "name": "Genes and nucleic acids",
+   "focus": "DNA and RNA are nucleic acids, which store genetic information in the order of their bases. A gene is a stretch of DNA with the instructions for a protein or a working RNA, and each gene has its own place on a chromosome.",
+   "resourceId": "bio-gene",
+   "whereToLook": "The short definition at the top.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R01-TU18"
+    },
+    {
+     "id": "S14-R02-TU02"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R04-B18",
+     "extraStep": "The place of a gene on a chromosome is called its locus, and a chromosome map marks each one."
+    }
+   ]
+  },
+  {
+   "id": "dna-replication",
+   "name": "DNA replication",
+   "focus": "Helicase opens the double helix, DNA polymerase adds matching bases, and ligase joins the pieces. Each new molecule keeps one old strand and gets one new one.",
+   "resourceId": "bio-9-2-dna-replication",
+   "whereToLook": "The start of the page and the parts headed DNA Replication in Eukaryotes, and Telomere Replication.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R17-TU02",
+     "extraStep": "Phosphodiester bonds hold together the backbone of a DNA strand. Ligase makes these bonds to seal the pieces into one strand."
+    },
+    {
+     "id": "S16-R01-TU07",
+     "extraStep": "The very ends of chromosomes cannot be fully copied. Caps called telomeres protect the genes there and get shorter with each division."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R15-B11"
+    },
+    {
+     "id": "S12-R12-B23"
+    },
+    {
+     "id": "S13-R04-B08",
+     "extraStep": "The replisome is the group of proteins that carries out replication."
+    },
+    {
+     "id": "S15-R02-B08",
+     "extraStep": "Three rounds make 2 × 2 × 2 = 8 molecules. The two original strands end up in 2 of them, and 2 out of 8 is 25 percent."
+    }
+   ]
+  },
+  {
+   "id": "gene-control",
+   "name": "How cells control their genes",
+   "focus": "Cells with the same DNA differ because proteins called transcription factors control which genes are copied into RNA. In eukaryotes, splicing then cuts out introns and joins exons, sometimes in different ways (alternative splicing).",
+   "resourceId": "bio-9-5-how-genes-are-regulated",
+   "whereToLook": "The part headed Prokaryotic versus Eukaryotic Gene Expression, and the box on alternative RNA splicing.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R12-TU04",
+     "extraStep": "Epigenetic changes, such as adding methyl groups to DNA bases, turn genes up or down without changing the order of the bases."
+    },
+    {
+     "id": "S14-R17-TU22"
+    },
+    {
+     "id": "S15-R08-TU05"
+    },
+    {
+     "id": "S12-R14-TU14",
+     "extraStep": "Bacteria often group genes that work together into units called operons, and E. coli is a bacterium."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R17-B08"
+    },
+    {
+     "id": "S14-R02-B21",
+     "extraStep": "Chemical tags on histone tails can loosen or tighten the DNA wrapped around them."
+    },
+    {
+     "id": "S15-R01-B09",
+     "extraStep": "The transcriptome is all the RNA in a cell, and the proteome is all its protein."
+    }
+   ]
+  },
+  {
+   "id": "alleles-genotype-phenotype",
+   "name": "Alleles, genotype and phenotype",
+   "focus": "Alleles are versions of the same gene, and you inherit two, one from each parent. The pair you have is your genotype, and the trait that can be observed is your phenotype.",
+   "table": [
+    [
+     "Alleles",
+     "Word",
+     "Pea color"
+    ],
+    [
+     "YY",
+     "Homozygous dominant",
+     "Yellow"
+    ],
+    [
+     "Yy",
+     "Heterozygous",
+     "Yellow"
+    ],
+    [
+     "yy",
+     "Homozygous recessive",
+     "Green"
+    ]
+   ],
+   "resourceId": "bio-8-2-laws-of-inheritance",
+   "whereToLook": "The part headed Phenotypes and Genotypes.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R05-TU06"
+    },
+    {
+     "id": "S12-R12-TU15"
+    },
+    {
+     "id": "S13-R05-TU20"
+    },
+    {
+     "id": "S14-R07-TU03"
+    },
+    {
+     "id": "S12-R05-TU10"
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "punnett-squares",
+   "name": "Punnett squares",
+   "focus": "A Punnett square shows the chance of each genotype, not a promise. For two heterozygous parents the chances are 1/4 homozygous dominant, 1/2 heterozygous and 1/4 homozygous recessive, so 3/4 show the dominant trait.",
+   "resourceId": "bio-8-2-laws-of-inheritance",
+   "whereToLook": "The part headed Monohybrid Cross and the Punnett Square.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R02-TU02"
+    },
+    {
+     "id": "S12-R09-TU08"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R07-B04"
+    },
+    {
+     "id": "S13-R07-B22",
+     "extraStep": "Three fourths of the offspring should be tall, and 3/4 of 24 is 18. This is the expected number, and a real cross can differ."
+    },
+    {
+     "id": "S15-R05-B08"
+    },
+    {
+     "id": "S14-R14-B08",
+     "extraStep": "A yellow pea plant can be homozygous or heterozygous, and \"always\" must hold for both."
+    },
+    {
+     "id": "S14-R16-B21",
+     "extraStep": "A half-and-half result means one parent is heterozygous, but it does not show which one."
+    }
+   ]
+  },
+  {
+   "id": "codominance-and-incomplete-dominance",
+   "name": "Codominance and incomplete dominance",
+   "focus": "In codominance both alleles show fully, as in AB blood. In incomplete dominance the trait is in between, as in pink flowers from red and white parents, but the alleles themselves do not mix.",
+   "resourceId": "bio-8-3-extensions-of-the-laws-of-inheritance",
+   "whereToLook": "The part headed Alternatives to Dominance and Recessiveness.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S12-R06-B06"
+    },
+    {
+     "id": "S13-R05-B13"
+    },
+    {
+     "id": "S14-R01-B13"
+    }
+   ]
+  },
+  {
+   "id": "blood-types",
+   "name": "ABO blood types",
+   "focus": "For red blood cells and the ABO types alone, type O can be given to everyone, and people with type AB can receive every type, but people with type O can receive only O. With the Rh factor counted too, O negative is the universal donor and AB positive the universal receiver.",
+   "resourceId": "bio-blood-typing-medlineplus-medical-encyclopedia",
+   "whereToLook": "The part headed How the Test is Performed and the part on which types you can receive.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S14-R16-B17",
+     "extraStep": "A type O parent gives an O allele, and a type AB parent gives A or B. The child is AO or BO, which is type A or type B."
+    },
+    {
+     "id": "S13-R11-B21"
+    },
+    {
+     "id": "S14-R05-B19"
+    }
+   ]
+  },
+  {
+   "id": "sex-linked-traits",
+   "name": "Sex-linked traits",
+   "focus": "Red-green color blindness and hemophilia are recessive traits carried on the X chromosome. Males have only one X, so one changed copy is enough, while females usually need two.",
+   "resourceId": "bio-sex-linked",
+   "whereToLook": "The short definition and the narration.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S11-R03-B08"
+    },
+    {
+     "id": "S12-R09-B14",
+     "extraStep": "The daughter always gets the changed X from her father. Half of the time she also gets the changed X from her carrier mother, so the chance is 50 percent."
+    },
+    {
+     "id": "S14-R06-B17"
+    }
+   ]
+  },
+  {
+   "id": "mendels-laws",
+   "name": "Mendel's laws",
+   "focus": "The law of segregation says that the two alleles of a gene separate into different gametes. The law of independent assortment says that alleles of different genes sort separately, unless the genes sit close together on one chromosome.",
+   "resourceId": "bio-8-2-laws-of-inheritance",
+   "whereToLook": "The parts headed Monohybrid Cross and the Punnett Square, Law of Segregation, and Law of Independent Assortment.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R09-TU18",
+     "extraStep": "A monohybrid cross follows one trait, because \"mono\" means one."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R10-B13",
+     "extraStep": "Each haploid gamete holds only one allele of each gene."
+    },
+    {
+     "id": "S14-R02-B08"
+    }
+   ]
+  },
+  {
+   "id": "types-of-mutation",
+   "name": "Types of mutation",
+   "focus": "Swapping one base can change one amino acid (missense), make an early stop (nonsense) or change nothing (silent). Adding or removing bases shifts every codon after that point (frameshift) unless the number is a multiple of three, so it often does great harm.",
+   "resourceId": "bio-what-kinds-of-gene-variants-are-possible-medline",
+   "whereToLook": "The list of variant types, from missense to frameshift.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R11-TU14"
+    },
+    {
+     "id": "S15-R01-TU14",
+     "extraStep": "Mutation is the general name for any change in the DNA sequence, whatever caused it."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R16-B17"
+    },
+    {
+     "id": "S14-R17-B11"
+    },
+    {
+     "id": "S15-R06-B02"
+    },
+    {
+     "id": "S15-R07-B01",
+     "extraStep": "Several codons for the same amino acid often differ only in their last base."
+    },
+    {
+     "id": "S16-R08-B07",
+     "extraStep": "A single nucleotide polymorphism, or SNP, is one place in the DNA where people commonly have different bases."
+    }
+   ]
+  },
+  {
+   "id": "dominant-and-recessive-disorders",
+   "name": "Dominant and recessive disorders",
+   "focus": "One changed copy of a gene is enough to cause a dominant disorder such as Huntington's disease. A recessive disorder such as cystic fibrosis or sickle cell disease appears only when both copies are changed.",
+   "resourceId": "bio-what-are-the-different-ways-a-genetic-condition",
+   "whereToLook": "The first rows of the table, autosomal dominant and autosomal recessive.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R16-TU17"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R04-B03"
+    },
+    {
+     "id": "S13-R15-B19",
+     "extraStep": "Albinism, phenylketonuria and Tay-Sachs disease all appear only when both gene copies fail to make a working protein."
+    }
+   ]
+  },
+  {
+   "id": "restriction-enzymes",
+   "name": "Restriction enzymes and plasmids",
+   "focus": "Bacteria make restriction enzymes to defend against foreign DNA, and each one cuts DNA at a specific base sequence. Scientists use them to put genes into plasmids, which are small rings of bacterial DNA.",
+   "resourceId": "bio-10-1-cloning-and-genetic-engineering",
+   "whereToLook": "The part headed Molecular Cloning.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R14-TU14"
+    },
+    {
+     "id": "S15-R02-TU12"
+    },
+    {
+     "id": "S14-R14-TU05"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S16-R05-B03"
+    }
+   ]
+  },
+  {
+   "id": "dna-sequencing",
+   "name": "DNA sequencing",
+   "focus": "DNA sequencing finds the order of the bases. Shotgun sequencing breaks DNA into overlapping pieces, sequences each one and fits them back together, and annotation then notes what each part does.",
+   "resourceId": "bio-17-3-whole-genome-sequencing",
+   "whereToLook": "The parts headed Strategies Used in Sequencing Projects, Early Strategies, and Use of Whole-Genome Sequences of Model Organisms.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R11-TU17",
+     "extraStep": "Sanger sequencing, from the 1970s, copies DNA in a way that stops at known bases, which shows their order."
+    },
+    {
+     "id": "S14-R12-TU23"
+    },
+    {
+     "id": "S12-R11-TU10"
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "viruses",
+   "name": "What a virus is",
+   "focus": "A virus is not a cell: it is DNA or RNA inside a protein coat called a capsid. It has no ribosomes of its own, so it can copy itself only by using a living host cell.",
+   "resourceId": "bio-virus",
+   "whereToLook": "The short definition at the top.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R03-TU02"
+    },
+    {
+     "id": "S14-R08-TU07"
+    },
+    {
+     "id": "S15-R05-TU02",
+     "extraStep": "SARS, MERS and COVID-19 are all caused by coronaviruses, which are named for the crown of spikes on their surface."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R04-B22",
+     "extraStep": "Bacteria, protists, fungi and animals all make their own ribosomes. A virus has DNA or RNA but must use the ribosomes of its host."
+    },
+    {
+     "id": "S13-R07-B04"
+    },
+    {
+     "id": "S15-R09-B03",
+     "extraStep": "Coronaviruses carry their genes as one strand of RNA, which is written ssRNA."
+    }
+   ]
+  },
+  {
+   "id": "bacteriophages",
+   "name": "Bacteriophages",
+   "focus": "Bacteriophages are viruses that infect bacteria. In the lytic cycle they burst the cell to spread, and in the lysogenic cycle their DNA joins the bacterial DNA and is called a prophage.",
+   "resourceId": "bio-21-2-virus-infections-and-hosts",
+   "whereToLook": "The part headed Bacteriophages.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R05-TU16"
+    },
+    {
+     "id": "S11-R06-TU15"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R10-B22"
+    },
+    {
+     "id": "S11-R04-B14"
+    },
+    {
+     "id": "S13-R13-B17"
+    },
+    {
+     "id": "S15-R09-B09",
+     "extraStep": "Phosphorus is in DNA and sulfur is in protein, and only the DNA of the virus enters the bacterium."
+    }
+   ]
+  },
+  {
+   "id": "retroviruses-and-hiv",
+   "name": "Retroviruses and HIV",
+   "focus": "Retroviruses carry RNA and use the enzyme reverse transcriptase to copy it into DNA inside the host cell. HIV, the virus that causes AIDS, is a retrovirus.",
+   "resourceId": "bio-17-1-viruses",
+   "whereToLook": "The part headed Steps of Virus Infections, at the paragraphs on HIV.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R16-TU23"
+    },
+    {
+     "id": "S13-R12-TU18"
+    },
+    {
+     "id": "S12-R09-TU03",
+     "extraStep": "Gag and Pol are proteins of HIV, and HIV is the retrovirus among the choices."
+    },
+    {
+     "id": "S11-R17-TU20"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R09-B02"
+    }
+   ]
+  },
+  {
+   "id": "fungi",
+   "name": "Fungi",
+   "focus": "Fungi, such as mushrooms, molds and yeast, digest food outside their bodies and absorb it, so they are heterotrophs and have no chlorophyll. Their cell walls are made of chitin.",
+   "resourceId": "bio-13-4-fungi",
+   "whereToLook": "The parts headed Cell Structure and Function, and How Fungi Obtain Nutrition.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R01-TU22"
+    },
+    {
+     "id": "S13-R03-TU02"
+    },
+    {
+     "id": "S14-R14-TU13",
+     "extraStep": "Dry rot is a fungus that breaks down the wood in houses."
+    },
+    {
+     "id": "S15-R02-TU02",
+     "extraStep": "Neurospora is a bread mold, and molds are fungi."
+    },
+    {
+     "id": "S12-R17-TU01",
+     "extraStep": "Yeast ferments sugar from plants into ethanol, and yeast is a fungus."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R06-B09"
+    },
+    {
+     "id": "S15-R03-B12"
+    },
+    {
+     "id": "S16-R06-B10"
+    },
+    {
+     "id": "S11-R15-B17",
+     "extraStep": "Many fungi have a stage with two separate nuclei in each cell, which is called a dikaryon."
+    }
+   ]
+  },
+  {
+   "id": "protists",
+   "name": "Protists",
+   "focus": "Protist is a handy name for eukaryotes that are not plants, animals or fungi, and it is not one related family. Diatoms, kelp and dinoflagellates are protists, and they do much of the photosynthesis in the ocean.",
+   "resourceId": "bio-13-3-protists",
+   "whereToLook": "The parts headed Protist Structure and Protists as Food Sources.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R02-TU21"
+    },
+    {
+     "id": "S13-R11-TU15",
+     "extraStep": "Red tides are huge blooms of dinoflagellates, which are tiny swimmers with two flagella."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S15-R04-B01"
+    },
+    {
+     "id": "S13-R14-B21",
+     "extraStep": "Diatoms build glassy shells out of silica."
+    },
+    {
+     "id": "S14-R04-B08"
+    }
+   ]
+  },
+  {
+   "id": "archaea",
+   "name": "Archaea",
+   "focus": "Archaea are single cells without a nucleus, like bacteria, but their cell walls have no peptidoglycan. Many live in ordinary places, and some are extremophiles that live in very hot, salty or acidic ones.",
+   "resourceId": "bio-13-1-prokaryotic-diversity",
+   "whereToLook": "The parts headed Prokaryotic Diversity and The Cell Wall.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R09-TU09"
+    },
+    {
+     "id": "S12-R12-TU05",
+     "extraStep": "The microbes that make methane are called methanogens, and they are all archaea."
+    },
+    {
+     "id": "S12-R15-TU16",
+     "extraStep": "Carl Woese compared the RNA of microbes and found that archaea are a group of their own."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R01-B15"
+    },
+    {
+     "id": "S13-R08-B22",
+     "extraStep": "Archaea are single cells with no peptidoglycan. Some make their own food from chemicals, so they are autotrophs."
+    }
+   ]
+  },
+  {
+   "id": "binary-fission",
+   "name": "Binary fission and asexual reproduction",
+   "focus": "In asexual reproduction one parent makes offspring with the same DNA. Bacteria do this by binary fission, in which a cell copies its DNA and splits in two, so new differences come mostly from mutations.",
+   "resourceId": "bio-6-4-prokaryotic-cell-division",
+   "whereToLook": "The start of the page and the part headed Binary Fission.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R09-TU13"
+    },
+    {
+     "id": "S12-R07-TU14"
+    },
+    {
+     "id": "S16-R09-TU12",
+     "extraStep": "A runner grows into a new plant that is a copy of its one parent."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R04-B02"
+    },
+    {
+     "id": "S14-R09-B20"
+    }
+   ]
+  },
+  {
+   "id": "bacteria-shapes-and-endospores",
+   "name": "Bacteria shapes and endospores",
+   "focus": "Many bacteria are round (cocci), rod-shaped (bacilli) or spiral. When conditions are bad, some kinds form an endospore, a tough resting cell that can survive heat, drying and chemicals until things improve.",
+   "resourceId": "bio-3-3-unique-characteristics-of-prokaryotic-cells",
+   "whereToLook": "The parts headed Common Cell Morphologies and Arrangements, and Endospores.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R10-TU03"
+    },
+    {
+     "id": "S13-R11-TU21"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R03-B21",
+     "extraStep": "Heat makes most proteins and DNA lose their shape, but an endospore is built to survive it."
+    }
+   ]
+  },
+  {
+   "id": "gram-stain",
+   "name": "The Gram stain and bacterial cell walls",
+   "focus": "Gram-positive bacteria have a thick layer of peptidoglycan in their cell walls and stain purple. Gram-negative bacteria have a thin layer and an extra outer membrane, and they stain pink.",
+   "resourceId": "bio-2-4-staining-microscopic-specimens",
+   "whereToLook": "The part headed Gram Staining.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R11-TU10"
+    },
+    {
+     "id": "S14-R11-TU08"
+    },
+    {
+     "id": "S14-R05-TU03",
+     "extraStep": "Penicillin stops bacteria from building peptidoglycan, the main material in their cell walls. Animal cells have no cell wall."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R15-B19"
+    }
+   ]
+  },
+  {
+   "id": "antibiotics-and-viruses",
+   "name": "Antibiotics work on bacteria, not viruses",
+   "focus": "Antibiotics kill bacteria or stop their growth, often by attacking their cell walls or their ribosomes. They do not work on viruses, which cause colds and flu.",
+   "resourceId": "bio-antibiotics-medlineplus",
+   "whereToLook": "The parts headed What are antibiotics, What do antibiotics treat, and Do antibiotics treat viral infections.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R07-TU11"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S16-R02-B15"
+    },
+    {
+     "id": "S14-R07-B15",
+     "extraStep": "Viruses have no cell walls or ribosomes of their own, but they must copy their genes."
+    },
+    {
+     "id": "S11-R08-B13",
+     "extraStep": "The ribosomes of bacteria differ from those of our cells."
+    },
+    {
+     "id": "S14-R11-B03",
+     "extraStep": "Many drugs that stop bacteria do so by blocking their ribosomes."
+    }
+   ]
+  },
+  {
+   "id": "vaccines",
+   "name": "Vaccines",
+   "focus": "A vaccine teaches the immune system to recognize a germ, so that it can respond fast if the real germ arrives. When most people are immune, a germ that spreads from person to person has trouble reaching the rest, which is called herd or community immunity.",
+   "resourceId": "bio-vaccines",
+   "whereToLook": "The parts headed What are vaccines, and What is community immunity.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R05-TU10",
+     "extraStep": "Some vaccines prevent diseases caused by bacteria, such as tetanus and whooping cough. Large studies have found no link between vaccines and autism."
+    },
+    {
+     "id": "S15-R05-TU07"
+    },
+    {
+     "id": "S16-R01-TU16"
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "germs-and-diseases",
+   "name": "Which germs cause which diseases",
+   "focus": "Four main kinds of germs make people sick: bacteria, viruses, fungi and parasites. Antibiotics work only on the bacteria, so it matters which kind causes a disease.",
+   "table": [
+    [
+     "Germ",
+     "Diseases"
+    ],
+    [
+     "Bacteria",
+     "Strep throat, tuberculosis, tetanus, botulism"
+    ],
+    [
+     "Viruses",
+     "Colds, flu, COVID-19, West Nile, Zika"
+    ],
+    [
+     "Fungi",
+     "Yeast infections, ringworm"
+    ],
+    [
+     "Protists (one-celled parasites)",
+     "Malaria, African sleeping sickness"
+    ]
+   ],
+   "resourceId": "bio-infectious-disease",
+   "whereToLook": "The summary at the top, which lists the four kinds of germs.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S15-R02-TU03"
+    },
+    {
+     "id": "S15-R01-TU13",
+     "extraStep": "Mycobacterium is the kind of bacterium that causes tuberculosis, a lung disease."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R10-B16",
+     "extraStep": "West Nile and flu are caused by viruses, and tetanus is caused by bacteria that live in soil."
+    },
+    {
+     "id": "S14-R15-B07",
+     "extraStep": "Ringworm is a skin infection caused by a fungus, not a worm. Tuberculosis is caused by bacteria."
+    },
+    {
+     "id": "S13-R15-B23",
+     "extraStep": "African sleeping sickness is caused by a protist spread by the tsetse fly. Botulism comes from bacteria, and Zika is a virus."
+    }
+   ]
+  },
+  {
+   "id": "vascular-and-nonvascular-plants",
+   "name": "Plants with and without vascular tissue",
+   "focus": "Mosses, liverworts and hornworts (bryophytes) have no vascular tissue, so they stay small. Ferns, conifers and flowering plants have it, and of these only ferns spread by spores instead of seeds.",
+   "resourceId": "bio-14-1-the-plant-kingdom",
+   "whereToLook": "The part headed The Major Divisions of Land Plants.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R01-TU15"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R05-B15"
+    },
+    {
+     "id": "S13-R10-B13"
+    },
+    {
+     "id": "S14-R12-B23"
+    },
+    {
+     "id": "S15-R02-B02"
+    },
+    {
+     "id": "S15-R03-B02"
+    }
+   ]
+  },
+  {
+   "id": "gymnosperms",
+   "name": "Gymnosperms",
+   "focus": "Gymnosperms, such as pines, sequoias and ginkgos, make seeds that are not enclosed in a fruit. Conifers carry theirs in cones: male cones make pollen, and female cones hold the seeds.",
+   "resourceId": "bio-14-3-seed-plants-gymnosperms",
+   "whereToLook": "The parts headed Life Cycle of a Conifer and Diversity of Gymnosperms.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S13-R02-B02"
+    },
+    {
+     "id": "S13-R05-B10"
+    },
+    {
+     "id": "S14-R04-B12"
+    }
+   ]
+  },
+  {
+   "id": "angiosperms",
+   "name": "Flowering plants",
+   "focus": "Flowering plants (angiosperms) grow their seeds inside fruits and have more species than any other plant group. In a flower, the stamen makes pollen on top of a filament, and the pistil has a stigma on top of a tube called the style.",
+   "resourceId": "bio-14-4-seed-plants-angiosperms",
+   "whereToLook": "The start of the page and the parts headed Flowers, and Diversity of Angiosperms.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R03-TU13",
+     "extraStep": "Anthophyta is the phylum name for flowering plants."
+    },
+    {
+     "id": "S13-R07-TU17"
+    },
+    {
+     "id": "S13-R14-TU21"
+    },
+    {
+     "id": "S12-R17-TU16"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R17-B19"
+    },
+    {
+     "id": "S13-R13-B21",
+     "extraStep": "Monocots, such as grasses, have parallel leaf veins, fibrous roots and scattered vascular bundles. Dicots have branching veins and usually one main root."
+    }
+   ]
+  },
+  {
+   "id": "xylem-and-phloem",
+   "name": "Xylem and phloem",
+   "focus": "Xylem carries water and minerals up from the roots. Phloem carries sugar up or down, from where it is made or stored (a source, such as a summer leaf) to where it is needed (a sink, such as a root, flower or fruit).",
+   "resourceId": "bio-30-5-transport-of-water-and-solutes-in-plants",
+   "whereToLook": "The parts headed Movement of Water and Minerals in the Xylem, and Transportation of Photosynthates in the Phloem.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R07-TU04"
+    },
+    {
+     "id": "S11-R16-TU11"
+    },
+    {
+     "id": "S13-R03-TU12"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R08-B04"
+    },
+    {
+     "id": "S13-R12-B18",
+     "extraStep": "The old xylem in the center of a trunk is called heartwood. It fills with dark substances and only gives support."
+    },
+    {
+     "id": "S14-R03-B09"
+    },
+    {
+     "id": "S15-R02-B13"
+    }
+   ]
+  },
+  {
+   "id": "stomata",
+   "name": "Stomata",
+   "focus": "Stomata are tiny openings, mostly in leaves, that let carbon dioxide in and let oxygen and water vapor out. Two guard cells open and close each one, and closing them saves water.",
+   "resourceId": "bio-30-4-leaves",
+   "whereToLook": "The part headed Leaf Structure and Function.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R04-TU01"
+    },
+    {
+     "id": "S13-R09-TU03"
+    },
+    {
+     "id": "S14-R17-TU05"
+    },
+    {
+     "id": "S15-R08-TU10"
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "meristems",
+   "name": "Meristems",
+   "focus": "Meristems are places where plant cells keep dividing. Those at the tips of roots and shoots make the plant longer, which is called primary growth.",
+   "resourceId": "bio-14-1-the-plant-kingdom",
+   "whereToLook": "The part headed Apical Meristems.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R15-TU11"
+    },
+    {
+     "id": "S13-R08-TU05"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R04-B07",
+     "extraStep": "Body cells of plants and animals multiply by mitosis, and a root tip is one of the busiest places for it."
+    }
+   ]
+  },
+  {
+   "id": "lignin-and-sclerenchyma",
+   "name": "Lignin and wood",
+   "focus": "Lignin is a tough polymer that stiffens plant cell walls along with cellulose. There is much of it in wood and in sclerenchyma, a support tissue whose cells are mostly dead when mature.",
+   "resourceId": "bio-30-2-stems",
+   "whereToLook": "The parts headed Ground Tissue, and Secondary Growth.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R12-TU23"
+    },
+    {
+     "id": "S13-R11-TU03"
+    },
+    {
+     "id": "S15-R03-TU11"
+    },
+    {
+     "id": "S16-R01-TU04"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R02-B07"
+    }
+   ]
+  },
+  {
+   "id": "plant-organs",
+   "name": "The organs of a plant",
+   "focus": "The three main non-reproductive organs of a plant are roots, stems and leaves, while flowers and fruits are for reproduction. An organ is made of tissues, and a tissue is made of cells.",
+   "resourceId": "bio-30-1-the-plant-body",
+   "whereToLook": "The parts headed Plant Organ Systems, and Plant Tissues.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R17-TU13"
+    },
+    {
+     "id": "S11-R10-TU05",
+     "extraStep": "An onion bulb is a short underground stem wrapped in thick leaves. A potato is a tuber, which is a different kind of stem."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R15-B03",
+     "extraStep": "Tracheids are cells in the xylem that carry water, so they are not organs."
+    },
+    {
+     "id": "S14-R06-B10",
+     "extraStep": "An onion bulb is a short stem wrapped in thick leaves that store food."
+    }
+   ]
+  },
+  {
+   "id": "animal-communication",
+   "name": "How animals communicate",
+   "focus": "Animals send signals with sound, sight, touch and chemicals called pheromones. Social insects such as ants and honeybees live in colonies with a queen and workers, and they use these signals to work together.",
+   "resourceId": "bio-ant-colony",
+   "whereToLook": "The parts headed Working Together, and Communication Skills.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R09-TU06",
+     "extraStep": "Honeybees do a waggle dance in the hive to show the others where to find food."
+    },
+    {
+     "id": "S14-R10-TU18"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R03-B02"
+    },
+    {
+     "id": "S11-R06-B15",
+     "extraStep": "A chemoreceptor is a sensor for chemicals, and pheromones are chemicals."
+    }
+   ]
+  },
+  {
+   "id": "imprinting-and-altruism",
+   "name": "Imprinting and altruism",
+   "focus": "Imprinting is fast learning at a special time early in life, such as a duckling learning to follow the first thing it sees. Altruism is behavior that helps another animal at a cost to the one doing it.",
+   "resourceId": "bio-45-7-behavioral-biology-proximate-and-ultimate-c",
+   "whereToLook": "The parts headed Altruistic Behaviors, and Imprinting.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S15-R07-B06"
+    },
+    {
+     "id": "S16-R04-B02",
+     "extraStep": "Young salmon learn the smell of their home stream at a special time early in life, which is imprinting."
+    },
+    {
+     "id": "S15-R07-B11"
+    }
+   ]
+  },
+  {
+   "id": "germ-layers",
+   "name": "Germ layers",
+   "focus": "An early embryo has three layers. The outer ectoderm forms skin and nerves, the middle mesoderm forms muscle, bone and the circulatory system, and the inner endoderm forms the lining of the gut and lungs.",
+   "resourceId": "bio-18-2-development-and-organogenesis",
+   "whereToLook": "The part headed Early Embryonic Development, at the picture of the three layers.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R17-TU16"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R14-B04"
+    },
+    {
+     "id": "S16-R07-B06",
+     "extraStep": "The lens of the eye forms from the ectoderm, the same outer layer that makes the skin."
+    }
+   ]
+  },
+  {
+   "id": "amniotic-egg",
+   "name": "The amniotic egg",
+   "focus": "An amniotic egg has a yolk that feeds the embryo and membranes that protect it, so it does not need to be laid in water, and one of them, the allantois, stores waste. Reptiles, birds and mammals are amniotes, although in most mammals the embryo grows inside the mother.",
+   "resourceId": "bio-29-4-reptiles",
+   "whereToLook": "The part headed Characteristics of Amniotes.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R10-TU09"
+    },
+    {
+     "id": "S13-R14-TU04"
+    },
+    {
+     "id": "S13-R06-TU09"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R13-B12"
+    }
+   ]
+  },
+  {
+   "id": "body-symmetry",
+   "name": "Body symmetry",
+   "focus": "Radial symmetry means body parts arranged around a center, as in jellyfish, corals, sea anemones, and adult sea stars and sea urchins. Most animals have bilateral symmetry, with matching left and right sides.",
+   "resourceId": "bio-27-2-features-used-to-classify-animals",
+   "whereToLook": "The part headed Animal Characterization Based on Body Symmetry.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R08-TU22"
+    },
+    {
+     "id": "S12-R14-TU18"
+    },
+    {
+     "id": "S13-R02-TU14"
+    },
+    {
+     "id": "S14-R12-TU18"
+    },
+    {
+     "id": "S14-R01-TU22",
+     "extraStep": "A lobster has matching left and right sides."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R01-B21"
+    }
+   ]
+  },
+  {
+   "id": "arthropods",
+   "name": "Arthropods",
+   "focus": "Arthropods, such as insects, spiders and shrimp, have jointed legs, a body in segments and an exoskeleton of chitin that they shed to grow (molting). Insects breathe through openings called spiracles and carry their wings on the thorax, the middle part of the body.",
+   "resourceId": "bio-15-3-flatworms-nematodes-and-arthropods",
+   "whereToLook": "The parts headed Arthropoda and Physiological Processes of Arthropods.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R14-TU19"
+    },
+    {
+     "id": "S13-R06-TU06"
+    },
+    {
+     "id": "S15-R01-TU04"
+    },
+    {
+     "id": "S13-R01-TU04"
+    },
+    {
+     "id": "S15-R05-TU13"
+    },
+    {
+     "id": "S13-R16-TU14",
+     "extraStep": "Insects have more known species than all the plants together."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R10-B09"
+    },
+    {
+     "id": "S16-R03-B05"
+    },
+    {
+     "id": "S13-R11-B03"
+    }
+   ]
+  },
+  {
+   "id": "sponges-and-cnidarians",
+   "name": "Sponges and cnidarians",
+   "focus": "Sponges (phylum Porifera) have no true tissues. Cnidarians, such as jellyfish and corals, catch food with stinging cells called cnidocytes, and they live as attached polyps, as swimming medusas, or as both in turn.",
+   "resourceId": "bio-15-2-sponges-and-cnidarians",
+   "whereToLook": "The parts headed Sponges and Cnidarians.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R05-TU13"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R14-B19"
+    },
+    {
+     "id": "S12-R02-B14"
+    },
+    {
+     "id": "S13-R11-B13"
+    },
+    {
+     "id": "S14-R13-B20",
+     "extraStep": "Coral skeletons are made of calcium carbonate, CaCO₃, the same compound as limestone."
+    },
+    {
+     "id": "S11-R17-B16"
+    }
+   ]
+  },
+  {
+   "id": "mollusks",
+   "name": "Mollusks",
+   "focus": "Clams, snails, slugs, squid and octopuses are mollusks, which have soft bodies and often a shell. Many scrape up food with a tongue-like radula, but clams do not have one.",
+   "resourceId": "bio-15-4-mollusks-and-annelids",
+   "whereToLook": "The parts headed Phylum Mollusca and Mollusk Diversity.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S13-R06-B22"
+    },
+    {
+     "id": "S13-R12-B15"
+    },
+    {
+     "id": "S14-R15-B03"
+    }
+   ]
+  },
+  {
+   "id": "segmented-worms",
+   "name": "Segmented worms",
+   "focus": "Annelids, such as earthworms and leeches, are worms with bodies made of many repeated segments. Earthworms crawl by squeezing their muscles in waves (peristalsis), and they grind up food in a gizzard.",
+   "resourceId": "bio-15-4-mollusks-and-annelids",
+   "whereToLook": "The parts headed Annelida, Physiological Processes of Annelida and Annelid Diversity.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R01-TU18",
+     "extraStep": "Hirudinea is the class name for leeches, which are annelids."
+    },
+    {
+     "id": "S13-R13-TU21",
+     "extraStep": "A gizzard is a strong pouch that grinds food. Earthworms and birds both have one."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R09-B08"
+    },
+    {
+     "id": "S14-R08-B01",
+     "extraStep": "Peristalsis is a wave of squeezing muscles. An earthworm moves this way, segment by segment."
+    }
+   ]
+  },
+  {
+   "id": "chordates",
+   "name": "Chordates",
+   "focus": "Chordates have a notochord, a flexible rod along the back, at some stage of life. Fish, amphibians, reptiles, birds and mammals are chordates with a backbone (vertebrates), and tunicates and lancelets are chordates without one.",
+   "resourceId": "bio-15-5-echinoderms-and-chordates",
+   "whereToLook": "The parts headed Chordates, and Invertebrate Chordates.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R02-TU21"
+    },
+    {
+     "id": "S12-R14-TU11"
+    },
+    {
+     "id": "S13-R02-TU08"
+    },
+    {
+     "id": "S16-R06-TU10"
+    },
+    {
+     "id": "S13-R07-TU02",
+     "extraStep": "Animals without a backbone are called invertebrates. Most animals are invertebrates, and even a few chordates are."
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "mammal-groups",
+   "name": "Mammals",
+   "focus": "Mammals feed their young milk from mammary glands. Monotremes such as the platypus lay eggs, marsupials such as kangaroos give birth very early and often carry the young in a pouch, and in eutherians a complex placenta feeds the young until they are born.",
+   "resourceId": "bio-15-6-vertebrates",
+   "whereToLook": "The part headed Mammals.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R01-TU13"
+    },
+    {
+     "id": "S13-R02-TU02"
+    },
+    {
+     "id": "S15-R04-TU06"
+    },
+    {
+     "id": "S15-R02-TU13"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R10-B09"
+    },
+    {
+     "id": "S14-R08-B20",
+     "extraStep": "Eutherians depend on the placenta most, but marsupials also form a simple one for a short time."
+    },
+    {
+     "id": "S13-R13-B09",
+     "extraStep": "A kangaroo is a marsupial, which forms a simple placenta, and an echidna lays eggs."
+    },
+    {
+     "id": "S13-R02-B14"
+    }
+   ]
+  },
+  {
+   "id": "cartilaginous-fish",
+   "name": "Sharks, rays and bony fish",
+   "focus": "Sharks and rays (chondrichthyans) are jawed fish with skeletons of cartilage. Bony fish have skeletons of bone, and most have a gas-filled swim bladder that helps them float.",
+   "resourceId": "bio-15-6-vertebrates",
+   "whereToLook": "The parts headed Jawless Fishes, Jawed Fishes, and Bony Fishes.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R15-TU12"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R15-B12"
+    },
+    {
+     "id": "S16-R07-B18",
+     "extraStep": "Hagfish also have cartilage, but they have no jaws and belong to another group."
+    },
+    {
+     "id": "S16-R07-B12"
+    }
+   ]
+  },
+  {
+   "id": "amphibians",
+   "name": "Amphibians",
+   "focus": "Amphibians, such as frogs and salamanders, live both in water and on land. Many change from a swimming larva into a different adult form (metamorphosis), and they take in oxygen through their moist skin.",
+   "resourceId": "bio-15-6-vertebrates",
+   "whereToLook": "The part headed Amphibians.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R05-TU21",
+     "extraStep": "Butterflies do this too, when a caterpillar becomes an adult."
+    },
+    {
+     "id": "S12-R12-TU11",
+     "extraStep": "A frog's heart has two atria but only one ventricle, while birds and mammals have four chambers."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R09-B18"
+    }
+   ]
+  },
+  {
+   "id": "taxonomic-ranks",
+   "name": "Taxonomic ranks and scientific names",
+   "focus": "From broadest to narrowest the ranks are domain, kingdom, phylum, class, order, family, genus and species. A scientific name is the genus with a capital letter and then the species with a small letter, in italics, as in Homo sapiens.",
+   "resourceId": "bio-12-1-organizing-life-on-earth",
+   "whereToLook": "The part headed The Levels of Classification.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R01-TU21"
+    },
+    {
+     "id": "S13-R08-TU10"
+    },
+    {
+     "id": "S12-R03-TU02"
+    },
+    {
+     "id": "S14-R03-TU17"
+    },
+    {
+     "id": "S16-R02-TU09"
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "three-domains",
+   "name": "The three domains of life",
+   "focus": "Bacteria and Archaea are the two domains of cells without a nucleus. Eukarya holds everything whose cells have a nucleus, including animals, plants, fungi and protists.",
+   "resourceId": "bio-12-1-organizing-life-on-earth",
+   "whereToLook": "The part headed The Levels of Classification and the tree diagram.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R08-TU05"
+    },
+    {
+     "id": "S13-R01-TU20",
+     "extraStep": "The Gram stain sorts bacteria into two groups, so both kinds belong to the domain Bacteria."
+    },
+    {
+     "id": "S13-R11-TU04"
+    },
+    {
+     "id": "S13-R12-TU12",
+     "extraStep": "Blue-green algae are really cyanobacteria. They have no nucleus, so they are not true algae."
+    },
+    {
+     "id": "S14-R03-TU10",
+     "extraStep": "Microalgae are single-celled algae, and algae have a nucleus."
+    },
+    {
+     "id": "S16-R09-TU15",
+     "extraStep": "An amoeba is a protist, and its cell has a nucleus."
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "species-and-reproductive-isolation",
+   "name": "Species and reproductive isolation",
+   "focus": "For living things that reproduce sexually, a species is usually defined as a group whose members can breed together and have fertile young. Differences in place, habitat, season or behavior can keep groups apart until they become separate species.",
+   "resourceId": "bio-18-2-formation-of-new-species",
+   "whereToLook": "The parts headed Species and the Ability to Reproduce, Allopatric Speciation, Adaptive Radiation, and Reproductive Isolation.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R14-TU11"
+    },
+    {
+     "id": "S13-R08-TU22"
+    },
+    {
+     "id": "S13-R13-TU12"
+    },
+    {
+     "id": "S12-R15-TU12"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R13-B02"
+    },
+    {
+     "id": "S16-R01-B07"
+    },
+    {
+     "id": "S14-R10-B21",
+     "extraStep": "In allopatric speciation, something such as water or a canyon separates the groups. Fish that swim back and forth are not separated."
+    },
+    {
+     "id": "S13-R07-B14",
+     "extraStep": "In an adaptive radiation, one group quickly splits into many species that each fill a different open role (niche)."
+    }
+   ]
+  },
+  {
+   "id": "autotrophs-and-heterotrophs",
+   "name": "Autotrophs and heterotrophs",
+   "focus": "Autotrophs make their own food, using light (photosynthesis) or energy from chemicals (chemosynthesis). Heterotrophs get their food from other living things, by eating it or, like fungi, by absorbing it.",
+   "resourceId": "bio-20-1-energy-flow-through-ecosystems",
+   "whereToLook": "The part headed How Organisms Acquire Energy in a Food Web.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R01-TU04",
+     "extraStep": "A chemotroph gets its energy from chemicals, here from sulfur compounds, instead of from light."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R14-B18",
+     "extraStep": "Fungi absorb food, plants use light, and protists include both kinds, such as algae and amoebas."
+    },
+    {
+     "id": "S11-R08-B03",
+     "extraStep": "The word joins \"chemo\", meaning chemicals, with \"synthesis\", meaning making."
+    }
+   ]
+  },
+  {
+   "id": "nitrogen-fixation",
+   "name": "Nitrogen fixation",
+   "focus": "Most of the air is nitrogen gas, but plants cannot use it in that form. Bacteria in the root nodules of legumes such as soybeans turn it into ammonia that plants can use, which is called nitrogen fixation.",
+   "resourceId": "bio-31-3-nutritional-adaptations-of-plants",
+   "whereToLook": "The part headed Nitrogen Fixation: Root and Bacteria Interactions.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R11-TU15"
+    },
+    {
+     "id": "S14-R12-TU08"
+    },
+    {
+     "id": "S14-R17-TU04"
+    },
+    {
+     "id": "S15-R06-TU02"
+    },
+    {
+     "id": "S12-R14-TU13",
+     "extraStep": "Factories can also turn nitrogen from the air into ammonia for fertilizer. Plants need the nitrogen to build proteins and DNA."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R12-B20"
+    }
+   ]
+  },
+  {
+   "id": "biomes",
+   "name": "Biomes on land",
+   "focus": "A biome is a large area with its own climate and typical plants. Rainfall and temperature decide which biome is found on a piece of land.",
+   "table": [
+    [
+     "Biome",
+     "Climate",
+     "Plants"
+    ],
+    [
+     "Desert",
+     "Less than 25 centimeters of rain a year",
+     "Few, and good at saving water"
+    ],
+    [
+     "Taiga (boreal forest)",
+     "Long cold winters",
+     "Conifers, in the largest land biome"
+    ],
+    [
+     "Arctic tundra",
+     "Very cold, with frozen ground",
+     "Low plants and no tall trees"
+    ],
+    [
+     "Tropical rainforest",
+     "Warm and wet all year",
+     "Most kinds of plants"
+    ],
+    [
+     "Temperate forest",
+     "Four seasons",
+     "Trees that drop their leaves"
+    ]
+   ],
+   "resourceId": "bio-20-3-terrestrial-biomes",
+   "whereToLook": "The parts headed Tropical Forest, Deserts, Boreal Forests, and Arctic Tundra.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R03-TU07",
+     "extraStep": "Above the tree line it is too cold for trees to grow."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R03-B17"
+    },
+    {
+     "id": "S14-R01-B01"
+    },
+    {
+     "id": "S14-R11-B19"
+    },
+    {
+     "id": "S12-R11-B13",
+     "extraStep": "Broad flat leaves lose a lot of water, so desert plants usually have few, thick or needle-like leaves."
+    }
+   ]
+  },
+  {
+   "id": "trophic-levels",
+   "name": "Trophic levels",
+   "focus": "Producers make food, primary consumers (herbivores) eat producers, and secondary consumers eat primary consumers, with less energy left at each step. Detritivores eat dead matter and waste from every level, and decomposers such as fungi break down the rest.",
+   "resourceId": "bio-20-1-energy-flow-through-ecosystems",
+   "whereToLook": "The part headed Food Chains and Food Webs.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S16-R07-TU12",
+     "extraStep": "Zooplankton are tiny animals that mostly eat algae."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R03-B08",
+     "extraStep": "Zooplankton are tiny animals that mostly eat algae."
+    },
+    {
+     "id": "S13-R08-B17",
+     "extraStep": "Spiders eat insects that eat plants. Grasshoppers and deer are primary consumers, and mushrooms are decomposers."
+    },
+    {
+     "id": "S14-R05-B16",
+     "extraStep": "Living things at every level die or leave waste, and detritivores feed on all of it."
+    }
+   ]
+  },
+  {
+   "id": "symbiosis",
+   "name": "Symbiosis",
+   "focus": "Symbiosis is a close relationship between two species. In mutualism both benefit, in commensalism one benefits and the other is not affected, and in parasitism one benefits and the other is harmed.",
+   "resourceId": "bio-19-4-community-ecology",
+   "whereToLook": "The part headed Symbiosis.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R13-TU06"
+    },
+    {
+     "id": "S14-R13-TU08"
+    },
+    {
+     "id": "S16-R04-TU11",
+     "extraStep": "In mycorrhizae the fungus brings the plant water and minerals, and the plant gives the fungus sugar."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S15-R10-B13",
+     "extraStep": "The beetle gets food and the buffalo is not affected. With the cleaner fish both benefit, and in the other two choices one is harmed."
+    },
+    {
+     "id": "S13-R17-B08",
+     "extraStep": "In mycorrhizae the fungus brings the plant water and minerals, and the plant gives the fungus sugar."
+    }
+   ]
+  },
+  {
+   "id": "mycorrhizae-and-lichens",
+   "name": "Mycorrhizae and lichens",
+   "focus": "Mycorrhizae are fungi joined with plant roots: the fungus brings water and minerals, and the plant gives sugar. A lichen is a fungus living with algae or with photosynthetic bacteria (cyanobacteria).",
+   "resourceId": "bio-13-4-fungi",
+   "whereToLook": "The part headed Importance to Ecosystems.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R06-TU16"
+    },
+    {
+     "id": "S13-R09-TU14"
+    },
+    {
+     "id": "S15-R04-TU05"
+    },
+    {
+     "id": "S15-R10-TU02"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S15-R06-B07"
+    }
+   ]
+  },
+  {
+   "id": "population-limits",
+   "name": "What limits a population",
+   "focus": "Carrying capacity is the largest population that a place can support, and it changes when food, water or space change. Disease, predation and competition limit crowded populations more (density-dependent), while weather and fires act at any density (density-independent).",
+   "resourceId": "bio-19-2-population-growth-and-regulation",
+   "whereToLook": "The parts headed Carrying Capacity and the Logistic Model, Density-dependent Regulation, and Density-independent Regulation and Interaction with Density-dependent Factors.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S13-R07-B17"
+    },
+    {
+     "id": "S15-R08-B15"
+    },
+    {
+     "id": "S16-R02-B09"
+    },
+    {
+     "id": "S16-R09-B12"
+    }
+   ]
+  },
+  {
+   "id": "ecological-communities",
+   "name": "Communities and succession",
+   "focus": "A community is all the living things of different species in one place. After a fire or flood, secondary succession brings the community back faster than primary succession on bare rock, because soil and some living things remain.",
+   "resourceId": "bio-19-4-community-ecology",
+   "whereToLook": "The start of the page and the parts headed Predation and Herbivory, Primary Succession and Pioneer Species, and Secondary succession.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R08-TU20",
+     "extraStep": "When one animal hunts and eats another, it is called predation, and it links the species in a community."
+    },
+    {
+     "id": "S13-R17-TU08",
+     "extraStep": "Biotic means living or once living, such as mushrooms. Soil type, weather and sunlight are abiotic, which means not living."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R01-B13",
+     "extraStep": "A population is one species, and a community is all the species together. Rabbits, foxes, deer and birds are different species."
+    },
+    {
+     "id": "S13-R04-B14"
+    },
+    {
+     "id": "S15-R05-B13"
+    }
+   ]
+  },
+  {
+   "id": "mass-extinctions",
+   "name": "Mass extinctions",
+   "focus": "A mass extinction is a short time in Earth's history when a large share of all species dies out. The one at the end of the Cretaceous killed the dinosaurs except for birds, and mammals then spread.",
+   "resourceId": "bio-47-1-the-biodiversity-crisis",
+   "whereToLook": "The parts headed Biodiversity Change through Geological Time, and The Five Mass Extinctions.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R16-TU14"
+    },
+    {
+     "id": "S14-R08-TU01"
+    },
+    {
+     "id": "S16-R03-TU11"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R10-B06"
+    },
+    {
+     "id": "S14-R02-B14",
+     "extraStep": "About 99 percent of all the species that ever lived are now extinct."
+    }
+   ]
+  },
+  {
+   "id": "history-of-life",
+   "name": "The order of life on Earth",
+   "focus": "In the fossil record, animals with shells become common in the Cambrian, followed in order by fish, amphibians, reptiles, mammals, birds and flowering plants. This is only the order they appeared, not a ladder from worse to better.",
+   "resourceId": "bio-geologic-time-scale",
+   "whereToLook": "The Geologic Time Scale chart for the Paleozoic and Mesozoic eras, or the same list in words under Alternative Text for Image Above.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R15-TU17",
+     "extraStep": "The first reptiles appeared in the Carboniferous, about 320 million years ago. US geologists split it into the Mississippian and Pennsylvanian."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R12-B18"
+    },
+    {
+     "id": "S15-R10-B03"
+    },
+    {
+     "id": "S14-R07-B19",
+     "extraStep": "Birds appeared in the Jurassic and flowering plants spread in the Cretaceous. Both periods are in the Mesozoic era."
+    },
+    {
+     "id": "S14-R03-B12",
+     "extraStep": "Trilobites were sea animals with hard shells that first appeared in the Cambrian."
+    },
+    {
+     "id": "S14-R14-B01",
+     "extraStep": "Most main groups of animals first show up as fossils in the Cambrian."
+    },
+    {
+     "id": "S11-R02-B02",
+     "extraStep": "Stromatolites are layered rocks built by mats of microbes. The oldest are about 3.5 billion years old, among the earliest signs of life."
+    }
+   ]
+  },
+  {
+   "id": "evidence-for-evolution",
+   "name": "Evidence for evolution",
+   "focus": "Homologous structures, such as a human hand and a cat's paw, share the same bones because they come from a shared ancestor. Vestigial structures are leftovers with little or no use now, and fossils show how living things changed over time.",
+   "resourceId": "bio-11-3-evidence-of-evolution",
+   "whereToLook": "The parts headed Fossils, and Anatomy and Embryology.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R10-TU09",
+     "extraStep": "Archaeopteryx fossils have feathers like a bird, and teeth and a long bony tail like a dinosaur."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R06-B01"
+    },
+    {
+     "id": "S11-R12-B23"
+    },
+    {
+     "id": "S13-R08-B14",
+     "extraStep": "Fossils show that birds came from small feathered dinosaurs."
+    }
+   ]
+  },
+  {
+   "id": "directional-selection",
+   "name": "Directional selection",
+   "focus": "Directional selection favors one end of the range of an inherited trait, so over generations the whole population shifts that way. Stabilizing selection favors the middle instead, and disruptive (diversifying) selection favors both ends.",
+   "resourceId": "bio-19-3-adaptive-evolution",
+   "whereToLook": "The parts headed Stabilizing Selection, Directional Selection, and Diversifying Selection.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R09-TU01",
+     "extraStep": "Hunters remove one color, so over generations the population shifts away from red."
+    },
+    {
+     "id": "S14-R13-TU16"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R06-B16"
+    }
+   ]
+  },
+  {
+   "id": "selection-in-action",
+   "name": "Selection in action",
+   "focus": "In natural selection, individuals with inherited traits that suit their surroundings leave more offspring, as dark moths did on sooty trees, so those traits spread. In artificial selection, people choose which animals or plants breed.",
+   "resourceId": "bio-natural-selection-at-work",
+   "whereToLook": "The whole short page, with the story of the peppered moth.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R09-TU16",
+     "extraStep": "A few bacteria can survive a drug, and they pass that ability on, so resistance spreads. The other choices took place long ago or were caused by people's breeding."
+    },
+    {
+     "id": "S13-R16-TU08",
+     "extraStep": "Bacteria that can pump a drug out survive the treatment and leave more offspring, so the pumps become common."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R16-B10"
+    },
+    {
+     "id": "S14-R07-B11",
+     "extraStep": "People chose which boars to breed, so this is artificial selection, also called selective breeding."
+    }
+   ]
+  },
+  {
+   "id": "warning-colors-and-mimicry",
+   "name": "Warning colors and mimicry",
+   "focus": "Harmful animals often have bright warning colors, which is called aposematic coloration. In Batesian mimicry a harmless species copies a harmful one, and in Müllerian mimicry two harmful species look alike.",
+   "resourceId": "bio-45-6-community-ecology",
+   "whereToLook": "The part headed Defense Mechanisms against Predation and Herbivory.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S12-R04-B14"
+    },
+    {
+     "id": "S12-R07-B11"
+    },
+    {
+     "id": "S14-R10-B13"
+    },
+    {
+     "id": "S14-R12-B03",
+     "extraStep": "The yellow and black stripes of a bee warn that it can sting. The other animals use color to hide or to confuse."
+    }
+   ]
+  },
+  {
+   "id": "blood-flow-through-the-heart",
+   "name": "How blood flows through the heart",
+   "focus": "Blood from the body goes through the right atrium, the right ventricle and the pulmonary arteries to the lungs. It comes back with oxygen through the pulmonary veins to the left atrium, and the left ventricle pumps it through the aorta to the body.",
+   "resourceId": "bio-how-the-heart-works-how-blood-flows-through-the",
+   "whereToLook": "The whole page, following the steps of blood flow.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R13-TU21"
+    },
+    {
+     "id": "S13-R16-TU17"
+    },
+    {
+     "id": "S13-R17-TU16"
+    },
+    {
+     "id": "S14-R01-TU13",
+     "extraStep": "The heart, blood and blood vessels together make up the cardiovascular, or circulatory, system."
+    },
+    {
+     "id": "S13-R05-TU06",
+     "extraStep": "\"Peri\" means around and \"cardi\" means heart, so the pericardial cavity is the space around the heart."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R01-B10"
+    },
+    {
+     "id": "S11-R08-B01"
+    },
+    {
+     "id": "S12-R03-B08"
+    },
+    {
+     "id": "S14-R04-B21"
+    },
+    {
+     "id": "S14-R16-B09"
+    },
+    {
+     "id": "S11-R05-B09"
+    },
+    {
+     "id": "S11-R13-B06"
+    },
+    {
+     "id": "S14-R05-B03",
+     "extraStep": "The two ventricles squeeze at the same time, just after the two atria do."
+    },
+    {
+     "id": "S14-R06-B14"
+    },
+    {
+     "id": "S15-R09-B04",
+     "extraStep": "The pacemaker is a patch of cells, the sinoatrial node, in the wall of the right atrium. It starts each heartbeat."
+    }
+   ]
+  },
+  {
+   "id": "valves",
+   "name": "Valves in the heart and veins",
+   "focus": "Valves in the heart and veins work like one-way doors that keep blood from flowing backward.",
+   "resourceId": "bio-16-3-circulatory-and-respiratory-systems",
+   "whereToLook": "The part headed The Heart, then the part on veins under Blood Vessels.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R10-TU22",
+     "extraStep": "The \"lub-dub\" sound of a heartbeat comes from the heart valves snapping shut."
+    },
+    {
+     "id": "S11-R06-TU01"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S16-R03-B17",
+     "extraStep": "The heartstrings hold the valves between the atria and ventricles so that they do not turn inside out."
+    }
+   ]
+  },
+  {
+   "id": "arteries-veins-capillaries",
+   "name": "Arteries, veins and capillaries",
+   "focus": "Arteries carry blood away from the heart and veins carry it back, whatever amount of oxygen it holds. Gases and nutrients cross the thin walls of the tiny capillaries between them.",
+   "table": [
+    [
+     "Vessel",
+     "Direction",
+     "Wall"
+    ],
+    [
+     "Artery (the aorta is the largest)",
+     "Away from the heart",
+     "Thick"
+    ],
+    [
+     "Capillary",
+     "Links arteries to veins",
+     "One cell thick"
+    ],
+    [
+     "Vein",
+     "Back to the heart",
+     "Thinner, with valves"
+    ]
+   ],
+   "resourceId": "bio-16-3-circulatory-and-respiratory-systems",
+   "whereToLook": "The part headed Blood Vessels.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R02-TU14"
+    },
+    {
+     "id": "S14-R03-TU04"
+    },
+    {
+     "id": "S12-R07-TU22"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R03-B12",
+     "extraStep": "A pulse is the pressure wave in an artery each time the heart pumps blood out."
+    },
+    {
+     "id": "S16-R04-B08"
+    },
+    {
+     "id": "S11-R14-B07",
+     "extraStep": "\"Vaso\" means vessel, so vasodilation is the widening of a blood vessel. Narrowing is called vasoconstriction."
+    }
+   ]
+  },
+  {
+   "id": "red-blood-cells",
+   "name": "Red blood cells and hemoglobin",
+   "focus": "Red blood cells, or erythrocytes, carry oxygen on hemoglobin, a protein that contains iron. They form in the bone marrow and last about 120 days.",
+   "resourceId": "bio-18-3-erythrocytes",
+   "whereToLook": "The parts headed Hemoglobin, Lifecycle of Erythrocytes, and Disorders of Erythrocytes.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R14-TU23"
+    },
+    {
+     "id": "S12-R09-TU21"
+    },
+    {
+     "id": "S13-R03-TU08"
+    },
+    {
+     "id": "S13-R03-TU17"
+    },
+    {
+     "id": "S14-R03-TU21"
+    },
+    {
+     "id": "S15-R09-TU09",
+     "extraStep": "Erythropoietin (EPO) is a hormone from the kidneys that tells the bone marrow to make more red blood cells."
+    },
+    {
+     "id": "S14-R04-TU12"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R11-B17"
+    },
+    {
+     "id": "S13-R15-B03",
+     "extraStep": "Red blood cells are made in the marrow inside bones, so that is where the young ones are found."
+    }
+   ]
+  },
+  {
+   "id": "parts-of-blood",
+   "name": "The parts of blood",
+   "focus": "Blood is a watery liquid called plasma that carries red cells for oxygen, white cells (leukocytes) for fighting infection and platelets for clotting. Serum is plasma without its clotting proteins.",
+   "resourceId": "bio-40-2-components-of-the-blood",
+   "whereToLook": "The parts headed White Blood Cells, Platelets and Coagulation Factors, and Plasma and Serum.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R14-TU15"
+    },
+    {
+     "id": "S12-R13-TU12",
+     "extraStep": "The body makes and releases more white blood cells to fight an infection."
+    },
+    {
+     "id": "S14-R04-TU16"
+    },
+    {
+     "id": "S13-R09-TU21"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R08-B05",
+     "extraStep": "When blood is spun, white blood cells and platelets settle in a thin pale layer between the plasma and the red cells."
+    }
+   ]
+  },
+  {
+   "id": "gas-exchange-in-the-lungs",
+   "name": "Gas exchange in the lungs",
+   "focus": "Air goes through the pharynx, larynx, trachea, bronchi and bronchioles to tiny sacs called alveoli. There oxygen enters the blood and carbon dioxide leaves it.",
+   "resourceId": "bio-16-3-circulatory-and-respiratory-systems",
+   "whereToLook": "The part headed The Respiratory System.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R07-TU17"
+    },
+    {
+     "id": "S12-R09-TU06"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R02-B19"
+    },
+    {
+     "id": "S14-R07-B03"
+    },
+    {
+     "id": "S15-R09-B14",
+     "extraStep": "Surfactant is a slippery coating that keeps the alveoli from sticking shut."
+    },
+    {
+     "id": "S14-R01-B22"
+    }
+   ]
+  },
+  {
+   "id": "antibodies",
+   "name": "Antibodies",
+   "focus": "Antibodies, also called immunoglobulins, are Y-shaped proteins released by plasma cells, which come from B cells. Each one fits a certain antigen, which is a marker on a germ or other foreign substance.",
+   "resourceId": "bio-antibody",
+   "whereToLook": "The short definition and the narration.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R05-TU01"
+    },
+    {
+     "id": "S15-R09-TU08"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S15-R05-B03",
+     "extraStep": "Innate defenses act on any germ right away. Antibodies fit one particular germ, so they belong to the adaptive immune system."
+    }
+   ]
+  },
+  {
+   "id": "allergies",
+   "name": "Allergies and histamine",
+   "focus": "An allergy is an immune reaction to a harmless substance such as pollen. In common allergies, mast cells and basophils release histamine, which causes swelling and itching, and a severe reaction of the whole body is called anaphylaxis.",
+   "resourceId": "bio-17-4-disruptions-in-the-immune-system",
+   "whereToLook": "The part headed Allergies.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R15-TU03"
+    },
+    {
+     "id": "S14-R14-TU01"
+    },
+    {
+     "id": "S15-R03-TU02"
+    },
+    {
+     "id": "S15-R06-TU12",
+     "extraStep": "Basophils are white blood cells that release histamine, as mast cells do."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R12-B09"
+    },
+    {
+     "id": "S16-R08-B13",
+     "extraStep": "An antihistamine blocks histamine, which the body releases in an allergic reaction."
+    }
+   ]
+  },
+  {
+   "id": "lymphatic-system",
+   "name": "The lymphatic system",
+   "focus": "The lymphatic system is a network of vessels and organs, including the lymph nodes, tonsils and spleen. It returns extra fluid to the blood, carries fats from the small intestine and helps the immune system fight germs.",
+   "resourceId": "bio-components-of-the-lymphatic-system",
+   "whereToLook": "The whole short page.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R06-TU17",
+     "extraStep": "White blood cells, which gather in the lymph organs, treat a donated organ as foreign and attack it. This attack is the work of the immune system."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R06-B22"
+    },
+    {
+     "id": "S12-R11-B15",
+     "extraStep": "Lacteals are tiny lymph vessels in the wall of the small intestine that take in fats."
+    }
+   ]
+  },
+  {
+   "id": "path-of-food",
+   "name": "The path of food",
+   "focus": "Waves of muscle called peristalsis push food through the pharynx, esophagus, stomach, small intestine and large intestine, in that order. The small intestine absorbs most nutrients, and the large intestine (colon) absorbs water.",
+   "resourceId": "bio-16-2-digestive-system",
+   "whereToLook": "The part headed The Human Digestive System, organ by organ.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R06-TU04"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R17-B22"
+    },
+    {
+     "id": "S12-R02-B21"
+    },
+    {
+     "id": "S12-R07-B02",
+     "extraStep": "The duodenum is the first part of the small intestine, just after the stomach."
+    },
+    {
+     "id": "S13-R09-B21",
+     "extraStep": "The larynx is the voice box, which is part of the airway."
+    },
+    {
+     "id": "S16-R06-B16"
+    },
+    {
+     "id": "S13-R09-B06"
+    }
+   ]
+  },
+  {
+   "id": "small-intestine",
+   "name": "The small intestine",
+   "focus": "Most nutrients are absorbed in the small intestine, which has three parts: the duodenum, jejunum and ileum. Finger-like villi, and much smaller microvilli on their cells, give it a very large surface.",
+   "resourceId": "bio-small-large-intestine",
+   "whereToLook": "The part headed Small Intestine.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R16-TU21"
+    },
+    {
+     "id": "S12-R03-TU17"
+    },
+    {
+     "id": "S11-R17-TU22"
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "digestive-enzymes",
+   "name": "Digestive juices and enzymes",
+   "focus": "Amylase in saliva starts on starch in the mouth, and pepsin in the acid of the stomach starts on protein. The pancreas then sends the small intestine more enzymes and bicarbonate, which neutralizes the acid.",
+   "resourceId": "bio-16-2-digestive-system",
+   "whereToLook": "The parts headed Oral Cavity, Stomach and Small Intestine.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R07-TU18"
+    },
+    {
+     "id": "S12-R05-TU20"
+    },
+    {
+     "id": "S15-R07-TU11"
+    },
+    {
+     "id": "S11-R09-TU21"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R11-B19"
+    },
+    {
+     "id": "S14-R09-B07",
+     "extraStep": "The pancreas makes most of the body's amylase, and a damaged pancreas leaks it into the blood."
+    },
+    {
+     "id": "S11-R15-B21",
+     "extraStep": "The stomach makes hydrochloric acid, HCl."
+    },
+    {
+     "id": "S11-R14-B23"
+    }
+   ]
+  },
+  {
+   "id": "liver",
+   "name": "What the liver does",
+   "focus": "The liver makes bile, which breaks fat into small drops, and the gallbladder stores it. The liver also makes most of the proteins in blood plasma and stores sugar as glycogen.",
+   "resourceId": "bio-accessory-organs",
+   "whereToLook": "The parts headed Liver and Gallbladder.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R15-TU21"
+    },
+    {
+     "id": "S11-R13-TU22"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R09-B17",
+     "extraStep": "Cirrhosis is scarring of the liver."
+    },
+    {
+     "id": "S12-R02-B02",
+     "extraStep": "Between meals, the liver turns its stored glycogen back into sugar and releases it into the blood."
+    }
+   ]
+  },
+  {
+   "id": "kidneys",
+   "name": "What the kidneys do",
+   "focus": "Each kidney has about a million nephrons, which filter the blood, take back useful things such as water, and leave wastes such as urea in the urine. Urine flows through the ureters to the bladder and leaves through the urethra.",
+   "resourceId": "bio-your-kidneys-how-they-work",
+   "whereToLook": "The whole page, with the parts on the glomerulus and the tubule.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R08-TU17"
+    },
+    {
+     "id": "S13-R17-TU03"
+    },
+    {
+     "id": "S14-R13-TU02",
+     "extraStep": "Urea and uric acid both carry away nitrogen, which is left over from breaking down proteins and DNA."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R08-B19"
+    },
+    {
+     "id": "S12-R03-B22",
+     "extraStep": "The bacteria climb in from outside, so they pass the urethra, then the bladder, then the kidney."
+    },
+    {
+     "id": "S12-R13-B04",
+     "extraStep": "Albumin is a large protein that is too big to pass through a healthy filter."
+    },
+    {
+     "id": "S13-R12-B11",
+     "extraStep": "This hormone tells the kidneys to keep water, so the body makes less urine."
+    },
+    {
+     "id": "S13-R14-B11",
+     "extraStep": "The liver turns ammonia from protein into urea, which is less harmful."
+    }
+   ]
+  },
+  {
+   "id": "insulin-and-glucagon",
+   "name": "Insulin and glucagon",
+   "focus": "When blood sugar is high, the pancreas releases insulin, which lets cells take sugar in. When it is low, the pancreas releases glucagon, which makes the liver release stored sugar.",
+   "resourceId": "bio-16-4-endocrine-system",
+   "whereToLook": "The part headed Endocrine Glands, at the paragraph on the pancreas.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R14-TU07"
+    },
+    {
+     "id": "S13-R04-TU07"
+    },
+    {
+     "id": "S14-R07-TU15"
+    },
+    {
+     "id": "S12-R13-TU10",
+     "extraStep": "Glucagon raises blood sugar, so blocking it could help treat diabetes, a disease of high blood sugar."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R06-B06"
+    },
+    {
+     "id": "S11-R16-B11"
+    },
+    {
+     "id": "S12-R10-B22",
+     "extraStep": "Insulin comes from the beta cells of the pancreas. In type 1 diabetes, the immune system destroys them."
+    },
+    {
+     "id": "S14-R08-B12",
+     "extraStep": "\"Hyper-\" means too much and \"glyc\" means sugar, so hyperglycemia is too much sugar in the blood."
+    }
+   ]
+  },
+  {
+   "id": "hormones-and-endocrine-glands",
+   "name": "Hormones and glands",
+   "focus": "Endocrine glands, such as the thyroid and pancreas, release hormones into the blood, and the hormones act on cells that have matching receptors. Exocrine glands, such as sweat glands, use ducts instead.",
+   "resourceId": "bio-16-4-endocrine-system",
+   "whereToLook": "The parts headed Hormones and Endocrine Glands.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R12-TU05"
+    },
+    {
+     "id": "S11-R16-TU15"
+    },
+    {
+     "id": "S12-R06-TU22"
+    },
+    {
+     "id": "S13-R04-TU14"
+    },
+    {
+     "id": "S14-R03-TU09"
+    },
+    {
+     "id": "S11-R15-TU17"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R10-B03",
+     "extraStep": "The thyroid gland uses iodine to make thyroxine, the hormone that sets how fast the body uses energy."
+    }
+   ]
+  },
+  {
+   "id": "autocrine-and-endocrine-signals",
+   "name": "Signals between cells",
+   "focus": "Autocrine signals act on the cell that sent them, paracrine signals on nearby cells, and endocrine signals travel in the blood to distant cells.",
+   "resourceId": "bio-9-1-signaling-molecules-and-cellular-receptors",
+   "whereToLook": "The part headed Forms of Signaling.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R11-TU05"
+    },
+    {
+     "id": "S15-R10-TU03"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R12-B18"
+    }
+   ]
+  },
+  {
+   "id": "steroid-hormones",
+   "name": "Steroid hormones",
+   "focus": "Steroid hormones, such as testosterone and estrogen, are made from cholesterol and share its shape of four joined rings. They do not dissolve in water, so proteins carry them in the blood.",
+   "resourceId": "bio-37-1-types-of-hormones",
+   "whereToLook": "The part headed Lipid-Derived Hormones.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R16-TU04"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R17-B03"
+    },
+    {
+     "id": "S14-R16-B12"
+    }
+   ]
+  },
+  {
+   "id": "feedback-loops",
+   "name": "Feedback loops",
+   "focus": "Negative feedback pushes a change back toward normal, as when sweating cools you down or insulin lowers blood sugar. Positive feedback makes a change grow until the job is done, as in childbirth and blood clotting.",
+   "resourceId": "bio-1-5-homeostasis",
+   "whereToLook": "The parts headed Negative Feedback and Positive Feedback.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R01-TU18",
+     "extraStep": "When the end product builds up, it blocks an enzyme early in its own pathway, so less is made. This is negative feedback."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R05-B16"
+    },
+    {
+     "id": "S14-R05-B12"
+    }
+   ]
+  },
+  {
+   "id": "hypothalamus",
+   "name": "The hypothalamus",
+   "focus": "The hypothalamus is a small part of the brain that works like a thermostat for body temperature and helps keep conditions in the body steady (homeostasis). It controls the hormone system by sending signals to the pituitary gland.",
+   "resourceId": "bio-16-6-nervous-system",
+   "whereToLook": "The part headed The Brain, at the paragraph on the hypothalamus.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R15-TU23"
+    },
+    {
+     "id": "S14-R16-TU21"
+    },
+    {
+     "id": "S12-R11-TU21"
+    },
+    {
+     "id": "S16-R07-TU06"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S15-R02-B03"
+    },
+    {
+     "id": "S11-R14-B01"
+    },
+    {
+     "id": "S12-R17-B16"
+    }
+   ]
+  },
+  {
+   "id": "fight-or-flight",
+   "name": "Fight or flight",
+   "focus": "In danger, the sympathetic nervous system speeds up the heart, widens the pupils and slows digestion, with help from epinephrine and norepinephrine from the adrenal glands. The parasympathetic system does the opposite when the body rests.",
+   "resourceId": "bio-16-6-nervous-system",
+   "whereToLook": "The part headed The Peripheral Nervous System, at the paragraphs on the sympathetic nervous system.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R11-TU01"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R13-B04"
+    },
+    {
+     "id": "S14-R15-B20"
+    },
+    {
+     "id": "S14-R14-B05",
+     "extraStep": "The adrenal glands sit on top of the kidneys and release both hormones."
+    },
+    {
+     "id": "S13-R11-B06",
+     "extraStep": "The body turns dopamine into norepinephrine, and then norepinephrine into epinephrine."
+    }
+   ]
+  },
+  {
+   "id": "parts-of-a-neuron",
+   "name": "Parts of a neuron",
+   "focus": "A neuron receives signals on its dendrites and in its cell body, which also keeps the cell alive. Its axon then carries the signal away to other neurons, muscles or glands.",
+   "resourceId": "bio-neuron-diagram-types",
+   "whereToLook": "The part headed Neuron Anatomy.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R13-TU19"
+    },
+    {
+     "id": "S13-R16-TU22"
+    },
+    {
+     "id": "S14-R07-TU19"
+    },
+    {
+     "id": "S14-R09-TU23"
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "synapses-and-neurotransmitters",
+   "name": "Synapses and neurotransmitters",
+   "focus": "A synapse is the junction where one neuron signals the next. At most synapses, chemicals called neurotransmitters cross a tiny gap and bind to receptors, while at electrical synapses the signal passes straight through.",
+   "resourceId": "bio-16-6-nervous-system",
+   "whereToLook": "The part headed How Neurons Communicate.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R01-TU01"
+    },
+    {
+     "id": "S14-R04-TU21"
+    },
+    {
+     "id": "S13-R14-TU18",
+     "extraStep": "Endorphins are the body's own painkilling messengers, and opiates act on the same receptors."
+    },
+    {
+     "id": "S13-R11-TU06",
+     "extraStep": "Nicotine, the drug in tobacco, acts on receptors meant for the neurotransmitter acetylcholine."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R10-B20"
+    },
+    {
+     "id": "S11-R15-B05"
+    },
+    {
+     "id": "S13-R02-B21"
+    },
+    {
+     "id": "S14-R04-B02"
+    },
+    {
+     "id": "S14-R01-B04",
+     "extraStep": "Acetylcholinesterase breaks down the neurotransmitter acetylcholine after each signal, and sarin blocks that enzyme."
+    }
+   ]
+  },
+  {
+   "id": "action-potentials",
+   "name": "Action potentials",
+   "focus": "When the signals reaching a neuron pass a threshold, it fires a full electrical signal called an action potential. Below the threshold it does not fire at all, so the response is all-or-none.",
+   "resourceId": "bio-16-6-nervous-system",
+   "whereToLook": "The part headed How Neurons Communicate.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R01-TU20"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R17-B02"
+    },
+    {
+     "id": "S15-R09-B08"
+    }
+   ]
+  },
+  {
+   "id": "myelin-and-glia",
+   "name": "Myelin and glial cells",
+   "focus": "Glial cells support and feed neurons, and some of them, such as Schwann cells, wrap axons in a fatty layer called myelin. Myelin makes signals travel faster, because they jump between the gaps in it.",
+   "resourceId": "bio-nerve-tissue",
+   "whereToLook": "The parts headed Axon and Neuroglia.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R09-TU20",
+     "extraStep": "The signal jumps from gap to gap in the myelin instead of moving along every part of the axon."
+    },
+    {
+     "id": "S11-R13-TU17"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R17-B11"
+    },
+    {
+     "id": "S13-R08-B10",
+     "extraStep": "In these diseases the myelin around axons is damaged, so signals slow down or stop."
+    }
+   ]
+  },
+  {
+   "id": "reflexes",
+   "name": "Reflexes",
+   "focus": "A reflex is a fast automatic response. In many reflexes a sensory neuron signals the spinal cord, often through an interneuron, and a motor neuron makes a muscle act before you are aware of it.",
+   "resourceId": "bio-16-6-nervous-system",
+   "whereToLook": "The part headed Spinal cord.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R01-TU07"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R13-B17"
+    },
+    {
+     "id": "S15-R08-B10"
+    },
+    {
+     "id": "S14-R15-B17",
+     "extraStep": "Some reflexes use the brainstem instead of the spinal cord. The medulla, at the bottom of the brainstem, runs the cough reflex."
+    }
+   ]
+  },
+  {
+   "id": "parts-of-the-brain",
+   "name": "Parts of the brain",
+   "focus": "The cerebrum, the largest part, handles thought, the senses and voluntary movement, and the cerebellum makes movement smooth and balanced. The brainstem (midbrain, pons and medulla) joins the brain to the spinal cord, and the medulla controls breathing and heart rate.",
+   "resourceId": "bio-parts-of-the-brain",
+   "whereToLook": "The descriptions of the cortex, which is the outer layer of the cerebrum, the cerebellum and the brainstem.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R02-TU05",
+     "extraStep": "The lesson describes the cortex, which is the outer layer of the cerebrum."
+    },
+    {
+     "id": "S13-R13-TU04"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R13-B01"
+    },
+    {
+     "id": "S14-R10-B18",
+     "extraStep": "The medulla is the lowest part of the brainstem, and it controls breathing and heart rate."
+    },
+    {
+     "id": "S15-R04-B11"
+    },
+    {
+     "id": "S13-R16-B14",
+     "extraStep": "The occipital lobe, at the back of the cerebrum, handles sight."
+    }
+   ]
+  },
+  {
+   "id": "central-and-peripheral-nervous-system",
+   "name": "The central and peripheral nervous systems",
+   "focus": "The brain and spinal cord form the central nervous system, wrapped in three layers called meninges and cushioned by cerebrospinal fluid. The nerves and the clusters of nerve cells called ganglia outside them form the peripheral nervous system.",
+   "resourceId": "bio-16-6-nervous-system",
+   "whereToLook": "The parts headed The Central Nervous System and The Peripheral Nervous System.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R14-TU17"
+    },
+    {
+     "id": "S15-R06-TU07"
+    },
+    {
+     "id": "S13-R13-TU17",
+     "extraStep": "Cerebrospinal fluid fills the spaces inside the brain and also cushions its outside."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R01-B22",
+     "extraStep": "The peripheral nervous system has sensory nerves, which bring signals in, and motor nerves, which carry signals out."
+    },
+    {
+     "id": "S13-R15-B16"
+    }
+   ]
+  },
+  {
+   "id": "alzheimers-disease",
+   "name": "Alzheimer's disease",
+   "focus": "Alzheimer's disease is the most common cause of dementia, a loss of memory and thinking. In the brain, clumps of a protein called amyloid beta build up as plaques, but scientists do not yet fully know the cause.",
+   "resourceId": "bio-alzheimer-s-disease-medlineplus-genetics",
+   "whereToLook": "The parts headed Description and Causes.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R01-TU04",
+     "extraStep": "Tangles of another protein, called tau, are the second main sign of Alzheimer's disease in the brain."
+    },
+    {
+     "id": "S13-R08-TU14",
+     "extraStep": "Tangles of another protein, called tau, are the second main sign of Alzheimer's disease in the brain."
+    },
+    {
+     "id": "S14-R06-TU10"
+    }
+   ],
+   "bonuses": []
+  },
+  {
+   "id": "dopamine-and-parkinsons",
+   "name": "Dopamine and Parkinson's disease",
+   "focus": "Dopamine is a chemical messenger (neurotransmitter) that helps control movement. In Parkinson's disease, the neurons that make it, in a part of the brain called the substantia nigra, slowly die.",
+   "resourceId": "bio-parkinson-s-disease",
+   "whereToLook": "The summary at the top.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S16-R06-TU07"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R08-B13"
+    },
+    {
+     "id": "S16-R08-B04",
+     "extraStep": "Dopamine is the most common of the brain's catecholamines, a family that also includes norepinephrine and epinephrine."
+    }
+   ]
+  },
+  {
+   "id": "parts-of-the-eye",
+   "name": "How the eye works",
+   "focus": "Light passes through the clear cornea, the pupil and the lens, which focuses it on the retina at the back of the eye, and the colored iris sets the size of the pupil. The retina turns light into signals, and the optic nerve carries them to the brain.",
+   "resourceId": "bio-how-the-eyes-work",
+   "whereToLook": "The whole short page.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R09-TU02"
+    },
+    {
+     "id": "S12-R03-TU22"
+    },
+    {
+     "id": "S14-R15-TU20",
+     "extraStep": "The ciliary muscles change the shape of the lens, so that the eye can focus near or far."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R01-B18"
+    },
+    {
+     "id": "S13-R17-B11",
+     "extraStep": "Glaucoma damages the optic nerve, which joins the eye to the brain."
+    },
+    {
+     "id": "S14-R08-B08"
+    },
+    {
+     "id": "S13-R05-B04",
+     "extraStep": "Glaucoma is an eye disease that damages the optic nerve."
+    },
+    {
+     "id": "S14-R12-B08",
+     "extraStep": "A nearsighted eye focuses light in front of the retina. A concave lens, which curves inward, spreads the light so that it focuses farther back."
+    }
+   ]
+  },
+  {
+   "id": "rods-and-cones",
+   "name": "Rods, cones and color vision",
+   "focus": "The retina has two kinds of light-sensing cells (photoreceptors): rods work in dim light and do not see color, and cones see color in brighter light. Most people have three types of cones, for red, green and blue light.",
+   "table": [
+    [
+     "Compare",
+     "Rods",
+     "Cones"
+    ],
+    [
+     "Best in",
+     "Dim light",
+     "Bright light"
+    ],
+    [
+     "See color",
+     "No",
+     "Yes"
+    ],
+    [
+     "Types",
+     "One",
+     "Three"
+    ]
+   ],
+   "resourceId": "bio-how-do-we-see-light",
+   "whereToLook": "The part headed Rods and Cones of the Human Eye.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R16-TU06"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S13-R12-B23"
+    },
+    {
+     "id": "S15-R03-B07"
+    }
+   ]
+  },
+  {
+   "id": "parts-of-the-ear",
+   "name": "How the ear works",
+   "focus": "Sound shakes the eardrum (tympanic membrane), then three tiny bones (malleus, incus and stapes), and then the cochlea, which turns it into nerve signals. The semicircular canals sense turning of the head and help with balance.",
+   "resourceId": "bio-14-1-sensory-perception",
+   "whereToLook": "The parts headed Audition (Hearing) and Equilibrium (Balance).",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R04-TU04"
+    },
+    {
+     "id": "S14-R12-TU13"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R10-B05"
+    },
+    {
+     "id": "S13-R03-B17"
+    },
+    {
+     "id": "S14-R11-B08"
+    },
+    {
+     "id": "S14-R01-B18",
+     "extraStep": "The Eustachian tube joins the middle ear to the throat and keeps the air pressure even."
+    }
+   ]
+  },
+  {
+   "id": "types-of-muscle",
+   "name": "Three types of muscle",
+   "focus": "Skeletal muscle moves bones and is under voluntary control, while cardiac and smooth muscle work without conscious control. Skeletal and cardiac muscle have stripes (striated), and smooth muscle does not.",
+   "table": [
+    [
+     "Type",
+     "Where",
+     "Voluntary?",
+     "Striped?"
+    ],
+    [
+     "Skeletal",
+     "Attached to bones",
+     "Yes",
+     "Yes"
+    ],
+    [
+     "Cardiac",
+     "Only in the heart",
+     "No",
+     "Yes"
+    ],
+    [
+     "Smooth",
+     "Stomach, blood vessels and other organs",
+     "No",
+     "No"
+    ]
+   ],
+   "resourceId": "bio-muscle-types",
+   "whereToLook": "The whole short page.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R10-TU03"
+    },
+    {
+     "id": "S14-R11-TU19"
+    },
+    {
+     "id": "S14-R12-TU03",
+     "extraStep": "Cardiac muscle must pass electrical signals quickly from cell to cell, so that the heart beats as one."
+    },
+    {
+     "id": "S12-R01-TU07"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R13-B17"
+    },
+    {
+     "id": "S12-R08-B17"
+    },
+    {
+     "id": "S13-R17-B13"
+    },
+    {
+     "id": "S14-R13-B16"
+    }
+   ]
+  },
+  {
+   "id": "muscle-contraction",
+   "name": "How muscles contract",
+   "focus": "In units called sarcomeres, myosin pulls on actin so that the two kinds of filament slide past each other, using ATP. The filaments keep their length, but the sarcomere gets shorter.",
+   "resourceId": "bio-16-5-musculoskeletal-system",
+   "whereToLook": "The part headed Skeletal Muscle Fiber Structure and Function.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S13-R09-TU18"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S14-R17-B22"
+    },
+    {
+     "id": "S11-R16-B21",
+     "extraStep": "In an isometric contraction the muscle pulls but stays the same length, as when you hold a heavy bag still. \"Iso-\" means same, and \"metric\" means measure."
+    }
+   ]
+  },
+  {
+   "id": "types-of-joints",
+   "name": "Types of joints",
+   "focus": "Synovial joints hold slippery synovial fluid, and their shape sets how they move. The hip and shoulder are ball-and-socket joints, and the knee and elbow bend like hinges.",
+   "resourceId": "bio-38-3-joints-and-skeletal-movement",
+   "whereToLook": "The part headed Types of Synovial Joints.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R13-TU09"
+    },
+    {
+     "id": "S14-R13-TU20"
+    },
+    {
+     "id": "S12-R12-TU18"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S12-R01-B18",
+     "extraStep": "The large knuckles, where the fingers meet the hand, move two ways. Their shape is called ellipsoid or condyloid."
+    }
+   ]
+  },
+  {
+   "id": "cartilage-and-tendons",
+   "name": "Cartilage and tendons",
+   "focus": "Tendons join muscle to bone, and ligaments join bone to bone. Cartilage cushions the ends of bones and gives the ears and nose their bendy shape.",
+   "resourceId": "bio-4-3-connective-tissue-supports-and-protects",
+   "whereToLook": "The parts headed Dense Connective Tissue and Cartilage.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S11-R06-TU09"
+    },
+    {
+     "id": "S13-R10-TU09"
+    },
+    {
+     "id": "S16-R05-TU06"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S16-R07-B15"
+    }
+   ]
+  },
+  {
+   "id": "collagen-in-bone",
+   "name": "Collagen",
+   "focus": "Collagen is the strong fiber protein in connective tissue such as tendons, skin and bone, and cells called fibroblasts make much of it. In bone, collagen keeps the bone from being brittle, and crystals that contain calcium phosphate make it hard.",
+   "resourceId": "bio-4-3-connective-tissue-supports-and-protects",
+   "whereToLook": "The parts headed Connective Tissue Fibers and Ground Substance, and Bone.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S12-R04-TU14"
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R13-B19"
+    },
+    {
+     "id": "S12-R14-B21"
+    }
+   ]
+  },
+  {
+   "id": "egg-to-embryo",
+   "name": "From egg to embryo",
+   "focus": "Eggs form in the ovary, and a sperm usually fertilizes the egg in the fallopian tube, also called the oviduct. The fertilized egg divides and becomes a hollow ball called a blastocyst, which attaches to the lining of the uterus (implantation).",
+   "resourceId": "bio-18-3-human-reproduction",
+   "whereToLook": "The parts headed Female Reproductive Anatomy, Oogenesis and Gestation.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S14-R05-TU12"
+    },
+    {
+     "id": "S16-R01-TU01"
+    },
+    {
+     "id": "S11-R04-TU14",
+     "extraStep": "Totipotent means able to become every kind of cell. The fertilized egg, or zygote, can do this because the whole body grows from it."
+    }
+   ],
+   "bonuses": [
+    {
+     "id": "S11-R07-B02"
+    },
+    {
+     "id": "S14-R13-B08",
+     "extraStep": "Fertilization usually happens in the fallopian tube, which is another name for the oviduct. It is the embryo, not the unfertilized egg, that implants later."
+    },
+    {
+     "id": "S16-R08-B01"
+    }
+   ]
   }
  ],
  "heldOut": [
@@ -7038,6 +12564,21 @@
    "questionId": "S11-R14-TU06",
    "nearestConcept": "proton-donors-and-acceptors",
    "reason": "Sodium carbonate can take an H⁺ too, so more than one choice can be right."
+  },
+  {
+   "questionId": "S11-R04-B01",
+   "nearestConcept": "sister-chromatids-and-centromeres",
+   "reason": "Two of the four choices look untrue, so a card could teach the wrong idea."
+  },
+  {
+   "questionId": "S12-R14-B11",
+   "nearestConcept": "biomes",
+   "reason": "It is about ocean biomes, the lesson covers land, and one statement can be argued."
+  },
+  {
+   "questionId": "S12-R16-B10",
+   "nearestConcept": "protists",
+   "reason": "Asks for one name, holdfast, that no other question shares."
   }
  ]
 }

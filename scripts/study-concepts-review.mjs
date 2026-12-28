@@ -19,7 +19,8 @@ for (const r of draft.resources) {
 for (const c of draft.concepts) {
   want(resources.has(c.resourceId), `${c.id} names an unknown resource`);
   want(c.skill || asked(c).length >= 2, `${c.id} has fewer than 2 questions`);
-  want(/^(?:[^.!?]|\d\.\d)+\.$/.test(c.focus), `${c.id} needs one sentence of focus`);
+  want(/^(?:(?:[^.!?]|\d\.\d)+\.(?: |$)){1,2}$/.test(c.focus), `${c.id} needs one or two sentences of focus`);
+  if (c.table) want(c.table.length >= 3 && c.table.every((r) => r.length === c.table[0].length && r.every((x) => x.trim())), `${c.id} has an uneven table`);
   for (const [list, kind] of [[c.tossups, "tossup"], [c.bonuses, "bonus"]])
     for (const { id } of list) {
       const q = bank.get(id);
@@ -27,7 +28,7 @@ for (const c of draft.concepts) {
       if (!q) continue;
       want(q.kind === kind, `${id} is a ${q.kind}`);
       want(q.level === "Middle School" && q.set >= 11 && q.set <= 16, `${id} is not from middle school sets 11 to 16`);
-      want(["Physics", "Energy", "Chemistry"].includes(q.subject) || skills.questions[id], `${id} is from ${q.subject}`);
+      want(["Physics", "Energy", "Chemistry", "Biology and Life Science"].includes(q.subject) || skills.questions[id], `${id} is from ${q.subject}`);
       want(!q.skipScoring, `${id} is not scored`);
     }
 }
@@ -69,7 +70,7 @@ ${draft.reviews.map((r) => `- **${r.by}:** ${r.result}`).join("\n")}
 
 1. Does each question really test the concept it is under, and not only mention it?
 2. Open the lesson. Does the named part teach that exact concept, for free, at a level a middle school student can follow?
-3. Is the focus sentence correct, and would it help a student who just missed one of these questions?
+3. Is the focus correct, and would it help a student who just missed one of these questions?
 4. Questions marked with an extra step need something more than the concept. Should they stay?
 5. Look at the questions left out. Should any of them be in?
 
@@ -83,8 +84,8 @@ ${draft.concepts.map((c) => { const r = resources.get(c.resourceId); return `| $
 
 ${draft.concepts.map((c, i) => { const r = resources.get(c.resourceId); return `## ${i + 1}. ${c.name}
 
-${c.skill ? `- **Scientific skill:** ${skills.skills.find((s) => s.id === c.skill).name}.\n` : ""}- **Focus sentence:** ${c.focus}
-- **Lesson:** [${r.title}](${r.url}), ${r.publisher}. Level: ${r.level.toLowerCase()}. Type: ${r.type}.
+${c.skill ? `- **Scientific skill:** ${skills.skills.find((s) => s.id === c.skill).name}.\n` : ""}- **Focus:** ${c.focus}
+${c.table ? `\n${c.table.map((r, k) => `| ${r.map(cell).join(" | ")} |${k ? "" : `\n|${"---|".repeat(r.length)}`}`).join("\n")}\n\n` : ""}- **Lesson:** [${r.title}](${r.url}), ${r.publisher}. Level: ${r.level.toLowerCase()}. Type: ${r.type}.
 - **Where to look:** ${c.whereToLook}
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
