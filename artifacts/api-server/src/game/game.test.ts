@@ -1315,12 +1315,12 @@ const bonusAlone = (q: Question, right: boolean) => {
   return s;
 };
 
-test("every mapped question is a scored middle school question with one concept and a lesson, and only skill cards leave Physics, Energy, Chemistry and Biology", () => {
+test("every mapped question is a scored middle school question with one concept and a lesson, and only skill cards bring in Mathematics", () => {
   const ids = mapped.flatMap((c) => c.ids);
-  assert.deepEqual([mapped.length, ids.length, new Set(ids).size], [506, 2101, 2101]);
+  assert.deepEqual([mapped.length, ids.length, new Set(ids).size], [727, 2899, 2899]);
   for (const id of ids) {
     const q = byId.get(id)!, card = studyCard(id)!;
-    assert.ok(q && !q.skipScoring && (["Physics", "Energy", "Chemistry", "Biology and Life Science"].includes(q.subject) || q.skills), id);
+    assert.ok(q && !q.skipScoring && (["Physics", "Energy", "Chemistry", "Biology and Life Science", "Earth and Space Science"].includes(q.subject) || q.skills), id);
     assert.ok(card.name && card.focus && card.whereToLook && card.lesson.title && card.lesson.url.startsWith("https://"), id);
   }
   for (const h of concepts.heldOut) assert.equal(studyCard(h.questionId), null, `${h.questionId} was left out on purpose`);
@@ -1824,23 +1824,30 @@ test("Biology questions show their own card with its reminder and table", () => 
   assert.deepEqual([miss.id, miss.tip], ["liver", "Cirrhosis is scarring of the liver."]);
   for (const [id, concept] of [["S13-R12-B23", "rods-and-cones"], ["S12-R17-TU01", "fungi"], ["S13-R16-TU10", "osmosis-and-tonicity"]]) assert.equal(studyCard(id!)?.id, concept, id);
   const tables = concepts.concepts.flatMap((c) => "table" in c && c.table ? [[c, c.table] as const] : []);
-  assert.equal(tables.length, 23);
+  assert.equal(tables.length, 76);
   for (const [c, t] of tables) {
     assert.ok(t.length >= 3 && t.every((r) => r.length === t[0]!.length), c.id);
     assert.deepEqual(studyCard([...c.tossups, ...c.bonuses][0]!.id)!.table, t);
   }
 });
 
-test("every scored Physics, Energy, Chemistry and Biology question without a caution mark has a card", () => {
-  const some = questions.filter((q) => q.level === "Middle School" && ["Physics", "Energy", "Chemistry", "Biology and Life Science"].includes(q.subject) && !q.skipScoring && !q.caution);
-  assert.ok(some.length > 2000);
+test("Earth and Space questions show their own card with its reminder and table", () => {
+  const miss = view(bonusAlone(byId.get("S14-R14-B11")!, false)).lastResult!.study! as { id: string; tip?: string };
+  assert.deepEqual([miss.id, miss.tip], ["earths-inner-heat", "Decay of radioactive atoms heats the inside. The tides raised by the Moon and Sun add only a tiny amount."]);
+  for (const [id, concept] of [["S12-R04-TU15", "distances-in-space"], ["S15-R06-TU10", "age-of-ocean-floor"], ["S12-R14-B16", "keplers-laws"], ["S12-R09-TU23", "mass-extinctions"]]) assert.equal(studyCard(id!)?.id, concept, id);
+  assert.deepEqual(studyCard("S13-R14-B19")!.table!.at(-1), ["Breccia", "Sharp, angular gravel"]);
+});
+
+test("every scored Physics, Energy, Chemistry, Biology, and Earth and Space question without a caution mark has a card", () => {
+  const some = questions.filter((q) => q.level === "Middle School" && ["Physics", "Energy", "Chemistry", "Biology and Life Science", "Earth and Space Science"].includes(q.subject) && !q.skipScoring && !q.caution);
+  assert.ok(some.length > 2800);
   assert.deepEqual(some.filter((q) => !studyCard(q.id)).map((q) => q.id), []);
 });
 
 test("a question added to an older card brings its own reminder, and the older ones on it stay as they were", () => {
   assert.equal((studyCard("S12-R09-TU17") as { tip?: string }).tip, "Spintronics uses the spin of electrons as well as their charge.");
   const added = concepts.concepts.flatMap((c) => [...c.tossups, ...c.bonuses].filter((q) => "showStep" in q).map((q) => [c, q] as const));
-  assert.equal(added.length, 91);
+  assert.equal(added.length, 99);
   for (const [c, q] of added) {
     assert.ok("tip" in studyCard(q.id)!, q.id);
     if (!("showSteps" in c || "skill" in c)) for (const old of [...c.tossups, ...c.bonuses]) if (!("showStep" in old)) assert.ok(!("tip" in studyCard(old.id)!), old.id);
