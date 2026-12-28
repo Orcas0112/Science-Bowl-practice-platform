@@ -24,7 +24,8 @@ for (const r of draft.resources) {
 for (const c of draft.concepts) {
   want(resources.has(c.resourceId), `${c.id} names an unknown resource`);
   want(asked(c).length >= 3, `${c.id} has fewer than 3 questions`);
-  want(/^(?:[^.!?]|\d\.\d)+\.$/.test(c.focus), `${c.id} needs one sentence of focus`);
+  want(/^(?:(?:[^.!?]|\d\.\d)+\.(?: |$)){1,2}$/.test(c.focus), `${c.id} needs one or two sentences of focus`);
+  if (c.table) want(c.table.length >= 3 && c.table.every((r) => r.length === c.table[0].length && r.every((x) => x.trim())), `${c.id} has an uneven table`);
   for (const [list, kind] of [[c.tossups, "tossup"], [c.bonuses, "bonus"]])
     for (const { id } of list) {
       const q = bank.get(id);
@@ -32,7 +33,7 @@ for (const c of draft.concepts) {
       if (!q) continue;
       want(q.kind === kind, `${id} is a ${q.kind}`);
       want(q.subject === draft.subject, `${id} is from ${q.subject}`);
-      want(!q.skipScoring, `${id} is not scored`);
+      want(!q.skipScoring && !q.caution, `${id} is not scored or carries a caution`);
       want(!liveIds.has(id), `${id} already has a concept in the app`);
     }
 }
@@ -59,6 +60,7 @@ if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
 const cell = (s) => String(s).replace(/\s*\n\s*/g, " ").replace(/\|/g, "\\|");
 const row = (id, ...more) => { const q = bank.get(id); return `| ${[id, q.kind === "tossup" ? "Toss-up" : "Bonus", q.speech, q.answer, ...more].map(cell).join(" | ")} |`; };
 const parts = [...new Set(draft.concepts.map((c) => c.part))], file = (i) => `${name}-${i + 1}.md`;
+const table = (c) => !c.table ? "" : `\n${c.table.map((r, i) => `| ${r.map(cell).join(" | ")} |${i ? "" : `\n|${"---|".repeat(r.length)}`}`).join("\n")}\n\n`;
 let n = 0;
 parts.forEach((part, i) => {
   const list = draft.concepts.filter((c) => c.part === part), ids = new Set(list.map((c) => c.id)), out = draft.heldOut.filter((h) => ids.has(h.nearestConcept));
@@ -72,15 +74,15 @@ ${list.length} concepts, ${list.flatMap(asked).length} questions.
 
 1. Does each question really test the concept it is under, and not only mention it?
 2. Open the lesson. Does the named part teach that concept, for free, at a level a middle school student can follow?
-3. Is the focus sentence correct, and would it help a student who just missed one of these questions?
+3. After reading the card and its extra step, could a student answer a different question on the same concept without opening the lesson?
 4. Look at the questions left out at the end. Should any of them be in?
 
-Please answer per concept: agree, change (say what), or remove. Please report only, and do not edit the files.
+Answer with one line per card: number | KEEP, CHANGE or REMOVE | reason. Please report only, and do not edit the files.
 
 ${list.map((c) => { const r = resources.get(c.resourceId); return `## ${++n}. ${c.name}
 
-- **Focus sentence:** ${c.focus}
-- **Lesson:** [${r.title}](${r.url}), ${r.publisher}. Level: ${r.level.toLowerCase()}. Type: ${r.type}.
+- **Remember:** ${c.focus}
+${table(c)}- **Lesson:** [${r.title}](${r.url}), ${r.publisher}. Level: ${r.level.toLowerCase()}. Type: ${r.type}.
 - **Where to look:** ${c.whereToLook}
 
 | Question | Kind | Text | Answer | Match |
