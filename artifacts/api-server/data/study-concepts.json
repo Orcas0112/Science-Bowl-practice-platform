@@ -77,6 +77,10 @@
   {
    "by": "Claude, on Earth and Space Science",
    "result": "223 new cards and 8 questions added to older cards, so every scored Earth and Space question without a caution mark has a card, with a reminder for players. Three separate fact checks read all the cards, and their corrections are made here. A code review then led to better lessons for three cards. The owner asked to build them before outside reviews. GPT and AGY have not seen these cards yet."
+  },
+  {
+   "by": "GPT and AGY, on the live cards",
+   "result": "They found errors on the tides, earthquake, black hole and geologic time cards, and a downburst lesson about thunderstorms in general. These are corrected. Claude and a separate fact check then read all 228 Earth and Space cards again and corrected eight more, and about 25 reminders that only repeated the answer now explain it. The four caution questions with a card each show a note to players. Official questions and answers were not changed."
   }
  ],
  "resources": [
@@ -4274,10 +4278,10 @@
   },
   {
    "id": "downbursts",
-   "title": "15.2: Gust Fronts and Downbursts",
-   "publisher": "Practical Meteorology, Roland Stull",
-   "url": "https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Practical_Meteorology_(Stull)/15%3A_Thunderstorm_Hazards/15.01%3A_Section_2-",
-   "level": "College, only the named part is needed",
+   "title": "How Do Downbursts Form?",
+   "publisher": "National Weather Service",
+   "url": "https://www.weather.gov/lmk/downburst",
+   "level": "High school",
    "type": "web page"
   },
   {
@@ -5257,7 +5261,7 @@
     },
     {
      "id": "S13-R05-TU07",
-     "extraStep": "The usual catalyst in fuel cells is platinum, an expensive metal.",
+     "extraStep": "Platinum speeds up the splitting of hydrogen and its joining with oxygen, and acid does not eat it away. It is rare, so it costs a lot.",
      "showStep": true
     }
    ],
@@ -6936,7 +6940,9 @@
      "extraStep": "The same idea with a top quark."
     },
     {
-     "id": "S16-R05-B12"
+     "id": "S16-R05-B12",
+     "extraStep": "The charges must add up to zero, and a particle is made together with its own antiparticle. This happens near something else, such as a nucleus, that takes up the recoil.",
+     "showStep": true
     }
    ]
   },
@@ -7060,7 +7066,9 @@
    ],
    "bonuses": [
     {
-     "id": "S16-R01-B16"
+     "id": "S16-R01-B16",
+     "extraStep": "An electron's spin has only two possible values, +½ and −½, often called up and down. It can never be zero.",
+     "showStep": true
     },
     {
      "id": "S16-R07-B17"
@@ -7208,7 +7216,8 @@
     },
     {
      "id": "S11-R04-B06",
-     "extraStep": "While something melts or boils, added energy does not raise its temperature."
+     "extraStep": "Usually yes, but not always. While something melts or boils, the added energy does not raise its temperature.",
+     "showStep": true
     },
     {
      "id": "S15-R09-B01",
@@ -7598,7 +7607,8 @@
    "tossups": [
     {
      "id": "S12-R10-TU07",
-     "extraStep": "The question means the anode; the cathode uses other materials."
+     "extraStep": "The question means the anode, which is usually graphite. The cathode is made of other materials, often with cobalt, nickel or iron.",
+     "showStep": true
     },
     {
      "id": "S15-R08-TU14",
@@ -8298,7 +8308,7 @@
     },
     {
      "id": "S11-R16-B19",
-     "extraStep": "The strongest known hydrogen bond joins a fluoride ion, F⁻, to hydrogen fluoride, HF.",
+     "extraStep": "The fluoride ion is small and has a full negative charge, so it pulls very hard on the hydrogen in HF.",
      "showStep": true
     }
    ]
@@ -8750,7 +8760,7 @@
     },
     {
      "id": "S12-R17-B11",
-     "extraStep": "Vanadium pentoxide, V₂O₅, is the catalyst used to make sulfuric acid.",
+     "extraStep": "In making sulfuric acid, vanadium pentoxide, V₂O₅, speeds up the step that turns sulfur dioxide into sulfur trioxide. That gas is then made into the acid.",
      "showStep": true
     }
    ]
@@ -9803,7 +9813,7 @@
     },
     {
      "id": "S15-R05-TU04",
-     "extraStep": "It also asks for a square root."
+     "extraStep": "Make the power even: 4 × 10⁹ is 40 × 10⁸. The square root of 40 is about 6, and the square root of 10⁸ is 10⁴."
     }
    ],
    "bonuses": [
@@ -12376,7 +12386,7 @@
     },
     {
      "id": "S15-R01-TU13",
-     "extraStep": "Mycobacterium is the kind of bacterium that causes tuberculosis, a lung disease."
+     "extraStep": "Tuberculosis is caused by a bacterium, so antibiotics can treat it. It spreads through the air and mostly harms the lungs."
     }
    ],
    "bonuses": [
@@ -13406,7 +13416,7 @@
     },
     {
      "id": "S14-R02-B14",
-     "extraStep": "About 99 percent of all the species that ever lived are now extinct."
+     "extraStep": "Species die out all the time, not only in mass extinctions. Over billions of years that adds up to about 99 percent of all that ever lived."
     },
     {
      "id": "S14-R17-B18",
@@ -14004,7 +14014,7 @@
    "bonuses": [
     {
      "id": "S13-R09-B17",
-     "extraStep": "Cirrhosis is scarring of the liver."
+     "extraStep": "Heavy alcohol use or a long hepatitis infection can harm the liver for years. Scar tissue then takes the place of healthy cells, and this is cirrhosis."
     },
     {
      "id": "S12-R02-B02",
@@ -14881,7 +14891,7 @@
     },
     {
      "id": "S11-R14-B12",
-     "extraStep": "From least to most, the order is commercial, residential, transportation, industrial."
+     "extraStep": "Factories use the most and moving people and goods comes second. Homes use more than shops and offices."
     }
    ]
   },
@@ -15146,7 +15156,7 @@
     },
     {
      "id": "S11-R11-TU07",
-     "extraStep": "Wood is the largest biomass fuel in this list."
+     "extraStep": "Homes burn wood for heat, and paper and lumber mills burn their own wood waste. Together that is more than the other choices."
     }
    ],
    "bonuses": [
@@ -15908,7 +15918,7 @@
     },
     {
      "id": "S15-R07-TU10",
-     "extraStep": "Superfluidity was first seen in helium, near absolute zero."
+     "extraStep": "Helium stays liquid even near absolute zero, when every other gas has frozen solid. Below about 2 kelvins it flows with no friction."
     }
    ],
    "bonuses": [
@@ -16403,7 +16413,7 @@
     },
     {
      "id": "S14-R09-B10",
-     "extraStep": "Qubit is short for quantum bit, the basic unit of information in a quantum computer."
+     "extraStep": "Qubit is short for quantum bit. An ordinary bit is 0 or 1, but a qubit can be in a mix of both."
     }
    ]
   },
@@ -17452,7 +17462,7 @@
    "tossups": [
     {
      "id": "S16-R04-TU03",
-     "extraStep": "The spread of energies in a gas is the Maxwell-Boltzmann distribution."
+     "extraStep": "A few particles are slow, a few are very fast, and most are in between. The curve that shows this is the Maxwell-Boltzmann distribution."
     }
    ],
    "bonuses": [
@@ -17616,7 +17626,7 @@
    "bonuses": [
     {
      "id": "S12-R16-B23",
-     "extraStep": "Ammonia from nitrogen and hydrogen is made by the Haber, or Haber-Bosch, process."
+     "extraStep": "The process is named after Fritz Haber, and Carl Bosch made it work in factories. Its catalyst is iron."
     }
    ]
   },
@@ -18069,7 +18079,7 @@
    "tossups": [
     {
      "id": "S14-R09-TU15",
-     "extraStep": "The number of ways a system can be arranged is its entropy."
+     "extraStep": "Particles in a crystal are locked in place, so there are few arrangements. In a gas they can be almost anywhere, so the entropy is high."
     }
    ],
    "bonuses": [
@@ -18922,22 +18932,22 @@
   {
    "id": "locating-earthquakes",
    "name": "How three stations locate an earthquake",
-   "focus": "The time between the first P-wave and the first S-wave tells how far away an earthquake was, but not the direction. Circles drawn around three stations cross at one point, the epicenter.",
+   "focus": "The time between the first P-wave and the first S-wave tells how far away an earthquake was, but not the direction. Circles drawn around three stations meet at the epicenter, the point on the surface right above the focus, where the rock first broke.",
    "resourceId": "ck-earth-6-17",
    "whereToLook": "The main text of the page.",
    "showSteps": true,
    "tossups": [
     {
      "id": "S13-R12-TU02",
-     "extraStep": "Each station gives only a distance, which is a circle. Three circles cross at one spot, so three stations are needed."
+     "extraStep": "The key says 3. Three circles on a map give the epicenter, which is on the surface. The focus is underground below it, and finding its depth takes more data."
     },
     {
      "id": "S14-R07-TU13",
-     "extraStep": "Two circles can cross at two points, and the third circle shows which one is right. The answer is 3."
+     "extraStep": "Two circles can cross at two points, and the third shows which one is right. That point is the epicenter. The focus is underground below it, and its depth takes more data."
     },
     {
      "id": "S11-R12-TU19",
-     "extraStep": "It takes 3 circles, one from each station, to find a single crossing point."
+     "extraStep": "Each station gives one circle, and three circles meet at one point. That is the epicenter, on the surface right above the focus."
     }
    ],
    "bonuses": []
@@ -18945,7 +18955,7 @@
   {
    "id": "earthquake-scales",
    "name": "Magnitude and intensity",
-   "focus": "Magnitude measures the size of an earthquake, and each step up of 1 means about 32 times more energy. Intensity measures the shaking and damage at one place, on the Modified Mercalli scale.",
+   "focus": "Magnitude tells the size of an earthquake, and each step up of 1 means about 32 times more energy released. Intensity tells the shaking and damage at one place, on the Modified Mercalli scale.",
    "resourceId": "geology-9",
    "whereToLook": "The part headed 9.7.4 Earthquake Magnitude and Intensity.",
    "showSteps": true,
@@ -18960,7 +18970,7 @@
     },
     {
      "id": "S13-R04-TU15",
-     "extraStep": "Mercalli is the damage scale for earthquakes."
+     "extraStep": "The Modified Mercalli scale runs from I, not felt, to XII, total damage. It tells how strongly an earthquake shook one place."
     },
     {
      "id": "S11-R13-TU15",
@@ -18984,7 +18994,7 @@
     ],
     [
      "Moment magnitude",
-     "Size, from the energy released"
+     "Size, from the area of the fault that slipped, how far it slipped and how stiff the rock is"
     ],
     [
      "Modified Mercalli",
@@ -18995,7 +19005,7 @@
   {
    "id": "seismic-waves",
    "name": "P-waves and S-waves",
-   "focus": "P-waves push and pull the rock in the direction they travel, and they move fastest through solids, liquids and gases. S-waves shake the rock from side to side, are slower, and pass only through solids.",
+   "focus": "P-waves push and pull the rock in the direction they travel. They are the fastest and pass through solids, liquids and gases, while S-waves shake the rock from side to side, are slower, and pass only through solids.",
    "resourceId": "ck-earth-6-12",
    "whereToLook": "The main text of the page.",
    "showSteps": true,
@@ -19164,7 +19174,7 @@
     [
      "Paleozoic",
      "Ancient life",
-     "Cambrian, Ordovician, Silurian, Devonian, Permian"
+     "Cambrian, Ordovician, Silurian, Devonian, Carboniferous, Permian"
     ],
     [
      "Mesozoic",
@@ -19649,7 +19659,7 @@
     },
     {
      "id": "S13-R02-TU10",
-     "extraStep": "Rock made by cooling magma is igneous."
+     "extraStep": "Igneous comes from the Latin word for fire. Magma cools underground, which is called intrusive, and lava cools at the surface, which is called extrusive."
     },
     {
      "id": "S11-R05-TU13",
@@ -21294,7 +21304,7 @@
   {
    "id": "tides",
    "name": "Tides, the Moon and the Sun",
-   "focus": "The Moon's gravity raises the tides, and the Sun's smaller pull adds to it. Tides are largest, called spring tides, at new and full moon, and smallest, called neap tides, at the quarter moons.",
+   "focus": "The Sun pulls on Earth more strongly, but the Moon raises bigger tides because it is much closer. Tides are largest, called spring tides, at new and full moon, and smallest, called neap tides, at the quarter moons.",
    "resourceId": "ocean-11-1",
    "whereToLook": "The main text of the page.",
    "showSteps": true,
@@ -21307,11 +21317,11 @@
    "bonuses": [
     {
      "id": "S12-R01-B08",
-     "extraStep": "At new and full moon the Sun, Moon and Earth are in a line, so the pulls add up."
+     "extraStep": "At new and full moon the Sun, Moon and Earth are in a line, so their tidal effects add up."
     },
     {
      "id": "S14-R03-B16",
-     "extraStep": "A right angle gives a neap tide, and quarter moons are at a right angle. The Moon's pull is stronger than the Sun's, and tides slow Earth's spin."
+     "extraStep": "Quarter moons are at a right angle, which gives a neap tide. The Sun's pull is stronger, but the Moon's tidal effect is about twice as big because the Moon is much closer. Tides slow Earth's spin."
     },
     {
      "id": "S11-R16-B06",
@@ -21851,7 +21861,7 @@
   {
    "id": "lakes-and-wetlands",
    "name": "Lakes and wetlands",
-   "focus": "Most lakes have a river flowing out, but an endorheic lake does not, so water leaves only by evaporating and salt builds up. Lakes also mix from top to bottom, some twice a year and some never.",
+   "focus": "Most lakes have a river flowing out, but an endorheic lake does not, so water leaves mostly by evaporating and salt usually builds up. Lakes also mix from top to bottom, some twice a year and some never.",
    "resourceId": "ck-earth-8-10",
    "whereToLook": "The main text of the page.",
    "showSteps": true,
@@ -22149,7 +22159,7 @@
     },
     {
      "id": "S11-R02-B15",
-     "extraStep": "Cooler than normal means La Niña."
+     "extraStep": "La Niña is the cool side of the cycle and El Niño is the warm side. Strong trade winds push warm water west, and cold water rises near South America."
     }
    ],
    "table": [
@@ -22535,7 +22545,7 @@
    "bonuses": [
     {
      "id": "S12-R16-B19",
-     "extraStep": "Both usually turn counterclockwise in the north, so statement 1 is false. Tornado storms need warm and cold air together, and the strongest tornado winds top 480 kilometers per hour."
+     "extraStep": "Both usually turn counterclockwise in the north, so statement 1 is false. Tornado storms often form where warm and cold air meet, and the strongest tornado winds top 480 kilometers per hour."
     },
     {
      "id": "S12-R06-B19",
@@ -22548,7 +22558,7 @@
    "name": "Downbursts",
    "focus": "Not all damaging storm winds spin. A downburst is air that rushes down from a thunderstorm and spreads out when it hits the ground.",
    "resourceId": "downbursts",
-   "whereToLook": "The part headed 15.2.1. Attributes.",
+   "whereToLook": "The main text of the page.",
    "showSteps": true,
    "tossups": [],
    "bonuses": [
@@ -22630,7 +22640,7 @@
   {
    "id": "rain-snow-hail",
    "name": "Kinds of precipitation",
-   "focus": "Sleet is rain that freezes on its way down through cold air. Hail grows inside a thundercloud as strong winds keep lifting the ice, which adds layer after layer.",
+   "focus": "Sleet is rain that freezes on its way down through cold air. Hail grows inside a thundercloud as strong rising winds hold up the ice while very cold water drops freeze onto it.",
    "resourceId": "ck-earth-11-05",
    "whereToLook": "The main text of the page.",
    "showSteps": true,
@@ -23609,7 +23619,7 @@
     },
     {
      "id": "S14-R15-B06",
-     "extraStep": "The Sun will gently lose its outer layers, making a planetary nebula. Only heavy stars make supernova remnants."
+     "extraStep": "The Sun will gently lose its outer layers, making a planetary nebula. It is too light to explode and leave a supernova remnant."
     },
     {
      "id": "S13-R04-B01",
@@ -23873,7 +23883,7 @@
   {
    "id": "black-holes",
    "name": "Black holes",
-   "focus": "A black hole has gravity so strong that not even light can escape from close to it. We find black holes by the way they pull on stars and gas around them.",
+   "focus": "A black hole has a boundary called the event horizon, and nothing that crosses this boundary can escape, not even light. We find black holes by the way they pull on stars and gas around them.",
    "resourceId": "astro-24-6",
    "whereToLook": "The parts headed The Discovery of Stellar-Mass Black Holes and Feeding a Black Hole.",
    "showSteps": true,
@@ -23884,7 +23894,7 @@
     },
     {
      "id": "S11-R03-TU16",
-     "extraStep": "No light can leave it, so it looks black."
+     "extraStep": "Light that crosses the event horizon can never come back out. With no light coming from it, the object is black."
     },
     {
      "id": "S12-R04-TU01",
@@ -23953,7 +23963,7 @@
     },
     {
      "id": "S15-R07-TU09",
-     "extraStep": "They are between planets and stars, so they are brown dwarfs."
+     "extraStep": "They are too heavy to be planets and too light to fuse ordinary hydrogen as a star does. That is why they are called failed stars."
     },
     {
      "id": "S14-R13-TU15",
@@ -24083,7 +24093,7 @@
    "tossups": [
     {
      "id": "S14-R03-TU06",
-     "extraStep": "These are the three main shapes of galaxies."
+     "extraStep": "Edwin Hubble sorted galaxies by shape. Spirals are flat disks with arms, ellipticals are smooth and rounded, and irregulars have no clear shape."
     },
     {
      "id": "S13-R01-TU08",
@@ -24091,7 +24101,7 @@
     },
     {
      "id": "S16-R02-TU06",
-     "extraStep": "A galaxy is a bound system of billions of stars. A globular cluster has far fewer, and it is always round."
+     "extraStep": "A galaxy is a bound system of many millions or billions of stars. A globular cluster has far fewer, and it is a nearly round ball."
     },
     {
      "id": "S12-R08-TU18",
@@ -24969,7 +24979,7 @@
    "tossups": [
     {
      "id": "S14-R04-TU18",
-     "extraStep": "A day on Mars is 24 hours and 37 minutes."
+     "extraStep": "Mars spins once in about 24 hours and 37 minutes, so its day is only a little longer than ours."
     }
    ],
    "bonuses": [
@@ -25055,7 +25065,7 @@
     },
     {
      "id": "S14-R02-TU10",
-     "extraStep": "Things farther from the Sun are colder. Charon is with Pluto, the farthest one here."
+     "extraStep": "Things farther from the Sun get less sunlight, so they are usually colder. Charon is with Pluto, the farthest one here."
     }
    ],
    "bonuses": [
@@ -25265,7 +25275,7 @@
    "bonuses": [
     {
      "id": "S13-R07-B01",
-     "extraStep": "Mars has 2, Neptune about 16 and Jupiter over 90."
+     "extraStep": "Mars has 2, Neptune has 16 known moons and Jupiter has about 100. New ones are still being found, but the order stays the same."
     },
     {
      "id": "S15-R01-B07",
@@ -25335,7 +25345,7 @@
    "bonuses": [
     {
      "id": "S11-R07-B15",
-     "extraStep": "Ganymede is the largest, then Callisto, then Io, and Europa is the smallest."
+     "extraStep": "Ganymede is about 5,270 kilometers wide, Callisto 4,820, Io 3,640 and Europa 3,120."
     },
     {
      "id": "S11-R10-B18",
@@ -25733,7 +25743,7 @@
   {
    "id": "meteors",
    "name": "Meteors and meteor showers",
-   "focus": "A meteoroid is a small rock in space, a meteor is its streak of light in the air, and a meteorite is a piece that reaches the ground. Meteor showers happen when Earth passes through dust left by a comet.",
+   "focus": "A meteoroid is a small rock in space, a meteor is its streak of light in the air, and a meteorite is a piece that reaches the ground. Meteor showers happen when Earth passes through dust, usually left by a comet.",
    "resourceId": "astro-14-1",
    "whereToLook": "The parts headed Observing Meteors and Meteor Showers.",
    "showSteps": true,

@@ -1821,7 +1821,7 @@ test("a question with a caution mark that the reviews left out shows no card", (
 
 test("Biology questions show their own card with its reminder and table", () => {
   const miss = view(bonusAlone(byId.get("S13-R09-B17")!, false)).lastResult!.study! as { id: string; tip?: string };
-  assert.deepEqual([miss.id, miss.tip], ["liver", "Cirrhosis is scarring of the liver."]);
+  assert.deepEqual([miss.id, miss.tip], ["liver", "Heavy alcohol use or a long hepatitis infection can harm the liver for years. Scar tissue then takes the place of healthy cells, and this is cirrhosis."]);
   for (const [id, concept] of [["S13-R12-B23", "rods-and-cones"], ["S12-R17-TU01", "fungi"], ["S13-R16-TU10", "osmosis-and-tonicity"]]) assert.equal(studyCard(id!)?.id, concept, id);
   const tables = concepts.concepts.flatMap((c) => "table" in c && c.table ? [[c, c.table] as const] : []);
   assert.equal(tables.length, 76);
@@ -1847,7 +1847,7 @@ test("every scored Physics, Energy, Chemistry, Biology, and Earth and Space ques
 test("a question added to an older card brings its own reminder, and the older ones on it stay as they were", () => {
   assert.equal((studyCard("S12-R09-TU17") as { tip?: string }).tip, "Spintronics uses the spin of electrons as well as their charge.");
   const added = concepts.concepts.flatMap((c) => [...c.tossups, ...c.bonuses].filter((q) => "showStep" in q).map((q) => [c, q] as const));
-  assert.equal(added.length, 99);
+  assert.equal(added.length, 103);
   for (const [c, q] of added) {
     assert.ok("tip" in studyCard(q.id)!, q.id);
     if (!("showSteps" in c || "skill" in c)) for (const old of [...c.tossups, ...c.bonuses]) if (!("showStep" in old)) assert.ok(!("tip" in studyCard(old.id)!), old.id);
@@ -2007,6 +2007,13 @@ test("when the chosen sets have no new question on the concept, one from another
   assert.equal(row(...inSet).newInSet, null, "all sets were chosen already");
   assert.equal(setWithNew(unmapped.id, new Set()), null);
   assert.equal(history([solo(missedWave, "right")], {}).items[0]!.newInSet, null, "not after a correct answer");
+});
+
+test("the tides card tells the Sun's pull from the Moon's tidal effect, and three circles give the epicenter", () => {
+  const card = studyCard("S14-R03-B16") as unknown as { focus: string; tip: string };
+  assert.match(card.focus, /Sun pulls on Earth more strongly, but the Moon raises bigger tides/);
+  assert.doesNotMatch(JSON.stringify(card), /Moon's pull is stronger|Sun's smaller pull/);
+  for (const id of ["S13-R12-TU02", "S14-R07-TU13", "S11-R12-TU19"]) assert.match((studyCard(id) as unknown as { tip: string }).tip, /epicenter.*focus/, id);
 });
 
 test("only a bonus with no toss-up before it is counted as a bonus of its own", () => {
