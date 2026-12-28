@@ -2587,6 +2587,15 @@ test("the skills table counts each question once, from past answers too, and cha
     assert.equal(history(all, { skill: 3, result }).total, n, "a number opens its own questions");
   assert.deepEqual(skillProgress([]).map((r) => r.tried + r.right), SKILLS.map(() => 0));
 });
+test("the skill button counts what a suggested practice can ask, also when only caution questions are unheard", () => {
+  for (const { id } of SKILLS) {
+    const c: MatchConfig = { ...config, mode: "custom", skills: [id], suggested: true }, all = withSkill(id).filter((q) => !q.skipScoring);
+    const row = (heard: Question[]) => skillProgress([{ ...match("custom"), id: "old", phase: "finished", heard: Object.fromEntries(heard.map((q) => [q.id, "2026-01-01T00:00:00.000Z"])) }]).find((r) => r.skill === id)!;
+    assert.equal(row([]).practiceTotal, candidates(c, none()).pool.length, `skill ${id}`);
+    const plain = all.filter((q) => !q.caution);
+    assert.deepEqual([row([]).practiceLeft, row(plain).practiceLeft, row(plain).left, row(plain).total], [plain.length, 0, all.length - plain.length, all.length], `skill ${id}`);
+  }
+});
 test("the question being played does not change what is left of its skill", () => {
   const q = withSkill(4).find((x) => x.kind === "tossup")!, s = match("custom"), now = Date.now();
   Object.assign(s, { queue: [[q.id, null]], heard: { [q.id]: new Date(now).toISOString() }, events: [], phase: "tossup" });

@@ -435,6 +435,8 @@ export const GetPlayerStatsResponse = zod.object({
   "name": zod.string(),
   "total": zod.int().describe('Questions with this main skill'),
   "left": zod.int().describe('Of those, not read to the player yet'),
+  "practiceTotal": zod.int().describe('Questions a suggested practice may ask: without a caution mark'),
+  "practiceLeft": zod.int().describe('Of those, not read to the player yet'),
   "tried": zod.int(),
   "right": zod.int(),
   "wrong": zod.int(),

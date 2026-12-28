@@ -99,7 +99,7 @@ function Skills({ skills, onOpen }: { skills: SkillProgress[]; onOpen: Open }) {
           <p className="flex-1 min-w-[220px]">
             {next ? <><span className="font-medium">Practice next: {next.skill.name}.</span> {next.why === "weak" ? `${next.skill.right} of ${next.skill.tried} correct on the first chance.` : `${plural(next.skill.toReview, "question")} to review.`}</> : list.some((s) => s.tried) ? "No weak skill so far." : "No question on these skills yet. Choose General Science & Scientific Skills on the Play page to start."}
           </p>
-          {next && <SkillPractice skill={next.skill.skill} name={next.skill.name} known={next.skill} />}
+          {next && <SkillPractice skill={next.skill.skill} name={next.skill.name} known={{ left: next.skill.practiceLeft, total: next.skill.practiceTotal }} />}
         </div>
         <ul className="grid lg:grid-cols-2">
           {list.map((s) => {

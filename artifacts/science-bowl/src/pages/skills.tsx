@@ -29,7 +29,7 @@ export default function SkillsPage() {
                 </div>
                 <div className="grid gap-2">{s.cards.map((c) => <StudyCard key={c.id} study={c} shelf />)}</div>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-                  {mine && mine.total >= 4 && <SkillPractice skill={s.id} name={s.name} known={mine} />}
+                  {mine && mine.total >= 4 && <SkillPractice skill={s.id} name={s.name} known={{ left: mine.practiceLeft, total: mine.practiceTotal }} />}
                   {mine && mine.total < ENOUGH && <span className="text-muted-foreground">{mine.total === 0 ? "No question here has this as its main skill yet." : `Only ${mine.total} ${mine.total === 1 ? "question has" : "questions have"} this as the main skill.`}</span>}
                   {s.found > 0 && <Link href={`/bank?skill=${s.id}`} className="underline underline-offset-4 py-1" data-testid={`link-bank-skill-${s.id}`}>See {mine?.total === 0 ? `${s.found} related ${s.found === 1 ? "question" : "questions"}` : s.found === 1 ? "the question" : `all ${s.found} questions`}</Link>}
                 </div>
