@@ -3,7 +3,7 @@
 Status: approved. The app reads the same file. Lessons opened and read on 2026-12-27.
 This page is made from `artifacts/api-server/data/study-concepts.json` by `node scripts/study-concepts-review.mjs`. Change the JSON file, not this page.
 
-475 concepts, 415 lessons, 2001 questions (1008 toss-ups and 993 bonuses).
+506 concepts, 443 lessons, 2101 questions (1053 toss-ups and 1048 bonuses).
 
 ## Reviews so far
 
@@ -24,6 +24,7 @@ This page is made from `artifacts/api-server/data/study-concepts.json` by `node 
 - **Owner:** Chose to add the 17 General Science cards after these reviews, and 3 questions to cards already in the app.
 - **GPT and AGY, on Biology:** Both reviewed the first draft of 141 cards. The draft was then rewritten: science corrections, 8 new cards, two sentences where one was not enough, small tables, and extra steps that state the missing fact and are shown to players. Claude then checked the rewritten cards against all 760 questions in a separate review, and three were corrected. GPT and AGY have not seen the rewritten text.
 - **Claude, on the remaining Physics, Energy and Chemistry questions:** 138 new cards and 52 questions added to older cards, so every scored question in these subjects without a caution mark has a card. Some cards have one question. 137 of these questions had been left out of earlier batches; the owner asked for cards for them, and each has a reminder for players. A separate fact check asked for 10 corrections, which are made here. The owner asked to build them before outside reviews. GPT and AGY have not seen these cards yet.
+- **Claude, on the remaining Biology questions:** 31 new cards and 39 questions added to older cards, so every scored Biology question without a caution mark has a card, with a reminder for players. Three of them had been left out on purpose; their reminders say what is unusual about the question. The owner asked to build them before outside reviews. GPT and AGY have not seen these cards yet.
 
 ## Rules agreed for this and later batches
 
@@ -32,7 +33,7 @@ This page is made from `artifacts/api-server/data/study-concepts.json` by `node 
 - The card shows "Where to look" next to the lesson, and links to the section when the page has a stable link for it.
 - Extra-step questions stay. Loose matches stay out of a card, or join it with a reminder that gives the missing fact. A concept is never widened to get more questions.
 - A concept with no unseen question left still shows its card, and only hides "Try 1 new question on this concept".
-- Batches go one subject at a time, and start with concepts that have 3 or more questions. In Physics, Energy and Chemistry every scored question without a caution mark has a card, so some cards there have one question, and each such question has a reminder for players.
+- Batches go one subject at a time, and start with concepts that have 3 or more questions. In Physics, Energy, Chemistry and Biology every scored question without a caution mark has a card, so some cards there have one question, and each such question has a reminder for players.
 - A card for a scientific skill may have one question or none, because the Scientific skills page shows it without a question.
 
 ## What to check
@@ -222,7 +223,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Polymers are long chains of small units | [Polymerization - Addition Polymers](https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/25%3A_Organic_Chemistry/25.19%3A_Polymerization_-_Addition_Polymers) (CK-12 on LibreTexts) | S14-R04-TU07, S14-R12-TU07 | S13-R13-B03 |
 | Planning a fair test | [Fair tests: A do-it-yourself guide](https://undsci.berkeley.edu/fair-tests-a-do-it-yourself-guide/) (Understanding Science, UC Berkeley) | none | none |
 | Independent, dependent and controlled variables | [Variables](https://www.thenational.academy/teachers/programmes/science-secondary-ks3/units/solutions/lessons/variables) (Oak National Academy) | none | none |
-| Control groups and placebos | [1.4 Experimental Design and Ethics](https://openstax.org/books/introductory-statistics-2e/pages/1-4-experimental-design-and-ethics) (OpenStax Introductory Statistics 2e) | S13-R12-TU11, S16-R06-TU04 | none |
+| Control groups and placebos | [1.4 Experimental Design and Ethics](https://openstax.org/books/introductory-statistics-2e/pages/1-4-experimental-design-and-ethics) (OpenStax Introductory Statistics 2e) | S13-R12-TU11, S16-R06-TU04, S14-R06-TU14 | none |
 | Metric prefixes | [Metric (SI) Prefixes](https://www.nist.gov/pml/owm/metric-si-prefixes) (NIST) | S11-R07-TU14, S11-R09-TU06, S14-R01-TU23, S14-R03-TU14, S14-R09-TU17, S13-R17-TU06 | S12-R08-B04, S13-R08-B11 |
 | Changing units step by step | [1.2 Physical Quantities and Units](https://openstax.org/books/college-physics-2e/pages/1-2-physical-quantities-and-units) (OpenStax College Physics 2e) | S11-R08-TU05, S11-R10-TU16, S12-R09-TU07, S14-R02-TU23, S14-R07-TU05, S16-R05-TU13 | S12-R05-B14, S12-R10-B04, S12-R11-B14, S13-R04-B18, S13-R12-B17, S14-R02-B12, S14-R12-B05 |
 | Units of distance in space | [Cosmic Distances](https://science.nasa.gov/solar-system/cosmic-distances/) (NASA) | S12-R04-TU15, S12-R12-TU10, S12-R13-TU02 | S11-R11-B23, S12-R10-B06, S13-R02-B01 |
@@ -237,10 +238,10 @@ Please answer per concept: agree, change (say what), or remove.
 | Astronomers who changed our picture of space | [Planetary Motion: The History of an Idea That Launched the Scientific Revolution](https://science.nasa.gov/earth/earth-observatory/planetary-motion/) (NASA Earth Observatory) | S13-R04-TU01, S13-R07-TU21, S14-R05-TU05 | S12-R08-B02, S13-R01-B02, S14-R01-B19 |
 | Darwin and natural selection | [11.1 Discovering How Populations Change](https://openstax.org/books/concepts-biology/pages/11-1-discovering-how-populations-change) (OpenStax Concepts of Biology) | S11-R08-TU04, S14-R08-TU08, S15-R02-TU08 | none |
 | Jenner and the smallpox vaccine | [Smallpox: Vaccination](https://www.nlm.nih.gov/exhibition/smallpox/sp_vaccination.html) (National Library of Medicine) | S14-R03-TU12, S16-R09-TU06 | none |
-| Carbohydrates | [2.3 Biological Molecules](https://openstax.org/books/concepts-biology/pages/2-3-biological-molecules) (OpenStax Concepts of Biology) | S12-R03-TU08, S12-R05-TU13, S13-R07-TU14, S15-R07-TU06, S12-R06-TU06, S14-R14-TU08 | S12-R07-B04, S11-R11-B10 |
-| Lipids | [2.3 Biological Molecules](https://openstax.org/books/concepts-biology/pages/2-3-biological-molecules) (OpenStax Concepts of Biology) | S12-R08-TU17 | S11-R02-B14, S12-R11-B09, S14-R14-B21, S16-R06-B04 |
+| Carbohydrates | [2.3 Biological Molecules](https://openstax.org/books/concepts-biology/pages/2-3-biological-molecules) (OpenStax Concepts of Biology) | S12-R03-TU08, S12-R05-TU13, S13-R07-TU14, S15-R07-TU06, S12-R06-TU06, S14-R14-TU08, S14-R04-TU05 | S12-R07-B04, S11-R11-B10 |
+| Lipids | [2.3 Biological Molecules](https://openstax.org/books/concepts-biology/pages/2-3-biological-molecules) (OpenStax Concepts of Biology) | S12-R08-TU17, S15-R05-TU08 | S11-R02-B14, S12-R11-B09, S14-R14-B21, S16-R06-B04 |
 | Proteins are built from amino acids | [What are proteins?](https://askabiologist.asu.edu/venom/what-are-proteins) (Ask A Biologist, Arizona State University) | S11-R04-TU11, S13-R03-TU18, S13-R05-TU04, S13-R06-TU15, S14-R02-TU21, S11-R03-TU08 | S12-R13-B21, S14-R16-B15, S12-R06-B10 |
-| Levels of protein structure | [3.4 Proteins](https://openstax.org/books/biology-2e/pages/3-4-proteins) (OpenStax Biology 2e) | S11-R06-TU22, S12-R11-TU03 | S12-R07-B22 |
+| Levels of protein structure | [3.4 Proteins](https://openstax.org/books/biology-2e/pages/3-4-proteins) (OpenStax Biology 2e) | S11-R06-TU22, S12-R11-TU03 | S12-R07-B22, S12-R17-B01, S12-R16-B04 |
 | Keratin | [5.1 Layers of the Skin](https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin) (OpenStax Anatomy and Physiology 2e) | S12-R17-TU13, S14-R17-TU19 | S13-R11-B15, S13-R07-B11 |
 | Enzymes are catalysts | [4.1 Energy and Metabolism](https://openstax.org/books/concepts-biology/pages/4-1-energy-and-metabolism) (OpenStax Concepts of Biology) | S11-R01-TU10, S13-R14-TU08, S14-R07-TU12 | S13-R08-B05, S12-R04-B07 |
 | Active sites, inhibitors and cofactors | [6.5 Enzymes](https://openstax.org/books/biology-2e/pages/6-5-enzymes) (OpenStax Biology 2e) | S12-R03-TU12, S11-R15-TU05, S13-R06-TU10 | S16-R04-B14, S12-R02-B05 |
@@ -252,23 +253,23 @@ Please answer per concept: agree, change (say what), or remove.
 | Oxygen in photosynthesis comes from water | [5.2 The Light-Dependent Reactions of Photosynthesis](https://openstax.org/books/concepts-biology/pages/5-2-the-light-dependent-reactions-of-photosynthesis) (OpenStax Concepts of Biology) | S11-R12-TU09, S15-R06-TU11, S12-R14-TU08, S13-R05-TU12 | none |
 | Chloroplasts | [5.1 Overview of Photosynthesis](https://openstax.org/books/concepts-biology/pages/5-1-overview-of-photosynthesis) (OpenStax Concepts of Biology) | S11-R02-TU10, S11-R11-TU10, S14-R06-TU01, S16-R03-TU17, S12-R16-TU22, S13-R12-TU15, S14-R02-TU09 | S13-R03-B22, S12-R16-B17, S14-R17-B09 |
 | Light reactions make ATP and NADPH | [5.2 The Light-Dependent Reactions of Photosynthesis](https://openstax.org/books/concepts-biology/pages/5-2-the-light-dependent-reactions-of-photosynthesis) (OpenStax Concepts of Biology) | S14-R16-TU09 | S11-R07-B18, S13-R17-B16 |
-| Cellular respiration | [4.3 Citric Acid Cycle and Oxidative Phosphorylation](https://openstax.org/books/concepts-biology/pages/4-3-citric-acid-cycle-and-oxidative-phosphorylation) (OpenStax Concepts of Biology) | S11-R16-TU04, S14-R01-TU01, S11-R04-TU03, S12-R07-TU11 | S12-R01-B01, S14-R08-B17, S14-R06-B12 |
+| Cellular respiration | [4.3 Citric Acid Cycle and Oxidative Phosphorylation](https://openstax.org/books/concepts-biology/pages/4-3-citric-acid-cycle-and-oxidative-phosphorylation) (OpenStax Concepts of Biology) | S11-R16-TU04, S14-R01-TU01, S11-R04-TU03, S12-R07-TU11, S13-R12-TU05 | S12-R01-B01, S14-R08-B17, S14-R06-B12 |
 | Glycolysis | [4.2 Glycolysis](https://openstax.org/books/concepts-biology/pages/4-2-glycolysis) (OpenStax Concepts of Biology) | S11-R10-TU20, S12-R10-TU16, S14-R08-TU13, S16-R06-TU16, S11-R08-TU13 | S11-R07-B08, S11-R09-B21, S12-R15-B12 |
 | The citric acid cycle | [4.3 Citric Acid Cycle and Oxidative Phosphorylation](https://openstax.org/books/concepts-biology/pages/4-3-citric-acid-cycle-and-oxidative-phosphorylation) (OpenStax Concepts of Biology) | S12-R08-TU10, S13-R15-TU12 | S12-R12-B15, S13-R02-B08, S16-R02-B03, S11-R07-B22 |
 | Mitochondria | [3.3 Eukaryotic Cells](https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells) (OpenStax Concepts of Biology) | S16-R05-TU15, S11-R13-TU01, S15-R07-TU05 | S11-R01-B04 |
 | Fermentation | [4.4 Fermentation](https://openstax.org/books/concepts-biology/pages/4-4-fermentation) (OpenStax Concepts of Biology) | S12-R06-TU16, S16-R08-TU01 | S12-R05-B10, S13-R06-B06 |
 | The endosymbiotic theory | [13.2 Eukaryotic Origins](https://openstax.org/books/concepts-biology/pages/13-2-eukaryotic-origins) (OpenStax Concepts of Biology) | none | S11-R06-B22, S12-R09-B18, S13-R05-B06 |
 | Prokaryotes and eukaryotes | [3.2 Comparing Prokaryotic and Eukaryotic Cells](https://openstax.org/books/concepts-biology/pages/3-2-comparing-prokaryotic-and-eukaryotic-cells) (OpenStax Concepts of Biology) | S11-R05-TU06, S12-R01-TU01, S13-R03-TU22, S14-R06-TU22, S11-R06-TU06, S12-R04-TU18, S12-R16-TU10, S14-R10-TU06 | S11-R05-B01, S13-R05-B20, S13-R07-B02, S16-R01-B13, S16-R03-B11, S15-R04-B06 |
-| Plant cells and animal cells | [3.3 Eukaryotic Cells](https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells) (OpenStax Concepts of Biology) | S12-R07-TU02, S15-R01-TU09, S12-R02-TU02 | S11-R09-B09, S12-R06-B20 |
-| Ribosomes | [Ribosome](https://www.genome.gov/genetics-glossary/Ribosome) (National Human Genome Research Institute) | S11-R09-TU23, S12-R01-TU22, S14-R09-TU07, S16-R04-TU14, S13-R06-TU22 | none |
+| Plant cells and animal cells | [3.3 Eukaryotic Cells](https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells) (OpenStax Concepts of Biology) | S12-R07-TU02, S15-R01-TU09, S12-R02-TU02, S13-R15-TU16 | S11-R09-B09, S12-R06-B20 |
+| Ribosomes | [Ribosome](https://www.genome.gov/genetics-glossary/Ribosome) (National Human Genome Research Institute) | S11-R09-TU23, S12-R01-TU22, S14-R09-TU07, S16-R04-TU14, S13-R06-TU22 | S12-R11-B03 |
 | The nucleus and nucleolus | [3.3 Eukaryotic Cells](https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells) (OpenStax Concepts of Biology) | S14-R07-TU22, S14-R08-TU04 | S11-R09-B23, S13-R01-B07 |
 | The endoplasmic reticulum and Golgi | [3.3 Eukaryotic Cells](https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells) (OpenStax Concepts of Biology) | S12-R01-TU13, S12-R06-TU20, S16-R02-TU15, S11-R05-TU09 | none |
 | Lysosomes | [3.3 Eukaryotic Cells](https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells) (OpenStax Concepts of Biology) | S11-R05-TU21, S14-R02-TU08 | S12-R11-B06 |
 | The cytoskeleton | [3.3 Eukaryotic Cells](https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells) (OpenStax Concepts of Biology) | S11-R04-TU21, S15-R07-TU01 | S11-R03-B13, S12-R03-B18, S12-R06-B22, S12-R10-B03, S15-R03-B06 |
 | How single cells move | [13.3 Protists](https://openstax.org/books/concepts-biology/pages/13-3-protists) (OpenStax Concepts of Biology) | S11-R03-TU21 | S14-R02-B05, S12-R06-B09, S13-R06-B20 |
 | The four types of tissue | [4.1 Types of Tissues](https://openstax.org/books/anatomy-and-physiology-2e/pages/4-1-types-of-tissues) (OpenStax Anatomy and Physiology 2e) | none | S14-R07-B12, S12-R07-B14, S12-R12-B11, S11-R16-B15 |
-| The cell membrane | [3.4 The Cell Membrane](https://openstax.org/books/concepts-biology/pages/3-4-the-cell-membrane) (OpenStax Concepts of Biology) | S11-R01-TU22, S12-R05-TU16, S15-R10-TU08, S16-R04-TU08, S12-R08-TU14 | none |
-| Osmosis and passive transport | [3.5 Passive Transport](https://openstax.org/books/concepts-biology/pages/3-5-passive-transport) (OpenStax Concepts of Biology) | S11-R02-TU06, S11-R08-TU19, S12-R11-TU06, S13-R08-TU17, S14-R05-TU19, S13-R16-TU10 | S11-R02-B10, S11-R02-B06, S16-R05-B15, S12-R16-B22 |
+| The cell membrane | [3.4 The Cell Membrane](https://openstax.org/books/concepts-biology/pages/3-4-the-cell-membrane) (OpenStax Concepts of Biology) | S11-R01-TU22, S12-R05-TU16, S15-R10-TU08, S16-R04-TU08, S12-R08-TU14, S16-R07-TU18 | none |
+| Osmosis and passive transport | [3.5 Passive Transport](https://openstax.org/books/concepts-biology/pages/3-5-passive-transport) (OpenStax Concepts of Biology) | S11-R02-TU06, S11-R08-TU19, S12-R11-TU06, S13-R08-TU17, S14-R05-TU19, S13-R16-TU10 | S11-R02-B10, S11-R02-B06, S16-R05-B15, S12-R16-B22, S14-R11-B04 |
 | Active transport | [3.6 Active Transport](https://openstax.org/books/concepts-biology/pages/3-6-active-transport) (OpenStax Concepts of Biology) | S16-R02-TU03 | S11-R03-B21, S13-R10-B18, S11-R10-B14 |
 | The phases of mitosis | [6.2 The Cell Cycle](https://openstax.org/books/concepts-biology/pages/6-2-the-cell-cycle) (OpenStax Concepts of Biology) | S11-R12-TU16, S12-R13-TU04, S12-R14-TU21 | S12-R03-B12, S12-R05-B06, S12-R07-B17, S13-R01-B13, S12-R15-B23, S14-R03-B04 |
 | Mitosis makes two identical cells | [Mitosis](https://www.genome.gov/genetics-glossary/Mitosis) (National Human Genome Research Institute) | S11-R07-TU22, S12-R02-TU14 | S11-R09-B13 |
@@ -276,7 +277,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Meiosis | [7.2 Meiosis](https://openstax.org/books/concepts-biology/pages/7-2-meiosis) (OpenStax Concepts of Biology) | S14-R04-TU08, S12-R17-TU20 | S13-R06-B09, S14-R11-B14, S14-R11-B01 |
 | Crossing over | [7.2 Meiosis](https://openstax.org/books/concepts-biology/pages/7-2-meiosis) (OpenStax Concepts of Biology) | S11-R10-TU14 | S11-R01-B22, S12-R09-B21, S12-R12-B05, S14-R09-B23, S15-R01-B04 |
 | Haploid and diploid cells | [Diploid](https://www.genome.gov/genetics-glossary/Diploid) (National Human Genome Research Institute) | S11-R11-TU21, S14-R13-TU23 | S12-R01-B22 |
-| Sister chromatids and centromeres | [Centromere](https://www.genome.gov/genetics-glossary/Centromere) (National Human Genome Research Institute) | S14-R10-TU13, S14-R11-TU11 | S14-R15-B12 |
+| Sister chromatids and centromeres | [Centromere](https://www.genome.gov/genetics-glossary/Centromere) (National Human Genome Research Institute) | S14-R10-TU13, S14-R11-TU11 | S14-R15-B12, S11-R04-B01 |
 | DNA packing: chromatin and histones | [Chromatin](https://www.genome.gov/genetics-glossary/Chromatin) (National Human Genome Research Institute) | S12-R14-TU04 | S13-R02-B05, S14-R02-B04 |
 | Extra or missing chromosomes | [7.3 Variations in Meiosis](https://openstax.org/books/concepts-biology/pages/7-3-variations-in-meiosis) (OpenStax Concepts of Biology) | S12-R04-TU22, S16-R03-TU05, S12-R09-TU14, S14-R10-TU21, S14-R15-TU07 | S12-R08-B10, S12-R09-B06, S12-R17-B20 |
 | Programmed cell death | [Apoptosis](https://www.genome.gov/genetics-glossary/apoptosis) (National Human Genome Research Institute) | S12-R10-TU13, S14-R15-TU03 | S16-R05-B09 |
@@ -284,24 +285,24 @@ Please answer per concept: agree, change (say what), or remove.
 | From gene to mRNA to protein | [9.3 Transcription](https://openstax.org/books/concepts-biology/pages/9-3-transcription) (OpenStax Concepts of Biology) | S11-R07-TU02, S13-R17-TU01 | S14-R01-B07, S16-R01-B01, S13-R16-B22, S15-R06-B12 |
 | Codons and tRNA | [9.4 Translation](https://openstax.org/books/concepts-biology/pages/9-4-translation) (OpenStax Concepts of Biology) | S11-R11-TU19 | S12-R17-B13, S11-R05-B21, S12-R10-B16 |
 | DNA bases and base pairs | [9.1 The Structure of DNA](https://openstax.org/books/concepts-biology/pages/9-1-the-structure-of-dna) (OpenStax Concepts of Biology) | S14-R10-TU04, S15-R04-TU01, S16-R04-TU05, S11-R10-TU22 | S12-R03-B02, S12-R11-B21, S11-R05-B06 |
-| Genes and nucleic acids | [Gene](https://www.genome.gov/genetics-glossary/Gene) (National Human Genome Research Institute) | S14-R01-TU18, S14-R02-TU02 | S12-R04-B18 |
+| Genes and nucleic acids | [Gene](https://www.genome.gov/genetics-glossary/Gene) (National Human Genome Research Institute) | S14-R01-TU18, S14-R02-TU02, S11-R07-TU08 | S12-R04-B18 |
 | DNA replication | [9.2 DNA Replication](https://openstax.org/books/concepts-biology/pages/9-2-dna-replication) (OpenStax Concepts of Biology) | S11-R17-TU02, S16-R01-TU07 | S11-R15-B11, S12-R12-B23, S13-R04-B08, S15-R02-B08 |
-| How cells control their genes | [9.5 How Genes Are Regulated](https://openstax.org/books/concepts-biology/pages/9-5-how-genes-are-regulated) (OpenStax Concepts of Biology) | S12-R12-TU04, S14-R17-TU22, S15-R08-TU05, S12-R14-TU14 | S12-R17-B08, S14-R02-B21, S15-R01-B09 |
+| How cells control their genes | [9.5 How Genes Are Regulated](https://openstax.org/books/concepts-biology/pages/9-5-how-genes-are-regulated) (OpenStax Concepts of Biology) | S12-R12-TU04, S14-R17-TU22, S15-R08-TU05, S12-R14-TU14, S15-R09-TU14 | S12-R17-B08, S14-R02-B21, S15-R01-B09 |
 | Alleles, genotype and phenotype | [8.2 Laws of Inheritance](https://openstax.org/books/concepts-biology/pages/8-2-laws-of-inheritance) (OpenStax Concepts of Biology) | S12-R05-TU06, S12-R12-TU15, S13-R05-TU20, S14-R07-TU03, S12-R05-TU10 | none |
 | Punnett squares | [8.2 Laws of Inheritance](https://openstax.org/books/concepts-biology/pages/8-2-laws-of-inheritance) (OpenStax Concepts of Biology) | S11-R02-TU02, S12-R09-TU08 | S11-R07-B04, S13-R07-B22, S15-R05-B08, S14-R14-B08, S14-R16-B21 |
 | Codominance and incomplete dominance | [8.3 Extensions of the Laws of Inheritance](https://openstax.org/books/concepts-biology/pages/8-3-extensions-of-the-laws-of-inheritance) (OpenStax Concepts of Biology) | none | S12-R06-B06, S13-R05-B13, S14-R01-B13 |
 | ABO blood types | [Blood typing: MedlinePlus Medical Encyclopedia](https://medlineplus.gov/ency/article/003345.htm) (MedlinePlus, National Library of Medicine) | none | S14-R16-B17, S13-R11-B21, S14-R05-B19 |
 | Sex-linked traits | [Sex Linked](https://www.genome.gov/genetics-glossary/Sex-Linked) (National Human Genome Research Institute) | none | S11-R03-B08, S12-R09-B14, S14-R06-B17 |
 | Mendel's laws | [8.2 Laws of Inheritance](https://openstax.org/books/concepts-biology/pages/8-2-laws-of-inheritance) (OpenStax Concepts of Biology) | S12-R09-TU18 | S12-R10-B13, S14-R02-B08 |
-| Types of mutation | [What kinds of gene variants are possible?: MedlinePlus Genetics](https://medlineplus.gov/genetics/understanding/mutationsanddisorders/possiblemutations/) (MedlinePlus, National Library of Medicine) | S14-R11-TU14, S15-R01-TU14 | S13-R16-B17, S14-R17-B11, S15-R06-B02, S15-R07-B01, S16-R08-B07 |
+| Types of mutation | [What kinds of gene variants are possible?: MedlinePlus Genetics](https://medlineplus.gov/genetics/understanding/mutationsanddisorders/possiblemutations/) (MedlinePlus, National Library of Medicine) | S14-R11-TU14, S15-R01-TU14, S11-R02-TU14 | S13-R16-B17, S14-R17-B11, S15-R06-B02, S15-R07-B01, S16-R08-B07, S12-R16-B08 |
 | Dominant and recessive disorders | [What are the different ways a genetic condition can be inherited?: MedlinePlus Genetics](https://medlineplus.gov/genetics/understanding/inheritance/inheritancepatterns/) (MedlinePlus, National Library of Medicine) | S14-R16-TU17 | S11-R04-B03, S13-R15-B19 |
 | Restriction enzymes and plasmids | [10.1 Cloning and Genetic Engineering](https://openstax.org/books/concepts-biology/pages/10-1-cloning-and-genetic-engineering) (OpenStax Concepts of Biology) | S13-R14-TU14, S15-R02-TU12, S14-R14-TU05 | S16-R05-B03 |
 | DNA sequencing | [17.3 Whole-Genome Sequencing](https://openstax.org/books/biology-2e/pages/17-3-whole-genome-sequencing) (OpenStax Biology 2e) | S11-R11-TU17, S14-R12-TU23, S12-R11-TU10 | none |
-| What a virus is | [Virus](https://www.genome.gov/genetics-glossary/Virus) (National Human Genome Research Institute) | S11-R03-TU02, S14-R08-TU07, S15-R05-TU02 | S13-R04-B22, S13-R07-B04, S15-R09-B03 |
+| What a virus is | [Virus](https://www.genome.gov/genetics-glossary/Virus) (National Human Genome Research Institute) | S11-R03-TU02, S14-R08-TU07, S15-R05-TU02, S11-R15-TU13 | S13-R04-B22, S13-R07-B04, S15-R09-B03 |
 | Bacteriophages | [21.2 Virus Infections and Hosts](https://openstax.org/books/biology-2e/pages/21-2-virus-infections-and-hosts) (OpenStax Biology 2e) | S13-R05-TU16, S11-R06-TU15 | S11-R10-B22, S11-R04-B14, S13-R13-B17, S15-R09-B09 |
 | Retroviruses and HIV | [17.1 Viruses](https://openstax.org/books/concepts-biology/pages/17-1-viruses) (OpenStax Concepts of Biology) | S11-R16-TU23, S13-R12-TU18, S12-R09-TU03, S11-R17-TU20 | S14-R09-B02 |
-| Fungi | [13.4 Fungi](https://openstax.org/books/concepts-biology/pages/13-4-fungi) (OpenStax Concepts of Biology) | S13-R01-TU22, S13-R03-TU02, S14-R14-TU13, S15-R02-TU02, S12-R17-TU01 | S11-R06-B09, S15-R03-B12, S16-R06-B10, S11-R15-B17 |
-| Protists | [13.3 Protists](https://openstax.org/books/concepts-biology/pages/13-3-protists) (OpenStax Concepts of Biology) | S13-R02-TU21, S13-R11-TU15 | S15-R04-B01, S13-R14-B21, S14-R04-B08 |
+| Fungi | [13.4 Fungi](https://openstax.org/books/concepts-biology/pages/13-4-fungi) (OpenStax Concepts of Biology) | S13-R01-TU22, S13-R03-TU02, S14-R14-TU13, S15-R02-TU02, S12-R17-TU01 | S11-R06-B09, S15-R03-B12, S16-R06-B10, S11-R15-B17, S13-R09-B08 |
+| Protists | [13.3 Protists](https://openstax.org/books/concepts-biology/pages/13-3-protists) (OpenStax Concepts of Biology) | S13-R02-TU21, S13-R11-TU15 | S15-R04-B01, S13-R14-B21, S14-R04-B08, S12-R16-B10 |
 | Archaea | [13.1 Prokaryotic Diversity](https://openstax.org/books/concepts-biology/pages/13-1-prokaryotic-diversity) (OpenStax Concepts of Biology) | S11-R09-TU09, S12-R12-TU05, S12-R15-TU16 | S11-R01-B15, S13-R08-B22 |
 | Binary fission and asexual reproduction | [6.4 Prokaryotic Cell Division](https://openstax.org/books/concepts-biology/pages/6-4-prokaryotic-cell-division) (OpenStax Concepts of Biology) | S11-R09-TU13, S12-R07-TU14, S16-R09-TU12 | S13-R04-B02, S14-R09-B20 |
 | Bacteria shapes and endospores | [3.3 Unique Characteristics of Prokaryotic Cells](https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells) (OpenStax Microbiology) | S13-R10-TU03, S13-R11-TU21 | S14-R03-B21 |
@@ -311,7 +312,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Which germs cause which diseases | [Infectious Disease](https://medlineplus.gov/infectiousdiseases.html) (MedlinePlus, National Library of Medicine) | S15-R02-TU03, S15-R01-TU13 | S13-R10-B16, S14-R15-B07, S13-R15-B23 |
 | Plants with and without vascular tissue | [14.1 The Plant Kingdom](https://openstax.org/books/concepts-biology/pages/14-1-the-plant-kingdom) (OpenStax Concepts of Biology) | S11-R01-TU15 | S11-R05-B15, S13-R10-B13, S14-R12-B23, S15-R02-B02, S15-R03-B02 |
 | Gymnosperms | [14.3 Seed Plants: Gymnosperms](https://openstax.org/books/concepts-biology/pages/14-3-seed-plants-gymnosperms) (OpenStax Concepts of Biology) | none | S13-R02-B02, S13-R05-B10, S14-R04-B12 |
-| Flowering plants | [14.4 Seed Plants: Angiosperms](https://openstax.org/books/concepts-biology/pages/14-4-seed-plants-angiosperms) (OpenStax Concepts of Biology) | S11-R03-TU13, S13-R07-TU17, S13-R14-TU21, S12-R17-TU16 | S14-R17-B19, S13-R13-B21 |
+| Flowering plants | [14.4 Seed Plants: Angiosperms](https://openstax.org/books/concepts-biology/pages/14-4-seed-plants-angiosperms) (OpenStax Concepts of Biology) | S11-R03-TU13, S13-R07-TU17, S13-R14-TU21, S12-R17-TU16, S14-R16-TU10 | S14-R17-B19, S13-R13-B21, S14-R16-B10 |
 | Xylem and phloem | [30.5 Transport of Water and Solutes in Plants](https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants) (OpenStax Biology 2e) | S11-R07-TU04, S11-R16-TU11, S13-R03-TU12 | S11-R08-B04, S13-R12-B18, S14-R03-B09, S15-R02-B13 |
 | Stomata | [30.4 Leaves](https://openstax.org/books/biology-2e/pages/30-4-leaves) (OpenStax Biology 2e) | S11-R04-TU01, S13-R09-TU03, S14-R17-TU05, S15-R08-TU10 | none |
 | Meristems | [14.1 The Plant Kingdom](https://openstax.org/books/concepts-biology/pages/14-1-the-plant-kingdom) (OpenStax Concepts of Biology) | S11-R15-TU11, S13-R08-TU05 | S13-R04-B07 |
@@ -319,19 +320,19 @@ Please answer per concept: agree, change (say what), or remove.
 | The organs of a plant | [30.1 The Plant Body](https://openstax.org/books/biology-2e/pages/30-1-the-plant-body) (OpenStax Biology 2e) | S13-R17-TU13, S11-R10-TU05 | S12-R15-B03, S14-R06-B10 |
 | How animals communicate | [Ant Colony](https://askabiologist.asu.edu/explore/secrets-superorganism) (Ask A Biologist, Arizona State University) | S13-R09-TU06, S14-R10-TU18 | S13-R03-B02, S11-R06-B15 |
 | Imprinting and altruism | [45.7 Behavioral Biology: Proximate and Ultimate Causes of Behavior](https://openstax.org/books/biology-2e/pages/45-7-behavioral-biology-proximate-and-ultimate-causes-of-behavior) (OpenStax Biology 2e) | none | S15-R07-B06, S16-R04-B02, S15-R07-B11 |
-| Germ layers | [18.2 Development and Organogenesis](https://openstax.org/books/concepts-biology/pages/18-2-development-and-organogenesis) (OpenStax Concepts of Biology) | S11-R17-TU16 | S13-R14-B04, S16-R07-B06 |
+| Germ layers | [18.2 Development and Organogenesis](https://openstax.org/books/concepts-biology/pages/18-2-development-and-organogenesis) (OpenStax Concepts of Biology) | S11-R17-TU16 | S13-R14-B04, S16-R07-B06, S13-R12-B05 |
 | The amniotic egg | [29.4 Reptiles](https://openstax.org/books/biology-2e/pages/29-4-reptiles) (OpenStax Biology 2e) | S12-R10-TU09, S13-R14-TU04, S13-R06-TU09 | S13-R13-B12 |
 | Body symmetry | [27.2 Features Used to Classify Animals](https://openstax.org/books/biology-2e/pages/27-2-features-used-to-classify-animals) (OpenStax Biology 2e) | S12-R08-TU22, S12-R14-TU18, S13-R02-TU14, S14-R12-TU18, S14-R01-TU22 | S11-R01-B21 |
-| Arthropods | [15.3 Flatworms, Nematodes, and Arthropods](https://openstax.org/books/concepts-biology/pages/15-3-flatworms-nematodes-and-arthropods) (OpenStax Concepts of Biology) | S11-R14-TU19, S13-R06-TU06, S15-R01-TU04, S13-R01-TU04, S15-R05-TU13, S13-R16-TU14 | S13-R10-B09, S16-R03-B05, S13-R11-B03 |
-| Sponges and cnidarians | [15.2 Sponges and Cnidarians](https://openstax.org/books/concepts-biology/pages/15-2-sponges-and-cnidarians) (OpenStax Concepts of Biology) | S13-R05-TU13 | S11-R14-B19, S12-R02-B14, S13-R11-B13, S14-R13-B20, S11-R17-B16 |
+| Arthropods | [15.3 Flatworms, Nematodes, and Arthropods](https://openstax.org/books/concepts-biology/pages/15-3-flatworms-nematodes-and-arthropods) (OpenStax Concepts of Biology) | S11-R14-TU19, S13-R06-TU06, S15-R01-TU04, S13-R01-TU04, S15-R05-TU13, S13-R16-TU14 | S13-R10-B09, S16-R03-B05, S13-R11-B03, S12-R08-B22, S11-R11-B21, S14-R07-B04 |
+| Sponges and cnidarians | [15.2 Sponges and Cnidarians](https://openstax.org/books/concepts-biology/pages/15-2-sponges-and-cnidarians) (OpenStax Concepts of Biology) | S13-R05-TU13, S16-R04-TU02 | S11-R14-B19, S12-R02-B14, S13-R11-B13, S14-R13-B20, S11-R17-B16 |
 | Mollusks | [15.4 Mollusks and Annelids](https://openstax.org/books/concepts-biology/pages/15-4-mollusks-and-annelids) (OpenStax Concepts of Biology) | none | S13-R06-B22, S13-R12-B15, S14-R15-B03 |
 | Segmented worms | [15.4 Mollusks and Annelids](https://openstax.org/books/concepts-biology/pages/15-4-mollusks-and-annelids) (OpenStax Concepts of Biology) | S13-R01-TU18, S13-R13-TU21 | S12-R09-B08, S14-R08-B01 |
 | Chordates | [15.5 Echinoderms and Chordates](https://openstax.org/books/concepts-biology/pages/15-5-echinoderms-and-chordates) (OpenStax Concepts of Biology) | S12-R02-TU21, S12-R14-TU11, S13-R02-TU08, S16-R06-TU10, S13-R07-TU02 | none |
 | Mammals | [15.6 Vertebrates](https://openstax.org/books/concepts-biology/pages/15-6-vertebrates) (OpenStax Concepts of Biology) | S13-R01-TU13, S13-R02-TU02, S15-R04-TU06, S15-R02-TU13 | S12-R10-B09, S14-R08-B20, S13-R13-B09, S13-R02-B14 |
 | Sharks, rays and bony fish | [15.6 Vertebrates](https://openstax.org/books/concepts-biology/pages/15-6-vertebrates) (OpenStax Concepts of Biology) | S14-R15-TU12 | S13-R15-B12, S16-R07-B18, S16-R07-B12 |
 | Amphibians | [15.6 Vertebrates](https://openstax.org/books/concepts-biology/pages/15-6-vertebrates) (OpenStax Concepts of Biology) | S14-R05-TU21, S12-R12-TU11 | S13-R09-B18 |
-| Taxonomic ranks and scientific names | [12.1 Organizing Life on Earth](https://openstax.org/books/concepts-biology/pages/12-1-organizing-life-on-earth) (OpenStax Concepts of Biology) | S11-R01-TU21, S13-R08-TU10, S12-R03-TU02, S14-R03-TU17, S16-R02-TU09 | none |
-| The three domains of life | [12.1 Organizing Life on Earth](https://openstax.org/books/concepts-biology/pages/12-1-organizing-life-on-earth) (OpenStax Concepts of Biology) | S12-R08-TU05, S13-R01-TU20, S13-R11-TU04, S13-R12-TU12, S14-R03-TU10, S16-R09-TU15 | none |
+| Taxonomic ranks and scientific names | [12.1 Organizing Life on Earth](https://openstax.org/books/concepts-biology/pages/12-1-organizing-life-on-earth) (OpenStax Concepts of Biology) | S11-R01-TU21, S13-R08-TU10, S12-R03-TU02, S14-R03-TU17, S16-R02-TU09, S11-R10-TU09, S13-R12-TU23 | S13-R14-B14 |
+| The three domains of life | [12.1 Organizing Life on Earth](https://openstax.org/books/concepts-biology/pages/12-1-organizing-life-on-earth) (OpenStax Concepts of Biology) | S12-R08-TU05, S13-R01-TU20, S13-R11-TU04, S13-R12-TU12, S14-R03-TU10, S16-R09-TU15 | S12-R11-B17 |
 | Species and reproductive isolation | [18.2 Formation of New Species](https://openstax.org/books/biology-2e/pages/18-2-formation-of-new-species) (OpenStax Biology 2e) | S13-R14-TU11, S13-R08-TU22, S13-R13-TU12, S12-R15-TU12 | S14-R13-B02, S16-R01-B07, S14-R10-B21, S13-R07-B14 |
 | Autotrophs and heterotrophs | [20.1 Energy Flow through Ecosystems](https://openstax.org/books/concepts-biology/pages/20-1-energy-flow-through-ecosystems) (OpenStax Concepts of Biology) | S11-R01-TU04 | S13-R14-B18, S11-R08-B03 |
 | Nitrogen fixation | [31.3 Nutritional Adaptations of Plants](https://openstax.org/books/biology-2e/pages/31-3-nutritional-adaptations-of-plants) (OpenStax Biology 2e) | S12-R11-TU15, S14-R12-TU08, S14-R17-TU04, S15-R06-TU02, S12-R14-TU13 | S11-R12-B20 |
@@ -345,27 +346,27 @@ Please answer per concept: agree, change (say what), or remove.
 | The order of life on Earth | [Geologic Time Scale](https://www.nps.gov/subjects/geology/time-scale.htm) (National Park Service) | S14-R15-TU17 | S14-R12-B18, S15-R10-B03, S14-R07-B19, S14-R03-B12, S14-R14-B01, S11-R02-B02 |
 | Evidence for evolution | [11.3 Evidence of Evolution](https://openstax.org/books/concepts-biology/pages/11-3-evidence-of-evolution) (OpenStax Concepts of Biology) | S14-R10-TU09 | S11-R06-B01, S11-R12-B23, S13-R08-B14 |
 | Directional selection | [19.3 Adaptive Evolution](https://openstax.org/books/biology-2e/pages/19-3-adaptive-evolution) (OpenStax Biology 2e) | S11-R09-TU01, S14-R13-TU16 | S13-R06-B16 |
-| Selection in action | [Natural selection at work](https://evolution.berkeley.edu/evolution-101/mechanisms-the-processes-of-evolution/natural-selection-at-work/) (Understanding Evolution, UC Berkeley) | S14-R09-TU16, S13-R16-TU08 | S13-R16-B10, S14-R07-B11 |
+| Selection in action | [Natural selection at work](https://evolution.berkeley.edu/evolution-101/mechanisms-the-processes-of-evolution/natural-selection-at-work/) (Understanding Evolution, UC Berkeley) | S14-R09-TU16, S13-R16-TU08 | S13-R16-B10, S14-R07-B11, S14-R14-B17 |
 | Warning colors and mimicry | [45.6 Community Ecology](https://openstax.org/books/biology-2e/pages/45-6-community-ecology) (OpenStax Biology 2e) | none | S12-R04-B14, S12-R07-B11, S14-R10-B13, S14-R12-B03 |
 | How blood flows through the heart | [How the Heart Works - How Blood Flows through the Heart](https://www.nhlbi.nih.gov/health/heart/blood-flow) (National Heart, Lung, and Blood Institute) | S12-R13-TU21, S13-R16-TU17, S13-R17-TU16, S14-R01-TU13, S13-R05-TU06 | S11-R01-B10, S11-R08-B01, S12-R03-B08, S14-R04-B21, S14-R16-B09, S11-R05-B09, S11-R13-B06, S14-R05-B03, S14-R06-B14, S15-R09-B04 |
 | Valves in the heart and veins | [16.3 Circulatory and Respiratory Systems](https://openstax.org/books/concepts-biology/pages/16-3-circulatory-and-respiratory-systems) (OpenStax Concepts of Biology) | S13-R10-TU22, S11-R06-TU01 | S16-R03-B17 |
 | Arteries, veins and capillaries | [16.3 Circulatory and Respiratory Systems](https://openstax.org/books/concepts-biology/pages/16-3-circulatory-and-respiratory-systems) (OpenStax Concepts of Biology) | S14-R02-TU14, S14-R03-TU04, S12-R07-TU22 | S13-R03-B12, S16-R04-B08, S11-R14-B07 |
 | Red blood cells and hemoglobin | [18.3 Erythrocytes](https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes) (OpenStax Anatomy and Physiology 2e) | S11-R14-TU23, S12-R09-TU21, S13-R03-TU08, S13-R03-TU17, S14-R03-TU21, S15-R09-TU09, S14-R04-TU12 | S11-R11-B17, S13-R15-B03 |
 | The parts of blood | [40.2 Components of the Blood](https://openstax.org/books/biology-2e/pages/40-2-components-of-the-blood) (OpenStax Biology 2e) | S11-R14-TU15, S12-R13-TU12, S14-R04-TU16, S13-R09-TU21 | S12-R08-B05 |
-| Gas exchange in the lungs | [16.3 Circulatory and Respiratory Systems](https://openstax.org/books/concepts-biology/pages/16-3-circulatory-and-respiratory-systems) (OpenStax Concepts of Biology) | S12-R07-TU17, S12-R09-TU06 | S11-R02-B19, S14-R07-B03, S15-R09-B14, S14-R01-B22 |
-| Antibodies | [Antibody](https://www.genome.gov/genetics-glossary/Antibody) (National Human Genome Research Institute) | S11-R05-TU01, S15-R09-TU08 | S15-R05-B03 |
+| Gas exchange in the lungs | [16.3 Circulatory and Respiratory Systems](https://openstax.org/books/concepts-biology/pages/16-3-circulatory-and-respiratory-systems) (OpenStax Concepts of Biology) | S12-R07-TU17, S12-R09-TU06, S16-R05-TU09 | S11-R02-B19, S14-R07-B03, S15-R09-B14, S14-R01-B22 |
+| Antibodies | [Antibody](https://www.genome.gov/genetics-glossary/Antibody) (National Human Genome Research Institute) | S11-R05-TU01, S15-R09-TU08 | S15-R05-B03, S15-R10-B08 |
 | Allergies and histamine | [17.4 Disruptions in the Immune System](https://openstax.org/books/concepts-biology/pages/17-4-disruptions-in-the-immune-system) (OpenStax Concepts of Biology) | S13-R15-TU03, S14-R14-TU01, S15-R03-TU02, S15-R06-TU12 | S11-R12-B09, S16-R08-B13 |
 | The lymphatic system | [Components of the Lymphatic System](https://training.seer.cancer.gov/anatomy/lymphatic/components/) (SEER Training, National Cancer Institute) | S14-R06-TU17 | S14-R06-B22, S12-R11-B15 |
-| The path of food | [16.2 Digestive System](https://openstax.org/books/concepts-biology/pages/16-2-digestive-system) (OpenStax Concepts of Biology) | S14-R06-TU04 | S11-R17-B22, S12-R02-B21, S12-R07-B02, S13-R09-B21, S16-R06-B16, S13-R09-B06 |
+| The path of food | [16.2 Digestive System](https://openstax.org/books/concepts-biology/pages/16-2-digestive-system) (OpenStax Concepts of Biology) | S14-R06-TU04, S12-R02-TU08 | S11-R17-B22, S12-R02-B21, S12-R07-B02, S13-R09-B21, S16-R06-B16, S13-R09-B06 |
 | The small intestine | [Small & Large Intestine](https://training.seer.cancer.gov/anatomy/digestive/regions/intestine.html) (SEER Training, National Cancer Institute) | S11-R16-TU21, S12-R03-TU17, S11-R17-TU22 | none |
 | Digestive juices and enzymes | [16.2 Digestive System](https://openstax.org/books/concepts-biology/pages/16-2-digestive-system) (OpenStax Concepts of Biology) | S11-R07-TU18, S12-R05-TU20, S15-R07-TU11, S11-R09-TU21 | S11-R11-B19, S14-R09-B07, S11-R15-B21, S11-R14-B23 |
 | What the liver does | [Accessory Organs](https://training.seer.cancer.gov/anatomy/digestive/regions/accessory.html) (SEER Training, National Cancer Institute) | S11-R15-TU21, S11-R13-TU22 | S13-R09-B17, S12-R02-B02 |
 | What the kidneys do | [Your Kidneys & How They Work](https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work) (National Institute of Diabetes and Digestive and Kidney Diseases) | S14-R08-TU17, S13-R17-TU03, S14-R13-TU02 | S11-R08-B19, S12-R03-B22, S12-R13-B04, S13-R12-B11, S13-R14-B11 |
 | Insulin and glucagon | [16.4 Endocrine System](https://openstax.org/books/concepts-biology/pages/16-4-endocrine-system) (OpenStax Concepts of Biology) | S11-R14-TU07, S13-R04-TU07, S14-R07-TU15, S12-R13-TU10 | S11-R06-B06, S11-R16-B11, S12-R10-B22, S14-R08-B12 |
 | Hormones and glands | [16.4 Endocrine System](https://openstax.org/books/concepts-biology/pages/16-4-endocrine-system) (OpenStax Concepts of Biology) | S11-R12-TU05, S11-R16-TU15, S12-R06-TU22, S13-R04-TU14, S14-R03-TU09, S11-R15-TU17 | S13-R10-B03 |
-| Signals between cells | [9.1 Signaling Molecules and Cellular Receptors](https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors) (OpenStax Biology 2e) | S11-R11-TU05, S15-R10-TU03 | S12-R12-B18 |
+| Signals between cells | [9.1 Signaling Molecules and Cellular Receptors](https://openstax.org/books/biology-2e/pages/9-1-signaling-molecules-and-cellular-receptors) (OpenStax Biology 2e) | S11-R11-TU05, S15-R10-TU03 | S12-R12-B18, S12-R17-B03 |
 | Steroid hormones | [37.1 Types of Hormones](https://openstax.org/books/biology-2e/pages/37-1-types-of-hormones) (OpenStax Biology 2e) | S13-R16-TU04 | S13-R17-B03, S14-R16-B12 |
-| Feedback loops | [1.5 Homeostasis](https://openstax.org/books/anatomy-and-physiology-2e/pages/1-5-homeostasis) (OpenStax Anatomy and Physiology 2e) | S12-R01-TU18 | S13-R05-B16, S14-R05-B12 |
+| Feedback loops | [1.5 Homeostasis](https://openstax.org/books/anatomy-and-physiology-2e/pages/1-5-homeostasis) (OpenStax Anatomy and Physiology 2e) | S12-R01-TU18 | S13-R05-B16, S14-R05-B12, S12-R14-B18 |
 | The hypothalamus | [16.6 Nervous System](https://openstax.org/books/concepts-biology/pages/16-6-nervous-system) (OpenStax Concepts of Biology) | S13-R15-TU23, S14-R16-TU21, S12-R11-TU21, S16-R07-TU06 | S15-R02-B03, S11-R14-B01, S12-R17-B16 |
 | Fight or flight | [16.6 Nervous System](https://openstax.org/books/concepts-biology/pages/16-6-nervous-system) (OpenStax Concepts of Biology) | S14-R11-TU01 | S13-R13-B04, S14-R15-B20, S14-R14-B05, S13-R11-B06 |
 | Parts of a neuron | [Neuron Diagram & Types](https://askabiologist.asu.edu/neuron-anatomy) (Ask A Biologist, Arizona State University) | S11-R13-TU19, S13-R16-TU22, S14-R07-TU19, S14-R09-TU23 | none |
@@ -373,7 +374,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Action potentials | [16.6 Nervous System](https://openstax.org/books/concepts-biology/pages/16-6-nervous-system) (OpenStax Concepts of Biology) | S14-R01-TU20 | S11-R17-B02, S15-R09-B08 |
 | Myelin and glial cells | [Nerve Tissue](https://training.seer.cancer.gov/anatomy/nervous/tissue.html) (SEER Training, National Cancer Institute) | S14-R09-TU20, S11-R13-TU17 | S11-R17-B11, S13-R08-B10 |
 | Reflexes | [16.6 Nervous System](https://openstax.org/books/concepts-biology/pages/16-6-nervous-system) (OpenStax Concepts of Biology) | S13-R01-TU07 | S12-R13-B17, S15-R08-B10, S14-R15-B17 |
-| Parts of the brain | [Parts of the Brain](https://askabiologist.asu.edu/parts-of-the-brain) (Ask A Biologist, Arizona State University) | S13-R02-TU05, S13-R13-TU04 | S11-R13-B01, S14-R10-B18, S15-R04-B11, S13-R16-B14 |
+| Parts of the brain | [Parts of the Brain](https://askabiologist.asu.edu/parts-of-the-brain) (Ask A Biologist, Arizona State University) | S13-R02-TU05, S13-R13-TU04, S13-R09-TU08, S13-R15-TU01 | S11-R13-B01, S14-R10-B18, S15-R04-B11, S13-R16-B14, S15-R04-B05, S15-R05-B12 |
 | The central and peripheral nervous systems | [16.6 Nervous System](https://openstax.org/books/concepts-biology/pages/16-6-nervous-system) (OpenStax Concepts of Biology) | S14-R14-TU17, S15-R06-TU07, S13-R13-TU17 | S13-R01-B22, S13-R15-B16 |
 | Alzheimer's disease | [Alzheimer's disease: MedlinePlus Genetics](https://medlineplus.gov/genetics/condition/alzheimers-disease/) (MedlinePlus, National Library of Medicine) | S12-R01-TU04, S13-R08-TU14, S14-R06-TU10 | none |
 | Dopamine and Parkinson's disease | [Parkinson's Disease](https://medlineplus.gov/parkinsonsdisease.html) (MedlinePlus, National Library of Medicine) | S16-R06-TU07 | S14-R08-B13, S16-R08-B04 |
@@ -524,6 +525,37 @@ Please answer per concept: agree, change (say what), or remove.
 | Gibbs free energy | [16.4 Free Energy](https://openstax.org/books/chemistry-2e/pages/16-4-free-energy) (OpenStax Chemistry 2e) | none | S14-R14-B09, S16-R05-B04 |
 | Work done on a gas | [5.3 Enthalpy](https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy) (OpenStax Chemistry 2e) | none | S13-R02-B18 |
 | Melting, boiling and room temperature | [10.3 Phase Transitions](https://openstax.org/books/chemistry-2e/pages/10-3-phase-transitions) (OpenStax Chemistry 2e) | S11-R11-TU18 | S12-R03-B13, S12-R05-B19, S14-R06-B20, S11-R10-B12 |
+| Finding the way with special senses | [Are Bats Blind?](https://askabiologist.asu.edu/echolocation) (Ask A Biologist, Arizona State University) | none | S14-R02-B02, S14-R09-B16 |
+| Teeth and stomachs fit the food | [34.1 Digestive Systems](https://openstax.org/books/biology-2e/pages/34-1-digestive-systems) (OpenStax Biology 2e) | S13-R15-TU19 | S11-R13-B22, S12-R15-B16 |
+| Body heat and energy use | [33.3 Homeostasis](https://openstax.org/books/biology-2e/pages/33-3-homeostasis) (OpenStax Biology 2e) | none | S11-R04-B11, S12-R04-B02, S14-R06-B04 |
+| Animals of the day and the night | [Animals of Canyonlands](https://www.nps.gov/cany/learn/nature/animals.htm) (U.S. National Park Service) | S16-R09-TU18 | none |
+| Birds | [29.5 Birds](https://openstax.org/books/biology-2e/pages/29-5-birds) (OpenStax Biology 2e) | none | S16-R09-B18, S11-R15-B13, S13-R10-B22 |
+| What living things are made of | [2.1 Elements and Atoms: The Building Blocks of Matter](https://openstax.org/books/anatomy-and-physiology-2e/pages/2-1-elements-and-atoms-the-building-blocks-of-matter) (OpenStax Anatomy and Physiology 2e) | S12-R04-TU02, S15-R03-TU12 | S12-R05-B20 |
+| What enzyme names tell you | [26.10 Enzymes and Coenzymes](https://openstax.org/books/organic-chemistry/pages/26-10-enzymes-and-coenzymes) (OpenStax Organic Chemistry) | S12-R13-TU17, S12-R15-TU10 | S12-R01-B07 |
+| How big cells are | [4.2 Prokaryotic Cells](https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells) (OpenStax Biology 2e) | none | S11-R09-B01 |
+| Model organisms | [17.3 Whole-Genome Sequencing](https://openstax.org/books/biology-2e/pages/17-3-whole-genome-sequencing) (OpenStax Biology 2e) | S12-R16-TU17 | S12-R09-B03 |
+| Autoclaves | [13.2 Using Physical Methods to Control Microorganisms](https://openstax.org/books/microbiology/pages/13-2-using-physical-methods-to-control-microorganisms) (OpenStax Microbiology) | none | S11-R16-B04 |
+| Microscopes that use glowing dyes | [2.3 Instruments of Microscopy](https://openstax.org/books/microbiology/pages/2-3-instruments-of-microscopy) (OpenStax Microbiology) | none | S14-R05-B01, S12-R14-B04 |
+| Words or numbers as data | [1.1 The Science of Biology](https://openstax.org/books/biology-2e/pages/1-1-the-science-of-biology) (OpenStax Biology 2e) | none | S12-R13-B09 |
+| The H and N in flu names | [21.3 Prevention and Treatment of Viral Infections](https://openstax.org/books/biology-2e/pages/21-3-prevention-and-treatment-of-viral-infections) (OpenStax Biology 2e) | none | S13-R13-B14, S14-R17-B05 |
+| Zones of the ocean | [20.4 Aquatic and Marine Biomes](https://openstax.org/books/concepts-biology/pages/20-4-aquatic-and-marine-biomes) (OpenStax Concepts of Biology) | none | S12-R14-B11 |
+| Counting animals by tagging | [45.1 Population Demography](https://openstax.org/books/biology-2e/pages/45-1-population-demography) (OpenStax Biology 2e) | none | S14-R17-B16 |
+| Index fossils | [Geologic Time: Index Fossils](https://pubs.usgs.gov/gip/geotime/fossils.html) (U.S. Geological Survey) | S13-R04-TU22, S14-R17-TU11 | none |
+| Genetic drift: founders and bottlenecks | [11.2 Mechanisms of Evolution](https://openstax.org/books/concepts-biology/pages/11-2-mechanisms-of-evolution) (OpenStax Concepts of Biology) | S13-R04-TU18, S15-R10-TU13 | none |
+| One gene can hide another | [12.3 Laws of Inheritance](https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance) (OpenStax Biology 2e) | S12-R17-TU08 | none |
+| Finding DNA with probes | [17.1 Biotechnology](https://openstax.org/books/biology-2e/pages/17-1-biotechnology) (OpenStax Biology 2e) | S11-R12-TU20 | S14-R03-B14 |
+| Editing genes with CRISPR | [CRISPR](https://www.genome.gov/genetics-glossary/CRISPR) (National Human Genome Research Institute) | S14-R12-TU02 | none |
+| Genome, proteome and metabolome | [17.5 Genomics and Proteomics](https://openstax.org/books/biology-2e/pages/17-5-genomics-and-proteomics) (OpenStax Biology 2e) | none | S15-R07-B05 |
+| The largest organs | [Skin Conditions](https://medlineplus.gov/skinconditions.html) (MedlinePlus) | S12-R15-TU03 | S14-R05-B21 |
+| Muscles and nerves of the arm | [11.5 Muscles of the Pectoral Girdle and Upper Limbs](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs) (OpenStax Anatomy and Physiology 2e) | S13-R13-TU09 | S14-R10-B09, S12-R16-B14 |
+| How a sense works | [36.1 Sensory Processes](https://openstax.org/books/biology-2e/pages/36-1-sensory-processes) (OpenStax Biology 2e) | S13-R04-TU02 | S13-R16-B04 |
+| What can harm a baby before birth | [Birth Defects](https://medlineplus.gov/birthdefects.html) (MedlinePlus) | none | S12-R04-B22, S12-R06-B16 |
+| Diseases that come from animals | [16.3 Modes of Disease Transmission](https://openstax.org/books/microbiology/pages/16-3-modes-of-disease-transmission) (OpenStax Microbiology) | S13-R10-TU16, S13-R15-TU07, S12-R11-TU13 | none |
+| Fluoride and teeth | [Fluoride](https://www.nidcr.nih.gov/health-info/fluoride) (National Institute of Dental and Craniofacial Research) | none | S14-R04-B04 |
+| Seeds: food, travel and sprouting | [32.2 Pollination and Fertilization](https://openstax.org/books/biology-2e/pages/32-2-pollination-and-fertilization) (OpenStax Biology 2e) | S12-R16-TU04, S14-R17-TU16, S15-R05-TU03 | none |
+| Plants in dry and salty places | [30.4 Leaves](https://openstax.org/books/biology-2e/pages/30-4-leaves) (OpenStax Biology 2e) | S11-R14-TU01, S15-R04-TU11 | none |
+| Parts of a leaf | [30.4 Leaves](https://openstax.org/books/biology-2e/pages/30-4-leaves) (OpenStax Biology 2e) | none | S13-R01-B01, S13-R09-B14 |
+| How plants respond and ripen | [30.6 Plant Sensory Systems and Responses](https://openstax.org/books/biology-2e/pages/30-6-plant-sensory-systems-and-responses) (OpenStax Biology 2e) | S14-R14-TU21, S16-R08-TU07 | S11-R16-B23 |
 
 ## 1. Newton's second law: force, mass and acceleration
 
@@ -2904,6 +2936,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R12-TU11 | Toss-up | What is the term for a treatment that has no active effect, but rather is used as a control during therapeutic trials? | Placebo | Biological Inquiry and Tools › Methods, Tools and History of Biology | Direct |
 | S16-R06-TU04 | Toss-up | In a clinical trial, a pharmacologically- inactive substance is often given as a substitute for an active substance to match as closely as possible the experience of a comparison group with that of a treatment group. This inactive substance is more commonly known as what? | Placebo | Biological Inquiry and Tools › Methods, Tools and History of Biology | Direct |
+| S14-R06-TU14 | Toss-up | When retrospectively associating a disease with an exposure, it is not enough to look at people with the disease. What is the term for the group of healthy individuals that the study must also investigate? | Control | Biological Inquiry and Tools › Methods, Tools and History of Biology | The healthy people are the control group. Comparing the two groups shows whether the exposure is more common in people with the disease. |
 
 ## 175. Metric prefixes
 
@@ -3123,6 +3156,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R07-TU06 | Toss-up | Cellulose and glycogen are examples of what type of macromolecule? W) Protein X) Lipid Y) Carbohydrate Z) Nucleic acid | Y) Carbohydrate | Biomolecules and Metabolism › Biological Macromolecules | Direct |
 | S12-R06-TU06 | Toss-up | What polymer is the primary component of the cell wall in maize? | Cellulose | Biomolecules and Metabolism › Biological Macromolecules | Direct |
 | S14-R14-TU08 | Toss-up | Which of following correctly pairs a monomer with one of its corresponding polymers? W) Lactose and allolactose X) Sucrose and glycogen Y) Glucose and cellulose Z) Mannose and mannitol | Y) Glucose and cellulose | Biomolecules and Metabolism › Biological Macromolecules | Direct |
+| S14-R04-TU05 | Toss-up | Scientists at Lawrence Berkeley National Lab are making biomimetics [bio-mih-MEH-tiks] that imitate glycoproteins. These biomimetics are peptoids covered with what? W) Nucleic [new-CLAY-ik] acids X) Sugars Y) Amino acids Z) Fats | X) Sugars | Biomolecules and Metabolism › Biological Macromolecules | Glyco means sugar, so a glycoprotein is a protein with sugars attached, and a copy of one is covered with sugars too. |
 | S12-R07-B04 | Bonus | Scientists are using the Advanced Photon Source to study the structure of cellulose, a polymer composed of what monomer? | Glucose (accept: beta-glucose) | Biomolecules and Metabolism › Biological Macromolecules | Direct |
 | S11-R11-B10 | Bonus | Beta-galactosidase [[BAY-tah gah-lac-toh-SIGH-dase] is an enzyme that cleaves what disaccharide? | Lactose | Biomolecules and Metabolism › Enzymes | Lactose is the sugar in milk. It is a disaccharide made of galactose and glucose, and beta-galactosidase cuts the bond between them. |
 
@@ -3135,6 +3169,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S12-R08-TU17 | Toss-up | In the cell membrane, which of the four biological macromolecule classes can be found as hormones and are also used to store energy? | Lipids (accept: fats, oils) | Biomolecules and Metabolism › Biological Macromolecules | Direct |
+| S15-R05-TU08 | Toss-up | Which of the following types of molecules is not generally composed of a long chain of monomers? W) Fatty acid X) Protein Y) DNA Z) Starch | W) Fatty acid | Biomolecules and Metabolism › Biological Macromolecules | A fatty acid is one long chain of carbon atoms, not many repeating units. Protein, DNA and starch are all polymers. |
 | S11-R02-B14 | Bonus | Lecithin is an example of which of the following? W) Carbohydrate X) Protein Y) Phospholipid [faws-foe-lip-id] Z) Nucleic [new-CLAY-ik] acid | Y) Phospholipid | Biomolecules and Metabolism › Biological Macromolecules | Lecithin is a common phospholipid in cell membranes and egg yolk. |
 | S12-R11-B09 | Bonus | How many fatty acid chains are present in one molecule of a phospholipid? | 2 | Biomolecules and Metabolism › Biological Macromolecules | Direct |
 | S14-R14-B21 | Bonus | How many fatty acid chains are attached to glycerol in a typical fat molecule in vegetable oil? | Three | Biomolecules and Metabolism › Biological Macromolecules | Direct |
@@ -3169,6 +3204,8 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R06-TU22 | Toss-up | A protein consists of a single polypeptide chain. How many levels of protein structure does it possess? | Three | Biomolecules and Metabolism › Biological Macromolecules | Direct |
 | S12-R11-TU03 | Toss-up | Which of the following exhibits quaternary [QUAH-tur-nairee] protein structure? W) Myoglobin [MY-oh-glow-bin] X) Bilirubin [BIL-ih-roo-bin] Y) Hemoglobin Z) Adenosine [ah-DEN-oh-seen] triphosphate | Y) Hemoglobin | Biomolecules and Metabolism › Biological Macromolecules | Hemoglobin is made of four chains, while myoglobin has only one. |
 | S12-R07-B22 | Bonus | What amino acid is responsible for disulfide [dye-SUL-fide] bonds, which are important to protein structure? | Cysteine | Biomolecules and Metabolism › Biological Macromolecules | The amino acid cysteine has a sulfur atom, and two of these sulfurs can bond to make a disulfide bridge. |
+| S12-R17-B01 | Bonus | Scientists at SLAC [slack] are using the Linac [LIH-nak] Coherent Light Source to study protein crystal structures. Which of the following best describes a main challenge to this approach? W) Protein crystallography [crystal-AW-graphy] is low-resolution X) Protein crystallography cannot study ligand [LIH-gund]binding Y) Some proteins crystallize into structures too large to study Z) Some proteins cannot be crystallized | Z) Some proteins cannot be crystallized | Biological Inquiry and Tools › Methods, Tools and History of Biology | X-ray crystallography shows the shape of a protein, but first the protein must form a crystal, and some never do. |
+| S12-R16-B04 | Bonus | Identify all of the following three amino acids that, when found on the surface of a protein, increase its water solubility: 1) Arginine [AR-jih-neen]; 2) Isoleucine [eye-so-LOO- seen]; 3) Valine [VAIL-een]. | 1 | Biomolecules and Metabolism › Biological Macromolecules | Arginine has a charge, so water is attracted to it. Isoleucine and valine are hydrophobic, which means they do not mix with water. |
 
 ## 193. Keratin
 
@@ -3347,6 +3384,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R01-TU01 | Toss-up | What general series of reactions do cells use to convert the energy in sugar into ATP? | Respiration (accept: cellular respiration) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
 | S11-R04-TU03 | Toss-up | The breakdown of molecules to obtain energy is which of the following? W) Catabolism [cah-TAB-eh-lizm] X) Anabolism [an-AB-beh-lizm] Y) Respiration Z) Transpiration | W) Catabolism | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Catabolism breaks molecules down and releases energy, as respiration does. Anabolism uses energy to build molecules. |
 | S12-R07-TU11 | Toss-up | The conversion of glucose to carbon dioxide and water is an example of what type of reaction? W) Condensation X) Esterification [es-TARE-ih-fih-KAY-shun] Y) Anabolic Z) Catabolic | Z) Catabolic | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Breaking a large molecule into smaller ones is catabolic. Anabolic reactions build larger molecules. |
+| S13-R12-TU05 | Toss-up | What is the term for an organism that requires a constant supply of oxygen in order to live? | Obligate aerobe | Classification and Diversity of Life › Microorganisms and Viruses | Obligate means must, and an aerobe uses oxygen. An obligate aerobe cannot live without oxygen. |
 | S12-R01-B01 | Bonus | Which of the following best describes the pathway of aerobic respiration? W) Glucose is oxidized and oxygen is reduced X) Oxygen is oxidized and glucose is reduced Y) Both glucose and oxygen are oxidized Z) Both glucose and oxygen are reduced | W) Glucose is oxidized and oxygen is reduced | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Losing electrons is oxidation, and gaining electrons is reduction. |
 | S14-R08-B17 | Bonus | Which of the following pathways harvests the largest number of ATP molecules per molecule of glucose? W) Glycolysis [glye-KAWL-eh-sis] X) Aerobic respiration Y) Lactic acid fermentation Z) Alcohol fermentation | X) Aerobic respiration | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
 | S14-R06-B12 | Bonus | Pacific Northwest and Savannah River National Lab researchers are working together to study the role of the iodate ion in bacteria as a potential terminal electron acceptor. What molecule is typically the terminal electron acceptor in aerobic respiration? | Oxygen (accept: dioxygen, O₂) | Biomolecules and Metabolism › Photosynthesis and Cellular Respiration | Direct |
@@ -3471,6 +3509,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R07-TU02 | Toss-up | Plants and bacteria possess what component that provides structural support to the plasma membrane? | Cell wall | Cell Biology › Cell Structure and Organelles | Direct |
 | S15-R01-TU09 | Toss-up | Which of the following is NOT found in an animal cell? W) Mitochondrion X) Cytoskeleton Y) Endoplasmic reticulum [reh-TIK-yoo-lum] Z) Cell wall | Z) Cell wall | Cell Biology › Cell Structure and Organelles | Direct |
 | S12-R02-TU02 | Toss-up | In what cellular component does a plant cell store water? W) Lysosome [LYE-soh-sohm] X) Central vacuole [VAK-yu-ole] Y) Golgi [GOAL-jee] complex Z) Chloroplast | X) Central vacuole | Cell Biology › Cell Structure and Organelles | Direct |
+| S13-R15-TU16 | Toss-up | Which of the following components in cell sap is responsible for the red and blue colors seen in many fruits and vegetables? W) Carotenoid [cah-ROT-en-oids] pigments X) Anthocyanin [antho-SIGH-ah-nin] pigments Y) Oil bodies Z) Calcium oxalate crystals | X) Anthocyanin pigments | Cell Biology › Cell Structure and Organelles | Cell sap is the liquid in the large vacuole. Anthocyanins dissolve in it and look red, purple or blue, while carotenoids are orange and yellow and do not dissolve in water. |
 | S11-R09-B09 | Bonus | Identify all of the following three characteristics that are possessed by both plants and animals: 1) Nuclear envelope; 2) Mitochondria [my-tow-KON-dree-ah]; 3) Chloroplasts [KLOR-oh-plasts]. | 1 and 2 | Cell Biology › Cell Structure and Organelles | Direct |
 | S12-R06-B20 | Bonus | Identify all of the following three organelles that both plants and animals possess: 1) Mitochondrion; 2) Chloroplast; 3) Nucleus. | 1 and 3 | Cell Biology › Cell Structure and Organelles | Direct |
 
@@ -3487,6 +3526,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R09-TU07 | Toss-up | While most complexes in the cell are made of proteins, ribosomes are mostly composed of protein and what other macromolecule? | Nucleic acids (accept: RNA, ribonucleic acids; do not accept: DNA) | Cell Biology › Cell Structure and Organelles | Direct |
 | S16-R04-TU14 | Toss-up | What organelle reads mRNA transcripts to produce proteins? | Ribosome | Cell Biology › Cell Structure and Organelles | Direct |
 | S13-R06-TU22 | Toss-up | What small particles of RNA and protein are responsible for synthesizing proteins by reading mRNA? | Ribosomes | Genetics and Heredity › DNA and Gene Expression | Direct |
+| S12-R11-B03 | Bonus | Identify all of the following three statements that are true of the domains of life: 1) Eukaryotic [YOU-care-ee-AW-tic] ribosomes [RYE-beh-sohms]are larger than bacterial ribosomes; 2) Bacterial ribosomes are larger than archaean [ar-KEE-en] ribosomes; 3) Bacteria initiate translation of mRNA with methionine [meth-IOH-neen] codons. | 1 and 3 | Classification and Diversity of Life › Taxonomy and Classification | Eukaryotic ribosomes are larger (80S), while those of bacteria and archaea are about the same size (70S). Bacteria start proteins with a form of methionine. |
 
 ## 213. The nucleus and nucleolus
 
@@ -3581,6 +3621,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R10-TU08 | Toss-up | The fluid-mosaic model is a representation of the structure and behavior of what cell structure? | Plasma membrane (accept: cell membrane) | Cell Biology › Membranes and Transport | Direct |
 | S16-R04-TU08 | Toss-up | Integral membrane proteins are firmly associated with the cell membrane lipid bilayer and are only removable by agents that interfere with what type of interactions? W) Hydrophobic X) Hydrophilic Y) Covalent Z) Ionic | W) Hydrophobic | Cell Biology › Membranes and Transport | Direct |
 | S12-R08-TU14 | Toss-up | A biologist creates an artificial phospholipid [faws-foe-lipid] bilayer that contains no transmembrane proteins. Identify all of the following three elements that can be encountered exactly halfway between the two layers: 1) Phosphorous; 2) Oxygen; 3) Hydrogen. | 3 | Cell Biology › Membranes and Transport | Exactly halfway there are only fatty acid tails, which are chains of carbon and hydrogen. The phosphorus and oxygen are near the two surfaces. |
+| S16-R07-TU18 | Toss-up | What type of transmembrane protein is typically involved in attaching epithelial [eh-pih-THEEL-ee-ul] cells to the extracellular matrix? | Integrin | Cell Biology › Membranes and Transport | Integrins are proteins that pass through the membrane and hold, or integrate, the cell with the material around it. |
 
 ## 220. Osmosis and passive transport
 
@@ -3607,6 +3648,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R02-B06 | Bonus | In what state will a plant cell be if placed in a hypotonic [high-poh-tawnic] environment? W) Lysis [LYE-sis] X) Plasmolysis [plazz-MAWL-ih-sis] Y) Turgor Z) Shrinking | Y) Turgor | Cell Biology › Membranes and Transport | In a hypotonic solution water enters the cell and pushes on the cell wall. This push is turgor pressure, and it keeps the plant cell firm. |
 | S16-R05-B15 | Bonus | Lettuce wilts when it loses water, which reduces pressure exerted against the cell wall. What is the term for this pressure, caused by the osmotic flow of water that pushes the cell membrane against the cell wall? | Turgor | Cell Biology › Membranes and Transport | Water that enters by osmosis pushes the membrane against the cell wall. This is turgor pressure, and a plant wilts when it drops. |
 | S12-R16-B22 | Bonus | Antidiuretic [anti-dye-yur-EH-tic] hormone acts by stimulating the production of water channels in the kidney. What are these channels called? | Aquaporins | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Aquaporins are protein channels for water. The hormone puts more of them in the kidney, so more water goes back into the blood. |
+| S14-R11-B04 | Bonus | Which of the following animals has the highest osmolarity in their extracellular fluids? W) Trout X) Eagle Y) Squid Z) Human | Y) Squid | Cell Biology › Membranes and Transport | The body fluids of a squid are about as salty as sea water. Trout, eagles and humans keep theirs much less salty. |
 
 ## 221. Active transport
 
@@ -3731,6 +3773,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R10-TU13 | Toss-up | Which of the following terms is used to describe the extra copy of a chromosome synthesized during S phase prior to mitosis? W) Homologous [ha-MAWL-uh-gus] chromosome X) Sister chromatid Y) Centromere [SEN-troh-meer] Z) Mitotic [my-TAW-dik] spindle | X) Sister chromatid | Cell Biology › Cell Division and the Cell Cycle | The cell copies each chromosome in S phase, and the two identical copies that stay joined are sister chromatids. |
 | S14-R11-TU11 | Toss-up | Scientists at the Joint Genome Institute are studying the specialized DNA sequence that links sister chromatids. What is the name of this sequence? | Centromere | Cell Biology › Cell Division and the Cell Cycle | Direct |
 | S14-R15-B12 | Bonus | Identify all of the following three statements that are true regarding mitosis: 1) Spindle microtubules undergo crosslinking during cytokinesis [sigh-toh-kin-EE-sis]; 2) Sister chromatids are held together at the centromere [SEN-troh-meer]; 3) Spindle fibers attach to the kinetochore [kin-EHT-oh-core] complexes on chromatids. | 2, 3 | Cell Biology › Cell Division and the Cell Cycle | The kinetochore is a group of proteins on the centromere, and the spindle fibers attach there. |
+| S11-R04-B01 | Bonus | Which of the following is NOT true of sister chromatids [ CROW-mah-tids]? W) They are connected by centromeres [SEN-troh-meers] X) They are identical Y) They are diploid [DIH-ployd] Z) They contain different alleles [Ah-LEELZ] | Z) They contain different alleles | Cell Biology › Cell Division and the Cell Cycle | Sister chromatids are copies of the same DNA, so they carry the same alleles, not different ones. Choice Y is loosely worded, because diploid describes a cell. |
 
 ## 229. DNA packing: chromatin and histones
 
@@ -3848,6 +3891,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S14-R01-TU18 | Toss-up | The information that encodes a protein sequence is located in what group of macromolecules, of which DNA and RNA are examples? | Nucleic acids | Biomolecules and Metabolism › Biological Macromolecules | Direct |
 | S14-R02-TU02 | Toss-up | What is the term for a region of DNA that encodes all of the information for a specific protein? | Gene | Genetics and Heredity › DNA and Gene Expression | Direct |
+| S11-R07-TU08 | Toss-up | Which of the following is NOT a nucleic [new-CLAY-ik] acid? W) DNA X) RNA Y) ATP Z) DNR | Z) DNR | Biomolecules and Metabolism › Biological Macromolecules | DNA and RNA are nucleic acids, and ATP is a nucleotide, the kind of unit they are built from. DNR is not one of these molecules. |
 | S12-R04-B18 | Bonus | You are looking at a cytological [sigh-toh-LAW-jih-kul] map of a chromosome, which has several points indicated on it. To what do each of these points correspond? | Gene (accept: location of a gene, locus, loci) | Cell Biology › Cell Division and the Cell Cycle | The place of a gene on a chromosome is called its locus, and a chromosome map marks each one. |
 
 ## 237. DNA replication
@@ -3877,6 +3921,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R17-TU22 | Toss-up | The same region of DNA results in different mRNA transcripts, depending on the organ in which the gene is expressed. This is an example of what form of RNA processing? | Splicing (accept: alternative splicing) | Genetics and Heredity › DNA and Gene Expression | Direct |
 | S15-R08-TU05 | Toss-up | What gene elements are removed from mRNA through the process of splicing? W) Poly-A tails X) Promoters Y) Exons Z) Introns | Z) Introns | Genetics and Heredity › DNA and Gene Expression | Direct |
 | S12-R14-TU14 | Toss-up | Which of the following organisms has most of its genes organized into operons? W) Human X) Bird Y) E. coli Z) Yeast | Y) E. coli | Genetics and Heredity › DNA and Gene Expression | Bacteria often group genes that work together into units called operons, and E. coli is a bacterium. |
+| S15-R09-TU14 | Toss-up | Ubiquitin [you-BIH-kwih-tin] tags can be used to direct proteins to a proteasome [PRO-tee-uh-zohm]. What happens to the protein there? W) It is sent to the nucleus X) It is degraded Y) It is secreted Z) It is post-translationally modified | X) It is degraded | Cell Biology › Cell Structure and Organelles | A proteasome is like a paper shredder for proteins. Ubiquitin marks a protein so that the proteasome breaks it down. |
 | S12-R17-B08 | Bonus | Signaling pathways that affect gene expression work by modulating the activity of what DNA-binding proteins? | Transcription factors | Genetics and Heredity › DNA and Gene Expression | Direct |
 | S14-R02-B21 | Bonus | Which of the following statements best describes the histone code? W) DNA transcription is regulated by chemical modifications of histone tails X) Chromatin is tightly coiled around histone proteins forming nucleosomes Y) The number of histone proteins per cell correlates directly with transcriptional activity Z) Histone euchromatin is characterized by highly repetitive sequences | W) DNA transcription is regulated by chemical modifications of histone tails | Genetics and Heredity › DNA and Gene Expression | Chemical tags on histone tails can loosen or tighten the DNA wrapped around them. |
 | S15-R01-B09 | Bonus | In a multicellular organism, cells in different tissues have very different functions. Identify all of the following three features that are typically different between two such cells: 1) DNA sequence; 2) Transcriptomic [trans-krip-TOH-mik] profile; 3) Proteomic [pro-tee-OH-mik] profile. | 2, 3 | Genetics and Heredity › DNA and Gene Expression | The transcriptome is all the RNA in a cell, and the proteome is all its protein. |
@@ -3976,11 +4021,13 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S14-R11-TU14 | Toss-up | A nonsense mutation is most likely to result in which of the following events? W) Transcriptional run-on X) Intron inclusion Y) Protein truncation Z) Post-translational modification | Y) Protein truncation | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
 | S15-R01-TU14 | Toss-up | What is the term for sequence alterations within DNA that may result from errors in replication, exposure to radiation or chemicals, or viral infection? | Mutations | Genetics and Heredity › Mutations, Disorders and Biotechnology | Mutation is the general name for any change in the DNA sequence, whatever caused it. |
+| S11-R02-TU14 | Toss-up | Which of the following is the target of alkylating [AL-kil-lay-ting] agents, such as mustard gas? W) DNA X) Proteins Y) Carbohydrates Z) Fatty acids | W) DNA | Genetics and Heredity › Mutations, Disorders and Biotechnology | Alkylating agents attach small carbon groups to DNA. The damage causes mutations and can kill the cell. |
 | S13-R16-B17 | Bonus | Which of the following is an example of a frameshift mutation? W) Changing one nucleotide into another X) Adding one nucleotide in the middle of a gene Y) Deleting three nucleotides in the middle of a gene Z) Adding three nucleotides in the middle of a gene | X) Adding one nucleotide in the middle of a gene | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
 | S14-R17-B11 | Bonus | Which of the following mutations in a coding region would cause the LEAST damage to the rest of the translated protein? W) Deletion of 1 base X) Insertion of 3 bases Y) Insertion of 2 bases Z) Insertion of 1 base | X) Insertion of 3 bases | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
 | S15-R06-B02 | Bonus | Base substitutions that occur in coding regions that result in the change from one amino acid to another in the resulting protein are referred to as what type of mutation? W) Silent X) Nonsense Y) Missense Z) Insertion | Y) Missense | Genetics and Heredity › Mutations, Disorders and Biotechnology | Direct |
 | S15-R07-B01 | Bonus | Within a given codon, which of the following mutations would have the highest likelihood of being a synonymous alteration within the resulting amino acid? W) Substitution of a base in the third position X) Deletion of a base in the third position Y) Substitution of a base in the first position Z) Deletion of a base in the first position | W) Substitution of a base in the third position | Genetics and Heredity › Mutations, Disorders and Biotechnology | Several codons for the same amino acid often differ only in their last base. |
 | S16-R08-B07 | Bonus | Individuals with a thymine at position 478 in the MC1R gene will have red hair and freckles, whereas other individuals may have a cytosine at this nucleotide position. What is the term for such genetic variants that are determined by one base change? | Single nucleotide polymorphism (accept: SNP, "snip") | Genetics and Heredity › Mutations, Disorders and Biotechnology | A single nucleotide polymorphism, or SNP, is one place in the DNA where people commonly have different bases. |
+| S12-R16-B08 | Bonus | Scientists at SLAC [slack] are studying excited state proton transfers by using light produced in the Linac [LIH-nak] Coherent Light Source to excite molecules of 2-thiopyridone [two-thigh-oh-PEER-id-own]. Their observations are most relevant to what system? W) DNA damage by ultraviolet light X) Lightfastness of textile dyes Y) Buffering by organic bases Z) Acidity of superacids | W) DNA damage by ultraviolet light | Biological Inquiry and Tools › Methods, Tools and History of Biology | The molecule 2-thiopyridone is similar to the bases in DNA, so it helps show how ultraviolet light damages DNA. |
 
 ## 246. Dominant and recessive disorders
 
@@ -4030,6 +4077,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R03-TU02 | Toss-up | Which of the following is true of virus genomes [ JEE-nomes]? W) They are always composed of DNA X) They are always circular Y) They may be composed of either DNA or RNA Z) They are diploid | Y) They may be composed of either DNA or RNA | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
 | S14-R08-TU07 | Toss-up | Scientists at the Joint Genome Institute are studying infectious agents best described as simple protein coats surrounding a DNA or RNA payload. What are these infectious agents known as? | Viruses | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
 | S15-R05-TU02 | Toss-up | Researchers at Argonne National Lab are studying the protein Nsp15, which is found in the viruses that cause SARS, MERS, and COVID-19. What subfamily are these viruses part of? | Coronavirus (accept: Orthocoronavirinae) | Classification and Diversity of Life › Microorganisms and Viruses | SARS, MERS and COVID-19 are all caused by coronaviruses, which are named for the crown of spikes on their surface. |
+| S11-R15-TU13 | Toss-up | In 1933, the first virus was isolated from an extract from its host. What virus was this? | Tobacco mosaic virus | Classification and Diversity of Life › Microorganisms and Viruses | Tobacco mosaic virus makes spots on tobacco leaves. It was the first virus discovered and the first to be purified. |
 | S13-R04-B22 | Bonus | What group of pathogens possesses nucleic acids but not ribosomes? | Viruses | Classification and Diversity of Life › Microorganisms and Viruses | Bacteria, protists, fungi and animals all make their own ribosomes. A virus has DNA or RNA but must use the ribosomes of its host. |
 | S13-R07-B04 | Bonus | Scientists from Lawrence Berkeley National Lab participated in a collaboration to identify the capsid of what type of infectious agent? | Virus | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
 | S15-R09-B03 | Bonus | Scientists at Pacific Northwest National Lab are studying coronavirus, which contains what type of genome? W) dsRNA X) ssRNA Y) dsDNA Z) ssDNA | X) ssRNA | Classification and Diversity of Life › Microorganisms and Viruses | Coronaviruses carry their genes as one strand of RNA, which is written ssRNA. |
@@ -4080,6 +4128,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R03-B12 | Bonus | What biopolymer is the primary constituent of the cell wall of fungi? | Chitin | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
 | S16-R06-B10 | Bonus | What polysaccharide is the major component of the fungal cell wall? | Chitin | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
 | S11-R15-B17 | Bonus | Of plants, animals and fungi [fun-ji], which kingdom contains organisms that produce two-nucleus reproductive cells called a dikaryons [dye-KAIR-ee-uns]? | Fungi | Classification and Diversity of Life › Microorganisms and Viruses | Many fungi have a stage with two separate nuclei in each cell, which is called a dikaryon. |
+| S13-R09-B08 | Bonus | To what phylum [FYE- lum] does baker's yeast belong? W) Ascomycota [az-koh-my-KOH-dah] X) Basidiomycota [bah-sid-ee-oh-my-KAW-dah] Y) Zygomycota [zye-go-my-KAW-dah] Z) Glomeromycota [glo-mair-oh-my-KAW-dah] | W) Ascomycota | Classification and Diversity of Life › Microorganisms and Viruses | Yeast is a sac fungus, in the phylum Ascomycota. Mushrooms are in Basidiomycota. |
 
 ## 253. Protists
 
@@ -4094,6 +4143,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R04-B01 | Bonus | Which of the following is an example of a protist? W) Cyanobacterium X) Mosquito Y) Mushroom Z) Kelp | Z) Kelp | Classification and Diversity of Life › Microorganisms and Viruses | Direct |
 | S13-R14-B21 | Bonus | Of what are the cell walls of diatoms composed? | Silica (accept: SiO₂) | Classification and Diversity of Life › Microorganisms and Viruses | Diatoms build glassy shells out of silica. |
 | S14-R04-B08 | Bonus | Which of the following groups of organisms is responsible for most of the photosynthetic activity in the oceans? W) Plants X) Protists Y) Cyanobacteria Z) Proteobacteria | X) Protists | Ecology › Ecosystems, Biomes and Cycles | Direct |
+| S12-R16-B10 | Bonus | Algae [AL-jee] do not have distinct organs like plants do, but brown algae possess a root-like structure used to attach to surfaces. What is the name for this structure? | Holdfast | Classification and Diversity of Life › Microorganisms and Viruses | A holdfast holds kelp fast, or firmly, to a rock. Unlike a root, it does not take in water for the rest of the body. |
 
 ## 254. Archaea
 
@@ -4235,8 +4285,10 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R07-TU17 | Toss-up | Within the land plants, which of the following groups has the greatest number of species? W) Flowering plants X) Pine trees Y) Ferns Z) Mosses | W) Flowering plants | Plant Biology › Plant Reproduction and Classification | Direct |
 | S13-R14-TU21 | Toss-up | Of what group of seed plants are flowering plants a part? | Angiosperms | Plant Biology › Plant Reproduction and Classification | Direct |
 | S12-R17-TU16 | Toss-up | To control cross-pollination in his experiments, Gregor Mendel removed what pollen-producing organ of the flower? W) Stamen [STAY-men] X) Pistil Y) Sepal [SEE-pul] Z) Petal | W) Stamen | Plant Biology › Plant Reproduction and Classification | Direct |
+| S14-R16-TU10 | Toss-up | Scientists at Oak Ridge National Lab are studying nightshades. Which of the following chemicals is a characteristic product of certain nightshades? W) Capsaicin [cap-SAY-ih-sin] X) Taxol Y) Cisplatin [sis-PLAT-in] Z) Penicillin | W) Capsaicin | Plant Biology › Plant Reproduction and Classification | Peppers are in the nightshade family, and capsaicin makes them hot. Penicillin comes from a mold, and taxol comes from yew trees. |
 | S14-R17-B19 | Bonus | Identify all of the following three statements that are true of flower anatomy: 1) The filament supports the pistil; 2) The stigma is located at the tip of the pistil; 3) The stigma is at the top of a tube called the style. | 2, 3 | Plant Biology › Plant Reproduction and Classification | Direct |
 | S13-R13-B21 | Bonus | Identify all of the following three features that are characteristic of monocots: 1) Branched venation in leaves; 2) Fibrous roots; 3) Scattered vascular bundles in stem. | 2, 3 | Plant Biology › Plant Reproduction and Classification | Monocots, such as grasses, have parallel leaf veins, fibrous roots and scattered vascular bundles. Dicots have branching veins and usually one main root. |
+| S14-R16-B10 | Bonus | Scientists at the Joint Genome Institute are studying the compounds made by the eucalyptus tree. Identify all of the following three statements that are true of the eucalyptus: 1) It is an angiosperm; 2) It is a dicot [DIE-cot]; 3) It produces oil. | All | Plant Biology › Plant Reproduction and Classification | Eucalyptus trees have flowers, so they are angiosperms, they are dicots, and their leaves make eucalyptus oil. All three are true. |
 
 ## 264. Xylem and phloem
 
@@ -4342,6 +4394,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R17-TU16 | Toss-up | What is the name for the outermost germ layer? | Ectoderm | Animal Biology › Animal Behavior and Development | Direct |
 | S13-R14-B04 | Bonus | In humans, what germ layer gives rise to the muscles and the circulatory system? | Mesoderm | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Direct |
 | S16-R07-B06 | Bonus | From what primary germ layer does the lens of the mammalian eye develop? | Ectoderm | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | The lens of the eye forms from the ectoderm, the same outer layer that makes the skin. |
+| S13-R12-B05 | Bonus | What is the term for an organism whose mouth develops from the blastopore? | Protostome | Animal Biology › Animal Behavior and Development | The blastopore is the first opening in an early embryo. In protostomes it becomes the mouth, because proto means first and stome means mouth. In deuterostomes, such as people, it becomes the anus. |
 
 ## 272. The amniotic egg
 
@@ -4388,6 +4441,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R10-B09 | Bonus | Identify all of the following three animals that typically have an exoskeleton: 1) Lobster; 2) Tuna; 3) Ant. | 1, 3 | Animal Biology › Invertebrates | Direct |
 | S16-R03-B05 | Bonus | What is the term for the middle portion of the arthropod body to which the wings are usually attached? | Thorax | Animal Biology › Invertebrates | Direct |
 | S13-R11-B03 | Bonus | In grasshoppers, air enters and leaves their bodies through small openings on the side of their bodies called what? | Spiracles | Animal Biology › Invertebrates | Direct |
+| S12-R08-B22 | Bonus | What organs do spiders use to spin silk? | Spinnerets | Animal Biology › Invertebrates | Spiders push silk out through small organs called spinnerets at the back end of the body. |
+| S11-R11-B21 | Bonus | Which of the following North American spiders' bite could be fatal to humans? W) Golden garden spider X) Fisher spider Y) Tarantula Z) Brown recluse | Z) Brown recluse | Animal Biology › Invertebrates | The brown recluse has a dangerous bite, though deaths are very rare. The other three are not dangerous to most people. |
+| S14-R07-B04 | Bonus | Savannah River National Lab scientists are studying the diversity of macroinvertebrates in local streams. Which of the following animals is a macroinvertebrate they are studying? W) Lamprey X) Mayfly Y) Beaver trout Z) Bullfrog | X) Mayfly | Animal Biology › Invertebrates | Macro means big enough to see, and invertebrates have no backbone. A mayfly is an insect, and the others have backbones. |
 
 ## 275. Sponges and cnidarians
 
@@ -4398,6 +4454,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S13-R05-TU13 | Toss-up | Choanocytes [koh-ANNOH-sites] are a type of specialized cell associated with what animals that have no true tissues? | Sponges (accept: poriferans) | Animal Biology › Invertebrates | Direct |
+| S16-R04-TU02 | Toss-up | Which of the following is most likely to be true of a sessile animal? W) It moves very rapidly X) It reproduces asexually Y) It is a filter feeder Z) It is highly cephalized | Y) It is a filter feeder | Animal Biology › Vertebrates | A sessile animal, such as a sponge or barnacle, stays in one place, so many of them filter food out of the water. |
 | S11-R14-B19 | Bonus | Under what phylum [FYE-lum] are jellyfish classified? | Cnidaria | Animal Biology › Invertebrates | Direct |
 | S12-R02-B14 | Bonus | Jellyfish possess specialized harpoon-like cells on their tentacles that enable them to sting. What are these cells called? | Cnidocytes (accept: nematocytes) | Animal Biology › Invertebrates | Direct |
 | S13-R11-B13 | Bonus | In the Cnidarian [nye-DARE-ee-un] life cycle, what is the term for the stage in which the organism remains attached to a surface and does not swim around? | Polyp | Animal Biology › Invertebrates | Direct |
@@ -4498,6 +4555,9 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R03-TU02 | Toss-up | In the tri-nomen Canis lupis familiaris, Canis refers to what taxonomic rank? W) Family X) Genus Y) Species Z) Subspecies | X) Genus | Classification and Diversity of Life › Taxonomy and Classification | Direct |
 | S14-R03-TU17 | Toss-up | The binomial name for an organism refers to what two levels of taxonomy? | Genus and species (accept in any order) | Classification and Diversity of Life › Taxonomy and Classification | Direct |
 | S16-R02-TU09 | Toss-up | What taxonomic rank is shared by a group of species that are closely related, and is part of an organism's binomial name? | Genus (accept: genera) | Classification and Diversity of Life › Taxonomy and Classification | Direct |
+| S11-R10-TU09 | Toss-up | How many different species in the genus Homo are extant? | One | Classification and Diversity of Life › Taxonomy and Classification | Extant means still living. Our species, Homo sapiens, is the only one left in its genus. |
+| S13-R12-TU23 | Toss-up | To what genus do brown bears belong? | Ursus | Classification and Diversity of Life › Taxonomy and Classification | The brown bear is Ursus arctos, so its genus is Ursus. |
+| S13-R14-B14 | Bonus | Humans are part of what taxonomic family? | Hominidae | Classification and Diversity of Life › Taxonomy and Classification | The great apes and humans are the family Hominidae. Names of animal families end in -idae. |
 
 ## 283. The three domains of life
 
@@ -4513,6 +4573,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R12-TU12 | Toss-up | Scientists at Pacific Northwest National Lab are studying blue-green algae, which are actually part of what domain? | Bacteria (accept: eubacteria) | Classification and Diversity of Life › Taxonomy and Classification | Blue-green algae are really cyanobacteria. They have no nucleus, so they are not true algae. |
 | S14-R03-TU10 | Toss-up | Department of Energy researchers are studying microalgae as a source of biofuels. Of what domain of life are microalgae part? | Eukaryota (accept: eukaryotes, Eukarya) | Classification and Diversity of Life › Taxonomy and Classification | Microalgae are single-celled algae, and algae have a nucleus. |
 | S16-R09-TU15 | Toss-up | Scientists at Lawrence Berkeley National Lab are studying amoebas. Of what domain are amoebas a part? | Eukaryota (accept: eukaryotes, Eukarya) | Classification and Diversity of Life › Taxonomy and Classification | An amoeba is a protist, and its cell has a nucleus. |
+| S12-R11-B17 | Bonus | Researchers at Argonne National Lab are developing tools to assign functions to sequence data that are being generated at a faster and faster pace. Most of the diversity in these data comes from what classification of organisms? W) Animals X) Prokaryotes [PRO-care-ee-oats] Y) Plants Z) Fungi [fun-ji] | X) Prokaryotes | Classification and Diversity of Life › Microorganisms and Viruses | Prokaryotes, the bacteria and archaea, have been changing for over 3 billion years and have far more kinds of genes than plants, animals or fungi. |
 
 ## 284. Species and reproductive isolation
 
@@ -4716,6 +4777,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R16-TU08 | Toss-up | Scientists at Oak Ridge National Lab are using X-ray diffraction to understand the structure of enzymes that pump antibiotics out of bacteria. Which of the following is TRUE of these enzymes? W) They do not require ATP X) They have become more widespread in response to antibiotic therapy Y) They are fibrous proteins Z) They are made of RNA | X) They have become more widespread in response to antibiotic therapy | Evolution › Natural Selection and Adaptation | Bacteria that can pump a drug out survive the treatment and leave more offspring, so the pumps become common. |
 | S13-R16-B10 | Bonus | Which of the following best explains the phenomenon of industrial melanism in moths? W) Darker moths were better camouflaged from predators and were selected for X) Moths became darker over time as more soot accumulated within their bodies Y) Increased soot caused individual moths to alter their pigment levels, which propagated to later generations Z) Moths actively changed their camouflage patterns to camouflage better | W) Darker moths were better camouflaged from predators and were selected for | Evolution › Natural Selection and Adaptation | Direct |
 | S14-R07-B11 | Bonus | Savannah River National Lab researchers are studying how to manage feral pigs. Pigs are domesticated variants of wild boar that humans purposely selected for desirable traits. What is the term for this type of selection? | Artificial (accept: selective breeding) | Evolution › Natural Selection and Adaptation | People chose which boars to breed, so this is artificial selection, also called selective breeding. |
+| S14-R14-B17 | Bonus | One of the types of finches Darwin observed is the warbler finch, which has a long, sharp, and narrow beak. What type of food does the warbler finch primarily consume? W) Cactuses X) Large seeds Y) Insects Z) Flower nectar | Y) Insects | Evolution › Natural Selection and Adaptation | A thin, pointed beak works like tweezers for picking up insects. Large seeds need a thick, strong beak. |
 
 ## 298. Warning colors and mimicry
 
@@ -4830,6 +4892,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R07-TU17 | Toss-up | Gas exchange in human lungs primarily occurs between a network of capillaries and what structures with increased surface area? W) Tracheae [TRAY-kee-ee] X) Bronchi [BRONK-eye] Y) Bronchioles [BRONK-ee-ohlz] Z) Alveoli [al-VEE-oh-lye] | Z) Alveoli | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
 | S12-R09-TU06 | Toss-up | What organ system in the human body is responsible for removing carbon dioxide from the body? | Respiratory (accept: pulmonary) | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
+| S16-R05-TU09 | Toss-up | Decompression sickness, also called "the bends", is primarily the result of what dissolved blood gas coming out of solution? | Nitrogen (accept: dinitrogen, nitrogen gas, N₂) | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Under deep water, extra nitrogen from the air dissolves in the blood. If a diver comes up too fast, it forms bubbles, like opening a bottle of soda. |
 | S11-R02-B19 | Bonus | In what structure of the human lung does gas exchange occur? | Alveoli (accept: alveolus) | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
 | S14-R07-B03 | Bonus | Alveoli [al-VEE-uh-lye] are small structures that are adapted for maximizing surface area for gas exchange. In what organ are they found? | Lungs | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
 | S15-R09-B14 | Bonus | Prematurely-born mammals have a difficult time breathing. This is because they lack what substance that coats mature lung alveoli [al-VEE-uh-lye] to reduce surface tension? | Surfactant (accept: pulmonary surfactant) | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Surfactant is a slippery coating that keeps the alveoli from sticking shut. |
@@ -4846,6 +4909,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R05-TU01 | Toss-up | Immunoglobulins are an example of which of the following? W) Sugars X) Proteins Y) Phospholipids [faws-foe-lipids] Z) Starches | X) Proteins | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
 | S15-R09-TU08 | Toss-up | Scientists at Lawrence Berkeley National Lab are making artificial mimics of the Y-shaped immune system proteins that the body uses to neutralize pathogens. What is the term for these proteins? | Antibodies (accept: immunoglobulins) | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Direct |
 | S15-R05-B03 | Bonus | Which of the following is NOT a component of the innate immune system? W) Neutrophil X) Basophil Y) Natural killer cell Z) Antibody | Z) Antibody | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Innate defenses act on any germ right away. Antibodies fit one particular germ, so they belong to the adaptive immune system. |
+| S15-R10-B08 | Bonus | Which of the following best characterizes the material that is presented by antigen-presenting cells to T cells? W) Short peptides X) Protein domains Y) RNA sequences Z) DNA sequences | W) Short peptides | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Antigen-presenting cells cut a germ's proteins into short pieces, called peptides, and hold them out for T cells to check. |
 
 ## 306. Allergies and histamine
 
@@ -4883,6 +4947,7 @@ Please answer per concept: agree, change (say what), or remove.
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
 | S14-R06-TU04 | Toss-up | Heartburn is generally caused by stomach acids flowing into which other organ? | Esophagus | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S12-R02-TU08 | Toss-up | Bacterial cells outnumber host cells within the human gastrointestinal tract. What is the collective name commonly used for the collection of bacteria present in the human digestive system? | Gut microbiome (accept: microbiome, gut microbiota, microbiota, gut flora, gastrointestinal microbiota) | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | The bacteria and other tiny living things in the gut are called the gut microbiome. They help break down food. |
 | S11-R17-B22 | Bonus | In humans, what connects the pharynx to the stomach? | Esophagus | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
 | S12-R02-B21 | Bonus | Arrange the following four sections of the gastrointestinal tract in the order traveled by ingesta: 1) Stomach; 2) Colon; 3) Esophagus; 4) Duodenum [dew-AW-den-um]. | 3, 1, 4, 2 | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
 | S12-R07-B02 | Bonus | The duodenum [dew-AW-den-um] is a region of what organ? | Small intestine | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | The duodenum is the first part of the small intestine, just after the stomach. |
@@ -4993,6 +5058,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R11-TU05 | Toss-up | Some cells are known to secrete signaling molecules that then bind to receptors on the same cell. What is the term for this type of signaling? | Autocrine | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
 | S15-R10-TU03 | Toss-up | Which of the following terms refers to signals that are secreted by glands into the bloodstream, and have effects on distant organs? W) Paracrine [para-krin] X) Autocrine [auto-krin] Y) Exocrine [EX-oh-krin] Z) Endocrine [EN-doh-krin] | Z) Endocrine | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
 | S12-R12-B18 | Bonus | A macrophage [MACRO-fayj] engulfs a bacterial cell and then creates molecules that trigger itself to migrate to the lymph node. What type of signaling is this? W) Endocrine [EN-doh-krin] X) Neuroendocrine [NOOR-oh-en-doh-krin] Y) Paracrine [para-krin] Z) Autocrine [auto-krin] | Z) Autocrine | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S12-R17-B03 | Bonus | What type of cellular receptor is the most common and is characterized by 7 alpha helices [HEEL-ih-seez]? W) Tyrosine [TIE-row-seen] kinase [KYE-nayse] X) Repressors Y) CAR Z) GPCR | Z) GPCR | Cell Biology › Membranes and Transport | GPCR stands for G protein-coupled receptor, the largest family of receptors. The chain crosses the cell membrane seven times. |
 
 ## 316. Steroid hormones
 
@@ -5017,6 +5083,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R01-TU18 | Toss-up | Most metabolic pathways in biology are regulated so that the product of a pathway inhibits the enzymes in that pathway. What is this inhibition scheme called? | Negative feedback (accept: feedback inhibition) | Biomolecules and Metabolism › Enzymes | When the end product builds up, it blocks an enzyme early in its own pathway, so less is made. This is negative feedback. |
 | S13-R05-B16 | Bonus | Identify all of the following three processes that are considered negative feedback loops: 1) Blood-clotting cascade; 2) Thermoregulation; 3) Blood glucose control. | 2, 3 | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
 | S14-R05-B12 | Bonus | During birth, oxytocin [ox-ee-TOW-sin] results in uterine contractions, which eventually results in the production of more oxytocin. Of what type of regulation is this an example? | Positive feedback (accept: positive feedback loop) | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Direct |
+| S12-R14-B18 | Bonus | Baroreceptors in the human brain are responsible for monitoring which of the following quantities? W) CSF acidity X) Position and stretching of smooth muscles Y) Blood pressure Z) Relative position of the head with respect to gravity | Y) Blood pressure | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Baro means pressure. Baroreceptors sense blood pressure. Most are in large arteries near the heart and in the neck, and they signal the brain. |
 
 ## 318. The hypothalamus
 
@@ -5127,10 +5194,14 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R02-TU05 | Toss-up | What is the largest and most prominent region of the human brain, which is thought to be responsible for voluntary activities? | Cerebrum | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The lesson describes the cortex, which is the outer layer of the cerebrum. |
 | S13-R13-TU04 | Toss-up | The pons and the medulla oblongata [awb-lawn-GAH-tah] are parts of what brain structure that connects the spinal cord to the rest of the brain? | Brainstem | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
+| S13-R09-TU08 | Toss-up | A stroke is most commonly caused when blood flow is cut off in what organ in the body? | Brain | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | In a stroke, blood stops reaching part of the brain, and brain cells soon die without oxygen. |
+| S13-R15-TU01 | Toss-up | Scientists at Sandia National Lab are testing to see if electrical stimulation can improve working memory and reasoning skills. What cortex of the brain are they stimulating? W) Parietal [pah-RYE-eht-ul] X) Occipital [aw-SIP-it-ul] Y) Prefrontal Z) Temporal | Y) Prefrontal | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The prefrontal cortex, just behind the forehead, handles planning, reasoning and working memory. |
 | S11-R13-B01 | Bonus | What part of the brain coordinates the movements of the body and is thought to be the location of "muscle memory?" | Cerebellum | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 | S14-R10-B18 | Bonus | Which of the following parts of the brain is responsible for controlling heart rate and breathing? W) Cerebrum [SEH-reh-brum] X) Cerebellum [seh-reh-BELL-um] Y) Thalamus [THAL-uh-mus Z) Medulla [meh-DULL-ah] | Z) Medulla | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The medulla is the lowest part of the brainstem, and it controls breathing and heart rate. |
 | S15-R04-B11 | Bonus | The medulla [meh-DULL-ah], pons, and midbrain collectively form what structure of the brain? | Brainstem | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Direct |
 | S13-R16-B14 | Bonus | What lobe of the cerebrum is the primary visual cortex located in? | Occipital | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The occipital lobe, at the back of the cerebrum, handles sight. |
+| S15-R04-B05 | Bonus | Argonne National Lab researchers are studying how to biosynthesize gold nanoparticles within hypoxic tissues. The main organ they are studying accounts for 25% of the body’s oxygen demand but only 2% of the body’s mass. What organ is this? | Brain | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The brain is only about 2 percent of the body's mass, but it uses about 20 to 25 percent of the oxygen. |
+| S15-R05-B12 | Bonus | Scientists at Lawrence Berkeley National Lab are studying the processes by which the brain continuously reshapes itself throughout life. What is the term for this process? | Plasticity (accept: neuroplasticity, neural plasticity) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Plastic means able to be shaped. The brain changes its connections as you learn, which is called plasticity. |
 
 ## 326. The central and peripheral nervous systems
 
@@ -6994,6 +7065,356 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R06-B20 | Bonus | Identify all of the following three substances that are liquid at room temperature: 1) Mercury; 2) Methane; 3) Ammonia. | 1 | Matter and Its Properties › States of Matter and Phase Changes | Mercury is the only metal that is liquid at room temperature. Methane and ammonia are gases. |
 | S11-R10-B12 | Bonus | What two elements are liquids at standard room temperature and pressure? | Mercury and bromine | The Periodic Table › Groups, Families and Element Identity | Mercury and bromine are the only two elements that are liquid at standard room temperature and pressure. |
 
+## 476. Finding the way with special senses
+
+- **Focus:** Some animals sense things that people cannot. Bats and dolphins send out sounds and listen for the echoes, which is called echolocation, and some birds can sense Earth's magnetic field.
+- **Lesson:** [Are Bats Blind?](https://askabiologist.asu.edu/echolocation), Ask A Biologist, Arizona State University. Level: high school. Type: web page.
+- **Where to look:** The part headed What is Echolocation?
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R02-B02 | Bonus | Some organisms make high-frequency calls and then listen to the reflected sound to build an image of their environment. What is the term for this method? | Echolocation (accept: biosonar) | Animal Biology › Vertebrates | Making a sound and using its echo to find things is echolocation. Echo is part of the word. |
+| S14-R09-B16 | Bonus | The discovery of iron-containing fragments in the skulls of birds suggests that they use what phenomenon to navigate during migrations? | Magnetism (accept: Earth's magnetic field, magnetic field) | Animal Biology › Animal Behavior and Development | Iron can be magnetic, so it could help birds sense Earth's magnetic field like a compass. |
+
+## 477. Teeth and stomachs fit the food
+
+- **Focus:** Meat eaters have sharp canine teeth for tearing, and plant eaters have flat teeth for grinding. Ruminants, such as cows, sheep and deer, digest tough plants in a stomach with four parts.
+- **Lesson:** [34.1 Digestive Systems](https://openstax.org/books/biology-2e/pages/34-1-digestive-systems), OpenStax Biology 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Herbivores, Omnivores, and Carnivores and Ruminants.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R15-TU19 | Toss-up | What type of teeth is characteristically found in carnivores and is used for tearing up food? | Canine (accept: cuspid) | Animal Biology › Vertebrates | Canines are the long pointed teeth. They are easy to see in dogs, whose scientific name begins with Canis. |
+| S11-R13-B22 | Bonus | How many stomach chambers do ruminants possess? | Four | Animal Biology › Vertebrates | The four parts are the rumen, reticulum, omasum and abomasum. |
+| S12-R15-B16 | Bonus | Sharks have repeated rows of identical teeth that are shed throughout their lives. Which of the following best categorizes their teeth? W) Heterodont [HET-ur-oh-dawnt] X) Hypsodont [HIP-soh-dawnt] Y) Homodont Z) Diphyodont [dye-FYE-oh-dawnt] | Y) Homodont | Animal Biology › Vertebrates | Homo means same, and dont means tooth, so an animal whose teeth are all alike is a homodont. Heterodonts, such as people, have different kinds. Diphyodonts grow only two sets. |
+
+## 478. Body heat and energy use
+
+- **Focus:** Endotherms, such as mammals and birds, make their own body heat, while ectotherms, such as most fish, reptiles and insects, depend on their surroundings. The speed at which an animal uses energy is its metabolic rate.
+- **Lesson:** [33.3 Homeostasis](https://openstax.org/books/biology-2e/pages/33-3-homeostasis), OpenStax Biology 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Endotherms and Ectotherms and Heat Conservation and Dissipation.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R04-B11 | Bonus | Which of the following is not an ectotherm? W) Otter X) Gold fish Y) Turtle Z) Beetle | W) Otter | Animal Biology › Vertebrates | An otter is a mammal, so it makes its own heat. Fish, turtles and beetles are ectotherms. |
+| S12-R04-B02 | Bonus | What specialized type of adipose tissue is found in mammalian infants and is solely used for heat production? | Brown fat | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Brown fat burns energy to make heat, which keeps babies warm. Ordinary white fat stores energy. |
+| S14-R06-B04 | Bonus | What is the term for the speed that an animal uses energy, which can be measured in units of liters of oxygen per hour? | Metabolic rate (accept: basal metabolic rate, standard metabolic rate) | Human and Comparative Physiology › Digestive, Excretory and Endocrine Systems | Cells use oxygen to release energy, so oxygen used per hour shows how fast energy is used. This is the metabolic rate. |
+
+## 479. Animals of the day and the night
+
+- **Focus:** Diurnal animals are active in the day, nocturnal animals at night, and crepuscular animals at dawn and dusk. In a hot desert, many animals are nocturnal to stay out of the heat.
+- **Lesson:** [Animals of Canyonlands](https://www.nps.gov/cany/learn/nature/animals.htm), U.S. National Park Service. Level: high school. Type: web page.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R09-TU18 | Toss-up | What is the term for animals that are most active during the daytime? | Diurnal | Animal Biology › Animal Behavior and Development | Diurnal comes from the Latin word for day. Nocturnal animals are active at night, and crepuscular animals at dawn and dusk. |
+
+## 480. Birds
+
+- **Focus:** Birds have feathers, hollow bones and a high body temperature. Contour feathers give a smooth shape for flight, while soft down feathers trap air to keep in heat.
+- **Lesson:** [29.5 Birds](https://openstax.org/books/biology-2e/pages/29-5-birds), OpenStax Biology 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Characteristics of Birds.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S16-R09-B18 | Bonus | Which of the following best describes the purpose of down feathers? W) Trapping a layer of air to act as insulation X) Secreting oil Y) Waterproofing the outer layer of the bird Z) Providing contouring to make the bird more aerodynamic | W) Trapping a layer of air to act as insulation | Animal Biology › Vertebrates | Down feathers are fluffy, so they hold a layer of still air, which keeps in heat. |
+| S11-R15-B13 | Bonus | What structure does a male bird use to pass sperm to a female bird? | Cloaca (do not accept: intromittent organ) | Animal Biology › Vertebrates | Most birds have one opening, the cloaca, for waste and for reproduction. Mating birds press these openings together. |
+| S13-R10-B22 | Bonus | In marine birds, glands near their eyes will secrete a fluid that drips off their beaks. What is the primary substance that this process is intended to excrete? | Salt (accept: sodium chloride, sodium) | Animal Biology › Vertebrates | Sea birds drink salt water, and these glands take the extra salt out of their blood. |
+
+## 481. What living things are made of
+
+- **Focus:** Oxygen, carbon, hydrogen and nitrogen make up about 96 percent of the mass of the human body. Much of the oxygen and hydrogen is in water, the most common molecule in cells.
+- **Lesson:** [2.1 Elements and Atoms: The Building Blocks of Matter](https://openstax.org/books/anatomy-and-physiology-2e/pages/2-1-elements-and-atoms-the-building-blocks-of-matter), OpenStax Anatomy and Physiology 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Elements and Compounds.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R04-TU02 | Toss-up | What element composes the largest percentage of the dry weight of a human being? | Carbon | Biomolecules and Metabolism › Biological Macromolecules | Dry weight leaves out the water, which holds most of the oxygen. The molecules that remain are built on carbon, so carbon is the largest part. |
+| S15-R03-TU12 | Toss-up | What is the most abundant molecule found in the cytosol of cells? | Water (accept: H₂O) | Cell Biology › Cell Structure and Organelles | The cytosol is the liquid inside a cell, and it is mostly water. |
+| S12-R05-B20 | Bonus | Besides carbon and oxygen, what other two elements compose the largest portion of the mass of human beings? | Hydrogen and nitrogen (accept: H and N) | Biomolecules and Metabolism › Biological Macromolecules | The top four are oxygen, carbon, hydrogen and nitrogen. |
+
+## 482. What enzyme names tell you
+
+- **Focus:** Most enzyme names end in -ase, and the first part tells what the enzyme does or what it works on. Enzymes are sorted into large groups by the kind of reaction they help.
+
+| Group | What it does |
+|---|---|
+| Hydrolase | Splits a molecule by adding water |
+| Lyase | Breaks a bond without using water |
+| Isomerase | Rearranges the atoms in one molecule |
+| Transferase | Moves a group from one molecule to another |
+| Ligase | Joins two molecules |
+| Oxidoreductase | Moves electrons |
+
+- **Lesson:** [26.10 Enzymes and Coenzymes](https://openstax.org/books/organic-chemistry/pages/26-10-enzymes-and-coenzymes), OpenStax Organic Chemistry. Level: high school. Type: open textbook section.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R13-TU17 | Toss-up | Which of the following types of enzymes would most likely be involved in changing glucose-6-phosphate to glucose-1-phosphate? W) Isomerase [eye-SAW-mer-ase] X) Phosphatase [FAWS-fa-tase] Y) Kinase [KYE-nayse] Z) Ligase [LYE-gase] | W) Isomerase | Biomolecules and Metabolism › Enzymes | The phosphate only moves from carbon 6 to carbon 1 of the same molecule, so this is a rearrangement by an isomerase. |
+| S12-R15-TU10 | Toss-up | A collaboration between Harvard University and Argonne National Lab researchers is studying peptidoglycan [peptihdo-GLY-can] breakdown. Which of the following enzymes catalyzes this process? W) Amylase [AM-ill-ace] X) Peptidase [PEP-tihd-ace] Y) Lysozyme [LYE-soh-zime] Z) Catalase | Y) Lysozyme | Biomolecules and Metabolism › Enzymes | Lysozyme, found in tears and saliva, cuts the sugar chains of peptidoglycan in bacterial cell walls. Peptidase is tempting, but it cuts the bonds between amino acids. |
+| S12-R01-B07 | Bonus | Which of the following types of enzymes would most likely be involved in adding a water molecule to a substrate? W) Transferase [TRANS-fer-ace] X) Hydrolase [HI-dro-lace] Y) Oxidoreductase [ox-ih-doh-ree-DUK-tase] Z) Lyase [LIE-ace] | X) Hydrolase | Biomolecules and Metabolism › Enzymes | Hydro means water, and a hydrolase uses water to split its substrate. A lyase usually breaks bonds without water. |
+
+## 483. How big cells are
+
+- **Focus:** Most bacteria are about 1 to 5 micrometers long, and most plant and animal cells are about 10 to 100 micrometers wide. A micrometer is one thousandth of a millimeter.
+- **Lesson:** [4.2 Prokaryotic Cells](https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells), OpenStax Biology 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Cell Size.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R09-B01 | Bonus | Rank the following four structures from smallest to largest: 1) Amoeba [ah-MEE-bah] proteus cell; 2) Human skin cell; 3) Human X chromosome; 4) Escherichia [eh-sher-EE-kee-ah] coli [KOH-lye] cell. | 4, 3, 2, 1 | Cell Biology › Cell Structure and Organelles | In micrometers, E. coli is about 2 long, a human X chromosome about 7, a skin cell about 30, and an amoeba several hundred. |
+
+## 484. Model organisms
+
+- **Focus:** A model organism is a living thing that many scientists study because it is easy to grow and has young quickly. Examples are gut bacteria, yeast, fruit flies, roundworms and mice.
+- **Lesson:** [17.3 Whole-Genome Sequencing](https://openstax.org/books/biology-2e/pages/17-3-whole-genome-sequencing), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The part headed Use of Whole-Genome Sequences of Model Organisms.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R16-TU17 | Toss-up | Which of the following is NOT a commonly-used model organism? W) Drosophila melanogaster [droh-SAWF-il-ah mel-AH-no-gas-tur] X) Mus musculus Y) Caenorhabditis elegans [SEE-nor-hab-dye-tis el-eh-GANS] Z) Homo habilis [HAA-beh-lis] | Z) Homo habilis | Biological Inquiry and Tools › Methods, Tools and History of Biology | Homo habilis is an extinct relative of humans, so nobody can grow it in a lab. The others are a fruit fly, a mouse and a worm. |
+| S12-R09-B03 | Bonus | DOE scientists recently imaged the supercoiling of DNA in a bacterial model system to study its relationship with pathogenicity. What is the genus of the bacteria they studied? | Escherichia | Classification and Diversity of Life › Microorganisms and Viruses | The best-known bacterial model is E. coli, and the E stands for its genus, Escherichia. |
+
+## 485. Autoclaves
+
+- **Focus:** To sterilize something is to kill every living thing on it, even tough bacterial spores. An autoclave does this with steam under high pressure, which can get hotter than boiling water, about 121 °C.
+- **Lesson:** [13.2 Using Physical Methods to Control Microorganisms](https://openstax.org/books/microbiology/pages/13-2-using-physical-methods-to-control-microorganisms), OpenStax Microbiology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Autoclaves.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R16-B04 | Bonus | In a biology lab, what machine is used to sterilize glassware via the application of very hot steam? | Autoclave | Biological Inquiry and Tools › Methods, Tools and History of Biology | The machine that sterilizes with hot steam under pressure is an autoclave. |
+
+## 486. Microscopes that use glowing dyes
+
+- **Focus:** In fluorescence microscopy, dyes stick to parts of a cell and glow when light shines on them. A confocal microscope scans with a laser, and a pinhole blocks blurry light from other depths.
+- **Lesson:** [2.3 Instruments of Microscopy](https://openstax.org/books/microbiology/pages/2-3-instruments-of-microscopy), OpenStax Microbiology. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Fluorescence Microscopes and Confocal Microscopes.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R05-B01 | Bonus | Scientists at Lawrence Berkeley National Lab are using molecules such as fluorescein [FLORE-eh-scene] isothiocyanate [eye-soh-THIGH-oh-SIGH ah-nate] for experiments that depend on the emission of light. What technique are they performing with this molecule? W) Electron microscopy X) Mass spectrometry Y) Fluorescence microscopy Z) NMR spectroscopy | Y) Fluorescence microscopy | Biological Inquiry and Tools › Methods, Tools and History of Biology | Fluorescein is a dye that takes in light and gives off green light, so this is fluorescence microscopy. |
+| S12-R14-B04 | Bonus | What type of microscopy [my-CRAW-scah-pee] involves the use of a laser, photomultiplier detector, and a pinhole that ensures elimination of out-of-plane light emitted by the sample? | Confocal | Biological Inquiry and Tools › Methods, Tools and History of Biology | A laser and a pinhole that blocks light from other depths are the signs of a confocal microscope. |
+
+## 487. Words or numbers as data
+
+- **Focus:** Quantitative data are numbers, such as a length or a temperature. Qualitative data describe something without numbers, such as a color or a smell.
+- **Lesson:** [1.1 The Science of Biology](https://openstax.org/books/biology-2e/pages/1-1-the-science-of-biology), OpenStax Biology 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R13-B09 | Bonus | Identify all of the following three options that are examples of qualitative data: 1) Nick's body temperature is 99 degrees Fahrenheit; 2) Kevin walks slowly; 3) Kate can lift a maximum of 40 pounds. | 2 | Biological Inquiry and Tools › Methods, Tools and History of Biology | Slowly is a description. The other two give numbers, 99 degrees and 40 pounds, so they are quantitative. |
+
+## 488. The H and N in flu names
+
+- **Focus:** Flu viruses are named for two proteins on their surface, as in H5N1. Hemagglutinin (H) lets the virus get into a cell, and neuraminidase (N) lets new viruses get out.
+- **Lesson:** [21.3 Prevention and Treatment of Viral Infections](https://openstax.org/books/biology-2e/pages/21-3-prevention-and-treatment-of-viral-infections), OpenStax Biology 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Vaccines and Antiviral Drugs for Treatment.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R13-B14 | Bonus | Biologists at Pacific Northwest National Lab are studying the H5N1 influenza virus. What protein does the “N” in this virus refer to? | Neuraminidase | Classification and Diversity of Life › Microorganisms and Viruses | H is hemagglutinin and N is neuraminidase. Its name ends in -ase because it is an enzyme. |
+| S14-R17-B05 | Bonus | Neuraminidase [NOOR-ah-MIN-ih-dase] is present on the surface of the influenza virus. Which of the following statements best describes the mechanism through which neuraminidase inhibitors, or NAIs, act to limit viral spread? W) NAIs inhibit integration of the viral genome into the host genome X) NAIs limit replication by preventing the release of virions [VEER-ee-ons] from the infected cell Y) NAIs directly bind viral RNA sequences to prevent reverse transcription Z) NAIs are incorporated into host ribosome complexes and limit translation of viral proteins | X) NAIs limit replication by preventing the release of virions from the infected cell | Classification and Diversity of Life › Microorganisms and Viruses | Neuraminidase cuts new viruses loose from the cell. When a drug blocks it, they stay stuck and cannot spread. |
+
+## 489. Zones of the ocean
+
+- **Focus:** The pelagic zone is all the open water of the ocean, and the benthic zone is the ocean bottom. The intertidal zone is the strip of shore that is covered at high tide and dry at low tide.
+- **Lesson:** [20.4 Aquatic and Marine Biomes](https://openstax.org/books/concepts-biology/pages/20-4-aquatic-and-marine-biomes), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Ocean.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R14-B11 | Bonus | Identify all of the following three statements that are true of biomes: 1) Oceanic pelagic [peh-LAJ-ik] biomes [BY-ohms] are the largest biomes, by area, on the Earth; 2) In pelagic zones, there is little photosynthesis compared to deciduous [deh-SID-yoo-us] forests; 3) Intertidal zones have high oxygen levels relative to other oceanic biomes. | 1 and 3 | Ecology › Ecosystems, Biomes and Cycles | Open ocean covers most of Earth, and waves mix air into the intertidal zone. Statement 2 can be argued, but the official answer counts it false, since tiny ocean algae do a large share of Earth's photosynthesis. |
+
+## 490. Counting animals by tagging
+
+- **Focus:** To estimate a population, scientists catch and tag some animals, let them go, and later catch a second group. The population is about the first catch times the second catch, divided by the number in the second catch that have tags.
+- **Lesson:** [45.1 Population Demography](https://openstax.org/books/biology-2e/pages/45-1-population-demography), OpenStax Biology 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Population Research Methods.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R17-B16 | Bonus | 200 birds are captured and tagged, and a few weeks later, 60 birds are captured again, of which 15 have tags. What is the best estimate for the number of birds in the population? | 800 | Ecology › Populations, Communities and Interactions | 200 × 60 ÷ 15 = 800. Another way is that 15 of 60 is one fourth, so the 200 tagged birds are one fourth of all of them. |
+
+## 491. Index fossils
+
+- **Focus:** An index fossil comes from a living thing that spread over much of the world but lasted only a short time. Rocks that hold the same index fossil are about the same age.
+- **Lesson:** [Geologic Time: Index Fossils](https://pubs.usgs.gov/gip/geotime/fossils.html), U.S. Geological Survey. Level: high school. Type: web page.
+- **Where to look:** The part headed Index Fossils.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R04-TU22 | Toss-up | What type of fossil, due to its wide geographic distribution and short period of existence, is used by scientists to compare the relative age of other fossils? | Index fossil | Evolution › Evidence and Patterns of Evolution | A wide area and a short time are the two signs of an index fossil. |
+| S14-R17-TU11 | Toss-up | Some fossils are very useful because they are from organisms that existed over a vast region of the Earth, but for a relatively short period of time. What is the term for this type of fossil? | Index fossil | Evolution › Evidence and Patterns of Evolution | Think of the index of a book. An index fossil points to the right time in Earth's history. |
+
+## 492. Genetic drift: founders and bottlenecks
+
+- **Focus:** Genetic drift is a change in how common alleles are because of chance, and it is strongest in small populations. In a bottleneck most of a population dies, while in the founder effect a few individuals start a new population somewhere else.
+- **Lesson:** [11.2 Mechanisms of Evolution](https://openstax.org/books/concepts-biology/pages/11-2-mechanisms-of-evolution), OpenStax Concepts of Biology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Genetic Drift.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R04-TU18 | Toss-up | A small subset of a population of organisms might migrate to another location, resulting in their descendants having different allele frequencies than the larger population from which the migrants came. What is the term for this effect? | Founder effect | Evolution › Natural Selection and Adaptation | A few individuals moved away and started, or founded, a new population, so this is the founder effect. |
+| S15-R10-TU13 | Toss-up | What effect is a form of genetic drift that occurs when a population declines to a very low number, then rebounds? | Bottleneck effect (accept: population bottleneck, genetic bottleneck) | Evolution › Natural Selection and Adaptation | The population becomes very small, like the narrow neck of a bottle, and then grows again. This is the bottleneck effect. |
+
+## 493. One gene can hide another
+
+- **Focus:** In epistasis, one gene hides or changes the effect of a different gene. In some mice, for example, one gene can stop all fur color, whatever the color gene says.
+- **Lesson:** [12.3 Laws of Inheritance](https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance), OpenStax Biology 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Epistasis.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R17-TU08 | Toss-up | In a worm, gene X regulates the phenotypic expression of gene Z. What type of inheritance pattern does gene Z demonstrate? W) Multiple alleles [ah-LEELZ] X) Epistasis [eh-pih-STAY-sis] Y) Polygenic inheritance Z) Codominance | X) Epistasis | Genetics and Heredity › Mendelian Inheritance | Gene X controls whether the effect of gene Z shows. One gene acting on another is epistasis. |
+
+## 494. Finding DNA with probes
+
+- **Focus:** A probe is a short piece of DNA or RNA with a label that glows or can be seen. It sticks, or hybridizes, only to a strand with matching bases, which shows that the sequence is there.
+- **Lesson:** [17.1 Biotechnology](https://openstax.org/books/biology-2e/pages/17-1-biotechnology), OpenStax Biology 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Hybridization, Southern Blotting, and Northern Blotting.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R12-TU20 | Toss-up | Southern blots are used to analyze what macromolecule? | DNA (accept: deoxyribonucleic acid) | Genetics and Heredity › Mutations, Disorders and Biotechnology | A Southern blot finds DNA, a Northern blot finds RNA and a Western blot finds protein. |
+| S14-R03-B14 | Bonus | Scientists at Lawrence Berkeley National Lab have developed the PhyloChip [FYE-loh-chip], which is able to detect pathogenic microbial contamination in drinking water. The PhyloChip functions by detecting a particular class of bacterial macromolecules which hybridize [HIGH-brih-dize] with fluorescent probe molecules on the chip’s microarray. What are these macromolecules? | DNA (accept: nucleic acids) | Genetics and Heredity › Mutations, Disorders and Biotechnology | To hybridize is to pair up matching bases, which nucleic acids do. This chip finds DNA from bacteria. |
+
+## 495. Editing genes with CRISPR
+
+- **Focus:** CRISPR/Cas9 is a tool that lets scientists edit a genome. A guide RNA leads the Cas9 enzyme to a chosen place in the DNA, where it cuts, and the DNA can then be changed.
+- **Lesson:** [CRISPR](https://www.genome.gov/genetics-glossary/CRISPR), National Human Genome Research Institute. Level: high school. Type: web page.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R12-TU02 | Toss-up | Scientists at the Joint BioEnergy Institute are using CRISPR/Cas9 technology on fungi. Which of the following best describes what they are trying to do to the fungi? W) Edit their genomes X) Sequence their DNA Y) Capture ribosomal protein products Z) Analyze their transcriptome [trans-SCRIPT-ohm] | W) Edit their genomes | Genetics and Heredity › Mutations, Disorders and Biotechnology | CRISPR/Cas9 cuts DNA at a chosen place so that genes can be changed, which is genome editing. |
+
+## 496. Genome, proteome and metabolome
+
+- **Focus:** Words ending in -ome mean the complete set of something. The genome is all the DNA, the proteome is all the proteins, and the metabolome is all the small molecules made or used by the body.
+- **Lesson:** [17.5 Genomics and Proteomics](https://openstax.org/books/biology-2e/pages/17-5-genomics-and-proteomics), OpenStax Biology 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S15-R07-B05 | Bonus | Scientists at Pacific Northwest National Lab are studying the metabolomes [meh-TAB-ah-loamz]of various tissues and organisms. Identify all of the following three molecules or structures that are considered part of the metabolome: 1) Estrogen; 2) Glutamate; 3) Myosin. | 1, 2 | Genetics and Heredity › Mutations, Disorders and Biotechnology | Estrogen, a hormone, and glutamate, an amino acid, are small molecules. Myosin is a large protein, so it belongs to the proteome. |
+
+## 497. The largest organs
+
+- **Focus:** The skin is the largest organ of the body, about one sixth of its mass, and with the hair and nails it forms the integumentary system. Inside the body, the largest solid organ is the liver.
+- **Lesson:** [Skin Conditions](https://medlineplus.gov/skinconditions.html), MedlinePlus. Level: high school. Type: web page.
+- **Where to look:** The part headed What does your skin do?
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R15-TU03 | Toss-up | Which of the following human organs has the largest mass? W) Kidneys X) Spleen Y) Lungs Z) Pancreas | Y) Lungs | Human and Comparative Physiology › Circulatory, Respiratory and Immune Systems | Together the lungs are about 1 kilogram. Both kidneys are about 300 grams, the spleen about 150 and the pancreas about 100. |
+| S14-R05-B21 | Bonus | What is the largest organ in the human integumentary [in-TEG-you-MEN-tary] system? | Skin | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | The integumentary system is the skin, hair, nails and glands of the skin, and the skin is the largest part. |
+
+## 498. Muscles and nerves of the arm
+
+- **Focus:** The biceps on the front of the upper arm bends the elbow, and the triceps on the back straightens it. The ulnar nerve passes the elbow, and the median nerve goes through the carpal tunnel in the wrist.
+- **Lesson:** [11.5 Muscles of the Pectoral Girdle and Upper Limbs](https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs), OpenStax Anatomy and Physiology 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Muscles That Move the Forearm and Muscles of the Arm That Move the Wrists, Hands, and Fingers.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R13-TU09 | Toss-up | Carpal tunnel syndrome is caused by the pinching of nerves in the region of what joint? | Wrist (accept: radiocarpal) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The carpal bones are in the wrist. Swelling there presses on the median nerve. |
+| S14-R10-B09 | Bonus | What muscle in the human body causes extension at the elbow joint? | Triceps (accept: triceps brachii) | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Extension means straightening. The triceps straightens the elbow. |
+| S12-R16-B14 | Bonus | You bang your elbow by accident, and your whole forearm begins to tingle. What nerve is responsible for you "hitting your funny bone?" | Ulnar nerve | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The funny bone is not a bone. The ulnar nerve runs just under the skin at the elbow, so a bump there makes the arm tingle. |
+
+## 499. How a sense works
+
+- **Focus:** Every sense works in the same order: a receptor meets a stimulus, turns it into a nerve signal (transduction), and sends it to the brain (transmission), which makes sense of it (perception). Receptors for smell are high inside the nose.
+- **Lesson:** [36.1 Sensory Processes](https://openstax.org/books/biology-2e/pages/36-1-sensory-processes), OpenStax Biology 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Reception, Transduction, and Perception.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R04-TU02 | Toss-up | In humans, olfactory receptors are primarily located in which of the following locations? W) Mouth X) Lungs Y) Nose Z) Ears | Y) Nose | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | Olfactory means having to do with smell, so these receptors are in the nose. |
+| S13-R16-B04 | Bonus | Order the following four steps of sensory signal propagation chronologically: 1) Transmission; 2) Transduction; 3) Interpretation; 4) Stimulus. | 4, 2, 1, 3 | Human and Comparative Physiology › Nervous, Sensory and Musculoskeletal Systems | The stimulus comes first, transduction turns it into a signal, transmission sends it to the brain, and interpretation is last. |
+
+## 500. What can harm a baby before birth
+
+- **Focus:** Some infections, medicines and other substances can harm a baby while it is developing, and these are called teratogens. Alcohol, some medicines and the Zika virus are examples.
+- **Lesson:** [Birth Defects](https://medlineplus.gov/birthdefects.html), MedlinePlus. Level: high school. Type: web page.
+- **Where to look:** The part headed What causes birth defects?
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R04-B22 | Bonus | What condition associated with infection during pregnancy with cytomegalovirus [sigh-toh-MEG-ah-loh-virus] and Zika virus is characterized by smaller-than-normal head size in infants? | Microcephaly (accept: lisencephaly) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Micro means small, and cephal means head, so microcephaly is a smaller head than normal. |
+| S12-R06-B16 | Bonus | What drug, found in the 1960s to cause birth defects, was prescribed for morning sickness but was later discovered to contain an isomer that acted as a teratogen [teh-RAT-oh-jen]? | Thalidomide | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | The drug was thalidomide. It comes in two mirror-image forms, called isomers, and one was linked to babies being born with very short or missing arms and legs. |
+
+## 501. Diseases that come from animals
+
+- **Focus:** A zoonotic disease passes from animals to people, by a bite, by touch, by food or through an insect such as a flea. Rabies, plague and Ebola are examples.
+- **Lesson:** [16.3 Modes of Disease Transmission](https://openstax.org/books/microbiology/pages/16-3-modes-of-disease-transmission), OpenStax Microbiology. Level: high school. Type: open textbook section.
+- **Where to look:** The part headed Reservoirs and Carriers.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R10-TU16 | Toss-up | Which of the following is an example of a zoonotic [ZOH-uh-naw-tik] disease? W) Measles X) Bubonic plague Y) Cholera Z) Chicken pox | X) Bubonic plague | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Fleas carry bubonic plague from rats to people. Measles and chicken pox pass from person to person, and cholera comes from dirty water. |
+| S13-R15-TU07 | Toss-up | Scientists at Pacific Northwest National Lab are studying blood samples from patients infected with what virus that causes a deadly hemorrhagic [heh-moor-AJ-ik] fever and is believed to naturally reside in fruit bats? | Ebola virus (accept: Ebola) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Ebola virus causes a deadly hemorrhagic fever, which means a fever with bleeding, and it probably lives in fruit bats. |
+| S12-R11-TU13 | Toss-up | Trichinosis [trih-kin-OH-sis] is a parasitic [para-SIT-ik] disorder that is usually caused by the consumption of what meat? | Pork (accept: pig, hog) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Trichinosis comes from tiny worms in undercooked meat, most often pork. |
+
+## 502. Fluoride and teeth
+
+- **Focus:** Fluoride makes the hard outer layer of teeth, called enamel, stronger and helps prevent cavities. It is in most toothpaste and in much tap water.
+- **Lesson:** [Fluoride](https://www.nidcr.nih.gov/health-info/fluoride), National Institute of Dental and Craniofacial Research. Level: high school. Type: web page.
+- **Where to look:** The part headed Overview.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R04-B04 | Bonus | What element, while not strictly essential for humans, is needed to maintain healthy tooth structure? | Fluorine (do not accept: fluoride) | Human and Comparative Physiology › Reproduction, Development, Nutrition and Health | Fluoride is the ion of the element fluorine. The question asks for the element, so the answer is fluorine. |
+
+## 503. Seeds: food, travel and sprouting
+
+- **Focus:** A seed holds a young plant (embryo), stored food and a tough coat. Endosperm is stored food, and in many dicots it moves into the seed leaves, called cotyledons, before the seed is ripe.
+- **Lesson:** [32.2 Pollination and Fertilization](https://openstax.org/books/biology-2e/pages/32-2-pollination-and-fertilization), OpenStax Biology 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Development of the Seed, Seed Germination, and Fruit and Seed Dispersal.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S12-R16-TU04 | Toss-up | Which part of a dicot [DYE-kawt] seed has the greatest concentration of carbohydrates? W) Cotyledon [kaw-til-EE-dun] X) Seed coat Y) Endosperm Z) Epicotyl [EH-pih-caw-dil] | Y) Endosperm | Plant Biology › Plant Reproduction and Classification | The official answer is endosperm, the tissue that stores starch for the embryo. In some dicots, such as beans, the cotyledons have already taken in this food. |
+| S14-R17-TU16 | Toss-up | The seeds of a certain plant are covered in tiny barbs. Which of the following is their likely mode of dispersal? W) Furry animals X) Wind Y) Water Z) Insects | W) Furry animals | Plant Biology › Plant Reproduction and Classification | Tiny barbs catch in fur like hooks, so animals carry the seeds away. |
+| S15-R05-TU03 | Toss-up | Which of the following events is least likely to be associated with initiation of seed germination? W) Seed coat abrasion X) Water absorption Y) Respiratory restriction Z) Light and temperature modulation | Y) Respiratory restriction | Plant Biology › Plant Reproduction and Classification | A sprouting seed needs oxygen for respiration, so restricting respiration would not help. Water, light, warmth and a scratched coat can all help a seed start. |
+
+## 504. Plants in dry and salty places
+
+- **Focus:** Succulents, such as cactus and aloe, store water in thick stems or leaves. Halophytes are plants that can live in salty soil or water, such as in a salt marsh.
+- **Lesson:** [30.4 Leaves](https://openstax.org/books/biology-2e/pages/30-4-leaves), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The parts headed Leaf Adaptations and Plant Adaptations in Resource-Deficient Environments.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R14-TU01 | Toss-up | Which of the following is not a succulent plant? W) Eucalyptus X) Cactus Y) Aloe Z) Yucca | W) Eucalyptus | Plant Biology › Plant Structure and Function | Eucalyptus is a tree with tough, leathery leaves that are not built to store water. The other plants store water in thick stems or leaves. |
+| S15-R04-TU11 | Toss-up | Halophytes [HAIL-oh-fites] are plants that have adapted to which of the following environmental challenges? W) Aridity [ah-RID-ih-tee] X) Salinity Y) Long winters Z) Flooded soil | X) Salinity | Plant Biology › Plant Structure and Function | Halo means salt here and phyte means plant, so halophytes live with salt. |
+
+## 505. Parts of a leaf
+
+- **Focus:** A leaf is attached to the stem at a node. Under its upper surface is the palisade mesophyll, tightly packed cells with many chloroplasts, and below that is the loose spongy mesophyll.
+- **Lesson:** [30.4 Leaves](https://openstax.org/books/biology-2e/pages/30-4-leaves), OpenStax Biology 2e. Level: first-year college, only the named part is needed. Type: open textbook section.
+- **Where to look:** The parts headed Leaf Arrangement and Leaf Structure and Function.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S13-R01-B01 | Bonus | What is the term for the point on a stem at which a leaf is attached? | Node | Plant Biology › Plant Structure and Function | The point where a leaf joins is a node, and the piece of stem between two nodes is an internode. |
+| S13-R09-B14 | Bonus | In a dicot leaf, what is the layer of tissue responsible for most photosynthesis and carbon dioxide absorption? | Palisade mesophyll | Plant Biology › Plant Structure and Function | The palisade cells are near the top of the leaf, get the most light and have the most chloroplasts. |
+
+## 506. How plants respond and ripen
+
+- **Focus:** A tropism is growth toward or away from something: phototropism for light, gravitropism for gravity and thigmotropism for touch. Plant hormones also control growth, and the gas ethylene makes fruit ripen.
+- **Lesson:** [30.6 Plant Sensory Systems and Responses](https://openstax.org/books/biology-2e/pages/30-6-plant-sensory-systems-and-responses), OpenStax Biology 2e. Level: high school. Type: open textbook section.
+- **Where to look:** The parts headed Ethylene and Plant Responses to Wind and Touch.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S14-R14-TU21 | Toss-up | Thigmotropism [thig-moh-TROHP-ism] in vines can allow them to wrap around other branches to grow higher. This form of taxis occurs in response to which of the following stimuli? W) Light X) Gravity Y) Touch Z) Heat | Y) Touch | Plant Biology › Plant Structure and Function | Thigmo means touch. The vine feels the branch and curls around it. |
+| S16-R08-TU07 | Toss-up | What gaseous plant hormone is commonly used to accelerate ripening after shipping and transport of fruit? | Ethylene (accept: ethene) | Plant Biology › Plant Structure and Function | Ethylene is the plant hormone that is a gas. Fruit can be shipped green and then ripened with it. |
+| S11-R16-B23 | Bonus | What kind of tropism in plants occurs as a result of touch? | Thigmotropism | Plant Biology › Plant Structure and Function | Thigmo means touch, so growth in response to touch is thigmotropism. |
+
 ## How the app uses this
 
 - The card appears only for a question that is over and was the player's own miss: an incorrect answer, or a no buzz with no human teammate. The server decides this (`missed` and `studyAfter` in `artifacts/api-server/src/game/attempts.ts`).
@@ -7015,6 +7436,3 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R06-TU17 | Writing formulas for ionic compounds | What is the empirical formula of ammonium sulfate? | (NH₄)SO₄ | The bank marks it with a caution: its official answer has a mistake. |
 | S11-R04-TU05 | Empirical formulas | For which of the following molecules would elemental analysis give you the molecular formula? W) C₃H₆O₉ X) SiO₂ Y) C₆H₁₄ Z) H₈O₈ | X) SiO₂ | The bank marks it with a caution. |
 | S12-R15-B17 | Alkenes have a carbon-carbon double bond | Identify all of the following three terms that can always be used to describe a compound with a carbon-carbon double bond: 1) Saturated; 2) Alkene; 3) Polymer. | 2 | The bank marks it with a caution. |
-| S11-R04-B01 | Sister chromatids and centromeres | Which of the following is NOT true of sister chromatids [ CROW-mah-tids]? W) They are connected by centromeres [SEN-troh-meers] X) They are identical Y) They are diploid [DIH-ployd] Z) They contain different alleles [Ah-LEELZ] | Z) They contain different alleles | Two of the four choices look untrue, so a card could teach the wrong idea. |
-| S12-R14-B11 | Biomes on land | Identify all of the following three statements that are true of biomes: 1) Oceanic pelagic [peh-LAJ-ik] biomes [BY-ohms] are the largest biomes, by area, on the Earth; 2) In pelagic zones, there is little photosynthesis compared to deciduous [deh-SID-yoo-us] forests; 3) Intertidal zones have high oxygen levels relative to other oceanic biomes. | 1 and 3 | It is about ocean biomes, the lesson covers land, and one statement can be argued. |
-| S12-R16-B10 | Protists | Algae [AL-jee] do not have distinct organs like plants do, but brown algae possess a root-like structure used to attach to surfaces. What is the name for this structure? | Holdfast | Asks for one name, holdfast, that no other question shares. |

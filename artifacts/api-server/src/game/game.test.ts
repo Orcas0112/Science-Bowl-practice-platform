@@ -1317,7 +1317,7 @@ const bonusAlone = (q: Question, right: boolean) => {
 
 test("every mapped question is a scored middle school question with one concept and a lesson, and only skill cards leave Physics, Energy, Chemistry and Biology", () => {
   const ids = mapped.flatMap((c) => c.ids);
-  assert.deepEqual([mapped.length, ids.length, new Set(ids).size], [475, 2001, 2001]);
+  assert.deepEqual([mapped.length, ids.length, new Set(ids).size], [506, 2101, 2101]);
   for (const id of ids) {
     const q = byId.get(id)!, card = studyCard(id)!;
     assert.ok(q && !q.skipScoring && (["Physics", "Energy", "Chemistry", "Biology and Life Science"].includes(q.subject) || q.skills), id);
@@ -1819,29 +1819,28 @@ test("a question with a caution mark that the reviews left out shows no card", (
   assert.equal(studyCard("S16-R06-TU17"), null);
 });
 
-test("Biology questions show their own card with its reminder and table, and the ones left out show none", () => {
+test("Biology questions show their own card with its reminder and table", () => {
   const miss = view(bonusAlone(byId.get("S13-R09-B17")!, false)).lastResult!.study! as { id: string; tip?: string };
   assert.deepEqual([miss.id, miss.tip], ["liver", "Cirrhosis is scarring of the liver."]);
   for (const [id, concept] of [["S13-R12-B23", "rods-and-cones"], ["S12-R17-TU01", "fungi"], ["S13-R16-TU10", "osmosis-and-tonicity"]]) assert.equal(studyCard(id!)?.id, concept, id);
   const tables = concepts.concepts.flatMap((c) => "table" in c && c.table ? [[c, c.table] as const] : []);
-  assert.equal(tables.length, 22);
+  assert.equal(tables.length, 23);
   for (const [c, t] of tables) {
     assert.ok(t.length >= 3 && t.every((r) => r.length === t[0]!.length), c.id);
     assert.deepEqual(studyCard([...c.tossups, ...c.bonuses][0]!.id)!.table, t);
   }
-  for (const id of ["S11-R04-B01", "S12-R14-B11", "S12-R16-B10"]) assert.equal(studyCard(id), null, id);
 });
 
-test("every scored Physics, Energy and Chemistry question without a caution mark has a card", () => {
-  const some = questions.filter((q) => q.level === "Middle School" && ["Physics", "Energy", "Chemistry"].includes(q.subject) && !q.skipScoring && !q.caution);
-  assert.ok(some.length > 1100);
+test("every scored Physics, Energy, Chemistry and Biology question without a caution mark has a card", () => {
+  const some = questions.filter((q) => q.level === "Middle School" && ["Physics", "Energy", "Chemistry", "Biology and Life Science"].includes(q.subject) && !q.skipScoring && !q.caution);
+  assert.ok(some.length > 2000);
   assert.deepEqual(some.filter((q) => !studyCard(q.id)).map((q) => q.id), []);
 });
 
 test("a question added to an older card brings its own reminder, and the older ones on it stay as they were", () => {
   assert.equal((studyCard("S12-R09-TU17") as { tip?: string }).tip, "Spintronics uses the spin of electrons as well as their charge.");
   const added = concepts.concepts.flatMap((c) => [...c.tossups, ...c.bonuses].filter((q) => "showStep" in q).map((q) => [c, q] as const));
-  assert.equal(added.length, 52);
+  assert.equal(added.length, 91);
   for (const [c, q] of added) {
     assert.ok("tip" in studyCard(q.id)!, q.id);
     if (!("showSteps" in c || "skill" in c)) for (const old of [...c.tossups, ...c.bonuses]) if (!("showStep" in old)) assert.ok(!("tip" in studyCard(old.id)!), old.id);
@@ -2530,7 +2529,7 @@ test("every skill has study cards that name no question, and none is built on a 
 test("a reminder comes with its own question on scientific skill cards and on cards and questions marked for players, and with no other", () => {
   const all = concepts.concepts.flatMap((c) => [...c.tossups, ...c.bonuses].map((q) => ({ id: q.id, skill: "skill" in c, shown: "skill" in c || "showSteps" in c || "showStep" in q, step: "extraStep" in q ? q.extraStep : undefined })));
   for (const { id, shown, step } of all) assert.equal((studyCard(id) as { tip?: string }).tip, shown ? step : undefined, id);
-  assert.equal(all.filter((q) => q.skill && q.step).length, 12);
+  assert.equal(all.filter((q) => q.skill && q.step).length, 13);
   assert.ok(all.filter((q) => !q.shown && q.step).length > 200, "the older ones stay with the reviewers");
   assert.ok(SKILL_SHELF.every((s) => s.cards.every((c) => !("tip" in c))), "the shelf names no question");
 });
