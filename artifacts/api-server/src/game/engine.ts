@@ -275,6 +275,12 @@ export function apply(s: MatchState, a: Action, now: number, random: () => numbe
     case "judge":
       need(s.phase === "judging", "There is nothing to judge.");
       return rule(s, !!a.correct, s.pending!.answer, now, s.pending!.remainingMs, false, a.judgeSeat);
+    case "no_ruling":
+      // Nobody may be blamed for a missing judge: no points, no record, and the match still counts.
+      need(s.phase === "judging", "There is nothing to judge.");
+      say(s, "No ruling was given, so the question was skipped.", now);
+      s.bonusTeam = null; s.current = "bonus"; s.phase = "result";
+      return advance(s, now, random, moreTiebreakers);
     case "timeout":
       if (s.phase === "recognized" || s.phase === "bonus") return rule(s, false, "", now, 0);
       need(s.phase === "tossup" && s.readingDone, "Time has not started.");

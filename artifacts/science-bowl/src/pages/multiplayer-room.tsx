@@ -20,6 +20,7 @@ import { Btn, Chip, Field, NativeSelect, Panel, Seg } from "@/components/kit";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePlayer } from "@/lib/player";
 import { SEAT_CODES } from "@/lib/prefs";
+import { follow, serverClock, type ServerClock } from "@/lib/follow";
 import { playClip, stopSpeech, unlockAudio, withVoice } from "@/lib/speech";
 import { playBuzzer } from "@/lib/buzzers";
 import { Unlocks } from "@/components/rewards";
@@ -62,7 +63,7 @@ export default function MultiplayerRoomPage() {
   const [joinError, setJoinError] = useState<string | null>(null);
   const [streamDown, setStreamDown] = useState(false);
   const versionRef = useRef(-1);
-  const offsetRef = useRef(0);
+  const [clock] = useState(() => serverClock());
 
   const join = useJoinRoom();
   const sync = useSyncRoom();
@@ -75,11 +76,11 @@ export default function MultiplayerRoomPage() {
   actionRef.current = action.mutate;
 
   const apply = useCallback((r: Room) => {
+    clock.heard(r.serverNow);
     if (r.version < versionRef.current) return;
     versionRef.current = r.version;
-    offsetRef.current = r.serverNow - Date.now();
     setRoom(r);
-  }, []);
+  }, [clock]);
 
   const doJoin = useCallback(() => {
     setJoinError(null);
@@ -105,26 +106,37 @@ export default function MultiplayerRoomPage() {
   }, [look, doJoin]);
   useEffect(() => {
     if (!joined) return;
-    const es = new EventSource(`/api/rooms/${code}/events?playerId=${encodeURIComponent(playerId)}`);
-    es.onmessage = (ev) => {
-      try {
-        apply(JSON.parse(ev.data) as Room);
-        setStreamDown(false);
-      } catch {
-        /* ignore malformed frame */
-      }
+    const line = follow(`/api/rooms/${code}/events?playerId=${encodeURIComponent(playerId)}`, {
+      message: (data) => {
+        try {
+          apply(JSON.parse(data) as Room);
+        } catch {
+          /* ignore malformed frame */
+        }
+      },
+      ping: (serverNow) => clock.heard(serverNow),
+      down: setStreamDown,
+    });
+    const t = window.setInterval(line.check, 1000);
+    // A phone that was locked finds out at once, not a second later.
+    document.addEventListener("visibilitychange", line.check);
+    window.addEventListener("online", line.check);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener("visibilitychange", line.check);
+      window.removeEventListener("online", line.check);
+      line.close();
     };
-    es.onopen = () => setStreamDown(false);
-    es.onerror = () => setStreamDown(true);
-    return () => es.close();
-  }, [joined, code, playerId, apply]);
+  }, [joined, code, playerId, apply, clock]);
 
   useEffect(() => {
     if (!streamDown) return;
-    let pausedUntil = 0;
-    const t = window.setInterval(() => {
-      if (Date.now() < pausedUntil) return;
-      syncRef.current({ code, data: { playerId } }).then(apply).catch((e: { status?: number; headers?: Headers }) => {
+    let pausedUntil = 0, asking = false, over = false;
+    const ask = () => {
+      if (asking || Date.now() < pausedUntil) return;
+      asking = true;
+      syncRef.current({ code, data: { playerId } }).then((r) => { if (!over) apply(r); }).catch((e: { status?: number; headers?: Headers }) => {
+        if (over) return;
         // Our server asked for a pause: say so, and wait as long as it said.
         if (isRefusal(e)) {
           pausedUntil = Date.now() + 1000 * (Number(e.headers?.get("retry-after")) || 30);
@@ -135,9 +147,14 @@ export default function MultiplayerRoomPage() {
         setRoom(null);
         setStreamDown(false);
         setJoinError(LEFT);
-      });
-    }, 2000);
-    return () => clearInterval(t);
+      }).finally(() => { asking = false; });
+    };
+    ask();
+    const t = window.setInterval(ask, 2000);
+    return () => {
+      over = true;
+      clearInterval(t);
+    };
   }, [streamDown, code, playerId, apply, toast]);
 
   useEffect(() => () => stopSpeech(), []);
@@ -186,7 +203,7 @@ export default function MultiplayerRoomPage() {
   }
 
   const playing = room.status !== "lobby" && !!room.match;
-  if (playing) return <LiveMatch room={room} act={act} offsetRef={offsetRef} streamDown={streamDown} />;
+  if (playing) return <LiveMatch room={room} act={act} clock={clock} streamDown={streamDown} />;
   return (
     <Shell>
       <Lobby room={room} act={act} streamDown={streamDown} />
@@ -615,78 +632,74 @@ function SettingsPanel({ room, act }: { room: Room; act: Act }) {
 
 /* ----------------------------- Live match ---------------------------- */
 
-function useServerNow(offsetRef: React.MutableRefObject<number>) {
-  const [now, setNow] = useState(() => Date.now() + offsetRef.current);
+function useServerNow(clock: ServerClock) {
+  const [now, setNow] = useState(() => clock.now());
   useEffect(() => {
-    const t = window.setInterval(() => setNow(Date.now() + offsetRef.current), 100);
+    const t = window.setInterval(() => setNow(clock.now()), 100);
     return () => clearInterval(t);
-  }, [offsetRef]);
+  }, [clock]);
   return now;
 }
 
 type AudioState = "idle" | "playing" | "blocked" | "error";
 
-function useRoomAudio(room: Room, offsetRef: React.MutableRefObject<number>) {
+function useRoomAudio(room: Room, clock: ServerClock) {
   const [state, setState] = useState<AudioState>("idle");
   const clip = room.clip;
   const clipKey = clip ? `${clip.url}|${clip.startAt}` : "";
   const clipRef = useRef(clip);
   clipRef.current = clip;
-  const timer = useRef(0);
+  const run = useRef(0);
 
-  /** Joins the clip where the room is now. A failed clip is tried again a few times before asking the listener. */
-  const start = useCallback((tries = 0) => {
+  /** Loads the clip at once, so that it is there when its time comes. A failed one is tried again a few times before asking the listener. */
+  const start = useCallback(async () => {
+    const mine = ++run.current;
     const c = clipRef.current;
     if (!c) return;
-    const nowEst = Date.now() + offsetRef.current;
-    const offsetSec = Math.max(0, ((nowEst - c.startAt) / 1000) * c.rate);
-    setState("playing");
-    const key = `${c.url}|${c.startAt}`;
-    playClip(c.url, { rate: c.rate, offsetSec }).done.then((r) => {
-      const cur = clipRef.current;
-      if (!cur || `${cur.url}|${cur.startAt}` !== key) return;
-      if (r === "error" && tries < 4) timer.current = window.setTimeout(() => start(tries + 1), 1000 * (tries + 1));
-      else setState(r === "ok" ? "idle" : r);
-    });
-  }, [offsetRef]);
+    /** Seconds of the clip the room has heard by now. Below zero, it has not begun. */
+    const live = () => ((clock.now() - c.startAt) / 1000) * c.rate;
+    const joining = live() > 1;
+    for (let tries = 1; ; tries++) {
+      const result = await playClip(c.url, { rate: c.rate, live, joining, onPlaying: () => mine === run.current && setState("playing") }).done;
+      if (mine !== run.current) return;
+      if (result !== "error" || tries > 4) return setState(result === "ok" ? "idle" : result);
+      await new Promise((resolve) => window.setTimeout(resolve, 1000 * tries));
+      if (mine !== run.current) return;
+    }
+  }, [clock]);
 
   useEffect(() => {
     stopSpeech();
-    clearTimeout(timer.current);
-    if (!clipKey) {
-      setState("idle");
-      return;
-    }
-    const c = clipRef.current!;
-    const delay = c.startAt - (Date.now() + offsetRef.current);
-    timer.current = window.setTimeout(() => start(), Math.max(0, delay));
+    setState((s) => (s === "blocked" && clipKey ? s : "idle"));
+    if (!clipKey) return;
+    void start();
     return () => {
-      clearTimeout(timer.current);
+      run.current++;
       stopSpeech();
     };
-  }, [clipKey, start, offsetRef]);
+  }, [clipKey, start]);
 
   const dl = room.deadline;
   const bonusKey = dl && dl.label === "Bonus" ? dl.at : 0;
   useEffect(() => {
     if (!bonusKey) return;
-    const delay = bonusKey - 5000 - (Date.now() + offsetRef.current);
+    const delay = bonusKey - 5000 - clock.now();
     if (delay < -500) return;
     const t = window.setTimeout(() => {
       if (!clipRef.current) playClip(withVoice("/api/voices/phrase/five-seconds"));
     }, Math.max(0, delay));
     return () => clearTimeout(t);
-  }, [bonusKey, offsetRef]);
+  }, [bonusKey, clock]);
 
-  return { state, retry: () => start(), speaking: !!clip && state === "playing" };
+  return { state, retry: () => void start(), speaking: !!clip && state === "playing" };
 }
 
-function LiveMatch({ room, act, offsetRef, streamDown }: { room: Room; act: Act; offsetRef: React.MutableRefObject<number>; streamDown: boolean }) {
+function LiveMatch({ room, act, clock, streamDown }: { room: Room; act: Act; clock: ServerClock; streamDown: boolean }) {
   const m = room.match!;
   const you = room.you;
   const { player } = usePlayer();
-  const now = useServerNow(offsetRef);
-  const audio = useRoomAudio(room, offsetRef);
+  const now = useServerNow(clock);
+  const audio = useRoomAudio(room, clock);
   const mySeat = you.seat;
   const myTeam = mySeat?.[0] ?? null;
   // Same rule as the server: open while the question is being read and during the five-second window, not while its title is announced.

@@ -1,5 +1,6 @@
 import { hostIsBusy } from "@workspace/api-client-react";
 import { unlockBuzzers } from "./buzzers";
+import { pace } from "./follow";
 import { savedId } from "./identity";
 import { getPrefs } from "./prefs";
 
@@ -30,22 +31,25 @@ export function stopSpeech() {
 }
 
 /**
- * Play a clip. onProgress receives 0..1. offsetSec joins a clip already in progress;
- * rate overrides the listener's speed (used to keep a multiplayer room in step).
+ * Play a clip. onProgress receives 0..1. rate overrides the listener's speed, and live says where in the clip
+ * the listener should be by now, in seconds; both keep a multiplayer room in step. Below zero the clip has not begun:
+ * it loads at once and waits for its time. joining: the clip was already running when this listener came.
  */
-export function playClip(url: string, opts: { onProgress?: (f: number) => void; offsetSec?: number; rate?: number } = {}): PlayHandle {
+export function playClip(url: string, opts: { onProgress?: (f: number) => void; onPlaying?: () => void; live?: () => number; joining?: boolean; rate?: number } = {}): PlayHandle {
   stopSpeech();
   if (!player) return { done: Promise.resolve("error"), cancel: () => {} };
   const { volume, rate } = getPrefs();
   let finish: (r: PlayResult) => void = () => {};
   let timer = 0;
+  let waiting = 0;
   let settled = false;
   const done = new Promise<PlayResult>((resolve) => {
     finish = (r) => {
       if (settled) return;
       settled = true;
       clearInterval(timer);
-      player.onended = player.onerror = player.onloadedmetadata = null;
+      clearTimeout(waiting);
+      player.onended = player.onerror = player.onloadedmetadata = player.onplaying = null;
       resolve(r);
     };
   });
@@ -57,20 +61,38 @@ export function playClip(url: string, opts: { onProgress?: (f: number) => void; 
   cancelCurrent = cancel;
   player.src = url;
   player.volume = volume;
-  player.defaultPlaybackRate = player.playbackRate = opts.rate ?? rate;
+  const speed = opts.rate ?? rate;
+  player.defaultPlaybackRate = player.playbackRate = speed;
   player.preservesPitch = true;
   player.onended = () => {
     opts.onProgress?.(1);
     finish("ok");
   };
   player.onerror = () => finish("error");
-  if (opts.offsetSec) player.onloadedmetadata = () => (player.currentTime = Math.min(opts.offsetSec!, player.duration));
+  player.onplaying = () => opts.onPlaying?.();
+  let speedUp = 1;
+  let joining = opts.joining;
+  const keepUp = () => {
+    if (!opts.live || !(player.duration > 0)) return;
+    const live = opts.live(), next = pace(live - player.currentTime, speedUp, joining);
+    joining = false;
+    if (next.jump && live >= player.duration) return cancel(); // the room has heard all of it
+    if (next.jump) player.currentTime = live;
+    if (next.speedUp !== speedUp) player.playbackRate = speed * (speedUp = next.speedUp);
+  };
+  player.onloadedmetadata = keepUp;
   timer = window.setInterval(() => {
+    keepUp();
     if (player.duration > 0) opts.onProgress?.(Math.min(0.99, player.currentTime / player.duration));
   }, 80);
-  player.play().catch((e: DOMException) => {
+  const play = () => void player.play().catch((e: DOMException) => {
     if (!settled) finish(e.name === "NotAllowedError" ? "blocked" : "error");
   });
+  const early = opts.live ? (-opts.live() / speed) * 1000 : 0;
+  if (early > 0) {
+    player.load();
+    waiting = window.setTimeout(play, early);
+  } else play();
   return { done, cancel };
 }
 

@@ -7,7 +7,7 @@ import type { Facts } from "../game/achievements";
 import { frameView } from "../game/elements";
 import { flairView } from "../game/stats";
 import type { MatchConfig, MatchState, Seat, Team, Unlock } from "../game/types";
-import { advanceFlow, buzz, closing, idle, plan, type Flow, type Timing } from "./flow";
+import { advanceFlow, buzz, closing, idle, HOST_AWAY_MS, plan, RULING_MS, type Flow, type Timing } from "./flow";
 
 export const CODES = ["A-C", "A-1", "A-2", "A-3", "B-C", "B-1", "B-2", "B-3"];
 
@@ -148,6 +148,9 @@ export function advance(room: RoomState, match: MatchState, now: number, clipMs:
   if (!room.flow || (room.status !== "playing" && !closing(room.status, room.flow))) return;
   const t = timing(room, match, clipMs, random);
   if (room.flow.step === "idle" && match.phase === "ready") room.flow = plan(match, room.flow, now, t);
+  // Rooms saved before the host had a time limit.
+  if (room.flow.step === "idle" && match.phase === "judging") room.flow = plan(match, room.flow, now, t);
+  if (room.flow.step === "result" && room.flow.at === null) room.flow = { ...room.flow, at: now + HOST_AWAY_MS };
   const next = advanceFlow(match, room.flow, now, t);
   if (next) room.flow = next;
   settle(room, match);
@@ -260,7 +263,7 @@ export function clipsNeeded(room: RoomState, match: MatchState | null) {
   return out;
 }
 
-const LABEL: Partial<Record<Flow["step"], [string, number]>> = { window: ["Buzz window", 5000], bonus: ["Bonus", 20_000], answer: ["Answer", 0], halftime: ["Halftime", 120_000] };
+const LABEL: Partial<Record<Flow["step"], [string, number]>> = { window: ["Buzz window", 5000], bonus: ["Bonus", 20_000], answer: ["Answer", 0], judging: ["Host ruling", RULING_MS], halftime: ["Halftime", 120_000] };
 
 /** Who judged the open toss-up and so may not buzz on it, and whether that left nobody to answer. */
 function reviewed(match: MatchState) {

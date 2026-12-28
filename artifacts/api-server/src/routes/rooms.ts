@@ -38,11 +38,11 @@ async function load(tx: Tx | typeof db, code: string, lock: boolean) {
  * The row lock is what makes the first buzz to reach the server the only one that counts.
  */
 async function change(code: string, mutate?: (room: RoomState, match: MatchState | null, now: number, tx: Tx) => Promise<MatchState | null> | MatchState | null) {
+  let ended: Ended | null = null;
   const result = await db.transaction(async (tx) => {
     let { room, match } = await load(tx, code, true);
     const before = JSON.stringify([room, match]);
     const now = Date.now();
-    const events = match?.events.length ?? 0;
     const wasPlaying = room.status === "playing";
     const random = rng(`${room.code}-${room.version}`);
     if (match) advance(room, match, now, clipMs(room), random);
@@ -57,20 +57,38 @@ async function change(code: string, mutate?: (room: RoomState, match: MatchState
       const finished = match.phase === "finished";
       await tx.insert(matchesTable).values({ id: match.id, playerId: room.hostPlayerId, state: match, finished, participants })
         .onConflictDoUpdate({ target: matchesTable.id, set: { state: match, finished } });
-      if (match.events.length > events || (finished && wasPlaying)) {
-        for (const playerId of Object.keys(participants)) {
-          const found = await award(tx, await findPlayer(playerId, tx));
-          if (found.length) room.unlocks[playerId] = [...(room.unlocks[playerId] ?? []), ...found.map((f) => ({ ...f, art: null }))]; // roomView adds the artwork
-        }
-        if (finished) await tx.update(matchesTable).set({ state: match }).where(eq(matchesTable.id, match.id));
-      }
+      if (finished && wasPlaying) ended = { matchId: match.id, playerIds: Object.keys(participants) };
     }
     await tx.update(roomsTable).set({ state: room, version: room.version }).where(eq(roomsTable.code, room.code));
     return { room, match };
   });
   for (const text of clipsNeeded(result.room, result.match)) prefetch(voiceId(result.room.settings.voice), text.text, text.urgent);
   void broadcast(result.room.code);
+  if (ended) void giveAwards(result.room.code, ended);
   return result;
+}
+
+interface Ended { matchId: string; playerIds: string[] }
+/**
+ * Awards are shown when a match ends, so they are worked out then, and only after everyone has the final score.
+ * It means reading every past match of every player, which must never hold up a room that is playing.
+ */
+async function giveAwards(code: string, { matchId, playerIds }: Ended) {
+  const unlocks: RoomState["unlocks"] = {};
+  for (const playerId of playerIds) {
+    try {
+      const found = await db.transaction(async (tx) => award(tx, await findPlayer(playerId, tx)));
+      if (found.length) unlocks[playerId] = found.map((f) => ({ ...f, art: null })); // roomView adds the artwork
+    } catch (err) {
+      // Nothing is lost: opening My Achievements works them out as well.
+      logger.error({ problem: forLog(err) }, "Room awards failed");
+    }
+  }
+  if (!Object.keys(unlocks).length) return;
+  await change(code, (room, match) => {
+    if (room.matchId === matchId) Object.assign(room.unlocks, unlocks);
+    return match;
+  }).catch((err) => logger.error({ problem: forLog(err) }, "Room awards could not be shown"));
 }
 
 // ---------------------------------------------------------------- live updates
@@ -83,7 +101,7 @@ function schedule(code: string, room: RoomState) {
   const at = room.flow && (room.status === "playing" || closing(room.status, room.flow)) ? nextAt(room.flow) : null;
   if (at === null || !listeners.get(code)?.size) return;
   // The timetable is stored in the database; this timer only wakes the server while somebody is watching.
-  timers.set(code, setTimeout(() => void change(code).catch((err) => logger.error({ problem: forLog(err) }, "Room tick failed")), Math.max(20, at - Date.now())));
+  timers.set(code, setTimeout(() => void change(code).catch((err) => logger.error({ problem: forLog(err) }, "Room tick failed")), at < Date.now() - 1000 ? 1000 : Math.max(20, at - Date.now())));
 }
 
 async function broadcast(code: string) {
@@ -146,7 +164,11 @@ router.get("/rooms/:code/events", async (req, res) => {
   const listener: Listener = { res, playerId, sent: 0 };
   const set = listeners.get(code) ?? new Set();
   listeners.set(code, set.add(listener));
-  const heartbeat = setInterval(() => res.write(": keep-alive\n\n"), 15_000);
+  // The page takes a longer silence for a dead connection, and sets its clock by this. After a clean break it returns in a second.
+  const ping = () => res.write(`event: ping\ndata: ${Date.now()}\n\n`);
+  res.write("retry: 1000\n\n");
+  ping();
+  const heartbeat = setInterval(ping, 2000);
   req.on("close", () => {
     clearInterval(heartbeat);
     set.delete(listener);

@@ -2337,7 +2337,7 @@ async function awaitingRuling({ seats = {} as Record<string, string>, settings =
   m.bots = {};
   const at = { now: 0 };
   const until = (done: () => boolean) => { for (let i = 0; !done(); i++) { assert.ok(i < 3000); advance(room, m, (at.now += 100), io.clipMs, rng("t")); } };
-  const act = (playerId: string, type: string, more: { answer?: string; correct?: boolean } = {}) => applyAction(room, m, { playerId, type, ...more }, at.now, io);
+  const act = (playerId: string, type: string, more: { answer?: string; correct?: boolean; seat?: string } = {}) => applyAction(room, m, { playerId, type, ...more }, at.now, io);
   until(() => room.flow!.step === (early ? "reading" : "window"));
   if (early) at.now = room.flow!.clip!.startAt + 400;
   await act("guest", "buzz");
@@ -2629,4 +2629,50 @@ test("a reminder comes with its own question on scientific skill cards and on ca
   assert.equal(all.filter((q) => q.skill && q.step).length, 13);
   assert.ok(all.filter((q) => !q.shown && q.step).length > 200, "the older ones stay with the reviewers");
   assert.ok(SKILL_SHELF.every((s) => s.cards.every((c) => !("tip" in c))), "the shelf names no question");
+});
+
+test("a match goes on without a ruling when its host is gone", async () => {
+  const { room, m, at, act, shown } = await awaitingRuling();
+  assert.deepEqual([room.flow!.step, shown("guest").deadline!.label], ["judging", "Host ruling"]);
+  const asked = at.now, index = m.index;
+  const later = (ms: number) => { at.now = asked + ms; advance(room, m, at.now, io.clipMs, rng("t")); };
+  await act("host", "violation", { seat: "A-C" });
+  later(59_000);
+  assert.equal(m.phase, "judging", "a host who does something else still has the same time");
+  later(60_100);
+  assert.deepEqual([m.index, m.current, m.scores, m.events.length, m.corrections], [index + 1, "tossup", { A: 0, B: 0 }, 0, 0], "nobody gains or loses, and the match still counts");
+  assert.ok(m.log.some((l) => l.text.startsWith("No ruling was given")));
+  await assert.rejects(act("host", "judge", { correct: true }), /nothing to judge/);
+});
+
+test("a match that was already waiting for its host gets the time limit too", async () => {
+  const { room, m, at } = await awaitingRuling();
+  room.flow = { ...room.flow!, step: "idle", at: null };
+  advance(room, m, at.now, io.clipMs, rng("t"));
+  assert.deepEqual([room.flow!.step, room.flow!.at], ["judging", at.now + 60_000]);
+  advance(room, m, at.now + 60_000, io.clipMs, rng("t"));
+  assert.equal(m.phase, "ready");
+});
+
+test("without a ruling a bonus is skipped, and the last question ends the match", async () => {
+  const { m } = await awaitingRuling();
+  const skip = (over: Partial<MatchState>) => { const s = structuredClone(m); Object.assign(s, over); apply(s, { type: "no_ruling" }, 0, rng("t")); return s; };
+  const bonus = skip({ current: "bonus", bonusTeam: "A" });
+  assert.deepEqual([bonus.phase, bonus.current, bonus.index, bonus.bonusTeam, bonus.scores], ["ready", "tossup", m.index + 1, null, m.scores]);
+  const last = skip({ queue: m.queue.slice(0, m.index + 1) });
+  assert.equal(last.phase, "finished");
+});
+
+test("a result moves on by itself, after a longer wait when a human moderator leads", async () => {
+  for (const [moderator, waits] of [["auto", 7000], ["human", 180_000]] as const) {
+    const { room, m, at, act } = await awaitingRuling(moderator === "human" ? { settings: { moderator }, seats: { ann: "B-C" } } : {});
+    await act("host", "judge", { correct: true });
+    assert.equal(m.phase, "result", moderator);
+    const due = room.flow!.at!, index = m.index;
+    assert.equal(due - room.flow!.clip!.startAt - room.flow!.clip!.ms, waits);
+    advance(room, m, due - 100, io.clipMs, rng("t"));
+    assert.equal(m.index, index, moderator);
+    advance(room, m, (at.now = due), io.clipMs, rng("t"));
+    assert.equal(m.index, index + 1, moderator);
+  }
 });
