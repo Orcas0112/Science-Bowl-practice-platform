@@ -1317,7 +1317,7 @@ const bonusAlone = (q: Question, right: boolean) => {
 
 test("every mapped question is a scored middle school question with one concept and a lesson, and only skill cards bring in Mathematics", () => {
   const ids = mapped.flatMap((c) => c.ids);
-  assert.deepEqual([mapped.length, ids.length, new Set(ids).size], [727, 2899, 2899]);
+  assert.deepEqual([mapped.length, ids.length, new Set(ids).size], [729, 2899, 2899]);
   for (const id of ids) {
     const q = byId.get(id)!, card = studyCard(id)!;
     assert.ok(q && !q.skipScoring && (["Physics", "Energy", "Chemistry", "Biology and Life Science", "Earth and Space Science"].includes(q.subject) || q.skills), id);
@@ -1826,7 +1826,7 @@ test("Biology questions show their own card with its reminder and table", () => 
   const tables = concepts.concepts.flatMap((c) => "table" in c && c.table ? [[c, c.table] as const] : []);
   assert.equal(tables.length, 76);
   for (const [c, t] of tables) {
-    assert.ok(t.length >= 3 && t.every((r) => r.length === t[0]!.length), c.id);
+    assert.ok(t.length >= 3 && t.every((r) => r.length === t[0]!.length) && new Set(t[0]).size === t[0]!.length, c.id);
     assert.deepEqual(studyCard([...c.tossups, ...c.bonuses][0]!.id)!.table, t);
   }
 });

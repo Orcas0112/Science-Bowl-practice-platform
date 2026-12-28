@@ -76,7 +76,7 @@
   },
   {
    "by": "Claude, on Earth and Space Science",
-   "result": "221 new cards and 8 questions added to older cards, so every scored Earth and Space question without a caution mark has a card, with a reminder for players. Three separate fact checks read all the cards, and their corrections are made here. The owner asked to build them before outside reviews. GPT and AGY have not seen these cards yet."
+   "result": "223 new cards and 8 questions added to older cards, so every scored Earth and Space question without a caution mark has a card, with a reminder for players. Three separate fact checks read all the cards, and their corrections are made here. A code review then led to better lessons for three cards. The owner asked to build them before outside reviews. GPT and AGY have not seen these cards yet."
   }
  ],
  "resources": [
@@ -3689,14 +3689,6 @@
    "type": "web page"
   },
   {
-   "id": "ck-earth-15-08",
-   "title": "15.8 Geologic Time Scale",
-   "publisher": "CK-12 on LibreTexts",
-   "url": "https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/15%3A_Understanding_Earth's_History/15.08%3A_Geologic_Time_Scale",
-   "level": "High school",
-   "type": "web page"
-  },
-  {
    "id": "geology-8",
    "title": "8 Earth History",
    "publisher": "An Introduction to Geology, Salt Lake Community College",
@@ -4041,6 +4033,14 @@
    "type": "web page"
   },
   {
+   "id": "ocean-5-4",
+   "title": "5.4 Dissolved Gases: Oxygen",
+   "publisher": "Introduction to Oceanography, Roger Williams University",
+   "url": "https://rwu.pressbooks.pub/webboceanography/chapter/5-4-dissolved-gases-oxygen/",
+   "level": "High school",
+   "type": "web page"
+  },
+  {
    "id": "ocean-9-5",
    "title": "9.5 Currents, Upwelling and Downwelling",
    "publisher": "Introduction to Oceanography, Roger Williams University",
@@ -4273,10 +4273,18 @@
    "type": "web page"
   },
   {
-   "id": "straight-line-winds",
+   "id": "downbursts",
    "title": "15.2: Gust Fronts and Downbursts",
    "publisher": "Practical Meteorology, Roland Stull",
    "url": "https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Practical_Meteorology_(Stull)/15%3A_Thunderstorm_Hazards/15.01%3A_Section_2-",
+   "level": "College, only the named part is needed",
+   "type": "web page"
+  },
+  {
+   "id": "derechos",
+   "title": "What is a derecho?",
+   "publisher": "South Dakota State University Extension",
+   "url": "https://extension.sdstate.edu/what-derecho",
    "level": "High school",
    "type": "web page"
   },
@@ -19116,8 +19124,8 @@
    "id": "geologic-time-scale",
    "name": "The geologic time scale",
    "focus": "Earth's history is split into eons, then eras, periods and epochs, and the pieces are not equal in length. The borders mark big changes, often in the animals living at the time.",
-   "resourceId": "ck-earth-15-08",
-   "whereToLook": "The main text of the page.",
+   "resourceId": "geology-7",
+   "whereToLook": "The part headed 7.4.5 Geologic Time Scale.",
    "showSteps": true,
    "tossups": [
     {
@@ -19361,38 +19369,46 @@
    ],
    "table": [
     [
-     "Number",
-     "Mineral",
-     "Number",
+     "Hardness",
      "Mineral"
     ],
     [
      "1",
-     "Talc",
+     "Talc"
+    ],
+    [
+     "2",
+     "Gypsum"
+    ],
+    [
+     "3",
+     "Calcite"
+    ],
+    [
+     "4",
+     "Fluorite"
+    ],
+    [
+     "5",
+     "Apatite"
+    ],
+    [
      "6",
      "Orthoclase"
     ],
     [
-     "2",
-     "Gypsum",
      "7",
      "Quartz"
     ],
     [
-     "3",
-     "Calcite",
      "8",
      "Topaz"
     ],
     [
-     "4",
-     "Fluorite",
      "9",
      "Corundum"
     ],
     [
-     "5",
-     "Apatite",
      "10",
      "Diamond"
     ]
@@ -21504,7 +21520,7 @@
   {
    "id": "layers-of-seawater",
    "name": "How water changes with depth",
-   "focus": "A cline is a layer where something changes quickly with depth. The thermocline is for temperature, the halocline for salt and the nutricline for nutrients, while oxygen is lowest at middle depths.",
+   "focus": "A cline is a layer where something changes quickly with depth. The thermocline is for temperature, the halocline for salt and the nutricline for nutrients.",
    "resourceId": "ocean-6-3",
    "whereToLook": "The main text of the page.",
    "showSteps": true,
@@ -21517,7 +21533,18 @@
     {
      "id": "S11-R11-B15",
      "extraStep": "Nutri is for nutrients and cline is for a quick change with depth."
-    },
+    }
+   ]
+  },
+  {
+   "id": "oxygen-in-the-ocean",
+   "name": "Oxygen in the ocean",
+   "focus": "Sea water has the most oxygen near the surface and the least at middle depths. Deeper down, oxygen rises again.",
+   "resourceId": "ocean-5-4",
+   "whereToLook": "The main text of the page.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
     {
      "id": "S12-R17-B05",
      "extraStep": "Air and tiny plants add oxygen at the surface, and rotting uses it up below. Cold water that sank near the poles brings oxygen to the bottom."
@@ -22517,21 +22544,32 @@
    ]
   },
   {
-   "id": "straight-line-winds",
-   "name": "Downbursts and derechos",
-   "focus": "Not all damaging storm winds spin. A downburst is air that rushes down and spreads out at the ground, and a derecho is a long-lasting line of straight winds from fast-moving thunderstorms.",
-   "resourceId": "straight-line-winds",
+   "id": "downbursts",
+   "name": "Downbursts",
+   "focus": "Not all damaging storm winds spin. A downburst is air that rushes down from a thunderstorm and spreads out when it hits the ground.",
+   "resourceId": "downbursts",
    "whereToLook": "The part headed 15.2.1. Attributes.",
+   "showSteps": true,
+   "tossups": [],
+   "bonuses": [
+    {
+     "id": "S11-R01-B20",
+     "extraStep": "Air bursts down and spreads out in all directions, like water from a tap hitting a sink."
+    }
+   ]
+  },
+  {
+   "id": "derechos",
+   "name": "Derechos",
+   "focus": "A derecho is a long-lasting windstorm made by a line of fast-moving thunderstorms. Its winds blow straight ahead and do not spin like a tornado.",
+   "resourceId": "derechos",
+   "whereToLook": "The part headed About Derechos.",
    "showSteps": true,
    "tossups": [],
    "bonuses": [
     {
      "id": "S11-R06-B03",
      "extraStep": "Derecho is Spanish for straight. A haboob is a dust storm."
-    },
-    {
-     "id": "S11-R01-B20",
-     "extraStep": "Air bursts down and spreads out in all directions, like water from a tap hitting a sink."
     }
    ]
   },

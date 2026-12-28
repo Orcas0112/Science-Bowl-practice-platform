@@ -3,7 +3,7 @@
 Status: approved. The app reads the same file. Lessons opened and read on 2026-12-27.
 This page is made from `artifacts/api-server/data/study-concepts.json` by `node scripts/study-concepts-review.mjs`. Change the JSON file, not this page.
 
-727 concepts, 608 lessons, 2899 questions (1453 toss-ups and 1446 bonuses).
+729 concepts, 609 lessons, 2899 questions (1453 toss-ups and 1446 bonuses).
 
 ## Reviews so far
 
@@ -25,7 +25,7 @@ This page is made from `artifacts/api-server/data/study-concepts.json` by `node 
 - **GPT and AGY, on Biology:** Both reviewed the first draft of 141 cards. The draft was then rewritten: science corrections, 8 new cards, two sentences where one was not enough, small tables, and extra steps that state the missing fact and are shown to players. Claude then checked the rewritten cards against all 760 questions in a separate review, and three were corrected. GPT and AGY have not seen the rewritten text.
 - **Claude, on the remaining Physics, Energy and Chemistry questions:** 138 new cards and 52 questions added to older cards, so every scored question in these subjects without a caution mark has a card. Some cards have one question. 137 of these questions had been left out of earlier batches; the owner asked for cards for them, and each has a reminder for players. A separate fact check asked for 10 corrections, which are made here. The owner asked to build them before outside reviews. GPT and AGY have not seen these cards yet.
 - **Claude, on the remaining Biology questions:** 31 new cards and 39 questions added to older cards, so every scored Biology question without a caution mark has a card, with a reminder for players. Three of them had been left out on purpose; their reminders say what is unusual about the question. The owner asked to build them before outside reviews. GPT and AGY have not seen these cards yet.
-- **Claude, on Earth and Space Science:** 221 new cards and 8 questions added to older cards, so every scored Earth and Space question without a caution mark has a card, with a reminder for players. Three separate fact checks read all the cards, and their corrections are made here. The owner asked to build them before outside reviews. GPT and AGY have not seen these cards yet.
+- **Claude, on Earth and Space Science:** 223 new cards and 8 questions added to older cards, so every scored Earth and Space question without a caution mark has a card, with a reminder for players. Three separate fact checks read all the cards, and their corrections are made here. A code review then led to better lessons for three cards. The owner asked to build them before outside reviews. GPT and AGY have not seen these cards yet.
 
 ## Rules agreed for this and later batches
 
@@ -568,7 +568,7 @@ Please answer per concept: agree, change (say what), or remove.
 | P-waves and S-waves | [6.12 Seismic Waves](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/06%3A_Geological_Activity_and_Earthquakes/6.12%3A_Seismic_Waves) (CK-12 on LibreTexts) | S16-R02-TU11, S14-R15-TU02 | S12-R01-B02, S13-R03-B15 |
 | Which rock is older | [15.5 Principles of Relative Dating](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/15%3A_Understanding_Earth's_History/15.05%3A_Principles_of_Relative_Dating) (CK-12 on LibreTexts) | S12-R14-TU10 | S14-R10-B19, S15-R03-B05 |
 | Gaps in the rock record | [7 Geologic Time](https://slcc.pressbooks.pub/introgeology/chapter/7-geologic-time/) (An Introduction to Geology, Salt Lake Community College) | S14-R09-TU19, S16-R08-TU15, S12-R12-TU13, S14-R17-TU02 | S14-R05-B08, S13-R16-B07 |
-| The geologic time scale | [15.8 Geologic Time Scale](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/15%3A_Understanding_Earth's_History/15.08%3A_Geologic_Time_Scale) (CK-12 on LibreTexts) | S14-R14-TU11, S13-R08-TU18, S12-R06-TU11, S15-R10-TU01 | S12-R04-B06, S14-R16-B18 |
+| The geologic time scale | [7 Geologic Time](https://slcc.pressbooks.pub/introgeology/chapter/7-geologic-time/) (An Introduction to Geology, Salt Lake Community College) | S14-R14-TU11, S13-R08-TU18, S12-R06-TU11, S15-R10-TU01 | S12-R04-B06, S14-R16-B18 |
 | When kinds of life appeared | [8 Earth History](https://slcc.pressbooks.pub/introgeology/chapter/8-earth-history/) (An Introduction to Geology, Salt Lake Community College) | S14-R09-TU11, S12-R16-TU19 | S14-R15-B22, S12-R14-B10, S14-R17-B02, S14-R08-B22 |
 | Radioactive clocks | [15.12 Radiometric Dating](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/15%3A_Understanding_Earth's_History/15.12%3A_Radiometric_Dating) (CK-12 on LibreTexts) | S14-R05-TU15, S15-R04-TU14 | S12-R07-B06, S14-R13-B11, S14-R06-B06 |
 | The age of Earth and the Solar System | [7 Geologic Time](https://slcc.pressbooks.pub/introgeology/chapter/7-geologic-time/) (An Introduction to Geology, Salt Lake Community College) | S16-R06-TU12, S15-R03-TU05 | S13-R05-B08 |
@@ -643,7 +643,8 @@ Please answer per concept: agree, change (say what), or remove.
 | Hot springs on the seafloor | [4 Igneous Processes and Volcanoes](https://slcc.pressbooks.pub/introgeology/chapter/4-igneous-processes-and-volcanoes/) (An Introduction to Geology, Salt Lake Community College) | none | S11-R15-B03 |
 | The ocean conveyor belt | [9.8 Thermohaline Circulation](https://rwu.pressbooks.pub/webboceanography/chapter/9-8-thermohaline-circulation/) (Introduction to Oceanography, Roger Williams University) | S11-R10-TU15, S13-R16-TU15, S13-R13-TU06, S13-R01-TU15 | S11-R17-B06, S11-R14-B08 |
 | The Coriolis effect | [3.6 Coriolis Effect](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/03%3A_Planet_Earth/3.06%3A_Coriolis_Effect) (CK-12 on LibreTexts) | none | S11-R14-B03 |
-| How water changes with depth | [6.3 Density](https://rwu.pressbooks.pub/webboceanography/chapter/6-3-density/) (Introduction to Oceanography, Roger Williams University) | none | S16-R05-B05, S11-R11-B15, S12-R17-B05 |
+| How water changes with depth | [6.3 Density](https://rwu.pressbooks.pub/webboceanography/chapter/6-3-density/) (Introduction to Oceanography, Roger Williams University) | none | S16-R05-B05, S11-R11-B15 |
+| Oxygen in the ocean | [5.4 Dissolved Gases: Oxygen](https://rwu.pressbooks.pub/webboceanography/chapter/5-4-dissolved-gases-oxygen/) (Introduction to Oceanography, Roger Williams University) | none | S12-R17-B05 |
 | Upwelling | [9.5 Currents, Upwelling and Downwelling](https://rwu.pressbooks.pub/webboceanography/chapter/9-5-currents-upwelling-and-downwelling/) (Introduction to Oceanography, Roger Williams University) | none | S13-R07-B09 |
 | Waves near the shore | [10.3 Waves on the Shore](https://rwu.pressbooks.pub/webboceanography/chapter/10-3-waves-on-the-shore/) (Introduction to Oceanography, Roger Williams University) | none | S15-R07-B04 |
 | Tiny ripples and other waves | [10.2 Waves at Sea](https://rwu.pressbooks.pub/webboceanography/chapter/10-2-waves-at-sea/) (Introduction to Oceanography, Roger Williams University) | S15-R06-TU15 | none |
@@ -682,7 +683,8 @@ Please answer per concept: agree, change (say what), or remove.
 | Lightning and thunder | [11.9 Thunderstorms](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/11%3A_Weather/11.09%3A_Thunderstorms) (CK-12 on LibreTexts) | S13-R15-TU15 | S15-R06-B10, S13-R03-B23 |
 | Hurricanes | [11.12 Hurricanes](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/11%3A_Weather/11.12%3A_Hurricanes) (CK-12 on LibreTexts) | S15-R02-TU11 | S13-R14-B13, S16-R09-B08, S12-R09-B20, S11-R03-B06 |
 | Tornadoes | [11.10 Tornadoes](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/11%3A_Weather/11.10%3A_Tornadoes) (CK-12 on LibreTexts) | S11-R11-TU23, S14-R13-TU01 | S12-R16-B19, S12-R06-B19 |
-| Downbursts and derechos | [15.2: Gust Fronts and Downbursts](https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Practical_Meteorology_(Stull)/15%3A_Thunderstorm_Hazards/15.01%3A_Section_2-) (Practical Meteorology, Roland Stull) | none | S11-R06-B03, S11-R01-B20 |
+| Downbursts | [15.2: Gust Fronts and Downbursts](https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Practical_Meteorology_(Stull)/15%3A_Thunderstorm_Hazards/15.01%3A_Section_2-) (Practical Meteorology, Roland Stull) | none | S11-R01-B20 |
+| Derechos | [What is a derecho?](https://extension.sdstate.edu/what-derecho) (South Dakota State University Extension) | none | S11-R06-B03 |
 | Kinds of clouds | [11.3 Clouds](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/11%3A_Weather/11.03%3A_Clouds) (CK-12 on LibreTexts) | S13-R10-TU15, S14-R12-TU06, S16-R02-TU18 | S12-R06-B04 |
 | Kinds of precipitation | [11.5 Precipitation](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/11%3A_Weather/11.05%3A_Precipitation) (CK-12 on LibreTexts) | S11-R09-TU17, S14-R01-TU15, S14-R11-TU23 | none |
 | Flash floods | [8.11 Flooding](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/08%3A_Earth's_Fresh_Water/8.11%3A_Flooding) (CK-12 on LibreTexts) | S12-R06-TU04 | none |
@@ -7819,8 +7821,8 @@ Please answer per concept: agree, change (say what), or remove.
 | Mesozoic | Age of dinosaurs | Triassic, Jurassic, Cretaceous |
 | Cenozoic | Age of mammals | Paleogene, Neogene, Quaternary |
 
-- **Lesson:** [15.8 Geologic Time Scale](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/15%3A_Understanding_Earth's_History/15.08%3A_Geologic_Time_Scale), CK-12 on LibreTexts. Level: high school. Type: web page.
-- **Where to look:** The main text of the page.
+- **Lesson:** [7 Geologic Time](https://slcc.pressbooks.pub/introgeology/chapter/7-geologic-time/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
+- **Where to look:** The part headed 7.4.5 Geologic Time Scale.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
@@ -7909,13 +7911,18 @@ Please answer per concept: agree, change (say what), or remove.
 
 - **Focus:** The Mohs scale ranks minerals from 1, the softest, to 10, the hardest, and a harder mineral scratches a softer one. The steps are only an order, so they are not equal in size.
 
-| Number | Mineral | Number | Mineral |
-|---|---|---|---|
-| 1 | Talc | 6 | Orthoclase |
-| 2 | Gypsum | 7 | Quartz |
-| 3 | Calcite | 8 | Topaz |
-| 4 | Fluorite | 9 | Corundum |
-| 5 | Apatite | 10 | Diamond |
+| Hardness | Mineral |
+|---|---|
+| 1 | Talc |
+| 2 | Gypsum |
+| 3 | Calcite |
+| 4 | Fluorite |
+| 5 | Apatite |
+| 6 | Orthoclase |
+| 7 | Quartz |
+| 8 | Topaz |
+| 9 | Corundum |
+| 10 | Diamond |
 
 - **Lesson:** [3 Minerals](https://slcc.pressbooks.pub/introgeology/chapter/3-minerals/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
 - **Where to look:** The part headed 3.5.3 Hardness.
@@ -8906,7 +8913,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 ## 593. How water changes with depth
 
-- **Focus:** A cline is a layer where something changes quickly with depth. The thermocline is for temperature, the halocline for salt and the nutricline for nutrients, while oxygen is lowest at middle depths.
+- **Focus:** A cline is a layer where something changes quickly with depth. The thermocline is for temperature, the halocline for salt and the nutricline for nutrients.
 - **Lesson:** [6.3 Density](https://rwu.pressbooks.pub/webboceanography/chapter/6-3-density/), Introduction to Oceanography, Roger Williams University. Level: high school. Type: web page.
 - **Where to look:** The main text of the page.
 
@@ -8914,9 +8921,18 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S16-R05-B05 | Bonus | Which of the following best describes the thermocline present in most of the world's oceans? W) Temperature increases with salinity X) Temperature decreases with salinity Y) Temperature increases with depth Z) Temperature decreases with depth | Z) Temperature decreases with depth | Hydrology and Oceanography › Oceans | Thermo means heat. The Sun warms the top, so the water gets colder with depth. |
 | S11-R11-B15 | Bonus | What is the zone of rapid nutrient change with depth in the water column, often as a result of entrainment of water from a lower depth that is higher in concentration of a particular nutrient? | Nutricline | Hydrology and Oceanography › Oceans | Nutri is for nutrients and cline is for a quick change with depth. |
+
+## 594. Oxygen in the ocean
+
+- **Focus:** Sea water has the most oxygen near the surface and the least at middle depths. Deeper down, oxygen rises again.
+- **Lesson:** [5.4 Dissolved Gases: Oxygen](https://rwu.pressbooks.pub/webboceanography/chapter/5-4-dissolved-gases-oxygen/), Introduction to Oceanography, Roger Williams University. Level: high school. Type: web page.
+- **Where to look:** The main text of the page.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
 | S12-R17-B05 | Bonus | Which of the following describes a typical profile of dissolved oxygen concentration with increasing depth in the North Atlantic ocean? W) Low at the surface, increases with depth X) High at the surface, decreases with depth, then increases with depth Y) High at the surface, decreases with depth Z) Low at the surface, little change with depth | X) High at the surface, decreases with depth, then increases with depth | Hydrology and Oceanography › Oceans | Air and tiny plants add oxygen at the surface, and rotting uses it up below. Cold water that sank near the poles brings oxygen to the bottom. |
 
-## 594. Upwelling
+## 595. Upwelling
 
 - **Focus:** When wind pushes surface water away, cold water rises from below to take its place. It carries nutrients that feed tiny algae and then fish.
 - **Lesson:** [9.5 Currents, Upwelling and Downwelling](https://rwu.pressbooks.pub/webboceanography/chapter/9-5-currents-upwelling-and-downwelling/), Introduction to Oceanography, Roger Williams University. Level: high school. Type: web page.
@@ -8926,7 +8942,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R07-B09 | Bonus | Scientists at Los Alamos National Lab are studying upwelling in the Southern Ocean using a combination of seawater measurements and modeling. Upwelling is best described as which of the following rising to the surface? W) Cold nutrient-poor waters X) Cold nutrient-rich waters Y) Hot nutrient-poor waters Z) Hot nutrient-rich waters | X) Cold nutrient-rich waters | Hydrology and Oceanography › Oceans | Deep water is cold, and it is rich in nutrients from material that sank and rotted. |
 
-## 595. Waves near the shore
+## 596. Waves near the shore
 
 - **Focus:** Waves slow down in shallow water. If one end of a wave slows first, the wave bends and becomes more nearly parallel to the shore, which is refraction.
 - **Lesson:** [10.3 Waves on the Shore](https://rwu.pressbooks.pub/webboceanography/chapter/10-3-waves-on-the-shore/), Introduction to Oceanography, Roger Williams University. Level: high school. Type: web page.
@@ -8936,7 +8952,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S15-R07-B04 | Bonus | A wave approaches a shoreline at an oblique angle, causing the wave to slow, begin to break, and bend parallel to the shoreline. This is an example of what physical phenomenon? | Refraction | Hydrology and Oceanography › Oceans | The part in shallow water slows first, so the wave turns. Bending from a change in speed is refraction, as with light entering glass. |
 
-## 596. Tiny ripples and other waves
+## 597. Tiny ripples and other waves
 
 - **Focus:** Waves are sorted by their period, the time between crests. Capillary waves are the tiniest ripples, wind waves take seconds, and tides take hours.
 - **Lesson:** [10.2 Waves at Sea](https://rwu.pressbooks.pub/webboceanography/chapter/10-2-waves-at-sea/), Introduction to Oceanography, Roger Williams University. Level: high school. Type: web page.
@@ -8946,7 +8962,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S15-R06-TU15 | Toss-up | What type of ocean wave has a typical period of approximately one hundredth of a second? W) Tsunami X) Tide Y) Capillary wave Z) Seiche [saysh] | Y) Capillary wave | Hydrology and Oceanography › Oceans | A hundredth of a second is extremely short, so these are the tiny ripples shaped by surface tension. A tsunami takes many minutes. |
 
-## 597. Tsunamis
+## 598. Tsunamis
 
 - **Focus:** A tsunami is a set of waves started when water is suddenly pushed, most often by an earthquake under the sea. In deep water it moves about as fast as a jet plane.
 - **Lesson:** [6.13 Tsunami](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/06%3A_Geological_Activity_and_Earthquakes/6.13%3A_Tsunami), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -8958,7 +8974,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R01-TU05 | Toss-up | Seismic activity in the ocean may lead to what destructive phenomenon? W) Tsunamis X) Monsoons Y) Storm surge Z) Hurricanes | W) Tsunamis | Hydrology and Oceanography › Oceans | A quake can suddenly lift the sea floor and the water above it. Monsoons, storm surges and hurricanes come from weather. |
 | S11-R01-TU09 | Toss-up | Calling a tsunami a tidal wave is misleading because of what characteristic of a tsunami? W) It is not a wave X) It is not caused by tides Y) It does not occur in the ocean Z) It only occurs during ebb tides | X) It is not caused by tides | Hydrology and Oceanography › Oceans | Earthquakes, landslides and volcanoes cause tsunamis. The Moon and Sun cause tides. |
 
-## 598. Territorial waters
+## 599. Territorial waters
 
 - **Focus:** A country controls the sea near its coast. Its territorial sea reaches 12 nautical miles out, and its economic zone, for fishing and mining, reaches 200.
 - **Lesson:** [The Law of the Sea Convention: Overview](https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm), United Nations. Level: high school. Type: web page.
@@ -8968,7 +8984,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R09-TU08 | Toss-up | Territorial waters are defined as extending how many nautical miles from a shoreline? W) 7 X) 12 Y) 50 Z) 65 | X) 12 | Hydrology and Oceanography › Oceans | Territorial waters go out 12 nautical miles. The much larger number, 200, is for the economic zone. |
 
-## 599. Drainage basins and divides
+## 600. Drainage basins and divides
 
 - **Focus:** A drainage basin, or watershed, is all the land that sends its water to one river. The high ground between two basins is a divide.
 - **Lesson:** [11 Water](https://slcc.pressbooks.pub/introgeology/chapter/11-water/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8981,7 +8997,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R06-TU01 | Toss-up | What river in North America has the largest drainage area? | Mississippi River | Hydrology and Oceanography › Water Cycle and Fresh Water | The Mississippi and its branches drain about 40 percent of the lower 48 states. |
 | S12-R13-TU16 | Toss-up | Which of the following best describes the watershed of the Mississippi River? W) The land west of the Rocky Mountains X) The land between the Rocky and Appalachian Mountains Y) The land between the Sierra Nevada and Rocky Mountains Z) The land east of the Appalachian Mountains | X) The land between the Rocky and Appalachian Mountains | Hydrology and Oceanography › Water Cycle and Fresh Water | The Rockies in the west and the Appalachians in the east are its two edges. The water between them runs to the Mississippi. |
 
-## 600. Patterns that streams make
+## 601. Patterns that streams make
 
 - **Focus:** Streams form patterns that show the shape and rock of the land. Dendritic looks like tree branches, trellis like a garden fence, and radial like the spokes of a wheel.
 - **Lesson:** [11 Water](https://slcc.pressbooks.pub/introgeology/chapter/11-water/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -8991,7 +9007,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R05-B05 | Bonus | What type of drainage pattern is commonly found associated with volcanoes? W) Trellis X) Dendritic [den-DRIH-dik] Y) Rectangular Z) Radial | Z) Radial | Hydrology and Oceanography › Water Cycle and Fresh Water | A volcano is a cone, so water runs down in all directions from the top. That makes a radial pattern. |
 
-## 601. Aquifers and the rock that blocks water
+## 602. Aquifers and the rock that blocks water
 
 - **Focus:** An aquifer is rock or sediment that holds water and lets it flow. An aquiclude, such as clay, blocks the flow, and water trapped below one can be under pressure.
 
@@ -9016,7 +9032,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R08-B09 | Bonus | Which of the following sediment types would make the best aquiclude? W) Clay X) Sand Y) Gravel Z) Cobbles | W) Clay | Hydrology and Oceanography › Water Cycle and Fresh Water | Clay has the smallest spaces, so water can hardly pass. Sand, gravel and cobbles let it run through. |
 | S11-R07-B21 | Bonus | Which of the following materials could potentially be found directly underneath a perched water table? W) Sand X) Clay Y) Gravel Z) Silt | X) Clay | Hydrology and Oceanography › Water Cycle and Fresh Water | A perched water table sits on a layer that water cannot pass. Clay is the one that blocks water. |
 
-## 602. The water table
+## 603. The water table
 
 - **Focus:** The water table is the top of the ground that is full of water. It rises after wet weather and falls in dry times or when wells pump a lot.
 - **Lesson:** [8.14 Groundwater](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/08%3A_Earth's_Fresh_Water/8.14%3A_Groundwater), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9028,7 +9044,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R17-B22 | Bonus | Identify all of the following three statements that are TRUE of losing streams: 1) Water will tend to flow from the stream to the underlying groundwater system; 2) The water table is above the top of the stream; 3) Losing streams are common in karst topography. | 1, 3 | Hydrology and Oceanography › Water Cycle and Fresh Water | A losing stream gives water to the ground, so the water table is below it. Karst has many cracks and caves that let the water sink. |
 | S13-R04-B04 | Bonus | Geochemists at Pacific Northwest National Lab are studying the mixing between groundwater and river water. This phenomenon can only occur when what specific level, the upper surface of the zone of saturation, is at the surface of a river bed? | Water table | Hydrology and Oceanography › Water Cycle and Fresh Water | The top of the zone of saturation is the water table. When it meets the river bed, groundwater and river water can mix. |
 
-## 603. Pumping too much groundwater
+## 604. Pumping too much groundwater
 
 - **Focus:** When a well pumps faster than rain refills the aquifer, the water table drops around it in the shape of a cone. The land above may also sink, which is subsidence.
 - **Lesson:** [11 Water](https://slcc.pressbooks.pub/introgeology/chapter/11-water/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -9040,7 +9056,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R15-B15 | Bonus | Local water table levels vary over time in response to a variety of factors. Which of the following statements best describes the cause of the formation of a "cone of depression?" W) Pumping rate exceeds recharge rate in an aquifer X) Water flows out of the aquifer into a gaining stream Y) Permeability [pur-mee-ah-BIL-ih tee] decreases due to a drought Z) A flowing artesian well remains upcapped for a long period of time | W) Pumping rate exceeds recharge rate in an aquifer | Hydrology and Oceanography › Water Cycle and Fresh Water | Recharge is water soaking back in. When pumping is faster than recharge, the cone forms. |
 | S11-R07-B01 | Bonus | Which of the following is the term for a downward shift of the Earth's surface caused by excess removal of ground water? W) Slippage X) Aseismic creep Y) Subsidence Z) Erosion | Y) Subsidence | Hydrology and Oceanography › Water Cycle and Fresh Water | The water held the grains apart. Without it the ground packs down and sinks, which is subsidence. |
 
-## 604. Where Earth's water is
+## 605. Where Earth's water is
 
 - **Focus:** About 97 percent of Earth's water is in the oceans. Most of the fresh water is ice, then groundwater, and lakes, rivers and the air hold only a little.
 
@@ -9063,7 +9079,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R07-B13 | Bonus | Rank the following three reservoirs of ice in order of increasing percentage of Earth's freshwater: 1) Ice sheets; 2) Sea ice; 3) Alpine glaciers. | 2, 3, 1 | Hydrology and Oceanography › Water Cycle and Fresh Water | Sea ice is thin. The ice sheets of Antarctica and Greenland hold about 99 percent of glacier ice, far more than mountain glaciers. |
 | S13-R02-B09 | Bonus | Rank the following three reservoirs of Earth's water supply from largest to smallest: 1) Ground water; 2) Lakes; 3) Glaciers | 3, 1, 2 | Hydrology and Oceanography › Water Cycle and Fresh Water | Glaciers and ice sheets come first, then groundwater, then lakes. |
 
-## 605. Lakes and wetlands
+## 606. Lakes and wetlands
 
 - **Focus:** Most lakes have a river flowing out, but an endorheic lake does not, so water leaves only by evaporating and salt builds up. Lakes also mix from top to bottom, some twice a year and some never.
 - **Lesson:** [8.10 Ponds and Lakes](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/08%3A_Earth's_Fresh_Water/8.10%3A_Ponds_and_Lakes), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9077,7 +9093,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R15-B02 | Bonus | An endorheic [endo-REE-ik] lake lacks which of the following features? W) Fish X) Confining aquitard Y) River outlets Z) Annual turnover cycle | Y) River outlets | Hydrology and Oceanography › Water Cycle and Fresh Water | Endorheic means that no river flows out. |
 | S11-R11-B13 | Bonus | What freshwater lake is 1,700 meters deep, currently believed to be the deepest freshwater lake on Earth, and is estimated to house 20 percent of Earth's unfrozen fresh water? W) Lake Victoria X) Lake Superior Y) Lake Erie Z) Lake Baikal | Z) Lake Baikal | Hydrology and Oceanography › Water Cycle and Fresh Water | Lake Baikal is in Siberia, in Russia. It is the deepest and oldest lake. |
 
-## 606. Where rivers meet the sea
+## 607. Where rivers meet the sea
 
 - **Focus:** In an estuary, fresh river water mixes with salty seawater. The mix is called brackish water.
 - **Lesson:** [13.6 Estuaries](https://rwu.pressbooks.pub/webboceanography/chapter/13-6-estuaries/), Introduction to Oceanography, Roger Williams University. Level: high school. Type: web page.
@@ -9087,7 +9103,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R08-TU03 | Toss-up | The often brackish feature formed where a river meets the sea is called what? | Estuary | Hydrology and Oceanography › Water Cycle and Fresh Water | Brackish means partly salty, which is the sign of an estuary. A delta is built of sediment, not water. |
 
-## 607. Geysers
+## 608. Geysers
 
 - **Focus:** A geyser is a hot spring that erupts. Magma heats water in narrow underground cracks until it turns to steam and throws the water out.
 - **Lesson:** [7.12 Hot Springs and Geysers](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/07%3A_Geological_Activity_and_Volcanoes/7.12%3A_Hot_Springs_and_Geysers), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9097,7 +9113,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S16-R01-B15 | Bonus | Which of the following best describes how geysers form? W) Spontaneous eruption from a pressurized, confined aquifer X) Separation of water-rich magma from molten rock as it cools and crystallizes Y) Superheating of groundwater by a nearby magma chamber Z) Squeezing of groundwater out of fractured rock by tectonic forces | Y) Superheating of groundwater by a nearby magma chamber | Hydrology and Oceanography › Water Cycle and Fresh Water | Magma nearby heats the water far above its normal boiling point. It then flashes to steam, as at Old Faithful. |
 
-## 608. Rivers colored by dissolved metal
+## 609. Rivers colored by dissolved metal
 
 - **Focus:** Water that runs over sulfide minerals becomes acid and dissolves metals. Dissolved iron can turn a river red or orange.
 - **Lesson:** [16 Energy and Mineral Resources](https://slcc.pressbooks.pub/introgeology/chapter/16-energy-and-mineral-resources/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -9107,7 +9123,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R11-B01 | Bonus | The Rio Tinto river in Spain is so named because of its red hue, which is derived from what abundant dissolved ion? | Iron(III) (accept: Fe³⁺, ferric iron; do not accept: iron) | Hydrology and Oceanography › Water Cycle and Fresh Water | Rio Tinto runs through an old mining area full of iron sulfide. Iron(III), like the iron in rust, gives the red color. |
 
-## 609. From ice to vapor and back
+## 610. From ice to vapor and back
 
 - **Focus:** Water can skip the liquid state. Sublimation is ice turning straight into vapor, and deposition is vapor turning straight into ice.
 - **Lesson:** [8.3 The Water Cycle](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/08%3A_Earth's_Fresh_Water/8.03%3A_The_Water_Cycle), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9118,7 +9134,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R01-TU23 | Toss-up | You are a mountaineer preparing to summit Mt. Everest. Over the course of your climb, you notice that the mountain is losing snow cover without any signs of physical removal from wind or melting. What phase change are you observing? | Sublimation | Hydrology and Oceanography › Water Cycle and Fresh Water | The snow disappears without melting, so it goes from solid to gas. That is sublimation. |
 | S13-R10-B15 | Bonus | Hoarfrost is produced when water vapor undergoes what physical change? | Deposition | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Frost forms when water vapor in the air turns straight into ice crystals. That is deposition. |
 
-## 610. Layers of the atmosphere
+## 611. Layers of the atmosphere
 
 - **Focus:** From the ground up, the layers are the troposphere, stratosphere, mesosphere, thermosphere and exosphere. Weather happens in the troposphere, and the ozone layer is in the stratosphere.
 
@@ -9140,7 +9156,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R15-B18 | Bonus | The stratopause is the boundary between what two layers of the Earth’s atmosphere? | Stratosphere and mesosphere | Weather, Atmosphere and Climate › Atmosphere Structure and Composition | Pause means the end of a layer. The stratopause ends the stratosphere, and the mesosphere starts above it. |
 | S13-R08-B02 | Bonus | Which of the following layers of the atmosphere is closest to earth's surface? W) Exosphere X) Thermosphere Y) Mesosphere Z) Stratosphere | Z) Stratosphere | Weather, Atmosphere and Climate › Atmosphere Structure and Composition | The troposphere is not among the choices. The stratosphere is the next layer up. |
 
-## 611. Good ozone and bad ozone
+## 612. Good ozone and bad ozone
 
 - **Focus:** Ozone high in the stratosphere absorbs harmful ultraviolet light from the Sun. Ozone near the ground is part of smog and harms lungs and crops.
 - **Lesson:** [10.7 Stratosphere](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/10%3A_Atmospheric_Processes/10.07%3A_Stratosphere), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9153,7 +9169,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R11-TU18 | Toss-up | Which of the following molecules contributes the most to the absorption of UV light in the stratosphere? W) Carbon dioxide X) Water vapor Y) Methane Z) Ozone | Z) Ozone | Weather, Atmosphere and Climate › Atmosphere Structure and Composition | Ozone, O₃, absorbs ultraviolet light. The other three mostly absorb infrared light instead. |
 | S11-R10-B15 | Bonus | What layer of the atmosphere is the location of the ozone layer? | Stratosphere | Weather, Atmosphere and Climate › Atmosphere Structure and Composition | The ozone layer is in the lower stratosphere, about 15 to 35 kilometers up. |
 
-## 612. What air is made of
+## 613. What air is made of
 
 - **Focus:** Dry air is about 78 percent nitrogen, 21 percent oxygen and 0.9 percent argon. The amount of water vapor changes from almost none to about 4 percent.
 - **Lesson:** [10.2 Composition of the Atmosphere](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/10%3A_Atmospheric_Processes/10.02%3A_Composition_of_the_Atmosphere), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9165,7 +9181,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R13-TU20 | Toss-up | What greenhouse gas can comprise up to 4 percent of the Earth’s atmosphere? | Water (accept: water vapor) | Weather, Atmosphere and Climate › Atmosphere Structure and Composition | Water vapor is the gas that varies most, up to about 4 percent in hot, wet places. Carbon dioxide is only about 0.04 percent. |
 | S11-R17-B09 | Bonus | Order the following four gasses from most to least abundant in Earth's atmosphere: 1) Argon; 2) Nitrogen; 3) Helium; 4) Oxygen. | 2, 4, 1, 3 | Weather, Atmosphere and Climate › Atmosphere Structure and Composition | Nitrogen is first, oxygen second and argon third. Helium is only a trace. |
 
-## 613. How the air changed
+## 614. How the air changed
 
 - **Focus:** Earth's early air came from gases released by volcanoes. Later it was mostly nitrogen and carbon dioxide, and oxygen built up only after tiny living things began photosynthesis.
 - **Lesson:** [16.4 Early Atmosphere and Oceans](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/16%3A_Earth's_History/16.04%3A_Early_Atmosphere_and_Oceans), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9176,7 +9192,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R17-B22 | Bonus | Place the following three descriptions of Earth’s atmosphere in chronological order: 1) Primarily nitrogen and oxygen; 2) Dominated by outgassing of gases trapped in Earth's interior; 3) Primarily nitrogen and carbon dioxide. | 2, 3, 1 | Weather, Atmosphere and Climate › Atmosphere Structure and Composition | First came gases from inside Earth, then nitrogen with carbon dioxide, and last today's nitrogen with oxygen. |
 | S13-R14-B01 | Bonus | Which of the following is believed to have led to the oxygenation of Earth’s atmosphere approximately 2.4 billion years ago? W) Increase in the photolysis [foh-TAWL-ih-sis] of water by UV radiation X) Evolution of oxygenic photosynthesis Y) Increase in volcanic outgassing Z) Collision with a comet | X) Evolution of oxygenic photosynthesis | Weather, Atmosphere and Climate › Atmosphere Structure and Composition | Cyanobacteria made oxygen by photosynthesis. The rise about 2.4 billion years ago is called the Great Oxidation Event. |
 
-## 614. Air pressure and height
+## 615. Air pressure and height
 
 - **Focus:** Air pressure is the weight of the air above pressing on each area. It drops quickly with height, and half of the air lies below about 5.5 kilometers.
 - **Lesson:** [10.3 Pressure and Density of the Atmosphere](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/10%3A_Atmospheric_Processes/10.03%3A_Pressure_and_Density_of_the_Atmosphere), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9188,7 +9204,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R03-TU13 | Toss-up | Which of the following units is not used to measure atmospheric pressure? W) Pounds X) Millibars Y) Kilopascals Z) Atmospheres | W) Pounds | Weather, Atmosphere and Climate › Atmosphere Structure and Composition | Pressure is force divided by area. Pounds measure only force, so the unit would have to be pounds per square inch. |
 | S12-R09-TU20 | Toss-up | Which of the following numbers of kilometers is closest to the altitude at which Earth’s atmospheric pressure is half that of the surface? W) 3 X) 5.5 Y) 7.5 Z) 10.5 | X) 5.5 | Weather, Atmosphere and Climate › Atmosphere Structure and Composition | Pressure falls by about half for each 5.5 kilometers near the ground. |
 
-## 615. Reflecting sunlight
+## 616. Reflecting sunlight
 
 - **Focus:** Albedo is the share of light that a surface reflects. Snow and clouds have a high albedo, and dark ocean or forest has a low one.
 - **Lesson:** [8.1 Earth’s Heat Budget](https://rwu.pressbooks.pub/webboceanography/chapter/8-1-earths-heat-budget/), Introduction to Oceanography, Roger Williams University. Level: high school. Type: web page.
@@ -9199,7 +9215,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R01-TU18 | Toss-up | What is the term for the percentage of light reflected by an object? | Albedo | Weather, Atmosphere and Climate › Climate and Climate Change | Albedo comes from the Latin word for white. White things reflect most light. |
 | S16-R08-TU09 | Toss-up | Earth reflects approximately 30% of the light it receives from the Sun back into space. Which of the following components of Earth is responsible for the predominant portion of this reflectivity? W) Clouds X) Atmospheric gasses Y) Land surface Z) Ocean surface | W) Clouds | Weather, Atmosphere and Climate › Climate and Climate Change | Clouds are bright and cover about two thirds of Earth, so they reflect most of the light that is sent back. |
 
-## 616. El Niño and La Niña
+## 617. El Niño and La Niña
 
 - **Focus:** In El Niño, the trade winds weaken and warm water spreads to the eastern Pacific. In La Niña, the trade winds are strong and the eastern Pacific is cooler than normal.
 
@@ -9220,7 +9236,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R16-B03 | Bonus | Which of the following typically occurs during El Niño? W) Trade winds blow east to west along the equator X) Australia has increased rainfall Y) A band of warm water develops in the eastern Pacific Z) The Atlantic hurricane season is more severe | Y) A band of warm water develops in the eastern Pacific | Weather, Atmosphere and Climate › Climate and Climate Change | Warm water moves east. Australia is usually drier, and there are fewer Atlantic hurricanes. |
 | S11-R02-B15 | Bonus | A cooler-than-normal sea surface temperature in the central and eastern Pacific Ocean, near the equator off the west coast of South America is known as what? | La Niña | Weather, Atmosphere and Climate › Climate and Climate Change | Cooler than normal means La Niña. |
 
-## 617. Why the tropics are warm
+## 618. Why the tropics are warm
 
 - **Focus:** Near the equator, sunlight comes down almost straight and is concentrated on a small area. Near the poles it arrives at a slant, so the same light spreads over more ground and passes through more air.
 - **Lesson:** [10.15 Solar Energy and Latitude](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/10%3A_Atmospheric_Processes/10.15%3A_Solar_Energy_and_Latitude), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9231,7 +9247,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R04-TU16 | Toss-up | Why are tropical regions of Earth warmer than polar regions? W) The atmosphere's circulation transports heat from polar regions to tropical regions X) The ocean's circulation transports heat from polar regions to tropical regions Y) Earth's spherical shape means that tropical regions are closer to the Sun than polar regions Z) Earth's spherical shape means that tropical regions receive more direct solar radiation than polar regions | Z) Earth's spherical shape means that tropical regions receive more direct solar radiation than polar regions | Weather, Atmosphere and Climate › Climate and Climate Change | The curve of Earth makes sunlight hit the tropics more directly. The difference in distance to the Sun is far too small to matter. |
 | S15-R02-B11 | Bonus | The North Pole receives 24-hour sunlight during the summer, but is still colder than most temperate latitudes. Identify all of the following three phenomena that significantly contribute to this effect: 1) The pole is farther away from the Sun; 2) Light passes through more atmosphere before hitting the surface at the poles; 3) The incident angle of the Sun’s rays is more oblique at the poles. | 2, 3 | Astronomy and Space Science › Earth, Moon and Sun Interactions | Sunlight at the pole comes in at a low slant and through more air, so it is weak. The change in distance is tiny. |
 
-## 618. Weather and climate
+## 619. Weather and climate
 
 - **Focus:** Weather is what the air is like today, and climate is the average over about 30 years. A Mediterranean climate has mild, wet winters and warm, dry summers.
 - **Lesson:** [12.1 Weather vs. Climate](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/12%3A_Climate/12.01%3A_Weather_vs._Climate), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9243,7 +9259,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R11-TU01 | Toss-up | Cape Town, South Africa has a Mediterranean climate. Which of the following statements best describes the climate of Cape Town on average? W) Winters have higher temperature and more precipitation than summers X) Winters have higher temperature and less precipitation than summers Y) Winters have lower temperature and more precipitation than summers Z) Winters have lower temperature and less precipitation than summers | Y) Winters have lower temperature and more precipitation than summers | Weather, Atmosphere and Climate › Climate and Climate Change | A Mediterranean climate has dry summers, so winter is cooler and wetter. |
 | S13-R12-B21 | Bonus | What continent has the lowest amount of annual rainfall per unit area? | Antarctica | Weather, Atmosphere and Climate › Climate and Climate Change | Very cold air holds almost no water vapor. Antarctica gets so little snow that it is a desert. |
 
-## 619. How water steadies the temperature
+## 620. How water steadies the temperature
 
 - **Focus:** Water has a high heat capacity, so it warms and cools slowly. Places near the sea have mild seasons, while places far inland have hot summers and very cold winters.
 - **Lesson:** [12.4 Effect of Continental Position on Climate](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/12%3A_Climate/12.04%3A_Effect_of_Continental_Position_on_Climate), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9256,7 +9272,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R02-B07 | Bonus | Which of the following best describes why the annual temperature range at most latitudes in the Southern Hemisphere is less than that in the Northern Hemisphere? W) Earth is closer to the Sun in the Southern Hemisphere summer X) A larger percentage of the Southern Hemisphere is mountainous Y) There are more cloudy days over the Southern Hemisphere Z) A larger percentage of the Southern Hemisphere is covered by water | Z) A larger percentage of the Southern Hemisphere is covered by water | Weather, Atmosphere and Climate › Climate and Climate Change | The Southern Hemisphere is about 81 percent ocean. Water changes temperature slowly, so the seasons differ less. |
 | S14-R04-B15 | Bonus | Which of the following locations on Earth will likely have the largest difference in average temperature between the months of July and January? W) Indonesia X) Congo basin Y) British Isles Z) Inland Siberia | Z) Inland Siberia | Weather, Atmosphere and Climate › Climate and Climate Change | Inland Siberia is far from any warm ocean and far north, so it has a huge change between seasons. The tropics hardly change. |
 
-## 620. Greenhouse gases
+## 621. Greenhouse gases
 
 - **Focus:** Greenhouse gases let sunlight in and slow the escape of heat. Water vapor causes the largest share of the natural effect, and carbon dioxide, methane and nitrous oxide add to it.
 - **Lesson:** [15 Global Climate Change](https://slcc.pressbooks.pub/introgeology/chapter/15-global-climate-change/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -9267,7 +9283,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R05-TU18 | Toss-up | What greenhouse gas is responsible for the greatest proportion of Earth’s greenhouse warming? | Water (accept: water vapor) | Weather, Atmosphere and Climate › Climate and Climate Change | There is far more water vapor in the air than carbon dioxide, so it does about half of the warming. People mainly change the carbon dioxide. |
 | S16-R07-B14 | Bonus | Denitrification [dee-ny-trih- fih-KAY-shun] by bacteria in very low oxygen environments can lead to the production of what potent greenhouse gas? | Nitrous oxide (accept: N₂O, dinitrogen monoxide) | Weather, Atmosphere and Climate › Climate and Climate Change | Denitrifying bacteria turn nitrate into nitrogen gas, and some stops partway as nitrous oxide, N₂O. It warms far more than the same mass of carbon dioxide. |
 
-## 621. The Keeling curve
+## 622. The Keeling curve
 
 - **Focus:** The Keeling curve shows carbon dioxide in the air measured in Hawaii since 1958. It rises over the years and has a small wave up and down each year.
 - **Lesson:** [15 Global Climate Change](https://slcc.pressbooks.pub/introgeology/chapter/15-global-climate-change/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -9277,7 +9293,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R15-B08 | Bonus | What do the peaks and valleys in the Keeling curve represent? W) Years of economic recession and reduced carbon emissions X) Successful campaigns by environmental groups Y) Volcanic eruptions and offgassing from glacial melt Z) The seasonal variation of carbon uptake by land plants | Z) The seasonal variation of carbon uptake by land plants | Weather, Atmosphere and Climate › Climate and Climate Change | Northern land plants take in carbon dioxide in spring and summer, so the curve dips. In fall and winter it goes back up. |
 
-## 622. Ancient air in ice
+## 623. Ancient air in ice
 
 - **Focus:** Snow traps bubbles of air as it turns to glacier ice. Scientists drill long ice cores and measure the old air inside.
 - **Lesson:** [15 Global Climate Change](https://slcc.pressbooks.pub/introgeology/chapter/15-global-climate-change/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -9287,7 +9303,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R09-TU16 | Toss-up | Which of the following locations would you study if you wanted to collect a sample of atmospheric carbon dioxide from one thousand years ago? W) Sea floor sediment X) Glacier ice Y) Sand dunes Z) Ocean water | X) Glacier ice | Weather, Atmosphere and Climate › Climate and Climate Change | Only the ice keeps real bubbles of old air. Air trapped a thousand years ago is still there. |
 
-## 623. Why sea level rises
+## 624. Why sea level rises
 
 - **Focus:** Sea level rises when ice on land melts into the sea and when warm water expands. Ice that already floats raises it hardly at all when it melts.
 - **Lesson:** [13.7 Sea Level Change](https://rwu.pressbooks.pub/webboceanography/chapter/13-7-sea-level-change/), Introduction to Oceanography, Roger Williams University. Level: high school. Type: web page.
@@ -9297,7 +9313,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R03-TU23 | Toss-up | Which of the following would NOT contribute to sea level rise? W) Land subsidence X) Thermal expansion of seawater Y) Melting of sea ice Z) Melting of continental glaciers | Y) Melting of sea ice | Weather, Atmosphere and Climate › Climate and Climate Change | Sea ice is floating, so it already pushes aside its own weight of water. Try it with an ice cube in a full glass. |
 
-## 624. Climate feedback
+## 625. Climate feedback
 
 - **Focus:** A feedback is a result that acts back on its cause. Negative feedback works against the change, and positive feedback makes it larger.
 - **Lesson:** [15 Global Climate Change](https://slcc.pressbooks.pub/introgeology/chapter/15-global-climate-change/), An Introduction to Geology, Salt Lake Community College. Level: high school. Type: web page.
@@ -9307,7 +9323,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S14-R15-TU05 | Toss-up | Scientists at Brookhaven National Lab are studying how increasing atmospheric carbon dioxide and increasing Arctic temperatures may result in greater Arctic carbon dioxide uptake as plants begin to grow there. Which of these most closely describes this example? W) Feedforward regulation X) Cyclic regulation Y) Positive feedback Z) Negative feedback | Z) Negative feedback | Weather, Atmosphere and Climate › Climate and Climate Change | More carbon dioxide leads to more plants, and they take some of it out. The result works against the change, so it is negative feedback. |
 
-## 625. The global winds
+## 626. The global winds
 
 - **Focus:** The trade winds blow from the east in the tropics, and the westerlies blow from the west in the middle latitudes. The trade winds of both hemispheres meet near the equator.
 
@@ -9329,7 +9345,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R10-TU11 | Toss-up | Which of the following blows from west to east over Kansas and Tennessee? W) Trade winds X) Jet stream Y) Prevailing easterlies Z) Prevailing westerlies | Z) Prevailing westerlies | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Kansas and Tennessee are in the middle latitudes, the belt of the westerlies. The jet stream is high in the air and is not a surface wind belt. |
 | S11-R10-B07 | Bonus | What is the primary source for winds on the terrestrial planets? | Sunlight | Weather, Atmosphere and Climate › Weather Systems and Phenomena | The Sun heats a planet unevenly, and air moves from cool, high pressure to warm, low pressure. |
 
-## 626. The jet stream
+## 627. The jet stream
 
 - **Focus:** A jet stream is a narrow band of very fast wind near the top of the troposphere. It blows from west to east.
 - **Lesson:** [10.20 Global Wind Belts](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/10%3A_Atmospheric_Processes/10.20%3A_Global_Wind_Belts), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9339,7 +9355,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R15-TU15 | Toss-up | The Japanese used a powerful weather force to send balloons with bombs across the Pacific to the US during WWII. This relied on what strong westerly air current located near the tropopause? | The jet stream | Weather, Atmosphere and Climate › Weather Systems and Phenomena | The balloons rose into the fast west wind high above Japan, and it carried them to North America. |
 
-## 627. Sea breezes and monsoons
+## 628. Sea breezes and monsoons
 
 - **Focus:** Land heats and cools faster than water. By day, cool air blows in from the sea, by night it blows out from the land, and a monsoon does the same thing over whole seasons.
 - **Lesson:** [10.19 Local Winds](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/10%3A_Atmospheric_Processes/10.19%3A_Local_Winds), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9351,7 +9367,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R08-B15 | Bonus | Which of the following statements is FALSE regarding sea and land breezes? W) They result from the differential heating of sea and land X) Sea breezes typically occur at night Y) Land breezes blow from land to sea Z) They are paired with a compensatory high-altitude wind blowing in the opposite direction | X) Sea breezes typically occur at night | Weather, Atmosphere and Climate › Weather Systems and Phenomena | A sea breeze blows by day, when the land is warmer than the sea. At night the breeze comes from the land. |
 | S14-R03-B02 | Bonus | A wind that reverses direction based on the season, a scenario most notable for determining rainfall in South Asia, is characteristic of what type of weather system? | Monsoon | Weather, Atmosphere and Climate › Weather Systems and Phenomena | In summer the wind blows from the ocean and brings heavy rain to India. In winter it reverses. |
 
-## 628. Humidity
+## 629. Humidity
 
 - **Focus:** Humidity is the amount of water vapor in the air. Relative humidity compares the vapor in the air with the most it can hold at that temperature.
 - **Lesson:** [11.2 Humidity](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/11%3A_Weather/11.02%3A_Humidity), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9362,7 +9378,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R10-TU11 | Toss-up | Relative humidity is calculated using what two quantities? W) Water vapor pressure and total atmospheric pressure X) Temperature and total atmospheric pressure Y) Water vapor pressure and saturation vapor pressure Z) Temperature and saturation vapor pressure | Y) Water vapor pressure and saturation vapor pressure | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Relative humidity is the vapor pressure now divided by the vapor pressure when the air is full, or saturated. |
 | S16-R03-TU12 | Toss-up | What term is used to describe the number density of water vapor in the air? W) Condensation X) Humidity Y) Salinity Z) Telemetry [tel-EM-eh-tree] | X) Humidity | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Water vapor in the air is humidity. Salinity is for salt. |
 
-## 629. Lightning and thunder
+## 630. Lightning and thunder
 
 - **Focus:** Ice and water bumping inside a storm cloud separate the charges, usually with positive on top and negative at the bottom. Light reaches you at once, but sound takes about 3 seconds for each kilometer.
 - **Lesson:** [11.9 Thunderstorms](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/11%3A_Weather/11.09%3A_Thunderstorms), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9374,7 +9390,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R06-B10 | Bonus | Just before a lightning strike, how is charge distributed in a rain cloud? W) Negative at the base and top, positive in the center X) Positive at the base and top, negative in the center Y) Negative at the base, positive at the top Z) Positive at the base, negative at the top | Y) Negative at the base, positive at the top | Weather, Atmosphere and Climate › Weather Systems and Phenomena | The bottom of the cloud is negative and the top is positive. The negative bottom draws positive charge in the ground below it. |
 | S13-R03-B23 | Bonus | If you see lightning and hear the thunder 15 seconds later, then, to the nearest whole kilometer, how far away was the lightning strike? | 5 | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Sound travels about 0.34 kilometers per second. 15 times 0.34 is about 5. |
 
-## 630. Hurricanes
+## 631. Hurricanes
 
 - **Focus:** Hurricanes are huge tropical storms that turn around a calm eye and get their energy from warm ocean water. The Saffir-Simpson scale rates them from 1 to 5 by wind speed.
 
@@ -9395,7 +9411,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R09-B20 | Bonus | The Saffir-Simpson [SAH-fur-SIMP-sun] scale is used to classify what? | Hurricanes (accept: hurricane wind speed, maximum sustained hurricane wind speed) | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Saffir-Simpson has categories 1 to 5 for hurricanes. |
 | S11-R03-B06 | Bonus | Hurricanes are rated by categories on what five-point scale? W) Fujita scale X) Richter scale Y) Torino scale Z) Saffir-Simpson scale | Z) Saffir-Simpson scale | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Hurricanes use Saffir-Simpson. Fujita is for tornadoes, Richter for earthquakes and Torino for asteroids. |
 
-## 631. Tornadoes
+## 632. Tornadoes
 
 - **Focus:** A tornado is a fast-spinning column of air that reaches from a thunderstorm to the ground. The Enhanced Fujita scale rates it from 0 to 5 by the damage it leaves.
 - **Lesson:** [11.10 Tornadoes](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/11%3A_Weather/11.10%3A_Tornadoes), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9408,18 +9424,27 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R16-B19 | Bonus | Identify all of the following three comparisons of hurricanes and tornadoes that are true: 1) In the Northern Hemisphere, hurricanes and tornados both rotate clockwise; 2) Tornadoes typically require a significant temperature gradient to form, while hurricanes do not; 3) The maximum sustained wind speeds of the strongest observed tornadoes are greater than those of the strongest observed hurricanes. | 2 and 3 | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Both usually turn counterclockwise in the north, so statement 1 is false. Tornado storms need warm and cold air together, and the strongest tornado winds top 480 kilometers per hour. |
 | S12-R06-B19 | Bonus | What number denotes the most damaging tornado strength on the Enhanced Fujita scale? | 5 | Weather, Atmosphere and Climate › Weather Systems and Phenomena | The scale runs from EF0 to EF5, so 5 is the most damaging. |
 
-## 632. Downbursts and derechos
+## 633. Downbursts
 
-- **Focus:** Not all damaging storm winds spin. A downburst is air that rushes down and spreads out at the ground, and a derecho is a long-lasting line of straight winds from fast-moving thunderstorms.
-- **Lesson:** [15.2: Gust Fronts and Downbursts](https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Practical_Meteorology_(Stull)/15%3A_Thunderstorm_Hazards/15.01%3A_Section_2-), Practical Meteorology, Roland Stull. Level: high school. Type: web page.
+- **Focus:** Not all damaging storm winds spin. A downburst is air that rushes down from a thunderstorm and spreads out when it hits the ground.
+- **Lesson:** [15.2: Gust Fronts and Downbursts](https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Practical_Meteorology_(Stull)/15%3A_Thunderstorm_Hazards/15.01%3A_Section_2-), Practical Meteorology, Roland Stull. Level: college, only the named part is needed. Type: web page.
 - **Where to look:** The part headed 15.2.1. Attributes.
 
 | Question | Kind | Text | Answer | Tag in the app now | Match |
 |---|---|---|---|---|---|
-| S11-R06-B03 | Bonus | Which of the following is a widespread and long-lived, violent convectively- induced straight-line windstorm that is associated with a fast-moving band of severe thunderstorms usually taking the form of a bow echo? W) Polar front X) Derecho Y) Haboob Z) Line echo wave pattern | X) Derecho | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Derecho is Spanish for straight. A haboob is a dust storm. |
 | S11-R01-B20 | Bonus | What is the name for a strong ground-level wind system that emanates from a point source above and blows radially from the point of contact at ground level? W) Waterspout X) Downburst Y) Fire storm Z) Jet stream | X) Downburst | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Air bursts down and spreads out in all directions, like water from a tap hitting a sink. |
 
-## 633. Kinds of clouds
+## 634. Derechos
+
+- **Focus:** A derecho is a long-lasting windstorm made by a line of fast-moving thunderstorms. Its winds blow straight ahead and do not spin like a tornado.
+- **Lesson:** [What is a derecho?](https://extension.sdstate.edu/what-derecho), South Dakota State University Extension. Level: high school. Type: web page.
+- **Where to look:** The part headed About Derechos.
+
+| Question | Kind | Text | Answer | Tag in the app now | Match |
+|---|---|---|---|---|---|
+| S11-R06-B03 | Bonus | Which of the following is a widespread and long-lived, violent convectively- induced straight-line windstorm that is associated with a fast-moving band of severe thunderstorms usually taking the form of a bow echo? W) Polar front X) Derecho Y) Haboob Z) Line echo wave pattern | X) Derecho | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Derecho is Spanish for straight. A haboob is a dust storm. |
+
+## 635. Kinds of clouds
 
 - **Focus:** Cirrus clouds are high and wispy, alto clouds are at middle height, and stratus clouds are low and flat. Nimbus or nimbo means rain.
 
@@ -9441,7 +9466,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R02-TU18 | Toss-up | Brookhaven National Lab scientists are studying how sunlight can cause trace gases in the atmosphere to form aerosol particles, which can then seed the formation of clouds. What is the term for these particles? W) Fusion nuclei X) Condensation nuclei Y) Liquid crystal seeds Z) Soot | X) Condensation nuclei | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Water vapor needs a tiny surface to condense on. Such specks are called condensation nuclei. |
 | S12-R06-B04 | Bonus | Place the following three types of clouds in order of increasing altitude: 1) Altocumulus, 2) Stratus, 3) Cirrus. | 2, 1, 3 | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Stratus is low, altocumulus is in the middle and cirrus is high. |
 
-## 634. Kinds of precipitation
+## 636. Kinds of precipitation
 
 - **Focus:** Sleet is rain that freezes on its way down through cold air. Hail grows inside a thundercloud as strong winds keep lifting the ice, which adds layer after layer.
 - **Lesson:** [11.5 Precipitation](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/11%3A_Weather/11.05%3A_Precipitation), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9453,7 +9478,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R01-TU15 | Toss-up | Which form of precipitation is typically produced in large cumulonimbus [KYOOM-yoo-loh-NIM-bus] clouds when small ice pellets collect supercooled water droplets as they fall through the cloud? W) Glaze X) Sleet Y) Hail Z) Rime | Y) Hail | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Growing by collecting cold drops inside a cumulonimbus cloud is how hail forms. |
 | S14-R11-TU23 | Toss-up | Cities along the southern and eastern coasts of the Great Lakes often receive more precipitation during the winter than their counterparts across the Lakes due to what phenomenon? | Lake-effect snow (accept: lake effect) | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Cold wind picks up heat and water from the lakes and drops it as snow on the far shore. |
 
-## 635. Flash floods
+## 637. Flash floods
 
 - **Focus:** A flash flood rises within minutes or hours after very heavy rain. It is dangerous because there is little time to get away.
 - **Lesson:** [8.11 Flooding](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/08%3A_Earth's_Fresh_Water/8.11%3A_Flooding), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9463,7 +9488,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R06-TU04 | Toss-up | A flood arises within minutes due to heavy rains. Meteorologists refer to such a flood as what? | Flash flood | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Within minutes is the clue. Flash means very sudden. |
 
-## 636. Fronts and weather maps
+## 638. Fronts and weather maps
 
 - **Focus:** A front is the border between two air masses. A cold front is steep and fast and brings short, heavy storms, while a warm front is gentle and slow and brings long, light rain.
 
@@ -9484,7 +9509,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R09-TU19 | Toss-up | A line of thunderstoms that can form along or ahead of a cold front is known as which of the following? W) Squall line X) Rain shield Y) Wake low Z) Line echo wave pattern | W) Squall line | Weather, Atmosphere and Climate › Weather Systems and Phenomena | The storms stand in a line ahead of the front, and a squall is a sudden, strong wind. |
 | S13-R15-B05 | Bonus | Which of the following is characteristic of a cold front? W) Boundary between air masses has a gentle slope X) Typically preceded by cirrus clouds Y) Associated with moderate amounts of precipitation Z) It moves faster than a warm front | Z) It moves faster than a warm front | Weather, Atmosphere and Climate › Weather Systems and Phenomena | Dense cold air pushes ahead quickly. The gentle slope, the cirrus clouds and the moderate rain belong to a warm front. |
 
-## 637. Where a rainbow appears
+## 639. Where a rainbow appears
 
 - **Focus:** A rainbow forms when raindrops bend and reflect sunlight back toward you. You see it only with the Sun behind you.
 - **Lesson:** [5.3 Spectroscopy in Astronomy](https://openstax.org/books/astronomy-2e/pages/5-3-spectroscopy-in-astronomy), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9494,7 +9519,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S14-R04-TU06 | Toss-up | Relative to an observer, the point that a rainbow is centered around is always directly opposite to what? | The Sun (accept: Sol) | Weather, Atmosphere and Climate › Weather Systems and Phenomena | The center of the bow is straight opposite the Sun, at the shadow of your head. |
 
-## 638. Phases of the Moon
+## 640. Phases of the Moon
 
 - **Focus:** Half of the Moon is always lit by the Sun, and the phase is how much of that half we see. A full set of phases takes about 29.5 days, with the light growing on the way to full moon.
 
@@ -9516,7 +9541,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R15-TU02 | Toss-up | What is the term for the line that separates night from day on the Moon? | Terminator | Astronomy and Space Science › Earth, Moon and Sun Interactions | The day side ends, or terminates, at this line. It is called the terminator. |
 | S13-R11-B12 | Bonus | Giving your answer to the nearest day, how many days after a new moon is a third quarter moon? | 22 | Astronomy and Space Science › Earth, Moon and Sun Interactions | Third quarter is three quarters of the way through 29.5 days, and 0.75 times 29.5 is about 22. |
 
-## 639. The length of a month
+## 641. The length of a month
 
 - **Focus:** The Moon circles Earth once in 27.3 days compared with the stars, which is a sidereal month. The phases take 29.5 days, because Earth also moves around the Sun in that time.
 - **Lesson:** [4.5 Phases and Motions of the Moon](https://openstax.org/books/astronomy-2e/pages/4-5-phases-and-motions-of-the-moon), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9526,7 +9551,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R01-B23 | Bonus | To the nearest tenth of a day, how long is a sidereal month? | 27.3 | Astronomy and Space Science › Earth, Moon and Sun Interactions | Sidereal means compared with the stars. The longer 29.5 days is for the phases. |
 
-## 640. Solar and lunar eclipses
+## 642. Solar and lunar eclipses
 
 - **Focus:** In a solar eclipse, the new moon blocks the Sun. In a lunar eclipse, the full moon passes through Earth's shadow.
 
@@ -9546,7 +9571,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R14-B19 | Bonus | Solar eclipses follow the Saros cycle, which is approximately 18 years long. In lunar months, the cycle is exactly how long? | 223 | Astronomy and Space Science › Earth, Moon and Sun Interactions | The Saros cycle is 223 lunar months. 223 times 29.53 days is a bit over 18 years. |
 | S12-R05-B05 | Bonus | What astronomical term comes from the Greek meaning “yoked together” and is used to describe the alignment of three celestial bodies? | Syzygy | Astronomy and Space Science › Earth, Moon and Sun Interactions | Syzygy is the word for three bodies in a line, as in every eclipse. |
 
-## 641. What you see in an eclipse
+## 643. What you see in an eclipse
 
 - **Focus:** The dark center of a shadow is the umbra, and the lighter edge is the penumbra. A total solar eclipse happens because the Moon and the Sun look almost the same size in our sky.
 - **Lesson:** [4.7 Eclipses of the Sun and Moon](https://openstax.org/books/astronomy-2e/pages/4-7-eclipses-of-the-sun-and-moon), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9560,7 +9585,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R16-TU16 | Toss-up | Just before the totality of a solar eclipse, the Moon's rough surface allows small patches of sunlight to break through. What is this effect known as? W) Diamond ring effect X) Bailey's beads Y) Clavius spots Z) Humboldt dots | X) Bailey's beads | Astronomy and Space Science › Earth, Moon and Sun Interactions | Sunlight shines through the valleys at the Moon's edge like a string of beads. The diamond ring is when only one bright spot is left. |
 | S13-R04-B21 | Bonus | While observing a total solar eclipse, in what part of the eclipse shadow do you observe this event? | Umbra | Astronomy and Space Science › Earth, Moon and Sun Interactions | Umbra is Latin for shadow. In the umbra the Sun is fully covered, and in the penumbra only partly. |
 
-## 642. Why there are seasons
+## 644. Why there are seasons
 
 - **Focus:** Earth's axis is tilted by 23.5 degrees, so each hemisphere leans toward the Sun for part of the year. Seasons do not come from Earth's distance to the Sun.
 
@@ -9585,7 +9610,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R17-B17 | Bonus | Earth’s perihelion [peh-ree-HEEL-yun] is closest in time to which of the following? W) Vernal equinox in the Northern Hemisphere X) Vernal equinox in the Southern Hemisphere Y) Winter solstice in the Northern Hemisphere Z) Winter solstice in the Southern Hemisphere | Y) Winter solstice in the Northern Hemisphere | Astronomy and Space Science › Earth, Moon and Sun Interactions | Earth is closest to the Sun in early January, soon after the northern winter solstice. This shows that distance does not cause the seasons. |
 | S12-R08-B21 | Bonus | If you are living at 30 degrees North latitude, in what two months will you experience days and nights of equal length? | March, September | Astronomy and Space Science › Earth, Moon and Sun Interactions | Day and night are equal at the equinoxes, in March and September, at every latitude. |
 
-## 643. Earth's wobbling axis
+## 645. Earth's wobbling axis
 
 - **Focus:** Earth's axis slowly turns in a circle, like a wobbling top, and takes about 26,000 years. This is precession, and nutation is a small extra nod on top of it.
 - **Lesson:** [2.2 Ancient Astronomy](https://openstax.org/books/astronomy-2e/pages/2-2-ancient-astronomy), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9597,7 +9622,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R02-B10 | Bonus | The Earth’s sidereal [sigh-DEER-ee-ul] year takes approximately 365.26 solar days, while the tropical year only takes 365.24 solar days. This difference is due to what process? W) Nutation X) The moon’s gravitational pull Y) Precession of the vernal equinox Z) The slow dimming of the Sun | Y) Precession of the vernal equinox | Astronomy and Space Science › Earth, Moon and Sun Interactions | Earth's slow wobble shifts the equinox point a little each year to meet Earth. So the year of the seasons ends about 20 minutes before one full orbit compared with the stars. |
 | S11-R13-B07 | Bonus | What is the name of the effect for the Earth's axis slightly shifting due to the gravitational tug of the moon as it orbits the Earth? | Nutation (do not accept: precession) | Astronomy and Space Science › Earth, Moon and Sun Interactions | Nutation comes from the Latin word for nodding. Precession is the large, slow circle, and nutation is the small nod. |
 
-## 644. How the stars seem to turn
+## 646. How the stars seem to turn
 
 - **Focus:** Earth spins once a day, so the stars seem to circle the point above the North Pole. Polaris, the North Star, is very close to that point and hardly moves.
 - **Lesson:** [2.1 The Sky Above](https://openstax.org/books/astronomy-2e/pages/2-1-the-sky-above), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9612,7 +9637,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R07-B14 | Bonus | You set up a long-exposure camera during the night and center it around the North Star. After viewing the photograph, you see that every star has traced out an arc that is a quarter of a circle. To the nearest hour, how long did you expose the photograph? | 6 | Astronomy and Space Science › Earth, Moon and Sun Interactions | A full circle takes about 24 hours, so a quarter circle takes about 6. |
 | S11-R12-B19 | Bonus | In most of the Northern hemisphere, constellations such as Ursa minor and Ursa major do not ever dip below the horizon. What is the adjective that describes this property? | Circumpolar | Astronomy and Space Science › Stars, Galaxies and the Universe | Circum means around, and polar is for the pole. These stars circle the pole without setting. |
 
-## 645. How telescopes work
+## 647. How telescopes work
 
 - **Focus:** A telescope's main lens or mirror collects light, and the light it collects grows with the square of its diameter. Refractors use lenses, and reflectors use mirrors.
 - **Lesson:** [6.1 Telescopes](https://openstax.org/books/astronomy-2e/pages/6-1-telescopes), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9627,7 +9652,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R07-B10 | Bonus | Telescope A has a diameter of 36 centimeters, while telescope B has a diameter of 4 centimeters. What is the ratio of the light-gathering power of telescope A to that of telescope B? | 81 (accept: 81 to 1) | Astronomy and Space Science › Space Exploration and Observation | 36 divided by 4 is 9, and 9 times 9 is 81. |
 | S16-R07-B02 | Bonus | Early refractor telescopes were hindered by distortion because light rays of different colors are refracted to different focal points. This effect is known as what? | Chromatic aberration | Astronomy and Space Science › Space Exploration and Observation | A lens bends each color by a different amount, which leaves colored edges. Mirrors do not have this problem. |
 
-## 646. Clearer pictures from the ground
+## 648. Clearer pictures from the ground
 
 - **Focus:** Moving air blurs the light of stars. Adaptive optics measures the blur and quickly changes the shape of a mirror to cancel it.
 - **Lesson:** [6.2 Telescopes Today](https://openstax.org/books/astronomy-2e/pages/6-2-telescopes-today), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9637,7 +9662,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R17-TU14 | Toss-up | Some ground-based telescopes have mirrors that actively monitor and adjust themselves to account for distortions caused by turbulence in the Earth's atmosphere. What is the term for this technology? | Adaptive optics | Astronomy and Space Science › Space Exploration and Observation | The mirror adapts many times a second, so it is called adaptive optics. |
 
-## 647. Measuring the light that arrives
+## 649. Measuring the light that arrives
 
 - **Focus:** Different tools catch different kinds of light. A bolometer is a tiny, cold detector that measures radiation by how much it warms up.
 - **Lesson:** [6.3 Visible-Light Detectors and Instruments](https://openstax.org/books/astronomy-2e/pages/6-3-visible-light-detectors-and-instruments), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9647,7 +9672,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R12-B02 | Bonus | Which of the following devices would an astronomer most likely use to detect electromagnetic radiation entering the Earth's atmosphere? W) Astrolabe X) Bolometer Y) Refractor telescope Z) Optical interferometer | X) Bolometer | Astronomy and Space Science › Space Exploration and Observation | A bolometer measures radiation from its heat. An astrolabe only measures angles in the sky. |
 
-## 648. What a spectrum shows
+## 650. What a spectrum shows
 
 - **Focus:** A hot, dense object gives a continuous rainbow. A thin, hot gas gives bright emission lines, and cooler gas in front of a hot object leaves dark absorption lines.
 
@@ -9666,7 +9691,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R09-B04 | Bonus | An astronomer is observing a gas cloud and notes several infrared spectral lines. These spectral lines could allow the astronomer to infer what? W) The elemental composition of the cloud X) The chemical bonds present in the cloud Y) The rate of collision of the molecules in the cloud Z) The ionization state of the atoms in the cloud | X) The chemical bonds present in the cloud | Astronomy and Space Science › Space Exploration and Observation | Infrared light matches the way that the bonds in molecules bend and stretch. The lines show which bonds are there. |
 | S12-R15-B05 | Bonus | Identify all of the following three statements that are true of stellar spectroscopy [spek-TRAW-scuh-pee]: 1) Spectral emission lines are typically narrow; 2) Emission lines can be used to identify elements in the Sun; 3) Emission lines correspond to electron energy level transitions. | All | Astronomy and Space Science › Stars, Galaxies and the Universe | Each line comes from an electron changing levels, so it has one sharp color. Each element has its own set of lines. |
 
-## 649. The shape of an orbit
+## 651. The shape of an orbit
 
 - **Focus:** Perihelion is the point of an orbit closest to the Sun, and aphelion is the farthest. Eccentricity tells how stretched the orbit is.
 - **Lesson:** [3.4 Orbits in the Solar System](https://openstax.org/books/astronomy-2e/pages/3-4-orbits-in-the-solar-system), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9678,7 +9703,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R07-B10 | Bonus | What is the term for the point on an orbit about the Sun that is furthest from the Sun? | Aphelion | Astronomy and Space Science › Space Exploration and Observation | Ap means away, so aphelion is the point farthest from the Sun. |
 | S12-R04-B01 | Bonus | What parameter of a planet’s orbit is a measure of how closely the orbit approximates a perfect circle? W) Inclination X) Semi-major axis Y) Radial velocity Z) Eccentricity | Z) Eccentricity | Astronomy and Space Science › Space Exploration and Observation | Eccentricity is 0 for a perfect circle and gets closer to 1 as the orbit gets longer and thinner. |
 
-## 650. How bright stars look
+## 652. How bright stars look
 
 - **Focus:** Apparent magnitude is how bright an object looks from Earth, and smaller or negative numbers are brighter. Absolute magnitude is how bright it would look from 10 parsecs away.
 
@@ -9703,7 +9728,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R12-B02 | Bonus | Order the following four objects in the night sky in increasing order of brightness: 1) Venus; 2) Uranus; 3) Sirius; 4) Andromeda [ann-DRAW-meh-dah] Galaxy. | 2, 4, 3, 1 | Astronomy and Space Science › Stars, Galaxies and the Universe | Venus is the brightest planet and Sirius the brightest night star. Uranus is close to the limit of what the eye can see. |
 | S13-R17-B05 | Bonus | Order the following four stars from lowest to highest absolute magnitude: 1) The Sun; 2) Sirius; 3) Rigel [RYE-jel]; 4) Proxima Centauri. | 3, 2, 1, 4 | Astronomy and Space Science › Stars, Galaxies and the Universe | Lower numbers mean more light. Rigel gives off the most, then Sirius, then the Sun, and Proxima Centauri is a dim red dwarf. |
 
-## 651. Measuring distance by parallax
+## 653. Measuring distance by parallax
 
 - **Focus:** As Earth goes around the Sun, near stars seem to shift a little against far ones, and this is parallax. The farther the star, the smaller the shift, so it works only for fairly close stars.
 - **Lesson:** [19.2 Surveying the Stars](https://openstax.org/books/astronomy-2e/pages/19-2-surveying-the-stars), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9713,7 +9738,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S14-R16-TU22 | Toss-up | Which of the following Earth-based measurements in parsecs is closest to the distance limit of stellar parallax? W) 1 X) 100 Y) 1,000 Z) 10,000 | X) 100 | Astronomy and Space Science › Space Exploration and Observation | From the ground, air blurs shifts smaller than about 0.01 arcsecond. That matches 100 parsecs, and space telescopes reach much farther. |
 
-## 652. Pulsing stars that measure distance
+## 654. Pulsing stars that measure distance
 
 - **Focus:** Cepheids are stars that grow brighter and dimmer in a regular beat. The slower the beat, the more light the star really gives, so comparing this with how bright it looks gives the distance.
 - **Lesson:** [19.3 Variable Stars: One Key to Cosmic Distances](https://openstax.org/books/astronomy-2e/pages/19-3-variable-stars-one-key-to-cosmic-distances), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9725,7 +9750,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R03-B06 | Bonus | Many early measurements of the Hubble constant were done using what type of variable star as a standard candle? | Cepheid | Astronomy and Space Science › Space Exploration and Observation | A standard candle is an object whose real brightness is known. Edwin Hubble used Cepheids to find how far away galaxies are. |
 | S15-R04-B04 | Bonus | RR Lyrae [LYE-ree] and Cepheid [SEF-ee-id] stars are examples of what general type of stars? | Variables (accept: variable stars) | Astronomy and Space Science › Stars, Galaxies and the Universe | Their brightness varies, so they are variable stars. |
 
-## 653. Radio waves from space
+## 655. Radio waves from space
 
 - **Focus:** Cold hydrogen gas in space gives off radio waves with a length of 21 centimeters. Radio waves pass through dust, so this shows where the gas of our galaxy is.
 - **Lesson:** [20.2 Interstellar Gas](https://openstax.org/books/astronomy-2e/pages/20-2-interstellar-gas), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9736,7 +9761,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R10-TU20 | Toss-up | The 21-centimeter hydrogen radiation line is detectable in what part of the electromagnetic spectrum? | Radio | Astronomy and Space Science › Space Exploration and Observation | A wavelength of 21 centimeters is in the radio part of the spectrum. Visible light is less than a thousandth of a millimeter long. |
 | S15-R09-TU12 | Toss-up | The 21-centimeter radiation line originates from what element? | Hydrogen | Astronomy and Space Science › Stars, Galaxies and the Universe | The electron and proton in a hydrogen atom can flip from spinning the same way to opposite ways. This gives the 21-centimeter wave. |
 
-## 654. Missions to Mercury
+## 656. Missions to Mercury
 
 - **Focus:** Mercury is hard to visit because the Sun's gravity speeds up any spacecraft going there. Mariner 10 saw less than half of it in the 1970s, and MESSENGER later mapped it all from orbit.
 - **Lesson:** [22.11 Mercury](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/22%3A_The_Solar_System/22.11%3A_Mercury), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9747,7 +9772,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R17-TU06 | Toss-up | Mariner 10, Messenger, and BepiColombo [behpee-cah-LUM-bo] are probe missions to primarily study which planet? | Mercury | Astronomy and Space Science › Space Exploration and Observation | All three were sent to Mercury. Colombo was a scientist who studied its orbit. |
 | S11-R03-B16 | Bonus | What planet was not fully imaged until 2011 when it was visited by the MESSENGER spacecraft? | Mercury | Astronomy and Space Science › Space Exploration and Observation | MESSENGER went into orbit around Mercury in 2011. The first letters of the name stand for Mercury Surface, Space Environment, Geochemistry and Ranging. |
 
-## 655. Firsts in space
+## 657. Firsts in space
 
 - **Focus:** The Soviet Union launched the first satellite, Sputnik, in October 1957. The first satellite of the United States was Explorer 1, in January 1958.
 - **Lesson:** [3.5 Motions of Satellites and Spacecraft](https://openstax.org/books/astronomy-2e/pages/3-5-motions-of-satellites-and-spacecraft), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9758,7 +9783,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R02-TU15 | Toss-up | What was the name of the first U.S. satellite put in orbit around the Earth? W) Explorer I X) Sputnik Y) Vanguard Z) Telstar | W) Explorer I | Astronomy and Space Science › Space Exploration and Observation | Sputnik was first of all, but it was Soviet. Explorer 1 was the first American one. |
 | S11-R07-B10 | Bonus | Who was the first American woman to fly in space? | Sally Ride | Astronomy and Space Science › Space Exploration and Observation | Sally Ride flew on the space shuttle Challenger in 1983. Valentina Tereshkova, from the Soviet Union, was the first woman in space, in 1963. |
 
-## 656. Low orbits
+## 658. Low orbits
 
 - **Focus:** A satellite stays up because it moves sideways so fast that it keeps falling around Earth. Even thin air slows it down, so an orbit must be above most of the air.
 - **Lesson:** [3.5 Motions of Satellites and Spacecraft](https://openstax.org/books/astronomy-2e/pages/3-5-motions-of-satellites-and-spacecraft), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9768,7 +9793,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R16-B05 | Bonus | The man-made satellites at the lowest orbits generally orbit at a distance of 150 kilometers above Earth. Which of the following best explains why? W) At this distance, they feel minimal gravitational attraction to Earth X) At this distance, they feel minimal air resistance from Earth's atmosphere Y) It is impossible to travel fast enough to maintain an orbit below this altitude Z) This is the height at which geostationary orbits can be maintained | X) At this distance, they feel minimal air resistance from Earth's atmosphere | Astronomy and Space Science › Space Exploration and Observation | Lower down, the air would drag the satellite back to Earth. Gravity is still almost as strong up there as on the ground. |
 
-## 657. The body in space
+## 659. The body in space
 
 - **Focus:** Without weight to carry, astronauts lose muscle and bone. Fluid also moves toward the head, which makes the face puffy.
 - **Lesson:** [The Human Body in Space](https://www.nasa.gov/humans-in-space/the-human-body-in-space/), NASA. Level: high school. Type: web page.
@@ -9778,7 +9803,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R15-TU16 | Toss-up | Which of the following symptoms is LEAST likely to occur during an astronaut's long-term stay in the International Space Station? W) Reduction in heart muscle strength X) Periorbital puffiness Y) Reduction in bone mass Z) Reduction in body height | Z) Reduction in body height | Astronomy and Space Science › Space Exploration and Observation | The spine stretches when nothing presses on it, so astronauts get a little taller, not shorter. |
 
-## 658. Exploring the Moon and Mars
+## 660. Exploring the Moon and Mars
 
 - **Focus:** Spacecraft have found water ice in craters near the Moon's poles that never see sunlight. On Mars, rovers look for signs of ancient water.
 - **Lesson:** [9.1 General Properties of the Moon](https://openstax.org/books/astronomy-2e/pages/9-1-general-properties-of-the-moon), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9789,7 +9814,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R17-TU15 | Toss-up | Clementine, Lunar Prospector, and LCROSS were all space probes sent to verify the presence of what feature on the Moon? W) Water ice X) Helium-3 Y) Atmosphere Z) Magnetic field | W) Water ice | Astronomy and Space Science › Space Exploration and Observation | LCROSS crashed part of its rocket into a dark crater and found water in the cloud that rose. |
 | S11-R06-TU03 | Toss-up | In August 2012, NASA's Curiosity rover landed on what surface feature of Mars? W) Olympus Mons X) Northern Ice Cap Y) Southern Ice Cap Z) Gale Crater | Z) Gale Crater | Astronomy and Space Science › Space Exploration and Observation | Curiosity landed in Gale Crater, where an ancient lake once was. Olympus Mons is a giant volcano. |
 
-## 659. Star colors and spectral types
+## 661. Star colors and spectral types
 
 - **Focus:** From hottest to coolest, the spectral types are O, B, A, F, G, K and M. Hot stars look blue and cool stars look red, and the Sun is a yellow G star.
 
@@ -9818,7 +9843,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R10-B06 | Bonus | Order the following four star colors in decreasing order of related surface temperature: 1) Yellow; 2) White; 3) Red; 4) Blue. | 4, 2, 1, 3 | Astronomy and Space Science › Stars, Galaxies and the Universe | Going down in temperature, the colors are blue, white, yellow, red. |
 | S12-R05-B18 | Bonus | What spectral class is the star Sirius, which has a temperature of approximately 10,000 kelvins? | A (accept: A1) | Astronomy and Space Science › Stars, Galaxies and the Universe | 10,000 kelvins is at the hot end of type A. Sirius looks white. |
 
-## 660. Hydrogen lines in stars
+## 662. Hydrogen lines in stars
 
 - **Focus:** Balmer lines are the visible lines of hydrogen, and they are strongest in type A stars at about 10,000 kelvins. In cooler stars too few atoms are ready to make them, and in hotter stars the hydrogen has lost its electrons.
 - **Lesson:** [17.3 The Spectra of Stars (and Brown Dwarfs)](https://openstax.org/books/astronomy-2e/pages/17-3-the-spectra-of-stars-and-brown-dwarfs), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9829,7 +9854,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R11-TU22 | Toss-up | What spectral class is classified by the strongest hydrogen Balmer lines? | A | Astronomy and Space Science › Stars, Galaxies and the Universe | A was the first letter because these stars have the strongest hydrogen lines. The letters were put in order of temperature later. |
 | S11-R04-TU20 | Toss-up | Which of the following types of stars has the weakest hydrogen Balmer lines? W) A X) F Y) G Z) B | Y) G | Astronomy and Space Science › Stars, Galaxies and the Universe | A has the strongest lines, and B and F are its neighbors. G is the farthest from A here, so its lines are weakest. |
 
-## 661. Temperature and light
+## 663. Temperature and light
 
 - **Focus:** A hotter object gives off much more light, and the peak of its light moves toward blue and ultraviolet. The energy from each area grows with the fourth power of the temperature.
 - **Lesson:** [5.2 The Electromagnetic Spectrum](https://openstax.org/books/astronomy-2e/pages/5-2-the-electromagnetic-spectrum), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9841,7 +9866,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R07-B08 | Bonus | A star has a temperature of 2500 kelvins. Which of the following best categorizes the peak emission wavelength of the star? W) Yellow light X) Orange light Y) Red light Z) Infrared light | Z) Infrared light | Astronomy and Space Science › Stars, Galaxies and the Universe | The peak in micrometers is about 2,900 divided by the temperature. 2,900 divided by 2,500 is about 1.2, longer than red light, so it is infrared. |
 | S14-R13-B04 | Bonus | Which of the following spectral classes of stars will emit the largest percentage of its light in the UV range of the electromagnetic spectrum? W) M X) G Y) F Z) O | Z) O | Astronomy and Space Science › Stars, Galaxies and the Universe | The hottest stars have their peak in the ultraviolet, and O is the hottest type. |
 
-## 662. The Hertzsprung-Russell diagram
+## 664. The Hertzsprung-Russell diagram
 
 - **Focus:** This diagram plots how bright stars are, going up, against temperature, with hot stars on the left. Most stars lie on the main sequence, a band from hot and bright to cool and dim.
 
@@ -9866,7 +9891,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R02-B15 | Bonus | Approximately where on a Hertzsprung-Russell diagram could you find a star like our Sun? W) Near the center X) Top right Y) Top left Z) Bottom left | W) Near the center | Astronomy and Space Science › Stars, Galaxies and the Universe | The Sun has a middle temperature and brightness, so it is near the center. |
 | S16-R01-B03 | Bonus | White dwarfs are found in which of the following regions of the H-R diagram? W) Top right X) Top left Y) Bottom right Z) Bottom left | Z) Bottom left | Astronomy and Space Science › Stars, Galaxies and the Universe | White dwarfs are hot but tiny, so they are dim. Hot is on the left and dim is at the bottom. |
 
-## 663. Telling the age of a star cluster
+## 665. Telling the age of a star cluster
 
 - **Focus:** All the stars in a cluster formed at about the same time, and the bright, heavy ones leave the main sequence first. The place where the band now ends is the turnoff point, and it shows the cluster's age.
 - **Lesson:** [22.3 Checking Out the Theory](https://openstax.org/books/astronomy-2e/pages/22-3-checking-out-the-theory), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9876,7 +9901,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S12-R16-TU07 | Toss-up | What astronomical term is used to describe the high-luminosity end of the observed main-sequence stars in a given cluster? W) Main-sequence threshold mass X) Main-sequence turnoff point Y) Main-sequence temperature limit Z) Main-sequence horizontal branch | X) Main-sequence turnoff point | Astronomy and Space Science › Stars, Galaxies and the Universe | Stars above this point have turned off to become giants, so it is the turnoff point. |
 
-## 664. The life of a star like the Sun
+## 666. The life of a star like the Sun
 
 - **Focus:** A star like the Sun fuses hydrogen for about 10 billion years and then swells into a red giant. It later throws off its outer layers as a planetary nebula and leaves a white dwarf.
 
@@ -9901,7 +9926,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R15-B06 | Bonus | Which of the following types of nebulas is the Sun most likely to form in the course of its evolution? W) Planetary nebula X) Supernova remnant Y) Dark nebula Z) Reflection nebula | W) Planetary nebula | Astronomy and Space Science › Stars, Galaxies and the Universe | The Sun will gently lose its outer layers, making a planetary nebula. Only heavy stars make supernova remnants. |
 | S13-R04-B01 | Bonus | Which of the following types of stars is expected to last for the longest time in its current stage of stellar evolution? W) Red giant X) Blue supergiant Y) Yellow dwarf Z) Red dwarf | Z) Red dwarf | Astronomy and Space Science › Stars, Galaxies and the Universe | Red dwarfs burn their fuel so slowly that they can last trillions of years. Large, bright stars run out fastest. |
 
-## 665. Helium burning in stars
+## 667. Helium burning in stars
 
 - **Focus:** When a star's hydrogen runs low, its core shrinks and heats until helium fuses. Three helium nuclei join to make carbon-12, which is the triple alpha process.
 - **Lesson:** [22.4 Further Evolution of Stars](https://openstax.org/books/astronomy-2e/pages/22-4-further-evolution-of-stars), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9915,7 +9940,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R07-B09 | Bonus | Place the following three stages of a Sun-like main-sequence star’s evolution in chronological order: 1) Helium flash; 2) White dwarf; 3) Asymptotic [ay-sim-TAW-dik] giant branch. | 1, 3, 2 | Astronomy and Space Science › Stars, Galaxies and the Universe | Helium fusion begins with a flash, and later the star swells again as an asymptotic giant. Only then is the white dwarf left. |
 | S13-R06-B04 | Bonus | As a low-mass star begins to burn out, it can produce some oxygen-16 by fusing alpha particles with the nucleus of what element? | Carbon | Astronomy and Space Science › Stars, Galaxies and the Universe | Carbon has 6 protons and helium has 2. Together they make 8 protons, which is oxygen. |
 
-## 666. Fusion in heavy stars
+## 668. Fusion in heavy stars
 
 - **Focus:** Heavy stars fuse one element after another, and each needs a hotter core than the last. Fusion stops at iron, because fusing iron uses up energy instead of giving it.
 
@@ -9938,7 +9963,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R03-B15 | Bonus | When a supergiant star undergoes a supernova, what is the predominant element present in its core? | Iron | Astronomy and Space Science › Stars, Galaxies and the Universe | Iron is the ash of all the earlier fusion. With no more energy from fusion, the core collapses. |
 | S14-R04-B01 | Bonus | Which of the following values is closest to the mass, in solar masses, that a star must have in order to burn silicon? W) 0.1 X) 1 Y) 3 Z) 10 | Z) 10 | Astronomy and Space Science › Stars, Galaxies and the Universe | Burning silicon needs about 3 billion kelvins, and only stars of about 8 to 10 solar masses or more get that hot. |
 
-## 667. Making elements heavier than iron
+## 669. Making elements heavier than iron
 
 - **Focus:** Elements heavier than iron form when nuclei catch neutrons, slowly in the s-process or rapidly in the r-process. The rapid kind needs an extreme event, such as a supernova or a crash of neutron stars.
 - **Lesson:** [23.3 Supernova Observations](https://openstax.org/books/astronomy-2e/pages/23-3-supernova-observations), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9949,7 +9974,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R16-TU07 | Toss-up | Which of the following is a consequence of the R-process? W) A star transitions onto the main sequence X) A star is no longer capable of hydrogen fusion Y) A protostar is formed Z) Heavy elements are made | Z) Heavy elements are made | Astronomy and Space Science › Stars, Galaxies and the Universe | Rapid neutron capture makes heavy elements such as gold and uranium. |
 | S12-R15-B18 | Bonus | The r- and s-processes can occur in the cores of massive stars, enabling them to do what? W) Create nuclei [NEW-klee-eye] heavier than iron X) Generate electron degeneracy pressure Y) Create more protons to support the core Z) Fuse elements such as silicon | W) Create nuclei heavier than iron | Astronomy and Space Science › Stars, Galaxies and the Universe | R means rapid and s means slow. Both add neutrons to build nuclei heavier than iron. |
 
-## 668. Supernovas
+## 670. Supernovas
 
 - **Focus:** A star with more than about 8 times the Sun's mass ends in a huge explosion called a supernova. It throws out a glowing cloud and may leave a neutron star or a black hole.
 - **Lesson:** [23.8 Supergiants and Supernovas](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/23%3A_Beyond_the_Solar_System/23.08%3A_Supergiants_and_Supernovas), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -9964,7 +9989,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R11-TU06 | Toss-up | The Crab Nebula is an example of a remnant of what cataclysmic [katah-KLIZ-mik] event? | Supernova (accept: type II supernova, SN 1054) | Astronomy and Space Science › Stars, Galaxies and the Universe | The Crab Nebula is gas still flying out from a supernova. |
 | S13-R16-B12 | Bonus | Scientists at SLAC National Accelerator Lab are analyzing data from the Fermi gamma-ray space telescope. One instrument on board this telescope is used to study long-duration gamma-ray bursts, which are thought to be associated with what type of massive supernova? | Hypernova | Astronomy and Space Science › Stars, Galaxies and the Universe | Hyper means even more than super. A hypernova is an extra powerful supernova. |
 
-## 669. The limit for a white dwarf
+## 671. The limit for a white dwarf
 
 - **Focus:** A white dwarf is the hot, dense core left by a star like the Sun, and it is about as big as Earth. It cannot be heavier than about 1.4 times the Sun, which is the Chandrasekhar limit.
 - **Lesson:** [23.1 The Death of Low-Mass Stars](https://openstax.org/books/astronomy-2e/pages/23-1-the-death-of-low-mass-stars), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -9977,7 +10002,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R16-B14 | Bonus | The Chandrasekhar [chun-dra-SHAY-kar] limit sets a theoretical maximum on which of the following properties of a white dwarf star? W) Luminosity X) Mass Y) Age Z) Temperature | X) Mass | Astronomy and Space Science › Stars, Galaxies and the Universe | The limit is 1.4 solar masses, so it is a limit on mass. |
 | S14-R11-B17 | Bonus | Which of the following values, in solar-masses, is closest to the maximum mass a main sequence star can possess and still end its life as a white dwarf? W) 0.2 X) 1 Y) 3 Z) 7 | Z) 7 | Astronomy and Space Science › Stars, Galaxies and the Universe | Stars lose much of their mass as they age. A star of up to about 8 Suns can shrink below the limit, so 7 is closest. |
 
-## 670. Neutron stars and pulsars
+## 672. Neutron stars and pulsars
 
 - **Focus:** A neutron star is the crushed core left by a supernova, with more mass than the Sun in a ball about as wide as a city. A pulsar is a neutron star that spins and sweeps beams of radio waves past us.
 
@@ -10000,7 +10025,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R17-B06 | Bonus | When electron degeneracy cannot support the mass of a star, the degeneracy of what particle can prevent the collapse of the star into a black hole? | Neutron | Astronomy and Space Science › Stars, Galaxies and the Universe | Neutrons packed together push back. This can stop the collapse when electrons no longer can. |
 | S13-R08-B21 | Bonus | Pulsars are an example of what type of star? | Neutron star | Astronomy and Space Science › Stars, Galaxies and the Universe | A pulsar is a spinning neutron star. |
 
-## 671. Black holes
+## 673. Black holes
 
 - **Focus:** A black hole has gravity so strong that not even light can escape from close to it. We find black holes by the way they pull on stars and gas around them.
 - **Lesson:** [24.6 Evidence for Black Holes](https://openstax.org/books/astronomy-2e/pages/24-6-evidence-for-black-holes), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10015,7 +10040,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R17-TU10 | Toss-up | Cygnus [SIG-nus] X-1 was one of the first X-ray binaries to be observed. What type of object is the more compact member of this system? | Black hole | Astronomy and Space Science › Stars, Galaxies and the Universe | Its dark partner is too heavy to be a neutron star, so it is a black hole. Gas falling toward it glows in X-rays. |
 | S12-R11-TU17 | Toss-up | Researchers at Princeton Plasma Physics Lab are studying a structure composed of gas and dust surrounding and feeding the Sagitarrius A-star black hole. What is the name given to such a disk of material? | Accretion disk | Astronomy and Space Science › Stars, Galaxies and the Universe | Gas spirals in and forms a flat disk. Accretion means growing by collecting matter. |
 
-## 672. Ripples in space
+## 674. Ripples in space
 
 - **Focus:** When very heavy objects circle and crash, they send out ripples in space called gravitational waves. LIGO measured them for the first time in 2015.
 - **Lesson:** [24.7 Gravitational Wave Astronomy](https://openstax.org/books/astronomy-2e/pages/24-7-gravitational-wave-astronomy), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10025,7 +10050,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R06-B13 | Bonus | In 2017, the Nobel Prize in physics was awarded to a team of scientists at LIGO for the discovery of gravitational waves. The gravitational waves that were observed resulted from the collision of two of what type of celestial body? | Black hole | Astronomy and Space Science › Stars, Galaxies and the Universe | The first waves came from two black holes of about 30 solar masses each that merged. |
 
-## 673. Light bent by gravity
+## 675. Light bent by gravity
 
 - **Focus:** Heavy objects bend the light that passes near them. A galaxy in front of a distant object can act like a lens and show us two or more images of it.
 - **Lesson:** [28.3 The Distribution of Galaxies in Space](https://openstax.org/books/astronomy-2e/pages/28-3-the-distribution-of-galaxies-in-space), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10036,7 +10061,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R09-B12 | Bonus | In 1979, scientists discovered that two images of the same quasar were visible in the sky, separated by a few arc-seconds. What phenomenon produced this observation? | Gravitational lensing (do not accept: microlensing) | Astronomy and Space Science › Stars, Galaxies and the Universe | A galaxy between us and the quasar bent its light around both sides, so we see it twice. |
 | S11-R11-B04 | Bonus | What is the term for the phenomenon by which light from a distant object can be bent by a massive intervening object? | Gravitational lensing | Astronomy and Space Science › Stars, Galaxies and the Universe | The massive object acts like a lens, so it is called gravitational lensing. |
 
-## 674. Brown dwarfs
+## 676. Brown dwarfs
 
 - **Focus:** A brown dwarf is too light to fuse ordinary hydrogen, so it is called a failed star. It is heavier than a planet, from about 13 to 80 times the mass of Jupiter.
 - **Lesson:** [17.3 The Spectra of Stars (and Brown Dwarfs)](https://openstax.org/books/astronomy-2e/pages/17-3-the-spectra-of-stars-and-brown-dwarfs), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10049,7 +10074,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R13-TU15 | Toss-up | Astronomical objects that are less than 0.08 solar masses cannot get hot enough to fuse hydrogen into helium. What is the name of this class of object? W) Brown dwarf X) Red dwarf Y) White dwarf Z) Black dwarf | W) Brown dwarf | Astronomy and Space Science › Stars, Galaxies and the Universe | 0.08 solar masses is the least a star needs. A red dwarf is a real star just above that. |
 | S14-R05-B05 | Bonus | What type of celestial object is the smallest mass object capable of deuterium fusion and is considered to have characteristics of both a planet and a star? | Brown dwarf | Astronomy and Space Science › Stars, Galaxies and the Universe | Deuterium is heavy hydrogen, which fuses more easily. A brown dwarf can fuse it but not ordinary hydrogen. |
 
-## 675. How stars form
+## 677. How stars form
 
 - **Focus:** Stars form when gravity pulls together part of a cold cloud of gas and dust. The growing clump is a protostar, and it becomes a true star when its core is hot enough for hydrogen fusion.
 - **Lesson:** [21.1 Star Formation](https://openstax.org/books/astronomy-2e/pages/21-1-star-formation), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10063,7 +10088,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R08-B09 | Bonus | Which of the following is a key characteristic of a protostar? W) It is performing hydrogen fusion X) It is performing helium fusion Y) It is surrounded by an opaque envelope Z) It is at least one solar mass | Y) It is surrounded by an opaque envelope | Astronomy and Space Science › Stars, Galaxies and the Universe | A protostar is wrapped in dust that blocks light, so it is studied in infrared. It has not started fusion yet. |
 | S13-R09-B20 | Bonus | Which of the following is closest to the temperature, in kelvins, at which hydrogen fusion will commence in a young star? W) 10,000 X) 100,000 Y) 1 million Z) 10 million | Z) 10 million | Astronomy and Space Science › Stars, Galaxies and the Universe | About 10 million kelvins is needed before protons hit hard enough to fuse. |
 
-## 676. Glowing and dark nebulas
+## 678. Glowing and dark nebulas
 
 - **Focus:** A nebula is a cloud of gas and dust in space. Near hot stars, ultraviolet light strips electrons from the hydrogen and makes the gas glow, which is an H II region or emission nebula.
 
@@ -10085,7 +10110,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R08-TU20 | Toss-up | Which of the following best describes the intercloud medium in space? W) Hot and high density X) Hot and low density Y) Cold and high density Z) Cold and low density | X) Hot and low density | Astronomy and Space Science › Stars, Galaxies and the Universe | The gas between the clouds is warmer and much thinner than the clouds. |
 | S11-R04-B20 | Bonus | Which of the following components of the interstellar medium is typically the least dense? W) HI clouds X) Molecular clouds Y) Coronal gas Z) Intercloud medium | Y) Coronal gas | Astronomy and Space Science › Stars, Galaxies and the Universe | Coronal gas was heated by supernovas and spread out. It has only about one atom in a cup of space. |
 
-## 677. Dust between the stars
+## 679. Dust between the stars
 
 - **Focus:** Tiny grains of dust block blue light more than red light, so stars behind dust look redder. The grains are very cold and uneven in shape.
 - **Lesson:** [20.3 Cosmic Dust](https://openstax.org/books/astronomy-2e/pages/20-3-cosmic-dust), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10095,7 +10120,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S15-R10-B06 | Bonus | Identify all of the following three statements that are true of interstellar dust: 1) Blue light is preferentially absorbed by interstellar dust; 2) Dust grains tend to be very spherical; 3) Dust clouds are typically around 273 kelvins. | 1 | Astronomy and Space Science › Stars, Galaxies and the Universe | Dust takes away more blue than red. Dust clouds are far colder than 273 kelvins, and the grains are not round. |
 
-## 678. Kinds of galaxies
+## 680. Kinds of galaxies
 
 - **Focus:** A galaxy is a huge group of stars, gas and dust held together by gravity. Galaxies are sorted by shape into spiral, elliptical and irregular.
 
@@ -10119,7 +10144,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R05-B02 | Bonus | The Local Group is a set of more than 54 of what astronomical structures? | Galaxies | Astronomy and Space Science › Stars, Galaxies and the Universe | The Local Group is our own small group of galaxies. The Milky Way and Andromeda are the largest ones. |
 | S11-R15-B18 | Bonus | Lenticular galaxies have an intermediate structure between what two other types of galaxies? | Spiral and elliptical | Astronomy and Space Science › Stars, Galaxies and the Universe | A lenticular galaxy has a disk like a spiral but no arms, so it also looks smooth like an elliptical. |
 
-## 679. Galaxies with very bright centers
+## 681. Galaxies with very bright centers
 
 - **Focus:** Some galaxies have an extremely bright center, powered by gas falling toward a giant black hole. Seyfert galaxies are spirals of this kind, and quasars are even brighter.
 - **Lesson:** [27.1 Quasars](https://openstax.org/books/astronomy-2e/pages/27-1-quasars), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10130,7 +10155,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R07-TU02 | Toss-up | Carl Seyfert [SEE-fert] is known for identifying six objects with unusually bright nuclei. What are these objects? | Galaxies | Astronomy and Space Science › Stars, Galaxies and the Universe | Carl Seyfert studied spiral galaxies with unusually bright centers. They are now called Seyfert galaxies. |
 | S12-R16-B07 | Bonus | What type of spiral galaxy has an active galactic nucleus that is highly luminous and has a uniquely specific spectrum? | Seyfert galaxy | Astronomy and Space Science › Stars, Galaxies and the Universe | A spiral galaxy with an active center is a Seyfert galaxy. |
 
-## 680. When galaxies collide
+## 682. When galaxies collide
 
 - **Focus:** Galaxies sometimes run into each other. Gravity pulls out long tails of stars and can leave rings, but single stars almost never hit.
 - **Lesson:** [28.2 Galaxy Mergers and Active Galactic Nuclei](https://openstax.org/books/astronomy-2e/pages/28-2-galaxy-mergers-and-active-galactic-nuclei), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10140,7 +10165,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S11-R17-B15 | Bonus | Ring galaxies and tidal tails are both thought to result from what galactic phenomena? W) Formation of a supermassive black hole X) Collapse of spiral arms Y) Collision of multiple galaxies Z) Rotational dissolution | Y) Collision of multiple galaxies | Astronomy and Space Science › Stars, Galaxies and the Universe | Tails are pulled out by gravity as galaxies pass. A ring can form when one galaxy goes through another. |
 
-## 681. Our Milky Way
+## 683. Our Milky Way
 
 - **Focus:** Our galaxy is a barred spiral about 100,000 light-years wide, with a flat disk, a central bulge and a round halo. The Sun is in the disk, about halfway out from the center.
 - **Lesson:** [25.1 The Architecture of the Galaxy](https://openstax.org/books/astronomy-2e/pages/25-1-the-architecture-of-the-galaxy), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10154,7 +10179,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R03-B20 | Bonus | Which of the following best describes the shape of the Milky Way galaxy? W) Elliptical X) Barred spiral Y) Spiral Z) Irregular | X) Barred spiral | Astronomy and Space Science › Stars, Galaxies and the Universe | The Milky Way is a spiral with a bar through its center. Barred spiral is more exact than spiral. |
 | S13-R15-B02 | Bonus | What component of the Milky Way galaxy is comprised of a roughly spherical collection of stars and star clusters with almost no gas or dust? W) Disk X) Bulge Y) Halo Z) Globular cluster | Y) Halo | Astronomy and Space Science › Stars, Galaxies and the Universe | The halo is a huge, thin ball around the disk. It holds old stars and globular clusters. |
 
-## 682. Old and young stars of the galaxy
+## 684. Old and young stars of the galaxy
 
 - **Focus:** Population I stars are younger, have more metals and stay in the disk. Population II stars are older, have few metals and follow long orbits through the halo.
 - **Lesson:** [25.5 Stellar Populations in the Galaxy](https://openstax.org/books/astronomy-2e/pages/25-5-stellar-populations-in-the-galaxy), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10165,7 +10190,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R17-B14 | Bonus | Identify all of the following three statements that are true of stars: 1) Population one stars contain less metal than population two stars; 2) Population two stars tend to have more elliptical orbits around the galactic center; 3) Population two stars are older, on average, than population one stars. | 2 and 3 | Astronomy and Space Science › Stars, Galaxies and the Universe | Population I stars have more metal, not less, because they formed later from gas enriched by older stars. |
 | S11-R14-B22 | Bonus | In stellar structure, identify all of the following four elements that are considered metals: 1) Carbon; 2) Oxygen; 3) Silicon; 4) Iron. | All (accept: 1, 2, 3 and 4) | Astronomy and Space Science › Stars, Galaxies and the Universe | In astronomy, every element heavier than helium is called a metal, even carbon and oxygen. |
 
-## 683. Dark matter
+## 685. Dark matter
 
 - **Focus:** Dark matter gives off no light, but its gravity can be seen in how stars and galaxies move. There is about five times as much of it as ordinary matter.
 - **Lesson:** [23.17 Dark Matter](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/23%3A_Beyond_the_Solar_System/23.17%3A_Dark_Matter), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -10177,7 +10202,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R08-TU11 | Toss-up | Physicists at Lawrence Berkeley National Lab are studying distortions in the cosmic microwave background radiation to gain a better understanding of filaments that do not produce any electromagnetic radiation. Of what are these filaments believed to be made? | Dark matter (do not accept: dark energy) | Astronomy and Space Science › Stars, Galaxies and the Universe | They give off no light at all, and gravity is the only clue. That is dark matter. |
 | S13-R13-B10 | Bonus | The Axion Dark Matter Experiment, or ADMX, has achieved a milestone: it is the first experiment to have achieved the necessary sensitivity to detect theorized dark matter particles, known as axions. What part of the galaxy is thought to be made of axions? | Galactic halo (accept: halo) | Astronomy and Space Science › Stars, Galaxies and the Universe | Dark matter surrounds the galaxy in a huge halo, and axions may be what it is made of. |
 
-## 684. Dark energy
+## 686. Dark energy
 
 - **Focus:** The expansion of the universe is speeding up, and the unknown cause is called dark energy. It makes up about 70 percent of everything in the universe.
 - **Lesson:** [29.5 What Is the Universe Really Made Of?](https://openstax.org/books/astronomy-2e/pages/29-5-what-is-the-universe-really-made-of), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10188,7 +10213,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R03-TU21 | Toss-up | Astronomers and physicists believe that the universe's expansion is accelerating due to the action of what undiscovered form of energy that composes 73% of the universe’s mass-energy? | Dark energy | Astronomy and Space Science › Stars, Galaxies and the Universe | Dark energy speeds up the expansion, while dark matter pulls things together. |
 | S15-R06-TU01 | Toss-up | Scientists at Fermi National Accelerator Lab are studying what substance that is thought to be the reason that the expansion of the universe is accelerating? | Dark energy (do not accept: dark matter) | Astronomy and Space Science › Stars, Galaxies and the Universe | Speeding up is the clue for dark energy. |
 
-## 685. The Big Bang
+## 687. The Big Bang
 
 - **Focus:** The universe began very hot and dense about 13.8 billion years ago, and it has been expanding ever since. The first few minutes made mostly hydrogen and helium.
 - **Lesson:** [23.16 Big Bang](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/23%3A_Beyond_the_Solar_System/23.16%3A_Big_Bang), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -10200,7 +10225,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R07-TU09 | Toss-up | Researchers at Brookhaven National Lab are using the Relativistic Heavy Ion Collider to study the state of the universe milliseconds after what event? | Big Bang | Astronomy and Space Science › Stars, Galaxies and the Universe | The collider makes the hot soup of particles that filled the universe just after the Big Bang. |
 | S13-R02-TU01 | Toss-up | What is the second-most-abundant element in the universe? | Helium | Astronomy and Space Science › Stars, Galaxies and the Universe | Hydrogen is about three quarters of ordinary matter by mass and helium about one quarter. |
 
-## 686. The glow left by the Big Bang
+## 688. The glow left by the Big Bang
 
 - **Focus:** Light from the young, hot universe still fills all of space. It has stretched into microwaves and now matches a temperature of about 2.7 kelvins.
 - **Lesson:** [29.4 The Cosmic Microwave Background](https://openstax.org/books/astronomy-2e/pages/29-4-the-cosmic-microwave-background), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10212,7 +10237,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R01-TU23 | Toss-up | The cosmic background radiation originating from the big bang has been redshifted into what part of the electromagnetic spectrum? | Microwave | Astronomy and Space Science › Stars, Galaxies and the Universe | The waves have stretched as space expanded, and they are microwaves today. |
 | S14-R11-TU07 | Toss-up | As a part of the DESI [DEH-zee] collaboration, Lawrence Berkeley National Lab scientists seek to explain differences in the heterogeneities [hetero-jeh-NAY-ih-tees] in the cosmic microwave background and the matter distribution in the universe. Which of the following best describes these differences? W) The cosmic microwave background is more heterogeneous [hetero-JEE-nee-us] than the matter distribution X) The matter distribution is more heterogeneous than the cosmic microwave background Y) The cosmic microwave background and the matter distribution are perfectly homogeneous Z) The matter distribution is more homogeneous than the cosmic microwave background | X) The matter distribution is more heterogeneous than the cosmic microwave background | Astronomy and Space Science › Stars, Galaxies and the Universe | The background is nearly the same everywhere, to about 1 part in 100,000. Since then gravity has gathered matter into galaxies and empty gaps. |
 
-## 687. Hubble's law
+## 689. Hubble's law
 
 - **Focus:** The farther away a galaxy is, the faster it moves away from us. The Hubble constant is the number that connects the two, and it tells how fast the universe is expanding.
 - **Lesson:** [26.5 The Expanding Universe](https://openstax.org/books/astronomy-2e/pages/26-5-the-expanding-universe), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10227,7 +10252,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R02-B05 | Bonus | Hubble’s law relates the distance to a galaxy to what other characteristic? W) Luminosity [loo-min-AW-sih-tee] X) Mass Y) Velocity Z) Angular momentum | Y) Velocity | Astronomy and Space Science › Stars, Galaxies and the Universe | Hubble's law connects the distance to the speed at which a galaxy moves away. |
 | S11-R06-B10 | Bonus | What American astronomer first proved the existence of other galaxies? | Edwin Hubble | Astronomy and Space Science › Stars, Galaxies and the Universe | In the 1920s Hubble showed that Andromeda is far outside the Milky Way. |
 
-## 688. Big ideas about the universe
+## 690. Big ideas about the universe
 
 - **Focus:** The cosmological principle says that, on the largest scale, the universe looks the same everywhere and in every direction. Scientists use it to work out how the universe began and may end.
 - **Lesson:** [28.3 The Distribution of Galaxies in Space](https://openstax.org/books/astronomy-2e/pages/28-3-the-distribution-of-galaxies-in-space), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10239,7 +10264,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R11-B06 | Bonus | What principle of astronomy assumes that the Universe is isotropic and homogeneous? | Cosmological principle | Astronomy and Space Science › Stars, Galaxies and the Universe | Homogeneous means the same everywhere, and isotropic means the same in every direction. |
 | S13-R10-B20 | Bonus | What paradox states that, if the universe is infinite and static, then the night sky should be as bright as the Sun? | Olbers' paradox | Astronomy and Space Science › Stars, Galaxies and the Universe | If endless stars had always been shining, every direction would end at a star. The dark sky shows that the universe has a beginning. |
 
-## 689. Light from moving stars
+## 691. Light from moving stars
 
 - **Focus:** Light from something coming toward us is squeezed to shorter, bluer waves, and light from something moving away is stretched to longer, redder waves. This is the Doppler effect.
 - **Lesson:** [5.6 The Doppler Effect](https://openstax.org/books/astronomy-2e/pages/5-6-the-doppler-effect), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10250,7 +10275,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R05-TU02 | Toss-up | An observer in a spaceship notes that the star she is traveling towards appears slightly bluer than it was when she was at rest. What term describes this decrease in apparent wavelength? | Blueshift (accept: Doppler effect) | Astronomy and Space Science › Stars, Galaxies and the Universe | She moves toward the star, so its light waves are squeezed. Shorter waves are bluer. |
 | S12-R11-TU12 | Toss-up | Spectroscopic [spek-troh-SCAW-pik] binary stars can only be differentiated by oscillations [aw-sill-AY-shuns] in their spectra caused by their rotation around their center of mass. What is the name of the effect that causes this oscillation in their observed spectra? | Doppler (effect) | Astronomy and Space Science › Stars, Galaxies and the Universe | As the stars circle, each one moves toward us and then away. Its lines shift to blue and then to red. |
 
-## 690. Stars in pairs
+## 692. Stars in pairs
 
 - **Focus:** Binary stars circle each other. When one passes in front of the other as seen from Earth, the light dips, and this is an eclipsing binary.
 - **Lesson:** [18.3 Diameters of Stars](https://openstax.org/books/astronomy-2e/pages/18-3-diameters-of-stars), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10262,7 +10287,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R07-B17 | Bonus | Andrew is observing an eclipsing binary system. Which of the following can he directly determine from measuring the relative time between eclipses? W) The mass of each star X) The total mass of the binary system Y) The eccentricity of the stars’ orbit Z) The distance between the two stars | Y) The eccentricity of the stars' orbit | Astronomy and Space Science › Stars, Galaxies and the Universe | On a circular orbit the two eclipses would be evenly spaced. Uneven spacing shows that the orbit is stretched, which is its eccentricity. |
 | S14-R10-B03 | Bonus | Algol [AL-gawl] variables are binary star systems where the brightness of the system dips twice each orbital cycle. What phenomenon causes these dips? | Eclipses (accept: syzygy) | Astronomy and Space Science › Stars, Galaxies and the Universe | In each orbit, each star passes in front of the other once. That makes two eclipses, so the light dips twice. |
 
-## 691. Stars that move across the sky
+## 693. Stars that move across the sky
 
 - **Focus:** Proper motion is how far a star moves across the sky compared with distant stars. It is tiny, and nearby, fast stars show the most.
 - **Lesson:** [17.4 Using Spectra to Measure Stellar Radius, Composition, and Motion](https://openstax.org/books/astronomy-2e/pages/17-4-using-spectra-to-measure-stellar-radius-composition-and-motion), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10272,7 +10297,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S14-R14-TU04 | Toss-up | What star in the night sky has the largest proper motion? | Barnard's Star | Astronomy and Space Science › Stars, Galaxies and the Universe | Barnard's Star is very close, about 6 light-years away, and it moves fast. |
 
-## 692. Constellations and star patterns
+## 694. Constellations and star patterns
 
 - **Focus:** A constellation is one of 88 official areas of the sky, and an asterism is a smaller or informal pattern of stars. The Big Dipper is an asterism in Ursa Major.
 
@@ -10302,7 +10327,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R01-B18 | Bonus | Which of the following is an asterism as opposed to a constellation? W) Orion X) Big Dipper Y) Crux Z) Ursa Minor | X) Big Dipper | Astronomy and Space Science › Stars, Galaxies and the Universe | The Big Dipper is only part of Ursa Major. The other three are official constellations. |
 | S12-R06-B01 | Bonus | On a summer night you notice that the zenith is in the constellation Cygnus [SIG-nus]. Which of the following constellations would be highest above the horizon? W) Orion [oh-RYE-on] X) Sagittarius Y) Lyra [LYE-rah] Z) Ursa Major | Y) Lyra | Astronomy and Space Science › Stars, Galaxies and the Universe | Vega in Lyra and Deneb in Cygnus are both in the Summer Triangle, so Lyra is right beside Cygnus. |
 
-## 693. The habitable zone
+## 695. The habitable zone
 
 - **Focus:** The habitable zone is the range of distances from a star where liquid water can last on a planet. Closer in, water boils away, and farther out, it freezes.
 - **Lesson:** [21.6 New Perspectives on Planet Formation](https://openstax.org/books/astronomy-2e/pages/21-6-new-perspectives-on-planet-formation), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10312,7 +10337,7 @@ Please answer per concept: agree, change (say what), or remove.
 |---|---|---|---|---|---|
 | S13-R11-TU22 | Toss-up | What is the term for the region around a star in which orbiting planets can sustain liquid water, and therefore, potentially life? | Habitable zone (accept: Goldilocks zone) | Astronomy and Space Science › Stars, Galaxies and the Universe | Not too hot and not too cold is why some call it the Goldilocks zone. |
 
-## 694. Layers of the Sun
+## 696. Layers of the Sun
 
 - **Focus:** From the inside out, the Sun has a core, radiative zone, convective zone, photosphere, chromosphere and corona. The photosphere is the surface that we see, and the corona is thin but extremely hot.
 
@@ -10338,7 +10363,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R12-B20 | Bonus | The temperature at the core of the Sun, in kelvins, is closest to ten raised to what power? | Seven | Astronomy and Space Science › The Solar System | The core is about 15 million kelvins, which is 1.5 times 10 to the 7th power. |
 | S16-R05-B11 | Bonus | What is the densest layer of the Sun’s atmosphere? W) Corona X) Solar wind Y) Photosphere Z) Transition zone | Y) Photosphere | Astronomy and Space Science › The Solar System | The lowest layer of the atmosphere is the densest, and that is the photosphere. |
 
-## 695. How energy leaves the Sun
+## 697. How energy leaves the Sun
 
 - **Focus:** Light carries the energy outward near the core, which is radiation, and rising hot gas carries it nearer the surface, which is convection. The gas is so hot that it is plasma, with electrons free from their nuclei.
 - **Lesson:** [16.3 The Solar Interior: Theory](https://openstax.org/books/astronomy-2e/pages/16-3-the-solar-interior-theory), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10351,7 +10376,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R06-B13 | Bonus | Identify all of the following three forms of heat transfer that significantly contribute to the movement of heat within the Sun: 1) Conduction; 2) Convection; 3) Radiation. | 2 and 3 | Astronomy and Space Science › The Solar System | Radiation works deep inside and convection near the surface. Gas is a poor conductor, so conduction does very little. |
 | S11-R08-B14 | Bonus | Quiescent prominences observed on the Sun are long, thin, vertical sheets of what state of matter? | Plasma | Astronomy and Space Science › The Solar System | The Sun is so hot that its gas is plasma, and a prominence is plasma held up by a magnetic field. |
 
-## 696. Fusion in the Sun
+## 698. Fusion in the Sun
 
 - **Focus:** In the core, the Sun joins hydrogen nuclei to make helium, and a little mass becomes energy. The steps are called the proton-proton chain, and the Sun is mostly powered by it.
 - **Lesson:** [16.2 Mass, Energy, and the Theory of Relativity](https://openstax.org/books/astronomy-2e/pages/16-2-mass-energy-and-the-theory-of-relativity), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10366,7 +10391,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R15-B08 | Bonus | Identify all of the following four regions where hydrogen is fused in the Sun: 1) Corona; 2) Chromosphere; 3) Photosphere; 4) Core. | 4 | Astronomy and Space Science › The Solar System | Fusion needs over 10 million kelvins and great pressure. Only the core has both. |
 | S14-R07-B10 | Bonus | During fusion reactions in the sun, a nucleus with 2 protons and 1 neutron is created. What is the name of this isotope? | Helium-3 (accept: He-3) | Astronomy and Space Science › The Solar System | 2 protons make it helium, and 2 plus 1 makes 3 particles, so it is helium-3. |
 
-## 697. Neutrinos from the Sun
+## 699. Neutrinos from the Sun
 
 - **Focus:** Fusion in the Sun makes tiny particles called neutrinos. They pass through almost everything, so special detectors deep underground are needed to catch a few.
 - **Lesson:** [16.4 The Solar Interior: Observations](https://openstax.org/books/astronomy-2e/pages/16-4-the-solar-interior-observations), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10377,7 +10402,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R09-B17 | Bonus | The SNO experiment uses heavy water in order to detect what particles emitted by the sun? | Neutrinos | Astronomy and Space Science › The Solar System | SNO stands for Sudbury Neutrino Observatory, in Canada. |
 | S13-R12-B04 | Bonus | Scientists at Lawrence Berkeley National Lab at the IceCube experiment are studying high-energy neutrinos. Most high-energy neutrinos are produced by high-energy cosmic interactions, while low-energy neutrinos detected on Earth are primarily produced from nuclear reactors and what other major source? | Sun | Astronomy and Space Science › The Solar System | Every second, fusion in the Sun sends out huge numbers of low-energy neutrinos. |
 
-## 698. Sunspots
+## 700. Sunspots
 
 - **Focus:** Sunspots are darker, cooler places where strong magnetic fields hold back the rising heat. Their number goes up and down in a cycle of about 11 years.
 - **Lesson:** [15.2 The Solar Cycle](https://openstax.org/books/astronomy-2e/pages/15-2-the-solar-cycle), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10394,7 +10419,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R11-B01 | Bonus | The Maunder Minimum refers to a period of time during which very few of what features were observed? | Sunspots | Astronomy and Space Science › The Solar System | From about 1645 to 1715, hardly any sunspots were seen. The time is named for the astronomer Walter Maunder. |
 | S12-R02-B15 | Bonus | Identify all of the following three statements that are true of our Sun: 1) It is more dense than water; 2) It is a variable star; 3) It rotates about its axis. | All | Astronomy and Space Science › The Solar System | The Sun's average density is 1.4 times water, its light changes slightly over 11 years, and it spins about once a month. |
 
-## 699. The solar wind
+## 701. The solar wind
 
 - **Focus:** The corona is so hot that particles stream away from it in all directions. This solar wind is made mostly of protons and electrons.
 - **Lesson:** [15.1 The Structure and Composition of the Sun](https://openstax.org/books/astronomy-2e/pages/15-1-the-structure-and-composition-of-the-sun), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10407,7 +10432,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R13-B02 | Bonus | Identify all of the following three particles that are freely found in solar wind: 1) Protons; 2) Neutrons; 3) Electrons. | 1 and 3 | Astronomy and Space Science › The Solar System | The wind is hot plasma, which is charged pieces of atoms. A free neutron lasts only about 15 minutes. |
 | S13-R14-B06 | Bonus | Which of the following is NOT a component of the solar wind? W) Electrons X) Alpha particles Y) Protons Z) Photons | Z) Photons | Astronomy and Space Science › The Solar System | Photons are light, not matter. The wind is electrons, protons and alpha particles, which are helium nuclei. |
 
-## 700. Earth's magnetic shield
+## 702. Earth's magnetic shield
 
 - **Focus:** Earth's magnetic field makes a bubble called the magnetosphere, which turns most of the solar wind aside. Some charged particles are trapped in two rings called the Van Allen belts.
 - **Lesson:** [8.1 The Global Perspective](https://openstax.org/books/astronomy-2e/pages/8-1-the-global-perspective), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10419,7 +10444,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R13-B05 | Bonus | Researchers at Princeton Plasma Physics Lab are studying how planets must be shielded from their star's stellar wind to support life. What region surrounding Earth shields it from the solar wind? | Magnetosphere | Astronomy and Space Science › The Solar System | Sphere of magnetism is the clue. The magnetosphere turns the solar wind aside. |
 | S14-R09-B06 | Bonus | What is the primary source of high-energy, charged particles that make up the Van Allen belts? | Solar wind | Astronomy and Space Science › The Solar System | Many of the trapped particles come from the Sun by way of the solar wind. |
 
-## 701. How planets grow
+## 703. How planets grow
 
 - **Focus:** The planets formed from a spinning disk of gas and dust around the young Sun. Small pieces stuck together and then pulled in more by gravity, which is called accretion.
 - **Lesson:** [14.3 Formation of the Solar System](https://openstax.org/books/astronomy-2e/pages/14-3-formation-of-the-solar-system), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10435,7 +10460,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R13-B13 | Bonus | The process of accretion is caused by what fundamental force? | Gravitational force (accept: gravity) | Astronomy and Space Science › The Solar System | Every piece with mass pulls on the others by gravity. |
 | S16-R04-B05 | Bonus | Scientists at Lawrence Berkeley National Lab are studying protoplanets. Identify all of the following three solar system bodies that are thought to be protoplanets that never became planets: 1) Ceres; 2) Deimos; 3) Ganymede. | 1 | Astronomy and Space Science › The Solar System | Ceres began to grow like a planet but stopped. Deimos and Ganymede are moons. |
 
-## 702. Rocky planets and giant planets
+## 704. Rocky planets and giant planets
 
 - **Focus:** The four inner planets are small, dense and rocky. The four outer planets are large, have low density, spin fast and all have rings and many moons.
 
@@ -10460,7 +10485,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R01-B02 | Bonus | Identify all of the following three statements about Jupiter and Saturn that are TRUE: 1) Jupiter is more massive than Saturn; 2) Hydrogen is the most abundant gas in the atmospheres of both planets; 3) Both planets have planetary rings. | All | Astronomy and Space Science › The Solar System | Jupiter is about 3 times as massive as Saturn. Both are mostly hydrogen, and both have rings. |
 | S16-R03-B01 | Bonus | Identify all of the following three planets that have rings: 1) Jupiter; 2) Neptune; 3) Uranus. | All | Astronomy and Space Science › The Solar System | All four giant planets have rings, but Saturn's are the only bright ones. |
 
-## 703. Size and density of the planets
+## 705. Size and density of the planets
 
 - **Focus:** Density is mass divided by volume. Rocky planets are about 4 to 5.5 times as dense as water, while Saturn is the only planet less dense than water.
 
@@ -10486,7 +10511,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R12-B06 | Bonus | What planet has a mean density about 70 percent that of Earth, and surface acceleration due to gravity about 40 percent that of Earth? | Mars | Astronomy and Space Science › The Solar System | Mars has about 71 percent of Earth's density and 38 percent of its surface gravity. Mercury has the same gravity, but it is nearly as dense as Earth. |
 | S11-R14-B18 | Bonus | Order the four terrestrial planets in order of increasing planetary radius. | Mercury, Mars, Venus, Earth | Astronomy and Space Science › The Solar System | Mercury is the smallest, then Mars. Venus is only a little smaller than Earth. |
 
-## 704. How the planets spin
+## 706. How the planets spin
 
 - **Focus:** Most planets spin the same way as Earth, but Venus spins backward and Uranus lies on its side. Mars has a day and a tilt very much like Earth's.
 
@@ -10509,7 +10534,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R11-B22 | Bonus | What planet in our solar system has an axial tilt closest in degree measure to that of Earth? | Mars | Astronomy and Space Science › The Solar System | 25 degrees for Mars is very close to 23.5 for Earth. |
 | S11-R11-B11 | Bonus | What are the only two planets in our solar system that rotate east to west? | Uranus and Venus | Astronomy and Space Science › The Solar System | Venus spins backward, and Uranus is tipped just past its side, so it also counts as backward. |
 
-## 705. How Neptune was found
+## 707. How Neptune was found
 
 - **Focus:** Uranus did not move quite as expected, so mathematicians worked out where an unseen planet must be pulling on it. Astronomers looked there in 1846 and found Neptune.
 - **Lesson:** [3.6 Gravity with More Than Two Bodies](https://openstax.org/books/astronomy-2e/pages/3-6-gravity-with-more-than-two-bodies), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10521,7 +10546,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R16-TU11 | Toss-up | What was the first planet discovered since antiquity? | Uranus | Astronomy and Space Science › The Solar System | The five planets out to Saturn can be seen without a telescope. William Herschel found Uranus with a telescope in 1781. |
 | S13-R01-B08 | Bonus | What planet was hypothesized to exist by mathematician Urbain Leverrier [luh-vair-ee-ay] due to observed discrepancies in Uranus's orbit? | Neptune | Astronomy and Space Science › The Solar System | The unknown planet that was pulling on Uranus was Neptune. |
 
-## 706. Distances in the Solar System
+## 708. Distances in the Solar System
 
 - **Focus:** Going out from the Sun, the planets are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune. Far beyond them are the edge of the solar wind and the Oort cloud.
 - **Lesson:** [22.6 Planets of the Solar System](https://k12.libretexts.org/Bookshelves/Science_and_Technology/Earth_Science/22%3A_The_Solar_System/22.06%3A_Planets_of_the_Solar_System), CK-12 on LibreTexts. Level: high school. Type: web page.
@@ -10536,7 +10561,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R16-B07 | Bonus | Order the following four natural satellites in terms of increasing distance from the Sun: 1) Europa [your-OH-pah]; 2) Triton; 3) Phobos [FOH-bose]; 4) Titan. | 3, 1, 4, 2 | Astronomy and Space Science › The Solar System | Phobos goes around Mars, Europa around Jupiter, Titan around Saturn and Triton around Neptune. |
 | S11-R09-B08 | Bonus | Titan is Saturn's satellite and shares similarities with Earth. However, it may become depressing during a long-term visit, due to the fact that, rounded to a single significant figure, Titan receives what percent of the sunlight Earth receives? | One | Astronomy and Space Science › The Solar System | Saturn is about 9.5 times as far from the Sun as Earth. 1 divided by 9.5 squared is about 0.01, or 1 percent. |
 
-## 707. Mercury
+## 709. Mercury
 
 - **Focus:** Mercury is the smallest planet and the closest to the Sun. It turns three times on its axis for every two trips around the Sun.
 - **Lesson:** [9.5 Mercury](https://openstax.org/books/astronomy-2e/pages/9-5-mercury), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10548,7 +10573,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R13-B02 | Bonus | What planet in our solar system has a 3 to 2 spin-orbit resonance? | Mercury | Astronomy and Space Science › The Solar System | 3 to 2 means three spins for each two orbits. Only Mercury does this. |
 | S14-R04-B18 | Bonus | Identify all of the following three planets that exhibit a full set of phases when observed from Earth: 1) Mercury: 2) Mars; 3) Jupiter. | 1 | Astronomy and Space Science › The Solar System | Only planets closer to the Sun than Earth show all the phases, like the Moon. Mars and Jupiter always look full or nearly full. |
 
-## 708. Venus
+## 710. Venus
 
 - **Focus:** Venus is almost as big as Earth, but its thick carbon dioxide air traps so much heat that it is the hottest planet. Its clouds are made of sulfuric acid.
 - **Lesson:** [10.3 The Massive Atmosphere of Venus](https://openstax.org/books/astronomy-2e/pages/10-3-the-massive-atmosphere-of-venus), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10566,7 +10591,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S16-R05-B17 | Bonus | Venus has the highest albedo of any planet largely due to the presence of what atmospheric component? | Sulfuric acid (accept: H₂SO₄) | Astronomy and Space Science › The Solar System | Albedo is the share of light reflected. The bright clouds of sulfuric acid drops reflect about 75 percent of sunlight. |
 | S13-R08-B06 | Bonus | Identify all of the planets in the solar system whose atmospheres are primarily composed of carbon dioxide. | Venus and Mars (in any order) | Astronomy and Space Science › The Solar System | Both are more than 95 percent carbon dioxide. The air of Mars is very thin, though. |
 
-## 709. The surface of Venus
+## 711. The surface of Venus
 
 - **Focus:** The surface of Venus was mapped by radar through its clouds. It shows volcanoes, plains of lava, and large ring-shaped cracks called coronae.
 - **Lesson:** [10.2 The Geology of Venus](https://openstax.org/books/astronomy-2e/pages/10-2-the-geology-of-venus), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10577,7 +10602,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R12-TU20 | Toss-up | What planet in the solar system has prominent surface features called “coronae” [kor-OH-nee]? | Venus | Astronomy and Space Science › The Solar System | Corona means crown. These rings of cracks formed where hot rock pushed up from below. |
 | S14-R08-B06 | Bonus | Identify all of the following three solar system bodies that have dunes: 1) Titan; 2) Mars; 3) Venus. | All | Astronomy and Space Science › The Solar System | Wind has piled up dunes on all three. The dunes on Titan are made of dark, carbon-rich grains. |
 
-## 710. Magnetic fields of the planets
+## 712. Magnetic fields of the planets
 
 - **Focus:** A planet needs a moving, electrically conducting liquid inside and enough spin to make a strong magnetic field. Venus and Mars have no field like Earth's, while Jupiter's is very strong.
 - **Lesson:** [11.2 The Giant Planets](https://openstax.org/books/astronomy-2e/pages/11-2-the-giant-planets), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10590,7 +10615,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R15-B20 | Bonus | Jupiter’s strong magnetosphere originates primarily from the rotation of what element? | Hydrogen | Astronomy and Space Science › The Solar System | Deep inside Jupiter, great pressure makes hydrogen act like a liquid metal. Its motion makes the field. |
 | S14-R13-B15 | Bonus | Which of the following is closest to the ratio of Jupiter’s surface magnetic field strength to that of the Earth? W) 2,000,000 X) 200,000 Y) 2,000 Z) 20 | Z) 20 | Astronomy and Space Science › The Solar System | At the cloud tops, Jupiter's field is roughly 10 to 20 times as strong as Earth's at the surface. So 20 is the closest choice. |
 
-## 711. Mars
+## 713. Mars
 
 - **Focus:** Mars is a small, cold, dry planet with thin carbon dioxide air. It has the largest volcano in the Solar System, Olympus Mons.
 - **Lesson:** [10.4 The Geology of Mars](https://openstax.org/books/astronomy-2e/pages/10-4-the-geology-of-mars), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10602,7 +10627,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R07-B21 | Bonus | Identify all of the following three characteristics that are unique to Earth among the terrestrial planets: 1) Presence of a natural satellite; 2) Abundant atmospheric oxygen; 3) Presence of seasons. | 2 | Astronomy and Space Science › The Solar System | Mars has seasons and moons too. Only Earth has air with a lot of oxygen, which comes from photosynthesis. |
 | S11-R01-B06 | Bonus | Which of the following best approximates the ratio of the volume of Olympus Mons to that of Mauna Loa? W) 10 X) 50 Y) 100 Z) 1000 | Y) 100 | Astronomy and Space Science › The Solar System | Olympus Mons is more than twice as high and several times as wide as Mauna Loa. Together that gives about 100 times the volume. |
 
-## 712. Ice caps on Mars
+## 714. Ice caps on Mars
 
 - **Focus:** Mars has polar caps of frozen water and frozen carbon dioxide. The air pressure is so low that the ice turns straight into gas, which is sublimation.
 - **Lesson:** [10.5 Water and Life on Mars](https://openstax.org/books/astronomy-2e/pages/10-5-water-and-life-on-mars), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10613,7 +10638,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R14-TU06 | Toss-up | How many planets in our solar system have polar ice caps? | Two | Astronomy and Space Science › The Solar System | The two are Earth and Mars. Mercury has some ice in dark craters, but it has no ice caps like these. |
 | S14-R01-B08 | Bonus | Mars has solid ice at its polar regions. Because of its low surface pressure, when the ice caps warm up, what type of phase change does the ice undergo? | Sublimation | Astronomy and Space Science › The Solar System | At such low pressure the solid turns straight to gas and never melts. |
 
-## 713. How many moons planets have
+## 715. How many moons planets have
 
 - **Focus:** Mercury and Venus have no moons, Earth has one and Mars has two. The giant planets have many, and moons that were captured often have tilted or backward orbits.
 
@@ -10640,7 +10665,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S15-R09-B07 | Bonus | Identify all of the following three characteristics that typically describe captured moons: 1) Inclined orbit; 2) Prograde orbit; 3) Orbit close to planet. | 1 | Astronomy and Space Science › The Solar System | A captured moon comes from somewhere else, so its orbit is often tilted, far out and backward. Prograde means forward. |
 | S16-R06-B06 | Bonus | Identify all of the following three moons that are tidally locked to their planets: 1) Earth’s moon; 2) Phobos; 3) Deimos. | All | Astronomy and Space Science › The Solar System | All three always show the same side to their planet. Most large moons do this. |
 
-## 714. The large moons of Jupiter
+## 716. The large moons of Jupiter
 
 - **Focus:** Galileo discovered Jupiter's four largest moons in 1610. From the closest to the farthest, they are Io, Europa, Ganymede and Callisto.
 
@@ -10662,7 +10687,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R10-B18 | Bonus | Which of the Galilean moons has the shortest orbital period? | Io | Astronomy and Space Science › The Solar System | The closest moon goes around fastest, and Io is the closest. |
 | S14-R06-B01 | Bonus | Scientists at Princeton Plasma Physics Lab are using 3D modeling to predict the behavior of Ganymede’s [GAN-ih-meeds] magnetic field. Ganymede is a satellite of what planet? | Jupiter | Astronomy and Space Science › The Solar System | Ganymede is a moon of Jupiter, the largest in the Solar System. |
 
-## 715. Moons heated by tides
+## 717. Moons heated by tides
 
 - **Focus:** Jupiter's gravity squeezes and stretches Io as it moves on its slightly stretched orbit. The rubbing inside makes heat, which drives the most active volcanoes in the Solar System.
 - **Lesson:** [12.2 The Galilean Moons of Jupiter](https://openstax.org/books/astronomy-2e/pages/12-2-the-galilean-moons-of-jupiter), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10674,7 +10699,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R10-B15 | Bonus | What process is primarily responsible for the ongoing heating and volcanic activity that occurs on some of Jupiter’s moons? | Tidal heating (accept: tidal friction) | Astronomy and Space Science › The Solar System | Being bent again and again makes heat, like bending a wire back and forth. |
 | S13-R17-B10 | Bonus | Identify all of the following three bodies in the solar system that are believed to be volcanically active: 1) Mercury; 2) Io; 3) Mars. | 2 | Astronomy and Space Science › The Solar System | Io has many erupting volcanoes. No eruption has ever been seen on Mercury or Mars. |
 
-## 716. Titan and Triton
+## 718. Titan and Triton
 
 - **Focus:** Titan, Saturn's largest moon, has a thick nitrogen atmosphere and lakes of liquid methane. Triton, Neptune's largest moon, is extremely cold and has a very thin atmosphere.
 - **Lesson:** [12.3 Titan and Triton](https://openstax.org/books/astronomy-2e/pages/12-3-titan-and-triton), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10690,7 +10715,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S11-R12-B15 | Bonus | Saturn's moon Titan has a dense atmosphere composed primarily of what gas? W) Oxygen X) Hydrogen sulfide Y) Nitrogen Z) Argon | Y) Nitrogen | Astronomy and Space Science › The Solar System | Nitrogen makes up about 95 percent of Titan's air. |
 | S11-R05-B20 | Bonus | Which of the following best explains why Triton can hold an atmosphere? W) It is very massive X) Its atmosphere is primarily composed of massive gases Y) Its atmosphere is primarily composed of light gases Z) It is very cold | Z) It is very cold | Astronomy and Space Science › The Solar System | Cold gas moves slowly, so it escapes less easily. Triton is only about 38 kelvins. |
 
-## 717. Saturn's rings and Enceladus
+## 719. Saturn's rings and Enceladus
 
 - **Focus:** Saturn's rings are countless pieces of water ice, from tiny grains to pieces as big as a house. Gaps in the rings, such as the Cassini division, are shaped by the pull of moons.
 - **Lesson:** [12.5 Planetary Rings (and Enceladus)](https://openstax.org/books/astronomy-2e/pages/12-5-planetary-rings-and-enceladus), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10704,7 +10729,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R13-TU02 | Toss-up | Enceladus [en-SELL-ah-dus] is a moon of particular interest because its cryovolcanos [cry-oh-volcanoes] have been observed to expel plumes mainly composed of what substance? | Water (accept: water vapor) | Astronomy and Space Science › The Solar System | Cryo means cold. Under its icy shell, Enceladus has an ocean that sprays out through cracks. |
 | S11-R02-B23 | Bonus | Occultation of background stars was used to discover what feature of Uranus? | Rings | Astronomy and Space Science › The Solar System | As Uranus passed in front of a star in 1977, the star blinked several times on each side. Narrow rings had blocked it. |
 
-## 718. Air and storms of the giant planets
+## 720. Air and storms of the giant planets
 
 - **Focus:** The giant planets have atmospheres of mostly hydrogen with some helium. Fast winds on Jupiter make light zones and dark belts, and its Great Red Spot is a storm larger than Earth.
 - **Lesson:** [11.3 Atmospheres of the Giant Planets](https://openstax.org/books/astronomy-2e/pages/11-3-atmospheres-of-the-giant-planets), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10722,7 +10747,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R11-B07 | Bonus | Which of the following is true of the Great Red Spot of Jupiter? W) It does not vary significantly in latitude X) It varies significantly in latitude within the Northern Hemisphere Y) It varies significantly in latitude within the Southern Hemisphere Z) It frequently migrates between the Northern and Southern Hemisphere | W) It does not vary significantly in latitude | Astronomy and Space Science › The Solar System | Fast winds on each side keep the spot in its band, so it moves east or west but hardly north or south. |
 | S14-R06-B03 | Bonus | What minor component of Uranus and Neptune's atmospheres causes them to appear blue-green? W) Methane X) Hydrogen Y) Helium Z) Water | W) Methane | Astronomy and Space Science › The Solar System | Methane absorbs red light and leaves blue and green. |
 
-## 719. The face of the Moon
+## 721. The face of the Moon
 
 - **Focus:** The dark, smooth maria are plains of basalt lava that filled giant craters about 3 to 4 billion years ago. The bright, rough highlands are older and have more craters.
 - **Lesson:** [9.2 The Lunar Surface](https://openstax.org/books/astronomy-2e/pages/9-2-the-lunar-surface), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10738,7 +10763,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R09-B23 | Bonus | Giving your answer to one significant digit, what is the average albedo of the moon? | 0.1 | Astronomy and Space Science › The Solar System | The Moon looks bright only because the sky is dark. It reflects about 12 percent of light, like an old road. |
 | S14-R14-B04 | Bonus | Identify all of the following three geologic processes that are currently active on the Moon: 1) Volcanic eruptions; 2) Mountain formation; 3) Rifting. | None | Astronomy and Space Science › The Solar System | The Moon has cooled and has no moving plates, so none of these happens now. |
 
-## 720. Craters on the Moon
+## 722. Craters on the Moon
 
 - **Focus:** Space rocks made nearly all the Moon's craters. The heaviest bombardment was in its first 700 million years, when many pieces were left over from making the planets.
 - **Lesson:** [9.3 Impact Craters](https://openstax.org/books/astronomy-2e/pages/9-3-impact-craters), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10749,7 +10774,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R17-TU13 | Toss-up | Astronauts on the Apollo missions collected samples of breccias [BREH-chahs] from the surface of the moon. What process is thought to be primarily responsible for the creation of rock fragments that were later cemented into breccias? W) Plate tectonics X) Meteor impacts Y) Surface cracks that formed as the Moon cooled Z) Early rivers on the Moon’s surface | X) Meteor impacts | Astronomy and Space Science › The Solar System | A breccia is sharp broken pieces stuck together. On the Moon, impacts broke the rock, because it has no rivers or moving plates. |
 | S14-R15-B16 | Bonus | Which of the following best describes the history of the formation of large craters on the Moon? W) Formed early in the Moon’s history X) Formed at a near constant rate throughout the Moon’s history Y) Formed late in the Moon’s history Z) Formed during major events occurring throughout the Moon’s history | W) Formed early in the Moon's history | Astronomy and Space Science › The Solar System | The largest pieces were swept up early on, so the largest craters are old. |
 
-## 721. How the Moon formed
+## 723. How the Moon formed
 
 - **Focus:** Most scientists think that an object about the size of Mars hit the young Earth. The pieces thrown out came together and became the Moon.
 - **Lesson:** [9.4 The Origin of the Moon](https://openstax.org/books/astronomy-2e/pages/9-4-the-origin-of-the-moon), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10760,7 +10785,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R08-TU06 | Toss-up | What celestial object was created as the result of a collision involving the Earth approximately 4.5 billion years ago? | The Moon (accept: Earth's Moon) | Astronomy and Space Science › The Solar System | The object that hit Earth is called Theia, and the pieces became the Moon. |
 | S13-R03-B09 | Bonus | Identify all of the following three statements that are true regarding the Moon's formation: 1) It was a captured asteroid; 2) It formed at the same time as Earth; 3) It contains material that used to be part of Earth. | 3 | Astronomy and Space Science › The Solar System | The Moon formed from pieces of Earth and of the object that hit it. So it is not captured, and it is a bit younger than Earth. |
 
-## 722. Asteroids
+## 724. Asteroids
 
 - **Focus:** Most asteroids circle the Sun between Mars and Jupiter. Dark, carbon-rich C-types are the most common and lie mostly in the outer belt, while stony S-types are common in the inner belt.
 
@@ -10781,7 +10806,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R16-B01 | Bonus | Identify all of the following three statements that are true regarding the asteroid belt: 1) The inner edge contains mostly C-type asteroids; 2) The outer edge contains mostly C-type asteroids; 3) The asteroid belt likely did not accrete into a single planet due to the tidal forces of Mars. | 2 | Astronomy and Space Science › The Solar System | C-types are in the outer part. Jupiter's strong gravity, not Mars, kept the belt from becoming a planet. |
 | S13-R12-B13 | Bonus | Which of the following types of asteroids is most abundant in our solar system? W) S-type X) M-type Y) V-type Z) C-type | Z) C-type | Astronomy and Space Science › The Solar System | C stands for carbon. These make up about 75 percent of the known asteroids. |
 
-## 723. Trojans and asteroids near Earth
+## 725. Trojans and asteroids near Earth
 
 - **Focus:** Some asteroids do not stay in the belt. Trojans share the orbit of a planet such as Jupiter, and other groups, such as the Atens and Apollos, cross the orbit of Earth.
 - **Lesson:** [13.1 Asteroids](https://openstax.org/books/astronomy-2e/pages/13-1-asteroids), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10793,7 +10818,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R16-B11 | Bonus | Aten [AH-tin] asteroids are a group of asteroids that cross the orbit of what planet? | Earth | Astronomy and Space Science › The Solar System | Aten asteroids stay mostly inside Earth's orbit but cross it at their farthest point. |
 | S15-R05-B11 | Bonus | What is the term for the asteroids locked into one-to-one orbital resonance with Jupiter? | Trojans | Astronomy and Space Science › The Solar System | One-to-one means one trip for each trip of Jupiter. These are the Trojans. |
 
-## 724. Comets
+## 726. Comets
 
 - **Focus:** A comet is a lump of ice and dust that grows a glowing cloud and tails when it nears the Sun. The gas tail points straight away from the Sun because the solar wind pushes it.
 - **Lesson:** [13.3 The “Long-Haired” Comets](https://openstax.org/books/astronomy-2e/pages/13-3-the-long-haired-comets), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10809,7 +10834,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S14-R17-B13 | Bonus | Identify all of the following three statements about comets that are true: 1) Comets may have a density as low as 10 percent that of water at STP; 2) Most long-period comets are thought to have originated in the Kuiper [KYE-pur] belt; 3) It is hypothesized that comets make on average 1000 trips around the sun before being destroyed or ejected from the solar system. | 1, 3 | Astronomy and Space Science › The Solar System | Comets are very loose, and each pass by the Sun wears them down. Long-period comets come from the Oort cloud, so statement 2 is false. |
 | S11-R04-B15 | Bonus | A comet’s gas tail points in which of the following directions? W) Trailing behind its orbit X) Leading ahead along its orbit Y) Directly towards the Sun Z) Directly away from the Sun | Z) Directly away from the Sun | Astronomy and Space Science › The Solar System | The tail does not trail behind like smoke. The solar wind pushes it directly away from the Sun. |
 
-## 725. The Kuiper belt and the Oort cloud
+## 727. The Kuiper belt and the Oort cloud
 
 - **Focus:** Short-period comets come from the Kuiper belt, a disk beyond Neptune. Long-period comets come from the Oort cloud, a huge ball of icy objects very far from the Sun.
 - **Lesson:** [13.4 The Origin and Fate of Comets and Related Objects](https://openstax.org/books/astronomy-2e/pages/13-4-the-origin-and-fate-of-comets-and-related-objects), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
@@ -10821,7 +10846,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S13-R06-TU13 | Toss-up | What disc-shaped region of the solar system contains Pluto and other plutinos? | Kuiper belt | Astronomy and Space Science › The Solar System | Pluto is in the Kuiper belt. It is shaped like a disk, while the Oort cloud is a ball. |
 | S16-R07-TU08 | Toss-up | Short-period comets originate beyond the orbit of Neptune in what region of the solar system? | Kuiper Belt | Astronomy and Space Science › The Solar System | Just beyond Neptune is the Kuiper belt. The Oort cloud is much farther out, starting at roughly 70 times Neptune's distance from the Sun. |
 
-## 726. Meteors and meteor showers
+## 728. Meteors and meteor showers
 
 - **Focus:** A meteoroid is a small rock in space, a meteor is its streak of light in the air, and a meteorite is a piece that reaches the ground. Meteor showers happen when Earth passes through dust left by a comet.
 
@@ -10842,7 +10867,7 @@ Please answer per concept: agree, change (say what), or remove.
 | S12-R09-B16 | Bonus | Order the following three stages of a “shooting star” from before it enters the Earth’s atmosphere to when it hits the Earth’s surface: 1) Meteor; 2) Meteorite; 3) Meteoroid. | 3, 1, 2 | Astronomy and Space Science › The Solar System | It is a meteoroid in space, a meteor in the air and a meteorite on the ground. |
 | S14-R07-B02 | Bonus | What prominent August meteor shower is associated with the comet Swift-Tuttle? W) Lyrids [LIE-rids] X) Orionids [oh-RYE-oh-nids] Y) Geminids [GEM-in-id] Z) Perseids [PURSE-ee-ids] | Z) Perseids | Astronomy and Space Science › The Solar System | The Perseids come in August from the direction of Perseus. The Orionids come in October and the Geminids in December. |
 
-## 727. Kinds of meteorites
+## 729. Kinds of meteorites
 
 - **Focus:** Meteorites are sorted into stones, irons and stony-irons. Iron ones come from the cores of broken asteroids, and stony-irons from the edge between a core and its mantle.
 - **Lesson:** [14.2 Meteorites: Stones from Heaven](https://openstax.org/books/astronomy-2e/pages/14-2-meteorites-stones-from-heaven), OpenStax Astronomy 2e. Level: high school. Type: open textbook section.
