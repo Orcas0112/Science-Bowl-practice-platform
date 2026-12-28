@@ -34,7 +34,7 @@ This page is made from `artifacts/api-server/data/study-concepts.json` by `node 
 - A short page on the one concept, with the formula the questions need, is better than a long chapter or an easy page without the formula.
 - The card shows "Where to look" next to the lesson, and links to the section when the page has a stable link for it.
 - Extra-step questions stay. Loose matches stay out of a card, or join it with a reminder that gives the missing fact. A concept is never widened to get more questions.
-- A concept with no unseen question left still shows its card, and only hides "Try 1 new question on this concept".
+- A concept with no unseen question left still shows its card, and says why "Test this concept" is not offered.
 - Batches go one subject at a time, and start with concepts that have 3 or more questions. In Physics, Energy, Chemistry, Biology, and Earth and Space every scored question without a caution mark has a card, so some cards there have one question, and each such question has a reminder for players.
 - A card for a scientific skill may have one question or none, because the Scientific skills page shows it without a question.
 
@@ -7816,7 +7816,7 @@ Please answer per concept: agree, change (say what), or remove.
 
 - **Focus:** Earth's history is split into eons, then eras, periods and epochs, and the pieces are not equal in length. The borders mark big changes, often in the animals living at the time.
 
-| Era of the Phanerozoic Eon | Nickname | Some of its periods |
+| Era of the Phanerozoic Eon | Nickname | Its periods |
 |---|---|---|
 | Paleozoic | Ancient life | Cambrian, Ordovician, Silurian, Devonian, Carboniferous, Permian |
 | Mesozoic | Age of dinosaurs | Triassic, Jurassic, Cretaceous |
