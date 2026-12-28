@@ -3933,6 +3933,14 @@
    "type": "open textbook section"
   },
   {
+   "id": "b2-16-6-translational-gene-regulation",
+   "title": "16.6 Eukaryotic Translational and Post-translational Gene Regulation",
+   "publisher": "OpenStax Biology 2e",
+   "url": "https://openstax.org/books/biology-2e/pages/16-6-eukaryotic-translational-and-post-translational-gene-regulation",
+   "level": "First-year college, only the named part is needed",
+   "type": "open textbook section"
+  },
+  {
    "id": "ck-earth-9-11",
    "title": "9.11 Coastal Pollution",
    "publisher": "CK-12 on LibreTexts",
@@ -5247,7 +5255,7 @@
   {
    "id": "hydrogen-fuel-cells",
    "name": "Hydrogen fuel cells make electricity and water",
-   "focus": "Remember what goes in, hydrogen and oxygen, and what comes out: electricity, water and a little heat.",
+   "focus": "Remember what goes in, hydrogen and oxygen, and what comes out: electricity, water and heat.",
    "resourceId": "eia-use-of-hydrogen",
    "whereToLook": "\"Hydrogen fuel cells produce electricity\": the first paragraph and the fuel cell diagram.",
    "tossups": [
@@ -5768,7 +5776,7 @@
     },
     {
      "id": "S12-R14-B16",
-     "extraStep": "Period squared equals distance cubed. Taking the square root gives distance to the power 3 divided by 2, or 1.5.",
+     "extraStep": "Period squared goes with distance cubed. Taking the square root gives distance to the power 3 divided by 2, or 1.5.",
      "showStep": true
     },
     {
@@ -6274,7 +6282,7 @@
     },
     {
      "id": "S13-R13-B19",
-     "extraStep": "The letter w stands for the frequency of the wave, and the frequency of light decides its color.",
+     "extraStep": "The letter w tells how fast the wave cycles, because it is 2π times the frequency. The frequency of light decides its color.",
      "showStep": true
     }
    ]
@@ -7342,7 +7350,7 @@
    "bonuses": [
     {
      "id": "S11-R14-B10",
-     "extraStep": "Sea animals and some plants use carbon dioxide to make calcium carbonate, which becomes limestone.",
+     "extraStep": "Sea animals and some ocean algae use carbon dioxide to make calcium carbonate, which becomes limestone.",
      "showStep": true
     },
     {
@@ -8283,7 +8291,7 @@
   {
    "id": "hydrogen-bonds",
    "name": "Hydrogen bonds",
-   "focus": "A hydrogen bond is a pull between molecules, from a hydrogen joined to nitrogen, oxygen or fluorine toward a lone pair on a nearby molecule, and it holds water molecules together.",
+   "focus": "A hydrogen bond is a pull between molecules, or between parts of one big molecule, from a hydrogen joined to nitrogen, oxygen or fluorine toward a lone pair nearby, and it holds water molecules together.",
    "resourceId": "ck12-9-19",
    "whereToLook": "\"Hydrogen Bonding\", including the part on ice.",
    "tossups": [
@@ -8701,7 +8709,7 @@
     },
     {
      "id": "S15-R09-B06",
-     "extraStep": "A more reactive metal gives off more heat when it joins oxygen: silver the least, then lead, then magnesium.",
+     "extraStep": "For these three metals, the more reactive one gives off more heat when it joins oxygen: silver the least, then lead, then magnesium.",
      "showStep": true
     }
    ]
@@ -9302,7 +9310,7 @@
     },
     {
      "id": "S12-R14-TU05",
-     "extraStep": "Carbon dioxide forms a weak acid in a liquid, so adding or removing it changes the pH.",
+     "extraStep": "Carbon dioxide can form a weak acid in this solvent, so adding or removing it changes the pH.",
      "showStep": true
     }
    ],
@@ -9650,7 +9658,7 @@
     },
     {
      "id": "S14-R06-TU14",
-     "extraStep": "The healthy people are the control group. Comparing the two groups shows whether the exposure is more common in people with the disease.",
+     "extraStep": "The healthy people are the control group. Comparing the two groups shows whether the exposure is more common in people with the disease. Nobody is treated here, because scientists look back at the past of two groups.",
      "showStep": true
     }
    ],
@@ -11397,7 +11405,7 @@
     },
     {
      "id": "S11-R04-B01",
-     "extraStep": "Sister chromatids are copies of the same DNA, so they carry the same alleles, not different ones. Choice Y is loosely worded, because diploid describes a cell.",
+     "extraStep": "Sister chromatids are copies of the same DNA, so they carry the same alleles, not different ones. Choice Y is not right either, because diploid describes a whole cell. The official answer is Z.",
      "showStep": true
     }
    ]
@@ -11647,7 +11655,7 @@
     },
     {
      "id": "S11-R07-TU08",
-     "extraStep": "DNA and RNA are nucleic acids, and ATP is a nucleotide, the kind of unit they are built from. DNR is not one of these molecules.",
+     "extraStep": "DNA and RNA are nucleic acids. ATP is only one building block, so it is not truly a nucleic acid either. The official answer is DNR, which is not one of these molecules.",
      "showStep": true
     }
    ],
@@ -11713,11 +11721,6 @@
     {
      "id": "S12-R14-TU14",
      "extraStep": "Bacteria often group genes that work together into units called operons, and E. coli is a bacterium."
-    },
-    {
-     "id": "S15-R09-TU14",
-     "extraStep": "A proteasome is like a paper shredder for proteins. Ubiquitin marks a protein so that the proteasome breaks it down.",
-     "showStep": true
     }
    ],
    "bonuses": [
@@ -11733,6 +11736,22 @@
      "extraStep": "The transcriptome is all the RNA in a cell, and the proteome is all its protein."
     }
    ]
+  },
+  {
+   "id": "protein-breakdown",
+   "name": "How cells break down proteins",
+   "focus": "Cells tag a protein they no longer need with a small protein called ubiquitin. The tag sends it to the proteasome, which breaks it down so that its parts can be used again.",
+   "resourceId": "b2-16-6-translational-gene-regulation",
+   "whereToLook": "The part headed Chemical Modifications, Protein Activity, and Longevity.",
+   "showSteps": true,
+   "tossups": [
+    {
+     "id": "S15-R09-TU14",
+     "extraStep": "A proteasome is like a paper shredder for proteins. Ubiquitin marks a protein so that the proteasome breaks it down.",
+     "showStep": true
+    }
+   ],
+   "bonuses": []
   },
   {
    "id": "alleles-genotype-phenotype",
@@ -12036,7 +12055,7 @@
     },
     {
      "id": "S11-R15-TU13",
-     "extraStep": "Tobacco mosaic virus makes spots on tobacco leaves. It was the first virus discovered and the first to be purified.",
+     "extraStep": "Tobacco mosaic virus makes spots on tobacco leaves. It was the first virus discovered and the first to be purified. Wendell Stanley purified it in 1935, not 1933.",
      "showStep": true
     }
    ],
@@ -12156,7 +12175,7 @@
     },
     {
      "id": "S13-R09-B08",
-     "extraStep": "Yeast is a sac fungus, in the phylum Ascomycota. Mushrooms are in Basidiomycota.",
+     "extraStep": "Baker's yeast is a sac fungus, in the phylum Ascomycota. Mushrooms are in Basidiomycota.",
      "showStep": true
     }
    ]
@@ -12457,7 +12476,7 @@
   {
    "id": "angiosperms",
    "name": "Flowering plants",
-   "focus": "Flowering plants (angiosperms) grow their seeds inside fruits and have more species than any other plant group. In a flower, the stamen makes pollen on top of a filament, and the pistil has a stigma on top of a tube called the style.",
+   "focus": "Flowering plants (angiosperms) grow their seeds inside fruits and have more species than any other plant group. In a flower, the stamen makes pollen in the anther, which sits on top of a filament, and the pistil has a stigma on top of a tube called the style.",
    "resourceId": "bio-14-4-seed-plants-angiosperms",
    "whereToLook": "The start of the page and the parts headed Flowers, and Diversity of Angiosperms.",
    "showSteps": true,
@@ -12679,7 +12698,7 @@
   {
    "id": "germ-layers",
    "name": "Germ layers",
-   "focus": "An early embryo has three layers. The outer ectoderm forms skin and nerves, the middle mesoderm forms muscle, bone and the circulatory system, and the inner endoderm forms the lining of the gut and lungs.",
+   "focus": "An early embryo has three layers. The outer ectoderm forms the outer layer of skin and the nerves, the middle mesoderm forms muscle, bone and the circulatory system, and the inner endoderm forms the lining of the gut and lungs.",
    "resourceId": "bio-18-2-development-and-organogenesis",
    "whereToLook": "The part headed Early Embryonic Development, at the picture of the three layers.",
    "showSteps": true,
@@ -13420,7 +13439,7 @@
     },
     {
      "id": "S14-R17-B18",
-     "extraStep": "Iridium is rare in Earth's crust but common in asteroids. A thin layer rich in iridium shows that an asteroid hit.",
+     "extraStep": "Iridium is rare in Earth's crust but much more common in asteroids. A thin layer rich in iridium shows that an asteroid hit.",
      "showStep": true
     },
     {
@@ -14426,7 +14445,7 @@
     },
     {
      "id": "S13-R09-TU08",
-     "extraStep": "In a stroke, blood stops reaching part of the brain, and brain cells soon die without oxygen.",
+     "extraStep": "In most strokes, blood stops reaching part of the brain, and brain cells soon die without oxygen.",
      "showStep": true
     },
     {
@@ -14873,7 +14892,7 @@
     },
     {
      "id": "S11-R14-TU12",
-     "extraStep": "The official answer is petroleum refining, from older government data. Making chemicals is also one of the largest uses."
+     "extraStep": "The official answer is petroleum refining, from older government data. In the 2022 survey, making chemicals used the most."
     },
     {
      "id": "S11-R15-TU02",
@@ -15640,7 +15659,7 @@
     [
      "Antiferromagnetic",
      "Neighbors point opposite ways and cancel",
-     "Manganese oxide"
+     "Manganese oxide, when very cold"
     ]
    ]
   },
@@ -15781,7 +15800,7 @@
    "bonuses": [
     {
      "id": "S12-R11-B10",
-     "extraStep": "Technetium-99m gives off gamma rays that doctors can photograph, and its short half-life means it is soon gone from the body."
+     "extraStep": "Technetium-99m gives off gamma rays that doctors can photograph. Its half-life is only 6 hours, so most of it is gone within a day."
     },
     {
      "id": "S12-R17-B06",
@@ -16163,7 +16182,7 @@
     },
     {
      "id": "S14-R02-B13",
-     "extraStep": "The net force is 80 − 59 = 21 newtons, so the acceleration is about 3.5 meters per second squared. Distance is ½ × acceleration × time², which gives about 4 seconds."
+     "extraStep": "The rotors push up with 4 × 20 = 80 newtons, and gravity pulls down with 6 × 9.8, or about 59. The net force is 21 newtons, so the acceleration is about 3.5. Distance is ½ × acceleration × time², which gives about 4 seconds."
     }
    ]
   },
@@ -16420,7 +16439,7 @@
   {
    "id": "electrons-in-quantum-physics",
    "name": "Electrons and their lowest energy",
-   "focus": "Electrons in an atom can have only certain energies, and the lowest one is called the ground state. Quantum chemistry programs calculate where the electrons are and how much energy they have.",
+   "focus": "Electrons in an atom can have only certain energies, and the lowest one is called the ground state. Quantum chemistry programs calculate where electrons are most likely to be and how much energy they have.",
    "resourceId": "os-22-1-the-structure-of-the-atom",
    "whereToLook": "The part headed Bohr’s Explanation of the Hydrogen Spectrum.",
    "showSteps": true,
@@ -16723,7 +16742,7 @@
   {
    "id": "total-internal-reflection",
    "name": "Light at a boundary",
-   "focus": "Light bends when it passes into a new material because it follows the path that takes the least time. If it goes from a slower material into a faster one at too large an angle, past the critical angle, it all reflects back inside.",
+   "focus": "Light that enters a new material at a slant bends, because it follows the path that takes the least time. If it goes from a slower material into a faster one at too large an angle, past the critical angle, it all reflects back inside.",
    "resourceId": "os-16-2-refraction",
    "whereToLook": "The part headed The Law of Refraction.",
    "showSteps": true,
@@ -16887,7 +16906,7 @@
     },
     {
      "id": "S14-R02-TU18",
-     "extraStep": "A neutron adds mass but no charge, so the atom is heavier but still acts like gold."
+     "extraStep": "A neutron adds mass but no charge, so the atom is heavier but still acts like gold. In real history, Chadwick found the neutron in 1932 by studying rays from beryllium."
     }
    ],
    "bonuses": []
@@ -17267,7 +17286,7 @@
     },
     {
      "id": "S13-R15-B01",
-     "extraStep": "Each carbon goes from +4 in carbon dioxide to −2 in ethanol, which is 6 electrons, so two carbons need 12."
+     "extraStep": "Each carbon goes from +4 in carbon dioxide to an average of −2 in ethanol. That is 6 electrons each, so two carbons need 12."
     }
    ]
   },
@@ -17358,7 +17377,7 @@
   {
    "id": "names-of-materials",
    "name": "Elements hidden in material names",
-   "focus": "A name that ends in -ide often has two elements, and names such as oxide, cobaltite and cuprate tell you that oxygen is there. Some symbols come from Latin, such as Au for gold and Cu for copper.",
+   "focus": "A name that ends in -ide often has two elements, and names such as oxide and cuprate tell you that oxygen is there. Some symbols come from Latin, such as Au for gold and Cu for copper.",
    "resourceId": "openstax-2-7-chemical-nomenclature",
    "whereToLook": "The parts headed Ionic Compounds and Molecular (Covalent) Compounds.",
    "showSteps": true,
@@ -17375,7 +17394,7 @@
    "bonuses": [
     {
      "id": "S14-R09-B03",
-     "extraStep": "The ending -ite in cobaltite shows that it contains oxygen. The formula is LaCoO₃."
+     "extraStep": "Lanthanum cobaltite is LaCoO₃, and the O is oxygen. The mineral called cobaltite is a different material."
     },
     {
      "id": "S14-R01-B10",
@@ -17557,14 +17576,14 @@
    "bonuses": [
     {
      "id": "S11-R15-B23",
-     "extraStep": "The water gains 100 × 4.18 × 7, or about 2,900 joules. The acid gave off that heat, so the answer is −2.9 kilojoules per mole."
+     "extraStep": "Water's specific heat is 4.18, so the water gains 100 × 4.18 × 7, or about 2,900 joules. The acid gave off that heat, so the answer is −2.9 kilojoules per mole."
     }
    ]
   },
   {
    "id": "quantities-without-units",
    "name": "Numbers that have no units",
-   "focus": "A quantity is dimensionless when it is only a number, with no unit such as meters or grams. Counts and ratios are dimensionless.",
+   "focus": "A quantity is dimensionless when it is only a number, with no unit such as meters or grams. Counts are dimensionless, and so is a ratio of two quantities with the same unit.",
    "resourceId": "c2-3-1-formula-mass-and-the-mole-concept",
    "whereToLook": "The part headed The Mole.",
    "showSteps": true,
@@ -17773,7 +17792,7 @@
      "Methoxyethane"
     ],
     [
-     "Amine",
+     "Amine (simplest kind)",
      "-NH₂",
      "Butylamine"
     ],
@@ -17852,7 +17871,7 @@
     },
     {
      "id": "S16-R08-B02",
-     "extraStep": "Water comes off as living things join the units, so most biopolymers are condensation polymers."
+     "extraStep": "A small molecule, often water, comes off as living things join the units, so most biopolymers are condensation polymers."
     }
    ]
   },
@@ -17890,7 +17909,7 @@
    "tossups": [
     {
      "id": "S11-R14-TU06",
-     "extraStep": "Triethylamine has no OH⁻ in its formula and no metal, but its nitrogen can accept an H⁺. The question counts the other three as Arrhenius bases."
+     "extraStep": "Triethylamine has no OH⁻ in its formula, but its nitrogen can accept an H⁺. The question counts the other three as Arrhenius bases. Sodium carbonate and potassium oxide make OH⁻ when they react with water."
     },
     {
      "id": "S11-R12-TU06",
@@ -17989,7 +18008,7 @@
   {
    "id": "reactive-metals-and-their-compounds",
    "name": "Alkali and alkaline earth metals",
-   "focus": "Group 1 is the alkali metals, such as sodium and potassium, and group 2 is the alkaline earth metals, such as beryllium and magnesium. A hydride is hydrogen joined to a metal.",
+   "focus": "Group 1 is the alkali metals, such as sodium and potassium, and group 2 is the alkaline earth metals, such as beryllium and magnesium. A metal hydride is hydrogen joined to a metal.",
    "resourceId": "c2-18-1-periodicity",
    "whereToLook": "The parts headed Group 1: The Alkali Metals and Group 2: The Alkaline Earth Metals.",
    "showSteps": true,
@@ -18022,7 +18041,7 @@
    "bonuses": [
     {
      "id": "S13-R07-B15",
-     "extraStep": "Potassium loses its one outer electron easily. Argon and Mg²⁺ have full outer levels that hold on tightly. The official answer is K."
+     "extraStep": "Potassium loses its one outer electron easily. Argon and Mg²⁺ have full outer levels that hold on tightly. The official answer is K, but strictly a lone O²⁻ ion loses an electron even more easily."
     }
    ]
   },
@@ -18158,7 +18177,7 @@
   {
    "id": "animal-super-senses",
    "name": "Finding the way with special senses",
-   "focus": "Some animals sense things that people cannot. Bats and dolphins send out sounds and listen for the echoes, which is called echolocation, and some birds can sense Earth's magnetic field.",
+   "focus": "Some animals sense things that most people cannot. Bats and dolphins send out sounds and listen for the echoes, which is called echolocation, and some birds can sense Earth's magnetic field.",
    "resourceId": "animal-super-senses",
    "whereToLook": "The part headed What is Echolocation?",
    "showSteps": true,
@@ -18239,7 +18258,7 @@
   {
    "id": "birds",
    "name": "Birds",
-   "focus": "Birds have feathers, hollow bones and a high body temperature. Contour feathers give a smooth shape for flight, while soft down feathers trap air to keep in heat.",
+   "focus": "Birds have feathers, many hollow bones and a high body temperature. Contour feathers give a smooth shape for flight, while soft down feathers trap air to keep in heat.",
    "resourceId": "b2-29-5-birds",
    "whereToLook": "The part headed Characteristics of Birds.",
    "showSteps": true,
@@ -18424,7 +18443,7 @@
   {
    "id": "flu-virus-proteins",
    "name": "The H and N in flu names",
-   "focus": "Flu viruses are named for two proteins on their surface, as in H5N1. Hemagglutinin (H) lets the virus get into a cell, and neuraminidase (N) lets new viruses get out.",
+   "focus": "Influenza A viruses are named for two proteins on their surface, as in H5N1. Hemagglutinin (H) lets the virus get into a cell, and neuraminidase (N) lets new viruses get out.",
    "resourceId": "b2-21-3-prevention-and-treatment-of-viral-infections",
    "whereToLook": "The part headed Vaccines and Antiviral Drugs for Treatment.",
    "showSteps": true,
@@ -18451,7 +18470,7 @@
    "bonuses": [
     {
      "id": "S12-R14-B11",
-     "extraStep": "Open ocean covers most of Earth, and waves mix air into the intertidal zone. Statement 2 can be argued, but the official answer counts it false, since tiny ocean algae do a large share of Earth's photosynthesis."
+     "extraStep": "Open ocean covers most of Earth, and waves mix air into the intertidal zone. For the same area, open ocean makes much less food than a forest. The official answer counts statement 2 false, since tiny ocean algae add up to a huge total."
     }
    ]
   },
@@ -18652,7 +18671,7 @@
     },
     {
      "id": "S12-R06-B16",
-     "extraStep": "The drug was thalidomide. It comes in two mirror-image forms, called isomers, and one was linked to babies being born with very short or missing arms and legs."
+     "extraStep": "The drug was thalidomide, which harmed babies before birth. It comes in two mirror-image forms, called isomers. The two forms change into each other inside the body, so neither one is safe."
     }
    ]
   },
@@ -18704,7 +18723,7 @@
    "tossups": [
     {
      "id": "S12-R16-TU04",
-     "extraStep": "The official answer is endosperm, the tissue that stores starch for the embryo. In some dicots, such as beans, the cotyledons have already taken in this food."
+     "extraStep": "The official answer is endosperm, the tissue that stores starch for the embryo. In many dicots, such as beans, the cotyledons have already taken in this food."
     },
     {
      "id": "S14-R17-TU16",
@@ -18782,7 +18801,7 @@
   {
    "id": "calderas",
    "name": "Calderas",
-   "focus": "A caldera is a very large bowl that forms when a volcano's emptied magma chamber can no longer hold up the ground above it. The top falls in, while a crater is a smaller opening where lava and ash come out.",
+   "focus": "A caldera is a very large bowl that forms when a volcano's partly emptied magma chamber can no longer hold up the ground above it. The top falls in, while a crater is a smaller opening where lava and ash come out.",
    "resourceId": "geology-4",
    "whereToLook": "The part headed Caldera.",
    "showSteps": true,
@@ -18794,7 +18813,7 @@
     },
     {
      "id": "S14-R09-B11",
-     "extraStep": "The roof collapsing on an empty magma chamber is what makes a caldera. A dome is a pile of thick lava instead."
+     "extraStep": "The roof collapsing on a drained magma chamber is what makes a caldera. A dome is a pile of thick lava instead."
     },
     {
      "id": "S16-R02-B11",
@@ -18859,7 +18878,7 @@
   {
    "id": "magma-types",
    "name": "Thick and runny magma",
-   "focus": "Felsic magma has a lot of silica, so it is thick, traps gas and erupts explosively. Mafic magma has less silica, so it is hotter, runnier and usually erupts quietly.",
+   "focus": "Felsic magma has a lot of silica, so it is thick, traps gas and often erupts explosively. Mafic magma has less silica, so it is hotter, runnier and usually erupts quietly.",
    "resourceId": "ck-earth-7-04",
    "whereToLook": "The main text of the page.",
    "showSteps": true,
@@ -18939,7 +18958,7 @@
    "tossups": [
     {
      "id": "S13-R12-TU02",
-     "extraStep": "The key says 3. Three circles on a map give the epicenter, which is on the surface. The focus is underground below it, and finding its depth takes more data."
+     "extraStep": "The official answer is 3. Three circles on a map give the epicenter, which is on the surface. The focus is underground below it, and finding its depth takes more data."
     },
     {
      "id": "S14-R07-TU13",
@@ -19046,7 +19065,7 @@
    "bonuses": [
     {
      "id": "S14-R10-B19",
-     "extraStep": "Intrusions and other cross-cutting features are younger than the rock they cut. Strike and dip show how layers were tilted, which happened after they formed."
+     "extraStep": "Intrusions and other cross-cutting features are younger than the rock they cut. Strike and dip show how layers are tilted, which helps put them in order when used with other clues."
     },
     {
      "id": "S15-R03-B05",
@@ -19122,7 +19141,7 @@
     ],
     [
      "Disconformity",
-     "Flat sedimentary layers under flat layers"
+     "Sedimentary layers parallel to the ones above"
     ],
     [
      "Nonconformity",
@@ -19227,14 +19246,14 @@
   {
    "id": "radiometric-dating",
    "name": "Radioactive clocks",
-   "focus": "Radioactive atoms change into other atoms at a steady rate, so they work as clocks inside rocks. Carbon-14 works only for things younger than about 50,000 years, and uranium works for rocks that are billions of years old.",
+   "focus": "Radioactive atoms change into other atoms with a fixed half-life, so they work as clocks inside rocks. Carbon-14 works only for once-living things younger than about 50,000 years, and uranium works for rocks that are billions of years old.",
    "resourceId": "ck-earth-15-12",
    "whereToLook": "The main text of the page.",
    "showSteps": true,
    "tossups": [
     {
      "id": "S14-R05-TU15",
-     "extraStep": "Radioactive atoms decay at a known rate, so measuring how much is left gives the age."
+     "extraStep": "Radioactive atoms decay at a known rate, so comparing what is left with what has formed gives the age."
     },
     {
      "id": "S15-R04-TU14",
@@ -19266,7 +19285,7 @@
    "tossups": [
     {
      "id": "S16-R06-TU12",
-     "extraStep": "Earth is about 4.5 billion years old, with a b for billion."
+     "extraStep": "Earth is about 4.5 billion years old, almost as old as the Solar System."
     },
     {
      "id": "S15-R03-TU05",
@@ -19283,7 +19302,7 @@
   {
    "id": "crater-counting",
    "name": "Counting craters to find age",
-   "focus": "On a world with no weather or moving plates, craters stay for billions of years. A surface with more craters has been hit for longer, so it is older.",
+   "focus": "On a world with no weather or moving plates, craters stay for billions of years. An area with more craters than another area of the same size has been hit for longer, so it is older.",
    "resourceId": "astro-7-3",
    "whereToLook": "The part headed Counting the Craters.",
    "showSteps": true,
@@ -19427,7 +19446,7 @@
   {
    "id": "cleavage-and-luster",
    "name": "How minerals break and shine",
-   "focus": "Cleavage means breaking along flat, weak planes, while fracture means breaking unevenly. Luster is how a mineral reflects light, and streak is the color of its powder.",
+   "focus": "Cleavage means breaking along flat, weak planes, while fracture means breaking in any other way, uneven or curved. Luster is how a mineral reflects light, and streak is the color of its powder.",
    "resourceId": "geology-3",
    "whereToLook": "The parts headed 3.5.1 Luster and Color and 3.5.5 Cleavage and Fracture.",
    "showSteps": true,
@@ -19510,7 +19529,7 @@
     },
     {
      "id": "S14-R13-B19",
-     "extraStep": "In silicates, silicon has given up a share of its 4 outer electrons, so its oxidation state is positive 4."
+     "extraStep": "In silicates, oxygen pulls silicon's 4 outer electrons closer to itself, so the oxidation state is positive 4."
     },
     {
      "id": "S14-R07-B07",
@@ -19525,7 +19544,7 @@
   {
    "id": "mineral-formulas",
    "name": "Mineral formulas and groups",
-   "focus": "Minerals are grouped by the negative part of their formula. Carbonates have CO₃, sulfates have SO₄, oxides have a metal joined to oxygen alone, sulfides have sulfur, and halides have a halogen such as chlorine.",
+   "focus": "Minerals are grouped by the negative part of their formula. Carbonates have CO₃, sulfates have SO₄, oxides have a metal joined to oxygen alone, sulfides have sulfur but no oxygen, and halides have a halogen such as chlorine.",
    "resourceId": "geology-3",
    "whereToLook": "The part headed 3.4 Non-Silicate Minerals.",
    "showSteps": true,
@@ -19621,7 +19640,7 @@
     },
     {
      "id": "S15-R01-TU02",
-     "extraStep": "Only apatite contains phosphate. Quartz is silica, gypsum is a sulfate and pyrite is a sulfide."
+     "extraStep": "Of these four, only apatite contains phosphate. Quartz is silica, gypsum is a sulfate and pyrite is a sulfide."
     }
    ],
    "bonuses": []
@@ -19796,7 +19815,7 @@
     },
     {
      "id": "S11-R06-TU19",
-     "extraStep": "Shale is made of clay, the smallest particles."
+     "extraStep": "Shale is made mostly of clay, the smallest particles."
     },
     {
      "id": "S12-R14-TU01",
@@ -19806,7 +19825,7 @@
    "bonuses": [
     {
      "id": "S13-R14-B19",
-     "extraStep": "Shale is made of clay, sandstone of sand, and conglomerate of gravel."
+     "extraStep": "Shale is made mostly of clay, sandstone of sand, and conglomerate of gravel."
     },
     {
      "id": "S14-R13-B01",
@@ -19828,7 +19847,7 @@
     ],
     [
      "Shale",
-     "Clay, the finest"
+     "Clay and fine silt"
     ],
     [
      "Siltstone",
@@ -19876,7 +19895,7 @@
     },
     {
      "id": "S11-R05-B22",
-     "extraStep": "Limestone is by far the most common of the rocks that form from water chemistry."
+     "extraStep": "Limestone forms from calcium carbonate that was dissolved in water, often by way of shells. It is by far the most common rock of this kind."
     }
    ]
   },
@@ -20490,7 +20509,7 @@
     },
     {
      "id": "S14-R16-TU18",
-     "extraStep": "Till was dropped by ice, tektites came from impacts, and a delta was built by a river. None of them shows that the land rose."
+     "extraStep": "Till was dropped by ice, tektites came from impacts, and a delta was built by a river. None of them, by itself, shows that the land rose."
     }
    ],
    "bonuses": [
@@ -20717,7 +20736,7 @@
     },
     {
      "id": "S13-R08-B04",
-     "extraStep": "Carbon leaves soil when microbes rot it, when soil washes away, and when water carries it down. Digestion happens inside animals, not in soil."
+     "extraStep": "Carbon leaves soil when microbes rot it, when soil washes away, and when water carries it down. Digestion only breaks food down inside a living thing, so the official answer does not count it."
     }
    ]
   },
@@ -20830,7 +20849,7 @@
     },
     {
      "id": "S11-R08-B23",
-     "extraStep": "Wind carries off the fine grains and leaves the stones behind."
+     "extraStep": "The usual explanation is that wind carries off the fine grains and leaves the stones behind."
     }
    ]
   },
@@ -20984,7 +21003,7 @@
   {
    "id": "glacier-deposits",
    "name": "What glaciers leave behind",
-   "focus": "Ice drops rock of all sizes in a mixed pile called till. Meltwater sorts its sediment into layers, so eskers and kames are sorted, but drumlins are till.",
+   "focus": "Ice drops rock of all sizes in a mixed pile called till. Meltwater sorts its sediment into layers, so eskers and kames are sorted, but drumlins are mostly till.",
    "resourceId": "geology-14",
    "whereToLook": "The part headed 14.4.2 Depositional Glacial Landforms.",
    "showSteps": true,
@@ -21111,7 +21130,7 @@
    "bonuses": [
     {
      "id": "S16-R08-B03",
-     "extraStep": "Plants take carbon from carbon dioxide in the air, and bacteria can turn nitrogen gas into food for plants. Phosphorus comes from rock."
+     "extraStep": "Plants take carbon from carbon dioxide in the air, and bacteria can turn nitrogen gas into nutrients that plants can use. Phosphorus comes from rock."
     },
     {
      "id": "S14-R15-B02",
@@ -21179,7 +21198,7 @@
    "bonuses": [
     {
      "id": "S11-R13-B03",
-     "extraStep": "If the economy grows while emissions fall, the energy must be coming from cleaner sources or being used better. It does not mean that the whole world's emissions fell."
+     "extraStep": "If the economy grows while emissions fall, the energy is probably coming from cleaner sources or being used better. It does not mean that the whole world's emissions fell."
     }
    ]
   },
@@ -21311,7 +21330,7 @@
    "tossups": [
     {
      "id": "S14-R13-TU04",
-     "extraStep": "The Moon moves along its orbit each day, so Earth must turn about 50 more minutes to face it again."
+     "extraStep": "The Moon moves along its orbit each day, so Earth must turn about 50 more minutes on average to face it again."
     }
    ],
    "bonuses": [
@@ -21325,7 +21344,7 @@
     },
     {
      "id": "S11-R16-B06",
-     "extraStep": "Gravity from the Moon and Sun causes tides directly, and gravity also makes dense water sink to drive deep currents."
+     "extraStep": "Gravity from the Moon and Sun causes tides directly, and gravity also makes dense water sink to drive deep currents. Most large currents are driven by wind and density, not by the Moon's phases."
     }
    ],
    "table": [
@@ -21399,7 +21418,7 @@
   {
    "id": "ocean-depth-zones",
    "name": "Ocean zones by depth and distance from shore",
-   "focus": "The ocean is split into zones by depth and by distance from shore. The neritic zone is the shallow water over the continental shelf, and the epipelagic zone is the sunlit top 200 meters of open water.",
+   "focus": "The ocean is split into zones by depth and by distance from shore. The neritic zone is the shallow water over the continental shelf, and the epipelagic zone is the sunlit top 200 meters of the water.",
    "resourceId": "ocean-1-3",
    "whereToLook": "The main text of the page.",
    "showSteps": true,
@@ -21434,7 +21453,7 @@
     ],
     [
      "Epipelagic",
-     "Top 200 meters of open water"
+     "Sunlit top 200 meters of the water"
     ],
     [
      "Benthic",
@@ -21508,7 +21527,7 @@
     },
     {
      "id": "S11-R14-B08",
-     "extraStep": "Wind reaches only the upper ocean. Below about 1,000 meters, differences in density move the water."
+     "extraStep": "Wind directly moves only the upper ocean. Below about 1,000 meters, differences in density move the water."
     }
    ]
   },
@@ -21714,7 +21733,7 @@
    "bonuses": [
     {
      "id": "S13-R09-B16",
-     "extraStep": "Tiny clay grains stack loosely and leave a lot of space in total. The spaces are too small to let water through, so clay has high porosity but low permeability."
+     "extraStep": "Tiny, flat clay grains stack loosely and leave a lot of space in total. The spaces are too small to let water through, so clay has high porosity but low permeability."
     },
     {
      "id": "S13-R07-B18",
@@ -21762,7 +21781,7 @@
    "tossups": [
     {
      "id": "S11-R01-TU06",
-     "extraStep": "Rain soaks in and raises the water table. It changes with the seasons and with pumping, so it is never constant."
+     "extraStep": "Rain soaks in and raises the water table. It changes with the seasons and with pumping, so it is never constant. It is often deeper in summer, but not in every climate."
     }
    ],
    "bonuses": [
@@ -21779,14 +21798,14 @@
   {
    "id": "overpumping",
    "name": "Pumping too much groundwater",
-   "focus": "When a well pumps faster than rain refills the aquifer, the water table drops around it in the shape of a cone. The land above may also sink, which is subsidence.",
+   "focus": "When a well pumps out water, the water table drops around it in the shape of a cone. If pumping stays faster than refilling, the cone keeps growing, and the land above may sink, which is subsidence.",
    "resourceId": "geology-11",
    "whereToLook": "The part headed 11.6.6 Groundwater mining and subsidence.",
    "showSteps": true,
    "tossups": [
     {
      "id": "S11-R11-TU15",
-     "extraStep": "Pumping must beat recharge for the water level to drop around the well."
+     "extraStep": "The cone forms because the well takes water out faster than new water flows in to replace it."
     }
    ],
    "bonuses": [
@@ -22011,6 +22030,11 @@
      "Thermosphere",
      "4",
      "Auroras, very thin air"
+    ],
+    [
+     "Exosphere",
+     "5",
+     "Fades into space"
     ]
    ]
   },
@@ -22155,7 +22179,7 @@
     },
     {
      "id": "S13-R16-B03",
-     "extraStep": "Warm water moves east. Australia is usually drier, and there are fewer Atlantic hurricanes."
+     "extraStep": "Warm water moves east. Australia is usually drier, and there are fewer Atlantic hurricanes. The east-to-west trade winds get weaker."
     },
     {
      "id": "S11-R02-B15",
@@ -22230,7 +22254,7 @@
   {
    "id": "oceans-and-temperature",
    "name": "How water steadies the temperature",
-   "focus": "Water has a high heat capacity, so it warms and cools slowly. Places near the sea have mild seasons, while places far inland have hot summers and very cold winters.",
+   "focus": "Water has a high heat capacity, so it warms and cools slowly. Places near the sea have mild seasons, while places far inland have hotter summers and colder winters.",
    "resourceId": "ck-earth-12-04",
    "whereToLook": "The main text of the page.",
    "showSteps": true,
@@ -22721,7 +22745,7 @@
     ],
     [
      "Stationary",
-     "Neither air mass moves"
+     "Neither air mass pushes the other back"
     ]
    ]
   },
@@ -22743,7 +22767,7 @@
   {
    "id": "phases-of-the-moon",
    "name": "Phases of the Moon",
-   "focus": "Half of the Moon is always lit by the Sun, and the phase is how much of that half we see. A full set of phases takes about 29.5 days, with the light growing on the way to full moon.",
+   "focus": "Half of the Moon is lit by the Sun, except in a lunar eclipse, and the phase is how much of that half we see. A full set of phases takes about 29.5 days, with the light growing on the way to full moon.",
    "resourceId": "ck-earth-3-12",
    "whereToLook": "The main text of the page.",
    "showSteps": true,
@@ -22885,7 +22909,7 @@
     },
     {
      "id": "S11-R16-TU16",
-     "extraStep": "Sunlight shines through the valleys at the Moon's edge like a string of beads. The diamond ring is when only one bright spot is left."
+     "extraStep": "Sunlight shines through the valleys at the Moon's edge like a string of beads. The diamond ring is when only one bright spot is left. The usual spelling is Baily's beads."
     }
    ],
    "bonuses": [
@@ -22935,7 +22959,7 @@
     },
     {
      "id": "S12-R08-B21",
-     "extraStep": "Day and night are equal at the equinoxes, in March and September, at every latitude."
+     "extraStep": "Day and night are almost equal at the equinoxes, in March and September, at nearly every latitude."
     }
    ],
    "table": [
@@ -22945,22 +22969,22 @@
      "Northern Hemisphere"
     ],
     [
-     "March 20",
+     "About March 20",
      "Equator",
      "Spring begins"
     ],
     [
-     "June 21",
+     "About June 21",
      "23.5 degrees north",
      "Summer begins"
     ],
     [
-     "September 22",
+     "About September 22",
      "Equator",
      "Fall begins"
     ],
     [
-     "December 21",
+     "About December 21",
      "23.5 degrees south",
      "Winter begins"
     ]
@@ -22992,14 +23016,14 @@
   {
    "id": "turning-sky",
    "name": "How the stars seem to turn",
-   "focus": "Earth spins once a day, so the stars seem to circle the point above the North Pole. Polaris, the North Star, is very close to that point and hardly moves.",
+   "focus": "Earth spins once a day, so in the north the stars seem to circle the point above the North Pole. Polaris, the North Star, is very close to that point and hardly moves.",
    "resourceId": "astro-2-1",
    "whereToLook": "The parts headed Celestial Poles and Celestial Equator and Rising and Setting of the Sun.",
    "showSteps": true,
    "tossups": [
     {
      "id": "S13-R07-TU10",
-     "extraStep": "Polaris is at the end of the Little Dipper, which is Ursa Minor."
+     "extraStep": "Polaris is at the end of the Little Dipper, a star pattern inside the constellation Ursa Minor."
     },
     {
      "id": "S16-R01-TU03",
@@ -23331,7 +23355,7 @@
    "bonuses": [
     {
      "id": "S13-R16-B05",
-     "extraStep": "Lower down, the air would drag the satellite back to Earth. Gravity is still almost as strong up there as on the ground."
+     "extraStep": "The official answer is less air resistance, because lower air is thicker and drags more. Even at 150 kilometers, thin air pulls a satellite down within hours or days. Gravity there is almost as strong as on the ground."
     }
    ]
   },
@@ -23360,7 +23384,7 @@
    "tossups": [
     {
      "id": "S11-R17-TU15",
-     "extraStep": "LCROSS crashed part of its rocket into a dark crater and found water in the cloud that rose."
+     "extraStep": "LCROSS crashed part of its rocket into a dark crater and found water in the cloud that rose. Clementine was mainly a test and mapping mission, but its radar gave an early hint of ice."
     },
     {
      "id": "S11-R06-TU03",
@@ -23481,7 +23505,7 @@
   {
    "id": "black-body-light",
    "name": "Temperature and light",
-   "focus": "A hotter object gives off much more light, and the peak of its light moves toward blue and ultraviolet. The energy from each area grows with the fourth power of the temperature.",
+   "focus": "A hotter object gives off much more light, and the peak of its light moves toward blue and ultraviolet. The energy from each area grows with the fourth power of the temperature in kelvins.",
    "resourceId": "astro-5-2",
    "whereToLook": "The part headed Radiation Laws.",
    "showSteps": true,
@@ -23505,7 +23529,7 @@
   {
    "id": "hr-diagram",
    "name": "The Hertzsprung-Russell diagram",
-   "focus": "This diagram plots how bright stars are, going up, against temperature, with hot stars on the left. Most stars lie on the main sequence, a band from hot and bright to cool and dim.",
+   "focus": "This diagram plots how bright stars really are, going up, against temperature, with hot stars on the left. Most stars lie on the main sequence, a band from hot and bright to cool and dim.",
    "resourceId": "astro-18-4",
    "whereToLook": "The parts headed Features of the H–R Diagram and The White Dwarfs.",
    "showSteps": true,
@@ -23652,7 +23676,7 @@
   {
    "id": "later-fusion",
    "name": "Helium burning in stars",
-   "focus": "When a star's hydrogen runs low, its core shrinks and heats until helium fuses. Three helium nuclei join to make carbon-12, which is the triple alpha process.",
+   "focus": "When a star like the Sun runs low on hydrogen, its core shrinks and heats until helium fuses. Three helium nuclei join to make carbon-12, which is the triple alpha process.",
    "resourceId": "astro-22-4",
    "whereToLook": "The part headed Helium Fusion.",
    "showSteps": true,
@@ -23762,7 +23786,7 @@
   {
    "id": "supernovas",
    "name": "Supernovas",
-   "focus": "A star with more than about 8 times the Sun's mass ends in a huge explosion called a supernova. It throws out a glowing cloud and may leave a neutron star or a black hole.",
+   "focus": "A star with more than about 8 times the Sun's mass usually ends in a huge explosion called a supernova. It throws out a glowing cloud and may leave a neutron star or a black hole.",
    "resourceId": "ck-earth-23-08",
    "whereToLook": "The main text of the page.",
    "showSteps": true,
@@ -23890,7 +23914,7 @@
    "tossups": [
     {
      "id": "S14-R08-TU14",
-     "extraStep": "The picture shows a glowing ring of gas around the dark shadow of the black hole in galaxy M87."
+     "extraStep": "The picture shows a glowing ring of gas around the dark shadow of the black hole in galaxy M87. This is a giant black hole, not one left by a single star."
     },
     {
      "id": "S11-R03-TU16",
@@ -24265,7 +24289,7 @@
    "tossups": [
     {
      "id": "S13-R03-TU21",
-     "extraStep": "Dark energy speeds up the expansion, while dark matter pulls things together."
+     "extraStep": "Dark energy speeds up the expansion, while dark matter pulls things together. The 73 percent is an older number. Newer measurements give about 70."
     },
     {
      "id": "S15-R06-TU01",
@@ -24288,7 +24312,7 @@
     },
     {
      "id": "S13-R07-TU09",
-     "extraStep": "The collider makes the hot soup of particles that filled the universe just after the Big Bang."
+     "extraStep": "The collider makes the hot soup of particles that filled the universe in the first microseconds after the Big Bang."
     },
     {
      "id": "S13-R02-TU01",
@@ -24323,7 +24347,7 @@
   {
    "id": "hubbles-law",
    "name": "Hubble's law",
-   "focus": "The farther away a galaxy is, the faster it moves away from us. The Hubble constant is the number that connects the two, and it tells how fast the universe is expanding.",
+   "focus": "On large scales, the farther away a galaxy is, the faster it moves away from us. The Hubble constant is the number that connects the two, and it tells how fast the universe is expanding.",
    "resourceId": "astro-26-5",
    "whereToLook": "The part headed Hubble’s Law.",
    "showSteps": true,
@@ -24375,7 +24399,7 @@
     },
     {
      "id": "S13-R10-B20",
-     "extraStep": "If endless stars had always been shining, every direction would end at a star. The dark sky shows that the universe has a beginning."
+     "extraStep": "If endless stars had always been shining, every direction would end at a star. The dark sky shows that the universe cannot be both endless in age and unchanging."
     }
    ]
   },
@@ -24425,7 +24449,7 @@
   {
    "id": "moving-stars",
    "name": "Stars that move across the sky",
-   "focus": "Proper motion is how far a star moves across the sky compared with distant stars. It is tiny, and nearby, fast stars show the most.",
+   "focus": "Proper motion is how fast a star changes its place in the sky compared with distant stars. It is tiny, and nearby, fast stars show the most.",
    "resourceId": "astro-17-4",
    "whereToLook": "The part headed Proper Motion.",
    "showSteps": true,
@@ -24526,7 +24550,7 @@
   {
    "id": "habitable-zone",
    "name": "The habitable zone",
-   "focus": "The habitable zone is the range of distances from a star where liquid water can last on a planet. Closer in, water boils away, and farther out, it freezes.",
+   "focus": "The habitable zone is the range of distances from a star where a planet with the right air could have liquid water. Closer in, water boils away, and farther out, it freezes.",
    "resourceId": "astro-21-6",
    "whereToLook": "The part headed Habitable Exoplanets.",
    "showSteps": true,
@@ -24783,7 +24807,7 @@
     },
     {
      "id": "S14-R09-B06",
-     "extraStep": "Many of the trapped particles come from the Sun by way of the solar wind."
+     "extraStep": "Many of the trapped particles come from the Sun by way of the solar wind. The inner belt gets many of its particles from cosmic rays."
     }
    ]
   },
@@ -24919,7 +24943,7 @@
    "bonuses": [
     {
      "id": "S15-R05-B01",
-     "extraStep": "The comet is loose ice and dust, about 0.6. Saturn is about 0.7, and Pluto has rock, so it is about 1.9."
+     "extraStep": "The comet is loose ice and dust, about 0.6, though this is hard to measure. Saturn is about 0.7, and Pluto has rock, so it is about 1.9."
     },
     {
      "id": "S12-R11-B12",
@@ -25247,7 +25271,7 @@
    "bonuses": [
     {
      "id": "S14-R01-B08",
-     "extraStep": "At such low pressure the solid turns straight to gas and never melts."
+     "extraStep": "At such low pressure the solid turns straight to gas without melting."
     }
    ]
   },
@@ -25559,7 +25583,7 @@
     },
     {
      "id": "S14-R14-B04",
-     "extraStep": "The Moon has cooled and has no moving plates, so none of these happens now."
+     "extraStep": "The Moon has cooled and has no moving plates, so none of these happens now. It still has small moonquakes."
     }
    ]
   },
@@ -25810,7 +25834,7 @@
    "bonuses": [
     {
      "id": "S16-R09-B02",
-     "extraStep": "Achondrites are stony. They come from bodies that melted and separated into layers."
+     "extraStep": "Achondrites are stony. The official answer is 2 and 3, because most come from bodies that melted and separated into layers. A few melted only partly."
     },
     {
      "id": "S14-R12-B01",
