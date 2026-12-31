@@ -4,7 +4,7 @@ import { buildQueue, seenIn, type History } from "../game/select";
 import { view, withChoice } from "../game/view";
 import { artFor } from "../game/art";
 import type { Facts } from "../game/achievements";
-import { frameView } from "../game/elements";
+import { bannerView, frameView, worn } from "../game/elements";
 import { flairView } from "../game/stats";
 import type { MatchConfig, MatchState, Seat, Team, Unlock } from "../game/types";
 import { advanceFlow, buzz, closing, idle, HOST_AWAY_MS, plan, RULING_MS, type Flow, type Timing } from "./flow";
@@ -18,7 +18,7 @@ export interface RoomSettings {
   /** Limits the match to one topic of its one subject. Rooms from before topics do not have it. */
   topic?: string;
 }
-export interface Member { id: string; playerId: string; nickname: string; initials: string; seat: string | null; ready: boolean; flair?: string; frame?: string; buzzer?: string; nameStyle?: string }
+export interface Member { id: string; playerId: string; nickname: string; initials: string; seat: string | null; ready: boolean; flair?: string; frame?: string; banner?: string; buzzer?: string; nameStyle?: string }
 export interface RoomState {
   code: string; version: number; hostPlayerId: string; settings: RoomSettings; members: Member[];
   status: "lobby" | "playing" | "finished"; matchId: string | null; flow: Flow | null;
@@ -67,7 +67,7 @@ export function createRoom(code: string, host: Person, settings: Partial<RoomSet
 }
 
 /** How a player chose to appear and sound to others. */
-const look = (f?: Facts) => ({ flair: f?.flair, frame: f?.frame, buzzer: f?.buzzer, nameStyle: f?.nameStyle });
+const look = (f?: Facts) => ({ flair: f?.flair, ...worn(f), buzzer: f?.buzzer, nameStyle: f?.nameStyle });
 
 /** Joining again with the same profile restores the same place, which is how reconnection works. */
 export function joinRoom(room: RoomState, player: Person, memberId: string) {
@@ -309,7 +309,7 @@ export function roomView(room: RoomState, match: MatchState | null, playerId: st
     code: room.code, version: room.version, status: room.status, settings: room.settings,
     topicTossups: room.settings.topic ? tossupsOn(room.settings.subjects[0], room.settings.topic) : null,
     you: { memberId: me?.id ?? "", seat: me?.seat ?? null, role, isHost: host, canJudge },
-    members: room.members.map((m) => ({ id: m.id, nickname: m.nickname, initials: m.initials, seat: m.seat, ready: m.ready, role: roleOf(room, m), isHost: m.playerId === room.hostPlayerId, flair: flairView(m.flair, false), frame: frameView(m.frame, false), buzzer: m.buzzer ?? null, nameStyle: m.nameStyle ?? null })),
+    members: room.members.map((m) => ({ id: m.id, nickname: m.nickname, initials: m.initials, seat: m.seat, ready: m.ready, role: roleOf(room, m), isHost: m.playerId === room.hostPlayerId, flair: flairView(m.flair, false), frame: frameView(worn(m).frame, false), banner: bannerView(worn(m).banner), buzzer: m.buzzer ?? null, nameStyle: m.nameStyle ?? null })),
     match: shown, reviewer: match && reviewed(match), rulings: match ? rulings(match) : [],
     clip: flow?.clip && room.status !== "lobby" ? { url: `/api/rooms/${room.code}/audio/${flow.clip.kind}?f=${flow.seq}-${flow.clip.startAt}`, startAt: flow.clip.startAt, rate: room.settings.speed } : null,
     deadline: label && flow!.at && room.status === "playing" ? { label: label[0], at: flow!.at, totalMs: total! } : null,

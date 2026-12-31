@@ -1,5 +1,5 @@
 /**
- * Picture frames: a colored plate with a drawing from public/frames. The server holds which badge gives each one.
+ * Banners: a colored plate with a drawing from public/frames. The server holds which badge gives each one.
  * `ink` colors the title; `name` colors the player's name. Both must stay readable on `ground`.
  */
 export interface PlateLook { label: string; ground: string; ink: string; name: string }
@@ -13,5 +13,5 @@ export const PLATES: Record<string, PlateLook> = {
   chaos: { label: "Strange Attractor", ground: "#4a1033", ink: "#ffc2ad", name: "#fff" },
   echo: { label: "Interference", ground: "#f6b817", ink: "#18130a", name: "#18130a" },
 };
-export const plateName = (plate: string) => `${PLATES[plate]?.label ?? "Picture"} frame`;
+export const plateName = (plate: string) => `${PLATES[plate]?.label ?? "Picture"} banner`;
 export const plateArt = (file: string) => `${import.meta.env.BASE_URL}frames/${file}.svg`;

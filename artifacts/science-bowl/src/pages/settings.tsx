@@ -4,6 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useUpdatePlayer, getGetPlayerQueryKey, useListVoices, getListVoicesQueryKey, useGetRecoveryCode, getGetRecoveryCodeQueryKey, type Voice } from "@workspace/api-client-react";
 import { PageHeader, useToggleTheme } from "@/components/shell";
 import { Btn, Empty, ErrorRow, Field, Panel, Seg } from "@/components/kit";
+import { ResetProgress } from "@/components/reset-progress";
 import { WhoSees } from "@/components/who-sees";
 import { SwitchProfile } from "@/components/switch-profile";
 import { MakeCode } from "@/components/recovery-code";
@@ -29,6 +30,7 @@ export default function SettingsPage() {
         <Controls />
         <Calibration />
         <Preferences />
+        <ResetProgress />
       </div>
     </div>
   );

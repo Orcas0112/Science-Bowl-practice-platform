@@ -173,3 +173,20 @@ const COLOR: Record<number, string> = {
   77: "#3bb3c4", 78: "#7f9bb3", 79: "#d4a017", 85: "#c2410c", 87: "#e11d48", 88: "#22b8a6", 92: "#55a630", 94: "#e85d04", 99: "#6d5dfc", 117: "#d6409f", 118: "#7c3aed",
 };
 export const colorOf = (n: number) => COLOR[n] ?? FAMILY[element(n).family].color;
+
+/** The block behind an element's symbol on a name frame: neighbors get very different colors, all dark enough for white letters. */
+export const symbolColor = (n: number) => `hsl(${Math.round((n * 137.508) % 360)} 55% 30%)`;
+
+/** A shade of its own for each element's name frame: spread around its family's color, as the periodic table shows it. */
+export function frameColor(n: number): string {
+  const base = colorOf(n);
+  if (COLOR[n]) return base;
+  const alike = ELEMENTS.filter((e) => e.family === element(n).family && !COLOR[e.n]);
+  const at = alike.findIndex((e) => e.n === n), side = alike.length > 1 ? (at / (alike.length - 1)) * 2 - 1 : 0;
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(base.slice(i, i + 2), 16) / 255) as [number, number, number];
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min, l = (max + min) / 2;
+  const hue = !d ? 0 : 60 * (max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4);
+  const sat = Math.max(0.35, !d ? 0 : d / (1 - Math.abs(2 * l - 1))); // never so gray that shades look the same
+  // Neighbors also alternate between darker and lighter, so that no two are nearly the same.
+  return `hsl(${Math.round((hue + side * 27 + 360) % 360)} ${Math.round(sat * 100)}% ${Math.round(Math.min(0.62, Math.max(0.36, l + [-0.07, 0.07, 0][at % 3]!)) * 100)}%)`;
+}

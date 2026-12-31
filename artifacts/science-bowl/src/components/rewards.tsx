@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import type { Reward, UnlockNotice } from "@workspace/api-client-react";
 import { AchievementIcon } from "@/components/achievement-icon";
 import { Btn } from "@/components/kit";
-import { NameFrame, Plate } from "@/components/name-frame";
+import { Banner, NameFrame } from "@/components/name-frame";
 import { playBuzzer, unlockBuzzers } from "@/lib/buzzers";
 import { element } from "@/lib/elements";
 import { plateName, PLATES } from "@/lib/plates";
@@ -30,14 +30,14 @@ export function RewardButton({ reward }: { reward: Reward }) {
   );
 }
 
-/** Put on or take off an earned picture frame. */
+/** Put on or take off an earned banner. */
 export function PlateButton({ plate, onWear }: { plate: string; onWear?: () => void }) {
   const { player } = usePlayer();
   const { wear, pending } = useWear();
-  const on = player.frame?.plate === plate;
+  const on = player.banner === plate;
   return (
-    <Btn variant={on ? "line" : "solid"} className={small} disabled={pending} aria-pressed={on} aria-label={`${on ? "Using" : "Use frame"}: ${PLATES[plate]?.label ?? plate}`} data-testid={`button-plate-${plate}`} onClick={() => { wear({ frame: on ? null : `plate-${plate}` }); if (!on) onWear?.(); }}>
-      {on ? <><Check className="w-3.5 h-3.5" /> Using</> : "Use frame"}
+    <Btn variant={on ? "line" : "solid"} className={small} disabled={pending} aria-pressed={on} aria-label={`${on ? "Using" : "Use banner"}: ${PLATES[plate]?.label ?? plate}`} data-testid={`button-plate-${plate}`} onClick={() => { wear({ banner: on ? null : plate }); if (!on) onWear?.(); }}>
+      {on ? <><Check className="w-3.5 h-3.5" /> Using</> : "Use banner"}
     </Btn>
   );
 }
@@ -73,7 +73,7 @@ export function Unlocks({ list }: { list: UnlockNotice[] }) {
                 <div className="text-xs text-muted-foreground">{a.description}</div>
                 {a.card && <Link href={`/collection?element=${a.card.element}`} className="text-xs underline underline-offset-4" data-testid={`link-card-${a.id}`}>New card and frame: {element(a.card.element).name}</Link>}
               </div>
-              {a.plate && <span className="block w-60 max-w-full"><Plate plate={a.plate} full title={<span className="worn-title">{plateName(a.plate)}</span>}>{player.nickname}</Plate></span>}
+              {a.plate && <span className="block w-60 max-w-full"><Banner banner={a.plate} full title={<span className="worn-title">{plateName(a.plate)}</span>}>{player.nickname}</Banner></span>}
               <div className="flex flex-wrap gap-1.5">
                 {a.plate && <PlateButton plate={a.plate} />}
                 {a.reward && <RewardButton reward={a.reward} />}

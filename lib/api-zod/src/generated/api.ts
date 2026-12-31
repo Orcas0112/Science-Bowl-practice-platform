@@ -197,9 +197,9 @@ export const CreatePlayerResponse = zod.object({
   "id": zod.string(),
   "tier": zod.string(),
   "element": zod.int().nullable(),
-  "row": zod.int().nullable(),
-  "plate": zod.string().nullable().describe('A picture frame')
-}).describe('The frame around a player\'s name. One of element, row or plate is set'),zod.null()]),
+  "row": zod.int().nullable()
+}).describe('The frame around a player\'s name. Either element or row is set'),zod.null()]),
+  "banner": zod.string().nullable().describe('The banner behind the name'),
   "flair": zod.union([zod.object({
   "id": zod.string(),
   "title": zod.string(),
@@ -231,9 +231,9 @@ export const GetPlayerResponse = zod.object({
   "id": zod.string(),
   "tier": zod.string(),
   "element": zod.int().nullable(),
-  "row": zod.int().nullable(),
-  "plate": zod.string().nullable().describe('A picture frame')
-}).describe('The frame around a player\'s name. One of element, row or plate is set'),zod.null()]),
+  "row": zod.int().nullable()
+}).describe('The frame around a player\'s name. Either element or row is set'),zod.null()]),
+  "banner": zod.string().nullable().describe('The banner behind the name'),
   "flair": zod.union([zod.object({
   "id": zod.string(),
   "title": zod.string(),
@@ -268,7 +268,8 @@ export const UpdatePlayerBody = zod.object({
   "initials": zod.string().min(updatePlayerBodyInitialsMin).max(updatePlayerBodyInitialsMax).optional(),
   "color": zod.string().optional(),
   "pinnedAchievements": zod.array(zod.string()).optional(),
-  "frame": zod.string().nullish().describe('An owned name frame: an unlocked achievement\'s id, row-1 to row-7, or plate- and a picture frame\'s name; null removes it'),
+  "frame": zod.string().nullish().describe('An owned name frame: an unlocked achievement\'s id, or row-1 to row-7; null removes it. Pages from before banners had their own place still send plate- and a banner\'s name'),
+  "banner": zod.string().nullish().describe('An owned banner\'s name; null removes it'),
   "flair": zod.string().nullish().describe('Id of an unlocked achievement to show beside the name; null removes it'),
   "buzzer": zod.string().nullish().describe('Buzzer sound from an earned reward; null removes it'),
   "nameStyle": zod.string().nullish().describe('Name color from an earned reward; null removes it')
@@ -284,9 +285,9 @@ export const UpdatePlayerResponse = zod.object({
   "id": zod.string(),
   "tier": zod.string(),
   "element": zod.int().nullable(),
-  "row": zod.int().nullable(),
-  "plate": zod.string().nullable().describe('A picture frame')
-}).describe('The frame around a player\'s name. One of element, row or plate is set'),zod.null()]),
+  "row": zod.int().nullable()
+}).describe('The frame around a player\'s name. Either element or row is set'),zod.null()]),
+  "banner": zod.string().nullable().describe('The banner behind the name'),
   "flair": zod.union([zod.object({
   "id": zod.string(),
   "title": zod.string(),
@@ -484,6 +485,40 @@ export const ListAchievementsResponseItem = zod.object({
   "plate": zod.string().nullable().describe('The picture frame it gives')
 })
 export const ListAchievementsResponse = zod.array(ListAchievementsResponseItem)
+
+
+/**
+ * @summary Starts this player's results over. Badges and everything they give stay
+ */
+export const ResetProgressParams = zod.object({
+  "playerId": zod.coerce.string()
+})
+
+export const ResetProgressResponse = zod.object({
+  "id": zod.string(),
+  "nickname": zod.string(),
+  "initials": zod.string(),
+  "color": zod.string(),
+  "pinnedAchievements": zod.array(zod.string()),
+  "frame": zod.union([zod.object({
+  "id": zod.string(),
+  "tier": zod.string(),
+  "element": zod.int().nullable(),
+  "row": zod.int().nullable()
+}).describe('The frame around a player\'s name. Either element or row is set'),zod.null()]),
+  "banner": zod.string().nullable().describe('The banner behind the name'),
+  "flair": zod.union([zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "tier": zod.string(),
+  "category": zod.string(),
+  "art": zod.string().nullable().describe('Null in rooms; fetch it from /flair/{achievementId}')
+}).describe('The unlocked achievement a player shows beside their name'),zod.null()]),
+  "level": zod.int(),
+  "xp": zod.int(),
+  "buzzer": zod.string().nullable(),
+  "nameStyle": zod.string().nullable()
+})
 
 
 /**
@@ -1244,9 +1279,9 @@ export const CreateRoomResponse = zod.object({
   "id": zod.string(),
   "tier": zod.string(),
   "element": zod.int().nullable(),
-  "row": zod.int().nullable(),
-  "plate": zod.string().nullable().describe('A picture frame')
-}).describe('The frame around a player\'s name. One of element, row or plate is set'),zod.null()]),
+  "row": zod.int().nullable()
+}).describe('The frame around a player\'s name. Either element or row is set'),zod.null()]),
+  "banner": zod.string().nullable().describe('The banner behind the name'),
   "flair": zod.union([zod.object({
   "id": zod.string(),
   "title": zod.string(),
@@ -1508,9 +1543,9 @@ export const JoinRoomResponse = zod.object({
   "id": zod.string(),
   "tier": zod.string(),
   "element": zod.int().nullable(),
-  "row": zod.int().nullable(),
-  "plate": zod.string().nullable().describe('A picture frame')
-}).describe('The frame around a player\'s name. One of element, row or plate is set'),zod.null()]),
+  "row": zod.int().nullable()
+}).describe('The frame around a player\'s name. Either element or row is set'),zod.null()]),
+  "banner": zod.string().nullable().describe('The banner behind the name'),
   "flair": zod.union([zod.object({
   "id": zod.string(),
   "title": zod.string(),
@@ -1808,9 +1843,9 @@ export const RoomActionResponse = zod.object({
   "id": zod.string(),
   "tier": zod.string(),
   "element": zod.int().nullable(),
-  "row": zod.int().nullable(),
-  "plate": zod.string().nullable().describe('A picture frame')
-}).describe('The frame around a player\'s name. One of element, row or plate is set'),zod.null()]),
+  "row": zod.int().nullable()
+}).describe('The frame around a player\'s name. Either element or row is set'),zod.null()]),
+  "banner": zod.string().nullable().describe('The banner behind the name'),
   "flair": zod.union([zod.object({
   "id": zod.string(),
   "title": zod.string(),
@@ -2072,9 +2107,9 @@ export const SyncRoomResponse = zod.object({
   "id": zod.string(),
   "tier": zod.string(),
   "element": zod.int().nullable(),
-  "row": zod.int().nullable(),
-  "plate": zod.string().nullable().describe('A picture frame')
-}).describe('The frame around a player\'s name. One of element, row or plate is set'),zod.null()]),
+  "row": zod.int().nullable()
+}).describe('The frame around a player\'s name. Either element or row is set'),zod.null()]),
+  "banner": zod.string().nullable().describe('The banner behind the name'),
   "flair": zod.union([zod.object({
   "id": zod.string(),
   "title": zod.string(),
@@ -2483,9 +2518,9 @@ export const RecoverPlayerResponse = zod.object({
   "id": zod.string(),
   "tier": zod.string(),
   "element": zod.int().nullable(),
-  "row": zod.int().nullable(),
-  "plate": zod.string().nullable().describe('A picture frame')
-}).describe('The frame around a player\'s name. One of element, row or plate is set'),zod.null()]),
+  "row": zod.int().nullable()
+}).describe('The frame around a player\'s name. Either element or row is set'),zod.null()]),
+  "banner": zod.string().nullable().describe('The banner behind the name'),
   "flair": zod.union([zod.object({
   "id": zod.string(),
   "title": zod.string(),

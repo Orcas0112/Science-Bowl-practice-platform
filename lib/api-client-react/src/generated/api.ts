@@ -1175,6 +1175,78 @@ export function useListAchievements<TData = Awaited<ReturnType<typeof listAchiev
 
 
 
+export const getResetProgressUrl = (playerId: string,) => {
+
+
+
+
+  return `/api/players/${playerId}/reset`
+}
+
+/**
+ * @summary Starts this player's results over. Badges and everything they give stay
+ */
+export const resetProgress = async (playerId: string, options?: Parameters<typeof customFetch>[1]): Promise<Player> => {
+
+  return customFetch<Player>(getResetProgressUrl(playerId),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getResetProgressMutationKey = () => ['resetProgress'] as const;
+
+export const getResetProgressMutationOptions = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resetProgress>>, TError,ResetProgressMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof resetProgress>>, TError,ResetProgressMutationVariables, TContext> => {
+
+const mutationKey = getResetProgressMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof resetProgress>>, ResetProgressMutationVariables> = (props) => {
+          const {playerId} = props ?? {};
+
+          return  resetProgress(playerId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ResetProgressMutationResult = NonNullable<Awaited<ReturnType<typeof resetProgress>>>
+
+    export type ResetProgressMutationError = ErrorType<Error>
+    export type ResetProgressMutationVariables = {playerId: string}
+
+    /** @summary Starts this player's results over. Badges and everything they give stay */
+export const useResetProgress = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resetProgress>>, TError,ResetProgressMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof resetProgress>>,
+        TError,
+        ResetProgressMutationVariables,
+        TContext
+      > => {
+      return useMutation(getResetProgressMutationOptions(options), queryClient);
+    }
+
 export const getRecordProfileEventUrl = (playerId: string,) => {
 
 

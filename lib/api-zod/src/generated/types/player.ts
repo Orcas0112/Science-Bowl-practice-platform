@@ -15,6 +15,11 @@ export interface Player {
   color: string;
   pinnedAchievements: string[];
   frame: NameFrame | null;
+  /**
+     * The banner behind the name
+     * @nullable
+     */
+  banner: string | null;
   flair: Flair | null;
   level: number;
   xp: number;

@@ -3,9 +3,9 @@ import { getGetPlayerQueryKey, useUpdatePlayer, type PlayerUpdate, type Reward }
 import { usePlayer } from "./player";
 import { useToast } from "@/hooks/use-toast";
 
-export type Look = Pick<PlayerUpdate, "flair" | "frame" | "buzzer" | "nameStyle">;
+export type Look = Pick<PlayerUpdate, "flair" | "frame" | "banner" | "buzzer" | "nameStyle">;
 
-/** Changes what a player shows or sounds like: badge, frame, buzzer, name color. */
+/** Changes what a player shows or sounds like: badge, frame, banner, buzzer, name color. */
 export function useWear() {
   const { playerId, player } = usePlayer();
   const qc = useQueryClient();

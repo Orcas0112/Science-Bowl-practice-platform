@@ -18,7 +18,7 @@ import { usePlayer } from "@/lib/player";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
-const frameOf = (a: Achievement): FrameData => ({ id: a.id, tier: a.tier, element: a.card!.element, row: null, plate: null });
+const frameOf = (a: Achievement): FrameData => ({ id: a.id, tier: a.tier, element: a.card!.element, row: null });
 
 export default function CollectionPage() {
   const { playerId, player } = usePlayer();
@@ -69,7 +69,7 @@ export default function CollectionPage() {
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6 text-sm">
         <span className="text-muted-foreground">Your name in matches and rooms</span>
-        <NameFrame frame={worn} className="font-medium text-base">{player.nickname}</NameFrame>
+        <NameFrame frame={worn} banner={player.banner} nameStyle={player.nameStyle} className="font-medium text-base">{player.nickname}</NameFrame>
         {worn ? (
           <button className="text-muted-foreground underline underline-offset-4 hover:text-foreground" onClick={() => use(null)} disabled={update.isPending} data-testid="button-frame-none">Remove</button>
         ) : (
@@ -108,7 +108,7 @@ export default function CollectionPage() {
         {ROW_FRAMES.map((r, i) => {
           const from = (ROW_ENDS[i - 1] ?? 0) + 1, size = ROW_ENDS[i]! - from + 1;
           const got = ELEMENTS.filter((e) => e.row === i + 1 && owned(e.n)).length;
-          const f: FrameData = { id: `row-${i + 1}`, tier: "Row", element: null, row: i + 1, plate: null };
+          const f: FrameData = { id: `row-${i + 1}`, tier: "Row", element: null, row: i + 1 };
           return (
             <li key={r.name} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 border-b last:border-b-0" data-testid={`row-reward-${i + 1}`}>
               <span className="w-14 text-sm">Row {i + 1}</span>
