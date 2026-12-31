@@ -13,7 +13,7 @@ import {
 import { PageHeader } from "@/components/shell";
 import { AchievementIcon, palette, tierRank, TIER_ORDER } from "@/components/achievement-icon";
 import { FlairBadge } from "@/components/flair";
-import { NameFrame, Plate as FramePlate } from "@/components/name-frame";
+import { Banner, NameFrame } from "@/components/name-frame";
 import { PlatePicker } from "@/components/plate-picker";
 import { PlateButton, RewardButton, RewardLabel } from "@/components/rewards";
 import { Btn, Empty, ErrorRow, Meter, Panel, Seg } from "@/components/kit";
@@ -181,7 +181,7 @@ export default function AchievementsPage() {
         </div>
         <p className="text-sm text-muted-foreground mb-4">
           Friends in a room hear your buzzer and see your name color. Right now you look like this:{" "}
-          <NameFrame frame={player.frame} nameStyle={player.nameStyle} className="font-semibold align-middle">{player.nickname}</NameFrame>
+          <NameFrame frame={player.frame} banner={player.banner} nameStyle={player.nameStyle} className="font-semibold align-middle">{player.nickname}</NameFrame>
           <FlairBadge flair={player.flair} className="align-middle ml-1" />
         </p>
         <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
@@ -450,7 +450,7 @@ function Detail({ a, pinned, onPin, pinBusy, worn, onWear }: { a: Achievement; p
           {a.plate && (
             <>
               <dt className="text-muted-foreground">Gives</dt>
-              <dd className="min-w-0"><FramePlate plate={a.plate}>{plateName(a.plate)}</FramePlate></dd>
+              <dd className="min-w-0"><Banner banner={a.plate}>{plateName(a.plate)}</Banner></dd>
             </>
           )}
           {a.reward && (

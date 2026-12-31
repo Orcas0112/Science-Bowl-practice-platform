@@ -97,7 +97,7 @@ export default function MultiplayerRoomPage() {
 
   const joined = !!room;
   // Joining again refreshes how you look and sound to the others, so a reward used here shows at once.
-  const look = JSON.stringify([player.flair?.id, player.frame?.id, player.buzzer, player.nameStyle]);
+  const look = JSON.stringify([player.flair?.id, player.frame?.id, player.banner, player.buzzer, player.nameStyle]);
   const sentLook = useRef(look);
   useEffect(() => {
     if (sentLook.current === look) return;
@@ -352,7 +352,7 @@ function TeamSeats({ team, room, act }: { team: "A" | "B"; room: Room; act: Act 
             {c.endsWith("C") && <Crown className="w-3.5 h-3.5 text-muted-foreground" />}
             {m ? (
               <>
-                <span className="flex-1 min-w-0 flex"><NameFrame frame={m.frame} nameStyle={m.nameStyle} className="font-medium">{m.nickname}{mine && " (you)"}</NameFrame></span>
+                <span className="flex-1 min-w-0 flex"><NameFrame frame={m.frame} banner={m.banner} nameStyle={m.nameStyle} className="font-medium">{m.nickname}{mine && " (you)"}</NameFrame></span>
                 <FlairBadge flair={m.flair} />
                 <span className={cn("font-mono text-[11px]", m.ready ? "text-team-a" : "text-muted-foreground")}>{m.ready ? "READY" : "not ready"}</span>
               </>
@@ -378,7 +378,7 @@ function Members({ room, act }: { room: Room; act: Act }) {
             <FlairBadge flair={m.flair} className="w-8 h-8" />
             <div className="flex-1 min-w-0">
               <div className="text-sm font-medium min-w-0 max-w-64">
-                <NameWithTitle frame={m.frame} nameStyle={m.nameStyle} flair={m.flair}>{m.nickname}</NameWithTitle>
+                <NameWithTitle frame={m.frame} banner={m.banner} nameStyle={m.nameStyle} flair={m.flair}>{m.nickname}</NameWithTitle>
               </div>
               <div className="text-[11px] font-mono text-muted-foreground">
                 {m.id === room.you.memberId ? "YOU · " : ""}
@@ -1083,7 +1083,7 @@ function FinishedCard({ room, act }: { room: Room; act: Act }) {
             <li key={s.code} className="flex items-center gap-3 px-3 h-9 border-b last:border-b-0 text-sm">
               <span className="font-mono text-xs w-5 text-muted-foreground">{i + 1}</span>
               <span className={cn("w-1 h-4", s.team === "A" ? "bg-team-a" : "bg-team-b")} />
-              <span className="flex-1 min-w-0 flex"><NameFrame frame={memberAt(room, s.code)?.frame} nameStyle={memberAt(room, s.code)?.nameStyle}>{s.name}</NameFrame></span>
+              <span className="flex-1 min-w-0 flex"><NameFrame frame={memberAt(room, s.code)?.frame} banner={memberAt(room, s.code)?.banner} nameStyle={memberAt(room, s.code)?.nameStyle}>{s.name}</NameFrame></span>
               <FlairBadge flair={memberAt(room, s.code)?.flair} />
               <span className="font-mono text-xs text-muted-foreground">{s.tossupsCorrect} TU</span>
               <span className="font-mono w-10 text-right">{s.points}</span>
@@ -1125,7 +1125,7 @@ function SeatBoard({ room }: { room: Room }) {
               )}
             >
               <span className="font-mono text-[11px] w-8 text-muted-foreground">{s.code}</span>
-              <span className="flex-1 min-w-0 flex"><NameFrame frame={memberAt(room, s.code)?.frame} nameStyle={memberAt(room, s.code)?.nameStyle}>{s.name}</NameFrame></span>
+              <span className="flex-1 min-w-0 flex"><NameFrame frame={memberAt(room, s.code)?.frame} banner={memberAt(room, s.code)?.banner} nameStyle={memberAt(room, s.code)?.nameStyle}>{s.name}</NameFrame></span>
               <FlairBadge flair={memberAt(room, s.code)?.flair} />
               {s.type === "computer" && <span className="font-mono text-[10px] text-muted-foreground">CPU</span>}
               <span className="font-mono tabular-nums w-8 text-right">{s.points}</span>

@@ -197,10 +197,15 @@ export interface PlayerUpdate {
   color?: string;
   pinnedAchievements?: string[];
   /**
-     * An owned name frame: an unlocked achievement's id, row-1 to row-7, or plate- and a picture frame's name; null removes it
+     * An owned name frame: an unlocked achievement's id, or row-1 to row-7; null removes it. Pages from before banners had their own place still send plate- and a banner's name
      * @nullable
      */
   frame?: string | null;
+  /**
+     * An owned banner's name; null removes it
+     * @nullable
+     */
+  banner?: string | null;
   /**
      * Id of an unlocked achievement to show beside the name; null removes it
      * @nullable
@@ -228,7 +233,7 @@ export interface ElementCard {
 }
 
 /**
- * The frame around a player's name. One of element, row or plate is set
+ * The frame around a player's name. Either element or row is set
  */
 export interface NameFrame {
   id: string;
@@ -237,11 +242,6 @@ export interface NameFrame {
   element: number | null;
   /** @nullable */
   row: number | null;
-  /**
-     * A picture frame
-     * @nullable
-     */
-  plate: string | null;
 }
 
 export interface FlairArt {
@@ -271,6 +271,11 @@ export interface Player {
   color: string;
   pinnedAchievements: string[];
   frame: NameFrame | null;
+  /**
+     * The banner behind the name
+     * @nullable
+     */
+  banner: string | null;
   flair: Flair | null;
   level: number;
   xp: number;
@@ -1111,6 +1116,11 @@ export interface RoomMember {
   role: RoomMemberRole;
   isHost: boolean;
   frame: NameFrame | null;
+  /**
+     * The banner behind the name
+     * @nullable
+     */
+  banner: string | null;
   flair: Flair | null;
   /** @nullable */
   buzzer: string | null;

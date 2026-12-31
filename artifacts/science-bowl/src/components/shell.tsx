@@ -9,7 +9,7 @@ import { isHere, MAIN, PROFILE } from "@/lib/nav";
 import { applyTheme, setPrefs, usePrefs } from "@/lib/prefs";
 import { cn } from "@/lib/utils";
 
-export const APP_VERSION = "0.9.6";
+export const APP_VERSION = "0.9.7";
 
 /** On a phone this is a row of its own, so that every place fits without sliding it sideways. */
 function MainNav({ className, tight }: { className?: string; tight?: boolean }) {

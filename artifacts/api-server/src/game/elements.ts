@@ -1,4 +1,4 @@
-import { ACHIEVEMENTS } from "./achievements";
+import { ACHIEVEMENTS, type Facts } from "./achievements";
 
 /**
  * The element card each badge gives, from a001 on; a minus sign marks a special edition.
@@ -38,23 +38,29 @@ export function rowComplete(row: number, unlocked: Iterable<string>) {
 }
 
 /**
- * Picture frames, by the badge that gives each one. The web app holds how each one looks.
- * Players keep these, so never change or remove an entry. Never use a hidden badge: everyone sees the frame.
+ * Banners, by the badge that gives each one. The web app holds how each one looks.
+ * Players keep these, so never change or remove an entry. Never use a hidden badge: everyone sees the banner.
  */
 export const PLATES: ReadonlyMap<string, string> = new Map([
   ["a170", "wave"], ["a175", "seed"], ["a174", "ring"], ["a181", "moon"],
   ["a061", "line"], ["a100", "tour"], ["a143", "chaos"], ["a165", "echo"],
 ]);
 export const plateOf = (id: string) => PLATES.get(id) ?? null;
-const plateBadge = (frame: string) => [...PLATES].find(([, plate]) => frame === `plate-${plate}`)?.[0];
+const isBanner = (name: string | null | undefined): name is string => [...PLATES.values()].includes(name ?? "");
+export const ownsBanner = (name: string, unlocked: string[]) => [...PLATES].some(([id, plate]) => plate === name && unlocked.includes(id));
 
-/** A name frame is named after the badge whose card gives it, "row-3" for a completed row, or "plate-moon" for a picture frame. */
+/** What a player wears. Banners used to take the frame's place as "plate-moon", and are still saved that way for many players.
+ * Changing anything saves the new way, so one saved the old way is always the latest choice. */
+export function worn(f: Pick<Facts, "frame" | "banner"> | undefined): { frame?: string; banner?: string } {
+  const old = f?.frame?.startsWith("plate-") ? f.frame.slice(6) : undefined;
+  return { frame: old === undefined ? f?.frame : undefined, banner: old ?? f?.banner };
+}
+export const bannerView = (name: string | undefined) => (isBanner(name) ? name : null);
+
+/** A name frame is named after the badge whose card gives it, or "row-3" for a completed row. */
 const rowOf = (id: string) => Number(/^row-([1-7])$/.exec(id)?.[1] ?? 0);
-export const ownsFrame = (id: string, unlocked: string[]) => {
-  const badge = plateBadge(id);
-  if (badge) return unlocked.includes(badge);
-  return rowOf(id) ? rowComplete(rowOf(id), unlocked) : CARDS.has(id) && unlocked.includes(id);
-};
+export const ownsFrame = (id: string, unlocked: string[]) =>
+  rowOf(id) ? rowComplete(rowOf(id), unlocked) : CARDS.has(id) && unlocked.includes(id);
 
 /** Rooms leave the id out: it could tell others which hidden badge gives the card. */
 export function frameView(id: string | null | undefined, withId = true) {
@@ -63,9 +69,7 @@ export function frameView(id: string | null | undefined, withId = true) {
 }
 function frameOf(id: string | null | undefined) {
   if (!id) return null;
-  if (rowOf(id)) return { id, tier: "Row", element: null, row: rowOf(id), plate: null };
-  const from = plateBadge(id);
-  const badge = ACHIEVEMENTS.find((a) => a.id === (from ?? id)), card = cardOf(id);
-  if (from) return badge ? { id, tier: badge.tier as string, element: null, row: null, plate: plateOf(from) } : null;
-  return badge && card ? { id, tier: badge.tier as string, element: card.element, row: null, plate: null } : null;
+  if (rowOf(id)) return { id, tier: "Row", element: null, row: rowOf(id) };
+  const badge = ACHIEVEMENTS.find((a) => a.id === id), card = cardOf(id);
+  return badge && card ? { id, tier: badge.tier as string, element: card.element, row: null } : null;
 }

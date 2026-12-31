@@ -25,7 +25,7 @@ export function WhoSees() {
             <li>For rooms that at least 2 of you played, on how many toss-ups of each topic your side did not buzz. Not who, and not which questions. Rooms from before you joined count too.</li>
           </Part>
           <Part title="Players in the same match room">
-            <li>Your nickname, initials, badge, name frame and buzzer sound.</li>
+            <li>Your nickname, initials, badge, title, frame, banner, name color and buzzer sound.</li>
             <li>What you answer during that match, which questions you get wrong, and the score.</li>
             <li>Later, your Daily Challenge score of the day. They see it on their own Daily page.</li>
           </Part>

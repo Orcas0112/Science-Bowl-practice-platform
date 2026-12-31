@@ -19,6 +19,11 @@ export interface RoomMember {
   role: RoomMemberRole;
   isHost: boolean;
   frame: NameFrame | null;
+  /**
+     * The banner behind the name
+     * @nullable
+     */
+  banner: string | null;
   flair: Flair | null;
   /** @nullable */
   buzzer: string | null;

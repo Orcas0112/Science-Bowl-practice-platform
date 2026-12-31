@@ -30,13 +30,13 @@ import { DAILY_POINTS, dailyScore, streaks } from "./daily";
 import { ownsReward, REWARDS } from "./rewards";
 import { speechify } from "../speech/normalize";
 import { corrections } from "../speech/pronounce";
-import { CARDS, frameView, ownsFrame, PLATES, rowComplete } from "./elements";
+import { bannerView, CARDS, frameView, ownsBanner, ownsFrame, PLATES, rowComplete, worn } from "./elements";
 import { counter, LIMITS, limitsFor, network } from "../lib/limits";
 import { whoAsks } from "../lib/owner";
 import { joinCode } from "../lib/codes";
 import { leaderOf, numbersOf, QUIET_DAYS, teamNoBuzz, teamSummary, teamView, type MemberRow, type SharedMatch } from "./team";
 import { GUESSES, hashCode, nameKey, newCode, readCode, current, newDay, waitFor, waitText, wrongGuess } from "./recovery";
-import { ACHIEVEMENTS, newlyUnlocked, type MatchRecord } from "./achievements";
+import { resetFacts, ACHIEVEMENTS, newlyUnlocked, type MatchRecord } from "./achievements";
 import type { GameEvent, MatchConfig, MatchState, Question } from "./types";
 
 const config: MatchConfig = { mode: "computer", presentation: "voice", answerMethod: "typed" };
@@ -399,10 +399,10 @@ test("every original badge gives a card, every element can be earned, and frames
   for (const bad of ["row-0", "row-8", "row-1x", "", "nope"]) assert.equal(ownsFrame(bad, [h, he, bad]), false, bad);
   assert.equal(frameView("removed"), null);
   assert.equal(frameView(h, false)!.id, "");
-  assert.deepEqual(frameView("row-2"), { id: "row-2", tier: "Row", element: null, row: 2, plate: null });
+  assert.deepEqual(frameView("row-2"), { id: "row-2", tier: "Row", element: null, row: 2 });
 });
 
-test("picture frames come from the right badges and must be earned", () => {
+test("banners come from the right badges and must be earned", () => {
   const titles = Object.fromEntries([...PLATES].map(([id, plate]) => [plate, ACHIEVEMENTS.find((a) => a.id === id)!.title]));
   assert.deepEqual(titles, {
     wave: "Powered Up", seed: "Field Biologist", ring: "Lab Partner", moon: "Week Streak",
@@ -411,15 +411,29 @@ test("picture frames come from the right badges and must be earned", () => {
   for (const [id, plate] of PLATES) {
     const badge = ACHIEVEMENTS.find((a) => a.id === id)!;
     assert.ok(!badge.hidden && !badge.unavailable, `${badge.title} cannot be earned in the open`);
-    assert.equal(ownsFrame(`plate-${plate}`, [id]), true);
-    assert.equal(ownsFrame(`plate-${plate}`, [...PLATES.keys()].filter((x) => x !== id)), false);
-    assert.equal(frameView(`plate-${plate}`, false)!.plate, plate, "rooms still see which picture it is");
-    assert.equal(frameView(id)?.plate ?? null, null, "the badge's old card frame is unchanged");
+    assert.equal(ownsBanner(plate, [id]), true);
+    assert.equal(ownsBanner(plate, [...PLATES.keys()].filter((x) => x !== id)), false);
+    assert.equal(bannerView(plate), plate);
+    assert.deepEqual(worn({ frame: `plate-${plate}` }), { frame: undefined, banner: plate }, "one chosen before banners had their own place stays on");
   }
   for (const bad of ["plate-", "plate-nope", "moon"]) {
     assert.equal(ownsFrame(bad, [...PLATES.keys()]), false, bad);
     assert.equal(frameView(bad), null, bad);
   }
+  for (const bad of ["", "nope", "plate-moon"]) assert.deepEqual([ownsBanner(bad, [...PLATES.keys()]), bannerView(bad)], [false, null], bad);
+  assert.deepEqual(worn({ frame: "row-1", banner: "moon" }), { frame: "row-1", banner: "moon" }, "worn together");
+  assert.deepEqual(worn({ frame: "plate-wave", banner: "moon" }), { frame: undefined, banner: "wave" }, "the old way of saving is the later choice");
+  assert.deepEqual(worn(undefined), { frame: undefined, banner: undefined });
+});
+
+test("no two element frames look alike", () => {
+  const looks = [...CARDS].map(([id, c]) => `${c.element} ${ACHIEVEMENTS.find((a) => a.id === id)!.tier}`);
+  assert.equal(new Set(looks).size, looks.length, "the symbol and the rarity together tell every frame apart");
+});
+
+test("starting over keeps what a player wears, and drops counts toward badges", () => {
+  const f = { flair: "a001", frame: "row-1", banner: "moon", buzzer: "bell", nameStyle: "teal", darkMode: true, nicknameChanges: 4, voices: ["x"], voiceTotal: 9, categories: ["Physics"] };
+  assert.deepEqual(resetFacts(f, "2026-12-31"), { flair: "a001", frame: "row-1", banner: "moon", buzzer: "bell", nameStyle: "teal", darkMode: true, resetAt: "2026-12-31" });
 });
 
 test("a beginner who loses still earns milestones, and the numbers count only the player's own answers", () => {

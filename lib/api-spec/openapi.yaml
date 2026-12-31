@@ -519,6 +519,47 @@
     ]
    }
   },
+  "/players/{playerId}/reset": {
+   "post": {
+    "operationId": "resetProgress",
+    "tags": [
+     "players"
+    ],
+    "summary": "Starts this player's results over. Badges and everything they give stay",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Player"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "playerId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
   "/players/{playerId}/events": {
    "post": {
     "operationId": "recordProfileEvent",
@@ -2179,7 +2220,14 @@
        "string",
        "null"
       ],
-      "description": "An owned name frame: an unlocked achievement's id, row-1 to row-7, or plate- and a picture frame's name; null removes it"
+      "description": "An owned name frame: an unlocked achievement's id, or row-1 to row-7; null removes it. Pages from before banners had their own place still send plate- and a banner's name"
+     },
+     "banner": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "An owned banner's name; null removes it"
      },
      "flair": {
       "type": [
@@ -2224,7 +2272,7 @@
    },
    "NameFrame": {
     "type": "object",
-    "description": "The frame around a player's name. One of element, row or plate is set",
+    "description": "The frame around a player's name. Either element or row is set",
     "properties": {
      "id": {
       "type": "string"
@@ -2243,21 +2291,13 @@
        "integer",
        "null"
       ]
-     },
-     "plate": {
-      "type": [
-       "string",
-       "null"
-      ],
-      "description": "A picture frame"
      }
     },
     "required": [
      "id",
      "tier",
      "element",
-     "row",
-     "plate"
+     "row"
     ]
    },
    "FlairArt": {
@@ -2337,6 +2377,13 @@
        }
       ]
      },
+     "banner": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The banner behind the name"
+     },
      "flair": {
       "oneOf": [
        {
@@ -2373,6 +2420,7 @@
      "color",
      "pinnedAchievements",
      "frame",
+     "banner",
      "flair",
      "level",
      "xp",
@@ -3914,6 +3962,13 @@
        }
       ]
      },
+     "banner": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The banner behind the name"
+     },
      "flair": {
       "oneOf": [
        {
@@ -3946,6 +4001,7 @@
      "role",
      "isHost",
      "frame",
+     "banner",
      "flair",
      "buzzer",
      "nameStyle"

@@ -24,11 +24,20 @@ export interface Facts {
   flair?: string;
   /** The name frame in use; see elements.ts. */
   frame?: string;
+  /** The banner behind the name. Read both through worn(). */
+  banner?: string;
+  /** Results from before this moment no longer count; see resetFacts. */
+  resetAt?: string;
   /** The buzzer sound and name color in use; see rewards.ts. */
   buzzer?: string;
   nameStyle?: string;
   /** Why questions were missed, in the player's own view; see attempts.ts. */
   missTags?: Record<string, "unknown" | "slip" | "early" | "misheard">;
+}
+/** A player starting over keeps everything they wear or have been given, and loses every count. */
+export function resetFacts(f: Facts, resetAt: string): Facts {
+  const { nicknameChanges: _n, voices: _v, voiceTotal: _t, categories: _c, ...kept } = f;
+  return { ...kept, resetAt };
 }
 export interface Context { matches: MatchRecord[]; facts: Facts; unlocked: Set<string> }
 

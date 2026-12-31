@@ -10,10 +10,10 @@ import { attempts, answered, repeated, history as questionHistory, MISS_TAGS, RE
 import { buildQueue, candidates, isOfficial, rng, seenIn, similarPlan, type History } from "../game/select";
 import { apply, currentQuestion, EARLY_BUZZ, loadQuestion, RuleError, unopposed } from "../game/engine";
 import { view } from "../game/view";
-import { ACHIEVEMENTS, type Facts } from "../game/achievements";
+import { ACHIEVEMENTS, resetFacts, type Facts } from "../game/achievements";
 import { award, findPlayer, HttpError, localDay, notice, playerView, records, states, type Player } from "../game/store";
 import { artFor } from "../game/art";
-import { cardOf, ownsFrame } from "../game/elements";
+import { cardOf, ownsBanner, ownsFrame, worn } from "../game/elements";
 import { DAILY_POINTS, dailyResults, dailyScore, streaks } from "../game/daily";
 import { ownsReward } from "../game/rewards";
 import { hasSkill, SKILL_SHELF, skillPlan } from "../game/skills";
@@ -186,11 +186,17 @@ router.patch("/players/:playerId", async (req, res) => {
       if (!owned) throw new HttpError(409, "Unlock this achievement before showing it.");
     }
     if (body.flair !== undefined) facts.flair = body.flair ?? undefined;
-    if (body.frame) {
+    // A page opened before banners had their own place still sends one as a frame.
+    if (body.frame?.startsWith("plate-")) { body.banner = body.frame.slice(6); body.frame = undefined; }
+    if (body.frame || body.banner) {
       const mine = await tx.select({ id: unlocksTable.achievementId }).from(unlocksTable).where(eq(unlocksTable.playerId, p.id));
-      if (!ownsFrame(body.frame, mine.map((u) => u.id))) throw new HttpError(409, "Earn this frame before using it.");
+      const ids = mine.map((u) => u.id);
+      if (body.frame && !ownsFrame(body.frame, ids)) throw new HttpError(409, "Earn this frame before using it.");
+      if (body.banner && !ownsBanner(body.banner, ids)) throw new HttpError(409, "Earn this banner before using it.");
     }
+    Object.assign(facts, { frame: undefined, banner: undefined }, worn(facts));
     if (body.frame !== undefined) facts.frame = body.frame ?? undefined;
+    if (body.banner !== undefined) facts.banner = body.banner ?? undefined;
     for (const [kind, key] of [["buzzer", "buzzer"], ["name", "nameStyle"]] as const) {
       const wanted = body[key];
       if (wanted) {
@@ -204,6 +210,19 @@ router.patch("/players/:playerId", async (req, res) => {
       color: body.color ?? p.color, pinned: body.pinnedAchievements?.slice(0, 6) ?? p.pinned, facts: { ...facts },
     }).where(eq(playersTable.id, p.id)).returning();
     await award(tx, updated!);
+    return updated!;
+  });
+  res.json(await playerView(next));
+});
+/** Results count from this moment on. No match is deleted, and badges already earned are stored first, so none is lost. */
+router.post("/players/:playerId/reset", async (req, res) => {
+  const next = await db.transaction(async (tx) => {
+    const [p] = await tx.select().from(playersTable).where(eq(playersTable.id, req.params.playerId)).for("update");
+    if (!p) throw new HttpError(404, "Player not found");
+    await award(tx, p);
+    // The database's clock, which also dates the matches.
+    const { rows } = await tx.execute<{ at: string }>(sql`select clock_timestamp()::text as at`);
+    const [updated] = await tx.update(playersTable).set({ facts: { ...resetFacts(p.facts as Facts, rows[0]!.at) } }).where(eq(playersTable.id, p.id)).returning();
     return updated!;
   });
   res.json(await playerView(next));
@@ -287,9 +306,11 @@ async function friendScores(playerId: string, date: string) {
 router.get("/players/:playerId/daily", async (req, res) => {
   const p = await findPlayer(req.params.playerId);
   const date = localDay(Date.now());
-  const daily = (await states(p.id)).filter((s) => s.config.mode === "daily");
+  const isDaily = (s: MatchState) => s.config.mode === "daily";
+  const daily = (await states(p.id)).filter(isDaily);
   const finished = daily.filter((s) => s.phase === "finished");
-  const first = finished.find((s) => localDay(s.createdAt) === date);
+  // Today's is done even if the player has reset their progress since.
+  const first = (await states(p.id, db, true)).find((s) => isDaily(s) && s.phase === "finished" && localDay(s.createdAt) === date);
   const results = first ? dailyResults(first.events) : null;
   const streak = streaks(finished.map((s) => localDay(s.createdAt)), date);
   res.json({
@@ -317,7 +338,7 @@ function seatsFor(config: MatchConfig, player: Player): Seat[] {
 async function startDaily(s: MatchState) {
   return db.transaction(async (tx) => {
     await tx.select({ id: playersTable.id }).from(playersTable).where(eq(playersTable.id, s.playerId)).for("update");
-    const begun = (await states(s.playerId, tx)).find((m) => m.config.mode === "daily" && localDay(m.createdAt) === localDay(s.createdAt));
+    const begun = (await states(s.playerId, tx, true)).find((m) => m.config.mode === "daily" && localDay(m.createdAt) === localDay(s.createdAt));
     if (!begun) await tx.insert(matchesTable).values({ id: s.id, playerId: s.playerId, state: s });
     return begun ?? s;
   });

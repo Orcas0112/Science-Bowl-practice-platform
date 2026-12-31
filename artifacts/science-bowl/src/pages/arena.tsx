@@ -17,7 +17,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sh
 import { Skeleton } from "@/components/ui/skeleton";
 import { AchievementIcon } from "@/components/achievement-icon";
 import { FlairBadge, FlairTitle } from "@/components/flair";
-import { NameFrame, Plate } from "@/components/name-frame";
+import { NameFrame, NameWithTitle } from "@/components/name-frame";
 import { element } from "@/lib/elements";
 import { Btn } from "@/components/kit";
 import { usePlayer } from "@/lib/player";
@@ -862,6 +862,7 @@ export default function ArenaPage() {
                       points={versus}
                       flair={seat.code === "A-C" ? player.flair : null}
                       frame={seat.code === "A-C" ? player.frame : null}
+                      banner={seat.code === "A-C" ? player.banner : null}
                       nameStyle={seat.code === "A-C" ? player.nameStyle : null}
                       keyName={prefs.keys[seat.code as keyof typeof prefs.keys]}
                       active={s.recognizedSeat === seat.code || (s.phase === "bonus" && bonusCaptain?.code === seat.code)}
@@ -1007,7 +1008,7 @@ function TeamScore({ team, name, score, highlight, right }: { team: "A" | "B"; n
   );
 }
 
-function SeatCard({ seat, points, flair, frame, nameStyle, keyName, active, canBuzz, onBuzz }: { seat: Seat; points: boolean; flair?: Flair | null; frame?: FrameData | null; nameStyle?: string | null; keyName?: string; active: boolean; canBuzz: boolean; onBuzz: () => void }) {
+function SeatCard({ seat, points, flair, frame, banner, nameStyle, keyName, active, canBuzz, onBuzz }: { seat: Seat; points: boolean; flair?: Flair | null; frame?: FrameData | null; banner?: string | null; nameStyle?: string | null; keyName?: string; active: boolean; canBuzz: boolean; onBuzz: () => void }) {
   const human = seat.type === "human";
   return (
     <button
@@ -1034,13 +1035,13 @@ function SeatCard({ seat, points, flair, frame, nameStyle, keyName, active, canB
       <div className="flex items-center gap-1.5">
         <span className="font-mono text-[11px] text-muted-foreground">{seat.code}</span>
         {!human && <span className="font-mono text-[9.5px] text-muted-foreground border px-1">CPU</span>}
-        {frame?.plate && <FlairBadge flair={flair} className="w-5 h-5 md:hidden xl:inline-block" />}
+        {banner && <FlairBadge flair={flair} className="w-5 h-5 md:hidden xl:inline-block" />}
         {human && keyName && (
           <kbd className={cn("ml-auto font-mono text-[10px] border px-1", canBuzz && "border-foreground")}>{keyLabel(keyName)}</kbd>
         )}
       </div>
-      {frame?.plate ? (
-        <Plate plate={frame.plate} full className="my-0.5" title={<FlairTitle flair={flair} />}>{seat.name}</Plate>
+      {banner ? (
+        <span className="my-0.5 flex"><NameWithTitle banner={banner} frame={frame} nameStyle={nameStyle} flair={flair}>{seat.name}</NameWithTitle></span>
       ) : (
         <>
           <div className="flex items-center gap-1.5 mt-0.5">
